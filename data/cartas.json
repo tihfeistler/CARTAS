@@ -1,0 +1,964 @@
+{
+ "tema": "Personagens de anime",
+ "aviso": "Nomes de personagens pertencem aos seus autores e estúdios. Atributos inventados para o jogo; sem imagens oficiais.",
+ "atributos": [
+  {
+   "id": "forca",
+   "nome": "Força",
+   "unidade": "",
+   "maior_vence": true
+  },
+  {
+   "id": "velocidade",
+   "nome": "Velocidade",
+   "unidade": "",
+   "maior_vence": true
+  },
+  {
+   "id": "poder",
+   "nome": "Poder especial",
+   "unidade": "",
+   "maior_vence": true
+  },
+  {
+   "id": "inteligencia",
+   "nome": "Inteligência",
+   "unidade": "",
+   "maior_vence": true
+  },
+  {
+   "id": "resistencia",
+   "nome": "Resistência",
+   "unidade": "",
+   "maior_vence": true
+  }
+ ],
+ "cartas": [
+  {
+   "id": "goku",
+   "codigo": "1A",
+   "grupo": "A",
+   "nome": "Goku",
+   "titulo": "Dragon Ball",
+   "raridade": "lendaria",
+   "mestra": false,
+   "descricao": "Saiyajin criado na Terra que vive para achar adversários mais fortes.",
+   "visual": {
+    "cor1": "#f97316",
+    "cor2": "#facc15",
+    "emblema": "🐉"
+   },
+   "valores": {
+    "forca": 97,
+    "velocidade": 95,
+    "poder": 98,
+    "inteligencia": 60,
+    "resistencia": 95
+   }
+  },
+  {
+   "id": "gojo-satoru",
+   "codigo": "2A",
+   "grupo": "A",
+   "nome": "Gojo Satoru",
+   "titulo": "Jujutsu Kaisen",
+   "raridade": "lendaria",
+   "mestra": false,
+   "descricao": "O feiticeiro mais forte da era moderna.",
+   "visual": {
+    "cor1": "#312e81",
+    "cor2": "#7c3aed",
+    "emblema": "👁️"
+   },
+   "valores": {
+    "forca": 80,
+    "velocidade": 94,
+    "poder": 99,
+    "inteligencia": 92,
+    "resistencia": 90
+   }
+  },
+  {
+   "id": "madara-uchiha",
+   "codigo": "3A",
+   "grupo": "A",
+   "nome": "Madara Uchiha",
+   "titulo": "Naruto",
+   "raridade": "lendaria",
+   "mestra": false,
+   "descricao": "Lenda do clã Uchiha e rival eterno do Primeiro Hokage.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥"
+   },
+   "valores": {
+    "forca": 88,
+    "velocidade": 85,
+    "poder": 97,
+    "inteligencia": 88,
+    "resistencia": 92
+   }
+  },
+  {
+   "id": "vegeta",
+   "codigo": "4A",
+   "grupo": "A",
+   "nome": "Vegeta",
+   "titulo": "Dragon Ball",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "O orgulhoso príncipe dos Saiyajins.",
+   "visual": {
+    "cor1": "#f97316",
+    "cor2": "#facc15",
+    "emblema": "🐉"
+   },
+   "valores": {
+    "forca": 95,
+    "velocidade": 93,
+    "poder": 94,
+    "inteligencia": 70,
+    "resistencia": 92
+   }
+  },
+  {
+   "id": "sukuna",
+   "codigo": "5A",
+   "grupo": "A",
+   "nome": "Sukuna",
+   "titulo": "Jujutsu Kaisen",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "O Rei das Maldições.",
+   "visual": {
+    "cor1": "#312e81",
+    "cor2": "#7c3aed",
+    "emblema": "👁️"
+   },
+   "valores": {
+    "forca": 90,
+    "velocidade": 88,
+    "poder": 96,
+    "inteligencia": 85,
+    "resistencia": 88
+   }
+  },
+  {
+   "id": "naruto-uzumaki",
+   "codigo": "1B",
+   "grupo": "B",
+   "nome": "Naruto Uzumaki",
+   "titulo": "Naruto",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Ninja de Konoha que nunca volta atrás na palavra.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥"
+   },
+   "valores": {
+    "forca": 85,
+    "velocidade": 88,
+    "poder": 95,
+    "inteligencia": 60,
+    "resistencia": 94
+   }
+  },
+  {
+   "id": "monkey-d-luffy",
+   "codigo": "2B",
+   "grupo": "B",
+   "nome": "Monkey D. Luffy",
+   "titulo": "One Piece",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Capitão do bando do Chapéu de Palha.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️"
+   },
+   "valores": {
+    "forca": 92,
+    "velocidade": 86,
+    "poder": 90,
+    "inteligencia": 45,
+    "resistencia": 96
+   }
+  },
+  {
+   "id": "ichigo-kurosaki",
+   "codigo": "3B",
+   "grupo": "B",
+   "nome": "Ichigo Kurosaki",
+   "titulo": "Bleach",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Ceifador substituto com poderes de Hollow.",
+   "visual": {
+    "cor1": "#111827",
+    "cor2": "#f97316",
+    "emblema": "⚔️"
+   },
+   "valores": {
+    "forca": 86,
+    "velocidade": 92,
+    "poder": 91,
+    "inteligencia": 58,
+    "resistencia": 85
+   }
+  },
+  {
+   "id": "all-might",
+   "codigo": "4B",
+   "grupo": "B",
+   "nome": "All Might",
+   "titulo": "My Hero Academia",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "O Símbolo da Paz.",
+   "visual": {
+    "cor1": "#16a34a",
+    "cor2": "#dc2626",
+    "emblema": "💥"
+   },
+   "valores": {
+    "forca": 98,
+    "velocidade": 90,
+    "poder": 88,
+    "inteligencia": 70,
+    "resistencia": 80
+   }
+  },
+  {
+   "id": "levi-ackerman",
+   "codigo": "5B",
+   "grupo": "B",
+   "nome": "Levi Ackerman",
+   "titulo": "Attack on Titan",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "O soldado mais forte da humanidade.",
+   "visual": {
+    "cor1": "#3f6212",
+    "cor2": "#78350f",
+    "emblema": "🧱"
+   },
+   "valores": {
+    "forca": 78,
+    "velocidade": 97,
+    "poder": 60,
+    "inteligencia": 85,
+    "resistencia": 75
+   }
+  },
+  {
+   "id": "sasuke-uchiha",
+   "codigo": "1C",
+   "grupo": "C",
+   "nome": "Sasuke Uchiha",
+   "titulo": "Naruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Último Uchiha em busca de poder.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥"
+   },
+   "valores": {
+    "forca": 80,
+    "velocidade": 90,
+    "poder": 93,
+    "inteligencia": 86,
+    "resistencia": 82
+   }
+  },
+  {
+   "id": "itachi-uchiha",
+   "codigo": "2C",
+   "grupo": "C",
+   "nome": "Itachi Uchiha",
+   "titulo": "Naruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Gênio do Sharingan que carregou tudo sozinho.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥"
+   },
+   "valores": {
+    "forca": 70,
+    "velocidade": 85,
+    "poder": 94,
+    "inteligencia": 95,
+    "resistencia": 65
+   }
+  },
+  {
+   "id": "roronoa-zoro",
+   "codigo": "3C",
+   "grupo": "C",
+   "nome": "Roronoa Zoro",
+   "titulo": "One Piece",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Espadachim de três espadas que sempre se perde.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️"
+   },
+   "valores": {
+    "forca": 90,
+    "velocidade": 80,
+    "poder": 82,
+    "inteligencia": 50,
+    "resistencia": 93
+   }
+  },
+  {
+   "id": "tanjiro-kamado",
+   "codigo": "4C",
+   "grupo": "C",
+   "nome": "Tanjiro Kamado",
+   "titulo": "Demon Slayer",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Caçador de onis de coração gentil.",
+   "visual": {
+    "cor1": "#0f766e",
+    "cor2": "#be123c",
+    "emblema": "🌸"
+   },
+   "valores": {
+    "forca": 75,
+    "velocidade": 82,
+    "poder": 80,
+    "inteligencia": 70,
+    "resistencia": 85
+   }
+  },
+  {
+   "id": "edward-elric",
+   "codigo": "5C",
+   "grupo": "C",
+   "nome": "Edward Elric",
+   "titulo": "Fullmetal Alchemist",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "O Alquimista de Aço.",
+   "visual": {
+    "cor1": "#991b1b",
+    "cor2": "#ca8a04",
+    "emblema": "⚗️"
+   },
+   "valores": {
+    "forca": 72,
+    "velocidade": 75,
+    "poder": 85,
+    "inteligencia": 88,
+    "resistencia": 74
+   }
+  },
+  {
+   "id": "light-yagami",
+   "codigo": "1D",
+   "grupo": "D",
+   "nome": "Light Yagami",
+   "titulo": "Death Note",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Estudante que decidiu julgar o mundo.",
+   "visual": {
+    "cor1": "#0a0a0a",
+    "cor2": "#7f1d1d",
+    "emblema": "📓"
+   },
+   "valores": {
+    "forca": 20,
+    "velocidade": 30,
+    "poder": 90,
+    "inteligencia": 99,
+    "resistencia": 25
+   }
+  },
+  {
+   "id": "l",
+   "codigo": "2D",
+   "grupo": "D",
+   "nome": "L",
+   "titulo": "Death Note",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "O maior detetive do mundo.",
+   "visual": {
+    "cor1": "#0a0a0a",
+    "cor2": "#7f1d1d",
+    "emblema": "📓"
+   },
+   "valores": {
+    "forca": 22,
+    "velocidade": 35,
+    "poder": 40,
+    "inteligencia": 99,
+    "resistencia": 30
+   }
+  },
+  {
+   "id": "killua-zoldyck",
+   "codigo": "3D",
+   "grupo": "D",
+   "nome": "Killua Zoldyck",
+   "titulo": "Hunter x Hunter",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Herdeiro de uma família de assassinos.",
+   "visual": {
+    "cor1": "#15803d",
+    "cor2": "#0ea5e9",
+    "emblema": "🎣"
+   },
+   "valores": {
+    "forca": 70,
+    "velocidade": 95,
+    "poder": 80,
+    "inteligencia": 85,
+    "resistencia": 70
+   }
+  },
+  {
+   "id": "gon-freecss",
+   "codigo": "4D",
+   "grupo": "D",
+   "nome": "Gon Freecss",
+   "titulo": "Hunter x Hunter",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Garoto que quer achar o pai Hunter.",
+   "visual": {
+    "cor1": "#15803d",
+    "cor2": "#0ea5e9",
+    "emblema": "🎣"
+   },
+   "valores": {
+    "forca": 75,
+    "velocidade": 85,
+    "poder": 82,
+    "inteligencia": 50,
+    "resistencia": 80
+   }
+  },
+  {
+   "id": "izuku-midoriya",
+   "codigo": "5D",
+   "grupo": "D",
+   "nome": "Izuku Midoriya",
+   "titulo": "My Hero Academia",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Herdeiro do One For All.",
+   "visual": {
+    "cor1": "#16a34a",
+    "cor2": "#dc2626",
+    "emblema": "💥"
+   },
+   "valores": {
+    "forca": 80,
+    "velocidade": 85,
+    "poder": 86,
+    "inteligencia": 80,
+    "resistencia": 75
+   }
+  },
+  {
+   "id": "mikasa-ackerman",
+   "codigo": "1E",
+   "grupo": "E",
+   "nome": "Mikasa Ackerman",
+   "titulo": "Attack on Titan",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Soldado de elite que protege a família.",
+   "visual": {
+    "cor1": "#3f6212",
+    "cor2": "#78350f",
+    "emblema": "🧱"
+   },
+   "valores": {
+    "forca": 80,
+    "velocidade": 90,
+    "poder": 40,
+    "inteligencia": 75,
+    "resistencia": 80
+   }
+  },
+  {
+   "id": "eren-yeager",
+   "codigo": "2E",
+   "grupo": "E",
+   "nome": "Eren Yeager",
+   "titulo": "Attack on Titan",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Jurou acabar com todos os titãs.",
+   "visual": {
+    "cor1": "#3f6212",
+    "cor2": "#78350f",
+    "emblema": "🧱"
+   },
+   "valores": {
+    "forca": 85,
+    "velocidade": 70,
+    "poder": 88,
+    "inteligencia": 65,
+    "resistencia": 82
+   }
+  },
+  {
+   "id": "kakashi-hatake",
+   "codigo": "3E",
+   "grupo": "E",
+   "nome": "Kakashi Hatake",
+   "titulo": "Naruto",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "O Ninja Copiador.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥"
+   },
+   "valores": {
+    "forca": 70,
+    "velocidade": 85,
+    "poder": 85,
+    "inteligencia": 92,
+    "resistencia": 70
+   }
+  },
+  {
+   "id": "sanji",
+   "codigo": "4E",
+   "grupo": "E",
+   "nome": "Sanji",
+   "titulo": "One Piece",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Cozinheiro que só luta com as pernas.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️"
+   },
+   "valores": {
+    "forca": 85,
+    "velocidade": 88,
+    "poder": 78,
+    "inteligencia": 70,
+    "resistencia": 85
+   }
+  },
+  {
+   "id": "nezuko-kamado",
+   "codigo": "5E",
+   "grupo": "E",
+   "nome": "Nezuko Kamado",
+   "titulo": "Demon Slayer",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Oni que protege os humanos.",
+   "visual": {
+    "cor1": "#0f766e",
+    "cor2": "#be123c",
+    "emblema": "🌸"
+   },
+   "valores": {
+    "forca": 78,
+    "velocidade": 80,
+    "poder": 76,
+    "inteligencia": 40,
+    "resistencia": 90
+   }
+  },
+  {
+   "id": "spike-spiegel",
+   "codigo": "1F",
+   "grupo": "F",
+   "nome": "Spike Spiegel",
+   "titulo": "Cowboy Bebop",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Caçador de recompensas despreocupado.",
+   "visual": {
+    "cor1": "#1e40af",
+    "cor2": "#f59e0b",
+    "emblema": "🚀"
+   },
+   "valores": {
+    "forca": 65,
+    "velocidade": 78,
+    "poder": 40,
+    "inteligencia": 75,
+    "resistencia": 62
+   }
+  },
+  {
+   "id": "inuyasha",
+   "codigo": "2F",
+   "grupo": "F",
+   "nome": "Inuyasha",
+   "titulo": "Inuyasha",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Meio-youkai com a espada Tessaiga.",
+   "visual": {
+    "cor1": "#b91c1c",
+    "cor2": "#e5e7eb",
+    "emblema": "🗡️"
+   },
+   "valores": {
+    "forca": 80,
+    "velocidade": 80,
+    "poder": 75,
+    "inteligencia": 45,
+    "resistencia": 82
+   }
+  },
+  {
+   "id": "kuririn",
+   "codigo": "3F",
+   "grupo": "F",
+   "nome": "Kuririn",
+   "titulo": "Dragon Ball",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "O amigo mais fiel de Goku.",
+   "visual": {
+    "cor1": "#f97316",
+    "cor2": "#facc15",
+    "emblema": "🐉"
+   },
+   "valores": {
+    "forca": 60,
+    "velocidade": 70,
+    "poder": 72,
+    "inteligencia": 60,
+    "resistencia": 65
+   }
+  },
+  {
+   "id": "rock-lee",
+   "codigo": "4F",
+   "grupo": "F",
+   "nome": "Rock Lee",
+   "titulo": "Naruto",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Ninja que vence só com taijutsu.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥"
+   },
+   "valores": {
+    "forca": 75,
+    "velocidade": 88,
+    "poder": 30,
+    "inteligencia": 50,
+    "resistencia": 78
+   }
+  },
+  {
+   "id": "usopp",
+   "codigo": "5F",
+   "grupo": "F",
+   "nome": "Usopp",
+   "titulo": "One Piece",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Atirador e contador de histórias.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️"
+   },
+   "valores": {
+    "forca": 30,
+    "velocidade": 50,
+    "poder": 55,
+    "inteligencia": 72,
+    "resistencia": 40
+   }
+  },
+  {
+   "id": "zenitsu-agatsuma",
+   "codigo": "1G",
+   "grupo": "G",
+   "nome": "Zenitsu Agatsuma",
+   "titulo": "Demon Slayer",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Medroso acordado, relâmpago dormindo.",
+   "visual": {
+    "cor1": "#0f766e",
+    "cor2": "#be123c",
+    "emblema": "🌸"
+   },
+   "valores": {
+    "forca": 55,
+    "velocidade": 96,
+    "poder": 78,
+    "inteligencia": 40,
+    "resistencia": 45
+   }
+  },
+  {
+   "id": "inosuke-hashibira",
+   "codigo": "2G",
+   "grupo": "G",
+   "nome": "Inosuke Hashibira",
+   "titulo": "Demon Slayer",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Criado por javalis, luta com duas lâminas.",
+   "visual": {
+    "cor1": "#0f766e",
+    "cor2": "#be123c",
+    "emblema": "🌸"
+   },
+   "valores": {
+    "forca": 72,
+    "velocidade": 82,
+    "poder": 60,
+    "inteligencia": 30,
+    "resistencia": 75
+   }
+  },
+  {
+   "id": "ash-ketchum",
+   "codigo": "3G",
+   "grupo": "G",
+   "nome": "Ash Ketchum",
+   "titulo": "Pokémon",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Treinador que quer ser o melhor de todos.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#2563eb",
+    "emblema": "⚡"
+   },
+   "valores": {
+    "forca": 25,
+    "velocidade": 45,
+    "poder": 70,
+    "inteligencia": 55,
+    "resistencia": 50
+   }
+  },
+  {
+   "id": "usagi-tsukino",
+   "codigo": "4G",
+   "grupo": "G",
+   "nome": "Usagi Tsukino",
+   "titulo": "Sailor Moon",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Guerreira da lua que luta pelo amor e pela justiça.",
+   "visual": {
+    "cor1": "#db2777",
+    "cor2": "#fde047",
+    "emblema": "🌙"
+   },
+   "valores": {
+    "forca": 35,
+    "velocidade": 50,
+    "poder": 85,
+    "inteligencia": 45,
+    "resistencia": 50
+   }
+  },
+  {
+   "id": "shinji-ikari",
+   "codigo": "5G",
+   "grupo": "G",
+   "nome": "Shinji Ikari",
+   "titulo": "Evangelion",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Piloto relutante da Unidade 01.",
+   "visual": {
+    "cor1": "#6d28d9",
+    "cor2": "#22c55e",
+    "emblema": "🤖"
+   },
+   "valores": {
+    "forca": 20,
+    "velocidade": 30,
+    "poder": 88,
+    "inteligencia": 60,
+    "resistencia": 30
+   }
+  },
+  {
+   "id": "saitama",
+   "codigo": "1H",
+   "grupo": "H",
+   "nome": "Saitama",
+   "titulo": "One Punch Man",
+   "raridade": "lendaria",
+   "mestra": true,
+   "descricao": "Herói por hobby que vence com um soco.",
+   "visual": {
+    "cor1": "#facc15",
+    "cor2": "#dc2626",
+    "emblema": "👊"
+   },
+   "valores": {
+    "forca": 99,
+    "velocidade": 99,
+    "poder": 50,
+    "inteligencia": 30,
+    "resistencia": 99
+   }
+  },
+  {
+   "id": "bulma",
+   "codigo": "2H",
+   "grupo": "H",
+   "nome": "Bulma",
+   "titulo": "Dragon Ball",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Gênio inventora da Corporação Cápsula.",
+   "visual": {
+    "cor1": "#f97316",
+    "cor2": "#facc15",
+    "emblema": "🐉"
+   },
+   "valores": {
+    "forca": 15,
+    "velocidade": 30,
+    "poder": 40,
+    "inteligencia": 95,
+    "resistencia": 25
+   }
+  },
+  {
+   "id": "kirito",
+   "codigo": "3H",
+   "grupo": "H",
+   "nome": "Kirito",
+   "titulo": "Sword Art Online",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Espadachim negro preso no jogo.",
+   "visual": {
+    "cor1": "#0f172a",
+    "cor2": "#38bdf8",
+    "emblema": "🎮"
+   },
+   "valores": {
+    "forca": 65,
+    "velocidade": 80,
+    "poder": 60,
+    "inteligencia": 70,
+    "resistencia": 60
+   }
+  },
+  {
+   "id": "natsu-dragneel",
+   "codigo": "4H",
+   "grupo": "H",
+   "nome": "Natsu Dragneel",
+   "titulo": "Fairy Tail",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Mago caçador de dragões de fogo.",
+   "visual": {
+    "cor1": "#be123c",
+    "cor2": "#f97316",
+    "emblema": "🔥"
+   },
+   "valores": {
+    "forca": 78,
+    "velocidade": 75,
+    "poder": 82,
+    "inteligencia": 35,
+    "resistencia": 78
+   }
+  },
+  {
+   "id": "yugi-muto",
+   "codigo": "5H",
+   "grupo": "H",
+   "nome": "Yugi Muto",
+   "titulo": "Yu-Gi-Oh!",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Rei dos Jogos com o Enigma do Milênio.",
+   "visual": {
+    "cor1": "#6d28d9",
+    "cor2": "#eab308",
+    "emblema": "🃏"
+   },
+   "valores": {
+    "forca": 10,
+    "velocidade": 25,
+    "poder": 75,
+    "inteligencia": 82,
+    "resistencia": 30
+   }
+  }
+ ],
+ "pacotes": [
+  {
+   "id": "basico",
+   "nome": "Pacote Básico",
+   "descricao": "4 cartas. Bom para completar a coleção.",
+   "preco": 100,
+   "qtd_cartas": 4,
+   "chances": {
+    "comum": 62,
+    "incomum": 26,
+    "rara": 9,
+    "epica": 2.5,
+    "lendaria": 0.5
+   },
+   "garantia": null
+  },
+  {
+   "id": "avancado",
+   "nome": "Pacote Avançado",
+   "descricao": "5 cartas com pelo menos 1 rara.",
+   "preco": 300,
+   "qtd_cartas": 5,
+   "chances": {
+    "comum": 35,
+    "incomum": 35,
+    "rara": 20,
+    "epica": 8,
+    "lendaria": 2
+   },
+   "garantia": "rara"
+  },
+  {
+   "id": "supremo",
+   "nome": "Pacote Supremo",
+   "descricao": "5 cartas com pelo menos 1 épica.",
+   "preco": 1000,
+   "qtd_cartas": 5,
+   "chances": {
+    "incomum": 30,
+    "rara": 40,
+    "epica": 22,
+    "lendaria": 8
+   },
+   "garantia": "epica"
+  }
+ ]
+}

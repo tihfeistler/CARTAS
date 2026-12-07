@@ -1,0 +1,58 @@
+# Duelo de Cartas
+
+Jogo de cartas para navegador: cada jogador vira a carta de cima do seu monte, quem tem a vez escolhe um atributo e o maior valor leva as duas cartas. Junto vem a coleção: pacotes, raridades, repetidas e montagem de deck. Tema atual: **personagens de anime** (só nomes; arte gerada pelo próprio jogo, sem imagens oficiais).
+
+- Contra o computador (fácil, normal, difícil), valendo moedas
+- Online contra outro jogador (fila por pontos, ranking)
+- Sala com código para jogar com um amigo (sem prêmio)
+- Coleção com 40 cartas em 8 grupos (1A a 5H) e 5 raridades, loja com 3 pacotes
+
+Stack: PHP 8 + MySQL/MariaDB, HTML/CSS/JS puro (sem etapa de build).
+
+## Rodar no XAMPP
+
+1. Copie (ou clone) esta pasta para `C:\xampp\htdocs\cartas`.
+2. No painel do XAMPP, ligue **Apache** e **MySQL**.
+3. Abra `http://localhost/cartas/instalar.php` uma vez. Ele cria o banco `cartas`, as tabelas e carrega as cartas.
+4. Abra `http://localhost/cartas/` e crie uma conta. Você ganha 500 moedas e 15 cartas.
+
+Para testar o online sozinho, abra uma janela normal e uma anônima com contas diferentes.
+
+Se o seu MySQL tiver senha ou outro usuário, crie `config.local.php`:
+
+```php
+<?php
+return ['db_usuario' => 'root', 'db_senha' => 'minhasenha'];
+```
+
+Qualquer chave de `config.php` pode ser trocada ali (prêmios, tamanho do deck, tempo por jogada...).
+
+## Mudar as cartas
+
+As cartas, atributos e pacotes ficam em `data/cartas.json`. Depois de editar, abra `instalar.php` de novo: ele atualiza o catálogo sem apagar contas nem coleções.
+
+## Testes
+
+```
+php tests/regras_test.php                       # regras da partida
+php -S 127.0.0.1:8099                           # em outro terminal, na pasta do jogo
+php tests/api_test.php http://127.0.0.1:8099    # API de ponta a ponta (cria contas de teste)
+```
+
+Para o teste da API ir rápido, use `'pausa_ia' => 0` no `config.local.php`.
+
+## Estrutura
+
+```
+index.html, public/      telas (js/app.js), desenho das cartas (js/cartas.js), estilo
+api/                     conta, colecao, loja, partida, online
+lib/regras.php           regras puras da partida (comparação, Mestra, empate, fim)
+lib/ia.php               computador
+lib/partida.php          partidas no banco, tempo esgotado, prêmios
+lib/cartas.php           catálogo, coleção, deck, sorteio de pacotes
+sql/schema.sql           tabelas
+data/cartas.json         tema, atributos, cartas e pacotes
+docs/PLANO.md            plano do jogo e próximos passos
+```
+
+Os nomes dos personagens pertencem aos seus autores e estúdios. Os atributos foram inventados para o jogo.

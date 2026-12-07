@@ -1,0 +1,9 @@
+{
+  "name": "Duelo de Cartas",
+  "short_name": "Duelo",
+  "start_url": "../index.html",
+  "display": "standalone",
+  "background_color": "#12091f",
+  "theme_color": "#12091f",
+  "lang": "pt-BR"
+}

@@ -1,0 +1,208 @@
+<?php
+// Partidas guardadas no banco: carregar, avançar (IA e tempo esgotado), salvar e premiar.
+declare(strict_types=1);
+
+require_once __DIR__ . '/cartas.php';
+require_once __DIR__ . '/regras.php';
+require_once __DIR__ . '/ia.php';
+
+const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
+
+function partida_lado(array $p, int $uid): int
+{
+    if ((int)$p['j1'] === $uid) {
+        return 1;
+    }
+    if ($p['j2'] !== null && (int)$p['j2'] === $uid) {
+        return 2;
+    }
+    falhar('Esta partida não é sua.', 403);
+}
+
+function partida_carregar(int $id, bool $travar = false): array
+{
+    $st = db()->prepare('SELECT * FROM partidas WHERE id = ?' . ($travar ? ' FOR UPDATE' : ''));
+    $st->execute([$id]);
+    $p = $st->fetch();
+    if (!$p) {
+        falhar('Partida não encontrada.', 404);
+    }
+    $p['estado'] = $p['estado'] ? json_decode($p['estado'], true) : null;
+    return $p;
+}
+
+function partida_salvar(array $p): void
+{
+    $fim = $p['estado']['fim'] ?? null;
+    db()->prepare('UPDATE partidas SET estado = ?, status = ?, vencedor = ?, versao = versao + 1 WHERE id = ?')
+        ->execute([
+            json_encode($p['estado'], JSON_UNESCAPED_UNICODE),
+            $fim ? 'fim' : $p['status'],
+            $fim ? $fim['vencedor'] : null,
+            $p['id'],
+        ]);
+}
+
+/** Cria e começa uma partida com os decks dos dois lados. */
+function partida_criar(string $modo, int $j1, ?int $j2, array $deck1, array $deck2, ?string $nivel = null): int
+{
+    db()->prepare('INSERT INTO partidas (modo, nivel_ia, j1, j2, status, estado) VALUES (?, ?, ?, ?, ?, ?)')
+        ->execute([$modo, $nivel, $j1, $j2, 'andamento', json_encode(partida_estado_inicial($modo, $deck1, $deck2))]);
+    return (int)db()->lastInsertId();
+}
+
+function partida_estado_inicial(string $modo, array $deck1, array $deck2): array
+{
+    $seg = $modo === 'ia' ? 0 : (int)config('seg_por_jogada');
+    $e = regras_nova($deck1, $deck2, (int)config('max_rodadas'), time(), $seg);
+    $e['lance_em'] = time();
+    $e['faltas'] = ['1' => 0, '2' => 0];
+    return $e;
+}
+
+/** Faz a jogada de um lado e marca a hora do lance. */
+function partida_jogar(array &$p, int $lado, string $atrib, bool $porTempo = false): void
+{
+    $e = regras_jogar($p['estado'], $lado, $atrib, catalogo(), atributos(), time());
+    $e['lance_em'] = time();
+    $e['faltas'] = $p['estado']['faltas'] ?? ['1' => 0, '2' => 0];
+    $e['faltas'][(string)$lado] = $porTempo ? $e['faltas'][(string)$lado] + 1 : 0;
+    if ($porTempo && $e['faltas'][(string)$lado] >= FALTAS_PARA_PERDER && !$e['fim']) {
+        $e['fim'] = ['vencedor' => 3 - $lado, 'motivo' => 'abandono'];
+        $e['prazo'] = 0;
+    }
+    $p['estado'] = $e;
+}
+
+/**
+ * Avança o que não depende de quem está olhando: a IA joga quando é a vez dela
+ * e, no online, o tempo esgotado escolhe um atributo pelo jogador ausente.
+ * Devolve true se mudou algo.
+ */
+function partida_avancar(array &$p): bool
+{
+    $e = $p['estado'];
+    if (!$e || $e['fim'] || $p['status'] !== 'andamento') {
+        return false;
+    }
+    if ($p['modo'] === 'ia' && $e['vez'] === 2) {
+        if (time() - (int)$e['lance_em'] < (int)config('pausa_ia')) {
+            return false;
+        }
+        $carta = catalogo()[$e['montes']['2'][0]];
+        partida_jogar($p, 2, ia_escolher($carta, atributos(), $p['nivel_ia'] ?? 'normal', 'percentil'));
+        return true;
+    }
+    if ($p['modo'] !== 'ia' && $e['prazo'] > 0 && time() > $e['prazo']) {
+        $lado = $e['vez'];
+        $carta = catalogo()[$e['montes'][(string)$lado][0]];
+        partida_jogar($p, $lado, ia_escolher($carta, atributos(), 'facil', 'percentil'), true);
+        return true;
+    }
+    return false;
+}
+
+/** Paga moedas e conta vitórias/derrotas uma única vez, quando a partida termina. */
+function partida_premiar(array &$p): void
+{
+    $fim = $p['estado']['fim'] ?? null;
+    if (!$fim || (int)$p['recompensa_paga'] === 1) {
+        return;
+    }
+    $chave = $p['modo'] === 'ia' ? 'ia_' . ($p['nivel_ia'] ?? 'normal') : $p['modo'];
+    [$premioV, $premioD] = config('recompensas')[$chave] ?? [0, 0];
+    $lados = [1 => (int)$p['j1']];
+    if ($p['j2'] !== null) {
+        $lados[2] = (int)$p['j2'];
+    }
+    $p['estado']['premios'] = [];
+    foreach ($lados as $lado => $uid) {
+        $v = $fim['vencedor'];
+        $res = $v === 0 ? 'empates' : ($v === $lado ? 'vitorias' : 'derrotas');
+        $moedas = $res === 'vitorias' ? $premioV : ($res === 'derrotas' ? $premioD : intdiv($premioV + $premioD, 2));
+        if ($fim['motivo'] === 'abandono' && $res === 'derrotas') {
+            $moedas = 0;
+        }
+        $pontos = 0;
+        if ($p['modo'] === 'online') {
+            $pontos = $res === 'vitorias' ? 25 : ($res === 'derrotas' ? -20 : 0);
+        }
+        db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?) WHERE id = ?")
+            ->execute([$moedas, $pontos, $uid]);
+        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos];
+    }
+    db()->prepare('UPDATE partidas SET recompensa_paga = 1 WHERE id = ?')->execute([$p['id']]);
+    $p['recompensa_paga'] = 1;
+}
+
+/** Resposta da partida do ponto de vista de um jogador. */
+function partida_visao(array $p, int $uid): array
+{
+    $lado = partida_lado($p, $uid);
+    $base = [
+        'id' => (int)$p['id'],
+        'modo' => $p['modo'],
+        'nivel_ia' => $p['nivel_ia'],
+        'status' => $p['status'],
+        'versao' => (int)$p['versao'],
+        'codigo_sala' => $p['codigo_sala'],
+        'agora' => time(),
+    ];
+    $oponente = $lado === 1 ? $p['j2'] : $p['j1'];
+    if ($oponente === null) {
+        $niveis = ['facil' => 'fácil', 'normal' => 'normal', 'dificil' => 'difícil'];
+        $base['oponente'] = $p['modo'] === 'ia' ? ['nome' => 'Computador (' . ($niveis[$p['nivel_ia']] ?? 'normal') . ')'] : null;
+    } else {
+        $o = usuario((int)$oponente);
+        $base['oponente'] = ['nome' => $o['nome'], 'pontos' => $o['pontos']];
+    }
+    if (!$p['estado'] || !isset($p['estado']['montes'])) {
+        return $base;
+    }
+    $v = regras_visao($p['estado'], $lado, catalogo());
+    if ($v['fim'] && isset($p['estado']['premios'][(string)$lado])) {
+        $v['fim']['premio'] = $p['estado']['premios'][(string)$lado];
+    }
+    return $base + ['jogo' => $v];
+}
+
+/** Abre a partida travada, avança o que for preciso, salva e devolve. */
+function partida_atualizar(int $id, int $uid, ?callable $mudar = null): array
+{
+    return transacao(function () use ($id, $uid, $mudar) {
+        $p = partida_carregar($id, true);
+        $lado = partida_lado($p, $uid);
+        $mudou = partida_avancar($p);
+        if ($mudar) {
+            $mudar($p, $lado);
+            $mudou = true;
+        }
+        if ($mudou) {
+            partida_premiar($p);
+            partida_salvar($p);
+            $p['versao'] = (int)$p['versao'] + 1;
+            if ($p['estado']['fim']) {
+                $p['status'] = 'fim';
+            }
+        }
+        return partida_visao($p, $uid);
+    });
+}
+
+function partida_em_andamento(int $uid): ?int
+{
+    $st = db()->prepare("SELECT id FROM partidas WHERE status IN ('andamento','aguardando') AND (j1 = ? OR j2 = ?) ORDER BY id DESC LIMIT 1");
+    $st->execute([$uid, $uid]);
+    $id = $st->fetchColumn();
+    return $id ? (int)$id : null;
+}
+
+function deck_para_jogar(int $uid): array
+{
+    $d = deck($uid);
+    $erro = validar_deck($d, colecao($uid));
+    if ($erro) {
+        falhar('Seu deck não está pronto: ' . $erro);
+    }
+    return $d;
+}
