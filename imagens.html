@@ -17,13 +17,15 @@
 <body>
 <main id="tela">
   <h2>Imagens dos personagens</h2>
-  <p class="sub">Busca a imagem de cada personagem no AniList (API pública) e guarda só o endereço em <code>img/imagens.json</code>, neste computador.
+  <p class="sub">Busca a imagem de cada carta na wiki do anime (fandom), com o nome da versão (ex.: Goku Super Saiyajin 2),
+  e usa o AniList como reserva. Guarda só o endereço em <code>img/imagens.json</code>, neste computador.
   Clique numa opção para trocar, ou cole outro endereço https. Para usar um arquivo seu, ponha em <code>img/cartas/&lt;id&gt;.png</code> (tem prioridade).
   As imagens pertencem aos seus donos: use só para jogar entre amigos.</p>
   <div class="barra-topo">
-    <button id="buscar" class="principal">Buscar imagens das cartas sem imagem</button>
+    <button id="buscar" class="principal">Buscar imagens das cartas sem imagem (as do filtro)</button>
     <button id="buscar-todas">Buscar de novo todas</button>
     <button id="salvar">Salvar</button>
+    <input id="filtro" type="search" placeholder="Filtrar (nome, versão, anime)" style="width:220px;margin:0">
     <span id="progresso" class="status"></span>
     <a href="./" style="margin-left:auto;color:var(--destaque2)">Voltar ao jogo</a>
   </div>
@@ -39,10 +41,21 @@ async function api(acao, dados) {
   if (!j.ok) throw new Error(j.erro);
   return j;
 }
+function visivel(c) {
+  const f = norm(document.getElementById('filtro').value.trim());
+  return !f || norm(`${c.nome} ${c.versao || ''} ${c.titulo}`).includes(f);
+}
 function desenhar() {
-  document.getElementById('lista').innerHTML = cartas.map((c) => `
+  document.getElementById('lista').innerHTML = cartas.filter(visivel).map(linhaHTML).join('');
+}
+function desenharLinha(c) {
+  const el = document.querySelector(`.linha-img[data-id="${CSS.escape(c.id)}"]`);
+  if (el) el.outerHTML = linhaHTML(c);
+}
+function linhaHTML(c) {
+  return `
     <div class="linha-img" data-id="${esc(c.id)}">
-      <div><b>${esc(c.nome)}</b><br><span class="status">${esc(c.titulo)} · id: ${esc(c.id)}</span>
+      <div><b>${esc(c.nome)}</b>${c.versao ? ` <span class="status">${esc(c.versao)}</span>` : ''}<br><span class="status">${esc(c.titulo)} · id: ${esc(c.id)}</span>
         ${c.imagem && c.imagem.startsWith('img/') ? '<br><span class="status">usando arquivo local</span>' : ''}</div>
       <div class="opcoes">
         ${(c.opcoes || []).map((u) => `<img src="${esc(u)}" class="${escolha[c.id] === u ? 'sel' : ''}" data-url="${esc(u)}" referrerpolicy="no-referrer">`).join('')}
@@ -50,71 +63,113 @@ function desenhar() {
         <input placeholder="ou cole um endereço https://..." value="${esc(escolha[c.id] || '')}">
         <span class="status">${esc(c.status || '')}</span>
       </div>
-    </div>`).join('');
+    </div>`;
 }
 document.addEventListener('click', (e) => {
   const img = e.target.closest('img[data-url]');
   if (!img) return;
   const id = img.closest('[data-id]').dataset.id;
   escolha[id] = img.dataset.url;
-  desenhar();
+  desenharLinha(cartas.find((c) => c.id === id));
 });
 document.addEventListener('change', (e) => {
   if (e.target.tagName !== 'INPUT') return;
   escolha[e.target.closest('[data-id]').dataset.id] = e.target.value.trim();
 });
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
-// Palavras do nome do anime, para escolher o personagem certo entre os resultados.
-const CHAVE = {
-  'Dragon Ball': ['dragon ball'], 'Jujutsu Kaisen': ['jujutsu'], 'Naruto': ['naruto'], 'One Piece': ['one piece'], 'Bleach': ['bleach'],
-  'My Hero Academia': ['hero academia', 'boku no hero'], 'Attack on Titan': ['attack on titan', 'shingeki'], 'Demon Slayer': ['demon slayer', 'kimetsu'],
-  'Fullmetal Alchemist': ['fullmetal', 'hagane'], 'Death Note': ['death note'], 'Hunter x Hunter': ['hunter'], 'Cowboy Bebop': ['bebop'],
-  'Inuyasha': ['inuyasha'], 'One Punch Man': ['one punch', 'one-punch'], 'Sword Art Online': ['sword art'], 'Fairy Tail': ['fairy tail'],
-  'Yu-Gi-Oh!': ['yu-gi-oh', 'yuu', 'yu☆gi☆oh'], 'Pokémon': ['pok'], 'Sailor Moon': ['sailor moon', 'bishoujo senshi'], 'Evangelion': ['evangelion'],
-};
+let animes = {};
+const norm = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// 1) Wiki do anime (fandom): procura arquivos de imagem com o nome + versão (ex.: "Goku Super Saiyan 2").
+//    Pega imagens em pé (rosto ou corpo inteiro); paisagens largas ficam por último.
+async function fandom(wiki, termo) {
+  const u = `https://${wiki}.fandom.com/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12`
+    + `&gsrsearch=${encodeURIComponent(termo)}&prop=imageinfo&iiprop=url|size|mime`;
+  const r = await fetch(u);
+  if (!r.ok) return [];
+  const j = await r.json();
+  const pags = Object.values(j.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+  const ruins = /(logo|icon|symbol|kanji|signature|assinatura|flag|map|mapa|chart|volume|cover|capa|sprite|button|banner|\.gif)/i;
+  const lista = [];
+  pags.forEach((p, k) => {
+    const ii = p.imageinfo?.[0];
+    if (!ii || !/image\/(png|jpe?g|webp)/.test(ii.mime) || ii.width < 140 || ii.height < 180 || ruins.test(p.title)) return;
+    const pe = ii.height / ii.width;
+    const url = ii.url.replace(/\/revision\/latest(\?|$)/, '/revision/latest/scale-to-width-down/500$1');
+    lista.push({ url, nota: k + (pe < 0.8 ? 8 : 0) + (pe > 3 ? 4 : 0) });
+  });
+  return lista.sort((a, b) => a.nota - b.nota).map((x) => x.url);
+}
+
+// 2) Reserva: AniList (rosto do personagem; não sabe de versões).
 const CONSULTA = `query($s:String){Page(perPage:8){characters(search:$s, sort:[SEARCH_MATCH, FAVOURITES_DESC]){name{full} image{large} media(perPage:6){nodes{title{romaji english}}}}}}`;
-async function anilist(s) {
+async function anilist(s, tentativa = 0) {
   const r = await fetch('https://graphql.anilist.co', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ query: CONSULTA, variables: { s } }) });
-  if (r.status === 429) { await pausa(5000); return anilist(s); }
+  if (r.status === 429 && tentativa < 3) { await pausa(5000); return anilist(s, tentativa + 1); }
   return (await r.json()).data.Page.characters;
 }
+async function porAnilist(c) {
+  const chave = (animes[c.titulo]?.chave || [norm(c.titulo)]).map(norm);
+  const doAnime = (x) => x.media.nodes.some((m) => chave.some((k) => norm(`${m.title.romaji} ${m.title.english}`).includes(k)));
+  const termos = [c.nome, c.nome.split(' ').reverse().join(' '), c.nome.split(' ')[0]].filter((v, k, a) => v && a.indexOf(v) === k);
+  for (const t of termos) {
+    const r = (await anilist(t)).filter(doAnime);
+    await pausa(800); // cerca de 1 pedido por segundo
+    const urls = r.map((x) => x.image?.large).filter((u) => u && !u.includes('default'));
+    if (urls.length) return urls;
+  }
+  return [];
+}
+
+async function buscarCarta(c) {
+  const wiki = c.wiki || animes[c.titulo]?.wiki;
+  let opcoes = [];
+  if (wiki) {
+    const termos = [c.busca, c.versao ? `${c.nome} ${c.versao}` : null, c.versao ? null : c.nome].filter((v, k, a) => v && a.indexOf(v) === k);
+    for (const t of termos) {
+      try { opcoes = await fandom(wiki, t); } catch (e) { opcoes = []; }
+      await pausa(250);
+      if (opcoes.length) break;
+    }
+  }
+  if (opcoes.length < 2) {
+    try { opcoes = opcoes.concat(await porAnilist(c)); } catch (e) { /* sem reserva */ }
+  }
+  return [...new Set(opcoes)].slice(0, 8);
+}
+
 async function buscar(todas) {
-  const alvo = cartas.filter((c) => todas || !escolha[c.id]);
+  const alvo = cartas.filter((c) => (todas || !escolha[c.id]) && visivel(c));
   for (let i = 0; i < alvo.length; i++) {
     const c = alvo[i];
-    document.getElementById('progresso').textContent = `Buscando ${i + 1} de ${alvo.length}: ${c.nome}`;
+    document.getElementById('progresso').textContent = `Buscando ${i + 1} de ${alvo.length}: ${c.nome}${c.versao ? ' (' + c.versao + ')' : ''}`;
     try {
-      const termos = [c.busca, c.nome, c.nome.split(' ').reverse().join(' '), c.nome.split(' ')[0]].filter((v, k, a) => v && a.indexOf(v) === k);
-      const chave = CHAVE[c.titulo] || [];
-      const doAnime = (x) => x.media.nodes.some((m) => chave.some((k) => `${m.title.romaji || ''} ${m.title.english || ''}`.toLowerCase().includes(k)));
-      let lista = [];
-      for (const t of termos) {
-        const r = await anilist(t);
-        await pausa(900); // a API aceita cerca de 1 pedido por segundo
-        lista = r.filter(doAnime).concat(lista);
-        if (lista.length) break;
-      }
-      c.opcoes = [...new Set(lista.map((x) => x.image && x.image.large).filter((u) => u && !u.includes('default')))];
+      c.opcoes = await buscarCarta(c);
       c.status = c.opcoes.length ? '' : 'nada encontrado: cole um endereço ou ponha um arquivo';
-      if (c.opcoes.length && (todas || !escolha[c.id])) escolha[c.id] = c.opcoes[0];
+      if (c.opcoes.length) escolha[c.id] = c.opcoes[0];
     } catch (e) {
       c.status = 'erro na busca: ' + e.message;
     }
-    desenhar();
+    desenharLinha(c);
+    if ((i + 1) % 40 === 0) await salvar(true); // guarda o progresso de tempos em tempos
   }
-  document.getElementById('progresso').textContent = 'Busca terminada. Confira e clique em Salvar.';
+  await salvar(true);
+  document.getElementById('progresso').textContent = 'Busca terminada e salva. Confira; se trocar alguma, clique em Salvar.';
+}
+async function salvar(quieto) {
+  try {
+    const j = await api('salvar', { urls: escolha });
+    if (!quieto) document.getElementById('progresso').textContent = `Salvo! ${j.salvas} cartas com imagem.`;
+  } catch (e) { document.getElementById('progresso').textContent = e.message; }
 }
 document.getElementById('buscar').onclick = () => buscar(false);
 document.getElementById('buscar-todas').onclick = () => buscar(true);
-document.getElementById('salvar').onclick = async () => {
-  try {
-    const j = await api('salvar', { urls: escolha });
-    document.getElementById('progresso').textContent = `Salvo! ${j.salvas} cartas com imagem.`;
-  } catch (e) { document.getElementById('progresso').textContent = e.message; }
-};
+document.getElementById('salvar').onclick = () => salvar(false);
+document.getElementById('filtro').oninput = () => desenhar();
 api('listar').then((j) => {
   cartas = j.cartas;
+  (j.animes || []).forEach((a) => (animes[a.nome] = a));
   cartas.forEach((c) => { if (c.url) escolha[c.id] = c.url; });
   desenhar();
 }).catch((e) => (document.getElementById('lista').textContent = e.message));

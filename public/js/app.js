@@ -234,6 +234,26 @@ function acompanharFila(j) {
 }
 
 // ---------- Coleção ----------
+// Busca por nome/versão/anime e filtro por anime (coleção e deck).
+function filtroBuscaHTML() {
+  const animes = [...new Set(S.catalogo.cartas.map((c) => c.titulo))].sort((a, b) => a.localeCompare(b));
+  return `<div class="filtros busca">
+    <input id="busca-txt" type="search" placeholder="Buscar personagem ou versão...">
+    <select id="busca-anime"><option value="">Todos os animes (${animes.length})</option>${animes.map((a) => `<option>${esc(a)}</option>`).join('')}</select>
+  </div>`;
+}
+function buscaCartas() {
+  const norm = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const txt = norm($('#busca-txt')?.value.trim());
+  const anime = $('#busca-anime')?.value || '';
+  return (c) => (!anime || c.titulo === anime) && (!txt || norm(`${c.nome} ${c.versao || ''} ${c.titulo}`).includes(txt));
+}
+function ligarBusca(desenhar) {
+  let t;
+  $('#busca-txt').oninput = () => { clearTimeout(t); t = setTimeout(desenhar, 150); };
+  $('#busca-anime').onchange = desenhar;
+}
+
 async function telaColecao() {
   const j = await api('colecao', 'minha', { _get: {} });
   const col = j.colecao;
@@ -242,10 +262,11 @@ async function telaColecao() {
   const repetidas = Object.values(col).reduce((s, n) => s + Math.max(0, n - 1), 0);
   let filtro = 'todas';
   const desenhar = () => {
-    const lista = S.catalogo.cartas.filter((c) => filtro === 'todas' || (filtro === 'tenho' ? col[c.id] : !col[c.id]) || filtro === c.raridade);
+    const busca = buscaCartas();
+    const lista = S.catalogo.cartas.filter((c) => (filtro === 'todas' || (filtro === 'tenho' ? col[c.id] : filtro === 'faltam' ? !col[c.id] : filtro === c.raridade)) && busca(c));
     $('#grade').innerHTML = lista.map((c) => col[c.id]
       ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true })
-      : `<div class="carta pequena falta r-${c.raridade}"><div class="c-codigo">${esc(c.codigo)}</div><div class="falta-txt">?</div><div class="c-rar">${RARIDADE_NOME[c.raridade]}</div></div>`).join('');
+      : `<div class="carta pequena falta r-${c.raridade}"><div class="c-codigo">${esc(c.codigo)}</div><div class="falta-txt">?</div><div class="c-rar">${RARIDADE_NOME[c.raridade]}</div><div class="falta-anime">${esc(c.visual?.emblema || '')} ${esc(c.titulo)}</div></div>`).join('') || '<p class="vazio">Nenhuma carta com esse filtro.</p>';
   };
   tela.innerHTML = `
   <section>
@@ -256,6 +277,7 @@ async function telaColecao() {
         ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
         <button id="vender" ${repetidas ? '' : 'disabled'}>Vender ${repetidas} repetida(s)</button>
       </div>
+      ${filtroBuscaHTML()}
     </div>
     <div id="grade" class="grade"></div>
   </section>`;
@@ -272,6 +294,7 @@ async function telaColecao() {
     } catch (e) { aviso(e.message); }
   };
   tela.querySelector('[data-f="todas"]').classList.add('ativa');
+  ligarBusca(desenhar);
   $('#grade').onclick = (ev) => {
     const c = ev.target.closest('.carta[data-id]');
     if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, col[c.dataset.id] > 1 ? `<p>Você tem ${col[c.dataset.id]} cópias.</p>` : '');
@@ -289,7 +312,8 @@ async function telaDeck() {
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
     $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
-    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos })).join('');
+    const busca = buscaCartas();
+    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos })).join('');
     $('#salvar-deck').disabled = deck.length !== tam;
   };
   tela.innerHTML = `
@@ -300,7 +324,7 @@ async function telaDeck() {
       <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
     </div>
     <h3>No deck</h3><div id="no-deck" class="grade"></div>
-    <h3>Fora do deck</h3><div id="fora" class="grade"></div>
+    <h3>Fora do deck</h3>${filtroBuscaHTML()}<div id="fora" class="grade"></div>
   </section>`;
   tela.onclick = (ev) => {
     const c = ev.target.closest('.carta[data-id]');
@@ -312,6 +336,7 @@ async function telaDeck() {
     else deck.push(id);
     desenhar();
   };
+  ligarBusca(desenhar);
   $('#auto').onclick = async () => { deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck; desenhar(); };
   $('#salvar-deck').onclick = async () => {
     try { await api('colecao', 'salvar_deck', { cartas: deck }); aviso('Deck salvo!', 'ok'); } catch (e) { aviso(e.message); }

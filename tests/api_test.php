@@ -43,7 +43,10 @@ curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CU
 ok(curl_getinfo($ch) && str_contains((string)curl_exec($ch), 'recusada'), 'POST sem cabeçalho X-Cartas é recusado');
 
 $cat = chamar($j['a'], 'colecao', 'catalogo', null);
-ok(count($cat['cartas']) === 40 && count($cat['atributos']) === 5, 'catálogo com 40 cartas e 5 atributos');
+ok(count($cat['cartas']) >= 500 && count($cat['atributos']) === 5, 'catálogo com 500+ cartas e 5 atributos');
+$porId = array_column($cat['cartas'], null, 'id');
+ok(($porId['eren-yeager-tita-fundador']['versao'] ?? '') === 'Titã Fundador' && $porId['eren-yeager-tita-fundador']['personagem'] === 'eren-yeager'
+    && array_sum($porId['eren-yeager-tita-fundador']['valores']) > array_sum($porId['eren-yeager']['valores']), 'versões: Eren Titã Fundador é mais forte que o Eren soldado');
 $m = chamar($j['a'], 'colecao', 'minha', null);
 ok(count($m['colecao']) === 15 && count($m['deck']) === 12, 'ganha 15 cartas e deck de 12 pronto');
 
@@ -114,7 +117,7 @@ ok((bool)$p['jogo']['fim'], 'partida contra o computador termina (' . ($p['jogo'
 ok(isset($p['jogo']['fim']['premio']['moedas']), 'recebe prêmio no fim');
 ok($usouJogada > 0 && $habOk, "usou habilidades de jogada ($usouJogada vezes) e elas aparecem na rodada");
 ok(!isset($usouAntes['espiar']) || $viuEspiada, 'Espiar mostra a carta do rival' . (isset($usouAntes['espiar']) ? '' : ' (não saiu nesta partida)'));
-ok(count(array_filter($cat['cartas'], fn($c) => $c['elemento'] && !empty($c['habilidade']['nome']) && $c['habilidade']['custo'] >= 1)) === 40, 'todas as cartas têm elemento e golpe próprio');
+ok(count(array_filter($cat['cartas'], fn($c) => $c['elemento'] && !empty($c['habilidade']['nome']) && $c['habilidade']['custo'] >= 1)) === count($cat['cartas']), 'todas as cartas têm elemento e golpe próprio');
 $u1 = chamar($j['a'], 'conta', 'eu', null)['usuario'];
 chamar($j['a'], 'partida', 'estado', null, ['id' => $id]);
 $u2 = chamar($j['a'], 'conta', 'eu', null)['usuario'];

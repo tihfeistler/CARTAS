@@ -48,13 +48,21 @@ function cartaHTML(c, o = {}) {
       ${o.nova ? '<span class="c-nova">NOVA!</span>' : ''}
       ${o.grande ? '' : `<button class="c-zoom" data-ampliar="${esc(c.id)}" title="Ver carta grande">⤢</button>`}
       <div class="c-rodape">
-        <div><div class="c-nome">${esc(c.nome)}</div><div class="c-titulo">${esc(v.emblema)} ${esc(c.titulo)}</div></div>
+        <div><div class="c-nome">${esc(c.nome)}</div>${c.versao ? `<div class="c-versao">${esc(c.versao)}</div>` : ''}<div class="c-titulo">${esc(v.emblema)} ${esc(c.titulo)}</div></div>
         ${el ? `<span class="c-elemento el-${esc(el.id)}" title="${esc(el.nome)}: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}">${esc(el.icone)}</span>` : ''}
       </div>
     </div>
     ${linhas ? `<div class="c-attrs">${linhas}</div>` : ''}
     ${hab && !o.semHab ? `<div class="c-hab${o.habUsada ? ' usada' : ''}" title="${esc(hab.descricao)}"><b>⚡${hab.custo} ${esc(hab.nome)}</b> <span>${esc(hab.descricao)}</span></div>` : ''}
   </div>`;
+}
+
+// Outras versões do mesmo personagem (ex.: Goku, Goku Super Saiyajin 2...).
+function versoesHTML(c) {
+  const todas = (typeof S !== 'undefined' && S.catalogo ? S.catalogo.cartas : []).filter((x) => x.personagem === c.personagem && x.id !== c.id)
+    .sort((a, b) => Object.values(a.valores).reduce((s, v) => s + v, 0) - Object.values(b.valores).reduce((s, v) => s + v, 0));
+  if (!todas.length) return '';
+  return `<p class="amp-versoes"><b>Outras versões:</b> ${todas.map((x) => `<button class="link" data-ampliar="${esc(x.id)}">${esc(x.versao || 'Normal')} (${esc(x.codigo)}, ${RARIDADE_NOME[x.raridade]})</button>`).join(' ')}</p>`;
 }
 
 // Carta grande na tela, com tudo explicado. Fecha com clique fora ou Esc.
@@ -68,12 +76,13 @@ function ampliarCarta(c, atributos, extra = '') {
   div.innerHTML = `<div class="amp-caixa">
     ${cartaHTML(c, { atributos, grande: true })}
     <div class="amp-info">
-      <h2>${esc(c.nome)}</h2>
+      <h2>${esc(c.nome)}${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}</h2>
       <p class="sub">${esc(c.titulo)} · carta ${esc(c.codigo)} · ${RARIDADE_NOME[c.raridade]}</p>
       <p>${esc(c.descricao)}</p>
-      ${c.mestra ? '<p><b>MESTRA:</b> vence qualquer carta, menos as do grupo A (1A a 5A).</p>' : ''}
+      ${c.mestra ? '<p><b>MESTRA:</b> vence qualquer carta, menos as do grupo A.</p>' : ''}
       ${el ? `<p><b>${esc(el.icone)} ${esc(el.nome)}</b>: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}${perde ? `; perde para ${esc(perde.nome)}` : ''}.</p>` : ''}
       ${hab ? `<p><b>⚡${hab.custo} ${esc(hab.nome)}</b>: ${esc(hab.descricao)} Custa ${hab.custo} de energia; uma vez por partida, na sua vez.</p>` : ''}
+      ${versoesHTML(c)}
       ${extra}
       <button class="principal" id="amp-fechar">Fechar</button>
     </div>

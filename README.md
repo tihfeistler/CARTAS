@@ -5,7 +5,8 @@ Jogo de cartas para navegador: cada jogador vira a carta de cima do seu monte, q
 - Contra o computador (fácil, normal, difícil), valendo moedas
 - Online contra outro jogador (fila por pontos, ranking)
 - Sala com código para jogar com um amigo (sem prêmio)
-- Coleção com 40 cartas em 8 grupos (1A a 5H) e 5 raridades, loja com 3 pacotes
+- Coleção com 678 cartas de 68 animes (588 personagens + 90 versões, como Goku Super Saiyajin 2 ou Sasuke Mangekyou), em 8 grupos (A a H) e 5 raridades; loja com 3 pacotes
+- As cartas saem de `data/fonte/personagens.txt`: edite lá e rode `python3 scripts/gerar_cartas.py` (gera `data/cartas.json`), depois `instalar.php`
 - Elementos (Fogo → Vento → Terra → Raio → Água → Fogo): quem tem vantagem ganha +10% no atributo
 - Cada personagem tem o próprio golpe (Kamehameha, Rasengan, Sharingan, Infinito...), usado uma vez por partida gastando energia (+1 por rodada, máximo 5)
 
@@ -33,7 +34,7 @@ Qualquer chave de `config.php` pode ser trocada ali (prêmios, tamanho do deck, 
 
 As imagens ficam só no seu computador (não vão para o GitHub). Duas formas:
 
-- Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada personagem no AniList e mostra opções. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
+- Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada carta na wiki do anime (fandom), com o nome da versão, e usa o AniList como reserva. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
 - Ou ponha arquivos em `img/cartas/<id da carta>.png` (ou .jpg/.webp). Arquivo tem prioridade sobre o endereço.
 
 Carta sem imagem usa a arte gerada (cores, emblema e iniciais).

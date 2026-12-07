@@ -22,7 +22,7 @@ function catalogo(): array
     static $c = null;
     if ($c === null) {
         $c = [];
-        foreach (db()->query('SELECT * FROM cartas WHERE ativa = 1 ORDER BY grupo, codigo') as $r) {
+        foreach (db()->query('SELECT * FROM cartas WHERE ativa = 1 ORDER BY grupo, CAST(codigo AS UNSIGNED)') as $r) {
             $c[$r['id']] = formatar_carta($r);
         }
     }
@@ -73,6 +73,8 @@ function formatar_carta(array $r): array
         'codigo' => $r['codigo'],
         'grupo' => $r['grupo'],
         'nome' => $r['nome'],
+        'versao' => $r['versao'] ?? null,
+        'personagem' => $r['personagem'] ?? $r['id'],
         'titulo' => $r['titulo'],
         'raridade' => $r['raridade'],
         'mestra' => (bool)$r['mestra'],
@@ -80,6 +82,7 @@ function formatar_carta(array $r): array
         'elemento' => $r['elemento'] ?? null,
         'habilidade' => !empty($r['habilidade']) ? regras_hab_carta(json_decode($r['habilidade'], true), regras_dados()) : null,
         'busca' => $r['busca'] ?? null,
+        'wiki' => $r['wiki'] ?? null,
         'imagem' => imagem_carta($r['id']),
         'visual' => $r['visual'] ? json_decode($r['visual'], true) : null,
         'valores' => json_decode($r['valores'], true),

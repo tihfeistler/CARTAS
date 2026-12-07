@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Gera data/cartas.json a partir de data/fonte/personagens.txt.
+
+Atributos saem da força (1-10) + perfil + um ruído fixo por carta (sempre o mesmo resultado).
+Raridade sai da força. Grupos A..H saem do ranking de poder (A = mais fortes).
+Mantém do cartas.json atual: atributos, elementos, efeitos, energia, pacotes e as descrições já escritas.
+"""
+import hashlib, json, re, sys, unicodedata
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+FONTE = RAIZ / 'data/fonte/personagens.txt'
+SAIDA = RAIZ / 'data/cartas.json'
+ATRS = ['forca', 'velocidade', 'poder', 'inteligencia', 'resistencia']
+ELEM = {'f': 'fogo', 'v': 'vento', 't': 'terra', 'r': 'raio', 'a': 'agua'}
+PERFIL = {  # ajuste por atributo: força, velocidade, poder, inteligência, resistência
+    'L': (9, 2, 0, -10, 6), 'V': (-2, 13, -2, 0, -5), 'M': (-5, 0, 13, 2, -4),
+    'E': (-10, 0, -2, 0, -4), 'T': (5, -7, 0, -6, 13), 'B': (1, 1, 1, 1, 1),
+}
+FRASE = {'L': 'Lutador de linha de frente', 'V': 'Rápido e difícil de acertar', 'M': 'Especialista em poder especial',
+         'E': 'Estrategista que vence pela cabeça', 'T': 'Aguenta qualquer pancada', 'B': 'Equilibrado em tudo'}
+CUSTO_EFEITO = {'espiar': 1, 'trocar': 1, 'foco': 2, 'escudo': 2}
+GRUPOS = 'ABCDEFGH'
+
+
+def slug(t):
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def ruido(chave, amp):
+    h = int(hashlib.md5(chave.encode()).hexdigest()[:8], 16)
+    return (h % (2 * amp + 1)) - amp
+
+
+def raridade(f):
+    return 'comum' if f <= 3 else 'incomum' if f <= 5 else 'rara' if f <= 7 else 'epica' if f <= 9 else 'lendaria'
+
+
+def golpe(txt, forca, versao=False):
+    partes = [p.strip() for p in txt.split(':')]
+    # "Relâmpago: Primeira Forma:30:2" -> nome pode ter ":"; números e efeitos ficam no fim
+    extra = []
+    while len(partes) > 1 and (partes[-1].isdigit() or partes[-1] in CUSTO_EFEITO):
+        extra.insert(0, partes.pop())
+    nome = ':'.join(partes).replace(' :', ':')
+    if extra and extra[0] in CUSTO_EFEITO:
+        return {'nome': nome, 'efeito': extra[0], 'custo': CUSTO_EFEITO[extra[0]]}
+    padrao = 5 * round((8 + 3.5 * forca) / 5)
+    valor = int(extra[0]) if extra else padrao
+    if versao:  # forma mais forte nunca tem golpe mais fraco que o padrão da força dela
+        valor = max(valor, padrao)
+    custo = int(extra[1]) if len(extra) > 1 else max(1, min(5, round(valor / 12)))
+    return {'nome': nome, 'efeito': 'bonus', 'valor': valor, 'custo': custo}
+
+
+def valores(cid, forca, perfil):
+    base = 16 + 7.8 * forca
+    v = {}
+    for i, a in enumerate(ATRS):
+        x = base + PERFIL[perfil][i] + ruido(cid + a, 6)
+        v[a] = x
+    if perfil == 'E':  # estrategistas: cabeça não depende de quanto batem
+        v['inteligencia'] = 74 + 2.4 * forca + ruido(cid + 'int', 4)
+    return {a: int(max(5, min(99, round(x)))) for a, x in v.items()}
+
+
+def ler():
+    animes, cartas, anime = {}, [], None
+    for n, linha in enumerate(FONTE.read_text(encoding='utf-8').splitlines(), 1):
+        linha = linha.strip()
+        if not linha or (linha.startswith('#') and not linha.startswith('## ')):
+            continue
+        c = [p.strip() for p in linha.split('|')]
+        if linha.startswith('## '):
+            nome = c[0][3:].strip()
+            if nome not in animes:
+                if len(c) < 6:
+                    sys.exit(f'linha {n}: anime novo precisa de emblema, cores, wiki e chave')
+                animes[nome] = {'nome': nome, 'emblema': c[1], 'cor1': c[2], 'cor2': c[3], 'wiki': c[4],
+                                'chave': [k.strip() for k in c[5].split(';') if k.strip()]}
+            anime = animes[nome]
+            continue
+        if anime is None or len(c) < 8:
+            sys.exit(f'linha {n}: carta fora de anime ou com colunas faltando: {linha}')
+        cartas.append({'linha': n, 'anime': anime, 'nome': c[0], 'forca': int(c[1]), 'perfil': c[2], 'golpe': c[3],
+                       'elemento': c[4], 'versao': c[5], 'base': c[6], 'busca': c[7],
+                       'mestra': len(c) > 8 and c[8].upper() == 'MESTRA'})
+    return animes, cartas
+
+
+def main():
+    antigo = json.loads(SAIDA.read_text(encoding='utf-8'))
+    desc_antiga = {k['id']: k['descricao'] for k in antigo['cartas']}
+    animes, fonte = ler()
+    ids, saida = {}, []
+    for f in fonte:
+        if f['base'] and f['base'] in ids:  # versão de uma carta já listada
+            cid = f['base'] + '-' + slug(f['versao'])
+            pers = f['base']
+        else:
+            cid = f['base'] or slug(f['nome'])
+            pers = cid
+        if cid in ids:
+            sys.exit(f"linha {f['linha']}: id repetido {cid}")
+        ids[cid] = True
+        an = f['anime']
+        el = ELEM.get(f['elemento']) or list(ELEM.values())[int(hashlib.md5(cid.encode()).hexdigest(), 16) % 5]
+        desc = desc_antiga.get(cid) or f"{FRASE[f['perfil']]} de {an['nome']}."
+        if f['versao'] and cid != pers:
+            desc = f"{f['nome']} na fase {f['versao']}. {FRASE[f['perfil']]}."
+        k = {'id': cid, 'codigo': '', 'grupo': '', 'nome': f['nome'], 'versao': f['versao'] or None,
+             'personagem': pers, 'titulo': an['nome'], 'raridade': raridade(f['forca']), 'mestra': f['mestra'],
+             'descricao': desc, 'visual': {'cor1': an['cor1'], 'cor2': an['cor2'], 'emblema': an['emblema']},
+             'valores': valores(cid, f['forca'], f['perfil']), 'elemento': el,
+             'habilidade': golpe(f['golpe'], f['forca'], cid != pers), 'busca': f['busca'] or f['nome'],
+             'wiki': an['wiki'] or None, 'forca_base': f['forca']}
+        if f['mestra']:
+            k['valores'] = {a: 99 for a in ATRS} | {'inteligencia': 35}
+        saida.append(k)
+
+    falta = [k['id'] for k in antigo['cartas'] if k['id'] not in ids]
+    if falta:
+        sys.exit('cartas antigas sumiram: ' + ', '.join(falta))
+
+    # grupos por poder (média dos atributos + força declarada), A = mais fortes; Mestra vai para o B
+    poder = lambda k: sum(k['valores'].values()) / 5 + k['forca_base'] * 3
+    ordem = sorted([k for k in saida if not k['mestra']], key=lambda k: (-poder(k), k['id']))
+    por_grupo = -(-len(saida) // 8)
+    grupos = {g: [] for g in GRUPOS}
+    for i, k in enumerate(ordem):
+        grupos[GRUPOS[min(7, i // por_grupo)]].append(k)
+    for k in saida:
+        if k['mestra']:
+            grupos['B'].insert(0, k)
+    for g, lista in grupos.items():
+        for i, k in enumerate(lista, 1):
+            k['grupo'], k['codigo'] = g, f'{i}{g}'
+    for k in saida:
+        del k['forca_base']
+
+    novo = {x: antigo[x] for x in ['tema', 'aviso', 'atributos', 'elementos', 'bonus_elemento', 'efeitos', 'energia']}
+    novo['animes'] = [{'nome': a['nome'], 'wiki': a['wiki'], 'chave': a['chave'], 'emblema': a['emblema']} for a in animes.values()]
+    novo['cartas'] = saida
+    novo['pacotes'] = antigo['pacotes']
+    SAIDA.write_text(json.dumps(novo, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    base = sum(1 for k in saida if k['id'] == k['personagem'])
+    print(f'{len(saida)} cartas ({base} personagens + {len(saida) - base} versões) de {len(animes)} animes')
+    for r in ['comum', 'incomum', 'rara', 'epica', 'lendaria']:
+        print(' ', r, sum(1 for k in saida if k['raridade'] == r))
+
+
+if __name__ == '__main__':
+    main()

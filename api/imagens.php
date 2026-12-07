@@ -14,10 +14,12 @@ api(function (string $acao, array $in, string $metodo) {
         case 'listar':
             $r = [];
             foreach (catalogo() as $c) {
-                $r[] = ['id' => $c['id'], 'nome' => $c['nome'], 'titulo' => $c['titulo'], 'busca' => $c['busca'] ?: $c['nome'],
+                $r[] = ['id' => $c['id'], 'nome' => $c['nome'], 'versao' => $c['versao'], 'titulo' => $c['titulo'],
+                    'busca' => $c['busca'] ?: $c['nome'], 'wiki' => $c['wiki'],
                     'url' => $urls[$c['id']] ?? null, 'imagem' => $c['imagem']];
             }
-            return ['cartas' => $r];
+            $animes = json_decode((string)file_get_contents(__DIR__ . '/../data/cartas.json'), true)['animes'] ?? [];
+            return ['cartas' => $r, 'animes' => $animes];
 
         case 'salvar':
             foreach ((array)($in['urls'] ?? []) as $id => $url) {

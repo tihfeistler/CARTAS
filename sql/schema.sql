@@ -25,16 +25,19 @@ CREATE TABLE IF NOT EXISTS atributos (
 
 CREATE TABLE IF NOT EXISTS cartas (
   id VARCHAR(40) PRIMARY KEY,
-  codigo VARCHAR(4) NOT NULL,          -- ex.: 3B (número + grupo)
+  codigo VARCHAR(5) NOT NULL,          -- ex.: 37B (número + grupo)
   grupo CHAR(1) NOT NULL,              -- A..H
   nome VARCHAR(60) NOT NULL,
+  versao VARCHAR(60) NULL,             -- fase/forma: Super Saiyajin 2, Mangekyou Sharingan...
+  personagem VARCHAR(40) NULL,         -- id da carta base do personagem
   titulo VARCHAR(80) NOT NULL DEFAULT '',
   raridade ENUM('comum','incomum','rara','epica','lendaria') NOT NULL,
   mestra TINYINT(1) NOT NULL DEFAULT 0, -- vence todas, menos as do grupo A
   descricao VARCHAR(255) NOT NULL DEFAULT '',
   elemento VARCHAR(10) NULL,           -- fogo, vento, terra, raio, agua
   habilidade TEXT NULL,                -- JSON: golpe do personagem (nome, efeito, valor, custo), 1x por partida
-  busca VARCHAR(60) NULL,              -- nome para buscar a imagem do personagem
+  busca VARCHAR(100) NULL,             -- nome para buscar a imagem do personagem (na versão)
+  wiki VARCHAR(60) NULL,               -- wiki fandom do anime (para buscar imagens)
   visual JSON NULL,                    -- cores/ícone para a arte gerada
   valores JSON NOT NULL,               -- {"forca": 80, ...}
   ativa TINYINT(1) NOT NULL DEFAULT 1
