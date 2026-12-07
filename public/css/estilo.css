@@ -210,8 +210,8 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
 .meio { text-align: center; color: var(--apagado); }
 #relogio { color: var(--destaque2); font-weight: 700; font-size: 18px; }
 #relogio.urgente { color: var(--ruim); }
-.mesa-jogo { position: relative; padding: 20px; border-radius: 18px; display: grid; grid-template-columns: 1fr 260px 1fr; gap: 20px; align-items: center; margin-top: 24px; min-height: 470px; }
-.col-eu { justify-self: end; display: flex; flex-direction: column; align-items: center; } #carta-dele { justify-self: start; }
+.mesa-jogo { position: relative; display: grid; grid-template-columns: 150px 290px minmax(220px, 280px) 290px 150px; justify-content: center; gap: 22px; align-items: center; margin-top: 18px; flex: 1; }
+.col-eu { justify-self: center; display: flex; flex-direction: column; align-items: center; } #carta-dele { justify-self: center; align-self: start; }
 #minha-carta .carta, #carta-dele .carta { width: 280px; }
 #minha-carta .c-arte, #carta-dele .c-arte { height: 290px; }
 #centro { text-align: center; }
@@ -341,17 +341,73 @@ label.check input { width: auto; }
 @keyframes pulsar { 0%, 100% { box-shadow: 0 0 0 0 #f59e0b88; } 50% { box-shadow: 0 0 0 8px #f59e0b00; } }
 
 /* ----- Fundo da arena ----- */
-.mesa-jogo { background-size: cover; background-position: center; transition: background .6s; overflow: hidden; }
-.mesa-jogo > * { position: relative; z-index: 1; }
-.mesa-jogo::before { content: attr(data-icone); position: absolute; right: 4%; bottom: -40px; font-size: 260px; opacity: .13; z-index: 0; pointer-events: none; filter: blur(1px); }
-.mesa-jogo.com-imagem::before { display: none; }
-.mesa-jogo[data-arena="vulcao"] { background-color: #2a0a05; background-image: radial-gradient(ellipse at 50% 120%, #ff5a1f 0%, #b3200d 25%, transparent 60%), linear-gradient(180deg, #1a0503, #3d0d06); }
-.mesa-jogo[data-arena="coliseu"] { background-color: #2b1d10; background-image: radial-gradient(ellipse at 50% 110%, #e8c38a55 0%, transparent 55%), repeating-linear-gradient(90deg, #00000033 0 60px, transparent 60px 120px), linear-gradient(180deg, #4a3520, #1e140b); }
-.mesa-jogo[data-arena="desfiladeiro"] { background-color: #0c2230; background-image: repeating-linear-gradient(160deg, #ffffff0a 0 3px, transparent 3px 40px), radial-gradient(ellipse at 20% 0%, #7dd3fc44, transparent 50%), linear-gradient(180deg, #164e63, #0b1d26); }
-.mesa-jogo[data-arena="cidade"] { background-color: #0b0b1e; background-image: radial-gradient(2px 2px at 20% 20%, #fff8, transparent), radial-gradient(2px 2px at 70% 15%, #fff6, transparent), radial-gradient(2px 2px at 40% 30%, #fff5, transparent), linear-gradient(0deg, #1e1b4b 0 22%, transparent 22%), linear-gradient(180deg, #0b0b1e, #312e81); }
-.mesa-jogo[data-arena="templo"] { background-color: #1d0f2e; background-image: radial-gradient(circle at 50% 30%, #fbbf2444 0%, transparent 45%), radial-gradient(ellipse at 50% 120%, #f472b655, transparent 60%), linear-gradient(180deg, #2e1065, #1d0f2e); }
-.mesa-jogo[data-arena="lua"] { background-color: #1a0508; background-image: radial-gradient(circle at 80% 20%, #ef4444 0 70px, #ef444455 72px, transparent 160px), linear-gradient(180deg, #2b0a0f, #0d0204); }
-.mesa-jogo[data-arena="biblioteca"] { background-color: #1f140a; background-image: repeating-linear-gradient(0deg, #00000055 0 4px, transparent 4px 70px), repeating-linear-gradient(90deg, #8b5a2b22 0 18px, #5c3a1a22 18px 30px, transparent 30px 44px), radial-gradient(circle at 50% 40%, #fcd34d33, transparent 55%), linear-gradient(180deg, #3b2412, #160d06); }
-.mesa-jogo[data-arena="fortaleza"] { background-color: #0b1a2b; background-image: radial-gradient(ellipse at 50% 120%, #e0f2fe55, transparent 60%), linear-gradient(135deg, transparent 0 60%, #bae6fd22 60% 62%, transparent 62%), linear-gradient(180deg, #1e3a5f, #0b1a2b); }
+#partida-tela::before { content: attr(data-icone); position: absolute; right: 4%; bottom: -40px; font-size: 260px; opacity: .13; z-index: 0; pointer-events: none; filter: blur(1px); }
+#partida-tela.com-imagem::before { display: none; }
+.partida[data-arena="vulcao"] { background-color: #2a0a05; background-image: radial-gradient(ellipse at 50% 120%, #ff5a1f 0%, #b3200d 25%, transparent 60%), linear-gradient(180deg, #1a0503, #3d0d06); }
+.partida[data-arena="coliseu"] { background-color: #2b1d10; background-image: radial-gradient(ellipse at 50% 110%, #e8c38a55 0%, transparent 55%), repeating-linear-gradient(90deg, #00000033 0 60px, transparent 60px 120px), linear-gradient(180deg, #4a3520, #1e140b); }
+.partida[data-arena="desfiladeiro"] { background-color: #0c2230; background-image: repeating-linear-gradient(160deg, #ffffff0a 0 3px, transparent 3px 40px), radial-gradient(ellipse at 20% 0%, #7dd3fc44, transparent 50%), linear-gradient(180deg, #164e63, #0b1d26); }
+.partida[data-arena="cidade"] { background-color: #0b0b1e; background-image: radial-gradient(2px 2px at 20% 20%, #fff8, transparent), radial-gradient(2px 2px at 70% 15%, #fff6, transparent), radial-gradient(2px 2px at 40% 30%, #fff5, transparent), linear-gradient(0deg, #1e1b4b 0 22%, transparent 22%), linear-gradient(180deg, #0b0b1e, #312e81); }
+.partida[data-arena="templo"] { background-color: #1d0f2e; background-image: radial-gradient(circle at 50% 30%, #fbbf2444 0%, transparent 45%), radial-gradient(ellipse at 50% 120%, #f472b655, transparent 60%), linear-gradient(180deg, #2e1065, #1d0f2e); }
+.partida[data-arena="lua"] { background-color: #1a0508; background-image: radial-gradient(circle at 80% 20%, #ef4444 0 70px, #ef444455 72px, transparent 160px), linear-gradient(180deg, #2b0a0f, #0d0204); }
+.partida[data-arena="biblioteca"] { background-color: #1f140a; background-image: repeating-linear-gradient(0deg, #00000055 0 4px, transparent 4px 70px), repeating-linear-gradient(90deg, #8b5a2b22 0 18px, #5c3a1a22 18px 30px, transparent 30px 44px), radial-gradient(circle at 50% 40%, #fcd34d33, transparent 55%), linear-gradient(180deg, #3b2412, #160d06); }
+.partida[data-arena="fortaleza"] { background-color: #0b1a2b; background-image: radial-gradient(ellipse at 50% 120%, #e0f2fe55, transparent 60%), linear-gradient(135deg, transparent 0 60%, #bae6fd22 60% 62%, transparent 62%), linear-gradient(180deg, #1e3a5f, #0b1a2b); }
 #prox-energia { color: var(--apagado); font-size: 11px; }
 .l-seq { color: var(--destaque2); font-size: 12px; min-height: 0; }
+
+/* ----- Partida em tela própria ----- */
+body.em-partida #topo { display: none; }
+body.em-partida #tela { max-width: none; padding: 0; }
+.partida { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; padding: 14px 28px 10px; overflow: auto;
+  background-color: #12091f; background-size: cover; background-position: center; transition: background .8s; }
+.partida > * { position: relative; z-index: 1; }
+#partida-tela::before { content: attr(data-icone); position: fixed; right: 3%; bottom: -60px; font-size: 380px; opacity: .12; z-index: 0; pointer-events: none; filter: blur(1px); }
+.partida::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, transparent 40%, #000a 100%); }
+.partida .placar { background: #0c0616cc; backdrop-filter: blur(6px); }
+.partida .regra-vitoria { color: #d7cff0cc; text-shadow: 0 1px 2px #000; }
+.partida #centro { background: #0c0616b3; backdrop-filter: blur(4px); border: 1px solid #ffffff1a; border-radius: 16px; padding: 16px 12px; min-height: 160px;
+  display: flex; flex-direction: column; justify-content: center; }
+.partida .acoes { text-align: center; margin-top: 8px; }
+.partida #desistir { background: #0c0616cc; }
+/* Montes */
+.monte { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.monte-txt { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #f1ecffcc; text-shadow: 0 1px 3px #000; text-align: center; }
+.pilha { position: relative; display: flex; flex-direction: column; align-items: center; }
+.pilha-cartas { position: relative; width: 110px; height: calc(150px + var(--n) * 3px); }
+.pilha-cartas i { position: absolute; left: 0; bottom: calc(var(--i) * 3px); width: 110px; height: 150px; border-radius: 10px;
+  background: repeating-linear-gradient(45deg, #2a1245 0 8px, #1d0c33 8px 16px); border: 2px solid #ffb54788; box-shadow: 0 2px 4px #000a; }
+.pilha-cartas i:last-of-type::after { content: "DUELO"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; letter-spacing: 3px; color: var(--destaque2); font-size: 14px; }
+.monte.meu .pilha-cartas i { border-color: #34d399aa; }
+.monte.dele .pilha-cartas i { border-color: #f87171aa; }
+.vazio-monte { position: absolute; inset: 0; width: 110px; height: 150px; border: 2px dashed #ffffff33; border-radius: 10px; display: flex;
+  align-items: center; justify-content: center; color: var(--apagado); font-size: 12px; }
+.pilha-n { position: absolute; bottom: -10px; right: -12px; background: var(--destaque); color: #fff; font-size: 18px; min-width: 36px; height: 36px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px #000a; border: 2px solid #fff3; }
+.monte.meu .pilha-n { background: #059669; }
+.monte.dele .pilha-n { background: #b91c1c; }
+.mesa-centro { margin-top: 12px; }
+.mesa-centro .pilha-cartas { width: 70px; height: calc(96px + var(--n) * 3px); }
+.mesa-centro .pilha-cartas i { width: 70px; height: 96px; }
+.mesa-centro .pilha-cartas i:last-of-type::after { font-size: 9px; }
+.mesa-centro .pilha-n { background: var(--destaque2); color: #1a0d00; }
+@media (max-width: 1250px) {
+  .mesa-jogo { grid-template-columns: 110px 280px minmax(200px, 240px) 280px 110px; gap: 12px; }
+  .pilha-cartas, .pilha-cartas i, .vazio-monte { width: 80px; } .pilha-cartas i, .vazio-monte { height: 110px; } .pilha-cartas { height: calc(110px + var(--n) * 3px); }
+}
+[hidden] { display: none !important; }
+.mesa-jogo { align-content: center; }
+.mesa-jogo .col-eu { align-self: start; }
+@media (min-width: 1600px) and (min-height: 950px) {
+  .mesa-jogo { grid-template-columns: 170px 330px minmax(240px, 300px) 330px 170px; gap: 36px; }
+  #minha-carta .carta, #carta-dele .carta, #golpe { width: 330px; }
+  #minha-carta .c-arte, #carta-dele .c-arte { height: 360px; }
+}
+@media (max-height: 820px) {
+  .partida { padding-top: 8px; }
+  .partida .regra-vitoria { margin: 0; }
+  .mesa-jogo { margin-top: 8px; }
+  #minha-carta .c-arte, #carta-dele .c-arte { height: 230px; }
+  #painel-hab { margin-top: 6px; padding: 6px 10px; }
+  #painel-hab .ph-titulo { display: none; }
+}

@@ -108,6 +108,13 @@ function rotear() {
   fecharAmpliada();
   if (!S.usuario) return;
   const [rota, arg] = (location.hash.slice(1) || 'lobby').split('/');
+  // Durante uma partida não dá para ir a outras telas: só jogar ou desistir.
+  if (S.travaPartida && !(rota === 'partida' && +arg === S.travaPartida)) {
+    aviso('Termine ou desista da partida antes de sair.');
+    location.hash = '#partida/' + S.travaPartida;
+    return;
+  }
+  document.body.classList.toggle('em-partida', rota === 'partida');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
   ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
@@ -479,7 +486,7 @@ const MOTIVOS = {
 async function telaPartida(id) {
   S.partida = { id, vista: -1, revelando: false, pendente: null };
   tela.innerHTML = `
-  <section class="partida">
+  <section class="partida" id="partida-tela">
     <div class="placar">
       <div class="lado eu">
         <div class="l-num"><b id="n-minhas">-</b><small>cartas</small></div>
@@ -497,11 +504,13 @@ async function telaPartida(id) {
     <div class="cabo" title="Suas cartas x cartas do rival"><span id="cabo-eu"></span><span id="cabo-mesa"></span><span id="cabo-ele"></span></div>
     <p class="regra-vitoria" id="regra-vitoria"></p>
     <div class="mesa-jogo" id="mesa-jogo">
+      <div class="monte meu"><div class="pilha" id="pilha-minha"></div><div class="monte-txt">Seu monte</div></div>
       <div class="col-eu"><div id="minha-carta"></div><div id="golpe"></div></div>
-      <div id="centro"><div id="msg"></div></div>
+      <div id="centro"><div id="msg"></div><div class="monte mesa-centro" id="monte-mesa" hidden><div class="pilha" id="pilha-mesa"></div><div class="monte-txt">Na mesa (empate)</div></div></div>
       <div id="carta-dele"></div>
+      <div class="monte dele"><div class="pilha" id="pilha-dele"></div><div class="monte-txt" id="monte-dele-txt">Monte do rival</div></div>
     </div>
-    <div class="acoes"><button id="desistir" class="discreto">Desistir</button></div>
+    <div class="acoes"><button id="desistir" class="discreto">🏳 Desistir</button></div>
   </section>`;
   $('#desistir').onclick = async () => {
     if (!confirmarDesistir()) return;
@@ -514,8 +523,8 @@ function confirmarDesistir() {
   const b = $('#desistir');
   if (b.dataset.confirmar) return true;
   b.dataset.confirmar = '1';
-  b.textContent = 'Clique de novo para desistir';
-  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = 'Desistir'; } }, 3000);
+  b.textContent = 'Clique de novo para desistir (conta como derrota)';
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = '🏳 Desistir'; } }, 3000);
   return false;
 }
 
@@ -539,6 +548,7 @@ function agendarBusca(ms) {
 function mostrarPartida(p) {
   if (!S.partida || S.partida.id !== p.id || !$('#minha-carta')) return;
   const sp = S.partida;
+  S.travaPartida = p.status === 'fim' || (p.jogo && p.jogo.fim) ? null : p.id;
   $('#nome-op').textContent = p.oponente ? p.oponente.nome : 'Aguardando...';
   if (p.status === 'aguardando') {
     $('#minha-carta').innerHTML = versoHTML();
@@ -552,6 +562,7 @@ function mostrarPartida(p) {
   // Ao abrir a tela, não repete a última rodada já jogada.
   if (sp.vista === -1) sp.vista = g.ultima ? g.ultima.rodada : 0;
   if (sp.revelando) { sp.pendente = p; return; }
+  atualizarPlacar(g);
   // Uma rodada nova foi decidida: mostra as duas cartas antes de seguir.
   if (g.ultima && g.ultima.rodada > sp.vista) {
     sp.vista = g.ultima.rodada;
@@ -565,20 +576,7 @@ function mostrarPartida(p) {
     if (!g.fim) agendarBusca(1200);
     return;
   }
-  $('#n-minhas').textContent = g.minhas;
-  $('#n-dele').textContent = g.dele;
-  $('#v-minhas').textContent = g.vencidas || 0;
-  $('#v-dele').textContent = g.vencidas_dele || 0;
-  const tot = g.total_cartas || (g.minhas + g.dele + g.mesa) || 1;
-  $('#cabo-eu').style.width = (100 * g.minhas / tot) + '%';
-  $('#cabo-mesa').style.width = (100 * g.mesa / tot) + '%';
-  $('#cabo-ele').style.width = (100 * g.dele / tot) + '%';
-  $('#regra-vitoria').innerHTML = `<b>Como ganhar:</b> vença rodadas para tomar as cartas do rival. Quem ficar com as ${tot} cartas vence. Se chegar à rodada ${g.max_rodadas}, ganha quem tiver mais cartas.`;
-  mostrarArena(g.fim ? null : g.arena);
-  $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
-  $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
-  $('#arena').innerHTML = g.arena && !g.fim ? `<span class="arena-box" title="Quem escolher ${esc(nomeAtributo(g.arena.atributo))} ganha +${g.bonus_arena}%">${esc(g.arena.icone)} ${esc(g.arena.nome)}: <b>${esc(nomeAtributo(g.arena.atributo))} +${g.bonus_arena}%</b>
-    <small>${g.arena_muda_em ? `muda em ${g.arena_muda_em} rodada${g.arena_muda_em > 1 ? 's' : ''}` : ''}</small></span>` : '';
+
   if (g.fim) return fimDePartida(p, g);
   const h = g.habilidade;
   if (sp.armada && !(h && h.pode && h.quando === 'jogada' && g.minha_vez)) sp.armada = false;
@@ -609,6 +607,35 @@ function mostrarPartida(p) {
     $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
     agendarBusca(1000);
   }
+}
+
+function atualizarPlacar(g) {
+  $('#n-minhas').textContent = g.minhas;
+  $('#n-dele').textContent = g.dele;
+  $('#v-minhas').textContent = g.vencidas || 0;
+  $('#pilha-minha').innerHTML = pilhaHTML(g.minhas);
+  $('#pilha-dele').innerHTML = pilhaHTML(g.dele);
+  $('#pilha-mesa').innerHTML = pilhaHTML(g.mesa);
+  $('#monte-mesa').hidden = !g.mesa;
+  $('#v-dele').textContent = g.vencidas_dele || 0;
+  const tot = g.total_cartas || (g.minhas + g.dele + g.mesa) || 1;
+  $('#cabo-eu').style.width = (100 * g.minhas / tot) + '%';
+  $('#cabo-mesa').style.width = (100 * g.mesa / tot) + '%';
+  $('#cabo-ele').style.width = (100 * g.dele / tot) + '%';
+  $('#regra-vitoria').innerHTML = `<b>Como ganhar:</b> vença rodadas para tomar as cartas do rival. Quem ficar com as ${tot} cartas vence. Se chegar à rodada ${g.max_rodadas}, ganha quem tiver mais cartas.`;
+  mostrarArena(g.fim ? null : g.arena);
+  $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
+  $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
+  $('#arena').innerHTML = g.arena && !g.fim ? `<span class="arena-box" title="Quem escolher ${esc(nomeAtributo(g.arena.atributo))} ganha +${g.bonus_arena}%">${esc(g.arena.icone)} ${esc(g.arena.nome)}: <b>${esc(nomeAtributo(g.arena.atributo))} +${g.bonus_arena}%</b>
+    <small>${g.arena_muda_em ? `muda em ${g.arena_muda_em} rodada${g.arena_muda_em > 1 ? 's' : ''}` : ''}</small></span>` : '';
+}
+
+// Monte de cartas viradas: a altura da pilha cresce com a quantidade.
+function pilhaHTML(n) {
+  const camadas = Math.min(n, 10);
+  let h = '';
+  for (let i = 0; i < camadas; i++) h += `<i style="--i:${i}"></i>`;
+  return `<div class="pilha-cartas" style="--n:${camadas}">${h}${n ? '' : '<span class="vazio-monte">vazio</span>'}</div><b class="pilha-n">${n}</b>`;
 }
 
 function pips(n, max) {
@@ -644,7 +671,7 @@ function painelHab(h, g, sp) {
 
 // Fundo da mesa conforme a arena (imagem em img/arenas/ se existir; senão, o desenho da arena).
 function mostrarArena(a) {
-  const m = $('#mesa-jogo');
+  const m = $('#partida-tela');
   if (!m) return;
   m.dataset.arena = a ? a.id : '';
   m.dataset.icone = a ? a.icone : '';
@@ -727,6 +754,7 @@ function revelar(g, p) {
 
 function fimDePartida(p, g) {
   pararTimer();
+  S.travaPartida = null;
   clearInterval(relogio.i);
   $('#relogio').textContent = '';
   const t = { vitoria: 'Vitória!', derrota: 'Derrota', empate: 'Empate' }[g.fim.resultado];
