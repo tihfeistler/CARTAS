@@ -9,7 +9,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 ## Regras da partida (v1)
 
 - Cada jogador entra com o próprio deck de 12 cartas diferentes, embaralhado.
-- Quem tem a vez vê a sua carta de cima e escolhe um atributo: Força, Velocidade, Poder especial, Inteligência, Resistência ou Espírito (força de vontade). O atributo é comparado com a carta de cima do adversário.
+- Quem tem a vez vê a sua carta de cima e escolhe um atributo: Força, Velocidade, Técnica, Inteligência, Resistência ou a energia do anime (6º atributo). O atributo é comparado com a carta de cima do adversário.
 - Maior valor vence (o formato aceita atributos em que o menor vence, para temas futuros).
 - O vencedor põe as duas cartas no fim do seu monte e escolhe o próximo atributo.
 - Empate: as cartas ficam na mesa e vão para quem vencer a próxima rodada; quem escolheu escolhe de novo.
@@ -25,11 +25,12 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
   - Foco: anula a vantagem de elemento e o poder de Mestra do rival (ex.: Tsukuyomi, Kienzan)
   - Escudo: se perder, a carta volta para o seu monte (ex.: Infinito, Cristal de Prata)
   A lista completa fica em `data/cartas.json`, no campo `habilidade` de cada carta.
-- Arena: cada partida começa numa arena sorteada (Vulcão = Força, Desfiladeiro dos Ventos = Velocidade, Templo Celestial = Poder especial, Biblioteca Antiga = Inteligência, Fortaleza de Gelo = Resistência, Cachoeira Sagrada = Espírito...). Quem ESCOLHE o atributo da arena ganha +15% nele. A arena muda a cada 10 rodadas. O computador (normal e difícil) também leva a arena em conta.
+- **6º atributo = energia do anime**: o nome muda por anime (Chakra no Naruto, Ki no Dragon Ball, Haki no One Piece, Energia Amaldiçoada no Jujutsu, Mana no Solo Leveling, Cosmo no Saint Seiya, Nen, Reiatsu...). Por baixo é o mesmo atributo (id `espirito`), então Chakra 62 enfrenta Ki 87. Anime sem energia própria usa "Aura". A lista fica em `scripts/gerar_cartas.py` (SEXTO) e vai no `visual.sexto` de cada carta. O antigo "Poder especial" passou a se chamar "Técnica" para não confundir com a energia.
+- **Arena e verso são só visuais** (não dão bônus): a arena é o fundo da partida e o verso é o desenho das costas das cartas (monte e carta escondida do rival). Cada jogador vê a sua arena e o seu verso; o rival aparece com o verso dele; o computador tem o verso próprio. Alguns vêm grátis, os outros se compram na Loja com moedas (lista e preços em `config.php`: arenas, versos). Na arena "Aleatória" o fundo troca a cada 10 rodadas entre as arenas que o jogador tem. Imagens opcionais em `img/arenas/<id>.webp` e `img/versos/<id>.webp`; sem imagem, vale o desenho em CSS.
 - Sinergia de anime: cartas do mesmo anime no deck ganham bônus em todos os atributos: 2 cartas +3%, 3 +6%, 4 +9%, 5 ou mais +12%.
 - Estrelas: cada carta da coleção vai de 1 a 5 estrelas; cada estrela acima de 1 dá +2% em todos os atributos (5★ = +8%). No difícil, as cartas do computador têm 3★.
-- Todos os bônus se multiplicam (elemento, arena, sinergia, estrelas e golpe). Valores em `config.php`.
-- Fim: quem ficar sem cartas perde. Depois de 30 rodadas (3 arenas), vence quem tiver mais cartas.
+- Todos os bônus se multiplicam (elemento, sinergia, estrelas e golpe). Valores em `config.php`.
+- Fim: quem ficar sem cartas perde. Depois de 30 rodadas, vence quem tiver mais cartas.
 - As cartas "ganhas" na partida voltam para o dono no fim. Ninguém perde cartas da coleção jogando.
 
 ## Modos

@@ -183,8 +183,8 @@ function telaLobby() {
         <li><b>Energia:</b> começa com 1 e todos ganham +1 a cada ${S.catalogo.energia_cada || 1} rodadas (máximo 5). Quem está apanhando recebe ajuda: perdeu ${S.catalogo.energia_sequencia || 2} rodadas seguidas, ganha +1 extra, e cada nova derrota seguida dá mais +1. Ao vencer uma rodada, volta ao normal.</li>
         <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
           ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
-        <li><b>Arena:</b> cada partida acontece numa arena sorteada, que muda a cada ${S.catalogo.arena_troca} rodadas. Quem <b>escolhe</b> o atributo da arena ganha +${S.catalogo.bonus_arena}% nele.
-          <span class="ciclo">${(S.catalogo.arenas || []).map((a) => `${a.icone} ${esc(a.nome)} (${esc(nomeAtributo(a.atributo))})`).join(' · ')}</span></li>
+        <li><b>6º atributo (energia):</b> cada anime chama a sua energia de um jeito: Chakra, Ki, Haki, Cosmo, Nen, Mana... É o mesmo atributo, então Chakra 62 enfrenta Ki 87 normalmente. Animes sem energia própria usam Aura.</li>
+        <li><b>Visual:</b> na Loja você escolhe a arena (o fundo da partida) e o verso das suas cartas. É só aparência, não muda o jogo.</li>
         <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas.</li>
         <li><b>Estrelas:</b> cartas repetidas evoluem a carta (até 5 ★). Cada estrela acima de 1 dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
         <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 30} rodadas.</li>
@@ -455,7 +455,10 @@ async function telaLoja() {
       </div>`).join('')}
     </div>
     <div id="abertura"></div>
+    <div class="cabecalho visual-cab"><h2>Visual</h2><p class="sub">Só aparência, não muda o jogo. A <b>arena</b> é o fundo da sua partida e o <b>verso</b> são as costas das suas cartas, que o rival também vê.</p></div>
+    <div id="visuais"></div>
   </section>`;
+  desenharVisuais();
   tela.querySelectorAll('[data-pacote]').forEach((b) => (b.onclick = async () => {
     b.disabled = true;
     try {
@@ -465,6 +468,41 @@ async function telaLoja() {
       ab.scrollIntoView({ behavior: 'smooth' });
     } catch (e) { aviso(e.message); }
     b.disabled = false;
+  }));
+}
+
+// Arenas e versos: comprar e escolher.
+async function desenharVisuais(dados) {
+  const caixa = $('#visuais');
+  if (!caixa) return;
+  const j = dados || await api('loja', 'visuais', { _get: {} });
+  const botao = (tipo, i) => i.usando ? '<span class="ok">✓ Em uso</span>'
+    : i.tenho ? `<button data-usar="${tipo}:${esc(i.id)}">Usar</button>`
+    : `<button class="principal" data-comprar="${tipo}:${esc(i.id)}">Comprar por ${i.preco} 🪙</button>`;
+  const aleat = j.escolha.arena === 'aleatoria';
+  caixa.innerHTML = `
+    <h3>Arenas</h3>
+    <div class="visuais-grade">
+      <div class="vis-item ${aleat ? 'usando' : ''}"><div class="vis-arena aleatoria"><span>🎲</span></div><b>Aleatória</b><small>Troca a cada 10 rodadas entre as suas arenas</small>
+        ${aleat ? '<span class="ok">✓ Em uso</span>' : '<button data-usar="arena:aleatoria">Usar</button>'}</div>
+      ${j.arenas.map((a) => `<div class="vis-item ${a.usando ? 'usando' : ''} ${a.tenho ? '' : 'bloq'}">
+        <div class="vis-arena partida-mini" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : ''}><span>${esc(a.icone)}</span></div>
+        <b>${esc(a.nome)}</b>${a.preco ? '' : '<small>Grátis</small>'}${botao('arena', a)}</div>`).join('')}
+    </div>
+    <h3>Versos das cartas</h3>
+    <div class="visuais-grade versos">
+      ${j.versos.map((v) => `<div class="vis-item ${v.usando ? 'usando' : ''} ${v.tenho ? '' : 'bloq'}">
+        ${versoHTML('', v)}<b>${esc(v.icone)} ${esc(v.nome)}</b>${v.preco ? '' : '<small>Grátis</small>'}${botao('verso', v)}</div>`).join('')}
+    </div>`;
+  caixa.querySelectorAll('[data-usar],[data-comprar]').forEach((b) => (b.onclick = async () => {
+    const comprar = !!b.dataset.comprar;
+    const [tipo, id] = (b.dataset.comprar || b.dataset.usar).split(':');
+    b.disabled = true;
+    try {
+      const r = await api('loja', comprar ? 'comprar_visual' : 'usar_visual', { tipo, id });
+      if (comprar) aviso('Comprado e já em uso!', 'ok');
+      desenharVisuais(r);
+    } catch (e) { aviso(e.message); b.disabled = false; }
   }));
 }
 
@@ -580,13 +618,13 @@ function mostrarPartida(p) {
   if (g.fim) return fimDePartida(p, g);
   const h = g.habilidade;
   if (sp.armada && !(h && h.pode && h.quando === 'jogada' && g.minha_vez)) sp.armada = false;
-  $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada, estrelas: g.estrelas, arena: g.arena && g.arena.atributo });
+  $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada, estrelas: g.estrelas });
   const ex = g.extras_carta || {};
   const chips = [];
   if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(g.estrelas)} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
-  $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML();
+  $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
   $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
   $('#et-minha').textContent = `${g.energia}/${g.energia_max}`;
@@ -598,7 +636,7 @@ function mostrarPartida(p) {
   $('#golpe').innerHTML = painelHab(h, g, sp);
   relogio(p, g);
   if (g.minha_vez) {
-    $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${g.arena ? `<br><small class="sub">${esc(g.arena.icone)} ${esc(nomeAtributo(g.arena.atributo))} vale +${g.bonus_arena}% nesta arena.</small>` : ''}${chipsHTML}`;
+    $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${chipsHTML}`;
     $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
@@ -613,9 +651,10 @@ function atualizarPlacar(g) {
   $('#n-minhas').textContent = g.minhas;
   $('#n-dele').textContent = g.dele;
   $('#v-minhas').textContent = g.vencidas || 0;
-  $('#pilha-minha').innerHTML = pilhaHTML(g.minhas);
-  $('#pilha-dele').innerHTML = pilhaHTML(g.dele);
-  $('#pilha-mesa').innerHTML = pilhaHTML(g.mesa);
+  const vis = g.visual || {};
+  $('#pilha-minha').innerHTML = pilhaHTML(g.minhas, vis.verso_meu);
+  $('#pilha-dele').innerHTML = pilhaHTML(g.dele, vis.verso_dele);
+  $('#pilha-mesa').innerHTML = pilhaHTML(g.mesa, vis.verso_meu);
   $('#monte-mesa').hidden = !g.mesa;
   $('#v-dele').textContent = g.vencidas_dele || 0;
   const tot = g.total_cartas || (g.minhas + g.dele + g.mesa) || 1;
@@ -623,19 +662,20 @@ function atualizarPlacar(g) {
   $('#cabo-mesa').style.width = (100 * g.mesa / tot) + '%';
   $('#cabo-ele').style.width = (100 * g.dele / tot) + '%';
   $('#regra-vitoria').innerHTML = `<b>Como ganhar:</b> vença rodadas para tomar as cartas do rival. Quem ficar com as ${tot} cartas vence. Se chegar à rodada ${g.max_rodadas}, ganha quem tiver mais cartas.`;
-  mostrarArena(g.fim ? null : g.arena);
+  mostrarArena(vis.arena);
   $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
   $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
-  $('#arena').innerHTML = g.arena && !g.fim ? `<span class="arena-box" title="Quem escolher ${esc(nomeAtributo(g.arena.atributo))} ganha +${g.bonus_arena}%">${esc(g.arena.icone)} ${esc(g.arena.nome)}: <b>${esc(nomeAtributo(g.arena.atributo))} +${g.bonus_arena}%</b>
-    <small>${g.arena_muda_em ? `muda em ${g.arena_muda_em} rodada${g.arena_muda_em > 1 ? 's' : ''}` : ''}</small></span>` : '';
+  $('#arena').innerHTML = vis.arena ? `<span class="arena-box" title="Arena é só visual. Troque na Loja.">${esc(vis.arena.icone)} ${esc(vis.arena.nome)}</span>` : '';
 }
 
 // Monte de cartas viradas: a altura da pilha cresce com a quantidade.
-function pilhaHTML(n) {
+function pilhaHTML(n, verso = null) {
   const camadas = Math.min(n, 10);
+  const id = verso && verso.id ? verso.id : 'classico';
+  const img = verso && verso.imagem ? `;--verso-img:url('${esc(verso.imagem)}')` : '';
   let h = '';
   for (let i = 0; i < camadas; i++) h += `<i style="--i:${i}"></i>`;
-  return `<div class="pilha-cartas" style="--n:${camadas}">${h}${n ? '' : '<span class="vazio-monte">vazio</span>'}</div><b class="pilha-n">${n}</b>`;
+  return `<div class="pilha-cartas v-${esc(id)}${img ? ' com-img' : ''}" style="--n:${camadas}${img}">${h}${n ? '' : '<span class="vazio-monte">vazio</span>'}</div><b class="pilha-n">${n}</b>`;
 }
 
 function pips(n, max) {
@@ -754,9 +794,6 @@ function revelar(g, p) {
   if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
   const xm = u.extras_meu || {};
   const xd = u.extras_dele || {};
-  const arenaNome = u.arena ? `${esc(u.arena.icone)} ${esc(u.arena.nome)}` : 'Arena';
-  if (xm.arena) ef.push(`${arenaNome}: +${xm.arena}% para você`);
-  if (xd.arena) ef.push(`${arenaNome}: +${xd.arena}% para ${nomeOp}`);
   if (xm.sinergia) ef.push(`Sinergia ${esc(u.minha.titulo)}: +${xm.sinergia}% para você`);
   if (xd.sinergia) ef.push(`Sinergia ${esc(u.dele.titulo)}: +${xd.sinergia}% para ${nomeOp}`);
   if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
@@ -765,7 +802,13 @@ function revelar(g, p) {
   u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
   if (u.escudo) ef.push('O Escudo salvou a carta!');
   if (g.energia_extra) ef.push(`Você perdeu ${g.seq_derrotas} seguidas: +1 ⚡ extra!`);
-  $('#msg').innerHTML = `${quem} <b>${esc(atr ? atr.nome : u.atributo)}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
+  let nomeEsc = esc(atr ? atr.nome : u.atributo);
+  if (atr && u.atributo === 'espirito') {
+    const nm = nomeAtr(u.minha, atr).nome, nd = nomeAtr(u.dele, atr).nome;
+    nomeEsc = nm === nd ? esc(nm) : `energia: ${esc(nm)} × ${esc(nd)}`;
+    ef.unshift(`${esc(nm)} ${fmt(u.valor_meu)} × ${esc(nd)} ${fmt(u.valor_dele)}`);
+  }
+  $('#msg').innerHTML = `${quem} <b>${nomeEsc}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);
 }
@@ -777,8 +820,8 @@ function fimDePartida(p, g) {
   $('#relogio').textContent = '';
   const t = { vitoria: 'Vitória!', derrota: 'Derrota', empate: 'Empate' }[g.fim.resultado];
   const pr = g.fim.premio;
-  $('#minha-carta').innerHTML = versoHTML();
-  $('#carta-dele').innerHTML = versoHTML();
+  $('#minha-carta').innerHTML = versoHTML('', g.visual && g.visual.verso_meu);
+  $('#carta-dele').innerHTML = versoHTML('', g.visual && g.visual.verso_dele);
   $('#golpe').innerHTML = '';
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>

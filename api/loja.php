@@ -3,6 +3,7 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
+require __DIR__ . '/../lib/visual.php';
 
 function pacotes(): array
 {
@@ -25,6 +26,24 @@ api(function (string $acao, array $in, string $metodo) {
     switch ($acao) {
         case 'pacotes':
             return ['pacotes' => array_values(pacotes())];
+
+        case 'visuais':
+            return visual_tudo($uid);
+
+        case 'comprar_visual':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            visual_comprar($uid, (string)($in['tipo'] ?? ''), (string)($in['id'] ?? ''));
+            visual_escolher($uid, (string)$in['tipo'], (string)$in['id']); // já passa a usar
+            return visual_tudo($uid) + ['usuario' => usuario($uid)];
+
+        case 'usar_visual':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            visual_escolher($uid, (string)($in['tipo'] ?? ''), (string)($in['id'] ?? ''));
+            return visual_tudo($uid);
 
         case 'abrir':
             $pac = pacotes()[(string)($in['pacote'] ?? '')] ?? null;

@@ -160,32 +160,21 @@ $cat2 = [
     'd1' => ['id' => 'd1', 'grupo' => 'B', 'mestra' => false, 'titulo' => 'Dragon Ball', 'valores' => ['f' => 110, 'p' => 50]],
     'd2' => ['id' => 'd2', 'grupo' => 'B', 'mestra' => false, 'titulo' => 'Bleach', 'valores' => ['f' => 10, 'p' => 10]],
 ];
-$d2 = ['arenas' => [['id' => 'vulcao', 'nome' => 'Vulcão', 'icone' => '🌋', 'atributo' => 'f'], ['id' => 'templo', 'nome' => 'Templo', 'icone' => '⛩️', 'atributo' => 'p']],
-    'bonus_arena' => 15, 'arena_troca' => 2, 'bonus_estrela' => 2];
+$d2 = ['bonus_estrela' => 2];
 ok(regras_sinergia(['n1', 'n2', 'n3', 'd1', 'd2'], $cat2, [2 => 3, 3 => 6, 4 => 9, 5 => 12]) === ['Naruto' => 6], 'sinergia: 3 cartas de Naruto dão +6%, anime com 1 carta não dá');
 $e = regras_nova([], [], 50, 0, 0, $d2);
-ok(in_array($e['arena']['id'], ['vulcao', 'templo'], true), 'partida começa com uma arena sorteada');
-$e['arena'] = $d2['arenas'][0];
+ok(!isset($e['arena']), 'arena não entra nas regras (é só visual)');
 $e['montes'] = ['1' => ['n1', 'n2'], '2' => ['d1', 'd2']];
 $e['vez'] = 1;
 $e2 = regras_jogar($e, 1, 'f', $cat2, $atr2, 0, $d2);
-ok($e2['ultima']['vencedor'] === 1 && $e2['ultima']['valores'][0] == 115.0 && $e2['ultima']['extras']['1'] === ['arena' => 15], 'arena: quem escolhe o atributo da arena ganha +15% (100 -> 115 vence 110)');
-ok($e2['stats']['1']['rodadas'] === 1 && $e2['stats']['1']['arena'] === 1, 'conta rodada vencida com bônus da arena');
-$e3 = $e;
-$e3['vez'] = 2;
-$e3 = regras_jogar($e3, 2, 'f', $cat2, $atr2, 0, $d2);
-ok($e3['ultima']['vencedor'] === 2 && empty($e3['ultima']['extras']['1']), 'arena: quem não escolheu não ganha o bônus');
+ok($e2['ultima']['vencedor'] === 2 && empty($e2['ultima']['extras']['1']), 'sem bônus de arena: 100 perde para 110');
+ok($e2['stats']['2']['rodadas'] === 1, 'conta rodada vencida');
 $e4 = $e;
 $e4['sinergia']['1'] = ['Naruto' => 6];
 $e4['estrelas']['1'] = ['n1' => 3];
 $e4 = regras_jogar($e4, 1, 'p', $cat2, $atr2, 0, $d2);
 ok($e4['ultima']['vencedor'] === 1 && $e4['ultima']['extras']['1'] === ['sinergia' => 6, 'estrelas' => 4], 'sinergia +6% e 3 estrelas +4% desempatam 50 x 50');
 ok($e4['stats']['1']['sinergia'] === 1, 'conta rodada vencida com sinergia');
-$v = regras_visao($e, 1, $cat2, $d2);
-ok($v['arena']['id'] === 'vulcao' && $v['arena_muda_em'] === 2, 'jogador vê a arena e quando ela muda');
-$e5 = regras_jogar($e, 1, 'p', $cat2, $atr2, 0, $d2);
-$e5 = regras_jogar($e5, $e5['vez'], 'p', $cat2, $atr2, 0, $d2);
-ok($e5['arena']['id'] === 'templo', 'a arena muda depois de N rodadas');
 
 // ----- Energia: +1 a cada 2 rodadas; derrotas seguidas a partir da 2ª dão +1 extra -----
 $d3 = $d2 + ['energia' => ['inicial' => 1, 'maximo' => 5], 'energia_cada' => 2, 'energia_sequencia' => 2];
@@ -198,7 +187,6 @@ for ($i = 0; $i < 8; $i++) {
     $fracas[] = "w$i";
 }
 $e = regras_nova($fortes, $fracas, 50, 0, 0, ['energia' => ['inicial' => 1, 'maximo' => 5]]);
-$e['arena'] = null;
 $e['montes'] = ['1' => $fortes, '2' => $fracas];
 $e['vez'] = 1;
 $en = [];

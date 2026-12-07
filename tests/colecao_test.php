@@ -1,5 +1,5 @@
 <?php
-// Teste de estrelas (evoluir repetidas), álbuns por anime, missões diárias e arena/sinergia na partida.
+// Teste de estrelas (evoluir repetidas), álbuns por anime, missões diárias, sinergia, arenas/versos (visuais) e 6º atributo por anime.
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/colecao_test.php http://127.0.0.1:8099
 // Precisa rodar no computador do banco (dá cartas direto no banco). Para ir rápido: 'pausa_ia' => 0 no config.local.php.
 declare(strict_types=1);
@@ -93,28 +93,33 @@ ok($r['ok'], 'salva deck com 4 cartas de ' . $anime);
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'normal']);
 $p = $r['partida'];
 $g = $p['jogo'];
-ok(!empty($g['arena']['nome']) && $g['arena_muda_em'] >= 1 && $g['arena_muda_em'] <= 10, 'partida mostra a arena: ' . ($g['arena']['icone'] ?? '') . ' ' . ($g['arena']['nome'] ?? ''));
+ok(!isset($g['arena']) && !empty($g['visual']['arena']['nome']), 'arena é só visual: ' . ($g['visual']['arena']['icone'] ?? '') . ' ' . ($g['visual']['arena']['nome'] ?? ''));
+ok(in_array($g['visual']['arena']['id'], ['vulcao', 'biblioteca', 'cidade'], true), 'na "Aleatória" só aparecem arenas que o jogador tem');
+ok($g['visual']['verso_meu']['id'] === 'classico' && $g['visual']['verso_dele']['id'] === 'ia', 'versos: clássico (meu) e do computador');
+ok(!empty($g['carta']['visual']['sexto']), '6º atributo com nome do anime na carta: ' . ($g['carta']['visual']['sexto'] ?? '?'));
 ok(($g['sinergia'][$anime] ?? 0) === 9, "sinergia de $anime com 4 cartas: +9%");
 $est = json_decode((string)db()->query('SELECT estado FROM partidas WHERE id = ' . (int)$p['id'])->fetchColumn(), true);
 ok(($est['estrelas']['1'][$alvo] ?? 0) === 3, 'a carta evoluída entra na partida com 3 estrelas');
-$viuArena = false;
+$viuEnergia = false;
 for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
     if ($p['jogo']['minha_vez']) {
         $vals = $p['jogo']['carta']['valores'];
         arsort($vals);
-        $r = chamar($jar, 'partida', 'jogar', ['id' => $p['id'], 'atributo' => $p['jogo']['arena']['atributo']]);
+        $r = chamar($jar, 'partida', 'jogar', ['id' => $p['id'], 'atributo' => 'espirito']);
         if (!$r['ok']) {
             ok(false, 'jogada recusada: ' . $r['erro']);
             break;
         }
         $p = $r['partida'];
-        $viuArena = $viuArena || isset($p['jogo']['ultima']['extras_meu']['arena']);
+        $u = $p['jogo']['ultima'] ?? null;
+        $viuEnergia = $viuEnergia || ($u && $u['atributo'] === 'espirito' && !empty($u['minha']['visual']['sexto']) && !empty($u['dele']['visual']['sexto'])
+            && !isset($u['extras_meu']['arena']));
     } else {
         $p = chamar($jar, 'partida', 'estado', null, ['id' => $p['id']])['partida'];
     }
 }
 ok((bool)$p['jogo']['fim'], 'partida termina');
-ok($viuArena, 'escolher o atributo da arena dá o bônus na rodada');
+ok($viuEnergia, 'rodada no 6º atributo compara a energia dos dois animes, sem bônus de arena');
 $d = chamar($jar, 'extras', 'missoes')['diarias'];
 $porIdx = array_column($d, null, 'idx');
 ok($porIdx[1]['progresso'] === 1, 'diária "jogar" avança com a partida');
@@ -124,6 +129,28 @@ ok(!chamar($jar, 'extras', 'resgatar_diaria', ['idx' => 1])['ok'], 'diária só 
 $porIdx = array_column($r['diarias'], null, 'idx');
 ok($porIdx[0]['progresso'] === 1 && !chamar($jar, 'extras', 'resgatar_diaria', ['idx' => 0])['ok'], 'baú conta 1 de 3 e ainda não abre');
 ok(chamar($jar, 'extras', 'novidades')['ok'], 'novidades do início funcionam com as diárias');
+
+// ----- Arenas e versos (Loja) -----
+$v = chamar($jar, 'loja', 'visuais');
+$arenas = array_column($v['arenas'], null, 'id');
+$versos = array_column($v['versos'], null, 'id');
+ok($arenas['vulcao']['tenho'] && !$arenas['lua']['tenho'] && $v['escolha']['arena'] === 'aleatoria', 'arenas grátis já vêm, as outras ficam na Loja');
+ok($versos['classico']['usando'] && $versos['chamas']['tenho'] && !$versos['dragao']['tenho'], 'versos: clássico em uso, chamas grátis, dragão bloqueado');
+ok(!chamar($jar, 'loja', 'usar_visual', ['tipo' => 'arena', 'id' => 'lua'])['ok'], 'não usa arena que não comprou');
+db()->prepare('UPDATE usuarios SET moedas = 10 WHERE id = ?')->execute([$uid]);
+$r = chamar($jar, 'loja', 'comprar_visual', ['tipo' => 'arena', 'id' => 'lua']);
+ok(!$r['ok'] && str_contains($r['erro'], 'insuficientes'), 'sem moedas não compra');
+db()->prepare('UPDATE usuarios SET moedas = 2000 WHERE id = ?')->execute([$uid]);
+$r = chamar($jar, 'loja', 'comprar_visual', ['tipo' => 'arena', 'id' => 'lua']);
+ok($r['ok'] && $r['escolha']['arena'] === 'lua' && $r['usuario']['moedas'] === 2000 - $arenas['lua']['preco'], 'compra a arena e já usa');
+ok(!chamar($jar, 'loja', 'comprar_visual', ['tipo' => 'arena', 'id' => 'lua'])['ok'], 'não compra duas vezes');
+$r = chamar($jar, 'loja', 'comprar_visual', ['tipo' => 'verso', 'id' => 'dragao']);
+ok($r['ok'] && $r['escolha']['verso'] === 'dragao', 'compra o verso dragão');
+ok(chamar($jar, 'loja', 'usar_visual', ['tipo' => 'verso', 'id' => 'chamas'])['ok'], 'troca para o verso chamas (grátis)');
+$r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'facil']);
+$g = $r['partida']['jogo'];
+ok($g['visual']['arena']['id'] === 'lua' && $g['visual']['verso_meu']['id'] === 'chamas', 'a partida usa a arena e o verso escolhidos');
+chamar($jar, 'partida', 'desistir', ['id' => $r['partida']['id']]);
 
 echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
 exit($falhas ? 1 : 0);

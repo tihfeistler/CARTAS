@@ -12,13 +12,33 @@ RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / 'data/fonte/personagens.txt'
 SAIDA = RAIZ / 'data/cartas.json'
 ATRS = ['forca', 'velocidade', 'poder', 'inteligencia', 'resistencia', 'espirito']
-NOVO_ATR = {'id': 'espirito', 'nome': 'Espírito', 'unidade': '', 'maior_vence': True}  # força de vontade
+NOVO_ATR = {'id': 'espirito', 'nome': 'Aura', 'unidade': '', 'maior_vence': True}
+# 6º atributo = a energia de cada universo. Por baixo é o mesmo atributo: Chakra 62 enfrenta Ki 87.
+NOMES_ATR = {'poder': 'Técnica', 'espirito': 'Aura'}
+SEXTO_PADRAO = ('Aura', 'AUR')
+SEXTO = {
+    'Dragon Ball': ('Ki', 'KI'), 'Naruto': ('Chakra', 'CHK'), 'One Piece': ('Haki', 'HAK'), 'Bleach': ('Reiatsu', 'REI'),
+    'Jujutsu Kaisen': ('Energia Amaldiçoada', 'AMA'), 'My Hero Academia': ('Individualidade', 'IND'),
+    'Attack on Titan': ('Poder Titã', 'TIT'), 'Demon Slayer': ('Respiração', 'RSP'), 'Fullmetal Alchemist': ('Alquimia', 'ALQ'),
+    'Hunter x Hunter': ('Nen', 'NEN'), 'Saint Seiya': ('Cosmo', 'COS'), 'Fairy Tail': ('Magia', 'MAG'),
+    'Yu-Gi-Oh!': ('Ka', 'KA'), 'Pokémon': ('Aura', 'AUR'), 'Sailor Moon': ('Cristal', 'CRI'), 'Evangelion': ('Sincronia', 'SIN'),
+    'Inuyasha': ('Youki', 'YOU'), 'Chainsaw Man': ('Pacto', 'PAC'), "JoJo's Bizarre Adventure": ('Stand', 'STD'),
+    'Black Clover': ('Mana', 'MAN'), 'Kuroko no Basket': ('Zona', 'ZON'), 'Yu Yu Hakusho': ('Reiki', 'RKI'),
+    'Code Geass': ('Geass', 'GEA'), 'Tokyo Ghoul': ('Kagune', 'KAG'), 'Mob Psycho 100': ('Psíquico', 'PSI'),
+    'Frieren': ('Mana', 'MAN'), 'Solo Leveling': ('Mana', 'MAN'), 'Dr. Stone': ('Ciência', 'CIE'), 'Fire Force': ('Chamas', 'CHM'),
+    'Gintama': ('Bushido', 'BSH'), 'Re:Zero': ('Mana', 'MAN'), 'KonoSuba': ('Mana', 'MAN'), 'Overlord': ('Mana', 'MAN'),
+    'Tensura': ('Magicule', 'MGC'), 'Dandadan': ('Oculto', 'OCU'), 'Blue Lock': ('Ego', 'EGO'), 'Gurren Lagann': ('Espiral', 'ESP'),
+    'Kaiju No. 8': ('Força Kaiju', 'KAI'), 'Magi': ('Magoi', 'MGO'), 'Rurouni Kenshin': ('Ki', 'KI'), 'Hokuto no Ken': ('Touki', 'TOU'),
+    'Mushoku Tensei': ('Mana', 'MAN'), 'Seven Deadly Sins': ('Magia', 'MAG'), 'Akame ga Kill': ('Teigu', 'TEI'),
+    'Soul Eater': ('Alma', 'ALM'), 'Noragami': ('Shinki', 'SHI'), 'Made in Abyss': ('Abismo', 'ABI'), 'Mashle': ('Magia', 'MAG'),
+    'Hellsing': ('Sangue', 'SAN'), 'Digimon': ('Digievolução', 'DIG'), 'Sword Art Online': ('Sistema', 'SIS'),
+}
 ELEM = {'f': 'fogo', 'v': 'vento', 't': 'terra', 'r': 'raio', 'a': 'agua'}
 PERFIL = {  # ajuste por atributo: força, velocidade, poder, inteligência, resistência, espírito
     'L': (9, 2, 0, -10, 6, 5), 'V': (-2, 13, -2, 0, -5, -2), 'M': (-5, 0, 13, 2, -4, 4),
     'E': (-10, 0, -2, 0, -4, 3), 'T': (5, -7, 0, -6, 13, 2), 'B': (1, 1, 1, 1, 1, 1),
 }
-FRASE = {'L': 'Lutador de linha de frente', 'V': 'Rápido e difícil de acertar', 'M': 'Especialista em poder especial',
+FRASE = {'L': 'Lutador de linha de frente', 'V': 'Rápido e difícil de acertar', 'M': 'Especialista em técnicas',
          'E': 'Estrategista que vence pela cabeça', 'T': 'Aguenta qualquer pancada', 'B': 'Equilibrado em tudo'}
 CUSTO_EFEITO = {'espiar': 1, 'trocar': 1, 'foco': 2, 'escudo': 2}
 GRUPOS = 'ABCDEFGH'
@@ -107,12 +127,13 @@ def main():
         ids[cid] = True
         an = f['anime']
         el = ELEM.get(f['elemento']) or list(ELEM.values())[int(hashlib.md5(cid.encode()).hexdigest(), 16) % 5]
-        desc = desc_antiga.get(cid) or f"{FRASE[f['perfil']]} de {an['nome']}."
+        desc = (desc_antiga.get(cid) or f"{FRASE[f['perfil']]} de {an['nome']}.").replace('poder especial', 'técnicas')
         if f['versao'] and cid != pers:
             desc = f"{f['nome']} na fase {f['versao']}. {FRASE[f['perfil']]}."
         k = {'id': cid, 'codigo': '', 'grupo': '', 'nome': f['nome'], 'versao': f['versao'] or None,
              'personagem': pers, 'titulo': an['nome'], 'raridade': raridade(f['forca']), 'mestra': f['mestra'],
-             'descricao': desc, 'visual': {'cor1': an['cor1'], 'cor2': an['cor2'], 'emblema': an['emblema']},
+             'descricao': desc, 'visual': {'cor1': an['cor1'], 'cor2': an['cor2'], 'emblema': an['emblema'],
+                        'sexto': SEXTO.get(an['nome'], SEXTO_PADRAO)[0], 'sexto_curto': SEXTO.get(an['nome'], SEXTO_PADRAO)[1]},
              'valores': valores(cid, f['forca'], f['perfil']), 'elemento': el,
              'habilidade': golpe(f['golpe'], f['forca'], cid != pers), 'busca': f['busca'] or f['nome'],
              'wiki': an['wiki'] or None, 'forca_base': f['forca']}
@@ -144,7 +165,12 @@ def main():
     novo = {x: antigo[x] for x in ['tema', 'aviso', 'atributos', 'elementos', 'bonus_elemento', 'efeitos', 'energia']}
     if not any(a['id'] == NOVO_ATR['id'] for a in novo['atributos']):
         novo['atributos'].append(NOVO_ATR)
-    novo['animes'] = [{'nome': a['nome'], 'wiki': a['wiki'], 'chave': a['chave'], 'emblema': a['emblema']} for a in animes.values()]
+    for a in novo['atributos']:
+        a['nome'] = NOMES_ATR.get(a['id'], a['nome'])
+    novo['animes'] = [{'nome': a['nome'], 'wiki': a['wiki'], 'chave': a['chave'], 'emblema': a['emblema'],
+                       'sexto': SEXTO.get(a['nome'], SEXTO_PADRAO)[0]} for a in animes.values()]
+    sem = sorted(a for a in animes if a not in SEXTO)
+    print('animes com o 6º atributo padrão (Aura):', ', '.join(sem))
     novo['cartas'] = saida
     novo['pacotes'] = antigo['pacotes']
     SAIDA.write_text(json.dumps(novo, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

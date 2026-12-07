@@ -16,7 +16,7 @@
   },
   {
    "id": "poder",
-   "nome": "Poder especial",
+   "nome": "Técnica",
    "unidade": "",
    "maior_vence": true
   },
@@ -34,7 +34,7 @@
   },
   {
    "id": "espirito",
-   "nome": "Espírito",
+   "nome": "Aura",
    "unidade": "",
    "maior_vence": true
   }
@@ -116,7 +116,8 @@
    "chave": [
     "dragon ball"
    ],
-   "emblema": "🐉"
+   "emblema": "🐉",
+   "sexto": "Ki"
   },
   {
    "nome": "Naruto",
@@ -124,7 +125,8 @@
    "chave": [
     "naruto"
    ],
-   "emblema": "🍥"
+   "emblema": "🍥",
+   "sexto": "Chakra"
   },
   {
    "nome": "One Piece",
@@ -132,7 +134,8 @@
    "chave": [
     "one piece"
    ],
-   "emblema": "🏴‍☠️"
+   "emblema": "🏴‍☠️",
+   "sexto": "Haki"
   },
   {
    "nome": "Bleach",
@@ -140,7 +143,8 @@
    "chave": [
     "bleach"
    ],
-   "emblema": "⚔️"
+   "emblema": "⚔️",
+   "sexto": "Reiatsu"
   },
   {
    "nome": "Jujutsu Kaisen",
@@ -148,7 +152,8 @@
    "chave": [
     "jujutsu"
    ],
-   "emblema": "👁️"
+   "emblema": "👁️",
+   "sexto": "Energia Amaldiçoada"
   },
   {
    "nome": "My Hero Academia",
@@ -157,7 +162,8 @@
     "hero academia",
     "boku no hero"
    ],
-   "emblema": "💥"
+   "emblema": "💥",
+   "sexto": "Individualidade"
   },
   {
    "nome": "Attack on Titan",
@@ -166,7 +172,8 @@
     "attack on titan",
     "shingeki"
    ],
-   "emblema": "🧱"
+   "emblema": "🧱",
+   "sexto": "Poder Titã"
   },
   {
    "nome": "Demon Slayer",
@@ -175,7 +182,8 @@
     "kimetsu",
     "demon slayer"
    ],
-   "emblema": "🌸"
+   "emblema": "🌸",
+   "sexto": "Respiração"
   },
   {
    "nome": "Fullmetal Alchemist",
@@ -184,7 +192,8 @@
     "fullmetal",
     "hagane"
    ],
-   "emblema": "⚗️"
+   "emblema": "⚗️",
+   "sexto": "Alquimia"
   },
   {
    "nome": "Death Note",
@@ -192,7 +201,8 @@
    "chave": [
     "death note"
    ],
-   "emblema": "📓"
+   "emblema": "📓",
+   "sexto": "Aura"
   },
   {
    "nome": "Hunter x Hunter",
@@ -201,7 +211,8 @@
     "hunter x hunter",
     "hunter × hunter"
    ],
-   "emblema": "🎣"
+   "emblema": "🎣",
+   "sexto": "Nen"
   },
   {
    "nome": "Saint Seiya",
@@ -211,7 +222,8 @@
     "seinto seiya",
     "knights of the zodiac"
    ],
-   "emblema": "🌠"
+   "emblema": "🌠",
+   "sexto": "Cosmo"
   },
   {
    "nome": "One Punch Man",
@@ -220,7 +232,8 @@
     "one punch",
     "one-punch"
    ],
-   "emblema": "👊"
+   "emblema": "👊",
+   "sexto": "Aura"
   },
   {
    "nome": "Sword Art Online",
@@ -228,7 +241,8 @@
    "chave": [
     "sword art"
    ],
-   "emblema": "🎮"
+   "emblema": "🎮",
+   "sexto": "Sistema"
   },
   {
    "nome": "Fairy Tail",
@@ -236,7 +250,8 @@
    "chave": [
     "fairy tail"
    ],
-   "emblema": "🔥"
+   "emblema": "🔥",
+   "sexto": "Magia"
   },
   {
    "nome": "Yu-Gi-Oh!",
@@ -246,7 +261,8 @@
     "yuu",
     "yu☆gi☆oh"
    ],
-   "emblema": "🃏"
+   "emblema": "🃏",
+   "sexto": "Ka"
   },
   {
    "nome": "Pokémon",
@@ -254,7 +270,8 @@
    "chave": [
     "pok"
    ],
-   "emblema": "⚡"
+   "emblema": "⚡",
+   "sexto": "Aura"
   },
   {
    "nome": "Sailor Moon",
@@ -263,7 +280,8 @@
     "sailor moon",
     "bishoujo senshi"
    ],
-   "emblema": "🌙"
+   "emblema": "🌙",
+   "sexto": "Cristal"
   },
   {
    "nome": "Evangelion",
@@ -271,7 +289,8 @@
    "chave": [
     "evangelion"
    ],
-   "emblema": "🤖"
+   "emblema": "🤖",
+   "sexto": "Sincronia"
   },
   {
    "nome": "Cowboy Bebop",
@@ -279,7 +298,8 @@
    "chave": [
     "bebop"
    ],
-   "emblema": "🚀"
+   "emblema": "🚀",
+   "sexto": "Aura"
   },
   {
    "nome": "Inuyasha",
@@ -287,7 +307,8 @@
    "chave": [
     "inuyasha"
    ],
-   "emblema": "🗡️"
+   "emblema": "🗡️",
+   "sexto": "Youki"
   },
   {
    "nome": "Chainsaw Man",
@@ -295,7 +316,8 @@
    "chave": [
     "chainsaw man"
    ],
-   "emblema": "🪚"
+   "emblema": "🪚",
+   "sexto": "Pacto"
   },
   {
    "nome": "Spy x Family",
@@ -304,7 +326,8 @@
     "spy x family",
     "spy×family"
    ],
-   "emblema": "🕵️"
+   "emblema": "🕵️",
+   "sexto": "Aura"
   },
   {
    "nome": "Tokyo Revengers",
@@ -312,7 +335,8 @@
    "chave": [
     "tokyo revengers"
    ],
-   "emblema": "🏍️"
+   "emblema": "🏍️",
+   "sexto": "Aura"
   },
   {
    "nome": "JoJo's Bizarre Adventure",
@@ -320,7 +344,8 @@
    "chave": [
     "jojo"
    ],
-   "emblema": "⭐"
+   "emblema": "⭐",
+   "sexto": "Stand"
   },
   {
    "nome": "Black Clover",
@@ -328,7 +353,8 @@
    "chave": [
     "black clover"
    ],
-   "emblema": "🍀"
+   "emblema": "🍀",
+   "sexto": "Mana"
   },
   {
    "nome": "Haikyuu!!",
@@ -337,7 +363,8 @@
     "haikyuu",
     "haikyu"
    ],
-   "emblema": "🏐"
+   "emblema": "🏐",
+   "sexto": "Aura"
   },
   {
    "nome": "Kuroko no Basket",
@@ -345,7 +372,8 @@
    "chave": [
     "kuroko"
    ],
-   "emblema": "🏀"
+   "emblema": "🏀",
+   "sexto": "Zona"
   },
   {
    "nome": "Yu Yu Hakusho",
@@ -354,7 +382,8 @@
     "yu yu hakusho",
     "yuu yuu hakusho"
    ],
-   "emblema": "👻"
+   "emblema": "👻",
+   "sexto": "Reiki"
   },
   {
    "nome": "Code Geass",
@@ -362,7 +391,8 @@
    "chave": [
     "code geass"
    ],
-   "emblema": "♟️"
+   "emblema": "♟️",
+   "sexto": "Geass"
   },
   {
    "nome": "Tokyo Ghoul",
@@ -370,7 +400,8 @@
    "chave": [
     "tokyo ghoul"
    ],
-   "emblema": "🎭"
+   "emblema": "🎭",
+   "sexto": "Kagune"
   },
   {
    "nome": "Mob Psycho 100",
@@ -378,7 +409,8 @@
    "chave": [
     "mob psycho"
    ],
-   "emblema": "🌀"
+   "emblema": "🌀",
+   "sexto": "Psíquico"
   },
   {
    "nome": "Frieren",
@@ -386,7 +418,8 @@
    "chave": [
     "frieren"
    ],
-   "emblema": "🧝"
+   "emblema": "🧝",
+   "sexto": "Mana"
   },
   {
    "nome": "Solo Leveling",
@@ -395,7 +428,8 @@
     "solo leveling",
     "ore dake level up"
    ],
-   "emblema": "⚔️"
+   "emblema": "⚔️",
+   "sexto": "Mana"
   },
   {
    "nome": "Dr. Stone",
@@ -404,7 +438,8 @@
     "dr. stone",
     "dr.stone"
    ],
-   "emblema": "🧪"
+   "emblema": "🧪",
+   "sexto": "Ciência"
   },
   {
    "nome": "Fire Force",
@@ -413,7 +448,8 @@
     "fire force",
     "enen no shouboutai"
    ],
-   "emblema": "🚒"
+   "emblema": "🚒",
+   "sexto": "Chamas"
   },
   {
    "nome": "Vinland Saga",
@@ -421,7 +457,8 @@
    "chave": [
     "vinland saga"
    ],
-   "emblema": "⛵"
+   "emblema": "⛵",
+   "sexto": "Aura"
   },
   {
    "nome": "Berserk",
@@ -429,7 +466,8 @@
    "chave": [
     "berserk"
    ],
-   "emblema": "🗡️"
+   "emblema": "🗡️",
+   "sexto": "Aura"
   },
   {
    "nome": "Gintama",
@@ -437,7 +475,8 @@
    "chave": [
     "gintama"
    ],
-   "emblema": "🍬"
+   "emblema": "🍬",
+   "sexto": "Bushido"
   },
   {
    "nome": "Re:Zero",
@@ -446,7 +485,8 @@
     "re:zero",
     "re:zero kara"
    ],
-   "emblema": "⏳"
+   "emblema": "⏳",
+   "sexto": "Mana"
   },
   {
    "nome": "KonoSuba",
@@ -455,7 +495,8 @@
     "konosuba",
     "kono subarashii"
    ],
-   "emblema": "💫"
+   "emblema": "💫",
+   "sexto": "Mana"
   },
   {
    "nome": "Overlord",
@@ -463,7 +504,8 @@
    "chave": [
     "overlord"
    ],
-   "emblema": "💀"
+   "emblema": "💀",
+   "sexto": "Mana"
   },
   {
    "nome": "Tensura",
@@ -472,7 +514,8 @@
     "tensei shitara slime",
     "that time i got reincarnated"
    ],
-   "emblema": "💧"
+   "emblema": "💧",
+   "sexto": "Magicule"
   },
   {
    "nome": "Hellsing",
@@ -480,7 +523,8 @@
    "chave": [
     "hellsing"
    ],
-   "emblema": "🦇"
+   "emblema": "🦇",
+   "sexto": "Sangue"
   },
   {
    "nome": "Digimon",
@@ -488,7 +532,8 @@
    "chave": [
     "digimon"
    ],
-   "emblema": "🦖"
+   "emblema": "🦖",
+   "sexto": "Digievolução"
   },
   {
    "nome": "Dandadan",
@@ -496,7 +541,8 @@
    "chave": [
     "dandadan"
    ],
-   "emblema": "🛸"
+   "emblema": "🛸",
+   "sexto": "Oculto"
   },
   {
    "nome": "Blue Lock",
@@ -504,7 +550,8 @@
    "chave": [
     "blue lock"
    ],
-   "emblema": "⚽"
+   "emblema": "⚽",
+   "sexto": "Ego"
   },
   {
    "nome": "Assassination Classroom",
@@ -513,7 +560,8 @@
     "ansatsu kyoushitsu",
     "assassination classroom"
    ],
-   "emblema": "🐙"
+   "emblema": "🐙",
+   "sexto": "Aura"
   },
   {
    "nome": "Steins;Gate",
@@ -522,7 +570,8 @@
     "steins",
     "gate"
    ],
-   "emblema": "⌛"
+   "emblema": "⌛",
+   "sexto": "Aura"
   },
   {
    "nome": "Gurren Lagann",
@@ -531,7 +580,8 @@
     "gurren lagann",
     "tengen toppa"
    ],
-   "emblema": "🌀"
+   "emblema": "🌀",
+   "sexto": "Espiral"
   },
   {
    "nome": "Kaiju No. 8",
@@ -540,7 +590,8 @@
     "kaiju",
     "kaijuu"
    ],
-   "emblema": "🦎"
+   "emblema": "🦎",
+   "sexto": "Força Kaiju"
   },
   {
    "nome": "Magi",
@@ -548,7 +599,8 @@
    "chave": [
     "magi"
    ],
-   "emblema": "🧞"
+   "emblema": "🧞",
+   "sexto": "Magoi"
   },
   {
    "nome": "Rurouni Kenshin",
@@ -556,7 +608,8 @@
    "chave": [
     "rurouni kenshin"
    ],
-   "emblema": "⚔️"
+   "emblema": "⚔️",
+   "sexto": "Ki"
   },
   {
    "nome": "Hokuto no Ken",
@@ -565,7 +618,8 @@
     "hokuto no ken",
     "fist of the north star"
    ],
-   "emblema": "✊"
+   "emblema": "✊",
+   "sexto": "Touki"
   },
   {
    "nome": "Mushoku Tensei",
@@ -573,7 +627,8 @@
    "chave": [
     "mushoku tensei"
    ],
-   "emblema": "📜"
+   "emblema": "📜",
+   "sexto": "Mana"
   },
   {
    "nome": "Seven Deadly Sins",
@@ -582,7 +637,8 @@
     "nanatsu no taizai",
     "seven deadly sins"
    ],
-   "emblema": "🐷"
+   "emblema": "🐷",
+   "sexto": "Magia"
   },
   {
    "nome": "Promised Neverland",
@@ -591,7 +647,8 @@
     "yakusoku no neverland",
     "promised neverland"
    ],
-   "emblema": "🌳"
+   "emblema": "🌳",
+   "sexto": "Aura"
   },
   {
    "nome": "Hajime no Ippo",
@@ -599,7 +656,8 @@
    "chave": [
     "hajime no ippo"
    ],
-   "emblema": "🥊"
+   "emblema": "🥊",
+   "sexto": "Aura"
   },
   {
    "nome": "Bungo Stray Dogs",
@@ -608,7 +666,8 @@
     "bungou stray dogs",
     "bungo stray dogs"
    ],
-   "emblema": "📚"
+   "emblema": "📚",
+   "sexto": "Aura"
   },
   {
    "nome": "Toradora",
@@ -616,7 +675,8 @@
    "chave": [
     "toradora"
    ],
-   "emblema": "🐯"
+   "emblema": "🐯",
+   "sexto": "Aura"
   },
   {
    "nome": "Kimi no Na wa",
@@ -625,7 +685,8 @@
     "kimi no na wa",
     "your name"
    ],
-   "emblema": "☄️"
+   "emblema": "☄️",
+   "sexto": "Aura"
   },
   {
    "nome": "Studio Ghibli",
@@ -638,7 +699,8 @@
     "sen to chihiro",
     "howl"
    ],
-   "emblema": "🍃"
+   "emblema": "🍃",
+   "sexto": "Aura"
   },
   {
    "nome": "Akame ga Kill",
@@ -646,7 +708,8 @@
    "chave": [
     "akame ga kill"
    ],
-   "emblema": "🗡️"
+   "emblema": "🗡️",
+   "sexto": "Teigu"
   },
   {
    "nome": "Soul Eater",
@@ -654,7 +717,8 @@
    "chave": [
     "soul eater"
    ],
-   "emblema": "💀"
+   "emblema": "💀",
+   "sexto": "Alma"
   },
   {
    "nome": "Noragami",
@@ -662,7 +726,8 @@
    "chave": [
     "noragami"
    ],
-   "emblema": "⛩️"
+   "emblema": "⛩️",
+   "sexto": "Shinki"
   },
   {
    "nome": "Made in Abyss",
@@ -670,7 +735,8 @@
    "chave": [
     "made in abyss"
    ],
-   "emblema": "🕳️"
+   "emblema": "🕳️",
+   "sexto": "Abismo"
   },
   {
    "nome": "Mashle",
@@ -678,7 +744,8 @@
    "chave": [
     "mashle"
    ],
-   "emblema": "💪"
+   "emblema": "💪",
+   "sexto": "Magia"
   },
   {
    "nome": "Oshi no Ko",
@@ -686,7 +753,8 @@
    "chave": [
     "oshi no ko"
    ],
-   "emblema": "⭐"
+   "emblema": "⭐",
+   "sexto": "Aura"
   }
  ],
  "cartas": [
@@ -704,7 +772,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 87,
@@ -738,7 +808,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 85,
@@ -772,7 +844,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 76,
@@ -806,7 +880,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 65,
@@ -840,7 +916,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 46,
@@ -873,7 +951,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 64,
@@ -907,7 +987,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 42,
@@ -937,11 +1019,13 @@
    "titulo": "Dragon Ball",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Dragon Ball.",
+   "descricao": "Especialista em técnicas de Dragon Ball.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 86,
@@ -971,11 +1055,13 @@
    "titulo": "Dragon Ball",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Dragon Ball.",
+   "descricao": "Especialista em técnicas de Dragon Ball.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 75,
@@ -1009,7 +1095,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 80,
@@ -1042,7 +1130,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 9,
@@ -1075,7 +1165,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 38,
@@ -1109,7 +1201,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 65,
@@ -1143,7 +1237,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 33,
@@ -1172,11 +1268,13 @@
    "titulo": "Dragon Ball",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Dragon Ball.",
+   "descricao": "Especialista em técnicas de Dragon Ball.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 89,
@@ -1210,7 +1308,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 79,
@@ -1243,7 +1343,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 85,
@@ -1277,7 +1379,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 99,
@@ -1311,7 +1415,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 61,
@@ -1345,7 +1451,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 80,
@@ -1378,7 +1486,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 73,
@@ -1411,7 +1521,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 76,
@@ -1445,7 +1557,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 58,
@@ -1479,7 +1593,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 67,
@@ -1513,7 +1629,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 56,
@@ -1546,7 +1664,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 72,
@@ -1579,7 +1699,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 81,
@@ -1613,7 +1735,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 50,
@@ -1646,7 +1770,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 62,
@@ -1680,7 +1806,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 56,
@@ -1714,7 +1842,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 77,
@@ -1743,11 +1873,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Naruto.",
+   "descricao": "Especialista em técnicas de Naruto.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 69,
@@ -1781,7 +1913,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 86,
@@ -1814,7 +1948,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 67,
@@ -1848,7 +1984,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 41,
@@ -1881,7 +2019,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 81,
@@ -1910,11 +2050,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Naruto.",
+   "descricao": "Especialista em técnicas de Naruto.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 80,
@@ -1944,11 +2086,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Naruto.",
+   "descricao": "Especialista em técnicas de Naruto.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 78,
@@ -1981,7 +2125,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 71,
@@ -2011,11 +2157,13 @@
    "titulo": "Naruto",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Naruto.",
+   "descricao": "Especialista em técnicas de Naruto.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 57,
@@ -2049,7 +2197,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 89,
@@ -2083,7 +2233,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 99,
@@ -2117,7 +2269,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 79,
@@ -2151,7 +2305,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 74,
@@ -2185,7 +2341,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 26,
@@ -2218,7 +2376,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 20,
@@ -2251,7 +2411,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 71,
@@ -2285,7 +2447,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 50,
@@ -2318,7 +2482,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 39,
@@ -2351,7 +2517,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 54,
@@ -2385,7 +2553,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 54,
@@ -2419,7 +2589,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 81,
@@ -2453,7 +2625,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 98,
@@ -2486,7 +2660,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 94,
@@ -2516,11 +2692,13 @@
    "titulo": "One Piece",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Piece.",
+   "descricao": "Especialista em técnicas de One Piece.",
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 69,
@@ -2554,7 +2732,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 64,
@@ -2583,11 +2763,13 @@
    "titulo": "One Piece",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Piece.",
+   "descricao": "Especialista em técnicas de One Piece.",
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 65,
@@ -2620,7 +2802,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 91,
@@ -2654,7 +2838,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 99,
@@ -2688,7 +2874,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 93,
@@ -2717,11 +2905,13 @@
    "titulo": "One Piece",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Piece.",
+   "descricao": "Especialista em técnicas de One Piece.",
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 64,
@@ -2755,7 +2945,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 75,
@@ -2785,11 +2977,13 @@
    "titulo": "One Piece",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Piece.",
+   "descricao": "Especialista em técnicas de One Piece.",
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 85,
@@ -2823,7 +3017,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 64,
@@ -2853,11 +3049,13 @@
    "titulo": "Bleach",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Bleach.",
+   "descricao": "Especialista em técnicas de Bleach.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 50,
@@ -2887,11 +3085,13 @@
    "titulo": "Bleach",
    "raridade": "comum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Bleach.",
+   "descricao": "Especialista em técnicas de Bleach.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 38,
@@ -2924,7 +3124,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 52,
@@ -2958,7 +3160,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 48,
@@ -2992,7 +3196,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 77,
@@ -3026,7 +3232,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 75,
@@ -3060,7 +3268,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 81,
@@ -3090,11 +3300,13 @@
    "titulo": "Bleach",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Bleach.",
+   "descricao": "Especialista em técnicas de Bleach.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 65,
@@ -3128,7 +3340,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 84,
@@ -3161,7 +3375,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 65,
@@ -3194,7 +3410,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 78,
@@ -3224,11 +3442,13 @@
    "titulo": "Bleach",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Bleach.",
+   "descricao": "Especialista em técnicas de Bleach.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 78,
@@ -3262,7 +3482,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 79,
@@ -3292,11 +3514,13 @@
    "titulo": "Bleach",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Bleach.",
+   "descricao": "Especialista em técnicas de Bleach.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 89,
@@ -3330,7 +3554,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 78,
@@ -3364,7 +3590,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 57,
@@ -3393,11 +3621,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Jujutsu Kaisen.",
+   "descricao": "Especialista em técnicas de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 45,
@@ -3431,7 +3661,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 83,
@@ -3464,7 +3696,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 83,
@@ -3498,7 +3732,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 75,
@@ -3528,11 +3764,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Jujutsu Kaisen.",
+   "descricao": "Especialista em técnicas de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 48,
@@ -3565,7 +3803,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 58,
@@ -3599,7 +3839,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 64,
@@ -3633,7 +3875,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 82,
@@ -3662,11 +3906,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Jujutsu Kaisen.",
+   "descricao": "Especialista em técnicas de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 78,
@@ -3696,11 +3942,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Jujutsu Kaisen.",
+   "descricao": "Especialista em técnicas de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 69,
@@ -3730,11 +3978,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Jujutsu Kaisen.",
+   "descricao": "Especialista em técnicas de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 82,
@@ -3768,7 +4018,9 @@
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 86,
@@ -3797,11 +4049,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Jujutsu Kaisen.",
+   "descricao": "Especialista em técnicas de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 60,
@@ -3835,7 +4089,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 68,
@@ -3865,11 +4121,13 @@
    "titulo": "My Hero Academia",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de My Hero Academia.",
+   "descricao": "Especialista em técnicas de My Hero Academia.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 71,
@@ -3899,11 +4157,13 @@
    "titulo": "My Hero Academia",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de My Hero Academia.",
+   "descricao": "Especialista em técnicas de My Hero Academia.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 64,
@@ -3937,7 +4197,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 32,
@@ -3970,7 +4232,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 39,
@@ -4004,7 +4268,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 47,
@@ -4037,7 +4303,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 32,
@@ -4070,7 +4338,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 42,
@@ -4100,11 +4370,13 @@
    "titulo": "My Hero Academia",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de My Hero Academia.",
+   "descricao": "Especialista em técnicas de My Hero Academia.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 54,
@@ -4138,7 +4410,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 93,
@@ -4172,7 +4446,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 58,
@@ -4201,11 +4477,13 @@
    "titulo": "My Hero Academia",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de My Hero Academia.",
+   "descricao": "Especialista em técnicas de My Hero Academia.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 86,
@@ -4239,7 +4517,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 74,
@@ -4269,11 +4549,13 @@
    "titulo": "My Hero Academia",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de My Hero Academia.",
+   "descricao": "Especialista em técnicas de My Hero Academia.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 75,
@@ -4303,11 +4585,13 @@
    "titulo": "My Hero Academia",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de My Hero Academia.",
+   "descricao": "Especialista em técnicas de My Hero Academia.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 68,
@@ -4341,7 +4625,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 51,
@@ -4374,7 +4660,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 80,
@@ -4408,7 +4696,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 56,
@@ -4442,7 +4732,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 68,
@@ -4476,7 +4768,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 26,
@@ -4509,7 +4803,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 82,
@@ -4542,7 +4838,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 53,
@@ -4575,7 +4873,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 40,
@@ -4609,7 +4909,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 74,
@@ -4642,7 +4944,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 71,
@@ -4676,7 +4980,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 84,
@@ -4709,7 +5015,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 73,
@@ -4743,7 +5051,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 44,
@@ -4777,7 +5087,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 28,
@@ -4811,7 +5123,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 40,
@@ -4845,7 +5159,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 21,
@@ -4878,7 +5194,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 55,
@@ -4912,7 +5230,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 64,
@@ -4946,7 +5266,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 56,
@@ -4979,7 +5301,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 48,
@@ -5013,7 +5337,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 50,
@@ -5047,7 +5373,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 53,
@@ -5081,7 +5409,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 78,
@@ -5115,7 +5445,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 86,
@@ -5149,7 +5481,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 65,
@@ -5183,7 +5517,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 83,
@@ -5217,7 +5553,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 75,
@@ -5251,7 +5589,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 76,
@@ -5285,7 +5625,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 96,
@@ -5319,7 +5661,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 99,
@@ -5353,7 +5697,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 79,
@@ -5383,11 +5729,13 @@
    "titulo": "Demon Slayer",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Demon Slayer.",
+   "descricao": "Especialista em técnicas de Demon Slayer.",
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 83,
@@ -5416,11 +5764,13 @@
    "titulo": "Demon Slayer",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Demon Slayer.",
+   "descricao": "Especialista em técnicas de Demon Slayer.",
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 79,
@@ -5454,7 +5804,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 52,
@@ -5487,7 +5839,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 65,
@@ -5516,11 +5870,13 @@
    "titulo": "Fullmetal Alchemist",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fullmetal Alchemist.",
+   "descricao": "Especialista em técnicas de Fullmetal Alchemist.",
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 69,
@@ -5554,7 +5910,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 48,
@@ -5588,7 +5946,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 72,
@@ -5622,7 +5982,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 8,
@@ -5655,7 +6017,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 84,
@@ -5689,7 +6053,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 80,
@@ -5722,7 +6088,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 75,
@@ -5755,7 +6123,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 59,
@@ -5788,7 +6158,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 81,
@@ -5818,11 +6190,13 @@
    "titulo": "Fullmetal Alchemist",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fullmetal Alchemist.",
+   "descricao": "Especialista em técnicas de Fullmetal Alchemist.",
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 78,
@@ -5852,11 +6226,13 @@
    "titulo": "Fullmetal Alchemist",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fullmetal Alchemist.",
+   "descricao": "Especialista em técnicas de Fullmetal Alchemist.",
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 93,
@@ -5890,7 +6266,9 @@
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 28,
@@ -5923,7 +6301,9 @@
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 26,
@@ -5956,7 +6336,9 @@
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 19,
@@ -5985,11 +6367,13 @@
    "titulo": "Death Note",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Death Note.",
+   "descricao": "Especialista em técnicas de Death Note.",
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 63,
@@ -6022,7 +6406,9 @@
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 27,
@@ -6055,7 +6441,9 @@
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 31,
@@ -6084,11 +6472,13 @@
    "titulo": "Death Note",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Death Note.",
+   "descricao": "Especialista em técnicas de Death Note.",
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 59,
@@ -6121,7 +6511,9 @@
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 25,
@@ -6154,7 +6546,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 76,
@@ -6188,7 +6582,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 72,
@@ -6218,11 +6614,13 @@
    "titulo": "Hunter x Hunter",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Hunter x Hunter.",
+   "descricao": "Especialista em técnicas de Hunter x Hunter.",
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 63,
@@ -6255,7 +6653,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 36,
@@ -6289,7 +6689,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 73,
@@ -6322,7 +6724,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 70,
@@ -6355,7 +6759,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 99,
@@ -6385,11 +6791,13 @@
    "titulo": "Hunter x Hunter",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Hunter x Hunter.",
+   "descricao": "Especialista em técnicas de Hunter x Hunter.",
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 89,
@@ -6423,7 +6831,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 82,
@@ -6456,7 +6866,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 58,
@@ -6490,7 +6902,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 70,
@@ -6524,7 +6938,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 68,
@@ -6558,7 +6974,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 57,
@@ -6592,7 +7010,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 68,
@@ -6622,11 +7042,13 @@
    "titulo": "Saint Seiya",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 61,
@@ -6660,7 +7082,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 45,
@@ -6693,7 +7117,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 86,
@@ -6723,11 +7149,13 @@
    "titulo": "Saint Seiya",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 41,
@@ -6756,11 +7184,13 @@
    "titulo": "Saint Seiya",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 67,
@@ -6793,7 +7223,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 80,
@@ -6823,11 +7255,13 @@
    "titulo": "Saint Seiya",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 80,
@@ -6857,11 +7291,13 @@
    "titulo": "Saint Seiya",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 64,
@@ -6895,7 +7331,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 70,
@@ -6925,11 +7363,13 @@
    "titulo": "Saint Seiya",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 86,
@@ -6962,7 +7402,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 92,
@@ -6996,7 +7438,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 82,
@@ -7030,7 +7474,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 77,
@@ -7064,7 +7510,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 87,
@@ -7094,11 +7542,13 @@
    "titulo": "Saint Seiya",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 69,
@@ -7128,11 +7578,13 @@
    "titulo": "Saint Seiya",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 63,
@@ -7162,11 +7614,13 @@
    "titulo": "Saint Seiya",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 87,
@@ -7196,11 +7650,13 @@
    "titulo": "Saint Seiya",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Saint Seiya.",
+   "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 83,
@@ -7234,7 +7690,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 99,
@@ -7264,11 +7722,13 @@
    "titulo": "One Punch Man",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Punch Man.",
+   "descricao": "Especialista em técnicas de One Punch Man.",
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 54,
@@ -7298,11 +7758,13 @@
    "titulo": "One Punch Man",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Punch Man.",
+   "descricao": "Especialista em técnicas de One Punch Man.",
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 75,
@@ -7332,11 +7794,13 @@
    "titulo": "One Punch Man",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Punch Man.",
+   "descricao": "Especialista em técnicas de One Punch Man.",
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 61,
@@ -7370,7 +7834,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 81,
@@ -7404,7 +7870,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 10,
@@ -7437,7 +7905,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 25,
@@ -7470,7 +7940,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 99,
@@ -7500,11 +7972,13 @@
    "titulo": "One Punch Man",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de One Punch Man.",
+   "descricao": "Especialista em técnicas de One Punch Man.",
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 75,
@@ -7538,7 +8012,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 59,
@@ -7572,7 +8048,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 72,
@@ -7606,7 +8084,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#dc2626",
-    "emblema": "👊"
+    "emblema": "👊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 73,
@@ -7640,7 +8120,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 56,
@@ -7674,7 +8156,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 56,
@@ -7708,7 +8192,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 49,
@@ -7742,7 +8228,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 49,
@@ -7776,7 +8264,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 48,
@@ -7810,7 +8300,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 73,
@@ -7840,11 +8332,13 @@
    "titulo": "Sword Art Online",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Sword Art Online.",
+   "descricao": "Especialista em técnicas de Sword Art Online.",
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 52,
@@ -7878,7 +8372,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 77,
@@ -7907,11 +8403,13 @@
    "titulo": "Sword Art Online",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Sword Art Online.",
+   "descricao": "Especialista em técnicas de Sword Art Online.",
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 64,
@@ -7945,7 +8443,9 @@
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 67,
@@ -7979,7 +8479,9 @@
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 34,
@@ -8008,11 +8510,13 @@
    "titulo": "Fairy Tail",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fairy Tail.",
+   "descricao": "Especialista em técnicas de Fairy Tail.",
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 63,
@@ -8046,7 +8550,9 @@
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 75,
@@ -8080,7 +8586,9 @@
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 21,
@@ -8109,11 +8617,13 @@
    "titulo": "Fairy Tail",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fairy Tail.",
+   "descricao": "Especialista em técnicas de Fairy Tail.",
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 44,
@@ -8147,7 +8657,9 @@
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 63,
@@ -8177,11 +8689,13 @@
    "titulo": "Fairy Tail",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fairy Tail.",
+   "descricao": "Especialista em técnicas de Fairy Tail.",
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 71,
@@ -8211,11 +8725,13 @@
    "titulo": "Fairy Tail",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fairy Tail.",
+   "descricao": "Especialista em técnicas de Fairy Tail.",
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 69,
@@ -8244,11 +8760,13 @@
    "titulo": "Fairy Tail",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fairy Tail.",
+   "descricao": "Especialista em técnicas de Fairy Tail.",
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 70,
@@ -8278,11 +8796,13 @@
    "titulo": "Fairy Tail",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fairy Tail.",
+   "descricao": "Especialista em técnicas de Fairy Tail.",
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 90,
@@ -8316,7 +8836,9 @@
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 99,
@@ -8350,7 +8872,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 27,
@@ -8383,7 +8907,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 42,
@@ -8417,7 +8943,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 35,
@@ -8450,7 +8978,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 26,
@@ -8484,7 +9014,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 46,
@@ -8513,11 +9045,13 @@
    "titulo": "Yu-Gi-Oh!",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Yu-Gi-Oh!.",
+   "descricao": "Especialista em técnicas de Yu-Gi-Oh!.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 48,
@@ -8547,11 +9081,13 @@
    "titulo": "Yu-Gi-Oh!",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Yu-Gi-Oh!.",
+   "descricao": "Especialista em técnicas de Yu-Gi-Oh!.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 54,
@@ -8584,7 +9120,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 28,
@@ -8617,7 +9155,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 37,
@@ -8650,7 +9190,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 51,
@@ -8684,7 +9226,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 27,
@@ -8718,7 +9262,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 40,
@@ -8751,7 +9297,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 31,
@@ -8784,7 +9332,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 11,
@@ -8817,7 +9367,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 20,
@@ -8850,7 +9402,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 24,
@@ -8880,11 +9434,13 @@
    "titulo": "Pokémon",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Pokémon.",
+   "descricao": "Especialista em técnicas de Pokémon.",
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 82,
@@ -8918,7 +9474,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 84,
@@ -8952,7 +9510,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 72,
@@ -8986,7 +9546,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 41,
@@ -9019,7 +9581,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 30,
@@ -9048,11 +9612,13 @@
    "titulo": "Sailor Moon",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Sailor Moon.",
+   "descricao": "Especialista em técnicas de Sailor Moon.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 40,
@@ -9086,7 +9652,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 62,
@@ -9120,7 +9688,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 40,
@@ -9154,7 +9724,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 39,
@@ -9187,7 +9759,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 50,
@@ -9216,11 +9790,13 @@
    "titulo": "Sailor Moon",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Sailor Moon.",
+   "descricao": "Especialista em técnicas de Sailor Moon.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 66,
@@ -9254,7 +9830,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 67,
@@ -9284,11 +9862,13 @@
    "titulo": "Sailor Moon",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Sailor Moon.",
+   "descricao": "Especialista em técnicas de Sailor Moon.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 58,
@@ -9322,7 +9902,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 29,
@@ -9356,7 +9938,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 49,
@@ -9389,7 +9973,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 62,
@@ -9423,7 +10009,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 16,
@@ -9456,7 +10044,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 20,
@@ -9485,11 +10075,13 @@
    "titulo": "Evangelion",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Evangelion.",
+   "descricao": "Especialista em técnicas de Evangelion.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 63,
@@ -9522,7 +10114,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 49,
@@ -9556,7 +10150,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#f59e0b",
-    "emblema": "🚀"
+    "emblema": "🚀",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 48,
@@ -9589,7 +10185,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#f59e0b",
-    "emblema": "🚀"
+    "emblema": "🚀",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 47,
@@ -9623,7 +10221,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#f59e0b",
-    "emblema": "🚀"
+    "emblema": "🚀",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 36,
@@ -9657,7 +10257,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#f59e0b",
-    "emblema": "🚀"
+    "emblema": "🚀",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 12,
@@ -9690,7 +10292,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#f59e0b",
-    "emblema": "🚀"
+    "emblema": "🚀",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 68,
@@ -9724,7 +10328,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 67,
@@ -9754,11 +10360,13 @@
    "titulo": "Inuyasha",
    "raridade": "comum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Inuyasha.",
+   "descricao": "Especialista em técnicas de Inuyasha.",
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 32,
@@ -9792,7 +10400,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 82,
@@ -9826,7 +10436,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 40,
@@ -9860,7 +10472,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 52,
@@ -9894,7 +10508,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 18,
@@ -9927,7 +10543,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 68,
@@ -9956,11 +10574,13 @@
    "titulo": "Inuyasha",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Inuyasha.",
+   "descricao": "Especialista em técnicas de Inuyasha.",
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 55,
@@ -9994,7 +10614,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 72,
@@ -10028,7 +10650,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 69,
@@ -10062,7 +10686,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 48,
@@ -10096,7 +10722,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 83,
@@ -10129,7 +10757,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 43,
@@ -10162,7 +10792,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 33,
@@ -10195,7 +10827,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 81,
@@ -10225,11 +10859,13 @@
    "titulo": "Chainsaw Man",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Chainsaw Man.",
+   "descricao": "Especialista em técnicas de Chainsaw Man.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 63,
@@ -10259,11 +10895,13 @@
    "titulo": "Chainsaw Man",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Chainsaw Man.",
+   "descricao": "Especialista em técnicas de Chainsaw Man.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 68,
@@ -10297,7 +10935,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f472b6",
-    "emblema": "🕵️"
+    "emblema": "🕵️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 52,
@@ -10330,7 +10970,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f472b6",
-    "emblema": "🕵️"
+    "emblema": "🕵️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 67,
@@ -10364,7 +11006,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f472b6",
-    "emblema": "🕵️"
+    "emblema": "🕵️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 28,
@@ -10397,7 +11041,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f472b6",
-    "emblema": "🕵️"
+    "emblema": "🕵️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 28,
@@ -10430,7 +11076,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f472b6",
-    "emblema": "🕵️"
+    "emblema": "🕵️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 46,
@@ -10464,7 +11112,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f472b6",
-    "emblema": "🕵️"
+    "emblema": "🕵️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 10,
@@ -10497,7 +11147,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f472b6",
-    "emblema": "🕵️"
+    "emblema": "🕵️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 23,
@@ -10530,7 +11182,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 34,
@@ -10563,7 +11217,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 85,
@@ -10597,7 +11253,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 76,
@@ -10631,7 +11289,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 36,
@@ -10664,7 +11324,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 68,
@@ -10698,7 +11360,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 50,
@@ -10732,7 +11396,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 18,
@@ -10765,7 +11431,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 86,
@@ -10799,7 +11467,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#e11d48",
-    "emblema": "🏍️"
+    "emblema": "🏍️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 49,
@@ -10833,7 +11503,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 74,
@@ -10867,7 +11539,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 59,
@@ -10900,7 +11574,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 98,
@@ -10930,11 +11606,13 @@
    "titulo": "JoJo's Bizarre Adventure",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de JoJo's Bizarre Adventure.",
+   "descricao": "Especialista em técnicas de JoJo's Bizarre Adventure.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 81,
@@ -10967,7 +11645,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 75,
@@ -10996,11 +11676,13 @@
    "titulo": "JoJo's Bizarre Adventure",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de JoJo's Bizarre Adventure.",
+   "descricao": "Especialista em técnicas de JoJo's Bizarre Adventure.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 77,
@@ -11033,7 +11715,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 57,
@@ -11066,7 +11750,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 76,
@@ -11096,11 +11782,13 @@
    "titulo": "JoJo's Bizarre Adventure",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de JoJo's Bizarre Adventure.",
+   "descricao": "Especialista em técnicas de JoJo's Bizarre Adventure.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 63,
@@ -11134,7 +11822,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 66,
@@ -11168,7 +11858,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 41,
@@ -11202,7 +11894,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 79,
@@ -11235,7 +11929,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 74,
@@ -11264,11 +11960,13 @@
    "titulo": "Black Clover",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Black Clover.",
+   "descricao": "Especialista em técnicas de Black Clover.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 68,
@@ -11298,11 +11996,13 @@
    "titulo": "Black Clover",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Black Clover.",
+   "descricao": "Especialista em técnicas de Black Clover.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 53,
@@ -11336,7 +12036,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 86,
@@ -11370,7 +12072,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 79,
@@ -11403,7 +12107,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 81,
@@ -11437,7 +12143,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 55,
@@ -11471,7 +12179,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 53,
@@ -11505,7 +12215,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 46,
@@ -11534,11 +12246,13 @@
    "titulo": "Black Clover",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Black Clover.",
+   "descricao": "Especialista em técnicas de Black Clover.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 46,
@@ -11568,11 +12282,13 @@
    "titulo": "Black Clover",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Black Clover.",
+   "descricao": "Especialista em técnicas de Black Clover.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 68,
@@ -11606,7 +12322,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 43,
@@ -11640,7 +12358,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 40,
@@ -11673,7 +12393,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 39,
@@ -11706,7 +12428,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 48,
@@ -11739,7 +12463,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 52,
@@ -11773,7 +12499,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 75,
@@ -11807,7 +12535,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 81,
@@ -11841,7 +12571,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 35,
@@ -11874,7 +12606,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 41,
@@ -11907,7 +12641,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🏐"
+    "emblema": "🏐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 54,
@@ -11941,7 +12677,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#f97316",
-    "emblema": "🏀"
+    "emblema": "🏀",
+    "sexto": "Zona",
+    "sexto_curto": "ZON"
    },
    "valores": {
     "forca": 32,
@@ -11974,7 +12712,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#f97316",
-    "emblema": "🏀"
+    "emblema": "🏀",
+    "sexto": "Zona",
+    "sexto_curto": "ZON"
    },
    "valores": {
     "forca": 67,
@@ -12008,7 +12748,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#f97316",
-    "emblema": "🏀"
+    "emblema": "🏀",
+    "sexto": "Zona",
+    "sexto_curto": "ZON"
    },
    "valores": {
     "forca": 74,
@@ -12042,7 +12784,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#f97316",
-    "emblema": "🏀"
+    "emblema": "🏀",
+    "sexto": "Zona",
+    "sexto_curto": "ZON"
    },
    "valores": {
     "forca": 58,
@@ -12075,7 +12819,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#f97316",
-    "emblema": "🏀"
+    "emblema": "🏀",
+    "sexto": "Zona",
+    "sexto_curto": "ZON"
    },
    "valores": {
     "forca": 53,
@@ -12109,7 +12855,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#f97316",
-    "emblema": "🏀"
+    "emblema": "🏀",
+    "sexto": "Zona",
+    "sexto_curto": "ZON"
    },
    "valores": {
     "forca": 61,
@@ -12142,7 +12890,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#f97316",
-    "emblema": "🏀"
+    "emblema": "🏀",
+    "sexto": "Zona",
+    "sexto_curto": "ZON"
    },
    "valores": {
     "forca": 67,
@@ -12175,7 +12925,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 82,
@@ -12209,7 +12961,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 60,
@@ -12243,7 +12997,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 65,
@@ -12277,7 +13033,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 63,
@@ -12311,7 +13069,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 55,
@@ -12345,7 +13105,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 83,
@@ -12375,11 +13137,13 @@
    "titulo": "Yu Yu Hakusho",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Yu Yu Hakusho.",
+   "descricao": "Especialista em técnicas de Yu Yu Hakusho.",
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 75,
@@ -12413,7 +13177,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 28,
@@ -12446,7 +13212,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 89,
@@ -12480,7 +13248,9 @@
    "visual": {
     "cor1": "#4c1d95",
     "cor2": "#b91c1c",
-    "emblema": "♟️"
+    "emblema": "♟️",
+    "sexto": "Geass",
+    "sexto_curto": "GEA"
    },
    "valores": {
     "forca": 43,
@@ -12513,7 +13283,9 @@
    "visual": {
     "cor1": "#4c1d95",
     "cor2": "#b91c1c",
-    "emblema": "♟️"
+    "emblema": "♟️",
+    "sexto": "Geass",
+    "sexto_curto": "GEA"
    },
    "valores": {
     "forca": 74,
@@ -12543,11 +13315,13 @@
    "titulo": "Code Geass",
    "raridade": "comum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Code Geass.",
+   "descricao": "Especialista em técnicas de Code Geass.",
    "visual": {
     "cor1": "#4c1d95",
     "cor2": "#b91c1c",
-    "emblema": "♟️"
+    "emblema": "♟️",
+    "sexto": "Geass",
+    "sexto_curto": "GEA"
    },
    "valores": {
     "forca": 33,
@@ -12580,7 +13354,9 @@
    "visual": {
     "cor1": "#4c1d95",
     "cor2": "#b91c1c",
-    "emblema": "♟️"
+    "emblema": "♟️",
+    "sexto": "Geass",
+    "sexto_curto": "GEA"
    },
    "valores": {
     "forca": 74,
@@ -12614,7 +13390,9 @@
    "visual": {
     "cor1": "#4c1d95",
     "cor2": "#b91c1c",
-    "emblema": "♟️"
+    "emblema": "♟️",
+    "sexto": "Geass",
+    "sexto_curto": "GEA"
    },
    "valores": {
     "forca": 64,
@@ -12648,7 +13426,9 @@
    "visual": {
     "cor1": "#4c1d95",
     "cor2": "#b91c1c",
-    "emblema": "♟️"
+    "emblema": "♟️",
+    "sexto": "Geass",
+    "sexto_curto": "GEA"
    },
    "valores": {
     "forca": 42,
@@ -12681,7 +13461,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 85,
@@ -12715,7 +13497,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 57,
@@ -12745,11 +13529,13 @@
    "titulo": "Tokyo Ghoul",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Tokyo Ghoul.",
+   "descricao": "Especialista em técnicas de Tokyo Ghoul.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 52,
@@ -12783,7 +13569,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 80,
@@ -12817,7 +13605,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 60,
@@ -12851,7 +13641,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 63,
@@ -12885,7 +13677,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 58,
@@ -12915,11 +13709,13 @@
    "titulo": "Tokyo Ghoul",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Tokyo Ghoul.",
+   "descricao": "Especialista em técnicas de Tokyo Ghoul.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🎭"
+    "emblema": "🎭",
+    "sexto": "Kagune",
+    "sexto_curto": "KAG"
    },
    "valores": {
     "forca": 68,
@@ -12949,11 +13745,13 @@
    "titulo": "Mob Psycho 100",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mob Psycho 100.",
+   "descricao": "Especialista em técnicas de Mob Psycho 100.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f472b6",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Psíquico",
+    "sexto_curto": "PSI"
    },
    "valores": {
     "forca": 85,
@@ -12987,7 +13785,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f472b6",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Psíquico",
+    "sexto_curto": "PSI"
    },
    "valores": {
     "forca": 11,
@@ -13016,11 +13816,13 @@
    "titulo": "Mob Psycho 100",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mob Psycho 100.",
+   "descricao": "Especialista em técnicas de Mob Psycho 100.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f472b6",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Psíquico",
+    "sexto_curto": "PSI"
    },
    "valores": {
     "forca": 49,
@@ -13050,11 +13852,13 @@
    "titulo": "Mob Psycho 100",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mob Psycho 100.",
+   "descricao": "Especialista em técnicas de Mob Psycho 100.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f472b6",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Psíquico",
+    "sexto_curto": "PSI"
    },
    "valores": {
     "forca": 64,
@@ -13088,7 +13892,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f472b6",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Psíquico",
+    "sexto_curto": "PSI"
    },
    "valores": {
     "forca": 41,
@@ -13117,11 +13923,13 @@
    "titulo": "Mob Psycho 100",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mob Psycho 100.",
+   "descricao": "Especialista em técnicas de Mob Psycho 100.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f472b6",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Psíquico",
+    "sexto_curto": "PSI"
    },
    "valores": {
     "forca": 71,
@@ -13151,11 +13959,13 @@
    "titulo": "Frieren",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Frieren.",
+   "descricao": "Especialista em técnicas de Frieren.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 82,
@@ -13185,11 +13995,13 @@
    "titulo": "Frieren",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Frieren.",
+   "descricao": "Especialista em técnicas de Frieren.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 71,
@@ -13223,7 +14035,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 74,
@@ -13257,7 +14071,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 92,
@@ -13287,11 +14103,13 @@
    "titulo": "Frieren",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Frieren.",
+   "descricao": "Especialista em técnicas de Frieren.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 46,
@@ -13324,7 +14142,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 73,
@@ -13357,7 +14177,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 67,
@@ -13386,11 +14208,13 @@
    "titulo": "Frieren",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Frieren.",
+   "descricao": "Especialista em técnicas de Frieren.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 93,
@@ -13424,7 +14248,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#e5e7eb",
-    "emblema": "🧝"
+    "emblema": "🧝",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 59,
@@ -13458,7 +14284,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 75,
@@ -13492,7 +14320,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 74,
@@ -13526,7 +14356,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 80,
@@ -13560,7 +14392,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 83,
@@ -13593,7 +14427,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 80,
@@ -13627,7 +14463,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 76,
@@ -13661,7 +14499,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 73,
@@ -13695,7 +14535,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#a3a3a3",
-    "emblema": "🧪"
+    "emblema": "🧪",
+    "sexto": "Ciência",
+    "sexto_curto": "CIE"
    },
    "valores": {
     "forca": 17,
@@ -13728,7 +14570,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#a3a3a3",
-    "emblema": "🧪"
+    "emblema": "🧪",
+    "sexto": "Ciência",
+    "sexto_curto": "CIE"
    },
    "valores": {
     "forca": 47,
@@ -13761,7 +14605,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#a3a3a3",
-    "emblema": "🧪"
+    "emblema": "🧪",
+    "sexto": "Ciência",
+    "sexto_curto": "CIE"
    },
    "valores": {
     "forca": 75,
@@ -13795,7 +14641,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#a3a3a3",
-    "emblema": "🧪"
+    "emblema": "🧪",
+    "sexto": "Ciência",
+    "sexto_curto": "CIE"
    },
    "valores": {
     "forca": 22,
@@ -13829,7 +14677,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#a3a3a3",
-    "emblema": "🧪"
+    "emblema": "🧪",
+    "sexto": "Ciência",
+    "sexto_curto": "CIE"
    },
    "valores": {
     "forca": 19,
@@ -13862,7 +14712,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#a3a3a3",
-    "emblema": "🧪"
+    "emblema": "🧪",
+    "sexto": "Ciência",
+    "sexto_curto": "CIE"
    },
    "valores": {
     "forca": 53,
@@ -13896,7 +14748,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#111827",
-    "emblema": "🚒"
+    "emblema": "🚒",
+    "sexto": "Chamas",
+    "sexto_curto": "CHM"
    },
    "valores": {
     "forca": 64,
@@ -13930,7 +14784,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#111827",
-    "emblema": "🚒"
+    "emblema": "🚒",
+    "sexto": "Chamas",
+    "sexto_curto": "CHM"
    },
    "valores": {
     "forca": 76,
@@ -13960,11 +14816,13 @@
    "titulo": "Fire Force",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Fire Force.",
+   "descricao": "Especialista em técnicas de Fire Force.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#111827",
-    "emblema": "🚒"
+    "emblema": "🚒",
+    "sexto": "Chamas",
+    "sexto_curto": "CHM"
    },
    "valores": {
     "forca": 81,
@@ -13998,7 +14856,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#111827",
-    "emblema": "🚒"
+    "emblema": "🚒",
+    "sexto": "Chamas",
+    "sexto_curto": "CHM"
    },
    "valores": {
     "forca": 58,
@@ -14031,7 +14891,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#111827",
-    "emblema": "🚒"
+    "emblema": "🚒",
+    "sexto": "Chamas",
+    "sexto_curto": "CHM"
    },
    "valores": {
     "forca": 56,
@@ -14064,7 +14926,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#111827",
-    "emblema": "🚒"
+    "emblema": "🚒",
+    "sexto": "Chamas",
+    "sexto_curto": "CHM"
    },
    "valores": {
     "forca": 55,
@@ -14097,7 +14961,9 @@
    "visual": {
     "cor1": "#475569",
     "cor2": "#a16207",
-    "emblema": "⛵"
+    "emblema": "⛵",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 62,
@@ -14131,7 +14997,9 @@
    "visual": {
     "cor1": "#475569",
     "cor2": "#a16207",
-    "emblema": "⛵"
+    "emblema": "⛵",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 60,
@@ -14164,7 +15032,9 @@
    "visual": {
     "cor1": "#475569",
     "cor2": "#a16207",
-    "emblema": "⛵"
+    "emblema": "⛵",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 78,
@@ -14198,7 +15068,9 @@
    "visual": {
     "cor1": "#475569",
     "cor2": "#a16207",
-    "emblema": "⛵"
+    "emblema": "⛵",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 91,
@@ -14231,7 +15103,9 @@
    "visual": {
     "cor1": "#475569",
     "cor2": "#a16207",
-    "emblema": "⛵"
+    "emblema": "⛵",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 46,
@@ -14264,7 +15138,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#7f1d1d",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 94,
@@ -14298,7 +15174,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#7f1d1d",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 62,
@@ -14332,7 +15210,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#7f1d1d",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 54,
@@ -14366,7 +15246,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#7f1d1d",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 87,
@@ -14396,11 +15278,13 @@
    "titulo": "Berserk",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Berserk.",
+   "descricao": "Especialista em técnicas de Berserk.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#7f1d1d",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 55,
@@ -14434,7 +15318,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#7f1d1d",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 9,
@@ -14467,7 +15353,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 87,
@@ -14501,7 +15389,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 36,
@@ -14534,7 +15424,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 77,
@@ -14568,7 +15460,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 67,
@@ -14602,7 +15496,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 66,
@@ -14636,7 +15532,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 44,
@@ -14669,7 +15567,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 67,
@@ -14703,7 +15603,9 @@
    "visual": {
     "cor1": "#e5e7eb",
     "cor2": "#0ea5e9",
-    "emblema": "🍬"
+    "emblema": "🍬",
+    "sexto": "Bushido",
+    "sexto_curto": "BSH"
    },
    "valores": {
     "forca": 24,
@@ -14736,7 +15638,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 11,
@@ -14765,11 +15669,13 @@
    "titulo": "Re:Zero",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Re:Zero.",
+   "descricao": "Especialista em técnicas de Re:Zero.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 58,
@@ -14803,7 +15709,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 78,
@@ -14833,11 +15741,13 @@
    "titulo": "Re:Zero",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Re:Zero.",
+   "descricao": "Especialista em técnicas de Re:Zero.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 45,
@@ -14867,11 +15777,13 @@
    "titulo": "Re:Zero",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Re:Zero.",
+   "descricao": "Especialista em técnicas de Re:Zero.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 61,
@@ -14904,7 +15816,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 98,
@@ -14934,11 +15848,13 @@
    "titulo": "Re:Zero",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Re:Zero.",
+   "descricao": "Especialista em técnicas de Re:Zero.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 68,
@@ -14972,7 +15888,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#e5e7eb",
-    "emblema": "⏳"
+    "emblema": "⏳",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 66,
@@ -15005,7 +15923,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#f472b6",
-    "emblema": "💫"
+    "emblema": "💫",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 19,
@@ -15034,11 +15954,13 @@
    "titulo": "KonoSuba",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de KonoSuba.",
+   "descricao": "Especialista em técnicas de KonoSuba.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#f472b6",
-    "emblema": "💫"
+    "emblema": "💫",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 51,
@@ -15068,11 +15990,13 @@
    "titulo": "KonoSuba",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de KonoSuba.",
+   "descricao": "Especialista em técnicas de KonoSuba.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#f472b6",
-    "emblema": "💫"
+    "emblema": "💫",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 58,
@@ -15106,7 +16030,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#f472b6",
-    "emblema": "💫"
+    "emblema": "💫",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 46,
@@ -15135,11 +16061,13 @@
    "titulo": "KonoSuba",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de KonoSuba.",
+   "descricao": "Especialista em técnicas de KonoSuba.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#f472b6",
-    "emblema": "💫"
+    "emblema": "💫",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 68,
@@ -15169,11 +16097,13 @@
    "titulo": "KonoSuba",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de KonoSuba.",
+   "descricao": "Especialista em técnicas de KonoSuba.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#f472b6",
-    "emblema": "💫"
+    "emblema": "💫",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 50,
@@ -15203,11 +16133,13 @@
    "titulo": "Overlord",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Overlord.",
+   "descricao": "Especialista em técnicas de Overlord.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 79,
@@ -15241,7 +16173,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 78,
@@ -15274,7 +16208,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 82,
@@ -15308,7 +16244,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 67,
@@ -15341,7 +16279,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 89,
@@ -15375,7 +16315,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 81,
@@ -15409,7 +16351,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 49,
@@ -15439,11 +16383,13 @@
    "titulo": "Overlord",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Overlord.",
+   "descricao": "Especialista em técnicas de Overlord.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#a855f7",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 69,
@@ -15473,11 +16419,13 @@
    "titulo": "Tensura",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Tensura.",
+   "descricao": "Especialista em técnicas de Tensura.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 77,
@@ -15506,11 +16454,13 @@
    "titulo": "Tensura",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Tensura.",
+   "descricao": "Especialista em técnicas de Tensura.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 62,
@@ -15544,7 +16494,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 78,
@@ -15574,11 +16526,13 @@
    "titulo": "Tensura",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Tensura.",
+   "descricao": "Especialista em técnicas de Tensura.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 43,
@@ -15611,7 +16565,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 62,
@@ -15641,11 +16597,13 @@
    "titulo": "Tensura",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Tensura.",
+   "descricao": "Especialista em técnicas de Tensura.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 92,
@@ -15679,7 +16637,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 99,
@@ -15713,7 +16673,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 71,
@@ -15742,11 +16704,13 @@
    "titulo": "Hellsing",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Hellsing.",
+   "descricao": "Especialista em técnicas de Hellsing.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🦇"
+    "emblema": "🦇",
+    "sexto": "Sangue",
+    "sexto_curto": "SAN"
    },
    "valores": {
     "forca": 89,
@@ -15780,7 +16744,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🦇"
+    "emblema": "🦇",
+    "sexto": "Sangue",
+    "sexto_curto": "SAN"
    },
    "valores": {
     "forca": 65,
@@ -15814,7 +16780,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🦇"
+    "emblema": "🦇",
+    "sexto": "Sangue",
+    "sexto_curto": "SAN"
    },
    "valores": {
     "forca": 26,
@@ -15847,7 +16815,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🦇"
+    "emblema": "🦇",
+    "sexto": "Sangue",
+    "sexto_curto": "SAN"
    },
    "valores": {
     "forca": 84,
@@ -15880,7 +16850,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b91c1c",
-    "emblema": "🦇"
+    "emblema": "🦇",
+    "sexto": "Sangue",
+    "sexto_curto": "SAN"
    },
    "valores": {
     "forca": 70,
@@ -15914,7 +16886,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 47,
@@ -15948,7 +16922,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 35,
@@ -15982,7 +16958,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 33,
@@ -16016,7 +16994,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 42,
@@ -16050,7 +17030,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 65,
@@ -16084,7 +17066,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 55,
@@ -16118,7 +17102,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 81,
@@ -16148,11 +17134,13 @@
    "titulo": "Digimon",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Digimon.",
+   "descricao": "Especialista em técnicas de Digimon.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 78,
@@ -16186,7 +17174,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 99,
@@ -16220,7 +17210,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#0ea5e9",
-    "emblema": "🦖"
+    "emblema": "🦖",
+    "sexto": "Digievolução",
+    "sexto_curto": "DIG"
    },
    "valores": {
     "forca": 37,
@@ -16249,11 +17241,13 @@
    "titulo": "Dandadan",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Dandadan.",
+   "descricao": "Especialista em técnicas de Dandadan.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#22c55e",
-    "emblema": "🛸"
+    "emblema": "🛸",
+    "sexto": "Oculto",
+    "sexto_curto": "OCU"
    },
    "valores": {
     "forca": 62,
@@ -16287,7 +17281,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#22c55e",
-    "emblema": "🛸"
+    "emblema": "🛸",
+    "sexto": "Oculto",
+    "sexto_curto": "OCU"
    },
    "valores": {
     "forca": 61,
@@ -16321,7 +17317,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#22c55e",
-    "emblema": "🛸"
+    "emblema": "🛸",
+    "sexto": "Oculto",
+    "sexto_curto": "OCU"
    },
    "valores": {
     "forca": 58,
@@ -16351,11 +17349,13 @@
    "titulo": "Dandadan",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Dandadan.",
+   "descricao": "Especialista em técnicas de Dandadan.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#22c55e",
-    "emblema": "🛸"
+    "emblema": "🛸",
+    "sexto": "Oculto",
+    "sexto_curto": "OCU"
    },
    "valores": {
     "forca": 52,
@@ -16389,7 +17389,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#22c55e",
-    "emblema": "🛸"
+    "emblema": "🛸",
+    "sexto": "Oculto",
+    "sexto_curto": "OCU"
    },
    "valores": {
     "forca": 61,
@@ -16423,7 +17425,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#22c55e",
-    "emblema": "🛸"
+    "emblema": "🛸",
+    "sexto": "Oculto",
+    "sexto_curto": "OCU"
    },
    "valores": {
     "forca": 49,
@@ -16456,7 +17460,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 47,
@@ -16489,7 +17495,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 54,
@@ -16523,7 +17531,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 62,
@@ -16557,7 +17567,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 53,
@@ -16591,7 +17603,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 69,
@@ -16625,7 +17639,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 67,
@@ -16659,7 +17675,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 74,
@@ -16693,7 +17711,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#111827",
-    "emblema": "⚽"
+    "emblema": "⚽",
+    "sexto": "Ego",
+    "sexto_curto": "EGO"
    },
    "valores": {
     "forca": 66,
@@ -16726,7 +17746,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#111827",
-    "emblema": "🐙"
+    "emblema": "🐙",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 78,
@@ -16760,7 +17782,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#111827",
-    "emblema": "🐙"
+    "emblema": "🐙",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 36,
@@ -16793,7 +17817,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#111827",
-    "emblema": "🐙"
+    "emblema": "🐙",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 47,
@@ -16827,7 +17853,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#111827",
-    "emblema": "🐙"
+    "emblema": "🐙",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 67,
@@ -16861,7 +17889,9 @@
    "visual": {
     "cor1": "#facc15",
     "cor2": "#111827",
-    "emblema": "🐙"
+    "emblema": "🐙",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 26,
@@ -16894,7 +17924,9 @@
    "visual": {
     "cor1": "#374151",
     "cor2": "#22c55e",
-    "emblema": "⌛"
+    "emblema": "⌛",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 12,
@@ -16927,7 +17959,9 @@
    "visual": {
     "cor1": "#374151",
     "cor2": "#22c55e",
-    "emblema": "⌛"
+    "emblema": "⌛",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 26,
@@ -16960,7 +17994,9 @@
    "visual": {
     "cor1": "#374151",
     "cor2": "#22c55e",
-    "emblema": "⌛"
+    "emblema": "⌛",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 26,
@@ -16993,7 +18029,9 @@
    "visual": {
     "cor1": "#374151",
     "cor2": "#22c55e",
-    "emblema": "⌛"
+    "emblema": "⌛",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 12,
@@ -17026,7 +18064,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Espiral",
+    "sexto_curto": "ESP"
    },
    "valores": {
     "forca": 65,
@@ -17060,7 +18100,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Espiral",
+    "sexto_curto": "ESP"
    },
    "valores": {
     "forca": 60,
@@ -17094,7 +18136,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Espiral",
+    "sexto_curto": "ESP"
    },
    "valores": {
     "forca": 43,
@@ -17128,7 +18172,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Espiral",
+    "sexto_curto": "ESP"
    },
    "valores": {
     "forca": 17,
@@ -17161,7 +18207,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🌀"
+    "emblema": "🌀",
+    "sexto": "Espiral",
+    "sexto_curto": "ESP"
    },
    "valores": {
     "forca": 39,
@@ -17195,7 +18243,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f97316",
-    "emblema": "🦎"
+    "emblema": "🦎",
+    "sexto": "Força Kaiju",
+    "sexto_curto": "KAI"
    },
    "valores": {
     "forca": 74,
@@ -17225,11 +18275,13 @@
    "titulo": "Kaiju No. 8",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Kaiju No. 8.",
+   "descricao": "Especialista em técnicas de Kaiju No. 8.",
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f97316",
-    "emblema": "🦎"
+    "emblema": "🦎",
+    "sexto": "Força Kaiju",
+    "sexto_curto": "KAI"
    },
    "valores": {
     "forca": 62,
@@ -17263,7 +18315,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f97316",
-    "emblema": "🦎"
+    "emblema": "🦎",
+    "sexto": "Força Kaiju",
+    "sexto_curto": "KAI"
    },
    "valores": {
     "forca": 65,
@@ -17297,7 +18351,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f97316",
-    "emblema": "🦎"
+    "emblema": "🦎",
+    "sexto": "Força Kaiju",
+    "sexto_curto": "KAI"
    },
    "valores": {
     "forca": 60,
@@ -17331,7 +18387,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#f97316",
-    "emblema": "🦎"
+    "emblema": "🦎",
+    "sexto": "Força Kaiju",
+    "sexto_curto": "KAI"
    },
    "valores": {
     "forca": 42,
@@ -17361,11 +18419,13 @@
    "titulo": "Magi",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Magi.",
+   "descricao": "Especialista em técnicas de Magi.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#facc15",
-    "emblema": "🧞"
+    "emblema": "🧞",
+    "sexto": "Magoi",
+    "sexto_curto": "MGO"
    },
    "valores": {
     "forca": 60,
@@ -17399,7 +18459,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#facc15",
-    "emblema": "🧞"
+    "emblema": "🧞",
+    "sexto": "Magoi",
+    "sexto_curto": "MGO"
    },
    "valores": {
     "forca": 65,
@@ -17433,7 +18495,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#facc15",
-    "emblema": "🧞"
+    "emblema": "🧞",
+    "sexto": "Magoi",
+    "sexto_curto": "MGO"
    },
    "valores": {
     "forca": 56,
@@ -17467,7 +18531,9 @@
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#facc15",
-    "emblema": "🧞"
+    "emblema": "🧞",
+    "sexto": "Magoi",
+    "sexto_curto": "MGO"
    },
    "valores": {
     "forca": 69,
@@ -17497,11 +18563,13 @@
    "titulo": "Magi",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Magi.",
+   "descricao": "Especialista em técnicas de Magi.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#facc15",
-    "emblema": "🧞"
+    "emblema": "🧞",
+    "sexto": "Magoi",
+    "sexto_curto": "MGO"
    },
    "valores": {
     "forca": 67,
@@ -17535,7 +18603,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#fbbf24",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 77,
@@ -17569,7 +18639,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#fbbf24",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 60,
@@ -17603,7 +18675,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#fbbf24",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 31,
@@ -17637,7 +18711,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#fbbf24",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 77,
@@ -17667,11 +18743,13 @@
    "titulo": "Rurouni Kenshin",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Rurouni Kenshin.",
+   "descricao": "Especialista em técnicas de Rurouni Kenshin.",
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#fbbf24",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 70,
@@ -17705,7 +18783,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#fbbf24",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 64,
@@ -17739,7 +18819,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#dc2626",
-    "emblema": "✊"
+    "emblema": "✊",
+    "sexto": "Touki",
+    "sexto_curto": "TOU"
    },
    "valores": {
     "forca": 99,
@@ -17773,7 +18855,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#dc2626",
-    "emblema": "✊"
+    "emblema": "✊",
+    "sexto": "Touki",
+    "sexto_curto": "TOU"
    },
    "valores": {
     "forca": 91,
@@ -17807,7 +18891,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#dc2626",
-    "emblema": "✊"
+    "emblema": "✊",
+    "sexto": "Touki",
+    "sexto_curto": "TOU"
    },
    "valores": {
     "forca": 65,
@@ -17840,7 +18926,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#dc2626",
-    "emblema": "✊"
+    "emblema": "✊",
+    "sexto": "Touki",
+    "sexto_curto": "TOU"
    },
    "valores": {
     "forca": 56,
@@ -17874,7 +18962,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#dc2626",
-    "emblema": "✊"
+    "emblema": "✊",
+    "sexto": "Touki",
+    "sexto_curto": "TOU"
    },
    "valores": {
     "forca": 73,
@@ -17904,11 +18994,13 @@
    "titulo": "Mushoku Tensei",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mushoku Tensei.",
+   "descricao": "Especialista em técnicas de Mushoku Tensei.",
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#fbbf24",
-    "emblema": "📜"
+    "emblema": "📜",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 60,
@@ -17938,11 +19030,13 @@
    "titulo": "Mushoku Tensei",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mushoku Tensei.",
+   "descricao": "Especialista em técnicas de Mushoku Tensei.",
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#fbbf24",
-    "emblema": "📜"
+    "emblema": "📜",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 49,
@@ -17976,7 +19070,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#fbbf24",
-    "emblema": "📜"
+    "emblema": "📜",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 75,
@@ -18006,11 +19102,13 @@
    "titulo": "Mushoku Tensei",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mushoku Tensei.",
+   "descricao": "Especialista em técnicas de Mushoku Tensei.",
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#fbbf24",
-    "emblema": "📜"
+    "emblema": "📜",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 46,
@@ -18044,7 +19142,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#fbbf24",
-    "emblema": "📜"
+    "emblema": "📜",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 73,
@@ -18078,7 +19178,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#fbbf24",
-    "emblema": "📜"
+    "emblema": "📜",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 98,
@@ -18112,7 +19214,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 83,
@@ -18141,11 +19245,13 @@
    "titulo": "Seven Deadly Sins",
    "raridade": "comum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Seven Deadly Sins.",
+   "descricao": "Especialista em técnicas de Seven Deadly Sins.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 40,
@@ -18178,7 +19284,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 80,
@@ -18207,11 +19315,13 @@
    "titulo": "Seven Deadly Sins",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Seven Deadly Sins.",
+   "descricao": "Especialista em técnicas de Seven Deadly Sins.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 72,
@@ -18245,7 +19355,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 65,
@@ -18279,7 +19391,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 48,
@@ -18308,11 +19422,13 @@
    "titulo": "Seven Deadly Sins",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Seven Deadly Sins.",
+   "descricao": "Especialista em técnicas de Seven Deadly Sins.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 76,
@@ -18345,7 +19461,9 @@
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 98,
@@ -18375,11 +19493,13 @@
    "titulo": "Seven Deadly Sins",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Seven Deadly Sins.",
+   "descricao": "Especialista em técnicas de Seven Deadly Sins.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#f59e0b",
-    "emblema": "🐷"
+    "emblema": "🐷",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 71,
@@ -18413,7 +19533,9 @@
    "visual": {
     "cor1": "#166534",
     "cor2": "#f5f5f4",
-    "emblema": "🌳"
+    "emblema": "🌳",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 35,
@@ -18446,7 +19568,9 @@
    "visual": {
     "cor1": "#166534",
     "cor2": "#f5f5f4",
-    "emblema": "🌳"
+    "emblema": "🌳",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 34,
@@ -18479,7 +19603,9 @@
    "visual": {
     "cor1": "#166534",
     "cor2": "#f5f5f4",
-    "emblema": "🌳"
+    "emblema": "🌳",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 24,
@@ -18512,7 +19638,9 @@
    "visual": {
     "cor1": "#166534",
     "cor2": "#f5f5f4",
-    "emblema": "🌳"
+    "emblema": "🌳",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 36,
@@ -18545,7 +19673,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🥊"
+    "emblema": "🥊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 66,
@@ -18579,7 +19709,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🥊"
+    "emblema": "🥊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 88,
@@ -18613,7 +19745,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🥊"
+    "emblema": "🥊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 66,
@@ -18646,7 +19780,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🥊"
+    "emblema": "🥊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 75,
@@ -18680,7 +19816,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🥊"
+    "emblema": "🥊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 55,
@@ -18714,7 +19852,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#1d4ed8",
-    "emblema": "🥊"
+    "emblema": "🥊",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 67,
@@ -18748,7 +19888,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b45309",
-    "emblema": "📚"
+    "emblema": "📚",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 51,
@@ -18782,7 +19924,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b45309",
-    "emblema": "📚"
+    "emblema": "📚",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 42,
@@ -18811,11 +19955,13 @@
    "titulo": "Bungo Stray Dogs",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Bungo Stray Dogs.",
+   "descricao": "Especialista em técnicas de Bungo Stray Dogs.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#b45309",
-    "emblema": "📚"
+    "emblema": "📚",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 72,
@@ -18845,11 +19991,13 @@
    "titulo": "Bungo Stray Dogs",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Bungo Stray Dogs.",
+   "descricao": "Especialista em técnicas de Bungo Stray Dogs.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#b45309",
-    "emblema": "📚"
+    "emblema": "📚",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 69,
@@ -18883,7 +20031,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#b45309",
-    "emblema": "📚"
+    "emblema": "📚",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 19,
@@ -18916,7 +20066,9 @@
    "visual": {
     "cor1": "#f472b6",
     "cor2": "#f59e0b",
-    "emblema": "🐯"
+    "emblema": "🐯",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 53,
@@ -18950,7 +20102,9 @@
    "visual": {
     "cor1": "#f472b6",
     "cor2": "#f59e0b",
-    "emblema": "🐯"
+    "emblema": "🐯",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 36,
@@ -18983,7 +20137,9 @@
    "visual": {
     "cor1": "#2563eb",
     "cor2": "#f472b6",
-    "emblema": "☄️"
+    "emblema": "☄️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 21,
@@ -19012,11 +20168,13 @@
    "titulo": "Kimi no Na wa",
    "raridade": "comum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Kimi no Na wa.",
+   "descricao": "Especialista em técnicas de Kimi no Na wa.",
    "visual": {
     "cor1": "#2563eb",
     "cor2": "#f472b6",
-    "emblema": "☄️"
+    "emblema": "☄️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 27,
@@ -19049,7 +20207,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 63,
@@ -19083,7 +20243,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 51,
@@ -19117,7 +20279,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 66,
@@ -19151,7 +20315,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 24,
@@ -19184,7 +20350,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 67,
@@ -19214,11 +20382,13 @@
    "titulo": "Studio Ghibli",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Studio Ghibli.",
+   "descricao": "Especialista em técnicas de Studio Ghibli.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 61,
@@ -19248,11 +20418,13 @@
    "titulo": "Studio Ghibli",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Studio Ghibli.",
+   "descricao": "Especialista em técnicas de Studio Ghibli.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 50,
@@ -19286,7 +20458,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 31,
@@ -19320,7 +20494,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 24,
@@ -19353,7 +20529,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#0ea5e9",
-    "emblema": "🍃"
+    "emblema": "🍃",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 35,
@@ -19386,7 +20564,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#111827",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Teigu",
+    "sexto_curto": "TEI"
    },
    "valores": {
     "forca": 68,
@@ -19420,7 +20600,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#111827",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Teigu",
+    "sexto_curto": "TEI"
    },
    "valores": {
     "forca": 74,
@@ -19450,11 +20632,13 @@
    "titulo": "Akame ga Kill",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Akame ga Kill.",
+   "descricao": "Especialista em técnicas de Akame ga Kill.",
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#111827",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Teigu",
+    "sexto_curto": "TEI"
    },
    "valores": {
     "forca": 82,
@@ -19487,7 +20671,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#111827",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Teigu",
+    "sexto_curto": "TEI"
    },
    "valores": {
     "forca": 75,
@@ -19521,7 +20707,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#111827",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Teigu",
+    "sexto_curto": "TEI"
    },
    "valores": {
     "forca": 41,
@@ -19555,7 +20743,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#111827",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Teigu",
+    "sexto_curto": "TEI"
    },
    "valores": {
     "forca": 41,
@@ -19588,7 +20778,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#facc15",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Alma",
+    "sexto_curto": "ALM"
    },
    "valores": {
     "forca": 65,
@@ -19618,11 +20810,13 @@
    "titulo": "Soul Eater",
    "raridade": "incomum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Soul Eater.",
+   "descricao": "Especialista em técnicas de Soul Eater.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#facc15",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Alma",
+    "sexto_curto": "ALM"
    },
    "valores": {
     "forca": 51,
@@ -19656,7 +20850,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#facc15",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Alma",
+    "sexto_curto": "ALM"
    },
    "valores": {
     "forca": 48,
@@ -19690,7 +20886,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#facc15",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Alma",
+    "sexto_curto": "ALM"
    },
    "valores": {
     "forca": 52,
@@ -19720,11 +20918,13 @@
    "titulo": "Soul Eater",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Soul Eater.",
+   "descricao": "Especialista em técnicas de Soul Eater.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#facc15",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Alma",
+    "sexto_curto": "ALM"
    },
    "valores": {
     "forca": 82,
@@ -19758,7 +20958,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#facc15",
-    "emblema": "💀"
+    "emblema": "💀",
+    "sexto": "Alma",
+    "sexto_curto": "ALM"
    },
    "valores": {
     "forca": 54,
@@ -19792,7 +20994,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#e5e7eb",
-    "emblema": "⛩️"
+    "emblema": "⛩️",
+    "sexto": "Shinki",
+    "sexto_curto": "SHI"
    },
    "valores": {
     "forca": 67,
@@ -19826,7 +21030,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#e5e7eb",
-    "emblema": "⛩️"
+    "emblema": "⛩️",
+    "sexto": "Shinki",
+    "sexto_curto": "SHI"
    },
    "valores": {
     "forca": 24,
@@ -19859,7 +21065,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#e5e7eb",
-    "emblema": "⛩️"
+    "emblema": "⛩️",
+    "sexto": "Shinki",
+    "sexto_curto": "SHI"
    },
    "valores": {
     "forca": 25,
@@ -19892,7 +21100,9 @@
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#e5e7eb",
-    "emblema": "⛩️"
+    "emblema": "⛩️",
+    "sexto": "Shinki",
+    "sexto_curto": "SHI"
    },
    "valores": {
     "forca": 92,
@@ -19926,7 +21136,9 @@
    "visual": {
     "cor1": "#7c2d12",
     "cor2": "#0ea5e9",
-    "emblema": "🕳️"
+    "emblema": "🕳️",
+    "sexto": "Abismo",
+    "sexto_curto": "ABI"
    },
    "valores": {
     "forca": 18,
@@ -19959,7 +21171,9 @@
    "visual": {
     "cor1": "#7c2d12",
     "cor2": "#0ea5e9",
-    "emblema": "🕳️"
+    "emblema": "🕳️",
+    "sexto": "Abismo",
+    "sexto_curto": "ABI"
    },
    "valores": {
     "forca": 65,
@@ -19993,7 +21207,9 @@
    "visual": {
     "cor1": "#7c2d12",
     "cor2": "#0ea5e9",
-    "emblema": "🕳️"
+    "emblema": "🕳️",
+    "sexto": "Abismo",
+    "sexto_curto": "ABI"
    },
    "valores": {
     "forca": 23,
@@ -20026,7 +21242,9 @@
    "visual": {
     "cor1": "#7c2d12",
     "cor2": "#0ea5e9",
-    "emblema": "🕳️"
+    "emblema": "🕳️",
+    "sexto": "Abismo",
+    "sexto_curto": "ABI"
    },
    "valores": {
     "forca": 68,
@@ -20059,7 +21277,9 @@
    "visual": {
     "cor1": "#7c2d12",
     "cor2": "#0ea5e9",
-    "emblema": "🕳️"
+    "emblema": "🕳️",
+    "sexto": "Abismo",
+    "sexto_curto": "ABI"
    },
    "valores": {
     "forca": 80,
@@ -20093,7 +21313,9 @@
    "visual": {
     "cor1": "#1f2937",
     "cor2": "#fbbf24",
-    "emblema": "💪"
+    "emblema": "💪",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 90,
@@ -20126,7 +21348,9 @@
    "visual": {
     "cor1": "#1f2937",
     "cor2": "#fbbf24",
-    "emblema": "💪"
+    "emblema": "💪",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 20,
@@ -20155,11 +21379,13 @@
    "titulo": "Mashle",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mashle.",
+   "descricao": "Especialista em técnicas de Mashle.",
    "visual": {
     "cor1": "#1f2937",
     "cor2": "#fbbf24",
-    "emblema": "💪"
+    "emblema": "💪",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 62,
@@ -20193,7 +21419,9 @@
    "visual": {
     "cor1": "#1f2937",
     "cor2": "#fbbf24",
-    "emblema": "💪"
+    "emblema": "💪",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 64,
@@ -20223,11 +21451,13 @@
    "titulo": "Mashle",
    "raridade": "comum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mashle.",
+   "descricao": "Especialista em técnicas de Mashle.",
    "visual": {
     "cor1": "#1f2937",
     "cor2": "#fbbf24",
-    "emblema": "💪"
+    "emblema": "💪",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 21,
@@ -20260,7 +21490,9 @@
    "visual": {
     "cor1": "#1f2937",
     "cor2": "#fbbf24",
-    "emblema": "💪"
+    "emblema": "💪",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 49,
@@ -20290,11 +21522,13 @@
    "titulo": "Mashle",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Mashle.",
+   "descricao": "Especialista em técnicas de Mashle.",
    "visual": {
     "cor1": "#1f2937",
     "cor2": "#fbbf24",
-    "emblema": "💪"
+    "emblema": "💪",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 87,
@@ -20324,11 +21558,13 @@
    "titulo": "Oshi no Ko",
    "raridade": "comum",
    "mestra": false,
-   "descricao": "Especialista em poder especial de Oshi no Ko.",
+   "descricao": "Especialista em técnicas de Oshi no Ko.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#312e81",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 31,
@@ -20361,7 +21597,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#312e81",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 28,
@@ -20394,7 +21632,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#312e81",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 32,
@@ -20428,7 +21668,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#312e81",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 25,
@@ -20461,7 +21703,9 @@
    "visual": {
     "cor1": "#db2777",
     "cor2": "#312e81",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 26,
@@ -20494,7 +21738,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 86,
@@ -20528,7 +21774,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 91,
@@ -20562,7 +21810,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 91,
@@ -20592,11 +21842,13 @@
    "titulo": "Dragon Ball",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Goku na fase Super Saiyajin Deus. Especialista em poder especial.",
+   "descricao": "Goku na fase Super Saiyajin Deus. Especialista em técnicas.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 83,
@@ -20630,7 +21882,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 99,
@@ -20664,7 +21918,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 89,
@@ -20697,7 +21953,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 49,
@@ -20731,7 +21989,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 98,
@@ -20761,11 +22021,13 @@
    "titulo": "Dragon Ball",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Vegeta na fase Majin Vegeta. Especialista em poder especial.",
+   "descricao": "Vegeta na fase Majin Vegeta. Especialista em técnicas.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 76,
@@ -20799,7 +22061,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 99,
@@ -20833,7 +22097,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 99,
@@ -20867,7 +22133,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 86,
@@ -20901,7 +22169,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 90,
@@ -20931,11 +22201,13 @@
    "titulo": "Dragon Ball",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Gohan na fase Gohan Fera. Especialista em poder especial.",
+   "descricao": "Gohan na fase Gohan Fera. Especialista em técnicas.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 83,
@@ -20969,7 +22241,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 80,
@@ -20999,11 +22273,13 @@
    "titulo": "Dragon Ball",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Freeza na fase Golden Freeza. Especialista em poder especial.",
+   "descricao": "Freeza na fase Golden Freeza. Especialista em técnicas.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 84,
@@ -21033,11 +22309,13 @@
    "titulo": "Dragon Ball",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Cell na fase Forma Perfeita. Especialista em poder especial.",
+   "descricao": "Cell na fase Forma Perfeita. Especialista em técnicas.",
    "visual": {
     "cor1": "#f97316",
     "cor2": "#facc15",
-    "emblema": "🐉"
+    "emblema": "🐉",
+    "sexto": "Ki",
+    "sexto_curto": "KI"
    },
    "valores": {
     "forca": 81,
@@ -21071,7 +22349,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 82,
@@ -21101,11 +22381,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Naruto Uzumaki na fase Modo Sábio. Especialista em poder especial.",
+   "descricao": "Naruto Uzumaki na fase Modo Sábio. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 71,
@@ -21135,11 +22417,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Naruto Uzumaki na fase Modo Kurama. Especialista em poder especial.",
+   "descricao": "Naruto Uzumaki na fase Modo Kurama. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 85,
@@ -21169,11 +22453,13 @@
    "titulo": "Naruto",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Naruto Uzumaki na fase Seis Caminhos. Especialista em poder especial.",
+   "descricao": "Naruto Uzumaki na fase Seis Caminhos. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 90,
@@ -21207,7 +22493,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 99,
@@ -21241,7 +22529,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 75,
@@ -21271,11 +22561,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Sasuke Uchiha na fase Mangekyou Sharingan. Especialista em poder especial.",
+   "descricao": "Sasuke Uchiha na fase Mangekyou Sharingan. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 72,
@@ -21305,11 +22597,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Sasuke Uchiha na fase Mangekyou Eterno. Especialista em poder especial.",
+   "descricao": "Sasuke Uchiha na fase Mangekyou Eterno. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 83,
@@ -21338,11 +22632,13 @@
    "titulo": "Naruto",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Sasuke Uchiha na fase Rinnegan. Especialista em poder especial.",
+   "descricao": "Sasuke Uchiha na fase Rinnegan. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 89,
@@ -21376,7 +22672,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 64,
@@ -21405,11 +22703,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Kakashi Hatake na fase Dupla Mangekyou. Especialista em poder especial.",
+   "descricao": "Kakashi Hatake na fase Dupla Mangekyou. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 78,
@@ -21443,7 +22743,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 43,
@@ -21473,11 +22775,13 @@
    "titulo": "Naruto",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Itachi Uchiha na fase Susanoo. Especialista em poder especial.",
+   "descricao": "Itachi Uchiha na fase Susanoo. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 78,
@@ -21506,11 +22810,13 @@
    "titulo": "Naruto",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Madara Uchiha na fase Seis Caminhos. Especialista em poder especial.",
+   "descricao": "Madara Uchiha na fase Seis Caminhos. Especialista em técnicas.",
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 86,
@@ -21544,7 +22850,9 @@
    "visual": {
     "cor1": "#ea580c",
     "cor2": "#1e3a8a",
-    "emblema": "🍥"
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
     "forca": 72,
@@ -21578,7 +22886,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 67,
@@ -21612,7 +22922,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 84,
@@ -21646,7 +22958,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 91,
@@ -21676,11 +22990,13 @@
    "titulo": "One Piece",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Monkey D. Luffy na fase Gear 5. Especialista em poder especial.",
+   "descricao": "Monkey D. Luffy na fase Gear 5. Especialista em técnicas.",
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 94,
@@ -21714,7 +23030,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 97,
@@ -21748,7 +23066,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️"
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
    },
    "valores": {
     "forca": 76,
@@ -21782,7 +23102,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 80,
@@ -21816,7 +23138,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 96,
@@ -21846,11 +23170,13 @@
    "titulo": "Bleach",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Ichigo Kurosaki na fase Vasto Lorde. Especialista em poder especial.",
+   "descricao": "Ichigo Kurosaki na fase Vasto Lorde. Especialista em técnicas.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 76,
@@ -21880,11 +23206,13 @@
    "titulo": "Bleach",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Ichigo Kurosaki na fase Mugetsu. Especialista em poder especial.",
+   "descricao": "Ichigo Kurosaki na fase Mugetsu. Especialista em técnicas.",
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 92,
@@ -21918,7 +23246,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#f97316",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Reiatsu",
+    "sexto_curto": "REI"
    },
    "valores": {
     "forca": 98,
@@ -21948,11 +23278,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Gojo Satoru na fase Estudante. Especialista em poder especial.",
+   "descricao": "Gojo Satoru na fase Estudante. Especialista em técnicas.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 77,
@@ -21982,11 +23314,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Gojo Satoru na fase Expansão de Domínio. Especialista em poder especial.",
+   "descricao": "Gojo Satoru na fase Expansão de Domínio. Especialista em técnicas.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 93,
@@ -22016,11 +23350,13 @@
    "titulo": "Jujutsu Kaisen",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Sukuna na fase Forma Verdadeira. Especialista em poder especial.",
+   "descricao": "Sukuna na fase Forma Verdadeira. Especialista em técnicas.",
    "visual": {
     "cor1": "#312e81",
     "cor2": "#7c3aed",
-    "emblema": "👁️"
+    "emblema": "👁️",
+    "sexto": "Energia Amaldiçoada",
+    "sexto_curto": "AMA"
    },
    "valores": {
     "forca": 83,
@@ -22054,7 +23390,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 75,
@@ -22088,7 +23426,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 98,
@@ -22118,11 +23458,13 @@
    "titulo": "My Hero Academia",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Izuku Midoriya na fase Vigilante. Especialista em poder especial.",
+   "descricao": "Izuku Midoriya na fase Vigilante. Especialista em técnicas.",
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 74,
@@ -22155,7 +23497,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 32,
@@ -22188,7 +23532,9 @@
    "visual": {
     "cor1": "#16a34a",
     "cor2": "#dc2626",
-    "emblema": "💥"
+    "emblema": "💥",
+    "sexto": "Individualidade",
+    "sexto_curto": "IND"
    },
    "valores": {
     "forca": 99,
@@ -22222,7 +23568,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 87,
@@ -22256,7 +23604,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 62,
@@ -22289,7 +23639,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 99,
@@ -22323,7 +23675,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 87,
@@ -22357,7 +23711,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 79,
@@ -22391,7 +23747,9 @@
    "visual": {
     "cor1": "#3f6212",
     "cor2": "#78350f",
-    "emblema": "🧱"
+    "emblema": "🧱",
+    "sexto": "Poder Titã",
+    "sexto_curto": "TIT"
    },
    "valores": {
     "forca": 92,
@@ -22425,7 +23783,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 81,
@@ -22459,7 +23819,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 90,
@@ -22493,7 +23855,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 78,
@@ -22527,7 +23891,9 @@
    "visual": {
     "cor1": "#0f766e",
     "cor2": "#be123c",
-    "emblema": "🌸"
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
    },
    "valores": {
     "forca": 58,
@@ -22561,7 +23927,9 @@
    "visual": {
     "cor1": "#991b1b",
     "cor2": "#ca8a04",
-    "emblema": "⚗️"
+    "emblema": "⚗️",
+    "sexto": "Alquimia",
+    "sexto_curto": "ALQ"
    },
    "valores": {
     "forca": 70,
@@ -22595,7 +23963,9 @@
    "visual": {
     "cor1": "#0a0a0a",
     "cor2": "#7f1d1d",
-    "emblema": "📓"
+    "emblema": "📓",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 52,
@@ -22628,7 +23998,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 95,
@@ -22662,7 +24034,9 @@
    "visual": {
     "cor1": "#15803d",
     "cor2": "#0ea5e9",
-    "emblema": "🎣"
+    "emblema": "🎣",
+    "sexto": "Nen",
+    "sexto_curto": "NEN"
    },
    "valores": {
     "forca": 81,
@@ -22696,7 +24070,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 67,
@@ -22730,7 +24106,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 87,
@@ -22764,7 +24142,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 91,
@@ -22798,7 +24178,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 94,
@@ -22828,11 +24210,13 @@
    "titulo": "Saint Seiya",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Hyoga de Cisne na fase Armadura Divina. Especialista em poder especial.",
+   "descricao": "Hyoga de Cisne na fase Armadura Divina. Especialista em técnicas.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 77,
@@ -22862,11 +24246,13 @@
    "titulo": "Saint Seiya",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Shun de Andrômeda na fase Armadura Divina. Especialista em poder especial.",
+   "descricao": "Shun de Andrômeda na fase Armadura Divina. Especialista em técnicas.",
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 77,
@@ -22900,7 +24286,9 @@
    "visual": {
     "cor1": "#1d4ed8",
     "cor2": "#fbbf24",
-    "emblema": "🌠"
+    "emblema": "🌠",
+    "sexto": "Cosmo",
+    "sexto_curto": "COS"
    },
    "valores": {
     "forca": 99,
@@ -22934,7 +24322,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 65,
@@ -22968,7 +24358,9 @@
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#eab308",
-    "emblema": "🃏"
+    "emblema": "🃏",
+    "sexto": "Ka",
+    "sexto_curto": "KA"
    },
    "valores": {
     "forca": 79,
@@ -23002,7 +24394,9 @@
    "visual": {
     "cor1": "#0f172a",
     "cor2": "#38bdf8",
-    "emblema": "🎮"
+    "emblema": "🎮",
+    "sexto": "Sistema",
+    "sexto_curto": "SIS"
    },
    "valores": {
     "forca": 77,
@@ -23036,7 +24430,9 @@
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 89,
@@ -23066,11 +24462,13 @@
    "titulo": "Fairy Tail",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Natsu Dragneel na fase Dragão de Fogo e Raio. Especialista em poder especial.",
+   "descricao": "Natsu Dragneel na fase Dragão de Fogo e Raio. Especialista em técnicas.",
    "visual": {
     "cor1": "#be123c",
     "cor2": "#f97316",
-    "emblema": "🔥"
+    "emblema": "🔥",
+    "sexto": "Magia",
+    "sexto_curto": "MAG"
    },
    "valores": {
     "forca": 79,
@@ -23104,7 +24502,9 @@
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#2563eb",
-    "emblema": "⚡"
+    "emblema": "⚡",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 51,
@@ -23134,11 +24534,13 @@
    "titulo": "Sailor Moon",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Usagi Tsukino na fase Super Sailor Moon. Especialista em poder especial.",
+   "descricao": "Usagi Tsukino na fase Super Sailor Moon. Especialista em técnicas.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 58,
@@ -23168,11 +24570,13 @@
    "titulo": "Sailor Moon",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Usagi Tsukino na fase Eternal Sailor Moon. Especialista em poder especial.",
+   "descricao": "Usagi Tsukino na fase Eternal Sailor Moon. Especialista em técnicas.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 68,
@@ -23202,11 +24606,13 @@
    "titulo": "Sailor Moon",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Usagi Tsukino na fase Neo-Rainha Serenity. Especialista em poder especial.",
+   "descricao": "Usagi Tsukino na fase Neo-Rainha Serenity. Especialista em técnicas.",
    "visual": {
     "cor1": "#db2777",
     "cor2": "#fde047",
-    "emblema": "🌙"
+    "emblema": "🌙",
+    "sexto": "Cristal",
+    "sexto_curto": "CRI"
    },
    "valores": {
     "forca": 82,
@@ -23235,11 +24641,13 @@
    "titulo": "Evangelion",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Shinji Ikari na fase Pilotando o EVA-01. Especialista em poder especial.",
+   "descricao": "Shinji Ikari na fase Pilotando o EVA-01. Especialista em técnicas.",
    "visual": {
     "cor1": "#6d28d9",
     "cor2": "#22c55e",
-    "emblema": "🤖"
+    "emblema": "🤖",
+    "sexto": "Sincronia",
+    "sexto_curto": "SIN"
    },
    "valores": {
     "forca": 66,
@@ -23273,7 +24681,9 @@
    "visual": {
     "cor1": "#b91c1c",
     "cor2": "#e5e7eb",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Youki",
+    "sexto_curto": "YOU"
    },
    "valores": {
     "forca": 83,
@@ -23307,7 +24717,9 @@
    "visual": {
     "cor1": "#f97316",
     "cor2": "#111827",
-    "emblema": "🪚"
+    "emblema": "🪚",
+    "sexto": "Pacto",
+    "sexto_curto": "PAC"
    },
    "valores": {
     "forca": 87,
@@ -23337,11 +24749,13 @@
    "titulo": "JoJo's Bizarre Adventure",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Dio Brando na fase DIO (Parte 3). Especialista em poder especial.",
+   "descricao": "Dio Brando na fase DIO (Parte 3). Especialista em técnicas.",
    "visual": {
     "cor1": "#7c3aed",
     "cor2": "#facc15",
-    "emblema": "⭐"
+    "emblema": "⭐",
+    "sexto": "Stand",
+    "sexto_curto": "STD"
    },
    "valores": {
     "forca": 90,
@@ -23375,7 +24789,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#16a34a",
-    "emblema": "🍀"
+    "emblema": "🍀",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 91,
@@ -23405,11 +24821,13 @@
    "titulo": "Yu Yu Hakusho",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Yusuke Urameshi na fase Mazoku. Especialista em poder especial.",
+   "descricao": "Yusuke Urameshi na fase Mazoku. Especialista em técnicas.",
    "visual": {
     "cor1": "#1e40af",
     "cor2": "#16a34a",
-    "emblema": "👻"
+    "emblema": "👻",
+    "sexto": "Reiki",
+    "sexto_curto": "RKI"
    },
    "valores": {
     "forca": 75,
@@ -23443,7 +24861,9 @@
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 48,
@@ -23472,11 +24892,13 @@
    "titulo": "Solo Leveling",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Sung Jinwoo na fase Monarca das Sombras. Especialista em poder especial.",
+   "descricao": "Sung Jinwoo na fase Monarca das Sombras. Especialista em técnicas.",
    "visual": {
     "cor1": "#1e1b4b",
     "cor2": "#3b82f6",
-    "emblema": "⚔️"
+    "emblema": "⚔️",
+    "sexto": "Mana",
+    "sexto_curto": "MAN"
    },
    "valores": {
     "forca": 85,
@@ -23506,11 +24928,13 @@
    "titulo": "Tensura",
    "raridade": "lendaria",
    "mestra": false,
-   "descricao": "Rimuru Tempest na fase Lorde Demônio. Especialista em poder especial.",
+   "descricao": "Rimuru Tempest na fase Lorde Demônio. Especialista em técnicas.",
    "visual": {
     "cor1": "#0ea5e9",
     "cor2": "#1e3a8a",
-    "emblema": "💧"
+    "emblema": "💧",
+    "sexto": "Magicule",
+    "sexto_curto": "MGC"
    },
    "valores": {
     "forca": 89,
@@ -23544,7 +24968,9 @@
    "visual": {
     "cor1": "#111827",
     "cor2": "#7f1d1d",
-    "emblema": "🗡️"
+    "emblema": "🗡️",
+    "sexto": "Aura",
+    "sexto_curto": "AUR"
    },
    "valores": {
     "forca": 97,

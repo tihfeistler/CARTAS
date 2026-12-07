@@ -16,20 +16,31 @@ function iniciais(nome) {
 /**
  * HTML de uma carta.
  * opcoes: { atributos, clicavel, destaque (id do atributo), efetivo (valor com bônus), resultado ('vitoria'|'derrota'|'empate'),
- *           qtd, pequena, nova, selo (texto no canto), estrelas (1 a 5), arena (id do atributo da arena) }
+ *           qtd, pequena, nova, selo (texto no canto), estrelas (1 a 5) }
  */
-const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'POD', inteligencia: 'INT', resistencia: 'RES', espirito: 'ESP' };
+const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'TEC', inteligencia: 'INT', resistencia: 'RES', espirito: 'AUR' };
+
+// Nome do atributo nesta carta: o 6º (espirito) é a energia do anime (Chakra, Ki, Haki...).
+function nomeAtr(c, a) {
+  const v = (c && c.visual) || {};
+  if (a.id === 'espirito' && v.sexto) {
+    return { nome: v.sexto, curto: v.sexto_curto || v.sexto.slice(0, 3).toUpperCase(),
+      dica: `${v.sexto}: a energia de ${c.titulo || 'este anime'}. Enfrenta a energia de qualquer anime (Chakra × Ki, Haki × Cosmo...).` };
+  }
+  const dica = a.id === 'espirito' ? 'Aura: a energia do personagem. Enfrenta a energia de qualquer anime.' : a.nome;
+  return { nome: a.nome, curto: CURTO[a.id] || a.nome.slice(0, 3).toUpperCase(), dica };
+}
 
 function cartaHTML(c, o = {}) {
   const v = c.visual || { cor1: '#334155', cor2: '#64748b', emblema: '★' };
   const linhas = (o.atributos || []).map((a) => {
     const cls = ['attr'];
     if (o.destaque === a.id) cls.push('destaque', o.resultado || '');
-    if (o.arena === a.id) cls.push('na-arena');
     const tag = o.clicavel ? 'button' : 'div';
-    const curto = CURTO[a.id] || a.nome.slice(0, 3).toUpperCase();
-    return `<${tag} class="${cls.join(' ')}" data-atributo="${a.id}" title="${esc(a.nome)}">
-      <span class="n-longo">${o.arena === a.id ? '🏟 ' : ''}${esc(a.nome)}</span><span class="n-curto">${esc(curto)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
+    const n = nomeAtr(c, a);
+    if (a.id === 'espirito') cls.push('energia');
+    return `<${tag} class="${cls.join(' ')}" data-atributo="${a.id}" title="${esc(n.dica)}">
+      <span class="n-longo">${esc(n.nome)}</span><span class="n-curto">${esc(n.curto)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
         ? `<s>${esc(c.valores[a.id])}</s> ${fmt(o.efetivo)}` : esc(c.valores[a.id])}${esc(a.unidade)}</b></${tag}>`;
   }).join('');
   const el = DADOS.elementos[c.elemento];
@@ -99,6 +110,9 @@ function fecharAmpliada() {
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharAmpliada(); });
 
-function versoHTML(texto = '') {
-  return `<div class="carta verso"><div class="verso-logo">DUELO<br>DE<br>CARTAS</div>${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
+// Costas da carta. verso = {id, imagem} (item visual do jogador); sem verso, o Clássico.
+function versoHTML(texto = '', verso = null) {
+  const id = verso && verso.id ? verso.id : 'classico';
+  const img = verso && verso.imagem ? ` style="background-image:url('${esc(verso.imagem)}')"` : '';
+  return `<div class="carta verso v-${esc(id)}${img ? ' com-img' : ''}"${img}><div class="verso-arte"></div><div class="verso-logo">DUELO<br>DE<br>CARTAS</div>${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
 }

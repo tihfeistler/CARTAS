@@ -9,8 +9,6 @@
 //   'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], ...],
 // Cada carta tem o próprio golpe: 'habilidade' => ['nome' => 'Kamehameha', 'efeito' => 'bonus', 'valor' => 50, 'custo' => 4].
 //   'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
-//   'arenas' => [['id' => 'vulcao', 'nome' => 'Vulcão', 'icone' => '🌋', 'atributo' => 'forca'], ...],
-//   'bonus_arena' => 15, 'arena_troca' => 10,   // quem escolhe o atributo da arena ganha +15%; a arena muda a cada 10 rodadas
 //   'bonus_estrela' => 2,                         // % por estrela acima de 1 (cartas evoluídas)
 //   'energia_cada' => 2,       // +1 de energia para os dois a cada 2 rodadas (sem isso: 'por_rodada' toda rodada)
 //   'energia_sequencia' => 2,  // perdeu 2 seguidas: +1 extra; 3ª seguida: +1; 4ª: +1... vencer zera
@@ -54,16 +52,6 @@ function regras_mods_hab(?array $h): array
     };
 }
 
-/** Sorteia uma arena (diferente da atual, se der). */
-function regras_sortear_arena(array $d, ?array $atual = null): ?array
-{
-    $lista = array_values(array_filter($d['arenas'] ?? [], fn($a) => !$atual || $a['id'] !== $atual['id']));
-    if (!$lista) {
-        return $atual;
-    }
-    return $lista[random_int(0, count($lista) - 1)];
-}
-
 /** Bônus de sinergia de um deck: {anime: %} para animes com 2+ cartas. $tabela = [2 => 3, 3 => 6, ...]. */
 function regras_sinergia(array $deck, array $cat, array $tabela): array
 {
@@ -91,17 +79,13 @@ function regras_sinergia(array $deck, array $cat, array $tabela): array
 }
 
 /**
- * Bônus extras (em %) da carta de um lado nesta rodada: arena (só para quem escolheu o atributo da arena),
- * sinergia do anime e estrelas da carta.
+ * Bônus extras (em %) da carta de um lado nesta rodada: sinergia do anime e estrelas da carta.
+ * (A arena é só visual: não dá bônus.)
  */
 function regras_extras(array $e, int $lado, string $cartaId, array $cat, string $atribId, int $escolheu, array $d): array
 {
     $l = (string)$lado;
     $x = [];
-    $arena = $e['arena'] ?? null;
-    if ($arena && $arena['atributo'] === $atribId && $lado === $escolheu) {
-        $x['arena'] = (int)($d['bonus_arena'] ?? 15);
-    }
     $s = (int)($e['sinergia'][$l][$cat[$cartaId]['titulo'] ?? ''] ?? 0);
     if ($s > 0) {
         $x['sinergia'] = $s;
@@ -119,10 +103,9 @@ function regras_nova(array $deck1, array $deck2, int $maxRodadas, int $agora = 0
     shuffle($deck2);
     $en = (int)($d['energia']['inicial'] ?? 1);
     return [
-        'arena' => regras_sortear_arena($d),
         'sinergia' => ['1' => [], '2' => []],
         'estrelas' => ['1' => [], '2' => []],
-        'stats' => ['1' => ['rodadas' => 0, 'golpes' => 0, 'arena' => 0, 'sinergia' => 0], '2' => ['rodadas' => 0, 'golpes' => 0, 'arena' => 0, 'sinergia' => 0]],
+        'stats' => ['1' => ['rodadas' => 0, 'golpes' => 0, 'sinergia' => 0], '2' => ['rodadas' => 0, 'golpes' => 0, 'sinergia' => 0]],
         'rodada' => 1,
         'max_rodadas' => $maxRodadas,
         'vez' => random_int(1, 2),
@@ -147,7 +130,7 @@ function regras_vence_elemento(?string $a, ?string $b, array $d): bool
 
 /**
  * Compara duas cartas no atributo escolhido.
- * $mods: ['1' => ['mult' => 1.3, 'foco' => true, 'extras' => ['arena' => 15, 'sinergia' => 6]], '2' => [...]]
+ * $mods: ['1' => ['mult' => 1.3, 'foco' => true, 'extras' => ['sinergia' => 6, 'estrelas' => 4]], '2' => [...]]
  * (habilidades e bônus extras da rodada).
  * Devolve ['vencedor' => 0|1|2, 'motivo' => ..., 'valores' => [v1, v2], 'bonus' => ['1' => [...], '2' => [...]], 'extras' => [...]].
  * Carta Mestra vence qualquer carta, menos as do grupo A. Foco do rival anula a Mestra.
@@ -292,7 +275,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     if ($venc !== 0) {
         $v = (string)$venc;
         $e['stats'][$v]['rodadas'] = ($e['stats'][$v]['rodadas'] ?? 0) + 1;
-        foreach (['arena', 'sinergia'] as $k) {
+        foreach (['sinergia'] as $k) {
             if (isset($r['extras'][$v][$k])) {
                 $e['stats'][$v][$k] = ($e['stats'][$v][$k] ?? 0) + 1;
             }
@@ -328,7 +311,6 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         'valores' => $r['valores'],
         'bonus' => $r['bonus'],
         'extras' => $r['extras'],
-        'arena' => $e['arena'] ?? null,
         'habilidades' => array_merge(array_map(fn($a) => [$a[0], $a[1]], $e['acoes']), $hab ? [[$jogador, $hab['nome']]] : []),
         'escudo' => $salva,
         'na_mesa' => count($mesa),
@@ -338,10 +320,6 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     $e['rodada']++;
     $e['acoes'] = [];
     $e['espiada'] = null;
-    $troca = (int)($d['arena_troca'] ?? 0);
-    if (!empty($e['arena']) && $troca > 0 && ($e['rodada'] - 1) % $troca === 0) {
-        $e['arena'] = regras_sortear_arena($d, $e['arena']);
-    }
     $e = regras_ganhar_energia($e, $venc, $d);
 
     $n1 = count($e['montes']['1']);
@@ -412,7 +390,6 @@ function regras_visao(array $e, int $jogador, array $cat, array $d = []): array
             'bonus_dele' => $ult['bonus'][$op] ?? [],
             'extras_meu' => (object)($ult['extras'][$j] ?? []),
             'extras_dele' => (object)($ult['extras'][$op] ?? []),
-            'arena' => $ult['arena'] ?? null,
             'hab_minhas' => array_values(array_map(fn($h) => $h[1], array_filter($ult['habilidades'] ?? [], fn($h) => $h[0] === $jogador))),
             'hab_dele' => array_values(array_map(fn($h) => $h[1], array_filter($ult['habilidades'] ?? [], fn($h) => $h[0] !== $jogador))),
             'escudo' => $ult['escudo'] ?? false,
@@ -437,7 +414,6 @@ function regras_visao(array $e, int $jogador, array $cat, array $d = []): array
     if (($e['espiada'] ?? null) === $jogador && !$e['fim']) {
         $espiada = $cat[$e['montes'][$op][0]];
     }
-    $troca = (int)($d['arena_troca'] ?? 0);
     $meus = [];
     if ($topo && !$e['fim']) {
         $meus = regras_extras($e, $jogador, $topo, $cat, '', 0, $d); // sinergia e estrelas da minha carta
@@ -445,9 +421,6 @@ function regras_visao(array $e, int $jogador, array $cat, array $d = []): array
     return [
         'rodada' => $e['rodada'],
         'max_rodadas' => $e['max_rodadas'],
-        'arena' => $e['arena'] ?? null,
-        'bonus_arena' => (int)($d['bonus_arena'] ?? 15),
-        'arena_muda_em' => !empty($e['arena']) && $troca > 0 ? $troca - (($e['rodada'] - 1) % $troca) : null,
         'extras_carta' => (object)$meus,
         'estrelas' => (int)($topo ? ($e['estrelas'][$j][$topo] ?? 1) : 1),
         'sinergia' => (object)($e['sinergia'][$j] ?? []),

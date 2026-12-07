@@ -1,0 +1,15 @@
+Imagens do verso das cartas (opcional). O verso é só visual: aparece no seu monte, na carta escondida e na Loja.
+Salve aqui com o id do verso: classico, chamas (grátis); sakura, oceano, ninja, trovao, galaxia, dragao (Loja); ia (verso do computador).
+Extensão .webp, .jpg ou .png (ex.: dragao.webp). Formato em pé 5:7, por exemplo 500x700.
+Sem imagem, vale o desenho em CSS. Com imagem, o desenho e o texto "DUELO DE CARTAS" somem, então a imagem deve ser o verso completo.
+
+Prompts para o Gemini (verso de carta colecionável, sem personagens, sem texto, simétrico):
+classico - Back design of a collectible trading card, portrait 5:7, symmetrical ornamental pattern in deep purple and gold, a glowing golden emblem in the center, thin golden border, no text, no characters.
+chamas   - Back design of a collectible trading card, portrait 5:7, swirling stylized flames in orange, red and yellow rising from the bottom, dark background, golden border, symmetrical, no text, no characters.
+sakura   - Back design of a collectible trading card, portrait 5:7, falling cherry blossom petals over a deep magenta to purple gradient, a round pink flower emblem in the center, elegant thin border, no text, no characters.
+oceano   - Back design of a collectible trading card, portrait 5:7, stylized ocean waves in the Japanese ukiyo-e style, deep blue and white foam, a round wave emblem in the center, no text, no characters.
+ninja    - Back design of a collectible trading card, portrait 5:7, black and dark grey with a red circle in the center, crossed kunai and a shuriken silhouette, subtle diagonal pattern, no text, no characters.
+trovao   - Back design of a collectible trading card, portrait 5:7, purple storm clouds with bright yellow lightning bolts crossing the card, glowing center emblem, no text, no characters.
+galaxia  - Back design of a collectible trading card, portrait 5:7, deep space with purple and cyan nebula, many small stars, a glowing ring emblem in the center, no text, no characters.
+dragao   - Back design of a collectible trading card, portrait 5:7, an eastern golden dragon coiled in a circle on dark green scales pattern, ornate gold border, symmetrical, no text, no characters.
+ia       - Back design of a collectible trading card, portrait 5:7, futuristic circuit board pattern in cyan on dark navy, a glowing robot eye emblem in the center, no text, no characters.

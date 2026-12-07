@@ -11,7 +11,6 @@ const OBJETIVOS = [
     'vencer_dificil' => 'Vencer o computador no difícil',
     'rodadas' => 'Vencer rodadas',
     'usar_golpe' => 'Usar golpes',
-    'arena' => 'Vencer rodadas com bônus da arena',
     'sinergia' => 'Vencer rodadas com bônus de sinergia',
     'evoluir' => 'Evoluir cartas',
     'album' => 'Completar álbuns',

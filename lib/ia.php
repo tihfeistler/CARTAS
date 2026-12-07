@@ -8,9 +8,9 @@ declare(strict_types=1);
  * fácil: muitas vezes aleatório; normal: quase sempre o mais forte; difícil: sempre o mais forte.
  * $percentil é uma função (atributo, valor) => 0..1.
  */
-function ia_escolher(array $carta, array $atributos, string $nivel, callable $percentil, ?array $arena = null): string
+function ia_escolher(array $carta, array $atributos, string $nivel, callable $percentil): string
 {
-    $notas = ia_notas($carta, $atributos, $percentil, $nivel === 'facil' ? null : $arena);
+    $notas = ia_notas($carta, $atributos, $percentil);
     $ids = array_keys($notas);
     if ($nivel === 'facil') {
         return random_int(1, 100) <= 40 ? $ids[0] : $ids[random_int(0, count($ids) - 1)];
@@ -21,15 +21,11 @@ function ia_escolher(array $carta, array $atributos, string $nivel, callable $pe
     return $ids[0];
 }
 
-/** $arena = [atributo, bônus %]: o atributo da arena vale mais para quem escolhe. */
-function ia_notas(array $carta, array $atributos, callable $percentil, ?array $arena = null): array
+function ia_notas(array $carta, array $atributos, callable $percentil): array
 {
     $notas = [];
     foreach ($atributos as $a) {
         $v = (float)$carta['valores'][$a['id']];
-        if ($arena && $arena[0] === $a['id']) {
-            $v *= 1 + $arena[1] / 100;
-        }
         $notas[$a['id']] = $percentil($a['id'], $v);
     }
     arsort($notas);
@@ -55,7 +51,7 @@ function ia_quer_antes(array $hab, array $carta, array $atributos, string $nivel
  * Devolve [atributo, usarHabilidade].
  */
 function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, string $nivel, callable $percentil, array $d,
-    ?array $arena = null, ?callable $extras = null): array
+    ?callable $extras = null): array
 {
     $podeHab = $hab && $hab['quando'] === 'jogada';
     if ($dele) {
@@ -68,7 +64,7 @@ function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, s
                 continue;
             }
             $melhor = null;
-            foreach (ia_notas($minha, $atributos, $percentil, $arena) as $id => $nota) {
+            foreach (ia_notas($minha, $atributos, $percentil) as $id => $nota) {
                 $a = array_values(array_filter($atributos, fn($x) => $x['id'] === $id))[0];
                 // A IA é sempre o lado 2 aqui.
                 $r = regras_comparar($dele, $minha, $a, $d, $mods($com, $id));
@@ -82,9 +78,9 @@ function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, s
             }
         }
         // Não dá para vencer: guarda a carta com escudo se tiver.
-        return [array_key_first(ia_notas($minha, $atributos, $percentil, $arena)), $podeHab && $hab['efeito'] === 'escudo'];
+        return [array_key_first(ia_notas($minha, $atributos, $percentil)), $podeHab && $hab['efeito'] === 'escudo'];
     }
-    $atrib = ia_escolher($minha, $atributos, $nivel, $percentil, $arena);
+    $atrib = ia_escolher($minha, $atributos, $nivel, $percentil);
     if (!$podeHab) {
         return [$atrib, false];
     }

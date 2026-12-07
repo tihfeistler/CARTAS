@@ -6,6 +6,7 @@ require_once __DIR__ . '/cartas.php';
 require_once __DIR__ . '/regras.php';
 require_once __DIR__ . '/ia.php';
 require_once __DIR__ . '/extras.php';
+require_once __DIR__ . '/visual.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -134,12 +135,11 @@ function partida_turno_ia(array &$p): void
     $p['estado'] = $e;
     $minha = $cat[$e['montes']['2'][0]];
     $dele = $e['espiada'] === 2 ? $cat[$e['montes']['1'][0]] : null;
-    $arena = !empty($e['arena']) ? [$e['arena']['atributo'], (int)$d['bonus_arena']] : null;
     // Bônus extras dos dois lados para um atributo (usado quando a IA espiou).
     $extras = function (string $a) use ($e, $cat, $d) {
         return ['1' => regras_extras($e, 1, $e['montes']['1'][0], $cat, $a, 2, $d), '2' => regras_extras($e, 2, $e['montes']['2'][0], $cat, $a, 2, $d)];
     };
-    [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), atributos(), $nivel, 'percentil', $d, $arena, $extras);
+    [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), atributos(), $nivel, 'percentil', $d, $extras);
     partida_jogar($p, 2, $atrib, false, $usar);
 }
 
@@ -178,7 +178,6 @@ function partida_premiar(array &$p): void
         $stats = $p['estado']['stats'][(string)$lado] ?? [];
         missoes_registrar($uid, 'rodadas', (int)($stats['rodadas'] ?? 0));
         missoes_registrar($uid, 'usar_golpe', (int)($stats['golpes'] ?? 0));
-        missoes_registrar($uid, 'arena', (int)($stats['arena'] ?? 0));
         missoes_registrar($uid, 'sinergia', (int)($stats['sinergia'] ?? 0));
         if ($res === 'vitorias') {
             missoes_registrar($uid, 'vencer');
@@ -229,9 +228,9 @@ function partida_visao(array $p, int $uid): array
         return $base;
     }
     $v = regras_visao($p['estado'], $lado, catalogo(), regras_dados());
-    if (!empty($v['arena'])) {
-        $v['arena']['imagem'] = imagem_arena($v['arena']['id']);
-    }
+    // Visual: cada um vê a própria arena; os versos são os de cada jogador.
+    $v['visual'] = ['arena' => visual_arena_partida($uid, (int)$p['id'], (int)$v['rodada']),
+        'verso_meu' => visual_verso($uid), 'verso_dele' => visual_verso($oponente === null ? null : (int)$oponente)];
     if ($v['fim'] && isset($p['estado']['premios'][(string)$lado])) {
         $v['fim']['premio'] = $p['estado']['premios'][(string)$lado];
     }

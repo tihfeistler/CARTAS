@@ -42,10 +42,7 @@ function regras_dados(): array
             'bonus_elemento' => (int)($j['bonus_elemento'] ?? 10),
             'efeitos' => array_column($j['efeitos'] ?? [], null, 'id'),
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
-            // Arena e estrelas vêm do config.php.
-            'arenas' => config('arenas') ?? [],
-            'bonus_arena' => (int)(config('bonus_arena') ?? 15),
-            'arena_troca' => (int)(config('arena_troca') ?? 10),
+            // Estrelas e energia vêm do config.php.
             'bonus_estrela' => (int)(config('bonus_estrela') ?? 2),
             'energia_cada' => (int)(config('energia_cada') ?? 1),
             'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
@@ -154,18 +151,6 @@ function imagens_ia(): array
 {
     $f = __DIR__ . '/../img/cartas/ia.json';
     return is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
-}
-
-/** Imagem de fundo da arena, se existir em img/arenas/<id>.(webp|jpg|png). Sem imagem, a tela usa o fundo desenhado. */
-function imagem_arena(string $id): ?string
-{
-    foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
-        $f = __DIR__ . '/../img/arenas/' . $id . '.' . $ext;
-        if (preg_match('/^[a-z0-9-]+$/', $id) && is_file($f)) {
-            return 'img/arenas/' . $id . '.' . $ext . '?v=' . filemtime($f);
-        }
-    }
-    return null;
 }
 
 function formatar_carta(array $r): array

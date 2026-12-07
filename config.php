@@ -11,7 +11,7 @@ $config = [
     'cartas_iniciais' => 15,        // cartas comuns/incomuns ganhas no cadastro
     'tamanho_deck' => 12,
     'max_mestras_deck' => 1,
-    'max_rodadas' => 30,           // depois disso vence quem tiver mais cartas (3 arenas por partida)
+    'max_rodadas' => 30,           // depois disso vence quem tiver mais cartas
     // Energia: +1 a cada N rodadas para os dois; quem perde X rodadas seguidas ganha +1 extra a cada derrota seguida
     // a partir da X-ésima (2ª, 3ª, 4ª...). Vencer uma rodada zera a sequência. Empate não muda a sequência.
     'energia_cada' => 2,
@@ -25,19 +25,29 @@ $config = [
         'online' => [100, 25],
         'sala' => [0, 0],           // partida entre amigos: sem prêmio
     ],
-    // ----- Arena: sorteada no começo e trocada a cada N rodadas. Quem ESCOLHE o atributo da arena ganha o bônus.
-    'bonus_arena' => 15,
-    'arena_troca' => 10,
+    // ----- Visual (não muda o jogo): arenas = fundo da partida; versos = costas das cartas. Imagens opcionais em img/arenas e img/versos.
+    // preco 0 = liberado para todos desde o início; os outros são comprados na Loja.
     'arenas' => [
-        ['id' => 'vulcao', 'nome' => 'Vulcão', 'icone' => '🌋', 'atributo' => 'forca'],
-        ['id' => 'coliseu', 'nome' => 'Coliseu', 'icone' => '🏟️', 'atributo' => 'forca'],
-        ['id' => 'desfiladeiro', 'nome' => 'Desfiladeiro dos Ventos', 'icone' => '🌪️', 'atributo' => 'velocidade'],
-        ['id' => 'cidade', 'nome' => 'Telhados da Cidade', 'icone' => '🌃', 'atributo' => 'velocidade'],
-        ['id' => 'templo', 'nome' => 'Templo Celestial', 'icone' => '⛩️', 'atributo' => 'poder'],
-        ['id' => 'lua', 'nome' => 'Lua Vermelha', 'icone' => '🌕', 'atributo' => 'poder'],
-        ['id' => 'biblioteca', 'nome' => 'Biblioteca Antiga', 'icone' => '📚', 'atributo' => 'inteligencia'],
-        ['id' => 'fortaleza', 'nome' => 'Fortaleza de Gelo', 'icone' => '🏔️', 'atributo' => 'resistencia'],
-        ['id' => 'cachoeira', 'nome' => 'Cachoeira Sagrada', 'icone' => '🏞️', 'atributo' => 'espirito'],
+        ['id' => 'vulcao', 'nome' => 'Vulcão', 'icone' => '🌋', 'preco' => 0],
+        ['id' => 'biblioteca', 'nome' => 'Biblioteca Antiga', 'icone' => '📚', 'preco' => 0],
+        ['id' => 'cidade', 'nome' => 'Telhados da Cidade', 'icone' => '🌃', 'preco' => 0],
+        ['id' => 'coliseu', 'nome' => 'Coliseu', 'icone' => '🏟️', 'preco' => 300],
+        ['id' => 'desfiladeiro', 'nome' => 'Desfiladeiro dos Ventos', 'icone' => '🌪️', 'preco' => 300],
+        ['id' => 'cachoeira', 'nome' => 'Cachoeira Sagrada', 'icone' => '🏞️', 'preco' => 300],
+        ['id' => 'fortaleza', 'nome' => 'Fortaleza de Gelo', 'icone' => '🏔️', 'preco' => 400],
+        ['id' => 'templo', 'nome' => 'Templo Celestial', 'icone' => '⛩️', 'preco' => 500],
+        ['id' => 'lua', 'nome' => 'Lua Vermelha', 'icone' => '🌕', 'preco' => 600],
+    ],
+    'arena_troca' => 10,  // com "Aleatória", o fundo troca a cada 10 rodadas
+    'versos' => [
+        ['id' => 'classico', 'nome' => 'Clássico', 'icone' => '🎴', 'preco' => 0],
+        ['id' => 'chamas', 'nome' => 'Chamas', 'icone' => '🔥', 'preco' => 0],
+        ['id' => 'sakura', 'nome' => 'Sakura', 'icone' => '🌸', 'preco' => 200],
+        ['id' => 'oceano', 'nome' => 'Oceano', 'icone' => '🌊', 'preco' => 200],
+        ['id' => 'ninja', 'nome' => 'Ninja', 'icone' => '🥷', 'preco' => 300],
+        ['id' => 'trovao', 'nome' => 'Trovão', 'icone' => '⚡', 'preco' => 300],
+        ['id' => 'galaxia', 'nome' => 'Galáxia', 'icone' => '🌌', 'preco' => 400],
+        ['id' => 'dragao', 'nome' => 'Dragão Dourado', 'icone' => '🐉', 'preco' => 800],
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     'sinergia' => [2 => 3, 3 => 6, 4 => 9, 5 => 12],   // quantidade no deck => bônus (5 ou mais = 12%)
@@ -57,7 +67,6 @@ $config = [
         ['vencer_dificil', 1, 150, 'Vença o computador no difícil'],
         ['rodadas', 20, 80, 'Vença 20 rodadas'],
         ['usar_golpe', 4, 70, 'Use 4 golpes'],
-        ['arena', 6, 70, 'Vença 6 rodadas com o bônus da arena'],
         ['sinergia', 5, 70, 'Vença 5 rodadas com bônus de sinergia'],
         ['abrir_pacote', 1, 50, 'Abra 1 pacote'],
     ],

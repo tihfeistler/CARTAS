@@ -37,8 +37,15 @@ try {
     if (stripos($tipoHab, 'text') === false) {
         $pdo->exec('ALTER TABLE cartas MODIFY habilidade TEXT NULL');
     }
-    if (!in_array('admin', $pdo->query('SHOW COLUMNS FROM usuarios')->fetchAll(PDO::FETCH_COLUMN), true)) {
+    $colsU = $pdo->query('SHOW COLUMNS FROM usuarios')->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('admin', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN admin TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    if (!in_array('arena', $colsU, true)) {
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria'");
+    }
+    if (!in_array('verso', $colsU, true)) {
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN verso VARCHAR(30) NOT NULL DEFAULT 'classico'");
     }
     if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM colecao')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE colecao ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER quantidade');

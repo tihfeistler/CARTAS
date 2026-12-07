@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   empates INT NOT NULL DEFAULT 0,
   pontos INT NOT NULL DEFAULT 1000,
   admin TINYINT(1) NOT NULL DEFAULT 0,  -- conta de administrador (painel)
+  arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria', -- fundo da partida escolhido (visual)
+  verso VARCHAR(30) NOT NULL DEFAULT 'classico',  -- costas das cartas escolhidas (visual)
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -210,5 +212,15 @@ CREATE TABLE IF NOT EXISTS diarias (
   progresso INT NOT NULL DEFAULT 0,
   resgatada TINYINT(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (usuario_id, dia, idx),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Itens visuais comprados na Loja (arenas e versos). Os gratuitos não precisam de linha aqui.
+CREATE TABLE IF NOT EXISTS visuais (
+  usuario_id INT NOT NULL,
+  tipo VARCHAR(10) NOT NULL,           -- arena ou verso
+  item VARCHAR(30) NOT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, tipo, item),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
