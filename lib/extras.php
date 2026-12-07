@@ -8,7 +8,73 @@ const OBJETIVOS = [
     'vencer_ia' => 'Vencer o computador',
     'vencer_online' => 'Vencer no online',
     'abrir_pacote' => 'Abrir pacotes',
+    'vencer_dificil' => 'Vencer o computador no difícil',
+    'rodadas' => 'Vencer rodadas',
+    'usar_golpe' => 'Usar golpes',
+    'arena' => 'Vencer rodadas com bônus da arena',
+    'sinergia' => 'Vencer rodadas com bônus de sinergia',
+    'evoluir' => 'Evoluir cartas',
+    'album' => 'Completar álbuns',
 ];
+
+/** Dia atual no fuso do jogo (as diárias viram à meia-noite). */
+function hoje(): string
+{
+    return (new DateTimeImmutable('now', new DateTimeZone((string)(config('fuso') ?: 'America/Sao_Paulo'))))->format('Y-m-d');
+}
+
+/** Cria as missões diárias de hoje do jogador, se ainda não existem. */
+function diarias_garantir(int $uid): void
+{
+    $dia = hoje();
+    $st = db()->prepare('SELECT COUNT(*) FROM diarias WHERE usuario_id = ? AND dia = ?');
+    $st->execute([$uid, $dia]);
+    if ((int)$st->fetchColumn() > 0) {
+        return;
+    }
+    $pool = config('diarias') ?? [];
+    shuffle($pool);
+    $ins = db()->prepare('INSERT IGNORE INTO diarias (usuario_id, dia, idx, objetivo, texto, meta, premio) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $n = min((int)config('diarias_qtd'), count($pool));
+    foreach (array_slice($pool, 0, $n) as $i => [$obj, $meta, $premio, $texto]) {
+        $ins->execute([$uid, $dia, $i + 1, $obj, $texto, $meta, $premio]);
+    }
+    if ($n > 0) {
+        $ins->execute([$uid, $dia, 0, 'bau', 'Complete as ' . $n . ' missões do dia', $n, (int)config('diarias_bau')]);
+    }
+}
+
+function diarias_do_jogador(int $uid): array
+{
+    diarias_garantir($uid);
+    $st = db()->prepare('SELECT idx, objetivo, texto, meta, premio, progresso, resgatada FROM diarias WHERE usuario_id = ? AND dia = ? ORDER BY idx = 0, idx');
+    $st->execute([$uid, hoje()]);
+    return array_map(fn($d) => ['idx' => (int)$d['idx'], 'objetivo' => $d['objetivo'], 'texto' => $d['texto'], 'meta' => (int)$d['meta'],
+        'premio' => (int)$d['premio'], 'progresso' => min((int)$d['progresso'], (int)$d['meta']), 'resgatada' => (bool)$d['resgatada'],
+        'bau' => (int)$d['idx'] === 0], $st->fetchAll());
+}
+
+function diaria_resgatar(int $uid, int $idx): int
+{
+    return transacao(function ($pdo) use ($uid, $idx) {
+        $dia = hoje();
+        $st = $pdo->prepare('SELECT meta, premio, progresso, resgatada FROM diarias WHERE usuario_id = ? AND dia = ? AND idx = ? FOR UPDATE');
+        $st->execute([$uid, $dia, $idx]);
+        $d = $st->fetch();
+        if (!$d || (int)$d['progresso'] < (int)$d['meta']) {
+            falhar('Missão do dia ainda não completa.');
+        }
+        if ((int)$d['resgatada'] === 1) {
+            falhar('Prêmio já resgatado.');
+        }
+        $pdo->prepare('UPDATE diarias SET resgatada = 1 WHERE usuario_id = ? AND dia = ? AND idx = ?')->execute([$uid, $dia, $idx]);
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([(int)$d['premio'], $uid]);
+        if ($idx !== 0) { // conta para o baú do dia
+            $pdo->prepare("UPDATE diarias SET progresso = progresso + 1 WHERE usuario_id = ? AND dia = ? AND idx = 0")->execute([$uid, $dia]);
+        }
+        return (int)$d['premio'];
+    });
+}
 
 /** Eventos valendo agora. */
 function eventos_ativos(): array
@@ -27,6 +93,12 @@ function evento_bonus(string $tipo): int
 /** Soma progresso nas missões ativas daquele objetivo. */
 function missoes_registrar(int $uid, string $objetivo, int $qtd = 1): void
 {
+    if ($qtd <= 0) {
+        return;
+    }
+    diarias_garantir($uid);
+    db()->prepare("UPDATE diarias SET progresso = LEAST(meta, progresso + ?) WHERE usuario_id = ? AND dia = ? AND objetivo = ? AND idx > 0")
+        ->execute([$qtd, $uid, hoje(), $objetivo]);
     db()->prepare('INSERT INTO missoes_progresso (usuario_id, missao_id, progresso)
         SELECT ?, id, ? FROM missoes WHERE ativa = 1 AND objetivo = ? AND inicio <= NOW() AND (fim IS NULL OR fim > NOW())
         ON DUPLICATE KEY UPDATE progresso = progresso + VALUES(progresso)')->execute([$uid, $qtd, $objetivo]);

@@ -2,6 +2,7 @@
 // Catálogo de cartas, coleção do jogador, deck e venda de repetidas.
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
+require __DIR__ . '/../lib/extras.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
@@ -11,10 +12,31 @@ api(function (string $acao, array $in, string $metodo) {
             return ['atributos' => atributos(), 'cartas' => array_values(catalogo()),
                 'elementos' => array_values($d['elementos']), 'bonus_elemento' => $d['bonus_elemento'],
                 'efeitos' => array_values($d['efeitos']), 'energia' => $d['energia'], 'tamanho_deck' => (int)config('tamanho_deck'),
-                'venda_repetida' => config('venda_repetida')];
+                'venda_repetida' => config('venda_repetida'), 'arenas' => $d['arenas'], 'bonus_arena' => $d['bonus_arena'],
+                'arena_troca' => $d['arena_troca'], 'sinergia' => config('sinergia'), 'bonus_estrela' => $d['bonus_estrela'],
+                'custo_estrela' => config('custo_estrela'), 'premio_album_por_carta' => (int)config('premio_album_por_carta')];
 
         case 'minha':
-            return ['colecao' => colecao($uid), 'deck' => deck($uid)];
+            return ['colecao' => colecao($uid), 'estrelas' => (object)estrelas($uid), 'deck' => deck($uid)];
+
+        case 'evoluir': // gasta repetidas para subir uma estrela
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $n = evoluir_carta($uid, (string)($in['id'] ?? ''));
+            missoes_registrar($uid, 'evoluir');
+            return ['estrelas' => $n, 'colecao' => colecao($uid), 'todas_estrelas' => (object)estrelas($uid)];
+
+        case 'albuns':
+            return ['albuns' => albuns($uid)];
+
+        case 'resgatar_album':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $m = album_resgatar($uid, (string)($in['anime'] ?? ''));
+            missoes_registrar($uid, 'album');
+            return ['moedas' => $m, 'usuario' => usuario($uid)];
 
         case 'salvar_deck':
             $ids = array_values(array_map('strval', (array)($in['cartas'] ?? [])));

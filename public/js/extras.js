@@ -41,7 +41,18 @@ async function novidadesLobby() {
 // ---------- Missões ----------
 async function telaMissoes() {
   const j = await api('extras', 'missoes', { _get: {} });
-  tela.innerHTML = `<section><div class="cabecalho"><h2>Missões</h2><p class="sub">Complete objetivos e resgate prêmios. O progresso conta a partir do momento em que a missão começa.</p></div>
+  const diarias = j.diarias || [];
+  tela.innerHTML = `<section><div class="cabecalho"><h2>Missões do dia</h2><p class="sub">Três missões novas todo dia (viram à meia-noite). Complete as três para abrir o baú.</p></div>
+    <div class="diarias">${diarias.map((d) => {
+      const pronta = d.progresso >= d.meta;
+      return `<div class="painel diaria ${d.bau ? 'bau' : ''} ${d.resgatada ? 'feita' : ''}">
+        <h3>${d.bau ? '🎁 ' : '📅 '}${esc(d.texto)}</h3>
+        <div class="barra"><span style="width:${(100 * d.progresso / d.meta).toFixed(0)}%"></span></div>
+        <small>${d.progresso} de ${d.meta} · prêmio ${d.premio} moedas</small>
+        ${d.resgatada ? '<span class="ok">Resgatado</span>' : `<button class="principal" data-diaria="${d.idx}" ${pronta ? '' : 'disabled'}>${d.bau ? 'Abrir baú' : 'Resgatar'}</button>`}
+      </div>`;
+    }).join('')}</div>
+    <div class="cabecalho"><h2>Missões especiais</h2><p class="sub">Criadas pelo administrador. O progresso conta a partir do momento em que a missão começa.</p></div>
     <div class="lista-missoes">${j.missoes.map((m) => {
       const pronta = m.progresso >= m.meta;
       return `<div class="painel missao-item ${m.resgatada ? 'feita' : ''}">
@@ -51,7 +62,15 @@ async function telaMissoes() {
         <div class="premio">${m.premio_moedas ? `<b>${m.premio_moedas}</b> moedas` : ''}${m.premio_carta ? `<br>+ ${esc(nomeCarta(m.premio_carta))}` : ''}
           ${m.resgatada ? '<span class="ok">Resgatado</span>' : `<button class="principal" data-resgatar="${m.id}" ${pronta ? '' : 'disabled'}>Resgatar</button>`}</div>
       </div>`;
-    }).join('') || '<p class="vazio">Nenhuma missão no momento.</p>'}</div></section>`;
+    }).join('') || '<p class="vazio">Nenhuma missão especial no momento.</p>'}</div></section>`;
+  tela.querySelectorAll('[data-diaria]').forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const r = await api('extras', 'resgatar_diaria', { idx: +b.dataset.diaria });
+      aviso(`+${r.moedas} moedas!`, 'ok');
+      telaMissoes();
+    } catch (e) { aviso(e.message); b.disabled = false; }
+  }));
   tela.querySelectorAll('[data-resgatar]').forEach((b) => (b.onclick = async () => {
     try {
       const r = await api('extras', 'resgatar', { id: +b.dataset.resgatar });

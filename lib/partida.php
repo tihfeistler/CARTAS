@@ -53,14 +53,26 @@ function partida_salvar(array $p): void
 function partida_criar(string $modo, int $j1, ?int $j2, array $deck1, array $deck2, ?string $nivel = null): int
 {
     db()->prepare('INSERT INTO partidas (modo, nivel_ia, j1, j2, status, estado) VALUES (?, ?, ?, ?, ?, ?)')
-        ->execute([$modo, $nivel, $j1, $j2, 'andamento', json_encode(partida_estado_inicial($modo, $deck1, $deck2))]);
+        ->execute([$modo, $nivel, $j1, $j2, 'andamento', json_encode(partida_estado_inicial($modo, $deck1, $deck2, $j1, $j2, $nivel))]);
     return (int)db()->lastInsertId();
 }
 
-function partida_estado_inicial(string $modo, array $deck1, array $deck2): array
+function partida_estado_inicial(string $modo, array $deck1, array $deck2, ?int $j1 = null, ?int $j2 = null, ?string $nivel = null): array
 {
     $seg = $modo === 'ia' ? 0 : (int)config('seg_por_jogada');
     $e = regras_nova($deck1, $deck2, (int)config('max_rodadas'), time(), $seg, regras_dados());
+    // Sinergia de anime de cada deck e estrelas das cartas (o computador tem estrelas pelo nível).
+    $tab = config('sinergia') ?? [];
+    foreach (['1' => [$deck1, $j1], '2' => [$deck2, $j2]] as $l => [$deck, $uid]) {
+        $e['sinergia'][$l] = regras_sinergia($deck, catalogo(), $tab);
+        if ($uid !== null) {
+            $est = estrelas($uid);
+            $e['estrelas'][$l] = array_filter(array_intersect_key($est, array_flip($deck)), fn($n) => $n > 1);
+        } elseif ($modo === 'ia') {
+            $n = (int)(config('estrelas_ia')[$nivel ?? 'normal'] ?? 1);
+            $e['estrelas'][$l] = $n > 1 ? array_fill_keys($deck, $n) : [];
+        }
+    }
     $e['lance_em'] = time();
     $e['faltas'] = ['1' => 0, '2' => 0];
     return $e;
@@ -122,7 +134,12 @@ function partida_turno_ia(array &$p): void
     $p['estado'] = $e;
     $minha = $cat[$e['montes']['2'][0]];
     $dele = $e['espiada'] === 2 ? $cat[$e['montes']['1'][0]] : null;
-    [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), atributos(), $nivel, 'percentil', $d);
+    $arena = !empty($e['arena']) ? [$e['arena']['atributo'], (int)$d['bonus_arena']] : null;
+    // Bônus extras dos dois lados para um atributo (usado quando a IA espiou).
+    $extras = function (string $a) use ($e, $cat, $d) {
+        return ['1' => regras_extras($e, 1, $e['montes']['1'][0], $cat, $a, 2, $d), '2' => regras_extras($e, 2, $e['montes']['2'][0], $cat, $a, 2, $d)];
+    };
+    [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), atributos(), $nivel, 'percentil', $d, $arena, $extras);
     partida_jogar($p, 2, $atrib, false, $usar);
 }
 
@@ -158,10 +175,18 @@ function partida_premiar(array &$p): void
             $moedas = (int)round($moedas * (1 + $bonus / 100));
         }
         missoes_registrar($uid, 'jogar');
+        $stats = $p['estado']['stats'][(string)$lado] ?? [];
+        missoes_registrar($uid, 'rodadas', (int)($stats['rodadas'] ?? 0));
+        missoes_registrar($uid, 'usar_golpe', (int)($stats['golpes'] ?? 0));
+        missoes_registrar($uid, 'arena', (int)($stats['arena'] ?? 0));
+        missoes_registrar($uid, 'sinergia', (int)($stats['sinergia'] ?? 0));
         if ($res === 'vitorias') {
             missoes_registrar($uid, 'vencer');
             if (in_array($p['modo'], ['ia', 'online'], true)) {
                 missoes_registrar($uid, 'vencer_' . $p['modo']);
+            }
+            if ($p['modo'] === 'ia' && $p['nivel_ia'] === 'dificil') {
+                missoes_registrar($uid, 'vencer_dificil');
             }
         }
         $pontos = 0;

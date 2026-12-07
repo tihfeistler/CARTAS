@@ -16,7 +16,7 @@ function iniciais(nome) {
 /**
  * HTML de uma carta.
  * opcoes: { atributos, clicavel, destaque (id do atributo), efetivo (valor com bônus), resultado ('vitoria'|'derrota'|'empate'),
- *           qtd, pequena, nova, selo (texto no canto) }
+ *           qtd, pequena, nova, selo (texto no canto), estrelas (1 a 5), arena (id do atributo da arena) }
  */
 const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'POD', inteligencia: 'INT', resistencia: 'RES' };
 
@@ -25,10 +25,11 @@ function cartaHTML(c, o = {}) {
   const linhas = (o.atributos || []).map((a) => {
     const cls = ['attr'];
     if (o.destaque === a.id) cls.push('destaque', o.resultado || '');
+    if (o.arena === a.id) cls.push('na-arena');
     const tag = o.clicavel ? 'button' : 'div';
     const curto = CURTO[a.id] || a.nome.slice(0, 3).toUpperCase();
     return `<${tag} class="${cls.join(' ')}" data-atributo="${a.id}" title="${esc(a.nome)}">
-      <span class="n-longo">${esc(a.nome)}</span><span class="n-curto">${esc(curto)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
+      <span class="n-longo">${o.arena === a.id ? '🏟 ' : ''}${esc(a.nome)}</span><span class="n-curto">${esc(curto)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
         ? `<s>${esc(c.valores[a.id])}</s> ${fmt(o.efetivo)}` : esc(c.valores[a.id])}${esc(a.unidade)}</b></${tag}>`;
   }).join('');
   const el = DADOS.elementos[c.elemento];
@@ -45,6 +46,7 @@ function cartaHTML(c, o = {}) {
       ${o.selo ? `<span class="c-selo">${esc(o.selo)}</span>` : ''}
       ${c.mestra ? '<span class="c-mestra" title="Vence qualquer carta, menos as do grupo A">MESTRA</span>' : ''}
       ${o.qtd > 1 ? `<span class="c-qtd">x${o.qtd}</span>` : ''}
+      ${o.estrelas > 1 ? `<span class="c-estrelas" title="${o.estrelas} estrelas: +${(o.estrelas - 1) * (DADOS.bonus_estrela || 2)}% em todos os atributos">${'★'.repeat(o.estrelas)}</span>` : ''}
       ${o.nova ? '<span class="c-nova">NOVA!</span>' : ''}
       ${o.grande ? '' : `<button class="c-zoom" data-ampliar="${esc(c.id)}" title="Ver carta grande">⤢</button>`}
       <div class="c-rodape">

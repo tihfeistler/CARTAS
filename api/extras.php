@@ -8,7 +8,8 @@ api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
     switch ($acao) {
         case 'novidades': // para o início: eventos, presentes não vistos e missões prontas para resgatar
-            $prontas = count(array_filter(missoes_do_jogador($uid), fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada']));
+            $pronta = fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada'];
+            $prontas = count(array_filter(missoes_do_jogador($uid), $pronta)) + count(array_filter(diarias_do_jogador($uid), $pronta));
             return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas];
 
         case 'presentes_vistos':
@@ -16,7 +17,14 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
 
         case 'missoes':
-            return ['missoes' => missoes_do_jogador($uid)];
+            return ['missoes' => missoes_do_jogador($uid), 'diarias' => diarias_do_jogador($uid)];
+
+        case 'resgatar_diaria':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $m = diaria_resgatar($uid, (int)($in['idx'] ?? -1));
+            return ['moedas' => $m, 'diarias' => diarias_do_jogador($uid), 'usuario' => usuario($uid)];
 
         case 'resgatar':
             if ($metodo !== 'POST') {

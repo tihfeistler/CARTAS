@@ -285,3 +285,29 @@ label.check input { width: auto; }
 .sel-item b { font-size: 13px; line-height: 1.2; }
 .sel-item small { opacity: .75; }
 .sel-item.r-lendaria { border-color: #f59e0b; } .sel-item.r-epica { border-color: #a855f7; } .sel-item.r-rara { border-color: #3b82f6; }
+
+/* ----- Arena, sinergia, estrelas, álbuns e diárias ----- */
+.c-estrelas { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); z-index: 2; color: #fde047; font-size: 14px; letter-spacing: 1px;
+  text-shadow: 0 0 6px #f59e0b, 0 1px 2px #000; background: #000a; padding: 0 6px; border-radius: 6px; }
+.attr.na-arena { border: 1px dashed var(--destaque2); }
+.arena-box { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 3px 10px; border-radius: 999px;
+  background: #ffb54722; border: 1px solid #ffb54766; font-size: 13px; color: var(--destaque2); }
+.arena-box small { color: var(--apagado); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 8px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #34d39922; border: 1px solid #34d39966; color: #a7f3d0; }
+.chip.estrela { background: #fde04722; border-color: #fde04766; color: #fde047; }
+.sinergia-deck { margin: 8px 0 4px; }
+.albuns { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; width: 100%; }
+.album { display: flex; flex-direction: column; gap: 6px; }
+.album h3 { margin: 0; font-size: 16px; }
+.album .barra { max-width: none; }
+.album.completo { border-color: var(--ok); }
+.album.feito { opacity: .6; }
+.evoluir { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fde04711; border: 1px solid #fde04744; }
+.evoluir .estrelas-grandes { color: #fde047; font-size: 20px; letter-spacing: 2px; }
+.diarias { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.diaria { display: flex; flex-direction: column; gap: 6px; }
+.diaria h3 { margin: 0; font-size: 15px; }
+.diaria .barra { max-width: none; }
+.diaria.bau { border-color: var(--destaque2); background: linear-gradient(160deg, #3a2410, var(--painel)); }
+.diaria.feita { opacity: .55; }

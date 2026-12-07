@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS colecao (
   usuario_id INT NOT NULL,
   carta_id VARCHAR(40) NOT NULL,
   quantidade INT NOT NULL DEFAULT 1,
+  estrelas TINYINT NOT NULL DEFAULT 1,  -- 1 a 5: cartas evoluídas com repetidas
   obtida_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (usuario_id, carta_id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
@@ -185,5 +186,29 @@ CREATE TABLE IF NOT EXISTS campeonato_jogadores (
   derrotas INT NOT NULL DEFAULT 0,
   PRIMARY KEY (campeonato_id, usuario_id),
   FOREIGN KEY (campeonato_id) REFERENCES campeonatos(id) ON DELETE CASCADE,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Prêmio de álbum (todas as cartas de um anime) já resgatado
+CREATE TABLE IF NOT EXISTS albuns_resgatados (
+  usuario_id INT NOT NULL,
+  anime VARCHAR(80) NOT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, anime),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Missões diárias automáticas (sorteadas por jogador a cada dia). objetivo 'bau' = completar as outras.
+CREATE TABLE IF NOT EXISTS diarias (
+  usuario_id INT NOT NULL,
+  dia DATE NOT NULL,
+  idx TINYINT NOT NULL,
+  objetivo VARCHAR(20) NOT NULL,
+  texto VARCHAR(80) NOT NULL,
+  meta INT NOT NULL,
+  premio INT NOT NULL,
+  progresso INT NOT NULL DEFAULT 0,
+  resgatada TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (usuario_id, dia, idx),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -25,6 +25,10 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
   - Foco: anula a vantagem de elemento e o poder de Mestra do rival (ex.: Tsukuyomi, Kienzan)
   - Escudo: se perder, a carta volta para o seu monte (ex.: Infinito, Cristal de Prata)
   A lista completa fica em `data/cartas.json`, no campo `habilidade` de cada carta.
+- Arena: cada partida começa numa arena sorteada (Vulcão = Força, Desfiladeiro dos Ventos = Velocidade, Templo Celestial = Poder especial, Biblioteca Antiga = Inteligência, Fortaleza de Gelo = Resistência...). Quem ESCOLHE o atributo da arena ganha +15% nele. A arena muda a cada 10 rodadas. O computador (normal e difícil) também leva a arena em conta.
+- Sinergia de anime: cartas do mesmo anime no deck ganham bônus em todos os atributos: 2 cartas +3%, 3 +6%, 4 +9%, 5 ou mais +12%.
+- Estrelas: cada carta da coleção vai de 1 a 5 estrelas; cada estrela acima de 1 dá +2% em todos os atributos (5★ = +8%). No difícil, as cartas do computador têm 3★.
+- Todos os bônus se multiplicam (elemento, arena, sinergia, estrelas e golpe). Valores em `config.php`.
 - Fim: quem ficar sem cartas perde. Depois de 80 rodadas, vence quem tiver mais cartas.
 - As cartas "ganhas" na partida voltam para o dono no fim. Ninguém perde cartas da coleção jogando.
 
@@ -44,12 +48,15 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 - Raridades: comum (12 cartas), incomum (10), rara (8), épica (6), lendária (4).
 - Pacotes: Básico 100 moedas (4 cartas), Avançado 300 (5, ao menos 1 rara), Supremo 1000 (5, ao menos 1 épica). Chances aparecem na loja.
 - Repetidas podem ser vendidas: 5 / 12 / 30 / 80 / 250 moedas por raridade.
-- Deck: 12 cartas diferentes, no máximo 1 Mestra. Botão "montar o mais forte".
+- Deck: 12 cartas diferentes, no máximo 1 Mestra. Botão "montar o mais forte". A tela do deck mostra a sinergia.
+- Evoluir: na Coleção, clicando na carta, repetidas viram estrelas: 2★ gasta 1 repetida, 3★ gasta 2, 4★ gasta 3, 5★ gasta 4 (10 no total).
+- Álbuns: completar todas as cartas de um anime paga 60 moedas por carta do álbum (uma vez por anime).
+- Missões do dia: 3 sorteadas por jogador a cada dia (vira à meia-noite de Brasília), de 50 a 150 moedas, e um baú de 150 moedas ao completar as 3.
 
 ## Próximos passos (sugestões)
 
 1. Mais cartas e mais animes (o catálogo é só editar `data/cartas.json` e rodar o instalar).
-3. Missões diárias e conquistas com moedas.
+3. Mais cartas especiais além da Mestra (Coringa, Vilão final).
 4. Troca de cartas entre jogadores e mercado.
 5. Divisões no ranking e temporadas.
 6. Partida melhor de 3 no online; chat rápido com emojis.

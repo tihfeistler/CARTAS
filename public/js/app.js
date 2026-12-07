@@ -91,6 +91,7 @@ async function entrar() {
     c.elementos.forEach((e) => (DADOS.elementos[e.id] = e));
     c.efeitos.forEach((h) => (DADOS.efeitos[h.id] = h));
     DADOS.bonus = c.bonus_elemento;
+    DADOS.bonus_estrela = c.bonus_estrela;
     DADOS.lista_elementos = c.elementos;
     c.cartas.forEach((k) => (S.cartas[k.id] = k));
   }
@@ -175,6 +176,10 @@ function telaLobby() {
         <li><b>Energia:</b> começa com 1 e todos ganham +1 por rodada (máximo 5).</li>
         <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
           ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
+        <li><b>Arena:</b> cada partida acontece numa arena sorteada, que muda a cada ${S.catalogo.arena_troca} rodadas. Quem <b>escolhe</b> o atributo da arena ganha +${S.catalogo.bonus_arena}% nele.
+          <span class="ciclo">${(S.catalogo.arenas || []).map((a) => `${a.icone} ${esc(a.nome)} (${esc(nomeAtributo(a.atributo))})`).join(' · ')}</span></li>
+        <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas.</li>
+        <li><b>Estrelas:</b> cartas repetidas evoluem a carta (até 5 ★). Cada estrela acima de 1 dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
         <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${80} rodadas.</li>
       </ul>
     </details>
@@ -261,6 +266,7 @@ function ligarBusca(desenhar) {
 async function telaColecao() {
   const j = await api('colecao', 'minha', { _get: {} });
   const col = j.colecao;
+  const est = j.estrelas || {};
   const total = S.catalogo.cartas.length;
   const tem = Object.keys(col).length;
   const repetidas = Object.values(col).reduce((s, n) => s + Math.max(0, n - 1), 0);
@@ -269,7 +275,7 @@ async function telaColecao() {
     const busca = buscaCartas();
     const lista = S.catalogo.cartas.filter((c) => (filtro === 'todas' || (filtro === 'tenho' ? col[c.id] : filtro === 'faltam' ? !col[c.id] : filtro === c.raridade)) && busca(c));
     $('#grade').innerHTML = lista.map((c) => col[c.id]
-      ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true })
+      ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true, estrelas: est[c.id] })
       : `<div class="carta pequena falta r-${c.raridade}"><div class="c-codigo">${esc(c.codigo)}</div><div class="falta-txt">?</div><div class="c-rar">${RARIDADE_NOME[c.raridade]}</div><div class="falta-anime">${esc(c.visual?.emblema || '')} ${esc(c.titulo)}</div></div>`).join('') || '<p class="vazio">Nenhuma carta com esse filtro.</p>';
   };
   tela.innerHTML = `
@@ -279,7 +285,8 @@ async function telaColecao() {
       <div class="barra"><span style="width:${(100 * tem / total).toFixed(1)}%"></span></div>
       <div class="filtros">
         ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
-        <button id="vender" ${repetidas ? '' : 'disabled'}>Vender ${repetidas} repetida(s)</button>
+        <button id="ver-albuns">📖 Álbuns por anime</button>
+        <button id="vender" ${repetidas ? '' : 'disabled'} title="Repetidas também servem para evoluir cartas (estrelas). Clique numa carta para evoluir.">Vender ${repetidas} repetida(s)</button>
       </div>
       ${filtroBuscaHTML()}
     </div>
@@ -288,8 +295,14 @@ async function telaColecao() {
   tela.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
     filtro = b.dataset.f;
     tela.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
+    $('#ver-albuns').classList.remove('ativa');
     desenhar();
   }));
+  $('#ver-albuns').onclick = () => {
+    tela.querySelectorAll('[data-f]').forEach((x) => x.classList.remove('ativa'));
+    $('#ver-albuns').classList.add('ativa');
+    mostrarAlbuns();
+  };
   $('#vender').onclick = async () => {
     try {
       const r = await api('colecao', 'vender_repetidas', {});
@@ -301,23 +314,94 @@ async function telaColecao() {
   ligarBusca(desenhar);
   $('#grade').onclick = (ev) => {
     const c = ev.target.closest('.carta[data-id]');
-    if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, col[c.dataset.id] > 1 ? `<p>Você tem ${col[c.dataset.id]} cópias.</p>` : '');
+    if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, evoluirHTML(c.dataset.id, col[c.dataset.id], est[c.dataset.id] || 1));
   };
   desenhar();
+}
+
+// Painel de estrelas na carta ampliada: quantas repetidas tem e o botão de evoluir.
+function evoluirHTML(id, qtd, estrelas) {
+  const rep = Math.max(0, qtd - 1);
+  const custo = (S.catalogo.custo_estrela || {})[estrelas + 1];
+  const bonus = (estrelas - 1) * S.catalogo.bonus_estrela;
+  return `<div class="evoluir"><div class="estrelas-grandes">${'★'.repeat(estrelas)}${'☆'.repeat(5 - estrelas)}</div>
+    <p>${bonus ? `+${bonus}% em todos os atributos. ` : ''}Você tem ${qtd} cópia(s) (${rep} repetida(s)).</p>
+    ${custo == null ? '<p class="ok">Nível máximo!</p>'
+      : `<button class="principal" data-evoluir="${esc(id)}" ${rep >= custo ? '' : 'disabled'}>Evoluir para ${estrelas + 1}★ (gasta ${custo} repetida${custo > 1 ? 's' : ''})</button>
+         <p class="sub">${estrelas + 1}★ dá +${estrelas * S.catalogo.bonus_estrela}% em todos os atributos.</p>`}</div>`;
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-evoluir]');
+  if (!b) return;
+  b.disabled = true;
+  try {
+    const r = await api('colecao', 'evoluir', { id: b.dataset.evoluir });
+    aviso(`${nomeAtributoCarta(b.dataset.evoluir)} agora tem ${r.estrelas}★!`, 'ok');
+    fecharAmpliada();
+    if (location.hash.startsWith('#colecao')) telaColecao();
+  } catch (err) { aviso(err.message); b.disabled = false; }
+});
+const nomeAtributoCarta = (id) => (S.cartas[id] ? S.cartas[id].nome : id);
+const nomeAtributo = (id) => (S.atributos.find((a) => a.id === id) || { nome: id }).nome;
+
+// Álbuns: completar todas as cartas de um anime dá moedas.
+async function mostrarAlbuns() {
+  const g = $('#grade');
+  g.innerHTML = '<p class="vazio">Carregando...</p>';
+  const j = await api('colecao', 'albuns', { _get: {} });
+  g.innerHTML = `<div class="albuns">${j.albuns.map((a) => `<div class="painel album ${a.resgatado ? 'feito' : a.completo ? 'completo' : ''}">
+      <h3>${esc(a.emblema)} ${esc(a.anime)}</h3>
+      <div class="barra"><span style="width:${(100 * a.tenho / a.total).toFixed(0)}%"></span></div>
+      <small>${a.tenho} de ${a.total} cartas · prêmio ${a.premio} moedas</small>
+      ${a.resgatado ? '<span class="ok">Prêmio resgatado</span>'
+        : a.completo ? `<button class="principal" data-album="${esc(a.anime)}">Resgatar ${a.premio} moedas</button>`
+        : `<button data-ver-anime="${esc(a.anime)}">Ver o que falta (${a.total - a.tenho})</button>`}
+    </div>`).join('')}</div>`;
+  g.querySelectorAll('[data-album]').forEach((b) => (b.onclick = async (ev) => {
+    ev.stopPropagation();
+    b.disabled = true;
+    try {
+      const r = await api('colecao', 'resgatar_album', { anime: b.dataset.album });
+      aviso(`Álbum completo! +${r.moedas} moedas.`, 'ok');
+      mostrarAlbuns();
+    } catch (e) { aviso(e.message); b.disabled = false; }
+  }));
+  g.querySelectorAll('[data-ver-anime]').forEach((b) => (b.onclick = (ev) => {
+    ev.stopPropagation();
+    $('#busca-anime').value = b.dataset.verAnime;
+    tela.querySelector('[data-f="todas"]').click();
+  }));
+}
+
+// Bônus de sinergia de uma lista de cartas: [{anime, qtd, pct}].
+function sinergiaDeck(ids) {
+  const tab = S.catalogo.sinergia || {};
+  const n = {};
+  ids.forEach((id) => { const t = S.cartas[id]?.titulo; if (t) n[t] = (n[t] || 0) + 1; });
+  return Object.entries(n).map(([anime, qtd]) => {
+    let pct = 0;
+    Object.entries(tab).forEach(([min, p]) => { if (qtd >= +min) pct = p; });
+    return { anime, qtd, pct };
+  }).filter((x) => x.pct > 0).sort((a, b) => b.pct - a.pct);
 }
 
 // ---------- Deck ----------
 async function telaDeck() {
   const j = await api('colecao', 'minha', { _get: {} });
   const col = j.colecao;
+  const est = j.estrelas || {};
   let deck = j.deck.filter((id) => col[id]);
   const tam = S.catalogo.tamanho_deck;
   const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
-    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    const sin = sinergiaDeck(deck);
+    $('#sinergia').innerHTML = sin.length
+      ? sin.map((x) => `<span class="chip">${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
+      : '<span class="sub">Sem sinergia: coloque 2 ou mais cartas do mesmo anime para ganhar bônus.</span>';
     const busca = buscaCartas();
-    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos })).join('');
+    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
     $('#salvar-deck').disabled = deck.length !== tam;
   };
   tela.innerHTML = `
@@ -327,7 +411,7 @@ async function telaDeck() {
       <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Mestra). Clique numa carta para tirar ou pôr.</p>
       <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
     </div>
-    <h3>No deck</h3><div id="no-deck" class="grade"></div>
+    <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade"></div>
     <h3>Fora do deck</h3>${filtroBuscaHTML()}<div id="fora" class="grade"></div>
   </section>`;
   tela.onclick = (ev) => {
@@ -398,7 +482,7 @@ async function telaPartida(id) {
   <section class="partida">
     <div class="placar">
       <div class="lado eu"><span>Você</span><b id="n-minhas">-</b><span class="energia" id="e-minha" title="Energia"></span></div>
-      <div class="meio"><div id="rodada"></div><div id="mesa"></div><div id="relogio"></div></div>
+      <div class="meio"><div id="rodada"></div><div id="arena"></div><div id="mesa"></div><div id="relogio"></div></div>
       <div class="lado ele"><span id="nome-op">Oponente</span><b id="n-dele">-</b><span class="energia" id="e-dele" title="Energia do rival"></span></div>
     </div>
     <div class="mesa-jogo">
@@ -474,22 +558,29 @@ function mostrarPartida(p) {
   $('#n-dele').textContent = g.dele;
   $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
   $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
+  $('#arena').innerHTML = g.arena && !g.fim ? `<span class="arena-box" title="Quem escolher ${esc(nomeAtributo(g.arena.atributo))} ganha +${g.bonus_arena}%">${esc(g.arena.icone)} ${esc(g.arena.nome)}: <b>${esc(nomeAtributo(g.arena.atributo))} +${g.bonus_arena}%</b>
+    <small>${g.arena_muda_em ? `muda em ${g.arena_muda_em} rodada${g.arena_muda_em > 1 ? 's' : ''}` : ''}</small></span>` : '';
   if (g.fim) return fimDePartida(p, g);
   const h = g.habilidade;
   if (sp.armada && !(h && h.pode && h.quando === 'jogada' && g.minha_vez)) sp.armada = false;
-  $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada });
+  $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada, estrelas: g.estrelas, arena: g.arena && g.arena.atributo });
+  const ex = g.extras_carta || {};
+  const chips = [];
+  if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
+  if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(g.estrelas)} +${ex.estrelas}%</span>`);
+  const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
   $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML();
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
   $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
   relogio(p, g);
   if (g.minha_vez) {
-    $('#msg').innerHTML = `<b>Sua vez!</b><br>Escolha um atributo da sua carta.${painelHab(h, g, sp)}`;
+    $('#msg').innerHTML = `<b>Sua vez!</b><br>Escolha um atributo da sua carta.${g.arena ? `<br><small class="sub">${esc(g.arena.icone)} ${esc(nomeAtributo(g.arena.atributo))} vale +${g.bonus_arena}% nesta arena.</small>` : ''}${chipsHTML}${painelHab(h, g, sp)}`;
     $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
     if (p.modo !== 'ia') agendarBusca(2000); // confere o tempo e desistências
   } else {
-    $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...`;
+    $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
     agendarBusca(1000);
   }
 }
@@ -560,6 +651,15 @@ function revelar(g, p) {
   if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${DADOS.bonus}% para você`);
   if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${DADOS.bonus}% para ${nomeOp}`);
   if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
+  const xm = u.extras_meu || {};
+  const xd = u.extras_dele || {};
+  const arenaNome = u.arena ? `${esc(u.arena.icone)} ${esc(u.arena.nome)}` : 'Arena';
+  if (xm.arena) ef.push(`${arenaNome}: +${xm.arena}% para você`);
+  if (xd.arena) ef.push(`${arenaNome}: +${xd.arena}% para ${nomeOp}`);
+  if (xm.sinergia) ef.push(`Sinergia ${esc(u.minha.titulo)}: +${xm.sinergia}% para você`);
+  if (xd.sinergia) ef.push(`Sinergia ${esc(u.dele.titulo)}: +${xd.sinergia}% para ${nomeOp}`);
+  if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
+  if (xd.estrelas) ef.push(`Estrelas: +${xd.estrelas}% para ${nomeOp}`);
   u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
   u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
   if (u.escudo) ef.push('O Escudo salvou a carta!');

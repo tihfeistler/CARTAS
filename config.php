@@ -21,6 +21,42 @@ $config = [
         'online' => [100, 25],
         'sala' => [0, 0],           // partida entre amigos: sem prêmio
     ],
+    // ----- Arena: sorteada no começo e trocada a cada N rodadas. Quem ESCOLHE o atributo da arena ganha o bônus.
+    'bonus_arena' => 15,
+    'arena_troca' => 10,
+    'arenas' => [
+        ['id' => 'vulcao', 'nome' => 'Vulcão', 'icone' => '🌋', 'atributo' => 'forca'],
+        ['id' => 'coliseu', 'nome' => 'Coliseu', 'icone' => '🏟️', 'atributo' => 'forca'],
+        ['id' => 'desfiladeiro', 'nome' => 'Desfiladeiro dos Ventos', 'icone' => '🌪️', 'atributo' => 'velocidade'],
+        ['id' => 'cidade', 'nome' => 'Telhados da Cidade', 'icone' => '🌃', 'atributo' => 'velocidade'],
+        ['id' => 'templo', 'nome' => 'Templo Celestial', 'icone' => '⛩️', 'atributo' => 'poder'],
+        ['id' => 'lua', 'nome' => 'Lua Vermelha', 'icone' => '🌕', 'atributo' => 'poder'],
+        ['id' => 'biblioteca', 'nome' => 'Biblioteca Antiga', 'icone' => '📚', 'atributo' => 'inteligencia'],
+        ['id' => 'fortaleza', 'nome' => 'Fortaleza de Gelo', 'icone' => '🏔️', 'atributo' => 'resistencia'],
+    ],
+    // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
+    'sinergia' => [2 => 3, 3 => 6, 4 => 9, 5 => 12],   // quantidade no deck => bônus (5 ou mais = 12%)
+    // ----- Estrelas: repetidas evoluem a carta (1 a 5 estrelas), +% em todos os atributos por estrela acima de 1.
+    'bonus_estrela' => 2,
+    'custo_estrela' => [2 => 1, 3 => 2, 4 => 3, 5 => 4],  // cópias repetidas gastas para chegar a cada nível
+    'estrelas_ia' => ['facil' => 1, 'normal' => 1, 'dificil' => 3],
+    // ----- Álbum: completar todas as cartas de um anime paga moedas (por carta do álbum).
+    'premio_album_por_carta' => 60,
+    // ----- Missões diárias: 3 sorteadas por dia para cada jogador + baú por completar as 3.
+    'diarias_qtd' => 3,
+    'diarias_bau' => 150,
+    'diarias' => [   // [objetivo, meta, moedas, texto]
+        ['jogar', 3, 60, 'Jogue 3 partidas'],
+        ['vencer', 2, 100, 'Vença 2 partidas'],
+        ['vencer_ia', 2, 80, 'Vença o computador 2 vezes'],
+        ['vencer_dificil', 1, 150, 'Vença o computador no difícil'],
+        ['rodadas', 20, 80, 'Vença 20 rodadas'],
+        ['usar_golpe', 4, 70, 'Use 4 golpes'],
+        ['arena', 6, 70, 'Vença 6 rodadas com o bônus da arena'],
+        ['sinergia', 5, 70, 'Vença 5 rodadas com bônus de sinergia'],
+        ['abrir_pacote', 1, 50, 'Abra 1 pacote'],
+    ],
+    'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250,
     ],

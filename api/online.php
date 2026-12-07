@@ -58,7 +58,7 @@ api(function (string $acao, array $in, string $metodo) {
                 }
                 $dono = deck_para_jogar((int)$s['j1']);
                 $pdo->prepare("UPDATE partidas SET j2 = ?, status = 'andamento', estado = ? WHERE id = ?")
-                    ->execute([$uid, json_encode(partida_estado_inicial('sala', $dono, $meu)), $s['id']]);
+                    ->execute([$uid, json_encode(partida_estado_inicial('sala', $dono, $meu, (int)$s['j1'], $uid)), $s['id']]);
                 return (int)$s['id'];
             });
             return ['partida' => partida_atualizar($id, $uid)];

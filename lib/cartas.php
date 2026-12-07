@@ -42,6 +42,11 @@ function regras_dados(): array
             'bonus_elemento' => (int)($j['bonus_elemento'] ?? 10),
             'efeitos' => array_column($j['efeitos'] ?? [], null, 'id'),
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
+            // Arena e estrelas vêm do config.php.
+            'arenas' => config('arenas') ?? [],
+            'bonus_arena' => (int)(config('bonus_arena') ?? 15),
+            'arena_troca' => (int)(config('arena_troca') ?? 10),
+            'bonus_estrela' => (int)(config('bonus_estrela') ?? 2),
         ];
     }
     return $d;
@@ -181,6 +186,98 @@ function colecao(int $uid): array
         $r[$l['carta_id']] = (int)$l['quantidade'];
     }
     return $r;
+}
+
+/** Estrelas de cada carta da coleção (1 a 5). */
+function estrelas(int $uid): array
+{
+    $st = db()->prepare('SELECT carta_id, estrelas FROM colecao WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    $r = [];
+    foreach ($st as $l) {
+        $r[$l['carta_id']] = max(1, (int)$l['estrelas']);
+    }
+    return $r;
+}
+
+/** Quantas cópias repetidas custa levar a carta ao próximo nível (null se já está no máximo). */
+function custo_evoluir(int $estrelasAtuais): ?int
+{
+    $c = config('custo_estrela')[$estrelasAtuais + 1] ?? null;
+    return $c === null ? null : (int)$c;
+}
+
+/** Evolui a carta gastando cópias repetidas. Devolve o novo nível. */
+function evoluir_carta(int $uid, string $cartaId): int
+{
+    return transacao(function ($pdo) use ($uid, $cartaId) {
+        $st = $pdo->prepare('SELECT quantidade, estrelas FROM colecao WHERE usuario_id = ? AND carta_id = ? FOR UPDATE');
+        $st->execute([$uid, $cartaId]);
+        $r = $st->fetch();
+        if (!$r) {
+            falhar('Você não tem esta carta.');
+        }
+        $est = max(1, (int)$r['estrelas']);
+        $custo = custo_evoluir($est);
+        if ($custo === null) {
+            falhar('Esta carta já está no nível máximo.');
+        }
+        if ((int)$r['quantidade'] - 1 < $custo) {
+            falhar("Precisa de $custo repetida(s) desta carta para evoluir.");
+        }
+        $pdo->prepare('UPDATE colecao SET quantidade = quantidade - ?, estrelas = estrelas + 1 WHERE usuario_id = ? AND carta_id = ?')
+            ->execute([$custo, $uid, $cartaId]);
+        return $est + 1;
+    });
+}
+
+/** Álbuns por anime: total de cartas, quantas o jogador tem, prêmio e se já resgatou. */
+function albuns(int $uid): array
+{
+    $col = colecao($uid);
+    $st = db()->prepare('SELECT anime FROM albuns_resgatados WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    $feitos = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
+    $r = [];
+    foreach (catalogo() as $c) {
+        $t = $c['titulo'];
+        $r[$t] ??= ['anime' => $t, 'emblema' => $c['visual']['emblema'] ?? '', 'total' => 0, 'tenho' => 0, 'faltam' => []];
+        $r[$t]['total']++;
+        if (($col[$c['id']] ?? 0) > 0) {
+            $r[$t]['tenho']++;
+        } else {
+            $r[$t]['faltam'][] = $c['id'];
+        }
+    }
+    foreach ($r as &$a) {
+        $a['premio'] = $a['total'] * (int)config('premio_album_por_carta');
+        $a['completo'] = $a['tenho'] === $a['total'];
+        $a['resgatado'] = isset($feitos[$a['anime']]);
+    }
+    unset($a);
+    $r = array_values($r);
+    usort($r, fn($x, $y) => [$x['resgatado'], -($x['tenho'] / $x['total']), $x['anime']] <=> [$y['resgatado'], -($y['tenho'] / $y['total']), $y['anime']]);
+    return $r;
+}
+
+function album_resgatar(int $uid, string $anime): int
+{
+    return transacao(function ($pdo) use ($uid, $anime) {
+        $a = array_values(array_filter(albuns($uid), fn($x) => $x['anime'] === $anime))[0] ?? null;
+        if (!$a) {
+            falhar('Álbum não encontrado.');
+        }
+        if (!$a['completo']) {
+            falhar('Ainda faltam ' . ($a['total'] - $a['tenho']) . ' carta(s) neste álbum.');
+        }
+        $st = $pdo->prepare('INSERT IGNORE INTO albuns_resgatados (usuario_id, anime) VALUES (?, ?)');
+        $st->execute([$uid, $anime]);
+        if ($st->rowCount() === 0) {
+            falhar('Prêmio deste álbum já resgatado.');
+        }
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$a['premio'], $uid]);
+        return $a['premio'];
+    });
 }
 
 function dar_carta(int $uid, string $cartaId, int $qtd = 1): void
