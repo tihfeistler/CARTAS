@@ -131,7 +131,7 @@ Himiko Toga | 5 | V | Transformação:espiar | a | | | Himiko Toga
 All For One | 10 | E | Roubo de Individualidade | f | | | All For One
 
 ## Attack on Titan | 🧱 | #3f6212 | #78350f | attackontitan | attack on titan;shingeki
-Eren Yeager | 4 | L | Equipamento 3D | t | Soldado | | Eren Yeager
+Eren Yeager | 4 | L | Equipamento 3D | t | Soldado | | Eren Jaeger (Anime) character image (845)
 Mikasa Ackerman | 7 | V | Lâminas Duplas | v | | | Mikasa Ackerman
 Armin Arlert | 3 | E | Plano de Batalha:espiar | a | Soldado | | Armin Arlert
 Levi Ackerman | 9 | V | Precisão Ackerman:foco | v | | | Levi
@@ -799,9 +799,9 @@ All Might | 4 | E | Conselho de Mentor:espiar | t | Forma Magra | all-might | Al
 All Might | 10 | L | Plus Ultra:50:5 | t | Auge | all-might | All Might Prime
 
 ## Attack on Titan
-Eren Yeager | 8 | T | Punho Endurecido:30:3 | t | Titã de Ataque | eren-yeager | Eren Attack Titan
-Eren Yeager | 7 | E | Plano de Marley:espiar | t | Marley | eren-yeager | Eren Jaeger Marley
-Eren Yeager | 10 | T | O Rumbling:60:5 | t | Titã Fundador | eren-yeager | Eren Founding Titan
+Eren Yeager | 8 | T | Punho Endurecido:30:3 | t | Titã de Ataque | eren-yeager | Attack Titan (Anime) character image (Eren Jaeger)
+Eren Yeager | 7 | E | Plano de Marley:espiar | t | Marley | eren-yeager | Eren Jaeger (Anime) character image (850)
+Eren Yeager | 10 | T | O Rumbling:60:5 | t | Titã Fundador | eren-yeager | Eren Jaeger (Anime) character image (Founding Titan)
 Armin Arlert | 9 | T | Explosão Colossal:45:5 | f | Titã Colossal | armin-arlert | Armin Colossal Titan
 Mikasa Ackerman | 8 | V | Despertar Ackerman:30:3 | v | Tropa de Exploração | mikasa-ackerman | Mikasa Survey Corps
 Levi Ackerman | 10 | V | Lâmina Giratória:40:4 | v | Capitão | levi-ackerman | Levi Ackerman captain
