@@ -33,7 +33,7 @@ Qualquer chave de `config.php` pode ser trocada ali (prêmios, tamanho do deck, 
 
 As imagens ficam só no seu computador (não vão para o GitHub). Duas formas:
 
-- Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada personagem no MyAnimeList e mostra opções. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
+- Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada personagem no AniList e mostra opções. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
 - Ou ponha arquivos em `img/cartas/<id da carta>.png` (ou .jpg/.webp). Arquivo tem prioridade sobre o endereço.
 
 Carta sem imagem usa a arte gerada (cores, emblema e iniciais).
