@@ -3,7 +3,8 @@
 
 Lê data/cartas.json (cartas), data/fonte/personagens.txt (perfil de cada carta) e
 data/fonte/prompts.txt (cenários por anime e por série/arco, descrição de cada carta, cartas a pular).
-Enquadramento, pose, cenário, luz e clima são sorteados de forma fixa por carta (mesmo resultado
+Enquadramento e pose são sorteados de forma fixa por carta; cenário, hora/clima, paleta e composição do fundo giram
+dentro de cada anime, para cartas vizinhas não repetirem (mesmo resultado
 sempre), para as imagens variarem entre si. Rode de novo depois de mudar qualquer um desses arquivos.
 """
 import hashlib, json, sys
@@ -48,12 +49,28 @@ POSE = {
 }
 POSE_CRIATURA = ['in a cute, lively pose', 'in a fierce battle-ready pose', 'mid-jump full of energy',
                  'peeking toward the viewer curiously', 'unleashing its signature attack', 'standing proudly']
-LUZ = [
-    'warm golden-hour sunlight with soft rim light', 'cool moonlight with deep blue shadows',
-    'dramatic backlight with a glowing silhouette edge', 'stormy sky with flashes of lightning',
-    'soft overcast daylight with gentle colors', 'colorful glow from magical light sources',
-    'fiery orange glow from below', 'bright midday sun with crisp shadows',
-    'misty morning light with sunbeams', 'sunset sky in purple and orange',
+# Hora do dia / clima com a luz combinando (o fundo muda bastante com isso)
+TEMPO = [
+    'at dawn, pale pink sky and soft low sunlight', 'at bright midday under a clear blue sky with white clouds',
+    'in late afternoon golden-hour light with long shadows', 'at sunset with a fiery orange and magenta sky',
+    'at night under a starry sky and a big moon', 'in light rain with wet reflective surfaces and grey clouds',
+    'in thick morning fog with sunbeams cutting through', 'under a dark stormy sky with lightning in the distance',
+    'at twilight blue hour with the first lights turning on', 'on a windy overcast day with fast moving clouds',
+    'at night lit by fire and lanterns', 'on a hot hazy day with shimmering air',
+]
+PALETA = [
+    'warm orange and gold tones', 'cool blue and teal tones', 'vivid green and yellow tones', 'purple and pink tones',
+    'red and black dramatic tones', 'soft pastel tones', 'bold complementary colors (blue against orange)',
+    'earthy brown and olive tones', 'icy white and pale blue tones', 'deep crimson and violet tones',
+    'bright saturated rainbow-like colors', 'muted desaturated tones with one strong accent color',
+]
+COMPOSICAO = [
+    'a wide view of the place stretching far behind the character',
+    'the place seen from a high vantage point, landscape far below',
+    'strong perspective lines of the place leading toward the character',
+    'the character framed by foreground elements of the place (rocks, branches, pillars or debris)',
+    'a big recognizable landmark of the place right behind the character',
+    'the place seen from a low angle, towering above the character',
 ]
 ELEMENTO = {
     'fogo': 'with embers and warm sparks drifting in the air', 'vento': 'with strong wind swirling leaves and dust',
@@ -122,6 +139,10 @@ def main():
     if erros:
         sys.exit('\n'.join(erros))
 
+    posicao, conta = {}, {}
+    for c in dados['cartas']:  # ordem da carta dentro do seu anime
+        posicao[c['id']] = conta.get(c['titulo'], 0)
+        conta[c['titulo']] = posicao[c['id']] + 1
     saida = []
     for c in dados['cartas']:
         cid = c['id']
@@ -136,8 +157,15 @@ def main():
         if hab.get('efeito') == 'bonus' and escolher([0, 0, 1], cid, 'golpe'):
             pose = 'using their signature technique from the anime, with its effects visible'
         enquadra = escolher(ENQUADRAMENTO if not criatura else ENQUADRAMENTO[:6], cid, 'enq')
-        cenario = escolher(series.get((c['titulo'], serie)) or an['cenarios'], cid, 'cen')
-        luz = escolher(LUZ, cid, 'luz')
+        # cenário, hora, cores e composição giram dentro do mesmo anime (passos diferentes): cartas vizinhas
+        # nunca repetem a mesma combinação
+        k = posicao[cid]
+        h = int(hashlib.md5(c['titulo'].encode()).hexdigest()[:6], 16)
+        lista = series.get((c['titulo'], serie)) or an['cenarios']
+        cenario = lista[(k + h) % len(lista)]
+        tempo = TEMPO[(k * 5 + h) % len(TEMPO)]
+        paleta = PALETA[(k * 7 + h // 7) % len(PALETA)]
+        compo = COMPOSICAO[(k * 5 + h // 13) % len(COMPOSICAO)]
         partes = [
             f"Anime illustration from \"{serie}\": {d['desc']}.",
             f"Draw exactly this character at this age and in this exact form and outfit, in the colorful official art"
@@ -145,8 +173,9 @@ def main():
             " Do not mix in looks from other arcs or ages.",
             f"Pose: {pose}.",
             f"Framing: {enquadra}.",
-            f"Background: {cenario}, {ELEMENTO.get(c['elemento'], 'atmospheric effects')}.",
-            f"Lighting: {luz}.",
+            f"Background (important, detailed and clearly visible, not plain, not just an aura or a blur): {cenario},"
+            f" {tempo}, {ELEMENTO.get(c['elemento'], 'with atmospheric effects')}. Show {compo}.",
+            f"Color palette of the background and lighting: {paleta} (keep the character's own colors accurate).",
             RARIDADE.get(c['raridade'], ''),
             "Vertical portrait image, aspect ratio 4:5 (680x800 pixels). The face must be fully visible in the upper"
             " third of the image, with nothing cut off at the top of the head.",
