@@ -11,11 +11,12 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / 'data/fonte/personagens.txt'
 SAIDA = RAIZ / 'data/cartas.json'
-ATRS = ['forca', 'velocidade', 'poder', 'inteligencia', 'resistencia']
+ATRS = ['forca', 'velocidade', 'poder', 'inteligencia', 'resistencia', 'espirito']
+NOVO_ATR = {'id': 'espirito', 'nome': 'Espírito', 'unidade': '', 'maior_vence': True}  # força de vontade
 ELEM = {'f': 'fogo', 'v': 'vento', 't': 'terra', 'r': 'raio', 'a': 'agua'}
-PERFIL = {  # ajuste por atributo: força, velocidade, poder, inteligência, resistência
-    'L': (9, 2, 0, -10, 6), 'V': (-2, 13, -2, 0, -5), 'M': (-5, 0, 13, 2, -4),
-    'E': (-10, 0, -2, 0, -4), 'T': (5, -7, 0, -6, 13), 'B': (1, 1, 1, 1, 1),
+PERFIL = {  # ajuste por atributo: força, velocidade, poder, inteligência, resistência, espírito
+    'L': (9, 2, 0, -10, 6, 5), 'V': (-2, 13, -2, 0, -5, -2), 'M': (-5, 0, 13, 2, -4, 4),
+    'E': (-10, 0, -2, 0, -4, 3), 'T': (5, -7, 0, -6, 13, 2), 'B': (1, 1, 1, 1, 1, 1),
 }
 FRASE = {'L': 'Lutador de linha de frente', 'V': 'Rápido e difícil de acertar', 'M': 'Especialista em poder especial',
          'E': 'Estrategista que vence pela cabeça', 'T': 'Aguenta qualquer pancada', 'B': 'Equilibrado em tudo'}
@@ -124,7 +125,8 @@ def main():
         sys.exit('cartas antigas sumiram: ' + ', '.join(falta))
 
     # grupos por poder (média dos atributos + força declarada), A = mais fortes; Mestra vai para o B
-    poder = lambda k: sum(k['valores'].values()) / 5 + k['forca_base'] * 3
+    # (só os 5 atributos originais, para os grupos/códigos não mudarem com o 6º atributo)
+    poder = lambda k: sum(k['valores'][a] for a in ATRS[:5]) / 5 + k['forca_base'] * 3
     ordem = sorted([k for k in saida if not k['mestra']], key=lambda k: (-poder(k), k['id']))
     por_grupo = -(-len(saida) // 8)
     grupos = {g: [] for g in GRUPOS}
@@ -140,6 +142,8 @@ def main():
         del k['forca_base']
 
     novo = {x: antigo[x] for x in ['tema', 'aviso', 'atributos', 'elementos', 'bonus_elemento', 'efeitos', 'energia']}
+    if not any(a['id'] == NOVO_ATR['id'] for a in novo['atributos']):
+        novo['atributos'].append(NOVO_ATR)
     novo['animes'] = [{'nome': a['nome'], 'wiki': a['wiki'], 'chave': a['chave'], 'emblema': a['emblema']} for a in animes.values()]
     novo['cartas'] = saida
     novo['pacotes'] = antigo['pacotes']

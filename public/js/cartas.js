@@ -18,7 +18,7 @@ function iniciais(nome) {
  * opcoes: { atributos, clicavel, destaque (id do atributo), efetivo (valor com bônus), resultado ('vitoria'|'derrota'|'empate'),
  *           qtd, pequena, nova, selo (texto no canto), estrelas (1 a 5), arena (id do atributo da arena) }
  */
-const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'POD', inteligencia: 'INT', resistencia: 'RES' };
+const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'POD', inteligencia: 'INT', resistencia: 'RES', espirito: 'ESP' };
 
 function cartaHTML(c, o = {}) {
   const v = c.visual || { cor1: '#334155', cor2: '#64748b', emblema: '★' };

@@ -40,7 +40,7 @@ ok($eu['usuario']['admin'] === true, 'conta aparece como admin');
 ok(chamar($adm, 'admin', 'resumo')['ok'], 'admin vê o resumo');
 
 $nova = ['nome' => 'Goku', 'versao' => "Teste $s", 'titulo' => 'Dragon Ball', 'personagem' => 'goku', 'raridade' => 'lendaria', 'grupo' => 'A',
-    'elemento' => 'fogo', 'valores' => ['forca' => 99, 'velocidade' => 98, 'poder' => 100, 'inteligencia' => 70, 'resistencia' => 97],
+    'elemento' => 'fogo', 'valores' => ['forca' => 99, 'velocidade' => 98, 'poder' => 100, 'inteligencia' => 70, 'resistencia' => 97, 'espirito' => 90],
     'habilidade' => ['nome' => 'Kamehameha x100', 'efeito' => 'bonus', 'valor' => 60, 'custo' => 5], 'descricao' => 'Carta de teste'];
 $r = chamar($adm, 'admin', 'criar_carta', $nova);
 ok($r['ok'] && str_ends_with($r['codigo'], 'A'), 'cria carta nova no grupo A');

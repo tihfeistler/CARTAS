@@ -43,7 +43,7 @@ curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CU
 ok(curl_getinfo($ch) && str_contains((string)curl_exec($ch), 'recusada'), 'POST sem cabeçalho X-Cartas é recusado');
 
 $cat = chamar($j['a'], 'colecao', 'catalogo', null);
-ok(count($cat['cartas']) >= 500 && count($cat['atributos']) === 5, 'catálogo com 500+ cartas e 5 atributos');
+ok(count($cat['cartas']) >= 500 && count($cat['atributos']) === 6, 'catálogo com 500+ cartas e 6 atributos');
 $porId = array_column($cat['cartas'], null, 'id');
 ok(($porId['eren-yeager-tita-fundador']['versao'] ?? '') === 'Titã Fundador' && $porId['eren-yeager-tita-fundador']['personagem'] === 'eren-yeager'
     && array_sum($porId['eren-yeager-tita-fundador']['valores']) > array_sum($porId['eren-yeager']['valores']), 'versões: Eren Titã Fundador é mais forte que o Eren soldado');

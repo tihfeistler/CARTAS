@@ -9,7 +9,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 ## Regras da partida (v1)
 
 - Cada jogador entra com o próprio deck de 12 cartas diferentes, embaralhado.
-- Quem tem a vez vê a sua carta de cima e escolhe um atributo: Força, Velocidade, Poder especial, Inteligência ou Resistência. O atributo é comparado com a carta de cima do adversário.
+- Quem tem a vez vê a sua carta de cima e escolhe um atributo: Força, Velocidade, Poder especial, Inteligência, Resistência ou Espírito (força de vontade). O atributo é comparado com a carta de cima do adversário.
 - Maior valor vence (o formato aceita atributos em que o menor vence, para temas futuros).
 - O vencedor põe as duas cartas no fim do seu monte e escolhe o próximo atributo.
 - Empate: as cartas ficam na mesa e vão para quem vencer a próxima rodada; quem escolheu escolhe de novo.
@@ -25,7 +25,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
   - Foco: anula a vantagem de elemento e o poder de Mestra do rival (ex.: Tsukuyomi, Kienzan)
   - Escudo: se perder, a carta volta para o seu monte (ex.: Infinito, Cristal de Prata)
   A lista completa fica em `data/cartas.json`, no campo `habilidade` de cada carta.
-- Arena: cada partida começa numa arena sorteada (Vulcão = Força, Desfiladeiro dos Ventos = Velocidade, Templo Celestial = Poder especial, Biblioteca Antiga = Inteligência, Fortaleza de Gelo = Resistência...). Quem ESCOLHE o atributo da arena ganha +15% nele. A arena muda a cada 10 rodadas. O computador (normal e difícil) também leva a arena em conta.
+- Arena: cada partida começa numa arena sorteada (Vulcão = Força, Desfiladeiro dos Ventos = Velocidade, Templo Celestial = Poder especial, Biblioteca Antiga = Inteligência, Fortaleza de Gelo = Resistência, Cachoeira Sagrada = Espírito...). Quem ESCOLHE o atributo da arena ganha +15% nele. A arena muda a cada 10 rodadas. O computador (normal e difícil) também leva a arena em conta.
 - Sinergia de anime: cartas do mesmo anime no deck ganham bônus em todos os atributos: 2 cartas +3%, 3 +6%, 4 +9%, 5 ou mais +12%.
 - Estrelas: cada carta da coleção vai de 1 a 5 estrelas; cada estrela acima de 1 dá +2% em todos os atributos (5★ = +8%). No difícil, as cartas do computador têm 3★.
 - Todos os bônus se multiplicam (elemento, arena, sinergia, estrelas e golpe). Valores em `config.php`.

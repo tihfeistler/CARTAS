@@ -37,6 +37,7 @@ $config = [
         ['id' => 'lua', 'nome' => 'Lua Vermelha', 'icone' => '🌕', 'atributo' => 'poder'],
         ['id' => 'biblioteca', 'nome' => 'Biblioteca Antiga', 'icone' => '📚', 'atributo' => 'inteligencia'],
         ['id' => 'fortaleza', 'nome' => 'Fortaleza de Gelo', 'icone' => '🏔️', 'atributo' => 'resistencia'],
+        ['id' => 'cachoeira', 'nome' => 'Cachoeira Sagrada', 'icone' => '🏞️', 'atributo' => 'espirito'],
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     'sinergia' => [2 => 3, 3 => 6, 4 => 9, 5 => 12],   // quantidade no deck => bônus (5 ou mais = 12%)

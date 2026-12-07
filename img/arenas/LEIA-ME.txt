@@ -1,5 +1,5 @@
 Imagens de fundo das arenas (opcional).
-Salve aqui com o id da arena: vulcao.webp, coliseu.jpg, desfiladeiro.png, cidade, templo, lua, biblioteca, fortaleza.
+Salve aqui com o id da arena: vulcao.webp, coliseu.jpg, desfiladeiro.png, cidade, templo, lua, biblioteca, fortaleza, cachoeira.
 Formato deitado (16:9, por exemplo 1600x900). Sem imagem, a partida usa o fundo desenhado da arena.
 
 Prompts sugeridos para o Gemini (sem personagens, sem texto):
@@ -11,3 +11,4 @@ templo      - Anime style background art, wide 16:9, a celestial temple floating
 lua         - Anime style background art, wide 16:9, a ruined battlefield under a huge red full moon, dark sky, dead trees, no people, no text.
 biblioteca  - Anime style background art, wide 16:9, a giant ancient library with tall bookshelves, floating books and warm candle light, no people, no text.
 fortaleza   - Anime style background art, wide 16:9, an ice fortress courtyard with frozen walls, falling snow and pale blue light, no people, no text.
+cachoeira   - Anime style background art, wide 16:9, a sacred waterfall in a misty mountain forest, a flat stone in the river for meditation training, spiritual blue-green light, no people, no text.

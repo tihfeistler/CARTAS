@@ -420,3 +420,4 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .c-hab.usada { text-decoration: none; }
 .c-hab.usada b, .c-hab.usada span { text-decoration: line-through; }
 .hab-usado { font-style: normal; font-weight: 800; font-size: 10px; background: #9ca3af; color: #111; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.partida[data-arena="cachoeira"] { background-color: #052e2b; background-image: repeating-linear-gradient(90deg, #ffffff10 0 2px, transparent 2px 14px), radial-gradient(ellipse at 50% 0%, #a7f3d055, transparent 55%), radial-gradient(ellipse at 50% 120%, #ffffff33, transparent 50%), linear-gradient(180deg, #065f46, #042f2e); }

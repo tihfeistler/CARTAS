@@ -78,6 +78,21 @@ try {
         $st->execute([$k['id'], $k['codigo'], $k['grupo'], $k['nome'], $k['titulo'] ?? '', $k['raridade'], !empty($k['mestra']) ? 1 : 0,
             $k['descricao'] ?? '', $k['elemento'] ?? null, isset($k['habilidade']) ? json_encode($k['habilidade'], JSON_UNESCAPED_UNICODE) : null, $k['busca'] ?? null, $k['wiki'] ?? null, $k['versao'] ?? null, $k['personagem'] ?? null, json_encode($k['visual'] ?? null, JSON_UNESCAPED_UNICODE), json_encode($k['valores'])]);
     }
+    // Cartas criadas no painel antes de um atributo novo: recebem a média dos outros atributos.
+    foreach ($pdo->query('SELECT id, valores FROM cartas WHERE criada_admin = 1')->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $v = json_decode($r['valores'], true) ?: [];
+        $media = $v ? (int)round(array_sum($v) / count($v)) : 50;
+        $faltou = false;
+        foreach ($dados['atributos'] as $a) {
+            if (!isset($v[$a['id']])) {
+                $v[$a['id']] = $media;
+                $faltou = true;
+            }
+        }
+        if ($faltou) {
+            $pdo->prepare('UPDATE cartas SET valores = ? WHERE id = ?')->execute([json_encode($v), $r['id']]);
+        }
+    }
     $pdo->exec('DELETE FROM pacotes');
     $st = $pdo->prepare('INSERT INTO pacotes (id, nome, descricao, preco, qtd_cartas, chances, garantia, ordem) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     foreach ($dados['pacotes'] as $i => $p) {

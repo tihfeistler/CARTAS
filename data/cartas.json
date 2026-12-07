@@ -31,6 +31,12 @@
    "nome": "Resistência",
    "unidade": "",
    "maior_vence": true
+  },
+  {
+   "id": "espirito",
+   "nome": "Espírito",
+   "unidade": "",
+   "maior_vence": true
   }
  ],
  "elementos": [
@@ -705,7 +711,8 @@
     "velocidade": 80,
     "poder": 83,
     "inteligencia": 68,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 87
    },
    "elemento": "vento",
    "habilidade": {
@@ -738,7 +745,8 @@
     "velocidade": 81,
     "poder": 80,
     "inteligencia": 72,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 84
    },
    "elemento": "fogo",
    "habilidade": {
@@ -771,7 +779,8 @@
     "velocidade": 68,
     "poder": 71,
     "inteligencia": 77,
-    "resistencia": 76
+    "resistencia": 76,
+    "espirito": 66
    },
    "elemento": "vento",
    "habilidade": {
@@ -804,7 +813,8 @@
     "velocidade": 67,
     "poder": 71,
     "inteligencia": 92,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 72
    },
    "elemento": "terra",
    "habilidade": {
@@ -837,7 +847,8 @@
     "velocidade": 53,
     "poder": 47,
     "inteligencia": 52,
-    "resistencia": 43
+    "resistencia": 43,
+    "espirito": 43
    },
    "elemento": "agua",
    "habilidade": {
@@ -869,7 +880,8 @@
     "velocidade": 79,
     "poder": 73,
     "inteligencia": 70,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 66
    },
    "elemento": "raio",
    "habilidade": {
@@ -902,7 +914,8 @@
     "velocidade": 63,
     "poder": 49,
     "inteligencia": 45,
-    "resistencia": 43
+    "resistencia": 43,
+    "espirito": 51
    },
    "elemento": "vento",
    "habilidade": {
@@ -935,7 +948,8 @@
     "velocidade": 81,
     "poder": 93,
     "inteligencia": 93,
-    "resistencia": 80
+    "resistencia": 80,
+    "espirito": 88
    },
    "elemento": "agua",
    "habilidade": {
@@ -968,7 +982,8 @@
     "velocidade": 87,
     "poder": 93,
     "inteligencia": 91,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 93
    },
    "elemento": "terra",
    "habilidade": {
@@ -1001,7 +1016,8 @@
     "velocidade": 72,
     "poder": 76,
     "inteligencia": 71,
-    "resistencia": 90
+    "resistencia": 90,
+    "espirito": 86
    },
    "elemento": "terra",
    "habilidade": {
@@ -1033,7 +1049,8 @@
     "velocidade": 24,
     "poder": 21,
     "inteligencia": 75,
-    "resistencia": 21
+    "resistencia": 21,
+    "espirito": 25
    },
    "elemento": "agua",
    "habilidade": {
@@ -1065,7 +1082,8 @@
     "velocidade": 57,
     "poder": 34,
     "inteligencia": 37,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 36
    },
    "elemento": "vento",
    "habilidade": {
@@ -1098,7 +1116,8 @@
     "velocidade": 63,
     "poder": 52,
     "inteligencia": 40,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 57
    },
    "elemento": "terra",
    "habilidade": {
@@ -1131,7 +1150,8 @@
     "velocidade": 46,
     "poder": 48,
     "inteligencia": 81,
-    "resistencia": 43
+    "resistencia": 43,
+    "espirito": 48
    },
    "elemento": "agua",
    "habilidade": {
@@ -1163,7 +1183,8 @@
     "velocidade": 99,
     "poder": 99,
     "inteligencia": 93,
-    "resistencia": 96
+    "resistencia": 96,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -1196,7 +1217,8 @@
     "velocidade": 88,
     "poder": 87,
     "inteligencia": 97,
-    "resistencia": 91
+    "resistencia": 91,
+    "espirito": 95
    },
    "elemento": "vento",
    "habilidade": {
@@ -1228,7 +1250,8 @@
     "velocidade": 83,
     "poder": 89,
     "inteligencia": 80,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 94
    },
    "elemento": "terra",
    "habilidade": {
@@ -1261,7 +1284,8 @@
     "velocidade": 86,
     "poder": 98,
     "inteligencia": 91,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 90
    },
    "elemento": "raio",
    "habilidade": {
@@ -1294,7 +1318,8 @@
     "velocidade": 79,
     "poder": 61,
     "inteligencia": 58,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 65
    },
    "elemento": "raio",
    "habilidade": {
@@ -1327,7 +1352,8 @@
     "velocidade": 63,
     "poder": 73,
     "inteligencia": 59,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 71
    },
    "elemento": "raio",
    "habilidade": {
@@ -1359,7 +1385,8 @@
     "velocidade": 89,
     "poder": 82,
     "inteligencia": 83,
-    "resistencia": 76
+    "resistencia": 76,
+    "espirito": 77
    },
    "elemento": "agua",
    "habilidade": {
@@ -1391,7 +1418,8 @@
     "velocidade": 59,
     "poder": 61,
     "inteligencia": 51,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 62
    },
    "elemento": "vento",
    "habilidade": {
@@ -1424,7 +1452,8 @@
     "velocidade": 78,
     "poder": 64,
     "inteligencia": 65,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 60
    },
    "elemento": "raio",
    "habilidade": {
@@ -1457,7 +1486,8 @@
     "velocidade": 52,
     "poder": 54,
     "inteligencia": 50,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 58
    },
    "elemento": "terra",
    "habilidade": {
@@ -1490,7 +1520,8 @@
     "velocidade": 76,
     "poder": 68,
     "inteligencia": 87,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 79
    },
    "elemento": "raio",
    "habilidade": {
@@ -1522,7 +1553,8 @@
     "velocidade": 80,
     "poder": 75,
     "inteligencia": 91,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 80
    },
    "elemento": "fogo",
    "habilidade": {
@@ -1554,7 +1586,8 @@
     "velocidade": 92,
     "poder": 93,
     "inteligencia": 87,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 92
    },
    "elemento": "fogo",
    "habilidade": {
@@ -1587,7 +1620,8 @@
     "velocidade": 44,
     "poder": 46,
     "inteligencia": 47,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 44
    },
    "elemento": "agua",
    "habilidade": {
@@ -1619,7 +1653,8 @@
     "velocidade": 55,
     "poder": 61,
     "inteligencia": 50,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 56
    },
    "elemento": "vento",
    "habilidade": {
@@ -1652,7 +1687,8 @@
     "velocidade": 64,
     "poder": 57,
     "inteligencia": 54,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 56
    },
    "elemento": "fogo",
    "habilidade": {
@@ -1685,7 +1721,8 @@
     "velocidade": 69,
     "poder": 74,
     "inteligencia": 71,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 77
    },
    "elemento": "terra",
    "habilidade": {
@@ -1717,7 +1754,8 @@
     "velocidade": 81,
     "poder": 95,
     "inteligencia": 76,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 78
    },
    "elemento": "fogo",
    "habilidade": {
@@ -1750,7 +1788,8 @@
     "velocidade": 65,
     "poder": 81,
     "inteligencia": 69,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 76
    },
    "elemento": "terra",
    "habilidade": {
@@ -1782,7 +1821,8 @@
     "velocidade": 72,
     "poder": 72,
     "inteligencia": 91,
-    "resistencia": 66
+    "resistencia": 66,
+    "espirito": 75
    },
    "elemento": "terra",
    "habilidade": {
@@ -1815,7 +1855,8 @@
     "velocidade": 50,
     "poder": 39,
     "inteligencia": 85,
-    "resistencia": 38
+    "resistencia": 38,
+    "espirito": 46
    },
    "elemento": "terra",
    "habilidade": {
@@ -1847,7 +1888,8 @@
     "velocidade": 95,
     "poder": 90,
     "inteligencia": 92,
-    "resistencia": 85
+    "resistencia": 85,
+    "espirito": 87
    },
    "elemento": "raio",
    "habilidade": {
@@ -1879,7 +1921,8 @@
     "velocidade": 89,
     "poder": 97,
     "inteligencia": 83,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 94
    },
    "elemento": "vento",
    "habilidade": {
@@ -1912,7 +1955,8 @@
     "velocidade": 77,
     "poder": 97,
     "inteligencia": 74,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 79
    },
    "elemento": "fogo",
    "habilidade": {
@@ -1944,7 +1988,8 @@
     "velocidade": 60,
     "poder": 66,
     "inteligencia": 60,
-    "resistencia": 90
+    "resistencia": 90,
+    "espirito": 79
    },
    "elemento": "agua",
    "habilidade": {
@@ -1977,7 +2022,8 @@
     "velocidade": 57,
     "poder": 80,
     "inteligencia": 67,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 61
    },
    "elemento": "terra",
    "habilidade": {
@@ -2010,7 +2056,8 @@
     "velocidade": 85,
     "poder": 80,
     "inteligencia": 62,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 86
    },
    "elemento": "fogo",
    "habilidade": {
@@ -2043,7 +2090,8 @@
     "velocidade": 82,
     "poder": 88,
     "inteligencia": 85,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 96
    },
    "elemento": "terra",
    "habilidade": {
@@ -2076,7 +2124,8 @@
     "velocidade": 71,
     "poder": 71,
     "inteligencia": 67,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 70
    },
    "elemento": "terra",
    "habilidade": {
@@ -2109,7 +2158,8 @@
     "velocidade": 73,
     "poder": 76,
     "inteligencia": 56,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 73
    },
    "elemento": "terra",
    "habilidade": {
@@ -2142,7 +2192,8 @@
     "velocidade": 40,
     "poder": 40,
     "inteligencia": 80,
-    "resistencia": 37
+    "resistencia": 37,
+    "espirito": 48
    },
    "elemento": "raio",
    "habilidade": {
@@ -2174,7 +2225,8 @@
     "velocidade": 37,
     "poder": 31,
     "inteligencia": 79,
-    "resistencia": 26
+    "resistencia": 26,
+    "espirito": 29
    },
    "elemento": "terra",
    "habilidade": {
@@ -2206,7 +2258,8 @@
     "velocidade": 78,
     "poder": 65,
     "inteligencia": 74,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 72
    },
    "elemento": "fogo",
    "habilidade": {
@@ -2239,7 +2292,8 @@
     "velocidade": 27,
     "poder": 33,
     "inteligencia": 39,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 47
    },
    "elemento": "terra",
    "habilidade": {
@@ -2271,7 +2325,8 @@
     "velocidade": 60,
     "poder": 52,
     "inteligencia": 90,
-    "resistencia": 51
+    "resistencia": 51,
+    "espirito": 56
    },
    "elemento": "terra",
    "habilidade": {
@@ -2303,7 +2358,8 @@
     "velocidade": 54,
     "poder": 54,
     "inteligencia": 52,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 58
    },
    "elemento": "fogo",
    "habilidade": {
@@ -2336,7 +2392,8 @@
     "velocidade": 74,
     "poder": 49,
     "inteligencia": 60,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 53
    },
    "elemento": "agua",
    "habilidade": {
@@ -2369,7 +2426,8 @@
     "velocidade": 68,
     "poder": 71,
     "inteligencia": 69,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 74
    },
    "elemento": "agua",
    "habilidade": {
@@ -2402,7 +2460,8 @@
     "velocidade": 99,
     "poder": 97,
     "inteligencia": 86,
-    "resistencia": 95
+    "resistencia": 95,
+    "espirito": 93
    },
    "elemento": "vento",
    "habilidade": {
@@ -2434,7 +2493,8 @@
     "velocidade": 92,
     "poder": 92,
     "inteligencia": 92,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 91
    },
    "elemento": "terra",
    "habilidade": {
@@ -2467,7 +2527,8 @@
     "velocidade": 83,
     "poder": 95,
     "inteligencia": 81,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 84
    },
    "elemento": "fogo",
    "habilidade": {
@@ -2500,7 +2561,8 @@
     "velocidade": 78,
     "poder": 77,
     "inteligencia": 91,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 76
    },
    "elemento": "agua",
    "habilidade": {
@@ -2532,7 +2594,8 @@
     "velocidade": 75,
     "poder": 87,
     "inteligencia": 69,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 81
    },
    "elemento": "vento",
    "habilidade": {
@@ -2564,7 +2627,8 @@
     "velocidade": 86,
     "poder": 91,
     "inteligencia": 73,
-    "resistencia": 94
+    "resistencia": 94,
+    "espirito": 97
    },
    "elemento": "vento",
    "habilidade": {
@@ -2597,7 +2661,8 @@
     "velocidade": 93,
     "poder": 95,
     "inteligencia": 88,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 96
    },
    "elemento": "fogo",
    "habilidade": {
@@ -2630,7 +2695,8 @@
     "velocidade": 76,
     "poder": 87,
     "inteligencia": 84,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 91
    },
    "elemento": "terra",
    "habilidade": {
@@ -2662,7 +2728,8 @@
     "velocidade": 60,
     "poder": 75,
     "inteligencia": 71,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 70
    },
    "elemento": "terra",
    "habilidade": {
@@ -2695,7 +2762,8 @@
     "velocidade": 78,
     "poder": 66,
     "inteligencia": 58,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 71
    },
    "elemento": "raio",
    "habilidade": {
@@ -2728,7 +2796,8 @@
     "velocidade": 90,
     "poder": 93,
     "inteligencia": 82,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 86
    },
    "elemento": "fogo",
    "habilidade": {
@@ -2761,7 +2830,8 @@
     "velocidade": 84,
     "poder": 74,
     "inteligencia": 73,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 72
    },
    "elemento": "raio",
    "habilidade": {
@@ -2794,7 +2864,8 @@
     "velocidade": 50,
     "poder": 73,
     "inteligencia": 61,
-    "resistencia": 46
+    "resistencia": 46,
+    "espirito": 56
    },
    "elemento": "agua",
    "habilidade": {
@@ -2827,7 +2898,8 @@
     "velocidade": 43,
     "poder": 46,
     "inteligencia": 45,
-    "resistencia": 35
+    "resistencia": 35,
+    "espirito": 39
    },
    "elemento": "agua",
    "habilidade": {
@@ -2859,7 +2931,8 @@
     "velocidade": 67,
     "poder": 52,
     "inteligencia": 49,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 49
    },
    "elemento": "raio",
    "habilidade": {
@@ -2892,7 +2965,8 @@
     "velocidade": 42,
     "poder": 49,
     "inteligencia": 35,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 49
    },
    "elemento": "terra",
    "habilidade": {
@@ -2925,7 +2999,8 @@
     "velocidade": 67,
     "poder": 62,
     "inteligencia": 52,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 68
    },
    "elemento": "fogo",
    "habilidade": {
@@ -2958,7 +3033,8 @@
     "velocidade": 96,
     "poder": 76,
     "inteligencia": 73,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 78
    },
    "elemento": "vento",
    "habilidade": {
@@ -2991,7 +3067,8 @@
     "velocidade": 74,
     "poder": 83,
     "inteligencia": 63,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 89
    },
    "elemento": "terra",
    "habilidade": {
@@ -3024,7 +3101,8 @@
     "velocidade": 68,
     "poder": 83,
     "inteligencia": 69,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 73
    },
    "elemento": "agua",
    "habilidade": {
@@ -3057,7 +3135,8 @@
     "velocidade": 98,
     "poder": 95,
     "inteligencia": 96,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 99
    },
    "elemento": "vento",
    "habilidade": {
@@ -3089,7 +3168,8 @@
     "velocidade": 76,
     "poder": 80,
     "inteligencia": 91,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 76
    },
    "elemento": "raio",
    "habilidade": {
@@ -3121,7 +3201,8 @@
     "velocidade": 90,
     "poder": 73,
     "inteligencia": 75,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 74
    },
    "elemento": "raio",
    "habilidade": {
@@ -3154,7 +3235,8 @@
     "velocidade": 81,
     "poder": 85,
     "inteligencia": 75,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 86
    },
    "elemento": "raio",
    "habilidade": {
@@ -3187,7 +3269,8 @@
     "velocidade": 72,
     "poder": 72,
     "inteligencia": 63,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 73
    },
    "elemento": "vento",
    "habilidade": {
@@ -3220,7 +3303,8 @@
     "velocidade": 96,
     "poder": 99,
     "inteligencia": 92,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -3253,7 +3337,8 @@
     "velocidade": 64,
     "poder": 66,
     "inteligencia": 52,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 63
    },
    "elemento": "terra",
    "habilidade": {
@@ -3286,7 +3371,8 @@
     "velocidade": 66,
     "poder": 56,
     "inteligencia": 89,
-    "resistencia": 59
+    "resistencia": 59,
+    "espirito": 65
    },
    "elemento": "agua",
    "habilidade": {
@@ -3318,7 +3404,8 @@
     "velocidade": 56,
     "poder": 72,
     "inteligencia": 54,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 57
    },
    "elemento": "terra",
    "habilidade": {
@@ -3351,7 +3438,8 @@
     "velocidade": 95,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 99
    },
    "elemento": "raio",
    "habilidade": {
@@ -3383,7 +3471,8 @@
     "velocidade": 95,
     "poder": 99,
     "inteligencia": 90,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -3416,7 +3505,8 @@
     "velocidade": 69,
     "poder": 75,
     "inteligencia": 62,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 74
    },
    "elemento": "terra",
    "habilidade": {
@@ -3449,7 +3539,8 @@
     "velocidade": 52,
     "poder": 66,
     "inteligencia": 58,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 65
    },
    "elemento": "vento",
    "habilidade": {
@@ -3481,7 +3572,8 @@
     "velocidade": 39,
     "poder": 45,
     "inteligencia": 38,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 43
    },
    "elemento": "terra",
    "habilidade": {
@@ -3514,7 +3606,8 @@
     "velocidade": 65,
     "poder": 73,
     "inteligencia": 90,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 68
    },
    "elemento": "terra",
    "habilidade": {
@@ -3547,7 +3640,8 @@
     "velocidade": 67,
     "poder": 76,
     "inteligencia": 62,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -3579,7 +3673,8 @@
     "velocidade": 86,
     "poder": 99,
     "inteligencia": 88,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 90
    },
    "elemento": "agua",
    "habilidade": {
@@ -3612,7 +3707,8 @@
     "velocidade": 82,
     "poder": 96,
     "inteligencia": 85,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 78
    },
    "elemento": "agua",
    "habilidade": {
@@ -3645,7 +3741,8 @@
     "velocidade": 81,
     "poder": 94,
     "inteligencia": 93,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 91
    },
    "elemento": "vento",
    "habilidade": {
@@ -3678,7 +3775,8 @@
     "velocidade": 95,
     "poder": 79,
     "inteligencia": 82,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -3710,7 +3808,8 @@
     "velocidade": 70,
     "poder": 78,
     "inteligencia": 76,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 73
    },
    "elemento": "fogo",
    "habilidade": {
@@ -3743,7 +3842,8 @@
     "velocidade": 65,
     "poder": 64,
     "inteligencia": 51,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 69
    },
    "elemento": "raio",
    "habilidade": {
@@ -3776,7 +3876,8 @@
     "velocidade": 72,
     "poder": 87,
     "inteligencia": 75,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 78
    },
    "elemento": "fogo",
    "habilidade": {
@@ -3809,7 +3910,8 @@
     "velocidade": 69,
     "poder": 82,
     "inteligencia": 78,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 72
    },
    "elemento": "agua",
    "habilidade": {
@@ -3842,7 +3944,8 @@
     "velocidade": 42,
     "poder": 50,
     "inteligencia": 87,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 56
    },
    "elemento": "vento",
    "habilidade": {
@@ -3874,7 +3977,8 @@
     "velocidade": 57,
     "poder": 47,
     "inteligencia": 44,
-    "resistencia": 46
+    "resistencia": 46,
+    "espirito": 40
    },
    "elemento": "vento",
    "habilidade": {
@@ -3907,7 +4011,8 @@
     "velocidade": 35,
     "poder": 48,
     "inteligencia": 39,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 55
    },
    "elemento": "terra",
    "habilidade": {
@@ -3939,7 +4044,8 @@
     "velocidade": 52,
     "poder": 39,
     "inteligencia": 84,
-    "resistencia": 43
+    "resistencia": 43,
+    "espirito": 52
    },
    "elemento": "terra",
    "habilidade": {
@@ -3971,7 +4077,8 @@
     "velocidade": 54,
     "poder": 32,
     "inteligencia": 37,
-    "resistencia": 37
+    "resistencia": 37,
+    "espirito": 43
    },
    "elemento": "agua",
    "habilidade": {
@@ -4004,7 +4111,8 @@
     "velocidade": 53,
     "poder": 70,
     "inteligencia": 56,
-    "resistencia": 45
+    "resistencia": 45,
+    "espirito": 64
    },
    "elemento": "vento",
    "habilidade": {
@@ -4037,7 +4145,8 @@
     "velocidade": 86,
     "poder": 91,
     "inteligencia": 78,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 86
    },
    "elemento": "terra",
    "habilidade": {
@@ -4070,7 +4179,8 @@
     "velocidade": 66,
     "poder": 67,
     "inteligencia": 90,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 61
    },
    "elemento": "vento",
    "habilidade": {
@@ -4102,7 +4212,8 @@
     "velocidade": 90,
     "poder": 94,
     "inteligencia": 86,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 92
    },
    "elemento": "fogo",
    "habilidade": {
@@ -4135,7 +4246,8 @@
     "velocidade": 95,
     "poder": 70,
     "inteligencia": 83,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 82
    },
    "elemento": "vento",
    "habilidade": {
@@ -4168,7 +4280,8 @@
     "velocidade": 89,
     "poder": 99,
     "inteligencia": 89,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 84
    },
    "elemento": "terra",
    "habilidade": {
@@ -4201,7 +4314,8 @@
     "velocidade": 80,
     "poder": 93,
     "inteligencia": 76,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 81
    },
    "elemento": "fogo",
    "habilidade": {
@@ -4234,7 +4348,8 @@
     "velocidade": 74,
     "poder": 51,
     "inteligencia": 53,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 56
    },
    "elemento": "agua",
    "habilidade": {
@@ -4266,7 +4381,8 @@
     "velocidade": 98,
     "poder": 98,
     "inteligencia": 99,
-    "resistencia": 84
+    "resistencia": 84,
+    "espirito": 96
    },
    "elemento": "fogo",
    "habilidade": {
@@ -4299,7 +4415,8 @@
     "velocidade": 55,
     "poder": 46,
     "inteligencia": 34,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 46
    },
    "elemento": "terra",
    "habilidade": {
@@ -4332,7 +4449,8 @@
     "velocidade": 90,
     "poder": 65,
     "inteligencia": 77,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 70
    },
    "elemento": "vento",
    "habilidade": {
@@ -4365,7 +4483,8 @@
     "velocidade": 42,
     "poder": 41,
     "inteligencia": 80,
-    "resistencia": 31
+    "resistencia": 31,
+    "espirito": 45
    },
    "elemento": "agua",
    "habilidade": {
@@ -4397,7 +4516,8 @@
     "velocidade": 99,
     "poder": 80,
     "inteligencia": 89,
-    "resistencia": 80
+    "resistencia": 80,
+    "espirito": 88
    },
    "elemento": "vento",
    "habilidade": {
@@ -4429,7 +4549,8 @@
     "velocidade": 60,
     "poder": 65,
     "inteligencia": 88,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 67
    },
    "elemento": "vento",
    "habilidade": {
@@ -4461,7 +4582,8 @@
     "velocidade": 60,
     "poder": 56,
     "inteligencia": 86,
-    "resistencia": 50
+    "resistencia": 50,
+    "espirito": 59
    },
    "elemento": "raio",
    "habilidade": {
@@ -4494,7 +4616,8 @@
     "velocidade": 60,
     "poder": 71,
     "inteligencia": 65,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 70
    },
    "elemento": "terra",
    "habilidade": {
@@ -4526,7 +4649,8 @@
     "velocidade": 58,
     "poder": 77,
     "inteligencia": 69,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 74
    },
    "elemento": "fogo",
    "habilidade": {
@@ -4559,7 +4683,8 @@
     "velocidade": 69,
     "poder": 75,
     "inteligencia": 65,
-    "resistencia": 80
+    "resistencia": 80,
+    "espirito": 75
    },
    "elemento": "agua",
    "habilidade": {
@@ -4591,7 +4716,8 @@
     "velocidade": 76,
     "poder": 77,
     "inteligencia": 91,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 81
    },
    "elemento": "terra",
    "habilidade": {
@@ -4624,7 +4750,8 @@
     "velocidade": 42,
     "poder": 49,
     "inteligencia": 50,
-    "resistencia": 50
+    "resistencia": 50,
+    "espirito": 48
    },
    "elemento": "vento",
    "habilidade": {
@@ -4657,7 +4784,8 @@
     "velocidade": 44,
     "poder": 27,
     "inteligencia": 28,
-    "resistencia": 24
+    "resistencia": 24,
+    "espirito": 30
    },
    "elemento": "vento",
    "habilidade": {
@@ -4690,7 +4818,8 @@
     "velocidade": 47,
     "poder": 34,
     "inteligencia": 41,
-    "resistencia": 30
+    "resistencia": 30,
+    "espirito": 36
    },
    "elemento": "terra",
    "habilidade": {
@@ -4723,7 +4852,8 @@
     "velocidade": 26,
     "poder": 29,
     "inteligencia": 80,
-    "resistencia": 24
+    "resistencia": 24,
+    "espirito": 37
    },
    "elemento": "agua",
    "habilidade": {
@@ -4755,7 +4885,8 @@
     "velocidade": 73,
     "poder": 59,
     "inteligencia": 58,
-    "resistencia": 59
+    "resistencia": 59,
+    "espirito": 61
    },
    "elemento": "terra",
    "habilidade": {
@@ -4788,7 +4919,8 @@
     "velocidade": 69,
     "poder": 70,
     "inteligencia": 63,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 58
    },
    "elemento": "agua",
    "habilidade": {
@@ -4821,7 +4953,8 @@
     "velocidade": 51,
     "poder": 50,
     "inteligencia": 55,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 51
    },
    "elemento": "fogo",
    "habilidade": {
@@ -4853,7 +4986,8 @@
     "velocidade": 55,
     "poder": 47,
     "inteligencia": 41,
-    "resistencia": 40
+    "resistencia": 40,
+    "espirito": 42
    },
    "elemento": "raio",
    "habilidade": {
@@ -4886,7 +5020,8 @@
     "velocidade": 48,
     "poder": 51,
     "inteligencia": 33,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 50
    },
    "elemento": "terra",
    "habilidade": {
@@ -4919,7 +5054,8 @@
     "velocidade": 63,
     "poder": 56,
     "inteligencia": 61,
-    "resistencia": 51
+    "resistencia": 51,
+    "espirito": 53
    },
    "elemento": "vento",
    "habilidade": {
@@ -4952,7 +5088,8 @@
     "velocidade": 73,
     "poder": 75,
     "inteligencia": 80,
-    "resistencia": 84
+    "resistencia": 84,
+    "espirito": 81
    },
    "elemento": "agua",
    "habilidade": {
@@ -4985,7 +5122,8 @@
     "velocidade": 85,
     "poder": 78,
     "inteligencia": 68,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 83
    },
    "elemento": "fogo",
    "habilidade": {
@@ -5018,7 +5156,8 @@
     "velocidade": 87,
     "poder": 64,
     "inteligencia": 74,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 71
    },
    "elemento": "vento",
    "habilidade": {
@@ -5051,7 +5190,8 @@
     "velocidade": 84,
     "poder": 74,
     "inteligencia": 72,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 82
    },
    "elemento": "raio",
    "habilidade": {
@@ -5084,7 +5224,8 @@
     "velocidade": 87,
     "poder": 66,
     "inteligencia": 77,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 67
    },
    "elemento": "vento",
    "habilidade": {
@@ -5117,7 +5258,8 @@
     "velocidade": 86,
     "poder": 76,
     "inteligencia": 83,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 80
    },
    "elemento": "vento",
    "habilidade": {
@@ -5150,7 +5292,8 @@
     "velocidade": 80,
     "poder": 86,
     "inteligencia": 80,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 84
    },
    "elemento": "terra",
    "habilidade": {
@@ -5183,7 +5326,8 @@
     "velocidade": 90,
     "poder": 91,
     "inteligencia": 77,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 90
    },
    "elemento": "fogo",
    "habilidade": {
@@ -5216,7 +5360,8 @@
     "velocidade": 99,
     "poder": 86,
     "inteligencia": 82,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 88
    },
    "elemento": "vento",
    "habilidade": {
@@ -5249,7 +5394,8 @@
     "velocidade": 95,
     "poder": 99,
     "inteligencia": 95,
-    "resistencia": 85
+    "resistencia": 85,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -5281,7 +5427,8 @@
     "velocidade": 92,
     "poder": 95,
     "inteligencia": 93,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 90
    },
    "elemento": "agua",
    "habilidade": {
@@ -5314,7 +5461,8 @@
     "velocidade": 60,
     "poder": 58,
     "inteligencia": 88,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 70
    },
    "elemento": "terra",
    "habilidade": {
@@ -5346,7 +5494,8 @@
     "velocidade": 47,
     "poder": 49,
     "inteligencia": 53,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 53
    },
    "elemento": "terra",
    "habilidade": {
@@ -5378,7 +5527,8 @@
     "velocidade": 77,
     "poder": 95,
     "inteligencia": 79,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 88
    },
    "elemento": "fogo",
    "habilidade": {
@@ -5411,7 +5561,8 @@
     "velocidade": 70,
     "poder": 53,
     "inteligencia": 53,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 58
    },
    "elemento": "vento",
    "habilidade": {
@@ -5444,7 +5595,8 @@
     "velocidade": 60,
     "poder": 63,
     "inteligencia": 61,
-    "resistencia": 75
+    "resistencia": 75,
+    "espirito": 62
    },
    "elemento": "terra",
    "habilidade": {
@@ -5477,7 +5629,8 @@
     "velocidade": 24,
     "poder": 16,
     "inteligencia": 77,
-    "resistencia": 16
+    "resistencia": 16,
+    "espirito": 21
    },
    "elemento": "terra",
    "habilidade": {
@@ -5509,7 +5662,8 @@
     "velocidade": 72,
     "poder": 70,
     "inteligencia": 55,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 71
    },
    "elemento": "terra",
    "habilidade": {
@@ -5542,7 +5696,8 @@
     "velocidade": 91,
     "poder": 77,
     "inteligencia": 80,
-    "resistencia": 75
+    "resistencia": 75,
+    "espirito": 71
    },
    "elemento": "vento",
    "habilidade": {
@@ -5574,7 +5729,8 @@
     "velocidade": 67,
     "poder": 66,
     "inteligencia": 67,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 78
    },
    "elemento": "terra",
    "habilidade": {
@@ -5606,7 +5762,8 @@
     "velocidade": 64,
     "poder": 63,
     "inteligencia": 60,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 69
    },
    "elemento": "vento",
    "habilidade": {
@@ -5638,7 +5795,8 @@
     "velocidade": 72,
     "poder": 74,
     "inteligencia": 63,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 81
    },
    "elemento": "agua",
    "habilidade": {
@@ -5671,7 +5829,8 @@
     "velocidade": 84,
     "poder": 99,
     "inteligencia": 86,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 85
    },
    "elemento": "terra",
    "habilidade": {
@@ -5704,7 +5863,8 @@
     "velocidade": 89,
     "poder": 99,
     "inteligencia": 91,
-    "resistencia": 84
+    "resistencia": 84,
+    "espirito": 99
    },
    "elemento": "terra",
    "habilidade": {
@@ -5737,7 +5897,8 @@
     "velocidade": 34,
     "poder": 35,
     "inteligencia": 82,
-    "resistencia": 32
+    "resistencia": 32,
+    "espirito": 48
    },
    "elemento": "agua",
    "habilidade": {
@@ -5769,7 +5930,8 @@
     "velocidade": 27,
     "poder": 26,
     "inteligencia": 83,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 33
    },
    "elemento": "agua",
    "habilidade": {
@@ -5801,7 +5963,8 @@
     "velocidade": 37,
     "poder": 25,
     "inteligencia": 78,
-    "resistencia": 27
+    "resistencia": 27,
+    "espirito": 38
    },
    "elemento": "fogo",
    "habilidade": {
@@ -5833,7 +5996,8 @@
     "velocidade": 68,
     "poder": 75,
     "inteligencia": 66,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 68
    },
    "elemento": "vento",
    "habilidade": {
@@ -5865,7 +6029,8 @@
     "velocidade": 29,
     "poder": 35,
     "inteligencia": 76,
-    "resistencia": 30
+    "resistencia": 30,
+    "espirito": 33
    },
    "elemento": "agua",
    "habilidade": {
@@ -5897,7 +6062,8 @@
     "velocidade": 45,
     "poder": 33,
     "inteligencia": 29,
-    "resistencia": 32
+    "resistencia": 32,
+    "espirito": 28
    },
    "elemento": "fogo",
    "habilidade": {
@@ -5929,7 +6095,8 @@
     "velocidade": 68,
     "poder": 77,
     "inteligencia": 69,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 66
    },
    "elemento": "agua",
    "habilidade": {
@@ -5961,7 +6128,8 @@
     "velocidade": 19,
     "poder": 26,
     "inteligencia": 23,
-    "resistencia": 31
+    "resistencia": 31,
+    "espirito": 31
    },
    "elemento": "terra",
    "habilidade": {
@@ -5993,7 +6161,8 @@
     "velocidade": 69,
     "poder": 62,
     "inteligencia": 54,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 63
    },
    "elemento": "terra",
    "habilidade": {
@@ -6026,7 +6195,8 @@
     "velocidade": 85,
     "poder": 64,
     "inteligencia": 75,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 66
    },
    "elemento": "raio",
    "habilidade": {
@@ -6059,7 +6229,8 @@
     "velocidade": 73,
     "poder": 85,
     "inteligencia": 75,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 80
    },
    "elemento": "fogo",
    "habilidade": {
@@ -6091,7 +6262,8 @@
     "velocidade": 37,
     "poder": 46,
     "inteligencia": 38,
-    "resistencia": 35
+    "resistencia": 35,
+    "espirito": 42
    },
    "elemento": "terra",
    "habilidade": {
@@ -6124,7 +6296,8 @@
     "velocidade": 93,
     "poder": 73,
     "inteligencia": 82,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 81
    },
    "elemento": "vento",
    "habilidade": {
@@ -6156,7 +6329,8 @@
     "velocidade": 83,
     "poder": 71,
     "inteligencia": 96,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 85
    },
    "elemento": "agua",
    "habilidade": {
@@ -6188,7 +6362,8 @@
     "velocidade": 94,
     "poder": 82,
     "inteligencia": 75,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 86
    },
    "elemento": "vento",
    "habilidade": {
@@ -6221,7 +6396,8 @@
     "velocidade": 99,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 99
    },
    "elemento": "terra",
    "habilidade": {
@@ -6254,7 +6430,8 @@
     "velocidade": 90,
     "poder": 72,
     "inteligencia": 75,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 76
    },
    "elemento": "vento",
    "habilidade": {
@@ -6286,7 +6463,8 @@
     "velocidade": 72,
     "poder": 66,
     "inteligencia": 91,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 77
    },
    "elemento": "agua",
    "habilidade": {
@@ -6319,7 +6497,8 @@
     "velocidade": 83,
     "poder": 73,
     "inteligencia": 73,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 65
    },
    "elemento": "fogo",
    "habilidade": {
@@ -6352,7 +6531,8 @@
     "velocidade": 59,
     "poder": 60,
     "inteligencia": 50,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 67
    },
    "elemento": "terra",
    "habilidade": {
@@ -6385,7 +6565,8 @@
     "velocidade": 72,
     "poder": 57,
     "inteligencia": 57,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 57
    },
    "elemento": "raio",
    "habilidade": {
@@ -6418,7 +6599,8 @@
     "velocidade": 50,
     "poder": 57,
     "inteligencia": 59,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 60
    },
    "elemento": "agua",
    "habilidade": {
@@ -6451,7 +6633,8 @@
     "velocidade": 68,
     "poder": 74,
     "inteligencia": 70,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 70
    },
    "elemento": "agua",
    "habilidade": {
@@ -6484,7 +6667,8 @@
     "velocidade": 52,
     "poder": 59,
     "inteligencia": 83,
-    "resistencia": 46
+    "resistencia": 46,
+    "espirito": 57
    },
    "elemento": "vento",
    "habilidade": {
@@ -6516,7 +6700,8 @@
     "velocidade": 73,
     "poder": 72,
     "inteligencia": 63,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 73
    },
    "elemento": "fogo",
    "habilidade": {
@@ -6549,7 +6734,8 @@
     "velocidade": 46,
     "poder": 55,
     "inteligencia": 51,
-    "resistencia": 41
+    "resistencia": 41,
+    "espirito": 47
    },
    "elemento": "vento",
    "habilidade": {
@@ -6581,7 +6767,8 @@
     "velocidade": 79,
     "poder": 90,
     "inteligencia": 84,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 78
    },
    "elemento": "terra",
    "habilidade": {
@@ -6613,7 +6800,8 @@
     "velocidade": 68,
     "poder": 78,
     "inteligencia": 71,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 74
    },
    "elemento": "terra",
    "habilidade": {
@@ -6646,7 +6834,8 @@
     "velocidade": 83,
     "poder": 99,
     "inteligencia": 85,
-    "resistencia": 84
+    "resistencia": 84,
+    "espirito": 94
    },
    "elemento": "vento",
    "habilidade": {
@@ -6679,7 +6868,8 @@
     "velocidade": 77,
     "poder": 78,
     "inteligencia": 73,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 80
    },
    "elemento": "fogo",
    "habilidade": {
@@ -6712,7 +6902,8 @@
     "velocidade": 96,
     "poder": 79,
     "inteligencia": 81,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 73
    },
    "elemento": "raio",
    "habilidade": {
@@ -6745,7 +6936,8 @@
     "velocidade": 86,
     "poder": 98,
     "inteligencia": 88,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 86
    },
    "elemento": "vento",
    "habilidade": {
@@ -6777,7 +6969,8 @@
     "velocidade": 82,
     "poder": 76,
     "inteligencia": 64,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 82
    },
    "elemento": "agua",
    "habilidade": {
@@ -6810,7 +7003,8 @@
     "velocidade": 86,
     "poder": 72,
     "inteligencia": 73,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 72
    },
    "elemento": "fogo",
    "habilidade": {
@@ -6843,7 +7037,8 @@
     "velocidade": 87,
     "poder": 73,
     "inteligencia": 82,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 75
    },
    "elemento": "raio",
    "habilidade": {
@@ -6876,7 +7071,8 @@
     "velocidade": 82,
     "poder": 72,
     "inteligencia": 69,
-    "resistencia": 80
+    "resistencia": 80,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -6909,7 +7105,8 @@
     "velocidade": 77,
     "poder": 95,
     "inteligencia": 86,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 84
    },
    "elemento": "agua",
    "habilidade": {
@@ -6942,7 +7139,8 @@
     "velocidade": 76,
     "poder": 89,
     "inteligencia": 75,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 69
    },
    "elemento": "vento",
    "habilidade": {
@@ -6975,7 +7173,8 @@
     "velocidade": 98,
     "poder": 99,
     "inteligencia": 91,
-    "resistencia": 84
+    "resistencia": 84,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -7008,7 +7207,8 @@
     "velocidade": 83,
     "poder": 99,
     "inteligencia": 94,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 95
    },
    "elemento": "agua",
    "habilidade": {
@@ -7041,7 +7241,8 @@
     "velocidade": 99,
     "poder": 99,
     "inteligencia": 35,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 99
    },
    "elemento": "vento",
    "habilidade": {
@@ -7074,7 +7275,8 @@
     "velocidade": 62,
     "poder": 78,
     "inteligencia": 62,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 68
    },
    "elemento": "fogo",
    "habilidade": {
@@ -7107,7 +7309,8 @@
     "velocidade": 89,
     "poder": 99,
     "inteligencia": 93,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 87
    },
    "elemento": "vento",
    "habilidade": {
@@ -7140,7 +7343,8 @@
     "velocidade": 61,
     "poder": 75,
     "inteligencia": 69,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 70
    },
    "elemento": "vento",
    "habilidade": {
@@ -7173,7 +7377,8 @@
     "velocidade": 84,
     "poder": 76,
     "inteligencia": 72,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 85
    },
    "elemento": "agua",
    "habilidade": {
@@ -7206,7 +7411,8 @@
     "velocidade": 21,
     "poder": 24,
     "inteligencia": 72,
-    "resistencia": 16
+    "resistencia": 16,
+    "espirito": 31
    },
    "elemento": "terra",
    "habilidade": {
@@ -7238,7 +7444,8 @@
     "velocidade": 20,
     "poder": 28,
     "inteligencia": 14,
-    "resistencia": 40
+    "resistencia": 40,
+    "espirito": 20
    },
    "elemento": "terra",
    "habilidade": {
@@ -7270,7 +7477,8 @@
     "velocidade": 94,
     "poder": 82,
     "inteligencia": 82,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 89
    },
    "elemento": "agua",
    "habilidade": {
@@ -7303,7 +7511,8 @@
     "velocidade": 81,
     "poder": 98,
     "inteligencia": 90,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 88
    },
    "elemento": "raio",
    "habilidade": {
@@ -7336,7 +7545,8 @@
     "velocidade": 74,
     "poder": 67,
     "inteligencia": 57,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 56
    },
    "elemento": "vento",
    "habilidade": {
@@ -7369,7 +7579,8 @@
     "velocidade": 56,
     "poder": 62,
     "inteligencia": 52,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 68
    },
    "elemento": "terra",
    "habilidade": {
@@ -7402,7 +7613,8 @@
     "velocidade": 87,
     "poder": 81,
     "inteligencia": 75,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 76
    },
    "elemento": "vento",
    "habilidade": {
@@ -7435,7 +7647,8 @@
     "velocidade": 77,
     "poder": 61,
     "inteligencia": 66,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 63
    },
    "elemento": "vento",
    "habilidade": {
@@ -7468,7 +7681,8 @@
     "velocidade": 82,
     "poder": 55,
     "inteligencia": 61,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 64
    },
    "elemento": "raio",
    "habilidade": {
@@ -7501,7 +7715,8 @@
     "velocidade": 53,
     "poder": 51,
     "inteligencia": 86,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 54
    },
    "elemento": "agua",
    "habilidade": {
@@ -7534,7 +7749,8 @@
     "velocidade": 64,
     "poder": 43,
     "inteligencia": 48,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 46
    },
    "elemento": "vento",
    "habilidade": {
@@ -7567,7 +7783,8 @@
     "velocidade": 41,
     "poder": 42,
     "inteligencia": 35,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 43
    },
    "elemento": "fogo",
    "habilidade": {
@@ -7600,7 +7817,8 @@
     "velocidade": 81,
     "poder": 69,
     "inteligencia": 69,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 70
    },
    "elemento": "raio",
    "habilidade": {
@@ -7633,7 +7851,8 @@
     "velocidade": 63,
     "poder": 73,
     "inteligencia": 64,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 72
    },
    "elemento": "agua",
    "habilidade": {
@@ -7666,7 +7885,8 @@
     "velocidade": 70,
     "poder": 75,
     "inteligencia": 67,
-    "resistencia": 80
+    "resistencia": 80,
+    "espirito": 75
    },
    "elemento": "terra",
    "habilidade": {
@@ -7698,7 +7918,8 @@
     "velocidade": 65,
     "poder": 83,
     "inteligencia": 73,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 69
    },
    "elemento": "raio",
    "habilidade": {
@@ -7731,7 +7952,8 @@
     "velocidade": 61,
     "poder": 60,
     "inteligencia": 59,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 74
    },
    "elemento": "fogo",
    "habilidade": {
@@ -7764,7 +7986,8 @@
     "velocidade": 48,
     "poder": 47,
     "inteligencia": 84,
-    "resistencia": 38
+    "resistencia": 38,
+    "espirito": 56
    },
    "elemento": "vento",
    "habilidade": {
@@ -7796,7 +8019,8 @@
     "velocidade": 59,
     "poder": 76,
     "inteligencia": 62,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 61
    },
    "elemento": "agua",
    "habilidade": {
@@ -7829,7 +8053,8 @@
     "velocidade": 67,
     "poder": 70,
     "inteligencia": 65,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -7862,7 +8087,8 @@
     "velocidade": 32,
     "poder": 22,
     "inteligencia": 18,
-    "resistencia": 14
+    "resistencia": 14,
+    "espirito": 21
    },
    "elemento": "vento",
    "habilidade": {
@@ -7894,7 +8120,8 @@
     "velocidade": 42,
     "poder": 61,
     "inteligencia": 48,
-    "resistencia": 44
+    "resistencia": 44,
+    "espirito": 46
    },
    "elemento": "vento",
    "habilidade": {
@@ -7927,7 +8154,8 @@
     "velocidade": 56,
     "poder": 61,
     "inteligencia": 51,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 61
    },
    "elemento": "terra",
    "habilidade": {
@@ -7960,7 +8188,8 @@
     "velocidade": 81,
     "poder": 94,
     "inteligencia": 75,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 80
    },
    "elemento": "raio",
    "habilidade": {
@@ -7993,7 +8222,8 @@
     "velocidade": 75,
     "poder": 97,
     "inteligencia": 80,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 80
    },
    "elemento": "vento",
    "habilidade": {
@@ -8025,7 +8255,8 @@
     "velocidade": 75,
     "poder": 81,
     "inteligencia": 74,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 80
    },
    "elemento": "fogo",
    "habilidade": {
@@ -8058,7 +8289,8 @@
     "velocidade": 90,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -8091,7 +8323,8 @@
     "velocidade": 81,
     "poder": 96,
     "inteligencia": 91,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 95
    },
    "elemento": "raio",
    "habilidade": {
@@ -8124,7 +8357,8 @@
     "velocidade": 34,
     "poder": 35,
     "inteligencia": 81,
-    "resistencia": 23
+    "resistencia": 23,
+    "espirito": 36
    },
    "elemento": "agua",
    "habilidade": {
@@ -8156,7 +8390,8 @@
     "velocidade": 50,
     "poder": 45,
     "inteligencia": 81,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 46
    },
    "elemento": "raio",
    "habilidade": {
@@ -8189,7 +8424,8 @@
     "velocidade": 35,
     "poder": 30,
     "inteligencia": 38,
-    "resistencia": 27
+    "resistencia": 27,
+    "espirito": 39
    },
    "elemento": "fogo",
    "habilidade": {
@@ -8221,7 +8457,8 @@
     "velocidade": 35,
     "poder": 32,
     "inteligencia": 78,
-    "resistencia": 36
+    "resistencia": 36,
+    "espirito": 40
    },
    "elemento": "vento",
    "habilidade": {
@@ -8254,7 +8491,8 @@
     "velocidade": 54,
     "poder": 59,
     "inteligencia": 89,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 54
    },
    "elemento": "agua",
    "habilidade": {
@@ -8286,7 +8524,8 @@
     "velocidade": 57,
     "poder": 68,
     "inteligencia": 60,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 54
    },
    "elemento": "fogo",
    "habilidade": {
@@ -8319,7 +8558,8 @@
     "velocidade": 61,
     "poder": 69,
     "inteligencia": 63,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 59
    },
    "elemento": "terra",
    "habilidade": {
@@ -8351,7 +8591,8 @@
     "velocidade": 22,
     "poder": 31,
     "inteligencia": 21,
-    "resistencia": 23
+    "resistencia": 23,
+    "espirito": 31
    },
    "elemento": "vento",
    "habilidade": {
@@ -8383,7 +8624,8 @@
     "velocidade": 32,
     "poder": 30,
     "inteligencia": 31,
-    "resistencia": 33
+    "resistencia": 33,
+    "espirito": 31
    },
    "elemento": "raio",
    "habilidade": {
@@ -8415,7 +8657,8 @@
     "velocidade": 65,
     "poder": 55,
     "inteligencia": 61,
-    "resistencia": 55
+    "resistencia": 55,
+    "espirito": 54
    },
    "elemento": "raio",
    "habilidade": {
@@ -8448,7 +8691,8 @@
     "velocidade": 38,
     "poder": 30,
     "inteligencia": 27,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 37
    },
    "elemento": "agua",
    "habilidade": {
@@ -8481,7 +8725,8 @@
     "velocidade": 28,
     "poder": 31,
     "inteligencia": 31,
-    "resistencia": 45
+    "resistencia": 45,
+    "espirito": 35
    },
    "elemento": "terra",
    "habilidade": {
@@ -8513,7 +8758,8 @@
     "velocidade": 35,
     "poder": 39,
     "inteligencia": 85,
-    "resistencia": 33
+    "resistencia": 33,
+    "espirito": 38
    },
    "elemento": "vento",
    "habilidade": {
@@ -8545,7 +8791,8 @@
     "velocidade": 19,
     "poder": 17,
     "inteligencia": 76,
-    "resistencia": 22
+    "resistencia": 22,
+    "espirito": 26
    },
    "elemento": "fogo",
    "habilidade": {
@@ -8577,7 +8824,8 @@
     "velocidade": 18,
     "poder": 19,
     "inteligencia": 73,
-    "resistencia": 14
+    "resistencia": 14,
+    "espirito": 27
    },
    "elemento": "vento",
    "habilidade": {
@@ -8609,7 +8857,8 @@
     "velocidade": 41,
     "poder": 33,
     "inteligencia": 27,
-    "resistencia": 21
+    "resistencia": 21,
+    "espirito": 30
    },
    "elemento": "terra",
    "habilidade": {
@@ -8642,7 +8891,8 @@
     "velocidade": 84,
     "poder": 95,
     "inteligencia": 93,
-    "resistencia": 85
+    "resistencia": 85,
+    "espirito": 87
    },
    "elemento": "vento",
    "habilidade": {
@@ -8675,7 +8925,8 @@
     "velocidade": 70,
     "poder": 68,
     "inteligencia": 55,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 78
    },
    "elemento": "fogo",
    "habilidade": {
@@ -8708,7 +8959,8 @@
     "velocidade": 70,
     "poder": 61,
     "inteligencia": 47,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 71
    },
    "elemento": "terra",
    "habilidade": {
@@ -8741,7 +8993,8 @@
     "velocidade": 44,
     "poder": 65,
     "inteligencia": 44,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 52
    },
    "elemento": "agua",
    "habilidade": {
@@ -8773,7 +9026,8 @@
     "velocidade": 33,
     "poder": 33,
     "inteligencia": 80,
-    "resistencia": 32
+    "resistencia": 32,
+    "espirito": 40
    },
    "elemento": "agua",
    "habilidade": {
@@ -8805,7 +9059,8 @@
     "velocidade": 43,
     "poder": 58,
     "inteligencia": 45,
-    "resistencia": 43
+    "resistencia": 43,
+    "espirito": 55
    },
    "elemento": "fogo",
    "habilidade": {
@@ -8838,7 +9093,8 @@
     "velocidade": 43,
     "poder": 45,
     "inteligencia": 39,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 54
    },
    "elemento": "raio",
    "habilidade": {
@@ -8871,7 +9127,8 @@
     "velocidade": 65,
     "poder": 40,
     "inteligencia": 51,
-    "resistencia": 42
+    "resistencia": 42,
+    "espirito": 47
    },
    "elemento": "vento",
    "habilidade": {
@@ -8904,7 +9161,8 @@
     "velocidade": 41,
     "poder": 41,
     "inteligencia": 38,
-    "resistencia": 37
+    "resistencia": 37,
+    "espirito": 45
    },
    "elemento": "terra",
    "habilidade": {
@@ -8936,7 +9194,8 @@
     "velocidade": 60,
     "poder": 56,
     "inteligencia": 85,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 69
    },
    "elemento": "terra",
    "habilidade": {
@@ -8968,7 +9227,8 @@
     "velocidade": 72,
     "poder": 85,
     "inteligencia": 68,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 72
    },
    "elemento": "terra",
    "habilidade": {
@@ -9001,7 +9261,8 @@
     "velocidade": 79,
     "poder": 58,
     "inteligencia": 67,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 62
    },
    "elemento": "vento",
    "habilidade": {
@@ -9034,7 +9295,8 @@
     "velocidade": 63,
     "poder": 71,
     "inteligencia": 63,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 61
    },
    "elemento": "agua",
    "habilidade": {
@@ -9067,7 +9329,8 @@
     "velocidade": 29,
     "poder": 41,
     "inteligencia": 40,
-    "resistencia": 29
+    "resistencia": 29,
+    "espirito": 39
    },
    "elemento": "agua",
    "habilidade": {
@@ -9100,7 +9363,8 @@
     "velocidade": 34,
     "poder": 34,
     "inteligencia": 38,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 42
    },
    "elemento": "agua",
    "habilidade": {
@@ -9132,7 +9396,8 @@
     "velocidade": 52,
     "poder": 42,
     "inteligencia": 37,
-    "resistencia": 50
+    "resistencia": 50,
+    "espirito": 50
    },
    "elemento": "fogo",
    "habilidade": {
@@ -9165,7 +9430,8 @@
     "velocidade": 26,
     "poder": 33,
     "inteligencia": 79,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 30
    },
    "elemento": "terra",
    "habilidade": {
@@ -9197,7 +9463,8 @@
     "velocidade": 37,
     "poder": 32,
     "inteligencia": 77,
-    "resistencia": 29
+    "resistencia": 29,
+    "espirito": 33
    },
    "elemento": "terra",
    "habilidade": {
@@ -9229,7 +9496,8 @@
     "velocidade": 66,
     "poder": 78,
     "inteligencia": 65,
-    "resistencia": 55
+    "resistencia": 55,
+    "espirito": 70
    },
    "elemento": "vento",
    "habilidade": {
@@ -9261,7 +9529,8 @@
     "velocidade": 58,
     "poder": 45,
     "inteligencia": 49,
-    "resistencia": 41
+    "resistencia": 41,
+    "espirito": 41
    },
    "elemento": "raio",
    "habilidade": {
@@ -9294,7 +9563,8 @@
     "velocidade": 70,
     "poder": 52,
     "inteligencia": 60,
-    "resistencia": 44
+    "resistencia": 44,
+    "espirito": 58
    },
    "elemento": "vento",
    "habilidade": {
@@ -9326,7 +9596,8 @@
     "velocidade": 41,
     "poder": 51,
     "inteligencia": 44,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 48
    },
    "elemento": "terra",
    "habilidade": {
@@ -9359,7 +9630,8 @@
     "velocidade": 47,
     "poder": 39,
     "inteligencia": 35,
-    "resistencia": 39
+    "resistencia": 39,
+    "espirito": 32
    },
    "elemento": "fogo",
    "habilidade": {
@@ -9392,7 +9664,8 @@
     "velocidade": 28,
     "poder": 25,
     "inteligencia": 74,
-    "resistencia": 19
+    "resistencia": 19,
+    "espirito": 33
    },
    "elemento": "raio",
    "habilidade": {
@@ -9424,7 +9697,8 @@
     "velocidade": 70,
     "poder": 64,
     "inteligencia": 48,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 65
    },
    "elemento": "agua",
    "habilidade": {
@@ -9457,7 +9731,8 @@
     "velocidade": 64,
     "poder": 65,
     "inteligencia": 54,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 74
    },
    "elemento": "vento",
    "habilidade": {
@@ -9490,7 +9765,8 @@
     "velocidade": 45,
     "poder": 57,
     "inteligencia": 43,
-    "resistencia": 32
+    "resistencia": 32,
+    "espirito": 49
    },
    "elemento": "vento",
    "habilidade": {
@@ -9523,7 +9799,8 @@
     "velocidade": 85,
     "poder": 77,
     "inteligencia": 72,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 81
    },
    "elemento": "agua",
    "habilidade": {
@@ -9556,7 +9833,8 @@
     "velocidade": 42,
     "poder": 39,
     "inteligencia": 84,
-    "resistencia": 40
+    "resistencia": 40,
+    "espirito": 50
    },
    "elemento": "vento",
    "habilidade": {
@@ -9589,7 +9867,8 @@
     "velocidade": 45,
     "poder": 45,
     "inteligencia": 36,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 55
    },
    "elemento": "terra",
    "habilidade": {
@@ -9622,7 +9901,8 @@
     "velocidade": 30,
     "poder": 28,
     "inteligencia": 72,
-    "resistencia": 14
+    "resistencia": 14,
+    "espirito": 30
    },
    "elemento": "fogo",
    "habilidade": {
@@ -9654,7 +9934,8 @@
     "velocidade": 73,
     "poder": 70,
     "inteligencia": 94,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 85
    },
    "elemento": "agua",
    "habilidade": {
@@ -9686,7 +9967,8 @@
     "velocidade": 58,
     "poder": 74,
     "inteligencia": 55,
-    "resistencia": 55
+    "resistencia": 55,
+    "espirito": 63
    },
    "elemento": "agua",
    "habilidade": {
@@ -9719,7 +10001,8 @@
     "velocidade": 65,
     "poder": 69,
     "inteligencia": 59,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 67
    },
    "elemento": "fogo",
    "habilidade": {
@@ -9752,7 +10035,8 @@
     "velocidade": 65,
     "poder": 57,
     "inteligencia": 53,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 67
    },
    "elemento": "fogo",
    "habilidade": {
@@ -9785,7 +10069,8 @@
     "velocidade": 58,
     "poder": 57,
     "inteligencia": 89,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 60
    },
    "elemento": "vento",
    "habilidade": {
@@ -9818,7 +10103,8 @@
     "velocidade": 99,
     "poder": 87,
     "inteligencia": 99,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 95
    },
    "elemento": "terra",
    "habilidade": {
@@ -9850,7 +10136,8 @@
     "velocidade": 50,
     "poder": 34,
     "inteligencia": 37,
-    "resistencia": 38
+    "resistencia": 38,
+    "espirito": 37
    },
    "elemento": "vento",
    "habilidade": {
@@ -9882,7 +10169,8 @@
     "velocidade": 43,
     "poder": 42,
     "inteligencia": 80,
-    "resistencia": 46
+    "resistencia": 46,
+    "espirito": 44
    },
    "elemento": "vento",
    "habilidade": {
@@ -9914,7 +10202,8 @@
     "velocidade": 78,
     "poder": 77,
     "inteligencia": 61,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 75
    },
    "elemento": "terra",
    "habilidade": {
@@ -9947,7 +10236,8 @@
     "velocidade": 69,
     "poder": 83,
     "inteligencia": 74,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 80
    },
    "elemento": "fogo",
    "habilidade": {
@@ -9980,7 +10270,8 @@
     "velocidade": 76,
     "poder": 93,
     "inteligencia": 85,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 86
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10013,7 +10304,8 @@
     "velocidade": 69,
     "poder": 67,
     "inteligencia": 90,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 61
    },
    "elemento": "vento",
    "habilidade": {
@@ -10045,7 +10337,8 @@
     "velocidade": 89,
     "poder": 70,
     "inteligencia": 77,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 63
    },
    "elemento": "terra",
    "habilidade": {
@@ -10078,7 +10371,8 @@
     "velocidade": 28,
     "poder": 34,
     "inteligencia": 77,
-    "resistencia": 34
+    "resistencia": 34,
+    "espirito": 31
    },
    "elemento": "vento",
    "habilidade": {
@@ -10110,7 +10404,8 @@
     "velocidade": 43,
     "poder": 35,
     "inteligencia": 77,
-    "resistencia": 40
+    "resistencia": 40,
+    "espirito": 45
    },
    "elemento": "terra",
    "habilidade": {
@@ -10142,7 +10437,8 @@
     "velocidade": 43,
     "poder": 36,
     "inteligencia": 33,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 39
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10175,7 +10471,8 @@
     "velocidade": 29,
     "poder": 28,
     "inteligencia": 75,
-    "resistencia": 18
+    "resistencia": 18,
+    "espirito": 26
    },
    "elemento": "terra",
    "habilidade": {
@@ -10207,7 +10504,8 @@
     "velocidade": 23,
     "poder": 28,
     "inteligencia": 24,
-    "resistencia": 31
+    "resistencia": 31,
+    "espirito": 28
    },
    "elemento": "agua",
    "habilidade": {
@@ -10239,7 +10537,8 @@
     "velocidade": 12,
     "poder": 30,
     "inteligencia": 17,
-    "resistencia": 33
+    "resistencia": 33,
+    "espirito": 28
    },
    "elemento": "agua",
    "habilidade": {
@@ -10271,7 +10570,8 @@
     "velocidade": 86,
     "poder": 80,
     "inteligencia": 74,
-    "resistencia": 84
+    "resistencia": 84,
+    "espirito": 86
    },
    "elemento": "vento",
    "habilidade": {
@@ -10304,7 +10604,8 @@
     "velocidade": 64,
     "poder": 65,
     "inteligencia": 53,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 68
    },
    "elemento": "terra",
    "habilidade": {
@@ -10337,7 +10638,8 @@
     "velocidade": 38,
     "poder": 45,
     "inteligencia": 37,
-    "resistencia": 34
+    "resistencia": 34,
+    "espirito": 43
    },
    "elemento": "vento",
    "habilidade": {
@@ -10369,7 +10671,8 @@
     "velocidade": 51,
     "poder": 59,
     "inteligencia": 41,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 58
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10402,7 +10705,8 @@
     "velocidade": 63,
     "poder": 59,
     "inteligencia": 50,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 56
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10435,7 +10739,8 @@
     "velocidade": 27,
     "poder": 36,
     "inteligencia": 78,
-    "resistencia": 34
+    "resistencia": 34,
+    "espirito": 39
    },
    "elemento": "agua",
    "habilidade": {
@@ -10467,7 +10772,8 @@
     "velocidade": 73,
     "poder": 77,
     "inteligencia": 63,
-    "resistencia": 75
+    "resistencia": 75,
+    "espirito": 82
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10500,7 +10806,8 @@
     "velocidade": 37,
     "poder": 46,
     "inteligencia": 45,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 43
    },
    "elemento": "terra",
    "habilidade": {
@@ -10533,7 +10840,8 @@
     "velocidade": 70,
     "poder": 69,
     "inteligencia": 58,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 69
    },
    "elemento": "raio",
    "habilidade": {
@@ -10566,7 +10874,8 @@
     "velocidade": 63,
     "poder": 57,
     "inteligencia": 88,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 69
    },
    "elemento": "raio",
    "habilidade": {
@@ -10598,7 +10907,8 @@
     "velocidade": 89,
     "poder": 86,
     "inteligencia": 80,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 92
    },
    "elemento": "terra",
    "habilidade": {
@@ -10631,7 +10941,8 @@
     "velocidade": 90,
     "poder": 99,
     "inteligencia": 93,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 84
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10663,7 +10974,8 @@
     "velocidade": 69,
     "poder": 77,
     "inteligencia": 63,
-    "resistencia": 85
+    "resistencia": 85,
+    "espirito": 74
    },
    "elemento": "terra",
    "habilidade": {
@@ -10695,7 +11007,8 @@
     "velocidade": 88,
     "poder": 97,
     "inteligencia": 84,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 89
    },
    "elemento": "vento",
    "habilidade": {
@@ -10727,7 +11040,8 @@
     "velocidade": 61,
     "poder": 61,
     "inteligencia": 92,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 63
    },
    "elemento": "agua",
    "habilidade": {
@@ -10759,7 +11073,8 @@
     "velocidade": 69,
     "poder": 66,
     "inteligencia": 57,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 76
    },
    "elemento": "terra",
    "habilidade": {
@@ -10792,7 +11107,8 @@
     "velocidade": 74,
     "poder": 88,
     "inteligencia": 79,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 70
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10825,7 +11141,8 @@
     "velocidade": 77,
     "poder": 59,
     "inteligencia": 58,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 60
    },
    "elemento": "vento",
    "habilidade": {
@@ -10858,7 +11175,8 @@
     "velocidade": 55,
     "poder": 50,
     "inteligencia": 82,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 56
    },
    "elemento": "agua",
    "habilidade": {
@@ -10891,7 +11209,8 @@
     "velocidade": 82,
     "poder": 78,
     "inteligencia": 97,
-    "resistencia": 87
+    "resistencia": 87,
+    "espirito": 90
    },
    "elemento": "fogo",
    "habilidade": {
@@ -10923,7 +11242,8 @@
     "velocidade": 71,
     "poder": 65,
     "inteligencia": 59,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 80
    },
    "elemento": "terra",
    "habilidade": {
@@ -10955,7 +11275,8 @@
     "velocidade": 75,
     "poder": 80,
     "inteligencia": 78,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 71
    },
    "elemento": "vento",
    "habilidade": {
@@ -10988,7 +11309,8 @@
     "velocidade": 69,
     "poder": 82,
     "inteligencia": 65,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 65
    },
    "elemento": "agua",
    "habilidade": {
@@ -11021,7 +11343,8 @@
     "velocidade": 82,
     "poder": 82,
     "inteligencia": 71,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 81
    },
    "elemento": "terra",
    "habilidade": {
@@ -11054,7 +11377,8 @@
     "velocidade": 92,
     "poder": 85,
     "inteligencia": 98,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 84
    },
    "elemento": "vento",
    "habilidade": {
@@ -11086,7 +11410,8 @@
     "velocidade": 80,
     "poder": 82,
     "inteligencia": 72,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 85
    },
    "elemento": "fogo",
    "habilidade": {
@@ -11119,7 +11444,8 @@
     "velocidade": 64,
     "poder": 56,
     "inteligencia": 53,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 56
    },
    "elemento": "raio",
    "habilidade": {
@@ -11152,7 +11478,8 @@
     "velocidade": 50,
     "poder": 48,
     "inteligencia": 41,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 47
    },
    "elemento": "fogo",
    "habilidade": {
@@ -11185,7 +11512,8 @@
     "velocidade": 61,
     "poder": 49,
     "inteligencia": 87,
-    "resistencia": 55
+    "resistencia": 55,
+    "espirito": 56
    },
    "elemento": "vento",
    "habilidade": {
@@ -11217,7 +11545,8 @@
     "velocidade": 46,
     "poder": 60,
     "inteligencia": 50,
-    "resistencia": 38
+    "resistencia": 38,
+    "espirito": 45
    },
    "elemento": "terra",
    "habilidade": {
@@ -11250,7 +11579,8 @@
     "velocidade": 77,
     "poder": 97,
     "inteligencia": 78,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 88
    },
    "elemento": "terra",
    "habilidade": {
@@ -11283,7 +11613,8 @@
     "velocidade": 63,
     "poder": 39,
     "inteligencia": 44,
-    "resistencia": 45
+    "resistencia": 45,
+    "espirito": 43
    },
    "elemento": "vento",
    "habilidade": {
@@ -11316,7 +11647,8 @@
     "velocidade": 56,
     "poder": 57,
     "inteligencia": 86,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 64
    },
    "elemento": "agua",
    "habilidade": {
@@ -11348,7 +11680,8 @@
     "velocidade": 45,
     "poder": 41,
     "inteligencia": 80,
-    "resistencia": 41
+    "resistencia": 41,
+    "espirito": 54
    },
    "elemento": "agua",
    "habilidade": {
@@ -11380,7 +11713,8 @@
     "velocidade": 63,
     "poder": 49,
     "inteligencia": 47,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 44
    },
    "elemento": "raio",
    "habilidade": {
@@ -11412,7 +11746,8 @@
     "velocidade": 63,
     "poder": 58,
     "inteligencia": 84,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 67
    },
    "elemento": "fogo",
    "habilidade": {
@@ -11445,7 +11780,8 @@
     "velocidade": 62,
     "poder": 68,
     "inteligencia": 51,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 66
    },
    "elemento": "raio",
    "habilidade": {
@@ -11478,7 +11814,8 @@
     "velocidade": 73,
     "poder": 73,
     "inteligencia": 57,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 81
    },
    "elemento": "terra",
    "habilidade": {
@@ -11511,7 +11848,8 @@
     "velocidade": 35,
     "poder": 34,
     "inteligencia": 77,
-    "resistencia": 34
+    "resistencia": 34,
+    "espirito": 43
    },
    "elemento": "agua",
    "habilidade": {
@@ -11543,7 +11881,8 @@
     "velocidade": 36,
     "poder": 36,
     "inteligencia": 27,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 40
    },
    "elemento": "terra",
    "habilidade": {
@@ -11575,7 +11914,8 @@
     "velocidade": 51,
     "poder": 46,
     "inteligencia": 41,
-    "resistencia": 50
+    "resistencia": 50,
+    "espirito": 51
    },
    "elemento": "raio",
    "habilidade": {
@@ -11608,7 +11948,8 @@
     "velocidade": 37,
     "poder": 31,
     "inteligencia": 84,
-    "resistencia": 39
+    "resistencia": 39,
+    "espirito": 38
    },
    "elemento": "agua",
    "habilidade": {
@@ -11640,7 +11981,8 @@
     "velocidade": 66,
     "poder": 59,
     "inteligencia": 58,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 69
    },
    "elemento": "fogo",
    "habilidade": {
@@ -11673,7 +12015,8 @@
     "velocidade": 84,
     "poder": 66,
     "inteligencia": 71,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 64
    },
    "elemento": "raio",
    "habilidade": {
@@ -11706,7 +12049,8 @@
     "velocidade": 73,
     "poder": 63,
     "inteligencia": 69,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 59
    },
    "elemento": "raio",
    "habilidade": {
@@ -11738,7 +12082,8 @@
     "velocidade": 65,
     "poder": 58,
     "inteligencia": 85,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 62
    },
    "elemento": "agua",
    "habilidade": {
@@ -11771,7 +12116,8 @@
     "velocidade": 65,
     "poder": 65,
     "inteligencia": 90,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 71
    },
    "elemento": "fogo",
    "habilidade": {
@@ -11803,7 +12149,8 @@
     "velocidade": 55,
     "poder": 64,
     "inteligencia": 57,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 64
    },
    "elemento": "terra",
    "habilidade": {
@@ -11835,7 +12182,8 @@
     "velocidade": 76,
     "poder": 67,
     "inteligencia": 66,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 70
    },
    "elemento": "raio",
    "habilidade": {
@@ -11868,7 +12216,8 @@
     "velocidade": 51,
     "poder": 52,
     "inteligencia": 50,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 55
    },
    "elemento": "terra",
    "habilidade": {
@@ -11901,7 +12250,8 @@
     "velocidade": 67,
     "poder": 75,
     "inteligencia": 94,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 73
    },
    "elemento": "vento",
    "habilidade": {
@@ -11934,7 +12284,8 @@
     "velocidade": 89,
     "poder": 69,
     "inteligencia": 71,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 63
    },
    "elemento": "fogo",
    "habilidade": {
@@ -11967,7 +12318,8 @@
     "velocidade": 59,
     "poder": 60,
     "inteligencia": 89,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 60
    },
    "elemento": "vento",
    "habilidade": {
@@ -12000,7 +12352,8 @@
     "velocidade": 73,
     "poder": 83,
     "inteligencia": 73,
-    "resistencia": 85
+    "resistencia": 85,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -12033,7 +12386,8 @@
     "velocidade": 78,
     "poder": 88,
     "inteligencia": 77,
-    "resistencia": 80
+    "resistencia": 80,
+    "espirito": 82
    },
    "elemento": "raio",
    "habilidade": {
@@ -12066,7 +12420,8 @@
     "velocidade": 38,
     "poder": 24,
     "inteligencia": 30,
-    "resistencia": 24
+    "resistencia": 24,
+    "espirito": 22
    },
    "elemento": "vento",
    "habilidade": {
@@ -12098,7 +12453,8 @@
     "velocidade": 90,
     "poder": 89,
     "inteligencia": 81,
-    "resistencia": 97
+    "resistencia": 97,
+    "espirito": 93
    },
    "elemento": "terra",
    "habilidade": {
@@ -12131,7 +12487,8 @@
     "velocidade": 49,
     "poder": 42,
     "inteligencia": 88,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 53
    },
    "elemento": "fogo",
    "habilidade": {
@@ -12163,7 +12520,8 @@
     "velocidade": 79,
     "poder": 66,
     "inteligencia": 67,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 71
    },
    "elemento": "vento",
    "habilidade": {
@@ -12196,7 +12554,8 @@
     "velocidade": 41,
     "poder": 58,
     "inteligencia": 43,
-    "resistencia": 30
+    "resistencia": 30,
+    "espirito": 43
    },
    "elemento": "terra",
    "habilidade": {
@@ -12228,7 +12587,8 @@
     "velocidade": 69,
     "poder": 63,
     "inteligencia": 49,
-    "resistencia": 75
+    "resistencia": 75,
+    "espirito": 62
    },
    "elemento": "fogo",
    "habilidade": {
@@ -12261,7 +12621,8 @@
     "velocidade": 57,
     "poder": 57,
     "inteligencia": 39,
-    "resistencia": 66
+    "resistencia": 66,
+    "espirito": 64
    },
    "elemento": "terra",
    "habilidade": {
@@ -12294,7 +12655,8 @@
     "velocidade": 47,
     "poder": 46,
     "inteligencia": 80,
-    "resistencia": 38
+    "resistencia": 38,
+    "espirito": 49
    },
    "elemento": "agua",
    "habilidade": {
@@ -12326,7 +12688,8 @@
     "velocidade": 79,
     "poder": 68,
     "inteligencia": 61,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 72
    },
    "elemento": "agua",
    "habilidade": {
@@ -12359,7 +12722,8 @@
     "velocidade": 75,
     "poder": 63,
     "inteligencia": 68,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 55
    },
    "elemento": "raio",
    "habilidade": {
@@ -12392,7 +12756,8 @@
     "velocidade": 60,
     "poder": 76,
     "inteligencia": 63,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 65
    },
    "elemento": "fogo",
    "habilidade": {
@@ -12425,7 +12790,8 @@
     "velocidade": 95,
     "poder": 82,
     "inteligencia": 90,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 81
    },
    "elemento": "raio",
    "habilidade": {
@@ -12458,7 +12824,8 @@
     "velocidade": 72,
     "poder": 66,
     "inteligencia": 59,
-    "resistencia": 55
+    "resistencia": 55,
+    "espirito": 57
    },
    "elemento": "vento",
    "habilidade": {
@@ -12491,7 +12858,8 @@
     "velocidade": 60,
     "poder": 56,
     "inteligencia": 41,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 61
    },
    "elemento": "vento",
    "habilidade": {
@@ -12524,7 +12892,8 @@
     "velocidade": 51,
     "poder": 52,
     "inteligencia": 46,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 61
    },
    "elemento": "terra",
    "habilidade": {
@@ -12557,7 +12926,8 @@
     "velocidade": 65,
     "poder": 87,
     "inteligencia": 79,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 76
    },
    "elemento": "vento",
    "habilidade": {
@@ -12590,7 +12960,8 @@
     "velocidade": 91,
     "poder": 93,
     "inteligencia": 86,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 94
    },
    "elemento": "vento",
    "habilidade": {
@@ -12623,7 +12994,8 @@
     "velocidade": 19,
     "poder": 27,
     "inteligencia": 72,
-    "resistencia": 14
+    "resistencia": 14,
+    "espirito": 32
    },
    "elemento": "terra",
    "habilidade": {
@@ -12655,7 +13027,8 @@
     "velocidade": 61,
     "poder": 67,
     "inteligencia": 60,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 62
    },
    "elemento": "vento",
    "habilidade": {
@@ -12688,7 +13061,8 @@
     "velocidade": 69,
     "poder": 74,
     "inteligencia": 63,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 64
    },
    "elemento": "raio",
    "habilidade": {
@@ -12721,7 +13095,8 @@
     "velocidade": 45,
     "poder": 47,
     "inteligencia": 88,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 52
    },
    "elemento": "vento",
    "habilidade": {
@@ -12753,7 +13128,8 @@
     "velocidade": 84,
     "poder": 87,
     "inteligencia": 78,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 81
    },
    "elemento": "fogo",
    "habilidade": {
@@ -12786,7 +13162,8 @@
     "velocidade": 89,
     "poder": 99,
     "inteligencia": 90,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 91
    },
    "elemento": "vento",
    "habilidade": {
@@ -12819,7 +13196,8 @@
     "velocidade": 75,
     "poder": 85,
     "inteligencia": 73,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 71
    },
    "elemento": "vento",
    "habilidade": {
@@ -12852,7 +13230,8 @@
     "velocidade": 62,
     "poder": 77,
     "inteligencia": 67,
-    "resistencia": 85
+    "resistencia": 85,
+    "espirito": 75
    },
    "elemento": "terra",
    "habilidade": {
@@ -12885,7 +13264,8 @@
     "velocidade": 84,
     "poder": 81,
     "inteligencia": 73,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 82
    },
    "elemento": "raio",
    "habilidade": {
@@ -12918,7 +13298,8 @@
     "velocidade": 50,
     "poder": 67,
     "inteligencia": 60,
-    "resistencia": 55
+    "resistencia": 55,
+    "espirito": 54
    },
    "elemento": "agua",
    "habilidade": {
@@ -12950,7 +13331,8 @@
     "velocidade": 67,
     "poder": 65,
     "inteligencia": 69,
-    "resistencia": 87
+    "resistencia": 87,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -12982,7 +13364,8 @@
     "velocidade": 72,
     "poder": 68,
     "inteligencia": 94,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 78
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13014,7 +13397,8 @@
     "velocidade": 98,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 93
    },
    "elemento": "vento",
    "habilidade": {
@@ -13047,7 +13431,8 @@
     "velocidade": 77,
     "poder": 62,
     "inteligencia": 62,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 60
    },
    "elemento": "vento",
    "habilidade": {
@@ -13080,7 +13465,8 @@
     "velocidade": 86,
     "poder": 74,
     "inteligencia": 79,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 79
    },
    "elemento": "agua",
    "habilidade": {
@@ -13113,7 +13499,8 @@
     "velocidade": 90,
     "poder": 66,
     "inteligencia": 72,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 66
    },
    "elemento": "vento",
    "habilidade": {
@@ -13146,7 +13533,8 @@
     "velocidade": 72,
     "poder": 73,
     "inteligencia": 77,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 75
    },
    "elemento": "terra",
    "habilidade": {
@@ -13179,7 +13567,8 @@
     "velocidade": 65,
     "poder": 81,
     "inteligencia": 76,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 74
    },
    "elemento": "terra",
    "habilidade": {
@@ -13211,7 +13600,8 @@
     "velocidade": 76,
     "poder": 73,
     "inteligencia": 67,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 75
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13244,7 +13634,8 @@
     "velocidade": 90,
     "poder": 80,
     "inteligencia": 79,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 74
    },
    "elemento": "vento",
    "habilidade": {
@@ -13277,7 +13668,8 @@
     "velocidade": 61,
     "poder": 62,
     "inteligencia": 53,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 68
    },
    "elemento": "terra",
    "habilidade": {
@@ -13310,7 +13702,8 @@
     "velocidade": 27,
     "poder": 31,
     "inteligencia": 81,
-    "resistencia": 23
+    "resistencia": 23,
+    "espirito": 33
    },
    "elemento": "terra",
    "habilidade": {
@@ -13342,7 +13735,8 @@
     "velocidade": 36,
     "poder": 50,
     "inteligencia": 36,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 46
    },
    "elemento": "terra",
    "habilidade": {
@@ -13374,7 +13768,8 @@
     "velocidade": 74,
     "poder": 67,
     "inteligencia": 64,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 71
    },
    "elemento": "terra",
    "habilidade": {
@@ -13407,7 +13802,8 @@
     "velocidade": 38,
     "poder": 28,
     "inteligencia": 79,
-    "resistencia": 26
+    "resistencia": 26,
+    "espirito": 41
    },
    "elemento": "raio",
    "habilidade": {
@@ -13440,7 +13836,8 @@
     "velocidade": 18,
     "poder": 25,
     "inteligencia": 74,
-    "resistencia": 18
+    "resistencia": 18,
+    "espirito": 33
    },
    "elemento": "vento",
    "habilidade": {
@@ -13472,7 +13869,8 @@
     "velocidade": 73,
     "poder": 57,
     "inteligencia": 50,
-    "resistencia": 46
+    "resistencia": 46,
+    "espirito": 52
    },
    "elemento": "vento",
    "habilidade": {
@@ -13505,7 +13903,8 @@
     "velocidade": 90,
     "poder": 71,
     "inteligencia": 71,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 71
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13538,7 +13937,8 @@
     "velocidade": 59,
     "poder": 62,
     "inteligencia": 57,
-    "resistencia": 75
+    "resistencia": 75,
+    "espirito": 64
    },
    "elemento": "raio",
    "habilidade": {
@@ -13571,7 +13971,8 @@
     "velocidade": 91,
     "poder": 94,
     "inteligencia": 92,
-    "resistencia": 85
+    "resistencia": 85,
+    "espirito": 95
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13604,7 +14005,8 @@
     "velocidade": 53,
     "poder": 59,
     "inteligencia": 52,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 61
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13636,7 +14038,8 @@
     "velocidade": 39,
     "poder": 42,
     "inteligencia": 39,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 44
    },
    "elemento": "terra",
    "habilidade": {
@@ -13668,7 +14071,8 @@
     "velocidade": 76,
     "poder": 66,
     "inteligencia": 91,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 72
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13700,7 +14104,8 @@
     "velocidade": 74,
     "poder": 60,
     "inteligencia": 69,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 59
    },
    "elemento": "vento",
    "habilidade": {
@@ -13733,7 +14138,8 @@
     "velocidade": 71,
     "poder": 70,
     "inteligencia": 95,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 69
    },
    "elemento": "agua",
    "habilidade": {
@@ -13765,7 +14171,8 @@
     "velocidade": 70,
     "poder": 73,
     "inteligencia": 74,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 78
    },
    "elemento": "terra",
    "habilidade": {
@@ -13798,7 +14205,8 @@
     "velocidade": 93,
     "poder": 84,
     "inteligencia": 82,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 96
    },
    "elemento": "vento",
    "habilidade": {
@@ -13830,7 +14238,8 @@
     "velocidade": 50,
     "poder": 56,
     "inteligencia": 88,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 61
    },
    "elemento": "agua",
    "habilidade": {
@@ -13862,7 +14271,8 @@
     "velocidade": 84,
     "poder": 89,
     "inteligencia": 77,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 90
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13895,7 +14305,8 @@
     "velocidade": 75,
     "poder": 74,
     "inteligencia": 96,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 83
    },
    "elemento": "vento",
    "habilidade": {
@@ -13928,7 +14339,8 @@
     "velocidade": 65,
     "poder": 54,
     "inteligencia": 49,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 48
    },
    "elemento": "agua",
    "habilidade": {
@@ -13961,7 +14373,8 @@
     "velocidade": 65,
     "poder": 80,
     "inteligencia": 66,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 77
    },
    "elemento": "fogo",
    "habilidade": {
@@ -13994,7 +14407,8 @@
     "velocidade": 55,
     "poder": 64,
     "inteligencia": 55,
-    "resistencia": 51
+    "resistencia": 51,
+    "espirito": 56
    },
    "elemento": "terra",
    "habilidade": {
@@ -14027,7 +14441,8 @@
     "velocidade": 23,
     "poder": 21,
     "inteligencia": 76,
-    "resistencia": 21
+    "resistencia": 21,
+    "espirito": 28
    },
    "elemento": "vento",
    "habilidade": {
@@ -14059,7 +14474,8 @@
     "velocidade": 81,
     "poder": 74,
     "inteligencia": 65,
-    "resistencia": 89
+    "resistencia": 89,
+    "espirito": 78
    },
    "elemento": "vento",
    "habilidade": {
@@ -14092,7 +14508,8 @@
     "velocidade": 32,
     "poder": 37,
     "inteligencia": 32,
-    "resistencia": 35
+    "resistencia": 35,
+    "espirito": 36
    },
    "elemento": "agua",
    "habilidade": {
@@ -14124,7 +14541,8 @@
     "velocidade": 78,
     "poder": 71,
     "inteligencia": 59,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -14157,7 +14575,8 @@
     "velocidade": 68,
     "poder": 60,
     "inteligencia": 49,
-    "resistencia": 75
+    "resistencia": 75,
+    "espirito": 67
    },
    "elemento": "fogo",
    "habilidade": {
@@ -14190,7 +14609,8 @@
     "velocidade": 82,
     "poder": 63,
     "inteligencia": 68,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 68
    },
    "elemento": "fogo",
    "habilidade": {
@@ -14223,7 +14643,8 @@
     "velocidade": 49,
     "poder": 51,
     "inteligencia": 87,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 58
    },
    "elemento": "vento",
    "habilidade": {
@@ -14255,7 +14676,8 @@
     "velocidade": 77,
     "poder": 71,
     "inteligencia": 95,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 68
    },
    "elemento": "agua",
    "habilidade": {
@@ -14288,7 +14710,8 @@
     "velocidade": 37,
     "poder": 28,
     "inteligencia": 79,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 32
    },
    "elemento": "terra",
    "habilidade": {
@@ -14320,7 +14743,8 @@
     "velocidade": 21,
     "poder": 17,
     "inteligencia": 78,
-    "resistencia": 18
+    "resistencia": 18,
+    "espirito": 21
    },
    "elemento": "terra",
    "habilidade": {
@@ -14352,7 +14776,8 @@
     "velocidade": 67,
     "poder": 72,
     "inteligencia": 62,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 71
    },
    "elemento": "agua",
    "habilidade": {
@@ -14385,7 +14810,8 @@
     "velocidade": 67,
     "poder": 64,
     "inteligencia": 48,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 62
    },
    "elemento": "agua",
    "habilidade": {
@@ -14418,7 +14844,8 @@
     "velocidade": 49,
     "poder": 68,
     "inteligencia": 53,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 58
    },
    "elemento": "vento",
    "habilidade": {
@@ -14451,7 +14878,8 @@
     "velocidade": 67,
     "poder": 75,
     "inteligencia": 70,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 66
    },
    "elemento": "vento",
    "habilidade": {
@@ -14483,7 +14911,8 @@
     "velocidade": 98,
     "poder": 94,
     "inteligencia": 78,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -14516,7 +14945,8 @@
     "velocidade": 73,
     "poder": 96,
     "inteligencia": 81,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 87
    },
    "elemento": "fogo",
    "habilidade": {
@@ -14549,7 +14979,8 @@
     "velocidade": 72,
     "poder": 70,
     "inteligencia": 92,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 78
    },
    "elemento": "terra",
    "habilidade": {
@@ -14581,7 +15012,8 @@
     "velocidade": 30,
     "poder": 27,
     "inteligencia": 81,
-    "resistencia": 26
+    "resistencia": 26,
+    "espirito": 40
    },
    "elemento": "vento",
    "habilidade": {
@@ -14613,7 +15045,8 @@
     "velocidade": 51,
     "poder": 68,
     "inteligencia": 53,
-    "resistencia": 45
+    "resistencia": 45,
+    "espirito": 63
    },
    "elemento": "agua",
    "habilidade": {
@@ -14646,7 +15079,8 @@
     "velocidade": 68,
     "poder": 70,
     "inteligencia": 61,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 68
    },
    "elemento": "fogo",
    "habilidade": {
@@ -14679,7 +15113,8 @@
     "velocidade": 36,
     "poder": 46,
     "inteligencia": 38,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 48
    },
    "elemento": "terra",
    "habilidade": {
@@ -14711,7 +15146,8 @@
     "velocidade": 66,
     "poder": 84,
     "inteligencia": 68,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 78
    },
    "elemento": "agua",
    "habilidade": {
@@ -14744,7 +15180,8 @@
     "velocidade": 61,
     "poder": 64,
     "inteligencia": 53,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 58
    },
    "elemento": "raio",
    "habilidade": {
@@ -14777,7 +15214,8 @@
     "velocidade": 81,
     "poder": 98,
     "inteligencia": 87,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 90
    },
    "elemento": "terra",
    "habilidade": {
@@ -14810,7 +15248,8 @@
     "velocidade": 76,
     "poder": 82,
     "inteligencia": 70,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 84
    },
    "elemento": "terra",
    "habilidade": {
@@ -14842,7 +15281,8 @@
     "velocidade": 86,
     "poder": 83,
     "inteligencia": 69,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 77
    },
    "elemento": "fogo",
    "habilidade": {
@@ -14875,7 +15315,8 @@
     "velocidade": 80,
     "poder": 77,
     "inteligencia": 92,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 82
    },
    "elemento": "fogo",
    "habilidade": {
@@ -14907,7 +15348,8 @@
     "velocidade": 75,
     "poder": 73,
     "inteligencia": 71,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 84
    },
    "elemento": "agua",
    "habilidade": {
@@ -14940,7 +15382,8 @@
     "velocidade": 68,
     "poder": 69,
     "inteligencia": 65,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 79
    },
    "elemento": "vento",
    "habilidade": {
@@ -14973,7 +15416,8 @@
     "velocidade": 58,
     "poder": 59,
     "inteligencia": 85,
-    "resistencia": 59
+    "resistencia": 59,
+    "espirito": 72
    },
    "elemento": "terra",
    "habilidade": {
@@ -15006,7 +15450,8 @@
     "velocidade": 66,
     "poder": 82,
     "inteligencia": 76,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 78
    },
    "elemento": "terra",
    "habilidade": {
@@ -15039,7 +15484,8 @@
     "velocidade": 82,
     "poder": 98,
     "inteligencia": 83,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 94
    },
    "elemento": "agua",
    "habilidade": {
@@ -15071,7 +15517,8 @@
     "velocidade": 67,
     "poder": 82,
     "inteligencia": 68,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 75
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15104,7 +15551,8 @@
     "velocidade": 70,
     "poder": 72,
     "inteligencia": 59,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -15137,7 +15585,8 @@
     "velocidade": 45,
     "poder": 64,
     "inteligencia": 47,
-    "resistencia": 38
+    "resistencia": 38,
+    "espirito": 51
    },
    "elemento": "vento",
    "habilidade": {
@@ -15169,7 +15618,8 @@
     "velocidade": 82,
     "poder": 67,
     "inteligencia": 65,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 62
    },
    "elemento": "vento",
    "habilidade": {
@@ -15202,7 +15652,8 @@
     "velocidade": 96,
     "poder": 99,
     "inteligencia": 97,
-    "resistencia": 94
+    "resistencia": 94,
+    "espirito": 97
    },
    "elemento": "raio",
    "habilidade": {
@@ -15235,7 +15686,8 @@
     "velocidade": 94,
     "poder": 97,
     "inteligencia": 87,
-    "resistencia": 97
+    "resistencia": 97,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15268,7 +15720,8 @@
     "velocidade": 88,
     "poder": 81,
     "inteligencia": 94,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 84
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15300,7 +15753,8 @@
     "velocidade": 95,
     "poder": 99,
     "inteligencia": 95,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15333,7 +15787,8 @@
     "velocidade": 82,
     "poder": 64,
     "inteligencia": 64,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 55
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15366,7 +15821,8 @@
     "velocidade": 37,
     "poder": 40,
     "inteligencia": 82,
-    "resistencia": 39
+    "resistencia": 39,
+    "espirito": 42
    },
    "elemento": "vento",
    "habilidade": {
@@ -15398,7 +15854,8 @@
     "velocidade": 77,
     "poder": 72,
     "inteligencia": 74,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 86
    },
    "elemento": "terra",
    "habilidade": {
@@ -15430,7 +15887,8 @@
     "velocidade": 86,
     "poder": 70,
     "inteligencia": 70,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 72
    },
    "elemento": "vento",
    "habilidade": {
@@ -15463,7 +15921,8 @@
     "velocidade": 39,
     "poder": 39,
     "inteligencia": 26,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 44
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15496,7 +15955,8 @@
     "velocidade": 38,
     "poder": 38,
     "inteligencia": 34,
-    "resistencia": 44
+    "resistencia": 44,
+    "espirito": 38
    },
    "elemento": "agua",
    "habilidade": {
@@ -15529,7 +15989,8 @@
     "velocidade": 39,
     "poder": 25,
     "inteligencia": 32,
-    "resistencia": 21
+    "resistencia": 21,
+    "espirito": 24
    },
    "elemento": "vento",
    "habilidade": {
@@ -15562,7 +16023,8 @@
     "velocidade": 62,
     "poder": 47,
     "inteligencia": 48,
-    "resistencia": 42
+    "resistencia": 42,
+    "espirito": 43
    },
    "elemento": "raio",
    "habilidade": {
@@ -15595,7 +16057,8 @@
     "velocidade": 52,
     "poder": 49,
     "inteligencia": 45,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 65
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15628,7 +16091,8 @@
     "velocidade": 65,
     "poder": 53,
     "inteligencia": 54,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 58
    },
    "elemento": "agua",
    "habilidade": {
@@ -15661,7 +16125,8 @@
     "velocidade": 82,
     "poder": 77,
     "inteligencia": 74,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 86
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15694,7 +16159,8 @@
     "velocidade": 78,
     "poder": 96,
     "inteligencia": 84,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 81
    },
    "elemento": "agua",
    "habilidade": {
@@ -15727,7 +16193,8 @@
     "velocidade": 91,
     "poder": 89,
     "inteligencia": 87,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 99
    },
    "elemento": "raio",
    "habilidade": {
@@ -15760,7 +16227,8 @@
     "velocidade": 35,
     "poder": 36,
     "inteligencia": 31,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 30
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15792,7 +16260,8 @@
     "velocidade": 69,
     "poder": 80,
     "inteligencia": 61,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 70
    },
    "elemento": "vento",
    "habilidade": {
@@ -15825,7 +16294,8 @@
     "velocidade": 76,
     "poder": 64,
     "inteligencia": 68,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 67
    },
    "elemento": "raio",
    "habilidade": {
@@ -15858,7 +16328,8 @@
     "velocidade": 79,
     "poder": 58,
     "inteligencia": 64,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 62
    },
    "elemento": "vento",
    "habilidade": {
@@ -15891,7 +16362,8 @@
     "velocidade": 55,
     "poder": 67,
     "inteligencia": 59,
-    "resistencia": 46
+    "resistencia": 46,
+    "espirito": 53
    },
    "elemento": "fogo",
    "habilidade": {
@@ -15924,7 +16396,8 @@
     "velocidade": 43,
     "poder": 44,
     "inteligencia": 39,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 54
    },
    "elemento": "terra",
    "habilidade": {
@@ -15957,7 +16430,8 @@
     "velocidade": 54,
     "poder": 51,
     "inteligencia": 86,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 61
    },
    "elemento": "agua",
    "habilidade": {
@@ -15989,7 +16463,8 @@
     "velocidade": 61,
     "poder": 53,
     "inteligencia": 86,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 63
    },
    "elemento": "agua",
    "habilidade": {
@@ -16021,7 +16496,8 @@
     "velocidade": 70,
     "poder": 47,
     "inteligencia": 57,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 57
    },
    "elemento": "vento",
    "habilidade": {
@@ -16054,7 +16530,8 @@
     "velocidade": 56,
     "poder": 57,
     "inteligencia": 49,
-    "resistencia": 66
+    "resistencia": 66,
+    "espirito": 59
    },
    "elemento": "fogo",
    "habilidade": {
@@ -16087,7 +16564,8 @@
     "velocidade": 67,
     "poder": 50,
     "inteligencia": 51,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 48
    },
    "elemento": "vento",
    "habilidade": {
@@ -16120,7 +16598,8 @@
     "velocidade": 63,
     "poder": 58,
     "inteligencia": 65,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 58
    },
    "elemento": "agua",
    "habilidade": {
@@ -16153,7 +16632,8 @@
     "velocidade": 67,
     "poder": 68,
     "inteligencia": 87,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 73
    },
    "elemento": "agua",
    "habilidade": {
@@ -16186,7 +16666,8 @@
     "velocidade": 59,
     "poder": 67,
     "inteligencia": 48,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 74
    },
    "elemento": "fogo",
    "habilidade": {
@@ -16219,7 +16700,8 @@
     "velocidade": 68,
     "poder": 63,
     "inteligencia": 87,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 70
    },
    "elemento": "agua",
    "habilidade": {
@@ -16251,7 +16733,8 @@
     "velocidade": 99,
     "poder": 79,
     "inteligencia": 82,
-    "resistencia": 76
+    "resistencia": 76,
+    "espirito": 82
    },
    "elemento": "raio",
    "habilidade": {
@@ -16284,7 +16767,8 @@
     "velocidade": 52,
     "poder": 46,
     "inteligencia": 86,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 56
    },
    "elemento": "agua",
    "habilidade": {
@@ -16316,7 +16800,8 @@
     "velocidade": 61,
     "poder": 56,
     "inteligencia": 90,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 64
    },
    "elemento": "fogo",
    "habilidade": {
@@ -16349,7 +16834,8 @@
     "velocidade": 69,
     "poder": 60,
     "inteligencia": 55,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 73
    },
    "elemento": "terra",
    "habilidade": {
@@ -16382,7 +16868,8 @@
     "velocidade": 33,
     "poder": 35,
     "inteligencia": 83,
-    "resistencia": 33
+    "resistencia": 33,
+    "espirito": 47
    },
    "elemento": "vento",
    "habilidade": {
@@ -16414,7 +16901,8 @@
     "velocidade": 29,
     "poder": 26,
     "inteligencia": 75,
-    "resistencia": 17
+    "resistencia": 17,
+    "espirito": 23
    },
    "elemento": "terra",
    "habilidade": {
@@ -16446,7 +16934,8 @@
     "velocidade": 30,
     "poder": 25,
     "inteligencia": 82,
-    "resistencia": 26
+    "resistencia": 26,
+    "espirito": 29
    },
    "elemento": "agua",
    "habilidade": {
@@ -16478,7 +16967,8 @@
     "velocidade": 25,
     "poder": 25,
     "inteligencia": 24,
-    "resistencia": 25
+    "resistencia": 25,
+    "espirito": 30
    },
    "elemento": "vento",
    "habilidade": {
@@ -16510,7 +17000,8 @@
     "velocidade": 20,
     "poder": 26,
     "inteligencia": 78,
-    "resistencia": 15
+    "resistencia": 15,
+    "espirito": 33
    },
    "elemento": "raio",
    "habilidade": {
@@ -16542,7 +17033,8 @@
     "velocidade": 54,
     "poder": 49,
     "inteligencia": 43,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 66
    },
    "elemento": "terra",
    "habilidade": {
@@ -16575,7 +17067,8 @@
     "velocidade": 54,
     "poder": 61,
     "inteligencia": 40,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 64
    },
    "elemento": "fogo",
    "habilidade": {
@@ -16608,7 +17101,8 @@
     "velocidade": 64,
     "poder": 49,
     "inteligencia": 52,
-    "resistencia": 38
+    "resistencia": 38,
+    "espirito": 48
    },
    "elemento": "raio",
    "habilidade": {
@@ -16641,7 +17135,8 @@
     "velocidade": 38,
     "poder": 32,
     "inteligencia": 80,
-    "resistencia": 26
+    "resistencia": 26,
+    "espirito": 39
    },
    "elemento": "vento",
    "habilidade": {
@@ -16673,7 +17168,8 @@
     "velocidade": 65,
     "poder": 41,
     "inteligencia": 53,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 45
    },
    "elemento": "agua",
    "habilidade": {
@@ -16706,7 +17202,8 @@
     "velocidade": 78,
     "poder": 70,
     "inteligencia": 61,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 76
    },
    "elemento": "terra",
    "habilidade": {
@@ -16739,7 +17236,8 @@
     "velocidade": 72,
     "poder": 78,
     "inteligencia": 79,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 78
    },
    "elemento": "raio",
    "habilidade": {
@@ -16772,7 +17270,8 @@
     "velocidade": 71,
     "poder": 63,
     "inteligencia": 69,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 56
    },
    "elemento": "vento",
    "habilidade": {
@@ -16805,7 +17304,8 @@
     "velocidade": 77,
     "poder": 56,
     "inteligencia": 63,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 63
    },
    "elemento": "vento",
    "habilidade": {
@@ -16838,7 +17338,8 @@
     "velocidade": 51,
     "poder": 49,
     "inteligencia": 44,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 52
    },
    "elemento": "agua",
    "habilidade": {
@@ -16871,7 +17372,8 @@
     "velocidade": 61,
     "poder": 82,
     "inteligencia": 65,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 62
    },
    "elemento": "vento",
    "habilidade": {
@@ -16904,7 +17406,8 @@
     "velocidade": 51,
     "poder": 52,
     "inteligencia": 44,
-    "resistencia": 58
+    "resistencia": 58,
+    "espirito": 64
    },
    "elemento": "fogo",
    "habilidade": {
@@ -16937,7 +17440,8 @@
     "velocidade": 71,
     "poder": 48,
     "inteligencia": 51,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 53
    },
    "elemento": "terra",
    "habilidade": {
@@ -16970,7 +17474,8 @@
     "velocidade": 81,
     "poder": 79,
     "inteligencia": 94,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 78
    },
    "elemento": "raio",
    "habilidade": {
@@ -17003,7 +17508,8 @@
     "velocidade": 72,
     "poder": 87,
     "inteligencia": 76,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 80
    },
    "elemento": "agua",
    "habilidade": {
@@ -17036,7 +17542,8 @@
     "velocidade": 97,
     "poder": 82,
     "inteligencia": 74,
-    "resistencia": 76
+    "resistencia": 76,
+    "espirito": 75
    },
    "elemento": "vento",
    "habilidade": {
@@ -17069,7 +17576,8 @@
     "velocidade": 45,
     "poder": 58,
     "inteligencia": 48,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 53
    },
    "elemento": "terra",
    "habilidade": {
@@ -17102,7 +17610,8 @@
     "velocidade": 29,
     "poder": 30,
     "inteligencia": 32,
-    "resistencia": 31
+    "resistencia": 31,
+    "espirito": 36
    },
    "elemento": "agua",
    "habilidade": {
@@ -17135,7 +17644,8 @@
     "velocidade": 79,
     "poder": 73,
     "inteligencia": 62,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 76
    },
    "elemento": "raio",
    "habilidade": {
@@ -17168,7 +17678,8 @@
     "velocidade": 81,
     "poder": 88,
     "inteligencia": 83,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 84
    },
    "elemento": "fogo",
    "habilidade": {
@@ -17201,7 +17712,8 @@
     "velocidade": 79,
     "poder": 57,
     "inteligencia": 58,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 67
    },
    "elemento": "agua",
    "habilidade": {
@@ -17234,7 +17746,8 @@
     "velocidade": 91,
     "poder": 89,
     "inteligencia": 79,
-    "resistencia": 90
+    "resistencia": 90,
+    "espirito": 94
    },
    "elemento": "terra",
    "habilidade": {
@@ -17267,7 +17780,8 @@
     "velocidade": 79,
     "poder": 86,
     "inteligencia": 85,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 85
    },
    "elemento": "terra",
    "habilidade": {
@@ -17300,7 +17814,8 @@
     "velocidade": 74,
     "poder": 63,
     "inteligencia": 89,
-    "resistencia": 65
+    "resistencia": 65,
+    "espirito": 74
    },
    "elemento": "agua",
    "habilidade": {
@@ -17332,7 +17847,8 @@
     "velocidade": 75,
     "poder": 61,
     "inteligencia": 60,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 58
    },
    "elemento": "vento",
    "habilidade": {
@@ -17365,7 +17881,8 @@
     "velocidade": 84,
     "poder": 64,
     "inteligencia": 68,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 67
    },
    "elemento": "vento",
    "habilidade": {
@@ -17398,7 +17915,8 @@
     "velocidade": 59,
     "poder": 78,
     "inteligencia": 63,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 61
    },
    "elemento": "terra",
    "habilidade": {
@@ -17431,7 +17949,8 @@
     "velocidade": 57,
     "poder": 73,
     "inteligencia": 56,
-    "resistencia": 52
+    "resistencia": 52,
+    "espirito": 60
    },
    "elemento": "agua",
    "habilidade": {
@@ -17464,7 +17983,8 @@
     "velocidade": 71,
     "poder": 65,
     "inteligencia": 54,
-    "resistencia": 68
+    "resistencia": 68,
+    "espirito": 68
    },
    "elemento": "fogo",
    "habilidade": {
@@ -17497,7 +18017,8 @@
     "velocidade": 57,
     "poder": 64,
     "inteligencia": 62,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 56
    },
    "elemento": "vento",
    "habilidade": {
@@ -17530,7 +18051,8 @@
     "velocidade": 78,
     "poder": 75,
     "inteligencia": 69,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 75
    },
    "elemento": "raio",
    "habilidade": {
@@ -17563,7 +18085,8 @@
     "velocidade": 92,
     "poder": 93,
     "inteligencia": 86,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 99
    },
    "elemento": "terra",
    "habilidade": {
@@ -17596,7 +18119,8 @@
     "velocidade": 75,
     "poder": 80,
     "inteligencia": 67,
-    "resistencia": 84
+    "resistencia": 84,
+    "espirito": 79
    },
    "elemento": "fogo",
    "habilidade": {
@@ -17628,7 +18152,8 @@
     "velocidade": 35,
     "poder": 52,
     "inteligencia": 47,
-    "resistencia": 31
+    "resistencia": 31,
+    "espirito": 41
    },
    "elemento": "vento",
    "habilidade": {
@@ -17660,7 +18185,8 @@
     "velocidade": 58,
     "poder": 69,
     "inteligencia": 68,
-    "resistencia": 90
+    "resistencia": 90,
+    "espirito": 70
    },
    "elemento": "terra",
    "habilidade": {
@@ -17692,7 +18218,8 @@
     "velocidade": 67,
     "poder": 88,
     "inteligencia": 73,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 70
    },
    "elemento": "vento",
    "habilidade": {
@@ -17725,7 +18252,8 @@
     "velocidade": 61,
     "poder": 64,
     "inteligencia": 59,
-    "resistencia": 76
+    "resistencia": 76,
+    "espirito": 71
    },
    "elemento": "terra",
    "habilidade": {
@@ -17758,7 +18286,8 @@
     "velocidade": 58,
     "poder": 55,
     "inteligencia": 91,
-    "resistencia": 57
+    "resistencia": 57,
+    "espirito": 71
    },
    "elemento": "vento",
    "habilidade": {
@@ -17790,7 +18319,8 @@
     "velocidade": 88,
     "poder": 98,
     "inteligencia": 94,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 93
    },
    "elemento": "raio",
    "habilidade": {
@@ -17822,7 +18352,8 @@
     "velocidade": 93,
     "poder": 82,
     "inteligencia": 76,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 88
    },
    "elemento": "fogo",
    "habilidade": {
@@ -17855,7 +18386,8 @@
     "velocidade": 73,
     "poder": 90,
     "inteligencia": 80,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 83
    },
    "elemento": "agua",
    "habilidade": {
@@ -17888,7 +18420,8 @@
     "velocidade": 37,
     "poder": 29,
     "inteligencia": 33,
-    "resistencia": 30
+    "resistencia": 30,
+    "espirito": 39
    },
    "elemento": "vento",
    "habilidade": {
@@ -17920,7 +18453,8 @@
     "velocidade": 43,
     "poder": 38,
     "inteligencia": 84,
-    "resistencia": 32
+    "resistencia": 32,
+    "espirito": 47
    },
    "elemento": "agua",
    "habilidade": {
@@ -17952,7 +18486,8 @@
     "velocidade": 40,
     "poder": 38,
     "inteligencia": 80,
-    "resistencia": 31
+    "resistencia": 31,
+    "espirito": 44
    },
    "elemento": "terra",
    "habilidade": {
@@ -17984,7 +18519,8 @@
     "velocidade": 48,
     "poder": 46,
     "inteligencia": 85,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 46
    },
    "elemento": "terra",
    "habilidade": {
@@ -18016,7 +18552,8 @@
     "velocidade": 68,
     "poder": 61,
     "inteligencia": 48,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 64
    },
    "elemento": "terra",
    "habilidade": {
@@ -18049,7 +18586,8 @@
     "velocidade": 82,
     "poder": 79,
     "inteligencia": 73,
-    "resistencia": 90
+    "resistencia": 90,
+    "espirito": 82
    },
    "elemento": "fogo",
    "habilidade": {
@@ -18082,7 +18620,8 @@
     "velocidade": 70,
     "poder": 60,
     "inteligencia": 62,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 66
    },
    "elemento": "vento",
    "habilidade": {
@@ -18114,7 +18653,8 @@
     "velocidade": 64,
     "poder": 69,
     "inteligencia": 54,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 74
    },
    "elemento": "fogo",
    "habilidade": {
@@ -18147,7 +18687,8 @@
     "velocidade": 70,
     "poder": 58,
     "inteligencia": 67,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 61
    },
    "elemento": "raio",
    "habilidade": {
@@ -18180,7 +18721,8 @@
     "velocidade": 84,
     "poder": 67,
     "inteligencia": 66,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 68
    },
    "elemento": "vento",
    "habilidade": {
@@ -18213,7 +18755,8 @@
     "velocidade": 71,
     "poder": 56,
     "inteligencia": 57,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 55
    },
    "elemento": "terra",
    "habilidade": {
@@ -18246,7 +18789,8 @@
     "velocidade": 51,
     "poder": 56,
     "inteligencia": 90,
-    "resistencia": 45
+    "resistencia": 45,
+    "espirito": 64
    },
    "elemento": "agua",
    "habilidade": {
@@ -18278,7 +18822,8 @@
     "velocidade": 80,
     "poder": 90,
     "inteligencia": 79,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 83
    },
    "elemento": "terra",
    "habilidade": {
@@ -18311,7 +18856,8 @@
     "velocidade": 75,
     "poder": 86,
     "inteligencia": 67,
-    "resistencia": 67
+    "resistencia": 67,
+    "espirito": 70
    },
    "elemento": "vento",
    "habilidade": {
@@ -18344,7 +18890,8 @@
     "velocidade": 29,
     "poder": 31,
     "inteligencia": 82,
-    "resistencia": 29
+    "resistencia": 29,
+    "espirito": 29
    },
    "elemento": "agua",
    "habilidade": {
@@ -18376,7 +18923,8 @@
     "velocidade": 39,
     "poder": 41,
     "inteligencia": 30,
-    "resistencia": 45
+    "resistencia": 45,
+    "espirito": 41
    },
    "elemento": "fogo",
    "habilidade": {
@@ -18409,7 +18957,8 @@
     "velocidade": 30,
     "poder": 28,
     "inteligencia": 38,
-    "resistencia": 37
+    "resistencia": 37,
+    "espirito": 33
    },
    "elemento": "terra",
    "habilidade": {
@@ -18441,7 +18990,8 @@
     "velocidade": 28,
     "poder": 27,
     "inteligencia": 31,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 30
    },
    "elemento": "vento",
    "habilidade": {
@@ -18473,7 +19023,8 @@
     "velocidade": 30,
     "poder": 43,
     "inteligencia": 31,
-    "resistencia": 30
+    "resistencia": 30,
+    "espirito": 35
    },
    "elemento": "agua",
    "habilidade": {
@@ -18505,7 +19056,8 @@
     "velocidade": 50,
     "poder": 67,
     "inteligencia": 51,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 65
    },
    "elemento": "terra",
    "habilidade": {
@@ -18538,7 +19090,8 @@
     "velocidade": 63,
     "poder": 57,
     "inteligencia": 52,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 49
    },
    "elemento": "terra",
    "habilidade": {
@@ -18571,7 +19124,8 @@
     "velocidade": 62,
     "poder": 57,
     "inteligencia": 44,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 59
    },
    "elemento": "vento",
    "habilidade": {
@@ -18604,7 +19158,8 @@
     "velocidade": 27,
     "poder": 25,
     "inteligencia": 24,
-    "resistencia": 26
+    "resistencia": 26,
+    "espirito": 28
    },
    "elemento": "agua",
    "habilidade": {
@@ -18636,7 +19191,8 @@
     "velocidade": 78,
     "poder": 56,
     "inteligencia": 61,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 62
    },
    "elemento": "agua",
    "habilidade": {
@@ -18669,7 +19225,8 @@
     "velocidade": 76,
     "poder": 82,
     "inteligencia": 77,
-    "resistencia": 73
+    "resistencia": 73,
+    "espirito": 69
    },
    "elemento": "fogo",
    "habilidade": {
@@ -18702,7 +19259,8 @@
     "velocidade": 61,
     "poder": 69,
     "inteligencia": 51,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 63
    },
    "elemento": "fogo",
    "habilidade": {
@@ -18735,7 +19293,8 @@
     "velocidade": 41,
     "poder": 36,
     "inteligencia": 33,
-    "resistencia": 23
+    "resistencia": 23,
+    "espirito": 34
    },
    "elemento": "vento",
    "habilidade": {
@@ -18768,7 +19327,8 @@
     "velocidade": 34,
     "poder": 42,
     "inteligencia": 78,
-    "resistencia": 36
+    "resistencia": 36,
+    "espirito": 44
    },
    "elemento": "vento",
    "habilidade": {
@@ -18800,7 +19360,8 @@
     "velocidade": 46,
     "poder": 43,
     "inteligencia": 87,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 56
    },
    "elemento": "agua",
    "habilidade": {
@@ -18832,7 +19393,8 @@
     "velocidade": 88,
     "poder": 66,
     "inteligencia": 66,
-    "resistencia": 61
+    "resistencia": 61,
+    "espirito": 64
    },
    "elemento": "agua",
    "habilidade": {
@@ -18865,7 +19427,8 @@
     "velocidade": 68,
     "poder": 62,
     "inteligencia": 59,
-    "resistencia": 74
+    "resistencia": 74,
+    "espirito": 73
    },
    "elemento": "terra",
    "habilidade": {
@@ -18898,7 +19461,8 @@
     "velocidade": 91,
     "poder": 99,
     "inteligencia": 86,
-    "resistencia": 76
+    "resistencia": 76,
+    "espirito": 93
    },
    "elemento": "agua",
    "habilidade": {
@@ -18930,7 +19494,8 @@
     "velocidade": 61,
     "poder": 67,
     "inteligencia": 55,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 65
    },
    "elemento": "terra",
    "habilidade": {
@@ -18963,7 +19528,8 @@
     "velocidade": 50,
     "poder": 54,
     "inteligencia": 82,
-    "resistencia": 51
+    "resistencia": 51,
+    "espirito": 54
    },
    "elemento": "raio",
    "habilidade": {
@@ -18996,7 +19562,8 @@
     "velocidade": 45,
     "poder": 45,
     "inteligencia": 87,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 55
    },
    "elemento": "vento",
    "habilidade": {
@@ -19028,7 +19595,8 @@
     "velocidade": 57,
     "poder": 57,
     "inteligencia": 39,
-    "resistencia": 60
+    "resistencia": 60,
+    "espirito": 58
    },
    "elemento": "vento",
    "habilidade": {
@@ -19061,7 +19629,8 @@
     "velocidade": 51,
     "poder": 65,
     "inteligencia": 58,
-    "resistencia": 50
+    "resistencia": 50,
+    "espirito": 54
    },
    "elemento": "raio",
    "habilidade": {
@@ -19094,7 +19663,8 @@
     "velocidade": 65,
     "poder": 57,
     "inteligencia": 58,
-    "resistencia": 48
+    "resistencia": 48,
+    "espirito": 59
    },
    "elemento": "terra",
    "habilidade": {
@@ -19127,7 +19697,8 @@
     "velocidade": 68,
     "poder": 67,
     "inteligencia": 87,
-    "resistencia": 54
+    "resistencia": 54,
+    "espirito": 72
    },
    "elemento": "agua",
    "habilidade": {
@@ -19160,7 +19731,8 @@
     "velocidade": 88,
     "poder": 98,
     "inteligencia": 90,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 94
    },
    "elemento": "terra",
    "habilidade": {
@@ -19193,7 +19765,8 @@
     "velocidade": 57,
     "poder": 55,
     "inteligencia": 91,
-    "resistencia": 59
+    "resistencia": 59,
+    "espirito": 63
    },
    "elemento": "agua",
    "habilidade": {
@@ -19226,7 +19799,8 @@
     "velocidade": 84,
     "poder": 72,
     "inteligencia": 69,
-    "resistencia": 63
+    "resistencia": 63,
+    "espirito": 70
    },
    "elemento": "vento",
    "habilidade": {
@@ -19259,7 +19833,8 @@
     "velocidade": 48,
     "poder": 36,
     "inteligencia": 27,
-    "resistencia": 25
+    "resistencia": 25,
+    "espirito": 29
    },
    "elemento": "vento",
    "habilidade": {
@@ -19291,7 +19866,8 @@
     "velocidade": 45,
     "poder": 36,
     "inteligencia": 80,
-    "resistencia": 32
+    "resistencia": 32,
+    "espirito": 37
    },
    "elemento": "agua",
    "habilidade": {
@@ -19323,7 +19899,8 @@
     "velocidade": 76,
     "poder": 74,
     "inteligencia": 63,
-    "resistencia": 90
+    "resistencia": 90,
+    "espirito": 77
    },
    "elemento": "fogo",
    "habilidade": {
@@ -19356,7 +19933,8 @@
     "velocidade": 18,
     "poder": 19,
     "inteligencia": 75,
-    "resistencia": 25
+    "resistencia": 25,
+    "espirito": 27
    },
    "elemento": "terra",
    "habilidade": {
@@ -19388,7 +19966,8 @@
     "velocidade": 59,
     "poder": 67,
     "inteligencia": 57,
-    "resistencia": 80
+    "resistencia": 80,
+    "espirito": 69
    },
    "elemento": "fogo",
    "habilidade": {
@@ -19421,7 +20000,8 @@
     "velocidade": 44,
     "poder": 38,
     "inteligencia": 77,
-    "resistencia": 32
+    "resistencia": 32,
+    "espirito": 42
    },
    "elemento": "vento",
    "habilidade": {
@@ -19453,7 +20033,8 @@
     "velocidade": 82,
     "poder": 70,
     "inteligencia": 97,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 83
    },
    "elemento": "raio",
    "habilidade": {
@@ -19485,7 +20066,8 @@
     "velocidade": 71,
     "poder": 84,
     "inteligencia": 69,
-    "resistencia": 96
+    "resistencia": 96,
+    "espirito": 75
    },
    "elemento": "terra",
    "habilidade": {
@@ -19518,7 +20100,8 @@
     "velocidade": 85,
     "poder": 79,
     "inteligencia": 64,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 82
    },
    "elemento": "terra",
    "habilidade": {
@@ -19550,7 +20133,8 @@
     "velocidade": 31,
     "poder": 27,
     "inteligencia": 75,
-    "resistencia": 24
+    "resistencia": 24,
+    "espirito": 38
    },
    "elemento": "vento",
    "habilidade": {
@@ -19582,7 +20166,8 @@
     "velocidade": 61,
     "poder": 79,
     "inteligencia": 69,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 67
    },
    "elemento": "terra",
    "habilidade": {
@@ -19615,7 +20200,8 @@
     "velocidade": 60,
     "poder": 57,
     "inteligencia": 42,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 62
    },
    "elemento": "fogo",
    "habilidade": {
@@ -19648,7 +20234,8 @@
     "velocidade": 28,
     "poder": 35,
     "inteligencia": 25,
-    "resistencia": 19
+    "resistencia": 19,
+    "espirito": 26
    },
    "elemento": "raio",
    "habilidade": {
@@ -19680,7 +20267,8 @@
     "velocidade": 69,
     "poder": 58,
     "inteligencia": 91,
-    "resistencia": 56
+    "resistencia": 56,
+    "espirito": 62
    },
    "elemento": "vento",
    "habilidade": {
@@ -19713,7 +20301,8 @@
     "velocidade": 91,
     "poder": 99,
     "inteligencia": 87,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 92
    },
    "elemento": "agua",
    "habilidade": {
@@ -19746,7 +20335,8 @@
     "velocidade": 41,
     "poder": 49,
     "inteligencia": 40,
-    "resistencia": 40
+    "resistencia": 40,
+    "espirito": 42
    },
    "elemento": "vento",
    "habilidade": {
@@ -19778,7 +20368,8 @@
     "velocidade": 26,
     "poder": 34,
     "inteligencia": 80,
-    "resistencia": 22
+    "resistencia": 22,
+    "espirito": 33
    },
    "elemento": "agua",
    "habilidade": {
@@ -19810,7 +20401,8 @@
     "velocidade": 38,
     "poder": 39,
     "inteligencia": 33,
-    "resistencia": 28
+    "resistencia": 28,
+    "espirito": 36
    },
    "elemento": "vento",
    "habilidade": {
@@ -19843,7 +20435,8 @@
     "velocidade": 32,
     "poder": 33,
     "inteligencia": 78,
-    "resistencia": 27
+    "resistencia": 27,
+    "espirito": 33
    },
    "elemento": "fogo",
    "habilidade": {
@@ -19875,7 +20468,8 @@
     "velocidade": 33,
     "poder": 24,
     "inteligencia": 77,
-    "resistencia": 23
+    "resistencia": 23,
+    "espirito": 30
    },
    "elemento": "agua",
    "habilidade": {
@@ -19907,7 +20501,8 @@
     "velocidade": 86,
     "poder": 75,
     "inteligencia": 63,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 83
    },
    "elemento": "vento",
    "habilidade": {
@@ -19940,7 +20535,8 @@
     "velocidade": 94,
     "poder": 82,
     "inteligencia": 82,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 89
    },
    "elemento": "raio",
    "habilidade": {
@@ -19973,7 +20569,8 @@
     "velocidade": 89,
     "poder": 89,
     "inteligencia": 79,
-    "resistencia": 95
+    "resistencia": 95,
+    "espirito": 93
    },
    "elemento": "terra",
    "habilidade": {
@@ -20006,7 +20603,8 @@
     "velocidade": 92,
     "poder": 99,
     "inteligencia": 93,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 93
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20039,7 +20637,8 @@
     "velocidade": 97,
     "poder": 90,
     "inteligencia": 87,
-    "resistencia": 94
+    "resistencia": 94,
+    "espirito": 96
    },
    "elemento": "agua",
    "habilidade": {
@@ -20072,7 +20671,8 @@
     "velocidade": 99,
     "poder": 98,
     "inteligencia": 90,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 90
    },
    "elemento": "vento",
    "habilidade": {
@@ -20104,7 +20704,8 @@
     "velocidade": 64,
     "poder": 53,
     "inteligencia": 56,
-    "resistencia": 46
+    "resistencia": 46,
+    "espirito": 50
    },
    "elemento": "vento",
    "habilidade": {
@@ -20137,7 +20738,8 @@
     "velocidade": 82,
     "poder": 82,
     "inteligencia": 74,
-    "resistencia": 97
+    "resistencia": 97,
+    "espirito": 88
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20170,7 +20772,8 @@
     "velocidade": 89,
     "poder": 96,
     "inteligencia": 83,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 95
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20203,7 +20806,8 @@
     "velocidade": 99,
     "poder": 89,
     "inteligencia": 80,
-    "resistencia": 95
+    "resistencia": 95,
+    "espirito": 93
    },
    "elemento": "agua",
    "habilidade": {
@@ -20236,7 +20840,8 @@
     "velocidade": 99,
     "poder": 90,
     "inteligencia": 84,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 97
    },
    "elemento": "terra",
    "habilidade": {
@@ -20269,7 +20874,8 @@
     "velocidade": 79,
     "poder": 74,
     "inteligencia": 63,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 85
    },
    "elemento": "raio",
    "habilidade": {
@@ -20302,7 +20908,8 @@
     "velocidade": 93,
     "poder": 93,
     "inteligencia": 91,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 91
    },
    "elemento": "vento",
    "habilidade": {
@@ -20335,7 +20942,8 @@
     "velocidade": 95,
     "poder": 99,
     "inteligencia": 95,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 97
    },
    "elemento": "terra",
    "habilidade": {
@@ -20368,7 +20976,8 @@
     "velocidade": 93,
     "poder": 81,
     "inteligencia": 75,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 76
    },
    "elemento": "raio",
    "habilidade": {
@@ -20401,7 +21010,8 @@
     "velocidade": 99,
     "poder": 99,
     "inteligencia": 94,
-    "resistencia": 90
+    "resistencia": 90,
+    "espirito": 99
    },
    "elemento": "agua",
    "habilidade": {
@@ -20434,7 +21044,8 @@
     "velocidade": 92,
     "poder": 99,
     "inteligencia": 91,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 87
    },
    "elemento": "terra",
    "habilidade": {
@@ -20467,7 +21078,8 @@
     "velocidade": 71,
     "poder": 75,
     "inteligencia": 58,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 80
    },
    "elemento": "vento",
    "habilidade": {
@@ -20500,7 +21112,8 @@
     "velocidade": 83,
     "poder": 86,
     "inteligencia": 83,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 77
    },
    "elemento": "vento",
    "habilidade": {
@@ -20533,7 +21146,8 @@
     "velocidade": 83,
     "poder": 94,
     "inteligencia": 82,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 86
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20566,7 +21180,8 @@
     "velocidade": 94,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 95
+    "resistencia": 95,
+    "espirito": 99
    },
    "elemento": "vento",
    "habilidade": {
@@ -20599,7 +21214,8 @@
     "velocidade": 91,
     "poder": 90,
     "inteligencia": 85,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20632,7 +21248,8 @@
     "velocidade": 83,
     "poder": 67,
     "inteligencia": 70,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 68
    },
    "elemento": "raio",
    "habilidade": {
@@ -20665,7 +21282,8 @@
     "velocidade": 82,
     "poder": 85,
     "inteligencia": 77,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 79
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20698,7 +21316,8 @@
     "velocidade": 82,
     "poder": 96,
     "inteligencia": 87,
-    "resistencia": 87
+    "resistencia": 87,
+    "espirito": 96
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20730,7 +21349,8 @@
     "velocidade": 91,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 87
+    "resistencia": 87,
+    "espirito": 93
    },
    "elemento": "raio",
    "habilidade": {
@@ -20763,7 +21383,8 @@
     "velocidade": 81,
     "poder": 77,
     "inteligencia": 90,
-    "resistencia": 75
+    "resistencia": 75,
+    "espirito": 78
    },
    "elemento": "raio",
    "habilidade": {
@@ -20795,7 +21416,8 @@
     "velocidade": 88,
     "poder": 95,
     "inteligencia": 82,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 88
    },
    "elemento": "raio",
    "habilidade": {
@@ -20828,7 +21450,8 @@
     "velocidade": 54,
     "poder": 40,
     "inteligencia": 44,
-    "resistencia": 30
+    "resistencia": 30,
+    "espirito": 32
    },
    "elemento": "raio",
    "habilidade": {
@@ -20861,7 +21484,8 @@
     "velocidade": 89,
     "poder": 99,
     "inteligencia": 91,
-    "resistencia": 77
+    "resistencia": 77,
+    "espirito": 90
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20893,7 +21517,8 @@
     "velocidade": 99,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 98
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20926,7 +21551,8 @@
     "velocidade": 90,
     "poder": 70,
     "inteligencia": 69,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 65
    },
    "elemento": "fogo",
    "habilidade": {
@@ -20959,7 +21585,8 @@
     "velocidade": 86,
     "poder": 66,
     "inteligencia": 75,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 72
    },
    "elemento": "terra",
    "habilidade": {
@@ -20992,7 +21619,8 @@
     "velocidade": 80,
     "poder": 83,
     "inteligencia": 69,
-    "resistencia": 86
+    "resistencia": 86,
+    "espirito": 89
    },
    "elemento": "terra",
    "habilidade": {
@@ -21025,7 +21653,8 @@
     "velocidade": 90,
     "poder": 84,
     "inteligencia": 78,
-    "resistencia": 96
+    "resistencia": 96,
+    "espirito": 91
    },
    "elemento": "terra",
    "habilidade": {
@@ -21058,7 +21687,8 @@
     "velocidade": 92,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 87
+    "resistencia": 87,
+    "espirito": 97
    },
    "elemento": "vento",
    "habilidade": {
@@ -21091,7 +21721,8 @@
     "velocidade": 87,
     "poder": 81,
     "inteligencia": 76,
-    "resistencia": 91
+    "resistencia": 91,
+    "espirito": 85
    },
    "elemento": "fogo",
    "habilidade": {
@@ -21124,7 +21755,8 @@
     "velocidade": 91,
     "poder": 81,
     "inteligencia": 79,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 74
    },
    "elemento": "fogo",
    "habilidade": {
@@ -21157,7 +21789,8 @@
     "velocidade": 97,
     "poder": 75,
     "inteligencia": 77,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 73
    },
    "elemento": "raio",
    "habilidade": {
@@ -21190,7 +21823,8 @@
     "velocidade": 93,
     "poder": 85,
     "inteligencia": 73,
-    "resistencia": 92
+    "resistencia": 92,
+    "espirito": 87
    },
    "elemento": "agua",
    "habilidade": {
@@ -21223,7 +21857,8 @@
     "velocidade": 84,
     "poder": 99,
     "inteligencia": 87,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 94
    },
    "elemento": "agua",
    "habilidade": {
@@ -21256,7 +21891,8 @@
     "velocidade": 99,
     "poder": 99,
     "inteligencia": 91,
-    "resistencia": 91
+    "resistencia": 91,
+    "espirito": 99
    },
    "elemento": "raio",
    "habilidade": {
@@ -21289,7 +21925,8 @@
     "velocidade": 92,
     "poder": 88,
     "inteligencia": 90,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 99
    },
    "elemento": "raio",
    "habilidade": {
@@ -21322,7 +21959,8 @@
     "velocidade": 91,
     "poder": 99,
     "inteligencia": 90,
-    "resistencia": 87
+    "resistencia": 87,
+    "espirito": 87
    },
    "elemento": "raio",
    "habilidade": {
@@ -21355,7 +21993,8 @@
     "velocidade": 93,
     "poder": 99,
     "inteligencia": 94,
-    "resistencia": 94
+    "resistencia": 94,
+    "espirito": 92
    },
    "elemento": "raio",
    "habilidade": {
@@ -21388,7 +22027,8 @@
     "velocidade": 95,
     "poder": 99,
     "inteligencia": 90,
-    "resistencia": 96
+    "resistencia": 96,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -21421,7 +22061,8 @@
     "velocidade": 88,
     "poder": 66,
     "inteligencia": 77,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 74
    },
    "elemento": "raio",
    "habilidade": {
@@ -21454,7 +22095,8 @@
     "velocidade": 92,
     "poder": 82,
     "inteligencia": 78,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 92
    },
    "elemento": "raio",
    "habilidade": {
@@ -21487,7 +22129,8 @@
     "velocidade": 84,
     "poder": 88,
     "inteligencia": 77,
-    "resistencia": 72
+    "resistencia": 72,
+    "espirito": 88
    },
    "elemento": "vento",
    "habilidade": {
@@ -21519,7 +22162,8 @@
     "velocidade": 52,
     "poder": 39,
     "inteligencia": 84,
-    "resistencia": 47
+    "resistencia": 47,
+    "espirito": 45
    },
    "elemento": "terra",
    "habilidade": {
@@ -21551,7 +22195,8 @@
     "velocidade": 93,
     "poder": 98,
     "inteligencia": 88,
-    "resistencia": 97
+    "resistencia": 97,
+    "espirito": 99
    },
    "elemento": "terra",
    "habilidade": {
@@ -21584,7 +22229,8 @@
     "velocidade": 75,
     "poder": 82,
     "inteligencia": 76,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 79
    },
    "elemento": "terra",
    "habilidade": {
@@ -21617,7 +22263,8 @@
     "velocidade": 65,
     "poder": 71,
     "inteligencia": 94,
-    "resistencia": 70
+    "resistencia": 70,
+    "espirito": 70
    },
    "elemento": "terra",
    "habilidade": {
@@ -21649,7 +22296,8 @@
     "velocidade": 92,
     "poder": 92,
     "inteligencia": 93,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 93
    },
    "elemento": "terra",
    "habilidade": {
@@ -21682,7 +22330,8 @@
     "velocidade": 81,
     "poder": 85,
     "inteligencia": 83,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 84
    },
    "elemento": "fogo",
    "habilidade": {
@@ -21715,7 +22364,8 @@
     "velocidade": 93,
     "poder": 70,
     "inteligencia": 76,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 78
    },
    "elemento": "vento",
    "habilidade": {
@@ -21748,7 +22398,8 @@
     "velocidade": 99,
     "poder": 97,
     "inteligencia": 93,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 95
    },
    "elemento": "vento",
    "habilidade": {
@@ -21781,7 +22432,8 @@
     "velocidade": 67,
     "poder": 70,
     "inteligencia": 61,
-    "resistencia": 83
+    "resistencia": 83,
+    "espirito": 77
    },
    "elemento": "fogo",
    "habilidade": {
@@ -21814,7 +22466,8 @@
     "velocidade": 79,
     "poder": 73,
     "inteligencia": 69,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 81
    },
    "elemento": "fogo",
    "habilidade": {
@@ -21847,7 +22500,8 @@
     "velocidade": 67,
     "poder": 72,
     "inteligencia": 71,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 74
    },
    "elemento": "fogo",
    "habilidade": {
@@ -21880,7 +22534,8 @@
     "velocidade": 75,
     "poder": 61,
     "inteligencia": 61,
-    "resistencia": 53
+    "resistencia": 53,
+    "espirito": 63
    },
    "elemento": "raio",
    "habilidade": {
@@ -21913,7 +22568,8 @@
     "velocidade": 82,
     "poder": 81,
     "inteligencia": 95,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 76
    },
    "elemento": "terra",
    "habilidade": {
@@ -21946,7 +22602,8 @@
     "velocidade": 60,
     "poder": 57,
     "inteligencia": 90,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 64
    },
    "elemento": "agua",
    "habilidade": {
@@ -21978,7 +22635,8 @@
     "velocidade": 83,
     "poder": 92,
     "inteligencia": 76,
-    "resistencia": 94
+    "resistencia": 94,
+    "espirito": 87
    },
    "elemento": "terra",
    "habilidade": {
@@ -22011,7 +22669,8 @@
     "velocidade": 88,
     "poder": 76,
     "inteligencia": 76,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 74
    },
    "elemento": "raio",
    "habilidade": {
@@ -22044,7 +22703,8 @@
     "velocidade": 89,
     "poder": 68,
     "inteligencia": 76,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 72
    },
    "elemento": "raio",
    "habilidade": {
@@ -22077,7 +22737,8 @@
     "velocidade": 94,
     "poder": 78,
     "inteligencia": 85,
-    "resistencia": 76
+    "resistencia": 76,
+    "espirito": 80
    },
    "elemento": "fogo",
    "habilidade": {
@@ -22110,7 +22771,8 @@
     "velocidade": 99,
     "poder": 96,
     "inteligencia": 99,
-    "resistencia": 94
+    "resistencia": 94,
+    "espirito": 87
    },
    "elemento": "raio",
    "habilidade": {
@@ -22143,7 +22805,8 @@
     "velocidade": 74,
     "poder": 85,
     "inteligencia": 80,
-    "resistencia": 97
+    "resistencia": 97,
+    "espirito": 88
    },
    "elemento": "agua",
    "habilidade": {
@@ -22176,7 +22839,8 @@
     "velocidade": 90,
     "poder": 99,
     "inteligencia": 91,
-    "resistencia": 82
+    "resistencia": 82,
+    "espirito": 89
    },
    "elemento": "agua",
    "habilidade": {
@@ -22209,7 +22873,8 @@
     "velocidade": 83,
     "poder": 99,
     "inteligencia": 90,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 86
    },
    "elemento": "vento",
    "habilidade": {
@@ -22242,7 +22907,8 @@
     "velocidade": 98,
     "poder": 97,
     "inteligencia": 82,
-    "resistencia": 99
+    "resistencia": 99,
+    "espirito": 99
    },
    "elemento": "fogo",
    "habilidade": {
@@ -22275,7 +22941,8 @@
     "velocidade": 74,
     "poder": 67,
     "inteligencia": 91,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 80
    },
    "elemento": "agua",
    "habilidade": {
@@ -22308,7 +22975,8 @@
     "velocidade": 84,
     "poder": 83,
     "inteligencia": 99,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 92
    },
    "elemento": "terra",
    "habilidade": {
@@ -22341,7 +23009,8 @@
     "velocidade": 96,
     "poder": 71,
     "inteligencia": 74,
-    "resistencia": 71
+    "resistencia": 71,
+    "espirito": 80
    },
    "elemento": "vento",
    "habilidade": {
@@ -22374,7 +23043,8 @@
     "velocidade": 79,
     "poder": 72,
     "inteligencia": 64,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 86
    },
    "elemento": "fogo",
    "habilidade": {
@@ -22407,7 +23077,8 @@
     "velocidade": 87,
     "poder": 99,
     "inteligencia": 87,
-    "resistencia": 87
+    "resistencia": 87,
+    "espirito": 93
    },
    "elemento": "raio",
    "habilidade": {
@@ -22440,7 +23111,8 @@
     "velocidade": 50,
     "poder": 51,
     "inteligencia": 62,
-    "resistencia": 55
+    "resistencia": 55,
+    "espirito": 61
    },
    "elemento": "raio",
    "habilidade": {
@@ -22473,7 +23145,8 @@
     "velocidade": 63,
     "poder": 73,
     "inteligencia": 66,
-    "resistencia": 62
+    "resistencia": 62,
+    "espirito": 61
    },
    "elemento": "agua",
    "habilidade": {
@@ -22506,7 +23179,8 @@
     "velocidade": 83,
     "poder": 94,
     "inteligencia": 78,
-    "resistencia": 69
+    "resistencia": 69,
+    "espirito": 82
    },
    "elemento": "agua",
    "habilidade": {
@@ -22539,7 +23213,8 @@
     "velocidade": 84,
     "poder": 99,
     "inteligencia": 92,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 94
    },
    "elemento": "agua",
    "habilidade": {
@@ -22571,7 +23246,8 @@
     "velocidade": 71,
     "poder": 83,
     "inteligencia": 73,
-    "resistencia": 64
+    "resistencia": 64,
+    "espirito": 79
    },
    "elemento": "agua",
    "habilidade": {
@@ -22604,7 +23280,8 @@
     "velocidade": 70,
     "poder": 76,
     "inteligencia": 60,
-    "resistencia": 81
+    "resistencia": 81,
+    "espirito": 76
    },
    "elemento": "vento",
    "habilidade": {
@@ -22637,7 +23314,8 @@
     "velocidade": 79,
     "poder": 72,
     "inteligencia": 68,
-    "resistencia": 78
+    "resistencia": 78,
+    "espirito": 81
    },
    "elemento": "fogo",
    "habilidade": {
@@ -22670,7 +23348,8 @@
     "velocidade": 93,
     "poder": 99,
     "inteligencia": 99,
-    "resistencia": 93
+    "resistencia": 93,
+    "espirito": 92
    },
    "elemento": "fogo",
    "habilidade": {
@@ -22703,7 +23382,8 @@
     "velocidade": 87,
     "poder": 81,
     "inteligencia": 80,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 95
    },
    "elemento": "terra",
    "habilidade": {
@@ -22736,7 +23416,8 @@
     "velocidade": 92,
     "poder": 95,
     "inteligencia": 82,
-    "resistencia": 79
+    "resistencia": 79,
+    "espirito": 89
    },
    "elemento": "raio",
    "habilidade": {
@@ -22769,7 +23450,8 @@
     "velocidade": 43,
     "poder": 48,
     "inteligencia": 46,
-    "resistencia": 49
+    "resistencia": 49,
+    "espirito": 47
    },
    "elemento": "agua",
    "habilidade": {
@@ -22801,7 +23483,8 @@
     "velocidade": 96,
     "poder": 99,
     "inteligencia": 98,
-    "resistencia": 88
+    "resistencia": 88,
+    "espirito": 99
    },
    "elemento": "agua",
    "habilidade": {
@@ -22834,7 +23517,8 @@
     "velocidade": 90,
     "poder": 99,
     "inteligencia": 97,
-    "resistencia": 91
+    "resistencia": 91,
+    "espirito": 99
    },
    "elemento": "agua",
    "habilidade": {
@@ -22867,7 +23551,8 @@
     "velocidade": 99,
     "poder": 99,
     "inteligencia": 87,
-    "resistencia": 98
+    "resistencia": 98,
+    "espirito": 98
    },
    "elemento": "fogo",
    "habilidade": {
