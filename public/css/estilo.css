@@ -268,3 +268,20 @@ label.check input { width: auto; }
 .amp-caixa.presentes .grade { margin: 10px 0; }
 .form-carta .amp-info { max-width: 560px; }
 #fc-previa { position: sticky; top: 0; }
+
+/* Miniaturas e seletor de carta no painel */
+.adm-mini { width: 42px; height: 58px; object-fit: cover; object-position: top; border-radius: 6px; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 20px; flex: none; background: #1d1430; border: 1px solid #ffffff22; }
+.admin .adm-tab .mini-btn { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.campo-carta { display: flex; gap: 6px; align-items: stretch; }
+.campo-carta .esc-carta { flex: 1; display: flex; gap: 10px; align-items: center; text-align: left; padding: 6px 10px; min-height: 48px; }
+.campo-carta .esc-carta .adm-mini { width: 34px; height: 46px; }
+.campo-carta .limpar-carta { padding: 0 12px; font-size: 18px; }
+.amp-caixa.seletor-carta { flex-direction: column; align-items: stretch; width: min(980px, 96vw); max-height: 92vh; gap: 10px; }
+.seletor-carta .busca input { flex: 1; }
+.sel-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; overflow: auto; padding: 4px; }
+.sel-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; text-align: center; font-size: 12px; }
+.sel-item .adm-mini { width: 96px; height: 132px; font-size: 40px; margin-bottom: 4px; }
+.sel-item b { font-size: 13px; line-height: 1.2; }
+.sel-item small { opacity: .75; }
+.sel-item.r-lendaria { border-color: #f59e0b; } .sel-item.r-epica { border-color: #a855f7; } .sel-item.r-rara { border-color: #3b82f6; }

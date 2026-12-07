@@ -82,6 +82,40 @@ try {
     }
     $pdo->commit();
     echo 'Tema: ' . $dados['tema'] . ' — ' . count($dados['cartas']) . ' cartas, ' . count($dados['pacotes']) . " pacotes.\n";
+    // Eventos, missões e campeonatos de exemplo: instalar.php?exemplos=1 (ou: php instalar.php exemplos=1). Não repete os que já existem.
+    if ($cli ? in_array('exemplos=1', $argv, true) : !empty($_GET['exemplos'])) {
+        $criados = 0;
+        $dia = fn(int $d) => date('Y-m-d H:i:s', strtotime("$d days"));
+        $novo = function (string $tabela, string $campoNome, array $linha) use ($pdo, &$criados) {
+            $st = $pdo->prepare("SELECT 1 FROM $tabela WHERE $campoNome = ?");
+            $st->execute([$linha[$campoNome]]);
+            if ($st->fetchColumn()) {
+                return;
+            }
+            $pdo->prepare("INSERT INTO $tabela (" . implode(', ', array_keys($linha)) . ') VALUES (' . implode(', ', array_fill(0, count($linha), '?')) . ')')
+                ->execute(array_values($linha));
+            $criados++;
+        };
+        $novo('eventos', 'nome', ['nome' => 'Semana em Dobro (teste)', 'descricao' => 'Todas as partidas pagam o dobro de moedas.', 'tipo' => 'moedas', 'valor' => 100, 'inicio' => $dia(0), 'fim' => $dia(7)]);
+        $novo('eventos', 'nome', ['nome' => 'Liquidação de Pacotes (teste)', 'descricao' => 'Pacotes com 30% de desconto.', 'tipo' => 'desconto', 'valor' => 30, 'inicio' => $dia(0), 'fim' => $dia(3)]);
+        $novo('eventos', 'nome', ['nome' => 'Festival de Fim de Ano (teste)', 'descricao' => 'Evento agendado: +50% de moedas.', 'tipo' => 'moedas', 'valor' => 50, 'inicio' => $dia(14), 'fim' => $dia(21)]);
+        $missoes = [
+            ['Primeiros passos', 'Jogue 3 partidas de qualquer tipo.', 'jogar', 3, 150, null],
+            ['Caçador de vitórias', 'Vença 5 partidas.', 'vencer', 5, 300, null],
+            ['Treino contra a máquina', 'Vença 3 partidas contra a IA.', 'vencer_ia', 3, 200, 'zenitsu-agatsuma'],
+            ['Duelista online', 'Vença 2 partidas online ou em sala.', 'vencer_online', 2, 400, 'itachi-uchiha'],
+            ['Colecionador', 'Abra 3 pacotes na loja.', 'abrir_pacote', 3, 250, 'goku-super-saiyajin-2'],
+        ];
+        foreach ($missoes as [$t, $d, $o, $m, $pm, $pc]) {
+            $novo('missoes', 'titulo', ['titulo' => "$t (teste)", 'descricao' => $d, 'objetivo' => $o, 'meta' => $m, 'premio_moedas' => $pm, 'premio_carta' => $pc,
+                'inicio' => $dia(0), 'fim' => $o === 'vencer_online' ? $dia(7) : null, 'ativa' => 1]);
+        }
+        $novo('campeonatos', 'nome', ['nome' => 'Copa de Dezembro (teste)', 'descricao' => 'Pontos corridos entre os inscritos durante duas semanas.', 'inicio' => $dia(0), 'fim' => $dia(14),
+            'premios' => json_encode([['moedas' => 1000, 'carta' => 'vegeta-super-saiyajin-blue'], ['moedas' => 500, 'carta' => 'tanjiro-kamado'], ['moedas' => 250, 'carta' => null]])]);
+        $novo('campeonatos', 'nome', ['nome' => 'Torneio Relâmpago (teste)', 'descricao' => 'Três dias, prêmio só em moedas.', 'inicio' => $dia(0), 'fim' => $dia(3),
+            'premios' => json_encode([['moedas' => 600, 'carta' => null], ['moedas' => 300, 'carta' => null]])]);
+        echo "Exemplos de teste: $criados criados (eventos, missões e campeonatos).\n";
+    }
     if (!is_dir(__DIR__ . '/img/cartas')) {
         @mkdir(__DIR__ . '/img/cartas', 0775, true);
     }

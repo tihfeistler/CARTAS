@@ -106,6 +106,66 @@ async function telaAdmin(aba) {
 }
 const form2obj = (f) => Object.fromEntries(new FormData(f));
 
+// Miniatura da carta (imagem ou emblema do anime) para listas do painel
+function miniCarta(c) {
+  if (!c) return '<span class="adm-mini vazia">?</span>';
+  const v = c.visual || {};
+  return c.imagem ? `<img class="adm-mini" src="${esc(c.imagem)}" loading="lazy" alt="">`
+    : `<span class="adm-mini vazia" style="background:linear-gradient(160deg,${esc(v.cor1 || '#333')},${esc(v.cor2 || '#555')})">${esc(v.emblema || '?')}</span>`;
+}
+// Campo de carta com seletor visual (no lugar de digitar o id)
+function campoCarta(nome, rotulo, opcional = true) {
+  return `<label>${rotulo}<span class="campo-carta" data-campo="${nome}"><input type="hidden" name="${nome}">
+    <button type="button" class="esc-carta"></button>${opcional ? '<button type="button" class="limpar-carta" title="Tirar a carta">×</button>' : ''}</span></label>`;
+}
+function mostrarCampoCarta(span) {
+  const c = S.cartas[span.querySelector('input').value];
+  span.querySelector('.esc-carta').innerHTML = c ? `${miniCarta(c)}<span><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br><small>${esc(c.codigo)} · ${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}</small></span>`
+    : '<span class="sub">Escolher carta...</span>';
+}
+// Liga os seletores de um formulário; chamar de novo (ou atualizarCampos) depois de preencher pelo código
+function ligarCamposCarta(form) {
+  form.querySelectorAll('.campo-carta').forEach((span) => {
+    const inp = span.querySelector('input');
+    span.querySelector('.esc-carta').onclick = async () => {
+      const id = await seletorCarta();
+      if (id) { inp.value = id; mostrarCampoCarta(span); form.dispatchEvent(new Event('input')); }
+    };
+    const x = span.querySelector('.limpar-carta');
+    if (x) x.onclick = () => { inp.value = ''; mostrarCampoCarta(span); form.dispatchEvent(new Event('input')); };
+    mostrarCampoCarta(span);
+  });
+}
+const atualizarCamposCarta = (form) => form.querySelectorAll('.campo-carta').forEach(mostrarCampoCarta);
+function seletorCarta() {
+  return new Promise((ok) => {
+    const div = document.createElement('div');
+    div.id = 'ampliada';
+    div.innerHTML = `<div class="amp-caixa seletor-carta"><div class="filtros busca"><input type="search" placeholder="Buscar carta (nome, versão, anime, código)..."><button type="button" data-fechar>Fechar</button></div>
+      <div class="sel-grade"></div><p class="sub sel-info"></p></div>`;
+    document.body.appendChild(div);
+    const busca = div.querySelector('input');
+    const fechar = (id) => { div.remove(); document.removeEventListener('keydown', tecla); ok(id || null); };
+    const tecla = (e) => e.key === 'Escape' && fechar();
+    document.addEventListener('keydown', tecla);
+    const desenhar = () => {
+      const t = busca.value.toLowerCase().trim();
+      const l = S.catalogo.cartas.filter((c) => !t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.codigo}`.toLowerCase().includes(t));
+      div.querySelector('.sel-grade').innerHTML = l.slice(0, 60).map((c) => `<button type="button" class="sel-item r-${c.raridade}" data-id="${esc(c.id)}">${miniCarta(c)}
+        <b>${esc(c.nome)}</b><small>${esc(c.versao || '')}</small><small>${esc(c.codigo)} · ${RARIDADE_NOME[c.raridade]}</small></button>`).join('') || '<p class="sub">Nenhuma carta.</p>';
+      div.querySelector('.sel-info').textContent = l.length > 60 ? `Mostrando 60 de ${l.length}. Digite para filtrar.` : `${l.length} carta(s).`;
+    };
+    busca.oninput = desenhar;
+    div.onclick = (e) => {
+      if (e.target === div || e.target.closest('[data-fechar]')) return fechar();
+      const b = e.target.closest('[data-id]');
+      if (b) fechar(b.dataset.id);
+    };
+    desenhar();
+    busca.focus();
+  });
+}
+
 // Cartas: lista (com desativadas), criar e editar
 async function admCartas() {
   const j = await api('admin', 'cartas', { _get: {} });
@@ -113,8 +173,8 @@ async function admCartas() {
   const desenhar = () => {
     const t = (($('#adm-busca') || {}).value || '').toLowerCase();
     const l = j.cartas.filter((c) => !t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo}`.toLowerCase().includes(t));
-    $('#adm-lista').innerHTML = `<table class="ranking adm-tab"><tr><th>Cód.</th><th>Carta</th><th>Anime</th><th>Raridade</th><th>Golpe</th><th></th></tr>
-      ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'}"><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
+    $('#adm-lista').innerHTML = `<table class="ranking adm-tab"><tr><th></th><th>Cód.</th><th>Carta</th><th>Anime</th><th>Raridade</th><th>Golpe</th><th></th></tr>
+      ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'}"><td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
         <td>${esc(c.titulo)}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
         <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
       </table>${l.length > 300 ? `<p class="sub">Mostrando 300 de ${l.length}. Use a busca.</p>` : ''}`;
@@ -148,7 +208,7 @@ function formCarta(c) {
         <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60"></label>
         <label>Versão (opcional)<input name="versao" value="${esc(v.versao || '')}" maxlength="60" placeholder="ex.: Super Saiyajin 4"></label>
         <label>Anime<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
-        ${c ? '' : '<label>Versão de qual carta? (id, opcional)<input name="personagem" list="dl-cartas" placeholder="ex.: goku"></label>'}
+        ${c ? '' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
         <label>Raridade<select name="raridade">${['comum', 'incomum', 'rara', 'epica', 'lendaria'].map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
         <label>Elemento<select name="elemento">${DADOS.lista_elementos.map((e) => `<option value="${e.id}" ${v.elemento === e.id ? 'selected' : ''}>${e.icone} ${esc(e.nome)}</option>`).join('')}</select></label>
@@ -170,6 +230,7 @@ function formCarta(c) {
     </form></div>`;
   document.body.appendChild(div);
   const f = $('#fc');
+  ligarCamposCarta(f);
   const montar = () => {
     const o = form2obj(f);
     return {
@@ -208,7 +269,7 @@ async function admEnviar() {
     <label>Para (nomes separados por vírgula)<input name="para" list="dl-jog" placeholder="ex.: protego, amigo"></label>
     <label class="check"><input type="checkbox" name="todos"> Enviar para todos os ${j.jogadores.length} jogadores</label>
     <div class="campos">
-      <label>Carta (id)<input name="carta" list="dl-cartas" placeholder="ex.: goku-super-saiyajin-2"></label>
+      ${campoCarta('carta', 'Carta')}
       <label>Quantidade<input type="number" name="quantidade" min="1" max="99" value="1"></label>
       <label>Moedas (pode ser negativo)<input type="number" name="moedas" value="0"></label>
     </div>
@@ -217,6 +278,7 @@ async function admEnviar() {
     <button class="principal">Enviar</button>
     <datalist id="dl-jog">${j.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join('')}</datalist></form>`;
   const f = $('#f-enviar');
+  ligarCamposCarta(f);
   f.oninput = () => { const id = f.carta.value.trim(); $('#env-previa').innerHTML = S.cartas[id] ? cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true }) : ''; };
   f.onsubmit = async (e) => {
     e.preventDefault();
@@ -267,7 +329,7 @@ async function admMissoes() {
       <label>Objetivo<select name="objetivo">${Object.entries(j.objetivos).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
       <label>Quantidade<input type="number" name="meta" min="1" value="5" required></label>
       <label>Prêmio em moedas<input type="number" name="premio_moedas" min="0" value="200"></label>
-      <label>Prêmio em carta (id, opcional)<input name="premio_carta" list="dl-cartas"></label>
+      ${campoCarta('premio_carta', 'Prêmio em carta (opcional)')}
       <label>Início (vazio = agora)<input type="datetime-local" name="inicio"></label>
       <label>Fim (vazio = sem prazo)<input type="datetime-local" name="fim"></label>
       <label class="check"><input type="checkbox" name="ativa" checked> Ativa</label>
@@ -279,13 +341,15 @@ async function admMissoes() {
       <td>${m.premio_moedas} moedas${m.premio_carta ? ' + ' + esc(nomeCarta(m.premio_carta)) : ''}</td><td>${m.fim ? 'até ' + dataBR(m.fim) : 'sem prazo'}</td>
       <td>${m.completas} (${m.resgatadas} resgataram)</td><td><button data-ed="${m.id}">Editar</button> <button data-del="${m.id}">Apagar</button></td></tr>`).join('') || '<tr><td colspan="6">Nenhuma missão.</td></tr>'}</table>`;
   const f = $('#f-mi');
-  $('#mi-limpar').onclick = () => { f.reset(); f.id.value = ''; };
+  ligarCamposCarta(f);
+  $('#mi-limpar').onclick = () => { f.reset(); f.id.value = ''; f.premio_carta.value = ''; atualizarCamposCarta(f); };
   f.onsubmit = async (e) => { e.preventDefault(); const o = form2obj(f); try { await api('admin', 'salvar_missao', { ...o, ativa: !!o.ativa }); aviso('Missão salva.', 'ok'); admMissoes(); } catch (err) { aviso(err.message); } };
   $('#adm').querySelectorAll('[data-ed]').forEach((b) => (b.onclick = () => {
     const m = j.missoes.find((x) => x.id === +b.dataset.ed);
     Object.entries({ id: m.id, titulo: m.titulo, objetivo: m.objetivo, meta: m.meta, premio_moedas: m.premio_moedas, premio_carta: m.premio_carta || '',
       inicio: paraInput(m.inicio), fim: paraInput(m.fim), descricao: m.descricao }).forEach(([k, v]) => (f[k].value = v));
     f.ativa.checked = m.ativa;
+    atualizarCamposCarta(f);
     f.scrollIntoView({ behavior: 'smooth' });
   }));
   $('#adm').querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => { try { await api('admin', 'apagar_missao', { id: +b.dataset.del }); admMissoes(); } catch (err) { aviso(err.message); } }));
@@ -306,13 +370,14 @@ async function admCampeonatos() {
     <label>Descrição<input name="descricao" maxlength="255"></label>
     <h3>Prêmios por colocação</h3>
     <div class="campos">${[1, 2, 3].map((i) => `<label>${i}º lugar: moedas<input type="number" name="pm${i}" min="0" value="${[1000, 500, 250][i - 1]}"></label>
-      <label>${i}º lugar: carta (id)<input name="pc${i}" list="dl-cartas"></label>`).join('')}</div>
+      ${campoCarta('pc' + i, i + 'º lugar: carta')}`).join('')}</div>
     <button class="principal">Salvar campeonato</button></form>
     ${j.campeonatos.map((c) => `<div class="painel camp"><h3>${esc(c.nome)} <small class="tag">${c.status}</small></h3>
       <p class="sub">${dataBR(c.inicio)} até ${dataBR(c.fim)} · ${c.tabela.length} inscritos${c.premios.length ? ' · Prêmios: ' + premiosCamp(c) : ''}</p>
       ${tabelaCamp(c)}
       ${c.status === 'aberto' ? `<button data-ed="${c.id}">Editar</button> <button class="principal" data-enc="${c.id}">Encerrar e pagar prêmios</button>` : ''} <button data-del="${c.id}">Apagar</button></div>`).join('')}`;
   const f = $('#f-ca');
+  ligarCamposCarta(f);
   f.onsubmit = async (e) => {
     e.preventDefault();
     const o = form2obj(f);
@@ -323,6 +388,7 @@ async function admCampeonatos() {
     const c = j.campeonatos.find((x) => x.id === +b.dataset.ed);
     Object.entries({ id: c.id, nome: c.nome, descricao: c.descricao, inicio: paraInput(c.inicio), fim: paraInput(c.fim) }).forEach(([k, v]) => (f[k].value = v));
     [1, 2, 3].forEach((i) => { f['pm' + i].value = c.premios[i - 1]?.moedas || 0; f['pc' + i].value = c.premios[i - 1]?.carta || ''; });
+    atualizarCamposCarta(f);
     f.scrollIntoView({ behavior: 'smooth' });
   }));
   $('#adm').querySelectorAll('[data-enc]').forEach((b) => (b.onclick = async () => {

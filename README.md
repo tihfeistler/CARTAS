@@ -74,6 +74,8 @@ Os nomes dos personagens pertencem aos seus autores e estúdios. Os atributos fo
 ## Painel do administrador
 
 - Torne uma conta administradora: abra `http://localhost/cartas/instalar.php?admin=SEU_NOME` (ou `php instalar.php admin=SEU_NOME`). O botão **Admin** aparece no menu.
+- Dados de teste: `instalar.php?exemplos=1` cria 3 eventos, 5 missões e 2 campeonatos marcados "(teste)" (não repete os que já existem). Apague pelo painel quando não quiser mais.
+- Nas telas do painel, a carta é escolhida por um seletor com miniaturas e busca; a lista de cartas mostra a miniatura de cada uma.
 - **Cartas**: ver todas (inclusive desativadas), criar carta nova (com prévia), editar e ativar/desativar. Cartas criadas no painel não são apagadas pelo `instalar.php`; já as edições em cartas do `cartas.json` voltam ao original quando ele roda de novo.
 - **Enviar cartas**: carta e/ou moedas para um ou mais jogadores (ou todos), com mensagem. O jogador vê um aviso de presente ao abrir o início.
 - **Eventos**: com início e fim; moedas extras nas partidas (%) ou desconto nos pacotes (%). Aparecem no início.
