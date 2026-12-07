@@ -118,24 +118,24 @@
 @ goku | Dragon Ball Z (Android and Cell sagas) | adult Goku in base form: spiky black hair, black eyes, muscular build, orange gi with dark blue undershirt, blue wristbands and blue belt, blue boots
 @ vegeta | Dragon Ball Z (Android and Cell sagas) | adult Vegeta in base form: black flame-shaped upswept hair with a widow's peak, stern frown, blue bodysuit with white Saiyan armor chest plate, white gloves and boots
 @ gohan | Dragon Ball Z (Saiyan and Namek sagas) | KID Gohan, about 5 years old: spiky black hair, big black eyes, small body, purple gi with red sash and white cape like Piccolo's, determined look
-@ piccolo | Dragon Ball Z (Android and Cell sagas) | Piccolo: tall green-skinned Namekian with pointed ears and two antennae, purple gi, white turban and heavy white cape with shoulder pads, red sash
+@ piccolo | Dragon Ball Z (Android and Cell sagas) | Piccolo from Dragon Ball Z: tall Namekian with green skin, pink muscle patches on his forearms and upper arms, pointed elf ears, two antennae on his forehead, sharp black eyes with no eyebrows, purple gi with red sash, white turban and long heavy white cape with big shoulder pads
 @ kuririn | Dragon Ball Z (Saiyan and Namek sagas) | Krillin: short bald monk with six incense burn dots on his forehead, no nose, orange gi with dark blue undershirt
 @ trunks | Dragon Ball Z (Android and Cell sagas) | Future Trunks in base form: lavender hair, blue eyes, Capsule Corp blue denim jacket, black tank top, grey pants, sword on his back
 @ goten | Dragon Ball Z (Buu saga) | kid Goten, about 7 years old: spiky black hair like Goku, orange gi with blue undershirt, cheerful
-@ freeza | Dragon Ball Z (Saiyan and Namek sagas) | Frieza in his final form: small sleek white body, purple dome on his head and shoulders, red eyes, long tail, cold smirk
-@ cell | Dragon Ball Z (Android and Cell sagas) | Imperfect Cell, first form: hunched green insectoid creature with black spots, long tail with stinger, beak-like mouth, wings
-@ majin-boo | Dragon Ball Z (Buu saga) | Fat Majin Buu: big round pink body, antenna on his head, white pants, purple cape, gold-buckled belt, M on his belt, cheerful childlike face
+@ freeza | Dragon Ball Z (Saiyan and Namek sagas) | Frieza in his final form from Dragon Ball Z: short slim alien with smooth white skin, shiny purple plates on the top of his head, shoulders, forearms, chest and shins, red-pink eyes with black outlines, small black lips, long white tail with a purple tip, arrogant cold smirk, one finger raised charging a death beam
+@ cell | Dragon Ball Z (Android and Cell sagas) | Imperfect Cell (first form) from Dragon Ball Z: tall slightly hunched bio-android, black body covered by light green armor-like plates with many small black spots, green head crest with two long horns pointing backward, pale orange-tan face with a small pointed cicada-like beak mouth, dark eye markings, two thin translucent insect wings on his back, long segmented tail ending in a sharp stinger, clawed hands, menacing stare
+@ majin-boo | Dragon Ball Z (Buu saga) | Fat Majin Buu from Dragon Ball Z: big round chubby pink creature with a long rubbery antenna on his head, small holes on his head and arms, black eyes, wide childish smile, white baggy pants, yellow gloves and boots, short purple cape, black vest with yellow trim, belt buckle with the M symbol
 @ bulma | Dragon Ball (original 1986 series) | teenage Bulma: blue-green hair with a red ribbon in a side ponytail, short pink dress, holding the Dragon Radar
 @ yamcha | Dragon Ball (original 1986 series) | young desert bandit Yamcha: long spiky black hair, red and green martial arts outfit, sword at his back, confident grin
 @ tenshinhan | Dragon Ball Z (Saiyan and Namek sagas) | Tien Shinhan: bald, tall, with a third eye on his forehead, green pants, sleeveless outfit, serious look
 @ mestre-kame | Dragon Ball (original 1986 series) | Master Roshi: very old bald martial arts master with long white beard, sunglasses, Hawaiian shirt, wooden staff, turtle shell on his back
-@ bills | Dragon Ball Super | Beerus, the God of Destruction: tall purple hairless cat-like god with big ears and yellow eyes, Egyptian-style black and gold clothes, gold jewelry
-@ whis | Dragon Ball Super | Whis: tall slender angel with light blue skin, white mohawk hair, black and maroon robe, blue halo ring around his neck, holding a staff with a floating orb
-@ broly | Dragon Ball Super | Broly from Dragon Ball Super: Broly movie: huge muscular Saiyan, wild spiky black hair, scars, fur waist cloth, green glowing collar and gold cuffs
-@ jiren | Dragon Ball Super | Jiren from Universe 11: towering grey-skinned alien with big black eyes, red and black Pride Troopers uniform, arms crossed, stoic
+@ bills | Dragon Ball Super | Beerus, the God of Destruction from Dragon Ball Super: tall slim purple hairless cat-like god with big pointed ears, yellow eyes with dark eye-shadow, long thin purple tail, black and gold Egyptian-style wrapped top, loose dark red pants, gold bracelets and ear rings, blue sash
+@ whis | Dragon Ball Super | Whis from Dragon Ball Super: tall slender angel with pale blue skin, tall white mohawk hair, purple eye lines, black and maroon robe with orange-red sash and white patterned trim, blue halo ring floating around his neck, holding a long staff with a floating green orb on top, polite smile
+@ broly | Dragon Ball Super | Broly from Dragon Ball Super: Broly (2018 movie): huge muscular Saiyan with wild long spiky black hair, scars on his face and body, green fur waist cloth, golden armbands and a green glowing control collar, intense look
+@ jiren | Dragon Ball Super | Jiren from Dragon Ball Super: tall heavily muscular grey-skinned alien with a large smooth bald head, big black eyes without pupils, small mouth, red and black Pride Troopers bodysuit with white gloves, arms crossed, stoic
 @ androide-18 | Dragon Ball Z (Android and Cell sagas) | Android 18: short straight blond bob hair, icy blue eyes, denim vest over black and white striped long-sleeve shirt, blue jeans skirt, black leggings
 @ androide-17 | Dragon Ball Z (Android and Cell sagas) | Android 17: black shoulder-length hair, orange scarf, black t-shirt with red ribbon emblem, green long sleeves, blue jeans
-@ hit | Dragon Ball Super | Hit the assassin of Universe 6: tall purple-skinned alien with a hard crested head, purple coat and hat, hands in pockets
+@ hit | Dragon Ball Super | Hit from Dragon Ball Super: tall lean purple-skinned alien assassin, hard ridged crest on the top of his head, orange-yellow eyes with black sclera, long dark purple overcoat with high collar and a wide-brimmed hat, hands in his pockets
 @ goku-super-saiyajin | Dragon Ball Z (Saiyan and Namek sagas) | Goku transforming into Super Saiyan for the first time on Namek: spiky golden hair, green eyes, golden flame aura, torn orange gi
 @ goku-super-saiyajin-2 | Dragon Ball Z (Buu saga) | Goku Super Saiyan 2: spiky golden hair with one bang over the forehead, golden aura with blue electric sparks, orange gi with blue undershirt
 @ goku-super-saiyajin-3 | Dragon Ball Z (Buu saga) | Goku Super Saiyan 3: very long thick golden hair reaching down to his back, no eyebrows, intense green eyes, golden aura with electricity
@@ -151,8 +151,8 @@
 @ gohan-mistico | Dragon Ball Z (Buu saga) | Ultimate (Mystic) Gohan, about 17 years old: spiky black hair with one bang, orange and blue gi like Goku's, white-silver aura, confident look
 @ gohan-gohan-fera | Dragon Ball Super: Super Hero | adult Gohan Beast: very tall spiky silver-white hair, red eyes, glasses removed, torn purple gi, purple and white lightning aura
 @ trunks-super-saiyajin-futuro | Dragon Ball Z (Android and Cell sagas) | Future Trunks as a Super Saiyan: golden hair, green eyes, Capsule Corp blue jacket, black tank top, sword drawn
-@ freeza-golden-freeza | Dragon Ball Super | Golden Frieza: shining golden body with purple dome on his head and shoulders, red eyes, long golden tail, smug grin, golden aura
-@ cell-forma-perfeita | Dragon Ball Z (Android and Cell sagas) | Perfect Cell: humanoid green and black-spotted body, crown-like head crest, purple face, insect wings on his back, calm arrogant smile
+@ freeza-golden-freeza | Dragon Ball Super | Golden Frieza from Dragon Ball Super (Resurrection F): Frieza's slim final form body completely shining metallic gold with purple plates on his head, shoulders, forearms, chest and shins, red eyes, long golden tail, golden aura, arrogant grin
+@ cell-forma-perfeita | Dragon Ball Z (Android and Cell sagas) | Perfect Cell from Dragon Ball Z: tall muscular humanoid bio-android, armor-like body plates in light green covered with small black spots, black bodysuit-like limbs, purple-pink face with human features, magenta eyes, thin smug smile, green crown-shaped head crest with two points, two large black insect wings folded on his back like a cape, black stinger tail retracted, white collar plates
 # Naruto
 @ naruto-uzumaki | Naruto (original series) | 12-year-old Naruto Uzumaki as a genin: spiky blond hair, blue eyes, three whisker marks on each cheek, orange and blue jumpsuit, Leaf forehead protector with blue cloth
 @ sasuke-uchiha | Naruto (original series) | 12-year-old Sasuke Uchiha: black hair spiky at the back, red three-tomoe Sharingan eyes, dark blue high-collar shirt with the Uchiha fan symbol, white shorts, Leaf forehead protector
@@ -166,12 +166,12 @@
 @ gaara | Naruto Shippuden | Gaara as Kazekage: messy red hair, pale green eyes with heavy black rings, red kanji tattoo "love" on his forehead, dark red coat, large gourd of sand on his back
 @ jiraiya | Naruto (original series) | Jiraiya the Toad Sage: very long spiky white hair, red lines running from his eyes, horned forehead protector with "oil" kanji, green kimono, red vest, wooden sandals
 @ tsunade | Naruto Shippuden | Tsunade the Fifth Hokage: long blond hair in two low pigtails, purple diamond mark on her forehead, green haori with the kanji for gamble, grey top
-@ orochimaru | Naruto (original series) | Orochimaru: long straight black hair, pale skin, yellow snake-like eyes with purple markings, grey robe with purple rope belt, long tongue
+@ orochimaru | Naruto (original series) | Orochimaru from Naruto: very pale snake-like man with long straight black hair, yellow eyes with slit pupils, purple eye markings, long purple rope bow tied at his waist, grey-beige robe, long tongue, white snakes around him
 @ shikamaru-nara | Naruto Shippuden | Shikamaru Nara: black hair in a spiky high ponytail, bored half-closed eyes, Chunin flak vest, fishnet sleeves, ear studs
 @ minato-namikaze | Naruto Shippuden | Minato Namikaze, the Fourth Hokage: spiky blond hair with long bangs, blue eyes, white haori with red flames over the Jonin vest, three-pronged kunai
-@ pain | Naruto Shippuden | Pain (Deva Path): spiky orange hair, purple ringed Rinnegan eyes, many black piercings on his face, nose and ears, black Akatsuki cloak with red clouds
+@ pain | Naruto Shippuden | Pain (Deva Path) from Naruto Shippuden: young man with spiky orange hair, pale skin, purple Rinnegan eyes with concentric rings, six black metal piercing studs in a line on his nose, three on each ear and on his chin, black Akatsuki cloak with red clouds and high collar, Rain Village headband scratched
 @ obito-uchiha | Naruto Shippuden | adult Obito Uchiha in the war: short spiky black hair, scars on the right side of his face, Sharingan and Rinnegan, dark purple robe, gunbai
-@ kisame-hoshigaki | Naruto Shippuden | Kisame Hoshigaki: blue shark-like skin, gill marks, small white eyes, sharp teeth, Akatsuki cloak, huge bandaged sword Samehada
+@ kisame-hoshigaki | Naruto Shippuden | Kisame Hoshigaki from Naruto Shippuden: tall shark-like man with pale blue skin, gills on his cheeks, small round white eyes, triangular sharp teeth, spiky blue hair, black Akatsuki cloak with red clouds, Mist headband scratched, huge bandaged sword Samehada covered in scales
 @ deidara | Naruto Shippuden | Deidara: long blond hair in a half ponytail covering one eye, scope over the eye, Akatsuki cloak, mouths on his palms, clay birds
 @ might-guy | Naruto Shippuden | Might Guy: shiny black bowl haircut, thick eyebrows, green spandex jumpsuit, Jonin flak vest, orange leg warmers, thumbs up and shining smile
 @ hashirama-senju | Naruto Shippuden | Hashirama Senju the First Hokage: very long straight black hair, red samurai-style armor, calm smile, wood style trees growing around
@@ -195,18 +195,18 @@
 @ nami | One Piece (Dressrosa arc) | Nami after the timeskip: long wavy orange hair, brown eyes, tattoo on her left shoulder, bikini top, jeans, Clima-Tact staff
 @ usopp | One Piece (Dressrosa arc) | Usopp: long nose, curly black hair with a bandana and goggles, overalls, slingshot Kabuto
 @ sanji | One Piece (Dressrosa arc) | Sanji: blond hair covering his left eye, curly eyebrow, black suit with tie, cigarette, kicking leg
-@ tony-tony-chopper | One Piece (Dressrosa arc) | Tony Tony Chopper: small reindeer with a blue nose and big pink top hat with a white X, small antlers | criatura
+@ tony-tony-chopper | One Piece (Dressrosa arc) | Tony Tony Chopper from One Piece (after the timeskip): small cute reindeer with brown fur, blue nose, small antlers, big pink top hat with a white X, orange shorts, standing upright on two legs | criatura
 @ nico-robin | One Piece (Dressrosa arc) | Nico Robin: long straight black hair, blue eyes, sunglasses on her head, elegant purple outfit, extra arms blooming like flowers
 @ franky | One Piece (Dressrosa arc) | Franky: blue pompadour hair, huge cyborg forearms with stars, sunglasses, open shirt, speedo
-@ brook | One Piece (Dressrosa arc) | Brook: tall skeleton with a big black afro, top hat, black suit, cane sword, violin | criatura
-@ jinbe | One Piece (Wano arc) | Jinbe: big blue whale-shark fishman, long black hair, tusks, blue kimono
+@ brook | One Piece (Dressrosa arc) | Brook from One Piece: very tall skeleton with a big black afro hair, black top hat, black suit with a long tailcoat, cravat, cane sword, playing a violin, laughing | criatura
+@ jinbe | One Piece (Wano arc) | Jinbe from One Piece (Wano arc): huge whale shark fishman with light blue skin, long black hair tied back, two tusks from his lower jaw, thick lips, blue and orange kimono with a rope belt, muscular
 @ barba-branca | One Piece (Marineford arc) | Whitebeard (Edward Newgate): giant old pirate with long crescent white mustache, bandana, white captain coat on his shoulders, scars, bisento naginata
 @ portgas-d-ace | One Piece (Marineford arc) | Portgas D. Ace: black wavy hair, freckles, orange cowboy hat with smiley faces, shirtless with Whitebeard tattoo, red bead necklace, fire fist
 @ trafalgar-law | One Piece (Dressrosa arc) | Trafalgar Law: black and white spotted fur hat, goatee, tattooed fingers spelling DEATH, long dark coat, nodachi sword, blue Room sphere
 @ boa-hancock | One Piece (Marineford arc) | Boa Hancock: very long straight black hair, blue eyes, snake earrings, red and white qipao top, haughty pose
 @ dracule-mihawk | One Piece (Marineford arc) | Dracule Mihawk: short black hair, sharp yellow hawk eyes, plumed hat, long black coat with red lining, huge black sword Yoru on his back
-@ kaido | One Piece (Wano arc) | Kaido: gigantic muscular pirate with long black hair, two large horns, scars, white and purple robe, giant spiked club, sake gourd
-@ big-mom | One Piece (Whole Cake Island arc) | Big Mom (Charlotte Linlin): huge woman with curly pink hair, red lips, pirate hat with a living sun-cloud Zeus beside her, pink polka dot dress
+@ kaido | One Piece (Wano arc) | Kaido from One Piece (Wano arc): gigantic muscular pirate emperor with long wild black hair, two long curved horns on his head, long black mustache, scars, white and purple open robe with a long shimenawa rope belt, giant spiked iron club Hassaikai, gourd of sake; blue Eastern dragon form in the sky behind him
+@ big-mom | One Piece (Whole Cake Island arc) | Big Mom (Charlotte Linlin) from One Piece: huge woman with long curly pink hair, big red lips, big round eyes, tricorne pirate captain hat with a pink plume and a living fire sun (Prometheus) floating at her side, pink and white polka dot dress, cape, wide maniacal grin
 @ crocodile | One Piece (Marineford arc) | Crocodile: slicked-back black hair, scar across his face, golden hook hand, fur coat, cigar, sand swirling
 @ eustass-kid | One Piece (Wano arc) | Eustass Kid: spiky red hair with goggles, no eyebrows, dark lipstick, huge mechanical left arm, fur coat
 @ akainu | One Piece (Marineford arc) | Admiral Akainu: tall marine admiral in a dark red suit with a rose, Marine cap, white Marine coat on his shoulders, magma fist
@@ -226,11 +226,11 @@
 @ byakuya-kuchiki | Bleach (Substitute Shinigami and Soul Society arcs) | Byakuya Kuchiki: long black hair with white kenseikan ornaments, cold grey eyes, captain's white haori, white scarf, cherry blossom blades
 @ kenpachi-zaraki | Bleach (Substitute Shinigami and Soul Society arcs) | Kenpachi Zaraki: tall, spiky black hair with bells, eyepatch, scar across his face, torn captain's haori, jagged sword, wild grin
 @ toshiro-hitsugaya | Bleach (Arrancar arc) | Toshiro Hitsugaya: short spiky white hair, teal eyes, captain's haori, green sash, ice dragon of Hyorinmaru
-@ sosuke-aizen | Bleach (Arrancar arc) | Sosuke Aizen in Hueco Mundo: slicked-back brown hair with one strand, calm smile, white Arrancar-style robe, katana Kyoka Suigetsu
+@ sosuke-aizen | Bleach (Arrancar arc) | Sosuke Aizen from Bleach (Arrancar arc): brown hair slicked back with one strand over his face, brown eyes, calm arrogant smile, white Arrancar-style robe with a black sash, katana Kyoka Suigetsu, sitting on a throne
 @ kisuke-urahara | Bleach (Substitute Shinigami and Soul Society arcs) | Kisuke Urahara: messy blond hair, green and white striped bucket hat, dark green coat, wooden sandals, cane sword, fan
 @ yoruichi-shihoin | Bleach (Substitute Shinigami and Soul Society arcs) | Yoruichi Shihoin: dark skin, long purple hair in a ponytail, golden eyes, orange and black stealth force outfit, lightning shunko
-@ ulquiorra-cifer | Bleach (Arrancar arc) | Ulquiorra Cifer: pale skin, black hair, green eyes with teal tear lines, broken horned mask helmet, white Arrancar uniform, hollow hole in his throat
-@ grimmjow-jaegerjaquez | Bleach (Arrancar arc) | Grimmjow Jaegerjaquez: blue hair, blue markings under his eyes, jaw-like mask fragment, open white jacket, hollow hole in his stomach, wild grin
+@ ulquiorra-cifer | Bleach (Arrancar arc) | Ulquiorra Cifer from Bleach: thin pale young man with black messy hair, green eyes with green tear-line markings running down his cheeks, half of a white horned helmet mask on the left side of his head, white Arrancar long coat with high collar, hollow hole at the base of his throat, hands in pockets
+@ grimmjow-jaegerjaquez | Bleach (Arrancar arc) | Grimmjow Jaegerjaquez from Bleach: muscular man with light blue spiky hair, teal markings under his eyes, white jawbone mask fragment on his right cheek, open white Arrancar jacket showing a hollow hole in his stomach, black sash, wild grin
 @ genryusai-yamamoto | Bleach: Thousand-Year Blood War | Genryusai Yamamoto: very old bald captain-commander with a long white beard and scars, captain's haori, flaming sword Ryujin Jakka
 @ ichigo-kurosaki-bankai | Bleach (Substitute Shinigami and Soul Society arcs) | Ichigo in Bankai: long black coat with red inner lining, black katana Tensa Zangetsu with a chain, Getsuga Tensho black-red energy
 @ ichigo-kurosaki-mascara-hollow | Bleach (Arrancar arc) | Ichigo with his Hollow mask: white skull mask with red stripes, black and gold eyes, black Bankai coat, Tensa Zangetsu
@@ -245,17 +245,17 @@
 @ sukuna | Jujutsu Kaisen | Sukuna in Yuji's body: pink hair, extra pair of eyes under his eyes, black tattoos on face and body, evil grin, Malevolent Shrine
 @ maki-zenin | Jujutsu Kaisen | Maki Zenin: dark green hair in a ponytail, glasses, black uniform, polearm cursed tool
 @ toge-inumaki | Jujutsu Kaisen | Toge Inumaki: light grey hair, purple eyes, high collar covering his mouth, snake-eye marks on his tongue and cheeks
-@ panda | Jujutsu Kaisen | Panda: a giant talking panda wearing a Jujutsu High jacket | criatura
+@ panda | Jujutsu Kaisen | Panda from Jujutsu Kaisen: big talking cursed corpse panda with black and white fur standing upright, wearing a Jujutsu High uniform jacket | criatura
 @ kento-nanami | Jujutsu Kaisen | Kento Nanami: blond hair parted to the side, green tinted goggles, beige suit, leopard-pattern tie, bandaged blade
 @ aoi-todo | Jujutsu Kaisen | Aoi Todo: huge muscular man with a topknot, scar over his eye, tight white shirt, clapping hands
 @ suguru-geto | Jujutsu Kaisen | Suguru Geto: long black hair in a half bun, stretched earlobes, black and orange kesa robe, cursed spirits behind him
-@ mahito | Jujutsu Kaisen | Mahito: long blue-grey hair, mismatched eyes, stitched patchwork face, white cloak, unsettling smile
+@ mahito | Jujutsu Kaisen | Mahito from Jujutsu Kaisen: young cursed spirit with long blue-grey hair in a half ponytail, mismatched eyes, patchwork face with visible stitches, dark shirt and loose pants, a stitched hand stretching and deforming, creepy playful smile
 @ yuta-okkotsu | Jujutsu Kaisen | Yuta Okkotsu: black messy hair, dark circles under his eyes, white Jujutsu High uniform, katana, the curse Rika behind him
 @ toji-fushiguro | Jujutsu Kaisen | Toji Fushiguro: short black hair, scar on his lip, tight black shirt, muscular, worm-like curse around his body, Inverted Spear of Heaven
-@ jogo | Jujutsu Kaisen | Jogo: volcano-headed cursed spirit with a single eye, grey skin, white robe, fire and lava | criatura
+@ jogo | Jujutsu Kaisen | Jogo from Jujutsu Kaisen: short cursed spirit with a volcano-shaped head that erupts fire, one large eye, grey skin, white robe with a black sash, small black spots, magma and flames | criatura
 @ gojo-satoru-estudante | Jujutsu Kaisen (Hidden Inventory arc) | TEENAGE Gojo as a student: spiky white hair, round black sunglasses, black high-collar school uniform, cocky smile
 @ gojo-satoru-expansao-de-dominio | Jujutsu Kaisen | Gojo using Domain Expansion Infinite Void: blindfold removed, bright glowing blue eyes, white hair, hand sign, cosmic galaxy void behind him
-@ sukuna-forma-verdadeira | Jujutsu Kaisen | Sukuna in his true Heian form: four arms, second face on the right side of his face, pink hair, white kimono, black tattoos
+@ sukuna-forma-verdadeira | Jujutsu Kaisen | Ryomen Sukuna's true Heian form from Jujutsu Kaisen: tall man with four arms, a second face on the right side of his face with two extra eyes, short spiky pink hair, black tattoos, white kimono with a black sash, mouth on his stomach, cruel grin
 # My Hero Academia
 @ izuku-midoriya | My Hero Academia | Izuku Midoriya (Deku): curly dark green hair, freckles, green eyes, green hero costume with white mouth guard, red boots
 @ katsuki-bakugo | My Hero Academia | Katsuki Bakugo: spiky ash-blond hair, red eyes, angry face, black and orange hero costume with grenade gauntlets, explosions
@@ -265,15 +265,15 @@
 @ eijiro-kirishima | My Hero Academia | Eijiro Kirishima: spiky red hair, sharp teeth, shirtless hero costume with red shoulder guards, hardened rock-like skin
 @ momo-yaoyorozu | My Hero Academia | Momo Yaoyorozu: long black hair in a ponytail, red hero costume, creating items from her body
 @ tsuyu-asui | My Hero Academia | Tsuyu Asui: long dark green hair tied at the end, frog-like big eyes, green bodysuit with goggles, long tongue
-@ fumikage-tokoyami | My Hero Academia | Fumikage Tokoyami: bird head with black feathers, red eyes, dark cloak, shadow monster Dark Shadow behind him
+@ fumikage-tokoyami | My Hero Academia | Fumikage Tokoyami from My Hero Academia: boy with a black bird head and feathers, red eyes, yellow beak, dark purple hero cloak; the shadow monster Dark Shadow with glowing yellow eyes behind him
 @ all-might | My Hero Academia | All Might in his muscular hero form: two antenna-like blond bangs, huge smile, shadowed eyes, blue red and white costume, enormous build
 @ shota-aizawa | My Hero Academia | Shota Aizawa (Eraser Head): messy long black hair, stubble, red glowing eyes, black clothes, grey capture scarf, yellow goggles
 @ endeavor | My Hero Academia | Endeavor: tall muscular hero with a beard and mustache made of flames, dark blue costume, scar over his left eye
 @ hawks | My Hero Academia | Hawks: messy blond hair, golden eyes, big red wings, brown jacket, headphones, yellow goggles
-@ tomura-shigaraki | My Hero Academia | Tomura Shigaraki: messy light blue hair, red eyes, cracked skin, severed hands on his face and body, black clothes, decay spreading
+@ tomura-shigaraki | My Hero Academia | Tomura Shigaraki from My Hero Academia: thin man with messy light blue-grey hair, red eyes, dry cracked skin and scars on his lips, severed pale hands attached to his face, arms and chest, black long-sleeve shirt and pants, decay crumbling the ground
 @ dabi | My Hero Academia | Dabi: spiky black hair, purple burned skin stitched to normal skin, turquoise eyes, dark coat, blue flames
 @ himiko-toga | My Hero Academia | Himiko Toga: blond hair in two messy buns, yellow cat-like eyes, fangs, school uniform with cardigan, knife and blood vials
-@ all-for-one | My Hero Academia | All For One: tall man in a black suit with a scarred faceless head and a black life-support mask with tubes
+@ all-for-one | My Hero Academia | All For One from My Hero Academia: tall man in a black suit, no face above his mouth only a scarred mass, black metallic life-support mask with tubes covering his head, black tendrils of power from his arm
 @ izuku-midoriya-full-cowl-8 | My Hero Academia | Deku in Full Cowl: green hero costume, green lightning crackling over his whole body, mid-movement
 @ izuku-midoriya-one-for-all-100 | My Hero Academia | Deku using One For All at 100%: arm glowing with red and green lightning, cracked bones, screaming with determination
 @ izuku-midoriya-vigilante | My Hero Academia | Vigilante Deku: ragged dark green costume, torn cape, black scarf-like quirk Blackwhip, dirty exhausted face, glowing eyes
@@ -314,17 +314,17 @@
 @ mitsuri-kanroji | Demon Slayer: Kimetsu no Yaiba | Mitsuri Kanroji: long pink and green braids, white haori, open uniform, whip-like flexible sword
 @ muichiro-tokito | Demon Slayer: Kimetsu no Yaiba | Muichiro Tokito: long black hair with teal tips, blank teal eyes, oversized uniform, mist breathing
 @ gyomei-himejima | Demon Slayer: Kimetsu no Yaiba | Gyomei Himejima: huge blind monk, scar on forehead, prayer beads, axe and spiked flail on a chain, tears
-@ akaza | Demon Slayer: Kimetsu no Yaiba | Akaza: short pink hair, blue line tattoos all over his body, yellow eyes with kanji, martial arts pose
-@ kokushibo | Demon Slayer: Kimetsu no Yaiba | Kokushibo: six eyes, long black hair in a high ponytail, purple samurai kimono, sword covered in eyes
-@ muzan-kibutsuji | Demon Slayer: Kimetsu no Yaiba | Muzan Kibutsuji: wavy black hair, red cat-like eyes, white fedora and elegant black suit
-@ doma | Demon Slayer: Kimetsu no Yaiba | Doma: long blond hair with blood-red streaks, rainbow eyes, smiling, golden fans, ice crystals
+@ akaza | Demon Slayer: Kimetsu no Yaiba | Akaza from Demon Slayer: Upper Rank Three demon, short spiky pink hair, pale skin covered in dark blue line tattoos, golden eyes with the kanji for "Upper Rank" and "Three", dark blue vest open, white pants, snowflake compass pattern under his feet
+@ kokushibo | Demon Slayer: Kimetsu no Yaiba | Kokushibo from Demon Slayer: Upper Rank One demon with six eyes (three on each side, crimson with yellow), long black hair in a high ponytail, purple and black samurai kimono with hakama, katana with flesh and eyes on the blade
+@ muzan-kibutsuji | Demon Slayer: Kimetsu no Yaiba | Muzan Kibutsuji from Demon Slayer: pale man with wavy black hair, red cat-like eyes with slit pupils, white fedora hat, elegant black Western suit with white shirt and red tie
+@ doma | Demon Slayer: Kimetsu no Yaiba | Doma from Demon Slayer: Upper Rank Two demon, long blond hair with a blood-red streak on his head, rainbow-colored eyes with kanji, cheerful empty smile, black and gold cult robe, golden iron fans, ice crystal flowers
 @ tanjiro-kamado-hinokami-kagura | Demon Slayer: Kimetsu no Yaiba | Tanjiro using Hinokami Kagura: swinging his black katana in a big blazing fire arc, checkered haori
 @ tanjiro-kamado-marca-do-cacador | Demon Slayer: Kimetsu no Yaiba | Tanjiro Kamado with the Demon Slayer Mark: flame-shaped red mark on his forehead, glowing red-hot crimson katana, checkered green and black haori, hanafuda earrings
 @ nezuko-kamado-despertar | Demon Slayer: Kimetsu no Yaiba | awakened Nezuko: vine-like markings on her face and body, single horn on her forehead, long hair, pink kimono, fierce demon eyes
 @ zenitsu-agatsuma-setima-forma | Demon Slayer: Kimetsu no Yaiba | Zenitsu Agatsuma using Thunder Breathing Seventh Form: Flaming Thunder God: yellow-orange hair, triangle patterned haori, sword drawn, golden flaming lightning dragon
 # Fullmetal Alchemist
 @ edward-elric | Fullmetal Alchemist: Brotherhood | 15-year-old Edward Elric: short stature, long blond braid, golden eyes, black jacket and black leather pants, white gloves, metal automail right arm visible, clapping hands for alchemy
-@ alphonse-elric | Fullmetal Alchemist: Brotherhood | Alphonse Elric: tall suit of grey armor with spiked shoulders, red loincloth, glowing eyes in the helmet | criatura
+@ alphonse-elric | Fullmetal Alchemist: Brotherhood | Alphonse Elric from Fullmetal Alchemist: Brotherhood: tall hollow suit of grey medieval armor with spikes on the shoulders, a horn-like spike on the helmet, white tassel on the helmet, red loincloth, glowing eyes in the dark helmet slit | criatura
 @ roy-mustang | Fullmetal Alchemist: Brotherhood | Roy Mustang: black hair, dark eyes, blue military uniform, white gloves with transmutation circles, snapping fire
 @ riza-hawkeye | Fullmetal Alchemist: Brotherhood | Riza Hawkeye: blond hair tied up, brown eyes, blue military uniform, pistols
 @ alex-louis-armstrong | Fullmetal Alchemist: Brotherhood | Alex Louis Armstrong: bald with a single blond curl, mustache, muscular, sparkles
@@ -332,19 +332,19 @@
 @ scar | Fullmetal Alchemist: Brotherhood | Scar: Ishvalan with dark skin, X-shaped scar on forehead, red eyes, tattooed right arm
 @ king-bradley | Fullmetal Alchemist: Brotherhood | King Bradley: older man with eyepatch, mustache, Führer uniform, sabers
 @ greed | Fullmetal Alchemist: Brotherhood | Greed: spiky black hair, sunglasses, fur-collared vest, Ouroboros tattoo, black carbon shield skin
-@ envy | Fullmetal Alchemist: Brotherhood | Envy: long spiky green hair, purple eyes, black crop top and skort, Ouroboros tattoo on his thigh
+@ envy | Fullmetal Alchemist: Brotherhood | Envy from Fullmetal Alchemist: Brotherhood: slender homunculus with long spiky dark green hair, purple eyes, black crop top and skort with a headband, red Ouroboros tattoo on his thigh, cruel grin
 @ olivier-armstrong | Fullmetal Alchemist: Brotherhood | Olivier Mira Armstrong: long blond hair covering one eye, blue military greatcoat, saber
 @ van-hohenheim | Fullmetal Alchemist: Brotherhood | Van Hohenheim: blond hair in a ponytail, beard, glasses, long coat
-@ pai | Fullmetal Alchemist: Brotherhood | Father: elderly blond man with a beard and white robe, black eyes and tentacle-like shadows
+@ pai | Fullmetal Alchemist: Brotherhood | Father from Fullmetal Alchemist: Brotherhood: old man with long blond hair and beard, golden eyes, white robe, sitting on a stone throne connected to pipes, black shadow tendrils with eyes behind him
 @ edward-elric-alquimista-federal | Fullmetal Alchemist: Brotherhood | Edward Elric as the Fullmetal Alchemist, State Alchemist: long blond braid, golden eyes, red coat with Flamel cross, black clothes, raising the silver State Alchemist pocket watch, automail arm transformed into a blade, blue alchemy lightning
 # Death Note
 @ light-yagami | Death Note | Light Yagami: neat light brown hair, brown eyes, school uniform or brown suit, confident smile
 @ l | Death Note | L: messy black hair, pale skin, panda dark circles under his eyes, white long-sleeve shirt, jeans, crouching barefoot on a chair, sweets
 @ misa-amane | Death Note | Misa Amane: blond pigtails, gothic lolita black dress, cross necklace
-@ ryuk | Death Note | Ryuk the Shinigami: tall black feathered death god with spiky hair, wide grin, bulging eyes, holding a red apple | criatura
+@ ryuk | Death Note | Ryuk from Death Note: tall gangly shinigami with blue-grey skin, spiky black feather-like hair, bulging yellow eyes with red pupils, huge grin with big lips, black leather outfit with belts and chains, black feathered wings, holding a red apple | criatura
 @ near | Death Note | Near: white curly hair, pale, white pajamas, toy robot, sitting with one knee up
 @ mello | Death Note | Mello: blond bob, black leather outfit, scar on his face, chocolate bar
-@ rem | Death Note | Rem the Shinigami: white skeletal female death god with bandages and bones | criatura
+@ rem | Death Note | Rem the shinigami from Death Note: tall white female shinigami with a skeletal body, bone-like plates, bandaged parts, single visible yellow eye, long bone spikes on her head, white feathered wings | criatura
 @ soichiro-yagami | Death Note | Soichiro Yagami: Light's father, grey hair, glasses, mustache, police detective suit
 @ light-yagami-kira | Death Note | Light Yagami as Kira: evil smile, red glowing eyes, writing in the black Death Note notebook
 # Hunter x Hunter
@@ -355,8 +355,8 @@
 @ hisoka-morow | Hunter x Hunter (2011) | Hisoka: red hair slicked up, star and teardrop face paint, jester outfit, playing cards, Bungee Gum
 @ chrollo-lucilfer | Hunter x Hunter (2011) | Chrollo Lucilfer: slicked-back black hair, cross tattoo on forehead, black fur coat, book Skill Hunter
 @ netero | Hunter x Hunter (2011) | Isaac Netero: old man with a long white beard, white robe, the giant golden Bodhisattva of Nen behind him
-@ meruem | Hunter x Hunter (2011) | Meruem, the Chimera Ant King: green insectoid humanoid with a long tail and white head crest | criatura
-@ neferpitou | Hunter x Hunter (2011) | Neferpitou: cat-like humanoid with fluffy white hair, cat ears, red eyes, tail | criatura
+@ meruem | Hunter x Hunter (2011) | Meruem from Hunter x Hunter: Chimera Ant King with green-blue skin, smooth helmet-like head with two antenna points, purple pupils, segmented tail with a spike, armored chest, white collar, calm imposing face | criatura
+@ neferpitou | Hunter x Hunter (2011) | Neferpitou from Hunter x Hunter: Royal Guard chimera ant with fluffy white curly hair, cat ears, red eyes with slit pupils, white and black outfit, long thin tail, sharp claws, the doll-doctor Nen beast behind | criatura
 @ illumi-zoldyck | Hunter x Hunter (2011) | Illumi Zoldyck: long black hair, cold blank eyes, green tunic, needles
 @ feitan | Hunter x Hunter (2011) | Feitan: short black hair, high collar, black clothes, umbrella sword
 @ biscuit-krueger | Hunter x Hunter (2011) | Biscuit Krueger: small blond girl in a pink dress with pigtails
@@ -393,14 +393,14 @@
 
 # One Punch Man
 @ saitama | One Punch Man | Saitama: completely bald, plain face, yellow jumpsuit with zipper, white cape, red gloves and boots
-@ genos | One Punch Man | Genos: cyborg with spiky blond hair, black and yellow eyes, metal arms and chest, black pants
+@ genos | One Punch Man | Genos from One Punch Man: cyborg with spiky blond hair, black and yellow cyborg eyes, black metal arms with gold rings, black metal plates on his chest and shoulders, black pants, palm cannons glowing
 @ tatsumaki | One Punch Man | Tatsumaki: small woman with curly green hair, green eyes, tight black dress with slits, floating with green psychic aura
 @ fubuki | One Punch Man | Fubuki: short black bob hair, green eyes, white fur coat, green psychic aura
 @ bang | One Punch Man | Silver Fang (Bang): old martial artist with spiky white hair and mustache, black and white gi
 @ king | One Punch Man | King: tall muscular man with short blond hair and three scars over his left eye, green t-shirt, holding a video game controller
 @ mumen-rider | One Punch Man | Mumen Rider: man in a green helmet and goggles, blue jacket, bicycle
 @ garou | One Punch Man | Garou: spiky silver hair, sharp eyes, black tank top, torn, martial arts stance
-@ boros | One Punch Man | Lord Boros: one-eyed alien warlord with blue skin, golden armor
+@ boros | One Punch Man | Lord Boros from One Punch Man: alien warlord with blue skin, one big eye in the center of his face, spiky dark blue hair, golden ornate armor with a high collar and red gems; or released form with glowing red veins
 @ sonic-veloz | One Punch Man | Speed-o'-Sound Sonic: black hair in a ponytail, purple scarf, black ninja suit, katana
 @ metal-bat | One Punch Man | Metal Bat: teenage delinquent hero with a brown pompadour, bandaged forehead, black school gakuran, metal baseball bat on his shoulder, blood on his face
 @ atomic-samurai | One Punch Man | Atomic Samurai: middle-aged swordsman with long black hair tied back, stubble, brown samurai kimono with a white hakama, katana half drawn
@@ -443,16 +443,16 @@
 @ yugi-muto-farao-atem | Yu-Gi-Oh! Duel Monsters (Millennium World arc) | Pharaoh Atem: tan skin, Egyptian white robe, gold jewelry, purple cape
 # Pokémon
 @ ash-ketchum | Pokémon (original series) | Ash Ketchum (10 years old): spiky black hair, red and white cap, blue vest, green gloves, Pikachu on his shoulder
-@ pikachu | Pokémon (original series) | Pikachu: small yellow electric mouse Pokémon with red cheeks and lightning-bolt tail | criatura
+@ pikachu | Pokémon (original series) | Pikachu from Pokémon: small yellow electric mouse Pokémon with long black-tipped ears, red round cheeks, lightning-bolt shaped tail, brown stripes on its back, sparking electricity | criatura
 @ misty | Pokémon (original series) | Misty: orange hair in a side ponytail, yellow crop top, red suspenders, shorts
 @ brock | Pokémon (original series) | Brock: spiky brown hair, squinting eyes, orange shirt, green vest
 @ gary-oak | Pokémon (original series) | Gary Oak: 10-year-old rival trainer with spiky brown hair, purple shirt, black pants, pendant, cocky smirk, holding a Poké Ball
 @ jessie | Pokémon (original series) | Jessie of Team Rocket: long magenta hair, white Team Rocket uniform with red R
 @ james | Pokémon (original series) | James of Team Rocket: blue-lavender hair, white Team Rocket uniform with red R, rose
-@ meowth | Pokémon (original series) | Meowth: cream-colored cat Pokémon with a gold coin on its forehead | criatura
-@ mewtwo | Pokémon (original series) | Mewtwo: tall psychic purple and white Pokémon with long tail | criatura
-@ charizard | Pokémon (original series) | Charizard: orange dragon Pokémon with blue-green wings and flaming tail | criatura
-@ lucario | Pokémon (Diamond and Pearl) | Lucario: blue and black jackal Pokémon with spikes on its hands | criatura
+@ meowth | Pokémon (original series) | Meowth from Pokémon (Team Rocket): cream-colored cat Pokémon standing on two legs, gold koban coin on its forehead, brown feet, curled tail, sly grin | criatura
+@ mewtwo | Pokémon (original series) | Mewtwo from Pokémon: tall humanoid psychic Pokémon with pale purple-grey skin, purple long tail and stomach, tube connecting the back of its head to its neck, three-fingered hands with round fingertips, purple eyes, psychic blue aura | criatura
+@ charizard | Pokémon (original series) | Charizard from Pokémon: large orange dragon-like Pokémon with a cream belly, blue-green inner wings, two horns on the back of its head, flame burning on the tip of its tail | criatura
+@ lucario | Pokémon (Diamond and Pearl) | Lucario from Pokémon: bipedal jackal-like Pokémon with blue and black fur, cream chest fur, red eyes, spikes on the back of its hands and chest, blue aura sphere | criatura
 @ ash-ketchum-campeao-mundial | Pokémon Journeys | Ash Ketchum (10 years old) as World Champion in Pokémon Journeys: spiky black hair, white and blue cap with a red Poké Ball symbol, blue and white jacket, Pikachu on his shoulder, holding the championship trophy
 # Sailor Moon
 @ usagi-tsukino | Sailor Moon (classic 1992 anime) | Usagi Tsukino as Sailor Moon: blonde odango hairstyle with long twin tails, red crescent tiara, sailor uniform
@@ -546,7 +546,7 @@
 @ magna-swing | Black Clover | Magna Swing: blond pompadour, sunglasses, Black Bull robe, fire ball magic, rebel grin
 @ vanessa-enoteca | Black Clover | Vanessa Enoteca: long pink hair, witch outfit, red thread magic
 @ charmy-pappitson | Black Clover | Charmy Pappitson: tiny girl with fluffy white hair and black eyes, Black Bull robe, eating, sheep-chef cotton magic clouds
-@ liebe | Black Clover | Liebe: small devil with black horns, black skin markings, red eyes, black wing, the five-leaf grimoire | criatura
+@ liebe | Black Clover | Liebe from Black Clover: small black devil with spiky white hair, two black horns, red eyes, black markings on his skin, one black wing | criatura
 @ asta-forma-demoniaca | Black Clover | Asta in Black Asta / Devil Union form: black horn on his head, one black wing, red eyes, black anti-magic aura
 # Haikyuu!!
 @ shoyo-hinata | Haikyuu!! | Shoyo Hinata: short spiky orange hair, brown eyes, black Karasuno volleyball jersey number 10, jumping to spike
@@ -616,8 +616,8 @@
 @ cha-hae-in | Solo Leveling | Cha Hae-In: S-rank hunter with blond hair in a ponytail, grey hunter armor, sword
 @ go-gunhee | Solo Leveling | Go Gunhee: elderly Korean Hunter Association chairman with grey hair and mustache, suit
 @ thomas-andre | Solo Leveling | Thomas Andre: huge muscular blond American hunter, sunglasses, black vest
-@ igris | Solo Leveling | Igris: shadow knight in dark crimson armor with red plume and glowing eyes | criatura
-@ beru | Solo Leveling | Beru: ant king shadow soldier, black insect exoskeleton, wings, sharp claws, glowing purple eyes | criatura
+@ igris | Solo Leveling | Igris from Solo Leveling: shadow knight in dark crimson-black full plate armor with a long red plume on the helmet, glowing purple eyes, black shadow smoke, long sword | criatura
+@ beru | Solo Leveling | Beru from Solo Leveling: humanoid ant king shadow soldier with black glossy insect exoskeleton, long mandibles, two pairs of insect wings, sharp clawed arms, glowing purple eyes | criatura
 @ baek-yoonho | Solo Leveling | Baek Yoonho: S-rank hunter, white hair, transformed into a white tiger beast with claws
 @ sung-jinwoo-cacador-rank-e | Solo Leveling | Sung Jinwoo as an E-rank hunter: thin, shy, black hair, cheap jacket
 @ sung-jinwoo-monarca-das-sombras | Solo Leveling | Sung Jinwoo as the Shadow Monarch: black armor-like coat, purple eyes, huge shadow army behind him
@@ -645,7 +645,7 @@
 @ guts | Berserk (1997) | Guts: spiky black hair, scar, black armor, enormous Dragon Slayer sword, iron prosthetic left hand
 @ griffith | Berserk (1997) | Griffith (Golden Age): long wavy silver-white hair, blue eyes, white Band of the Hawk armor with hawk helmet, white cape, saber, beautiful and charismatic
 @ casca | Berserk (1997) | Casca: dark skin, short black hair, brown eyes, Band of the Hawk armor, sword
-@ zodd | Berserk (1997) | Nosferatu Zodd: huge winged demon with horns, lion-like face, muscular body, giant sword | criatura
+@ zodd | Berserk (1997) | Nosferatu Zodd from Berserk: huge demon apostle with a lion-like head with big curved horns, wild hair, muscular body, black bat wings, giant sword | criatura
 @ schierke | Berserk | Schierke: young witch girl with long dark hair, big pointed hat, cloak, wooden staff, glowing spirit magic
 @ puck | Berserk (1997) | Puck: tiny elf with butterfly wings, big round eyes, glowing | criatura
 @ guts-armadura-berserker | Berserk | Guts in Berserker Armor: dark wolf-like helmet, glowing eyes, Dragon Slayer sword
@@ -675,11 +675,11 @@
 @ wiz | KonoSuba | Wiz: lich shopkeeper with long brown hair, purple eyes, purple robe dress, gentle smile, magic circle
 @ yunyun | KonoSuba | Yunyun: Crimson Demon girl with black hair tied with a pink ribbon, red eyes, black and pink outfit, wand
 # Overlord
-@ ainz-ooal-gown | Overlord | Ainz Ooal Gown: skeletal overlord with glowing red eyes, black and purple robe, staff of Ainz Ooal Gown | criatura
+@ ainz-ooal-gown | Overlord | Ainz Ooal Gown from Overlord: undead skeleton lich with a white skull and red glowing pupils, black and purple ornate robe with gold trim and a high collar, golden ring, red orb in his ribcage, holding the golden Staff of Ainz Ooal Gown with snake heads | criatura
 @ albedo | Overlord | Albedo: Overseer of the Floor Guardians with long black hair, two white curved horns, golden eyes, white gown, large black feathered wings
 @ shalltear-bloodfallen | Overlord | Shalltear Bloodfallen: vampire girl with long silver hair, red eyes, black gothic ball gown with frills, bonnet, lance
 @ demiurge | Overlord | Demiurge: demon with black slicked hair, round glasses, orange and red pinstriped suit, silver segmented tail
-@ cocytus | Overlord | Cocytus: tall light blue insect warrior with four arms, icy armor exoskeleton, holding four weapons, cold breath | criatura
+@ cocytus | Overlord | Cocytus from Overlord: tall light blue insect warrior with an ice crystal exoskeleton, mantis-like head, four arms each holding a weapon, frost breath | criatura
 @ sebas-tian | Overlord | Sebas Tian: elderly butler with white hair and white beard, perfect black butler suit, white gloves, martial arts stance
 @ aura-bella-fiora | Overlord | Aura Bella Fiora: dark elf girl with blond hair, whip
 @ mare-bello-fiore | Overlord | Mare Bello Fiore: dark elf boy with blond hair, dress, staff
@@ -727,7 +727,7 @@
 @ shoei-barou | Blue Lock | Shoei Barou: dark skin, black slicked-back hair, crown-like ego, Blue Lock bodysuit, arrogant king pose
 @ sae-itoshi | Blue Lock | Sae Itoshi: dark red hair, teal eyes, white Japan U-20 jersey
 # Assassination Classroom
-@ koro-sensei | Assassination Classroom | Koro-sensei: yellow octopus-like teacher with a round head, huge permanent smile, black graduation gown, small mortarboard hat, many tentacles | criatura
+@ koro-sensei | Assassination Classroom | Koro-sensei from Assassination Classroom: tall yellow octopus-like teacher with a big round head, huge permanent grin, tiny eyes, small black mortarboard hat with a crescent moon, black graduation gown, many yellow tentacles | criatura
 @ nagisa-shiota | Assassination Classroom | Nagisa Shiota: slender boy with long blue hair in two pigtails, blue eyes, white shirt and black vest of Class 3-E, rubber knife hidden behind him
 @ karma-akabane | Assassination Classroom | Karma Akabane: red hair, sly golden eyes, black blazer worn open, rubber knife and grin
 @ tadaomi-karasuma | Assassination Classroom | Tadaomi Karasuma: stern man with short black hair, black suit, military stance
@@ -811,7 +811,7 @@
 @ taki-tachibana | Your Name. | Taki Tachibana: high school boy with black hair, Tokyo school uniform
 @ mitsuha-miyamizu | Your Name. | Mitsuha Miyamizu: black hair with red braided cord, shrine maiden or school uniform
 # Studio Ghibli
-@ totoro | My Neighbor Totoro | Totoro: big round grey forest spirit with pointed ears, wide grin, white belly | criatura
+@ totoro | My Neighbor Totoro | Totoro from My Neighbor Totoro: big round grey forest spirit with a light chest with grey chevron marks, pointed ears, huge wide grin, whiskers, small leaf on his head | criatura
 @ san | Princess Mononoke | San: girl with short dark hair, red face paint, white wolf pelt cape, bone mask, spear, wolf beside her
 @ ashitaka | Princess Mononoke | Ashitaka: young warrior with dark hair in a topknot, blue and brown tunic, cursed arm, bow, red elk Yakul
 @ chihiro-ogino | Spirited Away | Chihiro Ogino: 10-year-old girl with brown hair in a ponytail, striped green shirt, red shoes

@@ -56,7 +56,7 @@ TEMPO = [
     'at night under a starry sky and a big moon', 'in light rain with wet reflective surfaces and grey clouds',
     'in thick morning fog with sunbeams cutting through', 'under a dark stormy sky with lightning in the distance',
     'at twilight blue hour with the first lights turning on', 'on a windy overcast day with fast moving clouds',
-    'at night lit by fire and lanterns', 'on a hot hazy day with shimmering air',
+    'at night lit by fires and glowing lights', 'on a hot hazy day with shimmering air',
 ]
 PALETA = [
     'warm orange and gold tones', 'cool blue and teal tones', 'vivid green and yellow tones', 'purple and pink tones',
@@ -168,9 +168,12 @@ def main():
         compo = COMPOSICAO[(k * 5 + h // 13) % len(COMPOSICAO)]
         partes = [
             f"Anime illustration from \"{serie}\": {d['desc']}.",
-            f"Draw exactly this character at this age and in this exact form and outfit, in the colorful official art"
-            f" style of the {serie} anime: clean line art, cel shading, accurate hair, eye, skin and outfit colors."
-            " Do not mix in looks from other arcs or ages.",
+            (f"Draw exactly this creature in this exact form, in the colorful official art style of the {serie} anime:"
+             " clean line art, cel shading, accurate body shape, proportions, markings and colors. Do not turn it into"
+             " a human and do not mix in other forms." if criatura else
+             f"Draw exactly this character at this age and in this exact form and outfit, in the colorful official art"
+             f" style of the {serie} anime: clean line art, cel shading, accurate body shape, markings, hair, eye, skin"
+             " and outfit colors. Do not mix in looks from other arcs, forms or ages."),
             f"Pose: {pose}.",
             f"Framing: {enquadra}.",
             f"Background (important, detailed and clearly visible, not plain, not just an aura or a blur): {cenario},"
