@@ -1014,7 +1014,7 @@
   },
   {
    "id": "bulma",
-   "codigo": "64H",
+   "codigo": "65H",
    "grupo": "H",
    "nome": "Bulma",
    "versao": null,
@@ -1046,7 +1046,7 @@
   },
   {
    "id": "yamcha",
-   "codigo": "12H",
+   "codigo": "13H",
    "grupo": "H",
    "nome": "Yamcha",
    "versao": null,
@@ -2155,7 +2155,7 @@
   },
   {
    "id": "usopp",
-   "codigo": "27H",
+   "codigo": "28H",
    "grupo": "H",
    "nome": "Usopp",
    "versao": null,
@@ -2220,7 +2220,7 @@
   },
   {
    "id": "tony-tony-chopper",
-   "codigo": "6H",
+   "codigo": "7H",
    "grupo": "H",
    "nome": "Tony Tony Chopper",
    "versao": null,
@@ -2808,7 +2808,7 @@
   },
   {
    "id": "orihime-inoue",
-   "codigo": "1H",
+   "codigo": "2H",
    "grupo": "H",
    "nome": "Orihime Inoue",
    "versao": null,
@@ -3952,7 +3952,7 @@
   },
   {
    "id": "tsuyu-asui",
-   "codigo": "7H",
+   "codigo": "8H",
    "grupo": "H",
    "nome": "Tsuyu Asui",
    "versao": null,
@@ -4638,7 +4638,7 @@
   },
   {
    "id": "connie-springer",
-   "codigo": "53H",
+   "codigo": "54H",
    "grupo": "H",
    "nome": "Connie Springer",
    "versao": null,
@@ -4671,7 +4671,7 @@
   },
   {
    "id": "sasha-blouse",
-   "codigo": "14H",
+   "codigo": "15H",
    "grupo": "H",
    "nome": "Sasha Blouse",
    "versao": null,
@@ -4704,7 +4704,7 @@
   },
   {
    "id": "historia-reiss",
-   "codigo": "36H",
+   "codigo": "37H",
    "grupo": "H",
    "nome": "Historia Reiss",
    "versao": null,
@@ -5458,7 +5458,7 @@
   },
   {
    "id": "winry-rockbell",
-   "codigo": "72H",
+   "codigo": "73H",
    "grupo": "H",
    "nome": "Winry Rockbell",
    "versao": null,
@@ -5718,7 +5718,7 @@
   },
   {
    "id": "light-yagami",
-   "codigo": "80G",
+   "codigo": "81G",
    "grupo": "G",
    "nome": "Light Yagami",
    "versao": null,
@@ -5750,7 +5750,7 @@
   },
   {
    "id": "l",
-   "codigo": "29H",
+   "codigo": "30H",
    "grupo": "H",
    "nome": "L",
    "versao": null,
@@ -5782,7 +5782,7 @@
   },
   {
    "id": "misa-amane",
-   "codigo": "32H",
+   "codigo": "33H",
    "grupo": "H",
    "nome": "Misa Amane",
    "versao": null,
@@ -5846,7 +5846,7 @@
   },
   {
    "id": "near",
-   "codigo": "20H",
+   "codigo": "21H",
    "grupo": "H",
    "nome": "Near",
    "versao": null,
@@ -5878,7 +5878,7 @@
   },
   {
    "id": "mello",
-   "codigo": "41H",
+   "codigo": "42H",
    "grupo": "H",
    "nome": "Mello",
    "versao": null,
@@ -5942,7 +5942,7 @@
   },
   {
    "id": "soichiro-yagami",
-   "codigo": "81H",
+   "codigo": "82H",
    "grupo": "H",
    "nome": "Soichiro Yagami",
    "versao": null,
@@ -6072,7 +6072,7 @@
   },
   {
    "id": "leorio-paradinight",
-   "codigo": "13H",
+   "codigo": "14H",
    "grupo": "H",
    "nome": "Leorio Paradinight",
    "versao": null,
@@ -7187,7 +7187,7 @@
   },
   {
    "id": "king",
-   "codigo": "71H",
+   "codigo": "72H",
    "grupo": "H",
    "nome": "King",
    "versao": null,
@@ -7219,7 +7219,7 @@
   },
   {
    "id": "mumen-rider",
-   "codigo": "76H",
+   "codigo": "77H",
    "grupo": "H",
    "nome": "Mumen Rider",
    "versao": null,
@@ -7843,7 +7843,7 @@
   },
   {
    "id": "happy",
-   "codigo": "82H",
+   "codigo": "83H",
    "grupo": "H",
    "nome": "Happy",
    "versao": null,
@@ -8105,7 +8105,7 @@
   },
   {
    "id": "yugi-muto",
-   "codigo": "19H",
+   "codigo": "20H",
    "grupo": "H",
    "nome": "Yugi Muto",
    "versao": null,
@@ -8170,7 +8170,7 @@
   },
   {
    "id": "joey-wheeler",
-   "codigo": "46H",
+   "codigo": "47H",
    "grupo": "H",
    "nome": "Joey Wheeler",
    "versao": null,
@@ -8202,8 +8202,8 @@
   },
   {
    "id": "mai-valentine",
-   "codigo": "85G",
-   "grupo": "G",
+   "codigo": "1H",
+   "grupo": "H",
    "nome": "Mai Valentine",
    "versao": null,
    "personagem": "mai-valentine",
@@ -8332,7 +8332,7 @@
   },
   {
    "id": "tea-gardner",
-   "codigo": "80H",
+   "codigo": "81H",
    "grupo": "H",
    "nome": "Tea Gardner",
    "versao": null,
@@ -8364,7 +8364,7 @@
   },
   {
    "id": "ash-ketchum",
-   "codigo": "49H",
+   "codigo": "50H",
    "grupo": "H",
    "nome": "Ash Ketchum",
    "versao": null,
@@ -8429,7 +8429,7 @@
   },
   {
    "id": "misty",
-   "codigo": "54H",
+   "codigo": "55H",
    "grupo": "H",
    "nome": "Misty",
    "versao": null,
@@ -8462,7 +8462,7 @@
   },
   {
    "id": "brock",
-   "codigo": "39H",
+   "codigo": "40H",
    "grupo": "H",
    "nome": "Brock",
    "versao": null,
@@ -8526,7 +8526,7 @@
   },
   {
    "id": "jessie",
-   "codigo": "66H",
+   "codigo": "67H",
    "grupo": "H",
    "nome": "Jessie",
    "versao": null,
@@ -8558,7 +8558,7 @@
   },
   {
    "id": "james",
-   "codigo": "69H",
+   "codigo": "70H",
    "grupo": "H",
    "nome": "James",
    "versao": null,
@@ -8590,7 +8590,7 @@
   },
   {
    "id": "meowth",
-   "codigo": "57H",
+   "codigo": "58H",
    "grupo": "H",
    "nome": "Meowth",
    "versao": null,
@@ -8754,7 +8754,7 @@
   },
   {
    "id": "ami-mizuno",
-   "codigo": "83G",
+   "codigo": "84G",
    "grupo": "G",
    "nome": "Ami Mizuno",
    "versao": "Sailor Mercury",
@@ -8885,7 +8885,7 @@
   },
   {
    "id": "mamoru-chiba",
-   "codigo": "11H",
+   "codigo": "12H",
    "grupo": "H",
    "nome": "Mamoru Chiba",
    "versao": "Tuxedo Mask",
@@ -9048,7 +9048,7 @@
   },
   {
    "id": "shinji-ikari",
-   "codigo": "44H",
+   "codigo": "45H",
    "grupo": "H",
    "nome": "Shinji Ikari",
    "versao": null,
@@ -9146,7 +9146,7 @@
   },
   {
    "id": "misato-katsuragi",
-   "codigo": "35H",
+   "codigo": "36H",
    "grupo": "H",
    "nome": "Misato Katsuragi",
    "versao": null,
@@ -9178,7 +9178,7 @@
   },
   {
    "id": "gendo-ikari",
-   "codigo": "22H",
+   "codigo": "23H",
    "grupo": "H",
    "nome": "Gendo Ikari",
    "versao": null,
@@ -9340,7 +9340,7 @@
   },
   {
    "id": "faye-valentine",
-   "codigo": "10H",
+   "codigo": "11H",
    "grupo": "H",
    "nome": "Faye Valentine",
    "versao": null,
@@ -9373,7 +9373,7 @@
   },
   {
    "id": "ed",
-   "codigo": "60H",
+   "codigo": "61H",
    "grupo": "H",
    "nome": "Ed",
    "versao": null,
@@ -9471,7 +9471,7 @@
   },
   {
    "id": "kagome-higurashi",
-   "codigo": "82G",
+   "codigo": "83G",
    "grupo": "G",
    "nome": "Kagome Higurashi",
    "versao": null,
@@ -9603,7 +9603,7 @@
   },
   {
    "id": "shippo",
-   "codigo": "56H",
+   "codigo": "57H",
    "grupo": "H",
    "nome": "Shippo",
    "versao": null,
@@ -9831,7 +9831,7 @@
   },
   {
    "id": "kobeni-higashiyama",
-   "codigo": "5H",
+   "codigo": "6H",
    "grupo": "H",
    "nome": "Kobeni Higashiyama",
    "versao": null,
@@ -10059,7 +10059,7 @@
   },
   {
    "id": "anya-forger",
-   "codigo": "18H",
+   "codigo": "19H",
    "grupo": "H",
    "nome": "Anya Forger",
    "versao": null,
@@ -10123,7 +10123,7 @@
   },
   {
    "id": "yuri-briar",
-   "codigo": "4H",
+   "codigo": "5H",
    "grupo": "H",
    "nome": "Yuri Briar",
    "versao": null,
@@ -10156,7 +10156,7 @@
   },
   {
    "id": "franky-franklin",
-   "codigo": "58H",
+   "codigo": "59H",
    "grupo": "H",
    "nome": "Franky Franklin",
    "versao": null,
@@ -10188,7 +10188,7 @@
   },
   {
    "id": "damian-desmond",
-   "codigo": "74H",
+   "codigo": "75H",
    "grupo": "H",
    "nome": "Damian Desmond",
    "versao": null,
@@ -10220,7 +10220,7 @@
   },
   {
    "id": "takemichi-hanagaki",
-   "codigo": "78H",
+   "codigo": "79H",
    "grupo": "H",
    "nome": "Takemichi Hanagaki",
    "versao": null,
@@ -10318,7 +10318,7 @@
   },
   {
    "id": "chifuyu-matsuno",
-   "codigo": "15H",
+   "codigo": "16H",
    "grupo": "H",
    "nome": "Chifuyu Matsuno",
    "versao": null,
@@ -10416,7 +10416,7 @@
   },
   {
    "id": "tetta-kisaki",
-   "codigo": "26H",
+   "codigo": "27H",
    "grupo": "H",
    "nome": "Tetta Kisaki",
    "versao": null,
@@ -11524,7 +11524,7 @@
   },
   {
    "id": "daichi-sawamura",
-   "codigo": "17H",
+   "codigo": "18H",
    "grupo": "H",
    "nome": "Daichi Sawamura",
    "versao": null,
@@ -12047,7 +12047,7 @@
   },
   {
    "id": "botan",
-   "codigo": "68H",
+   "codigo": "69H",
    "grupo": "H",
    "nome": "Botan",
    "versao": null,
@@ -12177,7 +12177,7 @@
   },
   {
    "id": "c-c",
-   "codigo": "2H",
+   "codigo": "3H",
    "grupo": "H",
    "nome": "C.C.",
    "versao": null,
@@ -12604,7 +12604,7 @@
   },
   {
    "id": "arataka-reigen",
-   "codigo": "70H",
+   "codigo": "71H",
    "grupo": "H",
    "nome": "Arataka Reigen",
    "versao": null,
@@ -13291,7 +13291,7 @@
   },
   {
    "id": "senku-ishigami",
-   "codigo": "37H",
+   "codigo": "38H",
    "grupo": "H",
    "nome": "Senku Ishigami",
    "versao": null,
@@ -13388,7 +13388,7 @@
   },
   {
    "id": "chrome",
-   "codigo": "24H",
+   "codigo": "25H",
    "grupo": "H",
    "nome": "Chrome",
    "versao": null,
@@ -13421,7 +13421,7 @@
   },
   {
    "id": "gen-asagiri",
-   "codigo": "62H",
+   "codigo": "63H",
    "grupo": "H",
    "nome": "Gen Asagiri",
    "versao": null,
@@ -14008,7 +14008,7 @@
   },
   {
    "id": "puck",
-   "codigo": "65H",
+   "codigo": "66H",
    "grupo": "H",
    "nome": "Puck",
    "versao": null,
@@ -14073,7 +14073,7 @@
   },
   {
    "id": "shinpachi-shimura",
-   "codigo": "40H",
+   "codigo": "41H",
    "grupo": "H",
    "nome": "Shinpachi Shimura",
    "versao": null,
@@ -14269,7 +14269,7 @@
   },
   {
    "id": "elizabeth",
-   "codigo": "21H",
+   "codigo": "22H",
    "grupo": "H",
    "nome": "Elizabeth",
    "versao": null,
@@ -14301,7 +14301,7 @@
   },
   {
    "id": "subaru-natsuki",
-   "codigo": "67H",
+   "codigo": "68H",
    "grupo": "H",
    "nome": "Subaru Natsuki",
    "versao": null,
@@ -14562,7 +14562,7 @@
   },
   {
    "id": "kazuma-sato",
-   "codigo": "34H",
+   "codigo": "35H",
    "grupo": "H",
    "nome": "Kazuma Sato",
    "versao": null,
@@ -15444,7 +15444,7 @@
   },
   {
    "id": "agumon",
-   "codigo": "9H",
+   "codigo": "10H",
    "grupo": "H",
    "nome": "Agumon",
    "versao": null,
@@ -15477,7 +15477,7 @@
   },
   {
    "id": "gabumon",
-   "codigo": "16H",
+   "codigo": "17H",
    "grupo": "H",
    "nome": "Gabumon",
    "versao": null,
@@ -15510,7 +15510,7 @@
   },
   {
    "id": "patamon",
-   "codigo": "55H",
+   "codigo": "56H",
    "grupo": "H",
    "nome": "Patamon",
    "versao": null,
@@ -15741,7 +15741,7 @@
   },
   {
    "id": "tai-kamiya",
-   "codigo": "45H",
+   "codigo": "46H",
    "grupo": "H",
    "nome": "Tai Kamiya",
    "versao": null,
@@ -16363,7 +16363,7 @@
   },
   {
    "id": "irina-jelavic",
-   "codigo": "81G",
+   "codigo": "82G",
    "grupo": "G",
    "nome": "Irina Jelavic",
    "versao": null,
@@ -16395,7 +16395,7 @@
   },
   {
    "id": "rintaro-okabe",
-   "codigo": "59H",
+   "codigo": "60H",
    "grupo": "H",
    "nome": "Rintaro Okabe",
    "versao": null,
@@ -16427,7 +16427,7 @@
   },
   {
    "id": "kurisu-makise",
-   "codigo": "31H",
+   "codigo": "32H",
    "grupo": "H",
    "nome": "Kurisu Makise",
    "versao": null,
@@ -16459,7 +16459,7 @@
   },
   {
    "id": "mayuri-shiina",
-   "codigo": "79H",
+   "codigo": "80H",
    "grupo": "H",
    "nome": "Mayuri Shiina",
    "versao": null,
@@ -16491,7 +16491,7 @@
   },
   {
    "id": "itaru-hashida",
-   "codigo": "63H",
+   "codigo": "64H",
    "grupo": "H",
    "nome": "Itaru Hashida",
    "versao": null,
@@ -16622,7 +16622,7 @@
   },
   {
    "id": "nia-teppelin",
-   "codigo": "25H",
+   "codigo": "26H",
    "grupo": "H",
    "nome": "Nia Teppelin",
    "versao": null,
@@ -17083,7 +17083,7 @@
   },
   {
    "id": "kaoru-kamiya",
-   "codigo": "52H",
+   "codigo": "53H",
    "grupo": "H",
    "nome": "Kaoru Kamiya",
    "versao": null,
@@ -17609,7 +17609,7 @@
   },
   {
    "id": "elizabeth-liones",
-   "codigo": "3H",
+   "codigo": "4H",
    "grupo": "H",
    "nome": "Elizabeth Liones",
    "versao": "Seven Deadly Sins",
@@ -17869,7 +17869,7 @@
   },
   {
    "id": "emma",
-   "codigo": "47H",
+   "codigo": "48H",
    "grupo": "H",
    "nome": "Emma",
    "versao": null,
@@ -18325,7 +18325,7 @@
   },
   {
    "id": "ranpo-edogawa",
-   "codigo": "30H",
+   "codigo": "31H",
    "grupo": "H",
    "nome": "Ranpo Edogawa",
    "versao": null,
@@ -18357,7 +18357,7 @@
   },
   {
    "id": "taiga-aisaka",
-   "codigo": "84G",
+   "codigo": "85G",
    "grupo": "G",
    "nome": "Taiga Aisaka",
    "versao": null,
@@ -18390,7 +18390,7 @@
   },
   {
    "id": "ryuuji-takasu",
-   "codigo": "43H",
+   "codigo": "44H",
    "grupo": "H",
    "nome": "Ryuuji Takasu",
    "versao": null,
@@ -18422,7 +18422,7 @@
   },
   {
    "id": "taki-tachibana",
-   "codigo": "73H",
+   "codigo": "74H",
    "grupo": "H",
    "nome": "Taki Tachibana",
    "versao": null,
@@ -18454,7 +18454,7 @@
   },
   {
    "id": "mitsuha-miyamizu",
-   "codigo": "50H",
+   "codigo": "51H",
    "grupo": "H",
    "nome": "Mitsuha Miyamizu",
    "versao": null,
@@ -18585,7 +18585,7 @@
   },
   {
    "id": "chihiro-ogino",
-   "codigo": "77H",
+   "codigo": "78H",
    "grupo": "H",
    "nome": "Chihiro Ogino",
    "versao": null,
@@ -18716,7 +18716,7 @@
   },
   {
    "id": "kiki",
-   "codigo": "48H",
+   "codigo": "49H",
    "grupo": "H",
    "nome": "Kiki",
    "versao": null,
@@ -19240,7 +19240,7 @@
   },
   {
    "id": "hiyori-iki",
-   "codigo": "51H",
+   "codigo": "52H",
    "grupo": "H",
    "nome": "Hiyori Iki",
    "versao": null,
@@ -19337,7 +19337,7 @@
   },
   {
    "id": "riko",
-   "codigo": "61H",
+   "codigo": "62H",
    "grupo": "H",
    "nome": "Riko",
    "versao": null,
@@ -19531,7 +19531,7 @@
   },
   {
    "id": "finn-ames",
-   "codigo": "38H",
+   "codigo": "39H",
    "grupo": "H",
    "nome": "Finn Ames",
    "versao": null,
@@ -19629,7 +19629,7 @@
   },
   {
    "id": "lemon-irvine",
-   "codigo": "75H",
+   "codigo": "76H",
    "grupo": "H",
    "nome": "Lemon Irvine",
    "versao": null,
@@ -19727,7 +19727,7 @@
   },
   {
    "id": "ai-hoshino",
-   "codigo": "8H",
+   "codigo": "9H",
    "grupo": "H",
    "nome": "Ai Hoshino",
    "versao": null,
@@ -19759,7 +19759,7 @@
   },
   {
    "id": "aqua-hoshino",
-   "codigo": "28H",
+   "codigo": "29H",
    "grupo": "H",
    "nome": "Aqua Hoshino",
    "versao": null,
@@ -19791,7 +19791,7 @@
   },
   {
    "id": "ruby-hoshino",
-   "codigo": "42H",
+   "codigo": "43H",
    "grupo": "H",
    "nome": "Ruby Hoshino",
    "versao": null,
@@ -19824,7 +19824,7 @@
   },
   {
    "id": "kana-arima",
-   "codigo": "23H",
+   "codigo": "24H",
    "grupo": "H",
    "nome": "Kana Arima",
    "versao": null,
@@ -19856,7 +19856,7 @@
   },
   {
    "id": "akane-kurokawa",
-   "codigo": "33H",
+   "codigo": "34H",
    "grupo": "H",
    "nome": "Akane Kurokawa",
    "versao": null,
@@ -20805,6 +20805,39 @@
     "custo": 4
    },
    "busca": "Kakashi Perfect Susanoo",
+   "wiki": "naruto"
+  },
+  {
+   "id": "kakashi-hatake-kid",
+   "codigo": "80G",
+   "grupo": "G",
+   "nome": "Kakashi Hatake",
+   "versao": "Kid",
+   "personagem": "kakashi-hatake",
+   "titulo": "Naruto",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Kakashi Hatake na fase Kid. Rápido e difícil de acertar.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥"
+   },
+   "valores": {
+    "forca": 43,
+    "velocidade": 54,
+    "poder": 40,
+    "inteligencia": 44,
+    "resistencia": 30
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Lâmina Branca Mirim",
+    "efeito": "bonus",
+    "valor": 20,
+    "custo": 2
+   },
+   "busca": "Kakashi Hatake Kid",
    "wiki": "naruto"
   },
   {

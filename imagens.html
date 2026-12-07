@@ -24,6 +24,7 @@
   <div class="barra-topo">
     <button id="buscar" class="principal">Buscar imagens das cartas sem imagem (as do filtro)</button>
     <button id="buscar-todas">Buscar de novo todas</button>
+    <button id="trocar-pb">Trocar imagens preto e branco</button>
     <button id="salvar">Salvar</button>
     <input id="filtro" type="search" placeholder="Filtrar (nome, versão, anime)" style="width:220px;margin:0">
     <span id="progresso" class="status"></span>
@@ -113,7 +114,7 @@ async function anilist(s, tentativa = 0) {
 async function porAnilist(c) {
   const chave = (animes[c.titulo]?.chave || [norm(c.titulo)]).map(norm);
   const doAnime = (x) => x.media.nodes.some((m) => chave.some((k) => norm(`${m.title.romaji} ${m.title.english}`).includes(k)));
-  const termos = [c.nome, c.nome.split(' ').reverse().join(' '), c.nome.split(' ')[0]].filter((v, k, a) => v && a.indexOf(v) === k);
+  const termos = [c.versao ? null : c.busca, c.nome, c.nome.split(' ').reverse().join(' '), c.nome.split(' ')[0]].filter((v, k, a) => v && a.indexOf(v) === k);
   for (const t of termos) {
     const r = (await anilist(t)).filter(doAnime);
     await pausa(800); // cerca de 1 pedido por segundo
@@ -121,6 +122,43 @@ async function porAnilist(c) {
     if (urls.length) return urls;
   }
   return [];
+}
+
+// Imagem colorida? Lê uma miniatura e mede a saturação; mangá em preto e branco fica de fora.
+// Devolve true (colorida), false (P&B) ou null (não deu para ler).
+function colorida(url) {
+  return new Promise((ok) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.referrerPolicy = 'no-referrer';
+    const fim = setTimeout(() => ok(null), 8000);
+    img.onload = () => {
+      clearTimeout(fim);
+      try {
+        const cv = document.createElement('canvas'); cv.width = cv.height = 48;
+        const g = cv.getContext('2d'); g.drawImage(img, 0, 0, 48, 48);
+        const d = g.getImageData(0, 0, 48, 48).data;
+        let cor = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 128) continue; // transparente
+          const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+          if (mx - mn > 40) cor++;
+          n++;
+        }
+        ok(n ? cor / n > 0.12 : null);
+      } catch (e) { ok(null); }
+    };
+    img.onerror = () => { clearTimeout(fim); ok(null); };
+    img.src = url;
+  });
+}
+async function soColoridas(urls) {
+  const boas = [], duvida = [];
+  for (const u of urls) {
+    const c = await colorida(u);
+    if (c === true) boas.push(u); else if (c === null) duvida.push(u);
+  }
+  return boas.concat(duvida);
 }
 
 async function buscarCarta(c) {
@@ -135,6 +173,7 @@ async function buscarCarta(c) {
       if (opcoes.length) break;
     }
   }
+  opcoes = await soColoridas([...new Set(opcoes)].slice(0, 10));
   if (opcoes.length < 2) {
     try { opcoes = opcoes.concat(await porAnilist(c)); } catch (e) { /* sem reserva */ }
   }
@@ -167,6 +206,24 @@ async function salvar(quieto) {
 }
 document.getElementById('buscar').onclick = () => buscar(false);
 document.getElementById('buscar-todas').onclick = () => buscar(true);
+// Confere as imagens escolhidas e busca de novo as que forem preto e branco (mangá).
+document.getElementById('trocar-pb').onclick = async () => {
+  const alvo = cartas.filter((c) => escolha[c.id] && visivel(c));
+  const pb = [];
+  for (let i = 0; i < alvo.length; i++) {
+    document.getElementById('progresso').textContent = `Conferindo cores ${i + 1} de ${alvo.length}...`;
+    if ((await colorida(escolha[alvo[i].id])) === false) pb.push(alvo[i]);
+  }
+  for (let i = 0; i < pb.length; i++) {
+    const c = pb[i];
+    document.getElementById('progresso').textContent = `Trocando P&B ${i + 1} de ${pb.length}: ${c.nome}`;
+    c.opcoes = await buscarCarta(c);
+    if (c.opcoes.length) escolha[c.id] = c.opcoes[0]; else { delete escolha[c.id]; c.status = 'só achei preto e branco'; }
+    desenharLinha(c);
+  }
+  await salvar(true);
+  document.getElementById('progresso').textContent = `Pronto: ${pb.length} imagens preto e branco trocadas e salvas.`;
+};
 document.getElementById('salvar').onclick = () => salvar(false);
 document.getElementById('filtro').oninput = () => desenhar();
 api('listar').then((j) => {

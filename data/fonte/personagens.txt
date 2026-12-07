@@ -767,6 +767,7 @@ Sasuke Uchiha | 9 | M | Susanoo:escudo | f | Mangekyou Eterno | sasuke-uchiha | 
 Sasuke Uchiha | 10 | M | Indra's Arrow:45:5 | r | Rinnegan | sasuke-uchiha | Sasuke Rinnegan
 Kakashi Hatake | 8 | E | Kamui:trocar | r | Mangekyou Sharingan | kakashi-hatake | Kakashi Mangekyou Sharingan
 Kakashi Hatake | 9 | M | Susanoo Perfeito de Kakashi:40:4 | r | Dupla Mangekyou | kakashi-hatake | Kakashi Perfect Susanoo
+Kakashi Hatake | 3 | V | Lâmina Branca Mirim | r | Kid | kakashi-hatake | Kakashi Hatake Kid
 Itachi Uchiha | 9 | M | Susanoo de Itachi:escudo | f | Susanoo | itachi-uchiha | Itachi Susanoo
 Madara Uchiha | 10 | M | Limbo:45:5 | f | Seis Caminhos | madara-uchiha | Madara Six Paths
 Rock Lee | 7 | V | Portão da Visão:40:4 | f | Sexto Portão | rock-lee | Rock Lee Gates
