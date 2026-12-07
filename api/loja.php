@@ -1,0 +1,57 @@
+<?php
+// Pacotes de cartas: lista e abertura.
+require __DIR__ . '/../lib/base.php';
+require __DIR__ . '/../lib/cartas.php';
+require __DIR__ . '/../lib/extras.php';
+
+function pacotes(): array
+{
+    $r = [];
+    $desc = min(90, evento_bonus('desconto')); // evento de desconto na loja
+    foreach (db()->query('SELECT * FROM pacotes ORDER BY ordem') as $p) {
+        $p['preco_normal'] = (int)$p['preco'];
+        $p['preco'] = (int)round($p['preco'] * (100 - $desc) / 100);
+        $p['desconto'] = $desc;
+        $p['qtd_cartas'] = (int)$p['qtd_cartas'];
+        $p['chances'] = json_decode($p['chances'], true);
+        unset($p['ordem']);
+        $r[$p['id']] = $p;
+    }
+    return $r;
+}
+
+api(function (string $acao, array $in, string $metodo) {
+    $uid = usuario_id();
+    switch ($acao) {
+        case 'pacotes':
+            return ['pacotes' => array_values(pacotes())];
+
+        case 'abrir':
+            $pac = pacotes()[(string)($in['pacote'] ?? '')] ?? null;
+            if (!$pac) {
+                falhar('Pacote não encontrado.');
+            }
+            $res = transacao(function ($pdo) use ($uid, $pac) {
+                $st = $pdo->prepare('SELECT moedas FROM usuarios WHERE id = ? FOR UPDATE');
+                $st->execute([$uid]);
+                if ((int)$st->fetchColumn() < $pac['preco']) {
+                    falhar('Moedas insuficientes para este pacote.');
+                }
+                $antes = colecao($uid);
+                $ids = sortear_pacote($pac);
+                $pdo->prepare('UPDATE usuarios SET moedas = moedas - ? WHERE id = ?')->execute([$pac['preco'], $uid]);
+                $novas = [];
+                foreach ($ids as $id) {
+                    $novas[] = !isset($antes[$id]);
+                    $antes[$id] = ($antes[$id] ?? 0) + 1;
+                    dar_carta($uid, $id);
+                }
+                $pdo->prepare('INSERT INTO aberturas (usuario_id, pacote_id, cartas) VALUES (?, ?, ?)')
+                    ->execute([$uid, $pac['id'], json_encode($ids)]);
+                missoes_registrar($uid, 'abrir_pacote');
+                return ['cartas' => $ids, 'novas' => $novas];
+            });
+            return $res + ['usuario' => usuario($uid)];
+    }
+    falhar('Ação desconhecida.', 404);
+});

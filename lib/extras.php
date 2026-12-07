@@ -1,0 +1,167 @@
+<?php
+// Eventos, missões, campeonatos e presentes (usados pelo jogo e pelo painel do administrador).
+declare(strict_types=1);
+
+const OBJETIVOS = [
+    'jogar' => 'Jogar partidas',
+    'vencer' => 'Vencer partidas (qualquer modo)',
+    'vencer_ia' => 'Vencer o computador',
+    'vencer_online' => 'Vencer no online',
+    'abrir_pacote' => 'Abrir pacotes',
+];
+
+/** Eventos valendo agora. */
+function eventos_ativos(): array
+{
+    return db()->query('SELECT id, nome, descricao, tipo, valor, inicio, fim FROM eventos WHERE inicio <= NOW() AND fim > NOW() ORDER BY fim')->fetchAll();
+}
+
+/** Soma dos % dos eventos ativos de um tipo (moedas ou desconto). */
+function evento_bonus(string $tipo): int
+{
+    $st = db()->prepare('SELECT COALESCE(SUM(valor), 0) FROM eventos WHERE tipo = ? AND inicio <= NOW() AND fim > NOW()');
+    $st->execute([$tipo]);
+    return (int)$st->fetchColumn();
+}
+
+/** Soma progresso nas missões ativas daquele objetivo. */
+function missoes_registrar(int $uid, string $objetivo, int $qtd = 1): void
+{
+    db()->prepare('INSERT INTO missoes_progresso (usuario_id, missao_id, progresso)
+        SELECT ?, id, ? FROM missoes WHERE ativa = 1 AND objetivo = ? AND inicio <= NOW() AND (fim IS NULL OR fim > NOW())
+        ON DUPLICATE KEY UPDATE progresso = progresso + VALUES(progresso)')->execute([$uid, $qtd, $objetivo]);
+}
+
+function missoes_do_jogador(int $uid): array
+{
+    $st = db()->prepare('SELECT m.*, COALESCE(p.progresso, 0) AS progresso, COALESCE(p.resgatada, 0) AS resgatada
+        FROM missoes m LEFT JOIN missoes_progresso p ON p.missao_id = m.id AND p.usuario_id = ?
+        WHERE m.ativa = 1 AND m.inicio <= NOW() AND (m.fim IS NULL OR m.fim > NOW() OR (p.progresso >= m.meta AND p.resgatada = 0))
+        ORDER BY m.fim IS NULL, m.fim, m.id');
+    $st->execute([$uid]);
+    $r = [];
+    foreach ($st as $m) {
+        $r[] = formatar_missao($m) + ['progresso' => min((int)$m['progresso'], (int)$m['meta']), 'resgatada' => (bool)$m['resgatada']];
+    }
+    return $r;
+}
+
+function formatar_missao(array $m): array
+{
+    return ['id' => (int)$m['id'], 'titulo' => $m['titulo'], 'descricao' => $m['descricao'], 'objetivo' => $m['objetivo'],
+        'objetivo_nome' => OBJETIVOS[$m['objetivo']] ?? $m['objetivo'], 'meta' => (int)$m['meta'],
+        'premio_moedas' => (int)$m['premio_moedas'], 'premio_carta' => $m['premio_carta'], 'inicio' => $m['inicio'],
+        'fim' => $m['fim'], 'ativa' => (bool)$m['ativa']];
+}
+
+/** Resgata o prêmio de uma missão completa. */
+function missao_resgatar(int $uid, int $mid): array
+{
+    return transacao(function ($pdo) use ($uid, $mid) {
+        $st = $pdo->prepare('SELECT m.meta, m.premio_moedas, m.premio_carta, p.progresso, p.resgatada FROM missoes m
+            JOIN missoes_progresso p ON p.missao_id = m.id AND p.usuario_id = ? WHERE m.id = ? FOR UPDATE');
+        $st->execute([$uid, $mid]);
+        $m = $st->fetch();
+        if (!$m || (int)$m['progresso'] < (int)$m['meta']) {
+            falhar('Missão ainda não completa.');
+        }
+        if ((int)$m['resgatada'] === 1) {
+            falhar('Prêmio já resgatado.');
+        }
+        $pdo->prepare('UPDATE missoes_progresso SET resgatada = 1 WHERE usuario_id = ? AND missao_id = ?')->execute([$uid, $mid]);
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([(int)$m['premio_moedas'], $uid]);
+        if ($m['premio_carta']) {
+            dar_carta($uid, $m['premio_carta']);
+        }
+        return ['moedas' => (int)$m['premio_moedas'], 'carta' => $m['premio_carta']];
+    });
+}
+
+/** Dá cartas/moedas e deixa o aviso para o jogador. */
+function presente_enviar(int $uid, ?string $carta, int $qtd, int $moedas, string $msg): void
+{
+    if ($carta && $qtd > 0) {
+        dar_carta($uid, $carta, $qtd);
+    }
+    if ($moedas !== 0) {
+        db()->prepare('UPDATE usuarios SET moedas = GREATEST(0, moedas + ?) WHERE id = ?')->execute([$moedas, $uid]);
+    }
+    db()->prepare('INSERT INTO presentes (usuario_id, carta_id, quantidade, moedas, mensagem) VALUES (?, ?, ?, ?, ?)')
+        ->execute([$uid, $carta && $qtd > 0 ? $carta : null, max(0, $qtd), $moedas, mb_substr($msg, 0, 255)]);
+}
+
+function presentes_novos(int $uid): array
+{
+    $st = db()->prepare('SELECT id, carta_id, quantidade, moedas, mensagem, criado_em FROM presentes WHERE usuario_id = ? AND visto = 0 ORDER BY id');
+    $st->execute([$uid]);
+    return array_map(fn($p) => ['id' => (int)$p['id'], 'carta' => $p['carta_id'], 'quantidade' => (int)$p['quantidade'],
+        'moedas' => (int)$p['moedas'], 'mensagem' => $p['mensagem'], 'criado_em' => $p['criado_em']], $st->fetchAll());
+}
+
+/** Partida online/sala entre dois inscritos de um campeonato aberto conta pontos. */
+function campeonato_registrar(int $j1, int $j2, int $vencedor): void
+{
+    $st = db()->prepare('SELECT c.id FROM campeonatos c
+        JOIN campeonato_jogadores a ON a.campeonato_id = c.id AND a.usuario_id = ?
+        JOIN campeonato_jogadores b ON b.campeonato_id = c.id AND b.usuario_id = ?
+        WHERE c.status = \'aberto\' AND c.inicio <= NOW() AND c.fim > NOW()');
+    $st->execute([$j1, $j2]);
+    $up = db()->prepare('UPDATE campeonato_jogadores SET pontos = pontos + ?, vitorias = vitorias + ?, empates = empates + ?, derrotas = derrotas + ?
+        WHERE campeonato_id = ? AND usuario_id = ?');
+    foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $cid) {
+        foreach ([1 => $j1, 2 => $j2] as $lado => $uid) {
+            $v = $vencedor === $lado ? 1 : 0;
+            $e = $vencedor === 0 ? 1 : 0;
+            $up->execute([$v * 3 + $e, $v, $e, (int)($vencedor !== 0 && !$v), $cid, $uid]);
+        }
+    }
+}
+
+function campeonato_tabela(int $cid): array
+{
+    $st = db()->prepare('SELECT u.id, u.nome, j.pontos, j.vitorias, j.empates, j.derrotas FROM campeonato_jogadores j
+        JOIN usuarios u ON u.id = j.usuario_id WHERE j.campeonato_id = ? ORDER BY j.pontos DESC, j.vitorias DESC, j.derrotas, u.nome');
+    $st->execute([$cid]);
+    return array_map(fn($r) => ['id' => (int)$r['id'], 'nome' => $r['nome'], 'pontos' => (int)$r['pontos'], 'vitorias' => (int)$r['vitorias'],
+        'empates' => (int)$r['empates'], 'derrotas' => (int)$r['derrotas']], $st->fetchAll());
+}
+
+function campeonatos_lista(?int $uid = null): array
+{
+    $r = [];
+    foreach (db()->query('SELECT * FROM campeonatos ORDER BY status = \'encerrado\', fim DESC') as $c) {
+        $tab = campeonato_tabela((int)$c['id']);
+        $r[] = ['id' => (int)$c['id'], 'nome' => $c['nome'], 'descricao' => $c['descricao'], 'inicio' => $c['inicio'], 'fim' => $c['fim'],
+            'premios' => json_decode($c['premios'], true) ?: [], 'status' => $c['status'], 'tabela' => $tab,
+            'inscrito' => $uid !== null && in_array($uid, array_column($tab, 'id'), true)];
+    }
+    return $r;
+}
+
+/** Encerra e paga os prêmios por colocação (como presente). */
+function campeonato_encerrar(int $cid): array
+{
+    return transacao(function ($pdo) use ($cid) {
+        $st = $pdo->prepare('SELECT * FROM campeonatos WHERE id = ? FOR UPDATE');
+        $st->execute([$cid]);
+        $c = $st->fetch();
+        if (!$c) {
+            falhar('Campeonato não encontrado.', 404);
+        }
+        if ($c['status'] === 'encerrado') {
+            falhar('Este campeonato já foi encerrado.');
+        }
+        $pdo->prepare("UPDATE campeonatos SET status = 'encerrado' WHERE id = ?")->execute([$cid]);
+        $pagos = [];
+        foreach (array_values(json_decode($c['premios'], true) ?: []) as $i => $pr) {
+            $j = campeonato_tabela($cid)[$i] ?? null;
+            if (!$j) {
+                break;
+            }
+            presente_enviar($j['id'], $pr['carta'] ?? null, !empty($pr['carta']) ? 1 : 0, (int)($pr['moedas'] ?? 0),
+                ($i + 1) . 'º lugar no campeonato ' . $c['nome']);
+            $pagos[] = ['posicao' => $i + 1, 'nome' => $j['nome']];
+        }
+        return $pagos;
+    });
+}

@@ -1,0 +1,588 @@
+// Interface do jogo: login, lobby, coleção, deck, loja, ranking e partida.
+const S = { usuario: null, catalogo: null, atributos: [], cartas: {}, timer: null, partida: null };
+const $ = (sel, el = document) => el.querySelector(sel);
+const tela = $('#tela');
+
+async function api(arquivo, acao, dados = null) {
+  const url = `api/${arquivo}.php?acao=${acao}` + (dados && dados._get ? '&' + new URLSearchParams(dados._get) : '');
+  const opt = dados && !dados._get
+    ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Cartas': '1' }, body: JSON.stringify({ acao, ...dados }) }
+    : {};
+  let r;
+  try {
+    r = await fetch(url, { credentials: 'same-origin', ...opt });
+  } catch (e) {
+    throw new Error('Sem conexão com o servidor.');
+  }
+  const j = await r.json().catch(() => ({ ok: false, erro: 'Resposta inválida do servidor.' }));
+  if (r.status === 401 && acao !== 'login') {
+    mostrarLogin();
+  }
+  if (!j.ok) throw new Error(j.erro || 'Erro.');
+  if (j.usuario) atualizarPerfil(j.usuario);
+  return j;
+}
+
+function aviso(msg, tipo = 'erro') {
+  const a = $('#aviso');
+  a.textContent = msg;
+  a.className = tipo;
+  a.hidden = false;
+  clearTimeout(aviso.t);
+  aviso.t = setTimeout(() => (a.hidden = true), 3500);
+}
+
+function atualizarPerfil(u) {
+  S.usuario = u;
+  $('#p-nome').textContent = u.nome;
+  $('#p-moedas').textContent = u.moedas.toLocaleString('pt-BR');
+  $('#p-pontos').textContent = u.pontos;
+  $('#nav-admin').hidden = !u.admin;
+}
+
+function pararTimer() {
+  clearTimeout(S.timer);
+  S.timer = null;
+}
+
+// ---------- Login ----------
+function mostrarLogin() {
+  pararTimer();
+  $('#topo').hidden = true;
+  tela.innerHTML = `
+  <section class="login">
+    <h1>Duelo de Cartas</h1>
+    <p class="sub">Escolha o atributo, compare as cartas e leve a carta do adversário. Colecione personagens de anime e monte o seu deck.</p>
+    <div class="abas"><button class="ativa" data-aba="entrar">Entrar</button><button data-aba="criar">Criar conta</button></div>
+    <form id="f-entrar">
+      <input name="login" placeholder="E-mail ou nome" autocomplete="username" required>
+      <input name="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+      <button class="principal">Entrar</button>
+    </form>
+    <form id="f-criar" hidden>
+      <input name="nome" placeholder="Nome de jogador (aparece para os outros)" maxlength="20" required>
+      <input name="email" type="email" placeholder="E-mail" autocomplete="email" required>
+      <input name="senha" type="password" placeholder="Senha (mínimo 6)" autocomplete="new-password" minlength="6" required>
+      <button class="principal">Criar conta e ganhar 15 cartas</button>
+    </form>
+  </section>`;
+  tela.querySelectorAll('[data-aba]').forEach((b) => (b.onclick = () => {
+    tela.querySelectorAll('[data-aba]').forEach((x) => x.classList.toggle('ativa', x === b));
+    $('#f-entrar').hidden = b.dataset.aba !== 'entrar';
+    $('#f-criar').hidden = b.dataset.aba !== 'criar';
+  }));
+  const enviar = (form, acao) => (form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      await api('conta', acao, Object.fromEntries(new FormData(form)));
+      await entrar();
+    } catch (e) { aviso(e.message); }
+  });
+  enviar($('#f-entrar'), 'login');
+  enviar($('#f-criar'), 'cadastro');
+}
+
+async function entrar() {
+  const j = await api('conta', 'eu', { _get: {} });
+  if (!S.catalogo) {
+    const c = await api('colecao', 'catalogo', { _get: {} });
+    S.catalogo = c;
+    S.atributos = c.atributos;
+    c.elementos.forEach((e) => (DADOS.elementos[e.id] = e));
+    c.efeitos.forEach((h) => (DADOS.efeitos[h.id] = h));
+    DADOS.bonus = c.bonus_elemento;
+    DADOS.lista_elementos = c.elementos;
+    c.cartas.forEach((k) => (S.cartas[k.id] = k));
+  }
+  $('#topo').hidden = false;
+  if (j.partida_atual && !location.hash.startsWith('#partida')) {
+    location.hash = '#partida/' + j.partida_atual;
+  }
+  rotear();
+}
+
+// ---------- Rotas ----------
+function rotear() {
+  pararTimer();
+  fecharAmpliada();
+  if (!S.usuario) return;
+  const [rota, arg] = (location.hash.slice(1) || 'lobby').split('/');
+  document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
+  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+    admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
+}
+window.addEventListener('hashchange', rotear);
+// Botão ⤢ em qualquer carta abre a carta grande (antes de qualquer outro clique na carta).
+document.addEventListener('click', (e) => {
+  const z = e.target.closest('[data-ampliar]');
+  if (!z) return;
+  e.stopPropagation();
+  e.preventDefault();
+  const c = S.cartas[z.dataset.ampliar];
+  if (c) ampliarCarta(c, S.atributos);
+}, true);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ir]');
+  if (b) location.hash = '#' + b.dataset.ir;
+});
+$('#sair').onclick = async () => {
+  await api('conta', 'sair', {}).catch(() => {});
+  S.usuario = null;
+  location.hash = '';
+  mostrarLogin();
+};
+
+// ---------- Lobby ----------
+function telaLobby() {
+  const u = S.usuario;
+  tela.innerHTML = `
+  <section class="lobby">
+    <div class="painel boas-vindas">
+      <h2>Olá, ${esc(u.nome)}!</h2>
+      <p>${u.vitorias} vitórias · ${u.derrotas} derrotas · ${u.empates} empates</p>
+    </div>
+    <div id="novidades"></div>
+    <div class="modos">
+      <div class="modo">
+        <h3>Contra o computador</h3>
+        <p>Treine e ganhe moedas. Quanto mais difícil, maior o prêmio.</p>
+        <div class="niveis">
+          <button data-nivel="facil">Fácil</button>
+          <button data-nivel="normal" class="principal">Normal</button>
+          <button data-nivel="dificil">Difícil</button>
+        </div>
+      </div>
+      <div class="modo">
+        <h3>Online</h3>
+        <p>Enfrente outro jogador de nível parecido. Vale moedas e pontos no ranking.</p>
+        <button id="fila" class="principal">Procurar adversário</button>
+        <div id="fila-status"></div>
+      </div>
+      <div class="modo">
+        <h3>Sala com amigo</h3>
+        <p>Crie uma sala e passe o código, ou entre na sala de alguém. Sem prêmio.</p>
+        <button id="criar-sala">Criar sala</button>
+        <form id="f-sala" class="linha"><input name="codigo" placeholder="Código" maxlength="6" required><button>Entrar</button></form>
+      </div>
+    </div>
+    <details class="painel regras"><summary>Como se joga</summary>
+      <ul>
+        <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
+        <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
+        <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
+        <li>A carta <b>MESTRA</b> vence qualquer carta, menos as do grupo A (código terminado em A).</li>
+        <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
+        <li><b>Energia:</b> começa com 1 e todos ganham +1 por rodada (máximo 5).</li>
+        <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
+          ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
+        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${80} rodadas.</li>
+      </ul>
+    </details>
+  </section>`;
+  novidadesLobby();
+  tela.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = async () => {
+    try {
+      const j = await api('partida', 'nova_ia', { nivel: b.dataset.nivel });
+      location.hash = '#partida/' + j.partida.id;
+    } catch (e) { aviso(e.message); }
+  }));
+  $('#fila').onclick = () => (S.naFila ? sairFila() : entrarFila());
+  $('#criar-sala').onclick = async () => {
+    try {
+      const j = await api('online', 'criar_sala', {});
+      location.hash = '#partida/' + j.partida.id;
+    } catch (e) { aviso(e.message); }
+  };
+  $('#f-sala').onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      const j = await api('online', 'entrar_sala', { codigo: new FormData(ev.target).get('codigo') });
+      location.hash = '#partida/' + j.partida.id;
+    } catch (e) { aviso(e.message); }
+  };
+}
+
+async function entrarFila() {
+  try {
+    const j = await api('online', 'entrar_fila', {});
+    S.naFila = true;
+    $('#fila').textContent = 'Cancelar busca';
+    acompanharFila(j);
+  } catch (e) { aviso(e.message); }
+}
+
+async function sairFila() {
+  S.naFila = false;
+  pararTimer();
+  await api('online', 'sair_fila', {}).catch(() => {});
+  if ($('#fila')) {
+    $('#fila').textContent = 'Procurar adversário';
+    $('#fila-status').textContent = '';
+  }
+}
+
+function acompanharFila(j) {
+  if (j.partida) {
+    S.naFila = false;
+    location.hash = '#partida/' + j.partida;
+    return;
+  }
+  if (!j.na_fila || !$('#fila-status')) {
+    S.naFila = false;
+    return;
+  }
+  $('#fila-status').textContent = `Procurando... ${j.espera || 0}s`;
+  S.timer = setTimeout(async () => {
+    try { acompanharFila(await api('online', 'status_fila', { _get: {} })); } catch (e) { S.timer = setTimeout(() => acompanharFila(j), 2000); }
+  }, 1500);
+}
+
+// ---------- Coleção ----------
+// Busca por nome/versão/anime e filtro por anime (coleção e deck).
+function filtroBuscaHTML() {
+  const animes = [...new Set(S.catalogo.cartas.map((c) => c.titulo))].sort((a, b) => a.localeCompare(b));
+  return `<div class="filtros busca">
+    <input id="busca-txt" type="search" placeholder="Buscar personagem ou versão...">
+    <select id="busca-anime"><option value="">Todos os animes (${animes.length})</option>${animes.map((a) => `<option>${esc(a)}</option>`).join('')}</select>
+  </div>`;
+}
+function buscaCartas() {
+  const norm = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const txt = norm($('#busca-txt')?.value.trim());
+  const anime = $('#busca-anime')?.value || '';
+  return (c) => (!anime || c.titulo === anime) && (!txt || norm(`${c.nome} ${c.versao || ''} ${c.titulo}`).includes(txt));
+}
+function ligarBusca(desenhar) {
+  let t;
+  $('#busca-txt').oninput = () => { clearTimeout(t); t = setTimeout(desenhar, 150); };
+  $('#busca-anime').onchange = desenhar;
+}
+
+async function telaColecao() {
+  const j = await api('colecao', 'minha', { _get: {} });
+  const col = j.colecao;
+  const total = S.catalogo.cartas.length;
+  const tem = Object.keys(col).length;
+  const repetidas = Object.values(col).reduce((s, n) => s + Math.max(0, n - 1), 0);
+  let filtro = 'todas';
+  const desenhar = () => {
+    const busca = buscaCartas();
+    const lista = S.catalogo.cartas.filter((c) => (filtro === 'todas' || (filtro === 'tenho' ? col[c.id] : filtro === 'faltam' ? !col[c.id] : filtro === c.raridade)) && busca(c));
+    $('#grade').innerHTML = lista.map((c) => col[c.id]
+      ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true })
+      : `<div class="carta pequena falta r-${c.raridade}"><div class="c-codigo">${esc(c.codigo)}</div><div class="falta-txt">?</div><div class="c-rar">${RARIDADE_NOME[c.raridade]}</div><div class="falta-anime">${esc(c.visual?.emblema || '')} ${esc(c.titulo)}</div></div>`).join('') || '<p class="vazio">Nenhuma carta com esse filtro.</p>';
+  };
+  tela.innerHTML = `
+  <section>
+    <div class="cabecalho">
+      <h2>Coleção <small>${tem} de ${total} cartas</small></h2>
+      <div class="barra"><span style="width:${(100 * tem / total).toFixed(1)}%"></span></div>
+      <div class="filtros">
+        ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
+        <button id="vender" ${repetidas ? '' : 'disabled'}>Vender ${repetidas} repetida(s)</button>
+      </div>
+      ${filtroBuscaHTML()}
+    </div>
+    <div id="grade" class="grade"></div>
+  </section>`;
+  tela.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
+    filtro = b.dataset.f;
+    tela.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
+    desenhar();
+  }));
+  $('#vender').onclick = async () => {
+    try {
+      const r = await api('colecao', 'vender_repetidas', {});
+      aviso(`Você ganhou ${r.ganhou} moedas.`, 'ok');
+      telaColecao();
+    } catch (e) { aviso(e.message); }
+  };
+  tela.querySelector('[data-f="todas"]').classList.add('ativa');
+  ligarBusca(desenhar);
+  $('#grade').onclick = (ev) => {
+    const c = ev.target.closest('.carta[data-id]');
+    if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, col[c.dataset.id] > 1 ? `<p>Você tem ${col[c.dataset.id]} cópias.</p>` : '');
+  };
+  desenhar();
+}
+
+// ---------- Deck ----------
+async function telaDeck() {
+  const j = await api('colecao', 'minha', { _get: {} });
+  const col = j.colecao;
+  let deck = j.deck.filter((id) => col[id]);
+  const tam = S.catalogo.tamanho_deck;
+  const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
+  const desenhar = () => {
+    $('#deck-cont').textContent = `${deck.length}/${tam}`;
+    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    const busca = buscaCartas();
+    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos })).join('');
+    $('#salvar-deck').disabled = deck.length !== tam;
+  };
+  tela.innerHTML = `
+  <section>
+    <div class="cabecalho">
+      <h2>Meu deck <small id="deck-cont"></small></h2>
+      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Mestra). Clique numa carta para tirar ou pôr.</p>
+      <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
+    </div>
+    <h3>No deck</h3><div id="no-deck" class="grade"></div>
+    <h3>Fora do deck</h3>${filtroBuscaHTML()}<div id="fora" class="grade"></div>
+  </section>`;
+  tela.onclick = (ev) => {
+    const c = ev.target.closest('.carta[data-id]');
+    if (!c || !$('#no-deck')) return;
+    const id = c.dataset.id;
+    if (deck.includes(id)) deck = deck.filter((x) => x !== id);
+    else if (deck.length >= tam) return aviso(`O deck já tem ${tam} cartas.`);
+    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Mestra no deck.');
+    else deck.push(id);
+    desenhar();
+  };
+  ligarBusca(desenhar);
+  $('#auto').onclick = async () => { deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck; desenhar(); };
+  $('#salvar-deck').onclick = async () => {
+    try { await api('colecao', 'salvar_deck', { cartas: deck }); aviso('Deck salvo!', 'ok'); } catch (e) { aviso(e.message); }
+  };
+  desenhar();
+}
+
+// ---------- Loja ----------
+async function telaLoja() {
+  const j = await api('loja', 'pacotes', { _get: {} });
+  tela.innerHTML = `
+  <section>
+    <div class="cabecalho"><h2>Loja</h2><p class="sub">Use as moedas ganhas nas partidas para abrir pacotes.</p></div>
+    <div class="pacotes">${j.pacotes.map((p) => `
+      <div class="pacote p-${esc(p.id)}">
+        <div class="pac-arte">${esc(p.qtd_cartas)}<small>cartas</small></div>
+        <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
+        <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v}%</b></li>`).join('')}</ul>
+        <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.desconto ? `<s>${p.preco_normal}</s> ` : ''}${p.preco} moedas</button>
+        ${p.desconto ? `<p class="ok">Evento: ${p.desconto}% de desconto!</p>` : ''}
+      </div>`).join('')}
+    </div>
+    <div id="abertura"></div>
+  </section>`;
+  tela.querySelectorAll('[data-pacote]').forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const r = await api('loja', 'abrir', { pacote: b.dataset.pacote });
+      const ab = $('#abertura');
+      ab.innerHTML = `<h3>Você tirou:</h3><div class="grade revelar">${r.cartas.map((id, i) => `<div class="virar" style="animation-delay:${i * 0.35}s">${cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true, nova: r.novas[i] })}</div>`).join('')}</div>`;
+      ab.scrollIntoView({ behavior: 'smooth' });
+    } catch (e) { aviso(e.message); }
+    b.disabled = false;
+  }));
+}
+
+// ---------- Ranking ----------
+async function telaRanking() {
+  const j = await api('conta', 'ranking', { _get: {} });
+  tela.innerHTML = `<section><div class="cabecalho"><h2>Ranking online</h2></div>
+    <table class="ranking"><tr><th>#</th><th>Jogador</th><th>Pontos</th><th>V</th><th>D</th></tr>
+    ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td>${esc(r.nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
+    </table></section>`;
+}
+
+// ---------- Partida ----------
+const MOTIVOS = {
+  cartas: 'ficou com todas as cartas', rodadas: 'limite de rodadas', desistencia: 'desistência',
+  abandono: 'abandono (tempo esgotado 3 vezes)', cancelada: 'sala cancelada',
+};
+
+async function telaPartida(id) {
+  S.partida = { id, vista: -1, revelando: false, pendente: null };
+  tela.innerHTML = `
+  <section class="partida">
+    <div class="placar">
+      <div class="lado eu"><span>Você</span><b id="n-minhas">-</b><span class="energia" id="e-minha" title="Energia"></span></div>
+      <div class="meio"><div id="rodada"></div><div id="mesa"></div><div id="relogio"></div></div>
+      <div class="lado ele"><span id="nome-op">Oponente</span><b id="n-dele">-</b><span class="energia" id="e-dele" title="Energia do rival"></span></div>
+    </div>
+    <div class="mesa-jogo">
+      <div id="minha-carta"></div>
+      <div id="centro"><div id="msg"></div></div>
+      <div id="carta-dele"></div>
+    </div>
+    <div class="acoes"><button id="desistir" class="discreto">Desistir</button></div>
+  </section>`;
+  $('#desistir').onclick = async () => {
+    if (!confirmarDesistir()) return;
+    try { mostrarPartida((await api('partida', 'desistir', { id })).partida); } catch (e) { aviso(e.message); }
+  };
+  await buscarPartida();
+}
+
+function confirmarDesistir() {
+  const b = $('#desistir');
+  if (b.dataset.confirmar) return true;
+  b.dataset.confirmar = '1';
+  b.textContent = 'Clique de novo para desistir';
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = 'Desistir'; } }, 3000);
+  return false;
+}
+
+async function buscarPartida() {
+  pararTimer();
+  const id = S.partida && S.partida.id;
+  if (!id) return;
+  try {
+    mostrarPartida((await api('partida', 'estado', { _get: { id } })).partida);
+  } catch (e) {
+    $('#msg') ? ($('#msg').textContent = e.message) : aviso(e.message);
+    S.timer = setTimeout(buscarPartida, 3000);
+  }
+}
+
+function agendarBusca(ms) {
+  pararTimer();
+  S.timer = setTimeout(buscarPartida, ms);
+}
+
+function mostrarPartida(p) {
+  if (!S.partida || S.partida.id !== p.id || !$('#minha-carta')) return;
+  const sp = S.partida;
+  $('#nome-op').textContent = p.oponente ? p.oponente.nome : 'Aguardando...';
+  if (p.status === 'aguardando') {
+    $('#minha-carta').innerHTML = versoHTML();
+    $('#carta-dele').innerHTML = versoHTML('?');
+    $('#msg').innerHTML = `<div class="codigo-sala">Código da sala<b>${esc(p.codigo_sala)}</b></div><p>Passe o código para o seu amigo entrar.</p>`;
+    $('#desistir').textContent = 'Cancelar sala';
+    return agendarBusca(1500);
+  }
+  const g = p.jogo;
+  if (!g) return;
+  // Ao abrir a tela, não repete a última rodada já jogada.
+  if (sp.vista === -1) sp.vista = g.ultima ? g.ultima.rodada : 0;
+  if (sp.revelando) { sp.pendente = p; return; }
+  // Uma rodada nova foi decidida: mostra as duas cartas antes de seguir.
+  if (g.ultima && g.ultima.rodada > sp.vista) {
+    sp.vista = g.ultima.rodada;
+    sp.revelando = true;
+    sp.pendente = null;
+    revelar(g, p);
+    setTimeout(() => {
+      sp.revelando = false;
+      if (S.partida === sp) mostrarPartida(sp.pendente || p);
+    }, 2600);
+    if (!g.fim) agendarBusca(1200);
+    return;
+  }
+  $('#n-minhas').textContent = g.minhas;
+  $('#n-dele').textContent = g.dele;
+  $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
+  $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
+  if (g.fim) return fimDePartida(p, g);
+  const h = g.habilidade;
+  if (sp.armada && !(h && h.pode && h.quando === 'jogada' && g.minha_vez)) sp.armada = false;
+  $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada });
+  $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML();
+  $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
+  $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
+  relogio(p, g);
+  if (g.minha_vez) {
+    $('#msg').innerHTML = `<b>Sua vez!</b><br>Escolha um atributo da sua carta.${painelHab(h, g, sp)}`;
+    $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
+    const bh = $('#usar-hab');
+    if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
+    if (p.modo !== 'ia') agendarBusca(2000); // confere o tempo e desistências
+  } else {
+    $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...`;
+    agendarBusca(1000);
+  }
+}
+
+function pips(n, max) {
+  return Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'cheia' : ''}"></i>`).join('');
+}
+
+function painelHab(h, g, sp) {
+  if (!h) return '';
+  if (h.usada) return `<div id="painel-hab"><div class="dica">${esc(h.nome)} já foi usada nesta partida.</div></div>`;
+  if (!h.pode) return `<div id="painel-hab"><button disabled>⚡${h.custo} ${esc(h.nome)}</button><div class="dica">Energia insuficiente (${g.energia}/${h.custo}).</div></div>`;
+  const txt = h.quando === 'antes' ? `Usar ${esc(h.nome)} (⚡${h.custo})` : sp.armada ? `${esc(h.nome)} ATIVADA: escolha o atributo` : `Ativar ${esc(h.nome)} (⚡${h.custo})`;
+  return `<div id="painel-hab"><button id="usar-hab" class="${sp.armada ? 'armada' : ''}">${txt}</button><div class="dica">${esc(h.descricao)}</div></div>`;
+}
+
+async function usarAntes(id) {
+  pararTimer();
+  try {
+    mostrarPartida((await api('partida', 'habilidade', { id })).partida);
+  } catch (e) {
+    aviso(e.message);
+    buscarPartida();
+  }
+}
+
+function relogio(p, g) {
+  const r = $('#relogio');
+  clearInterval(relogio.i);
+  if (!g.prazo) { r.textContent = ''; return; }
+  const dif = g.prazo - p.agora; // usa o relógio do servidor
+  const fim = Date.now() + dif * 1000;
+  const tic = () => {
+    const s = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+    r.textContent = `⏱ ${s}s`;
+    r.classList.toggle('urgente', s <= 5);
+  };
+  tic();
+  relogio.i = setInterval(() => (r.isConnected ? tic() : clearInterval(relogio.i)), 250);
+}
+
+async function jogar(id, atributo, habilidade = false) {
+  $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.disabled = true));
+  pararTimer();
+  if (S.partida) S.partida.armada = false;
+  try {
+    mostrarPartida((await api('partida', 'jogar', { id, atributo, habilidade })).partida);
+  } catch (e) {
+    aviso(e.message);
+    buscarPartida();
+  }
+}
+
+
+function revelar(g, p) {
+  const u = g.ultima;
+  const atr = S.atributos.find((a) => a.id === u.atributo);
+  const inv = { vitoria: 'derrota', derrota: 'vitoria', empate: 'empate' };
+  const nomeOp = esc(p.oponente ? p.oponente.nome : 'Oponente');
+  $('#minha-carta').innerHTML = cartaHTML(u.minha, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_meu, resultado: u.resultado });
+  $('#carta-dele').innerHTML = `<div class="virar">${cartaHTML(u.dele, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_dele, resultado: inv[u.resultado] })}</div>`;
+  const quem = u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
+  const texto = { vitoria: 'Você venceu a rodada!', derrota: 'Você perdeu a rodada.', empate: 'Empate! As cartas ficam na mesa.' }[u.resultado];
+  const ef = [];
+  if (u.motivo === 'mestra') ef.push('A carta Mestra vence!');
+  if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a Mestra!');
+  const elNome = (c) => (DADOS.elementos[c.elemento] || {}).nome;
+  if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${DADOS.bonus}% para você`);
+  if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${DADOS.bonus}% para ${nomeOp}`);
+  if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
+  u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
+  u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
+  if (u.escudo) ef.push('O Escudo salvou a carta!');
+  $('#msg').innerHTML = `${quem} <b>${esc(atr ? atr.nome : u.atributo)}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
+  $('#relogio').textContent = '';
+  clearInterval(relogio.i);
+}
+
+function fimDePartida(p, g) {
+  pararTimer();
+  clearInterval(relogio.i);
+  $('#relogio').textContent = '';
+  const t = { vitoria: 'Vitória!', derrota: 'Derrota', empate: 'Empate' }[g.fim.resultado];
+  const pr = g.fim.premio;
+  $('#minha-carta').innerHTML = versoHTML();
+  $('#carta-dele').innerHTML = versoHTML();
+  $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
+    <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
+    ${pr ? `<p>+${pr.moedas} moedas${pr.pontos ? ` · ${pr.pontos > 0 ? '+' : ''}${pr.pontos} pontos` : ''}</p>` : ''}
+    <button class="principal" data-ir="lobby">Voltar ao início</button>`;
+  $('#desistir').hidden = true;
+  api('conta', 'eu', { _get: {} }).catch(() => {});
+}
+
+// ---------- Início ----------
+entrar().catch(() => mostrarLogin());

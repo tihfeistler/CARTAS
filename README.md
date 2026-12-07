@@ -1,0 +1,91 @@
+# Duelo de Cartas
+
+Jogo de cartas para navegador: cada jogador vira a carta de cima do seu monte, quem tem a vez escolhe um atributo e o maior valor leva as duas cartas. Junto vem a coleção: pacotes, raridades, repetidas e montagem de deck. Tema atual: **personagens de anime** (só nomes; arte gerada pelo próprio jogo, sem imagens oficiais).
+
+- Contra o computador (fácil, normal, difícil), valendo moedas
+- Online contra outro jogador (fila por pontos, ranking)
+- Sala com código para jogar com um amigo (sem prêmio)
+- Coleção com 678 cartas de 68 animes (588 personagens + 90 versões, como Goku Super Saiyajin 2 ou Sasuke Mangekyou), em 8 grupos (A a H) e 5 raridades; loja com 3 pacotes
+- As cartas saem de `data/fonte/personagens.txt`: edite lá e rode `python3 scripts/gerar_cartas.py` (gera `data/cartas.json`), depois `instalar.php`
+- Elementos (Fogo → Vento → Terra → Raio → Água → Fogo): quem tem vantagem ganha +10% no atributo
+- Cada personagem tem o próprio golpe (Kamehameha, Rasengan, Sharingan, Infinito...), usado uma vez por partida gastando energia (+1 por rodada, máximo 5)
+
+Stack: PHP 8 + MySQL/MariaDB, HTML/CSS/JS puro (sem etapa de build).
+
+## Rodar no XAMPP
+
+1. Copie (ou clone) esta pasta para `C:\xampp\htdocs\cartas`.
+2. No painel do XAMPP, ligue **Apache** e **MySQL**.
+3. Abra `http://localhost/cartas/instalar.php` uma vez. Ele cria o banco `cartas`, as tabelas e carrega as cartas.
+4. Abra `http://localhost/cartas/` e crie uma conta. Você ganha 500 moedas e 15 cartas.
+
+Para testar o online sozinho, abra uma janela normal e uma anônima com contas diferentes.
+
+Se o seu MySQL tiver senha ou outro usuário, crie `config.local.php`:
+
+```php
+<?php
+return ['db_usuario' => 'root', 'db_senha' => 'minhasenha'];
+```
+
+Qualquer chave de `config.php` pode ser trocada ali (prêmios, tamanho do deck, tempo por jogada...).
+
+## Imagens dos personagens
+
+As imagens ficam só no seu computador (não vão para o GitHub). Duas formas:
+
+- Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada carta na wiki do anime (fandom), com o nome da versão, e usa o AniList como reserva. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
+- Ou ponha arquivos em `img/cartas/<id da carta>.png` (ou .jpg/.webp). Arquivo tem prioridade sobre o endereço.
+- **Imagens por IA**: abra `http://localhost/cartas/prompts.html`. Cada carta tem um prompt pronto (inglês) para colar no Gemini,
+  com enquadramento, pose, cenário e luz variados. Copie a imagem gerada e aperte Ctrl+V na página: ela é recortada em 680x800,
+  salva em `img/cartas/<id>.webp` e marcada em `img/cartas/ia.json` (a busca do imagens.html não troca mais essas).
+  Os prompts vêm de `data/fonte/prompts.txt` (descrição de cada carta com série/arco, idade e roupa; cenários por anime e por arco; cartas a pular):
+  depois de mudar, rode `python3 scripts/gerar_prompts.py` para gerar `data/prompts.json`.
+
+Carta sem imagem usa a arte gerada (cores, emblema e iniciais).
+
+## Mudar as cartas
+
+As cartas, atributos e pacotes ficam em `data/cartas.json`. Depois de editar, abra `instalar.php` de novo: ele atualiza o catálogo sem apagar contas nem coleções.
+
+## Testes
+
+```
+php tests/regras_test.php                       # regras da partida
+php -S 127.0.0.1:8099                           # em outro terminal, na pasta do jogo
+php tests/api_test.php http://127.0.0.1:8099    # API de ponta a ponta (cria contas de teste)
+```
+
+Para o teste da API ir rápido, use `'pausa_ia' => 0` no `config.local.php`.
+
+## Estrutura
+
+```
+index.html, public/      telas (js/app.js), desenho das cartas (js/cartas.js), estilo
+api/                     conta, colecao, loja, partida, online
+lib/regras.php           regras puras da partida (comparação, Mestra, empate, fim)
+lib/ia.php               computador
+lib/partida.php          partidas no banco, tempo esgotado, prêmios
+lib/cartas.php           catálogo, coleção, deck, sorteio de pacotes
+sql/schema.sql           tabelas
+data/cartas.json         tema, atributos, elementos, habilidades, energia, cartas e pacotes
+imagens.html             ferramenta para buscar imagens dos personagens (só localhost)
+prompts.html             prompts de imagem por IA + importação das imagens geradas (só localhost)
+img/cartas/              imagens locais (fora do git)
+docs/PLANO.md            plano do jogo e próximos passos
+```
+
+Os nomes dos personagens pertencem aos seus autores e estúdios. Os atributos foram inventados para o jogo.
+
+## Painel do administrador
+
+- Torne uma conta administradora: abra `http://localhost/cartas/instalar.php?admin=SEU_NOME` (ou `php instalar.php admin=SEU_NOME`). O botão **Admin** aparece no menu.
+- Dados de teste: `instalar.php?exemplos=1` cria 3 eventos, 5 missões e 2 campeonatos marcados "(teste)" (não repete os que já existem). Apague pelo painel quando não quiser mais.
+- Nas telas do painel, a carta é escolhida por um seletor com miniaturas e busca; a lista de cartas mostra a miniatura de cada uma.
+- **Cartas**: ver todas (inclusive desativadas), criar carta nova (com prévia), editar e ativar/desativar. Cartas criadas no painel não são apagadas pelo `instalar.php`; já as edições em cartas do `cartas.json` voltam ao original quando ele roda de novo.
+- **Enviar cartas**: carta e/ou moedas para um ou mais jogadores (ou todos), com mensagem. O jogador vê um aviso de presente ao abrir o início.
+- **Eventos**: com início e fim; moedas extras nas partidas (%) ou desconto nos pacotes (%). Aparecem no início.
+- **Missões**: objetivo (jogar, vencer, vencer o computador, vencer no online, abrir pacotes), quantidade, prêmio em moedas e/ou carta, prazo opcional. O jogador resgata na tela Missões.
+- **Campeonatos**: pontos corridos entre inscritos; partidas online ou em sala entre dois inscritos valem 3 pontos (vitória) e 1 (empate). Ao encerrar, os prêmios vão para os primeiros colocados.
+- Teste: `php tests/admin_test.php http://127.0.0.1:8099`
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duelo de Cartas</title>
+<link rel="stylesheet" href="public/css/estilo.css?v=1796650000">
+<link rel="manifest" href="public/manifest.json">
+<meta name="theme-color" content="#12091f">
+</head>
+<body>
+<header id="topo" hidden>
+  <div class="marca" data-ir="lobby">Duelo de Cartas</div>
+  <nav>
+    <button data-ir="lobby">Início</button>
+    <button data-ir="colecao">Coleção</button>
+    <button data-ir="deck">Meu deck</button>
+    <button data-ir="loja">Loja</button>
+    <button data-ir="missoes">Missões</button>
+    <button data-ir="campeonatos">Campeonatos</button>
+    <button data-ir="ranking">Ranking</button>
+    <button data-ir="admin" id="nav-admin" hidden>Admin</button>
+  </nav>
+  <div class="perfil">
+    <span id="p-nome"></span>
+    <span class="moedas" title="Moedas"><b id="p-moedas">0</b></span>
+    <span class="pontos" title="Pontos do online"><b id="p-pontos">0</b> pts</span>
+    <button id="sair" class="discreto">Sair</button>
+  </div>
+</header>
+<main id="tela"></main>
+<div id="aviso" hidden></div>
+<script src="public/js/cartas.js?v=1796650000"></script>
+<script src="public/js/app.js?v=1796650000"></script>
+<script src="public/js/extras.js?v=1796650000"></script>
+</body>
+</html>

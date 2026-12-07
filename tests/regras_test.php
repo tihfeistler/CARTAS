@@ -1,0 +1,154 @@
+<?php
+// Testes das regras puras. Rode: php tests/regras_test.php
+declare(strict_types=1);
+require __DIR__ . '/../lib/base.php';
+require __DIR__ . '/../lib/regras.php';
+
+$falhas = 0;
+function ok(bool $c, string $msg): void
+{
+    global $falhas;
+    echo ($c ? '  ok  ' : 'FALHOU ') . $msg . "\n";
+    $falhas += $c ? 0 : 1;
+}
+
+$atr = [['id' => 'f', 'maior_vence' => true], ['id' => 'p', 'maior_vence' => false]];
+$c = fn($id, $g, $f, $p, $m = false) => ['id' => $id, 'grupo' => $g, 'mestra' => $m, 'valores' => ['f' => $f, 'p' => $p]];
+$cat = [
+    'a1' => $c('a1', 'A', 50, 10), 'b1' => $c('b1', 'B', 90, 5), 'b2' => $c('b2', 'B', 50, 10),
+    'm' => $c('m', 'H', 1, 99, true), 'c1' => $c('c1', 'C', 10, 1),
+];
+
+ok(regras_comparar($cat['b1'], $cat['a1'], $atr[0])['vencedor'] === 1, 'maior valor vence');
+ok(regras_comparar($cat['b1'], $cat['a1'], $atr[1])['vencedor'] === 1, 'menor vence quando o atributo pede');
+ok(regras_comparar($cat['a1'], $cat['b2'], $atr[0])['vencedor'] === 0, 'valores iguais empatam');
+ok(array_slice(regras_comparar($cat['m'], $cat['b1'], $atr[0]), 0, 2) === ['vencedor' => 1, 'motivo' => 'mestra'], 'Mestra vence carta fora do grupo A');
+ok(array_slice(regras_comparar($cat['b1'], $cat['m'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'mestra'], 'Mestra vence do lado 2 também');
+ok(array_slice(regras_comparar($cat['m'], $cat['a1'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'grupo_a'], 'grupo A vence a Mestra');
+
+// Partida controlada: monta o estado na mão.
+$e = regras_nova(['b1', 'a1'], ['b2', 'c1'], 50);
+$e['montes'] = ['1' => ['b1', 'a1'], '2' => ['b2', 'c1']];
+$e['vez'] = 1;
+try {
+    regras_jogar($e, 2, 'f', $cat, $atr);
+    ok(false, 'recusa jogada fora da vez');
+} catch (ErroJogo $x) {
+    ok(true, 'recusa jogada fora da vez');
+}
+$e = regras_jogar($e, 1, 'f', $cat, $atr);
+ok($e['montes']['1'] === ['a1', 'b1', 'b2'], 'vencedor leva as duas cartas para o fim do monte');
+ok($e['vez'] === 1 && $e['rodada'] === 2, 'vencedor continua escolhendo');
+$e = regras_jogar($e, 1, 'f', $cat, $atr); // a1 50 x c1 10
+ok($e['fim'] && $e['fim']['vencedor'] === 1 && $e['fim']['motivo'] === 'cartas', 'acaba quando um lado fica sem cartas');
+
+// Empate: cartas vão para a mesa e quem vencer depois leva tudo.
+$e = regras_nova([], [], 50);
+$e['montes'] = ['1' => ['a1', 'b1', 'c1'], '2' => ['b2', 'c1', 'a1']];
+$e['vez'] = 2;
+$e = regras_jogar($e, 2, 'f', $cat, $atr); // a1 50 x b2 50
+ok(count($e['empate']) === 2 && $e['vez'] === 2, 'empate deixa cartas na mesa e mantém a vez');
+$e = regras_jogar($e, 2, 'f', $cat, $atr); // b1 90 x c1 10 -> 1 vence
+ok($e['empate'] === [] && count($e['montes']['1']) === 5 && $e['vez'] === 1, 'vencedor leva também as cartas da mesa');
+$v = regras_visao($e, 2, $cat);
+ok($v['minhas'] === 1 && $v['dele'] === 5 && !$v['minha_vez'] && $v['ultima']['resultado'] === 'derrota', 'visão do jogador 2');
+ok(!isset($v['montes']), 'visão não mostra o monte do oponente');
+
+// Limite de rodadas
+$e = regras_nova([], [], 1);
+$e['montes'] = ['1' => ['b1', 'a1'], '2' => ['b2', 'c1']];
+$e['vez'] = 1;
+$e = regras_jogar($e, 1, 'f', $cat, $atr);
+ok($e['fim'] && $e['fim']['motivo'] === 'rodadas' && $e['fim']['vencedor'] === 1, 'limite de rodadas: mais cartas vence');
+$e = regras_desistir(regras_nova(['a1'], ['b1'], 10), 1);
+ok($e['fim']['vencedor'] === 2, 'desistência dá a vitória ao outro');
+
+// ---------- Elementos, habilidades e energia ----------
+$d = [
+    'elementos' => ['fogo' => ['vence' => 'vento'], 'vento' => ['vence' => 'terra'], 'terra' => ['vence' => 'fogo']],
+    'bonus_elemento' => 10,
+    'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], 'trocar' => ['quando' => 'antes'],
+        'foco' => ['quando' => 'jogada'], 'escudo' => ['quando' => 'jogada']],
+    'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
+];
+$golpes = [
+    'furia' => ['nome' => 'Fúria', 'efeito' => 'bonus', 'valor' => 30, 'custo' => 2],
+    'dobro' => ['nome' => 'Poder máximo', 'efeito' => 'bonus', 'valor' => 100, 'custo' => 4],
+    'espiar' => ['nome' => 'Sharingan', 'efeito' => 'espiar', 'custo' => 1],
+    'trocar' => ['nome' => 'Troca', 'efeito' => 'trocar', 'custo' => 1],
+    'foco' => ['nome' => 'Foco', 'efeito' => 'foco', 'custo' => 2],
+    'escudo' => ['nome' => 'Infinito', 'efeito' => 'escudo', 'custo' => 2],
+];
+$k = fn($id, $g, $f, $el, $hab, $m = false) => ['id' => $id, 'grupo' => $g, 'mestra' => $m, 'elemento' => $el,
+    'habilidade' => regras_hab_carta($golpes[$hab], $d), 'valores' => ['f' => $f, 'p' => 50]];
+$cat = [
+    'fogo95' => $k('fogo95', 'B', 95, 'fogo', 'furia'), 'vento100' => $k('vento100', 'B', 100, 'vento', 'espiar'),
+    'terra60' => $k('terra60', 'C', 60, 'terra', 'dobro'), 'vento50' => $k('vento50', 'C', 50, 'vento', 'escudo'),
+    'mestra' => $k('mestra', 'H', 10, 'terra', 'trocar', true), 'foco' => $k('foco', 'B', 40, 'fogo', 'foco'),
+];
+$f = $atr[0];
+$r = regras_comparar($cat['fogo95'], $cat['vento100'], $f, $d);
+ok($r['vencedor'] === 1 && $r['valores'] === [104.5, 100.0] && $r['bonus']['1'] === ['elemento'], 'fogo vence vento: +10% vira 95 em 104,5 e ganha de 100');
+ok(regras_comparar($cat['vento100'], $cat['fogo95'], $f, $d)['vencedor'] === 2, 'vantagem vale dos dois lados (fogo 104,5 x vento 100)');
+$r = regras_comparar($cat['fogo95'], $cat['vento100'], $f, $d, ['2' => ['foco' => true]]);
+ok($r['vencedor'] === 2 && $r['bonus']['1'] === ['elemento_anulado'], 'Foco anula a vantagem de elemento do rival');
+ok(regras_comparar($cat['mestra'], $cat['foco'], $f, $d, ['2' => ['foco' => true]])['vencedor'] === 2, 'Foco anula a Mestra do rival (compara o atributo)');
+ok(regras_comparar($cat['terra60'], $cat['vento100'], $f, $d, ['1' => ['mult' => 2.0]])['vencedor'] === 1, 'Poder máximo dobra o atributo');
+
+$e = regras_nova([], [], 50, 0, 0, $d);
+$e['montes'] = ['1' => ['terra60', 'vento50'], '2' => ['vento100', 'fogo95']];
+$e['vez'] = 1;
+ok($e['energia'] === ['1' => 1, '2' => 1], 'energia começa em 1');
+try {
+    regras_jogar($e, 1, 'f', $cat, $atr, 0, $d, true);
+    ok(false, 'sem energia não usa Poder máximo (custo 4)');
+} catch (ErroJogo $x) {
+    ok(true, 'sem energia não usa Poder máximo (custo 4)');
+}
+$e['energia']['1'] = 4;
+$e2 = regras_jogar($e, 1, 'f', $cat, $atr, 0, $d, true); // terra60 x2 = 120 x vento100 (vento vence terra: 110) -> 120 vence
+ok($e2['ultima']['vencedor'] === 1 && $e2['ultima']['valores'] === [120.0, 110.0], 'Poder máximo vence mesmo contra vantagem de elemento');
+ok($e2['energia']['1'] === 1 && $e2['energia']['2'] === 2, 'gasta energia e todos ganham +1 por rodada');
+ok(in_array('terra60', $e2['usadas']['1'], true), 'carta fica marcada como já usada');
+$e2['montes']['1'] = array_values(array_diff($e2['montes']['1'], ['terra60']));
+array_unshift($e2['montes']['1'], 'terra60');
+$e2['energia']['1'] = 5;
+try {
+    regras_jogar($e2, 1, 'f', $cat, $atr, 0, $d, true);
+    ok(false, 'habilidade só uma vez por partida');
+} catch (ErroJogo $x) {
+    ok(true, 'habilidade só uma vez por partida');
+}
+
+// Espiar e trocar
+$e = regras_nova([], [], 50, 0, 0, $d);
+$e['montes'] = ['1' => ['vento100', 'mestra'], '2' => ['fogo95', 'terra60']];
+$e['vez'] = 1;
+$e = regras_usar_antes($e, 1, $cat, $d);
+$v = regras_visao($e, 1, $cat, $d);
+ok($v['espiada']['id'] === 'fogo95' && $v['energia'] === 0, 'Espiar mostra a carta do rival e gasta 1 de energia');
+ok(regras_visao($e, 2, $cat, $d)['espiada'] === null, 'o rival não vê a carta de quem espiou');
+$e = regras_jogar($e, 1, 'f', $cat, $atr, 0, $d);
+ok(regras_visao($e, 1, $cat, $d)['espiada'] === null, 'espiada vale só para a rodada');
+$e = regras_nova([], [], 50, 0, 0, $d);
+$e['montes'] = ['1' => ['mestra', 'vento50', 'foco'], '2' => ['fogo95']];
+$e['vez'] = 1;
+$e = regras_usar_antes($e, 1, $cat, $d);
+ok($e['montes']['1'] === ['vento50', 'foco', 'mestra'], 'Trocar manda a carta para o fim e puxa a próxima');
+try {
+    regras_usar_antes($e, 1, $cat, $d);
+    ok(false, 'habilidade de jogada não é usada como "antes"');
+} catch (ErroJogo $x) {
+    ok(true, 'habilidade de jogada não é usada como "antes"');
+}
+// Escudo: vento50 perde para fogo95 (com bônus) mas volta para o monte
+$e['energia']['1'] = 2;
+$e = regras_jogar($e, 1, 'f', $cat, $atr, 0, $d, true);
+ok($e['ultima']['vencedor'] === 2 && $e['ultima']['escudo'] && in_array('vento50', $e['montes']['1'], true) && $e['montes']['2'] === ['fogo95'],
+    'Escudo: perdeu, mas a carta volta para o próprio monte');
+$v = regras_visao($e, 2, $cat, $d);
+ok($v['ultima']['hab_dele'] === ['Troca', 'Infinito'], 'o rival vê os golpes usados na rodada, pelo nome');
+ok(regras_hab_carta(['nome' => 'Meteoro de Pégaso', 'efeito' => 'bonus', 'valor' => 10, 'custo' => 3], $d)['descricao'] === '+10% no atributo escolhido.', 'golpe com porcentagem própria');
+
+echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
+exit($falhas ? 1 : 0);

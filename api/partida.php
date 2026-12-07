@@ -1,0 +1,78 @@
+<?php
+// Partida: contra o computador, estado (polling), jogar e desistir.
+require __DIR__ . '/../lib/base.php';
+require __DIR__ . '/../lib/partida.php';
+
+api(function (string $acao, array $in, string $metodo) {
+    $uid = usuario_id();
+    $id = (int)($in['id'] ?? $_GET['id'] ?? 0);
+    switch ($acao) {
+        case 'nova_ia':
+            $nivel = (string)($in['nivel'] ?? 'normal');
+            if (!in_array($nivel, ['facil', 'normal', 'dificil'], true)) {
+                falhar('Nível inválido.');
+            }
+            if ($atual = partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            $meu = deck_para_jogar($uid);
+            $id = partida_criar('ia', $uid, null, $meu, deck_ia($nivel), $nivel);
+            return ['partida' => partida_atualizar($id, $uid)];
+
+        case 'estado':
+            return ['partida' => partida_atualizar($id, $uid)];
+
+        case 'jogar':
+            $atrib = (string)($in['atributo'] ?? '');
+            $usar = !empty($in['habilidade']);
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) use ($atrib, $usar) {
+                if ($p['status'] !== 'andamento') {
+                    falhar('A partida não está em andamento.');
+                }
+                partida_jogar($p, $lado, $atrib, false, $usar);
+            })];
+
+        case 'habilidade':
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
+                if ($p['status'] !== 'andamento') {
+                    falhar('A partida não está em andamento.');
+                }
+                partida_usar_antes($p, $lado);
+            })];
+
+        case 'desistir':
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
+                if ($p['status'] === 'aguardando') {
+                    $p['status'] = 'fim';
+                    $p['estado'] = ['fim' => ['vencedor' => 0, 'motivo' => 'cancelada']] + ($p['estado'] ?? []);
+                    $p['recompensa_paga'] = 1;
+                    return;
+                }
+                $p['estado'] = regras_desistir($p['estado'], $lado);
+            })];
+    }
+    falhar('Ação desconhecida.', 404);
+});
+
+/** Deck do computador: sorteado do catálogo, mais forte conforme o nível. */
+function deck_ia(string $nivel): array
+{
+    $todas = array_values(array_filter(catalogo(), fn($c) => !$c['mestra']));
+    usort($todas, fn($a, $b) => poder_carta($a) <=> poder_carta($b));
+    $n = count($todas);
+    // fácil: metade mais fraca; normal: todas; difícil: metade mais forte (+ Mestra).
+    $faixa = match ($nivel) {
+        'facil' => array_slice($todas, 0, max(12, intdiv($n, 2))),
+        'dificil' => array_slice($todas, -max(12, intdiv($n, 2))),
+        default => $todas,
+    };
+    shuffle($faixa);
+    $deck = array_map(fn($c) => $c['id'], array_slice($faixa, 0, (int)config('tamanho_deck')));
+    if ($nivel === 'dificil') {
+        $mestras = array_values(array_filter(catalogo(), fn($c) => $c['mestra']));
+        if ($mestras) {
+            $deck[0] = $mestras[array_rand($mestras)]['id'];
+        }
+    }
+    return $deck;
+}

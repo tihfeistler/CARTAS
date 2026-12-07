@@ -1,0 +1,44 @@
+<?php
+// Lado do jogador: eventos ativos, presentes recebidos, missões e campeonatos.
+require __DIR__ . '/../lib/base.php';
+require __DIR__ . '/../lib/cartas.php';
+require __DIR__ . '/../lib/extras.php';
+
+api(function (string $acao, array $in, string $metodo) {
+    $uid = usuario_id();
+    switch ($acao) {
+        case 'novidades': // para o início: eventos, presentes não vistos e missões prontas para resgatar
+            $prontas = count(array_filter(missoes_do_jogador($uid), fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada']));
+            return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas];
+
+        case 'presentes_vistos':
+            db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);
+            return [];
+
+        case 'missoes':
+            return ['missoes' => missoes_do_jogador($uid)];
+
+        case 'resgatar':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $r = missao_resgatar($uid, (int)($in['id'] ?? 0));
+            return ['premio' => $r, 'usuario' => usuario($uid)];
+
+        case 'campeonatos':
+            return ['campeonatos' => campeonatos_lista($uid)];
+
+        case 'inscrever':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $st = db()->prepare("SELECT 1 FROM campeonatos WHERE id = ? AND status = 'aberto' AND fim > NOW()");
+            $st->execute([(int)($in['id'] ?? 0)]);
+            if (!$st->fetchColumn()) {
+                falhar('Este campeonato não aceita mais inscrições.');
+            }
+            db()->prepare('INSERT IGNORE INTO campeonato_jogadores (campeonato_id, usuario_id) VALUES (?, ?)')->execute([(int)$in['id'], $uid]);
+            return ['campeonatos' => campeonatos_lista($uid)];
+    }
+    falhar('Ação desconhecida.', 404);
+});

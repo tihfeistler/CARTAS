@@ -1,0 +1,5 @@
+Coloque aqui as imagens dos personagens, com o id da carta como nome:
+  goku.png, levi-ackerman.jpg, l.webp ...
+Formatos: png, jpg, jpeg ou webp. Formato de retrato (3x4) fica melhor.
+Os ids estão em data/cartas.json (campo "id") e na ferramenta imagens.html.
+Arquivos desta pasta não vão para o GitHub (estão no .gitignore).

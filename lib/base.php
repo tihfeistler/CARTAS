@@ -1,0 +1,129 @@
+<?php
+// Funções comuns da API: banco, JSON, sessão e login.
+declare(strict_types=1);
+
+function config(?string $chave = null)
+{
+    static $c = null;
+    if ($c === null) {
+        $c = require __DIR__ . '/../config.php';
+    }
+    return $chave === null ? $c : ($c[$chave] ?? null);
+}
+
+function db(): PDO
+{
+    static $pdo = null;
+    if ($pdo === null) {
+        $c = config();
+        $dsn = "mysql:host={$c['db_host']};port={$c['db_port']};dbname={$c['db_nome']};charset=utf8mb4";
+        $pdo = new PDO($dsn, $c['db_usuario'], $c['db_senha'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+    }
+    return $pdo;
+}
+
+class ErroJogo extends RuntimeException {}
+
+function responder(array $dados, int $status = 200): void
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($dados, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function falhar(string $msg, int $status = 400): void
+{
+    throw new ErroJogo($msg, $status);
+}
+
+// Roda a ação de um endpoint, transformando erros em JSON.
+function api(callable $acoes): void
+{
+    try {
+        iniciar_sessao();
+        $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        $entrada = [];
+        if ($metodo === 'POST') {
+            // Cabeçalho próprio: navegadores não o enviam de outro site sem CORS (proteção CSRF).
+            if (($_SERVER['HTTP_X_CARTAS'] ?? '') !== '1') {
+                falhar('Requisição recusada.', 403);
+            }
+            $entrada = json_decode(file_get_contents('php://input') ?: '{}', true) ?: [];
+        }
+        $acao = (string)($_GET['acao'] ?? $entrada['acao'] ?? '');
+        $res = $acoes($acao, $entrada, $metodo);
+        responder(['ok' => true] + ($res ?? []));
+    } catch (ErroJogo $e) {
+        $s = $e->getCode();
+        responder(['ok' => false, 'erro' => $e->getMessage()], $s >= 400 && $s < 600 ? $s : 400);
+    } catch (PDOException $e) {
+        error_log('[cartas] ' . $e->getMessage());
+        responder(['ok' => false, 'erro' => 'Erro no banco de dados. Rodou o instalar.php?'], 500);
+    }
+}
+
+function iniciar_sessao(): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
+    }
+    session_name('cartas_sessao');
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+    session_start();
+}
+
+function usuario_id(): int
+{
+    $id = (int)($_SESSION['uid'] ?? 0);
+    if ($id <= 0) {
+        falhar('Faça login para continuar.', 401);
+    }
+    // Libera a sessão para não travar requisições paralelas (polling).
+    session_write_close();
+    return $id;
+}
+
+function usuario(int $id): array
+{
+    $st = db()->prepare('SELECT id, nome, moedas, vitorias, derrotas, empates, pontos, admin FROM usuarios WHERE id = ?');
+    $st->execute([$id]);
+    $u = $st->fetch();
+    if (!$u) {
+        falhar('Conta não encontrada.', 401);
+    }
+    foreach (['id', 'moedas', 'vitorias', 'derrotas', 'empates', 'pontos'] as $k) {
+        $u[$k] = (int)$u[$k];
+    }
+    $u['admin'] = (bool)$u['admin'];
+    return $u;
+}
+
+/** Só deixa passar a conta de administrador. */
+function exigir_admin(): int
+{
+    $uid = usuario_id();
+    if (!usuario($uid)['admin']) {
+        falhar('Só o administrador pode fazer isso.', 403);
+    }
+    return $uid;
+}
+
+function transacao(callable $f)
+{
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        $r = $f($pdo);
+        $pdo->commit();
+        return $r;
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+}

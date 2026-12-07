@@ -1,0 +1,56 @@
+# Plano do jogo
+
+## Ideia
+
+Jogo de comparar atributos de cartas (lembra os jogos de trunfo clássicos), somado a uma coleção: abrir pacotes, juntar cartas de raridades diferentes e montar o próprio deck. Tudo online, com login. Foco em PC, no navegador.
+
+Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente, para uso próprio. Imagens dos personagens ficam só no computador (img/cartas ou endereços buscados pela ferramenta imagens.html), nunca no repositório; sem imagem, a carta usa a arte gerada.
+
+## Regras da partida (v1)
+
+- Cada jogador entra com o próprio deck de 12 cartas diferentes, embaralhado.
+- Quem tem a vez vê a sua carta de cima e escolhe um atributo: Força, Velocidade, Poder especial, Inteligência ou Resistência. O atributo é comparado com a carta de cima do adversário.
+- Maior valor vence (o formato aceita atributos em que o menor vence, para temas futuros).
+- O vencedor põe as duas cartas no fim do seu monte e escolhe o próximo atributo.
+- Empate: as cartas ficam na mesa e vão para quem vencer a próxima rodada; quem escolheu escolhe de novo.
+- Carta **Mestra** (hoje: Saitama, 1B): vence qualquer carta, menos as do grupo A.
+- **Versões**: o mesmo personagem pode ter várias cartas (Eren soldado, Titã de Ataque, Titã Fundador). Cada versão tem força própria (1-10), que define atributos, raridade e golpe. Elas contam como cartas diferentes no deck.
+- **Força → raridade**: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária. Os grupos A..H saem do ranking de poder (A = as mais fortes).
+- **Elementos**: Fogo vence Vento, Vento vence Terra, Terra vence Raio, Raio vence Água, Água vence Fogo. Quem tem vantagem ganha +10% no atributo escolhido (vale para os dois lados, não só para quem escolheu).
+- **Energia**: cada jogador começa com 1 e ganha +1 por rodada (máximo 5).
+- **Golpes**: cada personagem tem o seu golpe (nome, efeito e custo próprios), usado só na sua vez e uma vez por partida. Os efeitos possíveis:
+  - Golpe de bônus: +X% no atributo escolhido (ex.: Rasengan +25% por 2, Kamehameha +50% por 4, Soco Sério +100% por 5)
+  - Espiar: vê a carta do rival antes de escolher (ex.: Sharingan, Dedução)
+  - Trocar: manda a carta para o fim do monte e puxa a próxima (ex.: Eu escolho você!)
+  - Foco: anula a vantagem de elemento e o poder de Mestra do rival (ex.: Tsukuyomi, Kienzan)
+  - Escudo: se perder, a carta volta para o seu monte (ex.: Infinito, Cristal de Prata)
+  A lista completa fica em `data/cartas.json`, no campo `habilidade` de cada carta.
+- Fim: quem ficar sem cartas perde. Depois de 80 rodadas, vence quem tiver mais cartas.
+- As cartas "ganhas" na partida voltam para o dono no fim. Ninguém perde cartas da coleção jogando.
+
+## Modos
+
+| Modo | Prêmio | Observação |
+|---|---|---|
+| Contra o computador | fácil 20/5, normal 40/10, difícil 70/15 moedas (vitória/derrota) | Deck do computador fica mais forte por nível; no difícil ele tem uma Mestra |
+| Online (fila) | 100/25 moedas, +25/-20 pontos | Pareia por pontos; a faixa aceita cresce com a espera. 25 s por jogada; 3 tempos esgotados seguidos = derrota por abandono, sem moedas |
+| Sala com amigo | nenhum | Código de 6 letras; mesmas regras de tempo do online |
+
+O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegador só vê a própria carta, a contagem de cartas e a última rodada revelada. Os navegadores perguntam o estado a cada 1-2 s.
+
+## Coleção e economia
+
+- Cadastro: 500 moedas e 15 cartas comuns/incomuns diferentes; deck montado automaticamente.
+- Raridades: comum (12 cartas), incomum (10), rara (8), épica (6), lendária (4).
+- Pacotes: Básico 100 moedas (4 cartas), Avançado 300 (5, ao menos 1 rara), Supremo 1000 (5, ao menos 1 épica). Chances aparecem na loja.
+- Repetidas podem ser vendidas: 5 / 12 / 30 / 80 / 250 moedas por raridade.
+- Deck: 12 cartas diferentes, no máximo 1 Mestra. Botão "montar o mais forte".
+
+## Próximos passos (sugestões)
+
+1. Mais cartas e mais animes (o catálogo é só editar `data/cartas.json` e rodar o instalar).
+3. Missões diárias e conquistas com moedas.
+4. Troca de cartas entre jogadores e mercado.
+5. Divisões no ranking e temporadas.
+6. Partida melhor de 3 no online; chat rápido com emojis.
+7. Animações e sons na revelação das cartas.
