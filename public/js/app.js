@@ -671,7 +671,7 @@ function atualizarPlacar(g) {
 // Monte de cartas viradas: a altura da pilha cresce com a quantidade.
 function pilhaHTML(n, verso = null) {
   const camadas = Math.min(n, 10);
-  const id = verso && verso.id ? verso.id : 'classico';
+  const id = verso && verso.id ? verso.id : 'kame';
   const img = verso && verso.imagem ? `;--verso-img:url('${esc(verso.imagem)}')` : '';
   let h = '';
   for (let i = 0; i < camadas; i++) h += `<i style="--i:${i}"></i>`;

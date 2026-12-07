@@ -46,12 +46,12 @@ function visual_escolha(int $uid): array
     $st->execute([$uid]);
     $r = $st->fetch() ?: [];
     $arena = $r['arena'] ?? 'aleatoria';
-    $verso = $r['verso'] ?? 'classico';
+    $verso = $r['verso'] ?? 'kame';
     if ($arena !== 'aleatoria' && !in_array($arena, visual_meus($uid, 'arena'), true)) {
         $arena = 'aleatoria';
     }
     if (!in_array($verso, visual_meus($uid, 'verso'), true)) {
-        $verso = visual_meus($uid, 'verso')[0] ?? 'classico';
+        $verso = visual_meus($uid, 'verso')[0] ?? 'kame';
     }
     return ['arena' => $arena, 'verso' => $verso];
 }
@@ -124,5 +124,5 @@ function visual_verso(?int $uid): array
         return ['id' => 'ia', 'nome' => 'Computador', 'icone' => '🤖', 'imagem' => visual_imagem('verso', 'ia')];
     }
     $id = visual_escolha($uid)['verso'];
-    return visual_itens('verso')[$id] ?? ['id' => 'classico', 'nome' => 'Clássico', 'icone' => '🎴', 'imagem' => null];
+    return visual_itens('verso')[$id] ?? ['id' => 'kame', 'nome' => 'Kame (Dragon Ball)', 'icone' => '🐢', 'imagem' => null];
 }

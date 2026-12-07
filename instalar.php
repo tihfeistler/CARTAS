@@ -45,7 +45,7 @@ try {
         $pdo->exec("ALTER TABLE usuarios ADD COLUMN arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria'");
     }
     if (!in_array('verso', $colsU, true)) {
-        $pdo->exec("ALTER TABLE usuarios ADD COLUMN verso VARCHAR(30) NOT NULL DEFAULT 'classico'");
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN verso VARCHAR(30) NOT NULL DEFAULT 'kame'");
     }
     if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM colecao')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE colecao ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER quantidade');

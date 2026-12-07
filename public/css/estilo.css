@@ -163,27 +163,13 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
 .amp-info h2 small { font-size: 16px; color: var(--destaque); }
 .amp-versoes .link { background: none; border: none; color: var(--destaque); padding: 0 4px; text-decoration: underline; cursor: pointer; font: inherit; }
 /* Versos das cartas: cada verso define variáveis usadas pela carta e pela pilha */
-:is(.verso, .pilha-cartas) { --vb: repeating-linear-gradient(45deg, #2a1245 0 12px, #1d0c33 12px 24px); --vc: #ffb547; --vi: "🎴"; --vt: "DUELO"; }
-:is(.verso, .pilha-cartas).v-classico { --vb: radial-gradient(circle at 50% 50%, #ffb54733 0 18%, transparent 19%), repeating-conic-gradient(from 0deg at 50% 50%, #2a1245 0 15deg, #1d0c33 15deg 30deg); --vc: #ffb547; --vi: "🎴"; }
-:is(.verso, .pilha-cartas).v-chamas { --vb: radial-gradient(ellipse at 50% 115%, #fde047 0%, #f97316 22%, #b91c1c 45%, transparent 70%), repeating-radial-gradient(circle at 50% 120%, #00000022 0 10px, transparent 10px 22px), linear-gradient(180deg, #1c0503, #450a0a); --vc: #fb923c; --vi: "🔥"; }
-:is(.verso, .pilha-cartas).v-sakura { --vb: radial-gradient(circle at 20% 25%, #fbcfe8 0 6px, transparent 7px), radial-gradient(circle at 75% 60%, #f9a8d4 0 5px, transparent 6px), radial-gradient(circle at 40% 80%, #fce7f3 0 4px, transparent 5px), radial-gradient(circle at 85% 15%, #f472b6 0 4px, transparent 5px), linear-gradient(160deg, #831843, #4a044e 60%, #1e0a2e); --vc: #f9a8d4; --vi: "🌸"; }
-:is(.verso, .pilha-cartas).v-oceano { --vb: repeating-radial-gradient(circle at 50% 130%, #38bdf833 0 6px, transparent 6px 20px), linear-gradient(180deg, #0c4a6e, #082f49 60%, #020617); --vc: #7dd3fc; --vi: "🌊"; }
-:is(.verso, .pilha-cartas).v-ninja { --vb: radial-gradient(circle at 50% 50%, #dc2626 0 22%, #00000000 23%), repeating-linear-gradient(135deg, #18181b 0 10px, #27272a 10px 12px), linear-gradient(180deg, #09090b, #18181b); --vc: #ef4444; --vi: "🥷"; }
-:is(.verso, .pilha-cartas).v-trovao { --vb: linear-gradient(115deg, transparent 0 46%, #fde04799 47% 49%, transparent 50%), linear-gradient(65deg, transparent 0 56%, #fde04755 57% 58%, transparent 59%), radial-gradient(ellipse at 50% 0%, #a78bfa66, transparent 60%), linear-gradient(180deg, #1e1b4b, #0f0a2a); --vc: #fde047; --vi: "⚡"; }
-:is(.verso, .pilha-cartas).v-galaxia { --vb: radial-gradient(1.5px 1.5px at 15% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 35%, #fff, transparent), radial-gradient(2px 2px at 40% 75%, #fffc, transparent), radial-gradient(1px 1px at 85% 80%, #fff, transparent), radial-gradient(ellipse at 30% 40%, #a855f766, transparent 55%), radial-gradient(ellipse at 70% 65%, #06b6d455, transparent 50%), linear-gradient(160deg, #0f0524, #020617); --vc: #c4b5fd; --vi: "🌌"; }
-:is(.verso, .pilha-cartas).v-dragao { --vb: repeating-radial-gradient(circle at 50% 0%, #ca8a0433 0 8px, transparent 8px 16px), radial-gradient(ellipse at 50% 50%, #facc1544, transparent 60%), linear-gradient(180deg, #14532d, #052e16 55%, #022c22); --vc: #facc15; --vi: "🐉"; }
-:is(.verso, .pilha-cartas).v-ia { --vb: repeating-linear-gradient(0deg, #22d3ee14 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, #22d3ee14 0 1px, transparent 1px 12px), radial-gradient(circle at 50% 50%, #0e7490aa, transparent 60%), linear-gradient(180deg, #082f49, #020617); --vc: #22d3ee; --vi: "🤖"; }
+:is(.verso, .pilha-cartas) { --vb: repeating-linear-gradient(45deg, #2a1245 0 12px, #1d0c33 12px 24px); --vc: #ffb547; } /* desenhos em visuais.css */
 .carta.verso { background: var(--vb); border-color: var(--vc); position: relative; overflow: hidden;
   min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   box-shadow: inset 0 0 0 6px #0006, inset 0 0 0 8px color-mix(in srgb, var(--vc) 55%, transparent); }
 .carta.verso::before { content: ""; position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, var(--vc) 45%, transparent); border-radius: 8px; pointer-events: none; }
 .carta.verso.com-img { background-size: cover; background-position: center; }
-.carta.verso.com-img .verso-arte, .carta.verso.com-img .verso-logo { display: none; }
-.verso-arte { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle, #0009 0 60%, transparent 62%); border: 2px solid var(--vc); box-shadow: 0 0 24px color-mix(in srgb, var(--vc) 60%, transparent); }
-.verso-arte::before { content: var(--vi); font-size: 52px; filter: drop-shadow(0 2px 4px #000); }
-.verso-logo { font-weight: 900; font-size: 22px; text-align: center; line-height: 1.1; letter-spacing: 3px; color: var(--vc); text-shadow: 0 2px 6px #000; }
-.verso-txt { font-size: 60px; color: var(--apagado); }
+.verso-txt { font-size: 60px; color: #fff; text-shadow: 0 2px 8px #000; position: relative; }
 
 /* Carta ampliada */
 #ampliada { position: fixed; inset: 0; z-index: 30; background: #07030ddd; backdrop-filter: blur(4px);
@@ -358,16 +344,8 @@ label.check input { width: auto; }
 @keyframes pulsar { 0%, 100% { box-shadow: 0 0 0 0 #f59e0b88; } 50% { box-shadow: 0 0 0 8px #f59e0b00; } }
 
 /* ----- Fundo da arena ----- */
-#partida-tela::before { content: attr(data-icone); position: absolute; right: 4%; bottom: -40px; font-size: 260px; opacity: .13; z-index: 0; pointer-events: none; filter: blur(1px); }
+#partida-tela::before { display: none; content: attr(data-icone); position: absolute; right: 4%; bottom: -40px; font-size: 260px; opacity: .13; z-index: 0; pointer-events: none; filter: blur(1px); }
 #partida-tela.com-imagem::before { display: none; }
-:is(.partida, .partida-mini)[data-arena="vulcao"] { background-color: #2a0a05; background-image: radial-gradient(ellipse at 50% 120%, #ff5a1f 0%, #b3200d 25%, transparent 60%), linear-gradient(180deg, #1a0503, #3d0d06); }
-:is(.partida, .partida-mini)[data-arena="coliseu"] { background-color: #2b1d10; background-image: radial-gradient(ellipse at 50% 110%, #e8c38a55 0%, transparent 55%), repeating-linear-gradient(90deg, #00000033 0 60px, transparent 60px 120px), linear-gradient(180deg, #4a3520, #1e140b); }
-:is(.partida, .partida-mini)[data-arena="desfiladeiro"] { background-color: #0c2230; background-image: repeating-linear-gradient(160deg, #ffffff0a 0 3px, transparent 3px 40px), radial-gradient(ellipse at 20% 0%, #7dd3fc44, transparent 50%), linear-gradient(180deg, #164e63, #0b1d26); }
-:is(.partida, .partida-mini)[data-arena="cidade"] { background-color: #0b0b1e; background-image: radial-gradient(2px 2px at 20% 20%, #fff8, transparent), radial-gradient(2px 2px at 70% 15%, #fff6, transparent), radial-gradient(2px 2px at 40% 30%, #fff5, transparent), linear-gradient(0deg, #1e1b4b 0 22%, transparent 22%), linear-gradient(180deg, #0b0b1e, #312e81); }
-:is(.partida, .partida-mini)[data-arena="templo"] { background-color: #1d0f2e; background-image: radial-gradient(circle at 50% 30%, #fbbf2444 0%, transparent 45%), radial-gradient(ellipse at 50% 120%, #f472b655, transparent 60%), linear-gradient(180deg, #2e1065, #1d0f2e); }
-:is(.partida, .partida-mini)[data-arena="lua"] { background-color: #1a0508; background-image: radial-gradient(circle at 80% 20%, #ef4444 0 70px, #ef444455 72px, transparent 160px), linear-gradient(180deg, #2b0a0f, #0d0204); }
-:is(.partida, .partida-mini)[data-arena="biblioteca"] { background-color: #1f140a; background-image: repeating-linear-gradient(0deg, #00000055 0 4px, transparent 4px 70px), repeating-linear-gradient(90deg, #8b5a2b22 0 18px, #5c3a1a22 18px 30px, transparent 30px 44px), radial-gradient(circle at 50% 40%, #fcd34d33, transparent 55%), linear-gradient(180deg, #3b2412, #160d06); }
-:is(.partida, .partida-mini)[data-arena="fortaleza"] { background-color: #0b1a2b; background-image: radial-gradient(ellipse at 50% 120%, #e0f2fe55, transparent 60%), linear-gradient(135deg, transparent 0 60%, #bae6fd22 60% 62%, transparent 62%), linear-gradient(180deg, #1e3a5f, #0b1a2b); }
 #prox-energia { color: var(--apagado); font-size: 11px; }
 .l-seq { color: var(--destaque2); font-size: 12px; min-height: 0; }
 
@@ -377,7 +355,7 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .partida { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; padding: 14px 28px 10px; overflow: auto;
   background-color: #12091f; background-size: cover; background-position: center; transition: background .8s; }
 .partida > * { position: relative; z-index: 1; }
-#partida-tela::before { content: attr(data-icone); position: fixed; right: 3%; bottom: -60px; font-size: 380px; opacity: .12; z-index: 0; pointer-events: none; filter: blur(1px); }
+#partida-tela::before { display: none; content: attr(data-icone); position: fixed; right: 3%; bottom: -60px; font-size: 380px; opacity: .12; z-index: 0; pointer-events: none; filter: blur(1px); }
 .partida::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: radial-gradient(ellipse at 50% 55%, transparent 40%, #000a 100%); }
 .partida .placar { background: #0c0616cc; backdrop-filter: blur(6px); }
@@ -394,9 +372,6 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .pilha-cartas i { position: absolute; left: 0; bottom: calc(var(--i) * 3px); width: 110px; height: 150px; border-radius: 10px;
   background: var(--vb); border: 2px solid var(--vc); box-shadow: 0 2px 4px #000a; }
 .pilha-cartas.com-img i { background: var(--verso-img) center / cover; }
-.pilha-cartas i:last-of-type::after { content: var(--vi); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-size: 40px; filter: drop-shadow(0 2px 3px #000); }
-.pilha-cartas.com-img i:last-of-type::after { content: none; }
 .monte.meu .pilha-cartas i { border-color: #34d399aa; }
 .monte.dele .pilha-cartas i { border-color: #f87171aa; }
 .vazio-monte { position: absolute; inset: 0; width: 110px; height: 150px; border: 2px dashed #ffffff33; border-radius: 10px; display: flex;
@@ -408,7 +383,6 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .mesa-centro { margin-top: 12px; }
 .mesa-centro .pilha-cartas { width: 70px; height: calc(96px + var(--n) * 3px); }
 .mesa-centro .pilha-cartas i { width: 70px; height: 96px; }
-.mesa-centro .pilha-cartas i:last-of-type::after { font-size: 9px; }
 .mesa-centro .pilha-n { background: var(--destaque2); color: #1a0d00; }
 @media (max-width: 1250px) {
   .mesa-jogo { grid-template-columns: 110px 280px minmax(200px, 240px) 280px 110px; gap: 12px; }
@@ -439,7 +413,6 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .c-hab.usada { text-decoration: none; }
 .c-hab.usada b, .c-hab.usada span { text-decoration: line-through; }
 .hab-usado { font-style: normal; font-weight: 800; font-size: 10px; background: #9ca3af; color: #111; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
-:is(.partida, .partida-mini)[data-arena="cachoeira"] { background-color: #052e2b; background-image: repeating-linear-gradient(90deg, #ffffff10 0 2px, transparent 2px 14px), radial-gradient(ellipse at 50% 0%, #a7f3d055, transparent 55%), radial-gradient(ellipse at 50% 120%, #ffffff33, transparent 50%), linear-gradient(180deg, #065f46, #042f2e); }
 
 /* Loja: arenas e versos */
 #visuais h3 { margin: 18px 0 8px; }
@@ -452,11 +425,9 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .vis-item .ok { color: #34d399; font-weight: 700; }
 .vis-arena { width: 100%; height: 110px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; border: 1px solid #fff2; }
 .vis-arena span { font-size: 40px; filter: drop-shadow(0 2px 4px #000); }
-.vis-arena.aleatoria { background: conic-gradient(from 0deg, #b3200d, #4a3520, #164e63, #312e81, #2e1065, #065f46, #b3200d); }
+.vis-arena.aleatoria { background: conic-gradient(from 0deg, #b91c1c, #f59e0b, #65a30d, #0e7490, #1e3a8a, #7c3aed, #b91c1c); }
+.vis-arena.partida-mini span { display: none; }
 .vis-item .carta.verso { min-height: 0; width: 120px; height: 168px; padding: 0; }
-.vis-item .carta.verso .verso-arte { width: 56px; height: 56px; }
-.vis-item .carta.verso .verso-arte::before { font-size: 30px; }
-.vis-item .carta.verso .verso-logo { font-size: 11px; letter-spacing: 2px; }
 /* 6º atributo: energia do anime (Chakra, Ki, Haki...) */
 .attr.energia { background: linear-gradient(90deg, #7c3aed33, #0003); box-shadow: inset 2px 0 0 #a78bfa; }
 .attr.energia .n-longo, .attr.energia .n-curto { color: #e9d5ff; }

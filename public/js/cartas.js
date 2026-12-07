@@ -112,7 +112,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharAmpl
 
 // Costas da carta. verso = {id, imagem} (item visual do jogador); sem verso, o Clássico.
 function versoHTML(texto = '', verso = null) {
-  const id = verso && verso.id ? verso.id : 'classico';
+  const id = verso && verso.id ? verso.id : 'kame';
   const img = verso && verso.imagem ? ` style="background-image:url('${esc(verso.imagem)}')"` : '';
-  return `<div class="carta verso v-${esc(id)}${img ? ' com-img' : ''}"${img}><div class="verso-arte"></div><div class="verso-logo">DUELO<br>DE<br>CARTAS</div>${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
+  return `<div class="carta verso v-${esc(id)}${img ? ' com-img' : ''}"${img}>${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
 }

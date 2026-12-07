@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   pontos INT NOT NULL DEFAULT 1000,
   admin TINYINT(1) NOT NULL DEFAULT 0,  -- conta de administrador (painel)
   arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria', -- fundo da partida escolhido (visual)
-  verso VARCHAR(30) NOT NULL DEFAULT 'classico',  -- costas das cartas escolhidas (visual)
+  verso VARCHAR(30) NOT NULL DEFAULT 'kame',  -- costas das cartas escolhidas (visual)
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

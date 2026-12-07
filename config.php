@@ -27,27 +27,31 @@ $config = [
     ],
     // ----- Visual (não muda o jogo): arenas = fundo da partida; versos = costas das cartas. Imagens opcionais em img/arenas e img/versos.
     // preco 0 = liberado para todos desde o início; os outros são comprados na Loja.
-    'arenas' => [
-        ['id' => 'vulcao', 'nome' => 'Vulcão', 'icone' => '🌋', 'preco' => 0],
-        ['id' => 'biblioteca', 'nome' => 'Biblioteca Antiga', 'icone' => '📚', 'preco' => 0],
-        ['id' => 'cidade', 'nome' => 'Telhados da Cidade', 'icone' => '🌃', 'preco' => 0],
-        ['id' => 'coliseu', 'nome' => 'Coliseu', 'icone' => '🏟️', 'preco' => 300],
-        ['id' => 'desfiladeiro', 'nome' => 'Desfiladeiro dos Ventos', 'icone' => '🌪️', 'preco' => 300],
-        ['id' => 'cachoeira', 'nome' => 'Cachoeira Sagrada', 'icone' => '🏞️', 'preco' => 300],
-        ['id' => 'fortaleza', 'nome' => 'Fortaleza de Gelo', 'icone' => '🏔️', 'preco' => 400],
-        ['id' => 'templo', 'nome' => 'Templo Celestial', 'icone' => '⛩️', 'preco' => 500],
-        ['id' => 'lua', 'nome' => 'Lua Vermelha', 'icone' => '🌕', 'preco' => 600],
+    'arenas' => [   // fundo da partida (só visual). preco 0 = todo mundo tem. Desenhos em scripts/gerar_visuais.py
+        ['id' => 'budokai', 'nome' => 'Torneio de Artes Marciais', 'icone' => '🥋', 'preco' => 0],
+        ['id' => 'konoha', 'nome' => 'Vila da Folha', 'icone' => '🍃', 'preco' => 0],
+        ['id' => 'shibuya', 'nome' => 'Shibuya', 'icone' => '🌃', 'preco' => 0],
+        ['id' => 'vale-do-fim', 'nome' => 'Vale do Fim', 'icone' => '🗿', 'preco' => 300],
+        ['id' => 'namek', 'nome' => 'Planeta Namekusei', 'icone' => '🟢', 'preco' => 300],
+        ['id' => 'santuario', 'nome' => 'Santuário: as Doze Casas', 'icone' => '🏛️', 'preco' => 400],
+        ['id' => 'seireitei', 'nome' => 'Seireitei', 'icone' => '🏯', 'preco' => 400],
+        ['id' => 'las-noches', 'nome' => 'Las Noches', 'icone' => '🌙', 'preco' => 400],
+        ['id' => 'marineford', 'nome' => 'Marineford', 'icone' => '⚓', 'preco' => 500],
+        ['id' => 'muralha', 'nome' => 'Muralha Maria', 'icone' => '🧱', 'preco' => 600],
     ],
     'arena_troca' => 10,  // com "Aleatória", o fundo troca a cada 10 rodadas
-    'versos' => [
-        ['id' => 'classico', 'nome' => 'Clássico', 'icone' => '🎴', 'preco' => 0],
-        ['id' => 'chamas', 'nome' => 'Chamas', 'icone' => '🔥', 'preco' => 0],
-        ['id' => 'sakura', 'nome' => 'Sakura', 'icone' => '🌸', 'preco' => 200],
-        ['id' => 'oceano', 'nome' => 'Oceano', 'icone' => '🌊', 'preco' => 200],
-        ['id' => 'ninja', 'nome' => 'Ninja', 'icone' => '🥷', 'preco' => 300],
-        ['id' => 'trovao', 'nome' => 'Trovão', 'icone' => '⚡', 'preco' => 300],
-        ['id' => 'galaxia', 'nome' => 'Galáxia', 'icone' => '🌌', 'preco' => 400],
-        ['id' => 'dragao', 'nome' => 'Dragão Dourado', 'icone' => '🐉', 'preco' => 800],
+    'versos' => [   // costas das cartas (só visual). O primeiro grátis é o padrão.
+        ['id' => 'kame', 'nome' => 'Kame (Dragon Ball)', 'icone' => '🐢', 'preco' => 0],
+        ['id' => 'akatsuki', 'nome' => 'Akatsuki', 'icone' => '☁️', 'preco' => 0],
+        ['id' => 'pokebola', 'nome' => 'Pokébola', 'icone' => '🔴', 'preco' => 0],
+        ['id' => 'bandana', 'nome' => 'Bandana da Folha', 'icone' => '🍃', 'preco' => 200],
+        ['id' => 'haori', 'nome' => 'Haori do Tanjiro', 'icone' => '🟩', 'preco' => 200],
+        ['id' => 'chapeu-de-palha', 'nome' => 'Bando do Chapéu de Palha', 'icone' => '🏴‍☠️', 'preco' => 300],
+        ['id' => 'tropa', 'nome' => 'Tropa de Exploração', 'icone' => '🪽', 'preco' => 300],
+        ['id' => 'death-note', 'nome' => 'Death Note', 'icone' => '📓', 'preco' => 300],
+        ['id' => 'shinigami', 'nome' => 'Shinigami', 'icone' => '⚔️', 'preco' => 300],
+        ['id' => 'sharingan', 'nome' => 'Sharingan', 'icone' => '👁️', 'preco' => 400],
+        ['id' => 'esferas', 'nome' => 'Esferas do Dragão', 'icone' => '🐉', 'preco' => 500],
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     'sinergia' => [2 => 3, 3 => 6, 4 => 9, 5 => 12],   // quantidade no deck => bônus (5 ou mais = 12%)
