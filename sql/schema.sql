@@ -32,6 +32,9 @@ CREATE TABLE IF NOT EXISTS cartas (
   raridade ENUM('comum','incomum','rara','epica','lendaria') NOT NULL,
   mestra TINYINT(1) NOT NULL DEFAULT 0, -- vence todas, menos as do grupo A
   descricao VARCHAR(255) NOT NULL DEFAULT '',
+  elemento VARCHAR(10) NULL,           -- fogo, vento, terra, raio, agua
+  habilidade VARCHAR(20) NULL,         -- uma por carta, usada uma vez por partida
+  busca VARCHAR(60) NULL,              -- nome para buscar a imagem do personagem
   visual JSON NULL,                    -- cores/ícone para a arte gerada
   valores JSON NOT NULL,               -- {"forca": 80, ...}
   ativa TINYINT(1) NOT NULL DEFAULT 1

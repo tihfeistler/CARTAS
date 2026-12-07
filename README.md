@@ -6,6 +6,8 @@ Jogo de cartas para navegador: cada jogador vira a carta de cima do seu monte, q
 - Online contra outro jogador (fila por pontos, ranking)
 - Sala com código para jogar com um amigo (sem prêmio)
 - Coleção com 40 cartas em 8 grupos (1A a 5H) e 5 raridades, loja com 3 pacotes
+- Elementos (Fogo → Vento → Terra → Raio → Água → Fogo): quem tem vantagem ganha +10% no atributo
+- Cada carta tem uma habilidade (Espiar, Trocar, Foco, Escudo, Fúria, Poder máximo), usada uma vez por partida gastando energia (+1 por rodada, máximo 5)
 
 Stack: PHP 8 + MySQL/MariaDB, HTML/CSS/JS puro (sem etapa de build).
 
@@ -26,6 +28,15 @@ return ['db_usuario' => 'root', 'db_senha' => 'minhasenha'];
 ```
 
 Qualquer chave de `config.php` pode ser trocada ali (prêmios, tamanho do deck, tempo por jogada...).
+
+## Imagens dos personagens
+
+As imagens ficam só no seu computador (não vão para o GitHub). Duas formas:
+
+- Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada personagem no MyAnimeList e mostra opções. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
+- Ou ponha arquivos em `img/cartas/<id da carta>.png` (ou .jpg/.webp). Arquivo tem prioridade sobre o endereço.
+
+Carta sem imagem usa a arte gerada (cores, emblema e iniciais).
 
 ## Mudar as cartas
 
@@ -51,7 +62,9 @@ lib/ia.php               computador
 lib/partida.php          partidas no banco, tempo esgotado, prêmios
 lib/cartas.php           catálogo, coleção, deck, sorteio de pacotes
 sql/schema.sql           tabelas
-data/cartas.json         tema, atributos, cartas e pacotes
+data/cartas.json         tema, atributos, elementos, habilidades, energia, cartas e pacotes
+imagens.html             ferramenta para buscar imagens dos personagens (só localhost)
+img/cartas/              imagens locais (fora do git)
 docs/PLANO.md            plano do jogo e próximos passos
 ```
 

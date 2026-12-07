@@ -4,7 +4,7 @@
 
 Jogo de comparar atributos de cartas (lembra os jogos de trunfo clássicos), somado a uma coleção: abrir pacotes, juntar cartas de raridades diferentes e montar o próprio deck. Tudo online, com login. Foco em PC, no navegador.
 
-Tema: personagens de anime conhecidos, só com os nomes. Arte das cartas gerada pelo jogo (cores do anime, emblema e iniciais), sem imagens oficiais. Serve para jogar entre amigos; para lançar publicamente seria preciso trocar por personagens próprios.
+Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente, para uso próprio. Imagens dos personagens ficam só no computador (img/cartas ou endereços buscados pela ferramenta imagens.html), nunca no repositório; sem imagem, a carta usa a arte gerada.
 
 ## Regras da partida (v1)
 
@@ -14,6 +14,15 @@ Tema: personagens de anime conhecidos, só com os nomes. Arte das cartas gerada 
 - O vencedor põe as duas cartas no fim do seu monte e escolhe o próximo atributo.
 - Empate: as cartas ficam na mesa e vão para quem vencer a próxima rodada; quem escolheu escolhe de novo.
 - Carta **Mestra** (hoje: Saitama, 1H): vence qualquer carta, menos as do grupo A (1A a 5A).
+- **Elementos**: Fogo vence Vento, Vento vence Terra, Terra vence Raio, Raio vence Água, Água vence Fogo. Quem tem vantagem ganha +10% no atributo escolhido (vale para os dois lados, não só para quem escolheu).
+- **Energia**: cada jogador começa com 1 e ganha +1 por rodada (máximo 5).
+- **Habilidades**: uma por carta, usada só na sua vez e uma vez por partida (por carta):
+  - Espiar (1): vê a carta do rival antes de escolher
+  - Trocar (1): manda a carta para o fim do monte e puxa a próxima
+  - Foco (2): anula a vantagem de elemento e o poder de Mestra do rival
+  - Escudo (2): se perder, a carta volta para o seu monte
+  - Fúria (2): +30% no atributo
+  - Poder máximo (4): dobra o atributo
 - Fim: quem ficar sem cartas perde. Depois de 80 rodadas, vence quem tiver mais cartas.
 - As cartas "ganhas" na partida voltam para o dono no fim. Ninguém perde cartas da coleção jogando.
 
@@ -38,7 +47,6 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 ## Próximos passos (sugestões)
 
 1. Mais cartas e mais animes (o catálogo é só editar `data/cartas.json` e rodar o instalar).
-2. Imagens próprias das cartas (campo `visual` já existe; dá para aceitar um arquivo por carta).
 3. Missões diárias e conquistas com moedas.
 4. Troca de cartas entre jogadores e mercado.
 5. Divisões no ranking e temporadas.

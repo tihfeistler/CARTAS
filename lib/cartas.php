@@ -29,6 +29,41 @@ function catalogo(): array
     return $c;
 }
 
+// Elementos, habilidades e energia (vêm direto de data/cartas.json).
+function regras_dados(): array
+{
+    static $d = null;
+    if ($d === null) {
+        $j = json_decode(file_get_contents(__DIR__ . '/../data/cartas.json'), true);
+        $d = [
+            'elementos' => array_column($j['elementos'] ?? [], null, 'id'),
+            'bonus_elemento' => (int)($j['bonus_elemento'] ?? 10),
+            'habilidades' => array_column($j['habilidades'] ?? [], null, 'id'),
+            'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
+        ];
+    }
+    return $d;
+}
+
+// Imagem do personagem: arquivo em img/cartas/<id>.(png|jpg|jpeg|webp) ou endereço salvo
+// em img/imagens.json (pela ferramenta imagens.html). Sem imagem, a carta usa a arte gerada.
+function imagem_carta(string $id): ?string
+{
+    static $urls = null;
+    $dir = __DIR__ . '/../img/cartas/';
+    foreach (['png', 'jpg', 'jpeg', 'webp'] as $ext) {
+        if (is_file($dir . $id . '.' . $ext)) {
+            return 'img/cartas/' . $id . '.' . $ext . '?v=' . filemtime($dir . $id . '.' . $ext);
+        }
+    }
+    if ($urls === null) {
+        $f = __DIR__ . '/../img/imagens.json';
+        $urls = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
+    }
+    $u = $urls[$id] ?? null;
+    return is_string($u) && preg_match('#^https://#', $u) ? $u : null;
+}
+
 function formatar_carta(array $r): array
 {
     return [
@@ -40,6 +75,10 @@ function formatar_carta(array $r): array
         'raridade' => $r['raridade'],
         'mestra' => (bool)$r['mestra'],
         'descricao' => $r['descricao'],
+        'elemento' => $r['elemento'] ?? null,
+        'habilidade' => $r['habilidade'] ?? null,
+        'busca' => $r['busca'] ?? null,
+        'imagem' => imagem_carta($r['id']),
         'visual' => $r['visual'] ? json_decode($r['visual'], true) : null,
         'valores' => json_decode($r['valores'], true),
     ];

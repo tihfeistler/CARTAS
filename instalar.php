@@ -24,6 +24,13 @@ try {
             $pdo->exec($sql);
         }
     }
+    // Instalações antigas: acrescenta colunas novas que faltarem.
+    $cols = $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN);
+    foreach (['elemento' => 'VARCHAR(10) NULL', 'habilidade' => 'VARCHAR(20) NULL', 'busca' => 'VARCHAR(60) NULL'] as $col => $tipo) {
+        if (!in_array($col, $cols, true)) {
+            $pdo->exec("ALTER TABLE cartas ADD COLUMN $col $tipo AFTER descricao");
+        }
+    }
     echo "Tabelas prontas.\n";
 
     $dados = json_decode(file_get_contents(__DIR__ . '/data/cartas.json'), true, 512, JSON_THROW_ON_ERROR);
@@ -34,10 +41,11 @@ try {
         $st->execute([$a['id'], $a['nome'], $a['unidade'] ?? '', $a['maior_vence'] ? 1 : 0, $i]);
     }
     $pdo->exec('UPDATE cartas SET ativa = 0');
-    $st = $pdo->prepare('INSERT INTO cartas (id, codigo, grupo, nome, titulo, raridade, mestra, descricao, visual, valores, ativa)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    $st = $pdo->prepare('INSERT INTO cartas (id, codigo, grupo, nome, titulo, raridade, mestra, descricao, elemento, habilidade, busca, visual, valores, ativa)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
         ON DUPLICATE KEY UPDATE codigo = VALUES(codigo), grupo = VALUES(grupo), nome = VALUES(nome), titulo = VALUES(titulo),
-        raridade = VALUES(raridade), mestra = VALUES(mestra), descricao = VALUES(descricao), visual = VALUES(visual),
+        raridade = VALUES(raridade), mestra = VALUES(mestra), descricao = VALUES(descricao), elemento = VALUES(elemento),
+        habilidade = VALUES(habilidade), busca = VALUES(busca), visual = VALUES(visual),
         valores = VALUES(valores), ativa = 1');
     foreach ($dados['cartas'] as $k) {
         foreach ($dados['atributos'] as $a) {
@@ -46,7 +54,7 @@ try {
             }
         }
         $st->execute([$k['id'], $k['codigo'], $k['grupo'], $k['nome'], $k['titulo'] ?? '', $k['raridade'], !empty($k['mestra']) ? 1 : 0,
-            $k['descricao'] ?? '', json_encode($k['visual'] ?? null, JSON_UNESCAPED_UNICODE), json_encode($k['valores'])]);
+            $k['descricao'] ?? '', $k['elemento'] ?? null, $k['habilidade'] ?? null, $k['busca'] ?? null, json_encode($k['visual'] ?? null, JSON_UNESCAPED_UNICODE), json_encode($k['valores'])]);
     }
     $pdo->exec('DELETE FROM pacotes');
     $st = $pdo->prepare('INSERT INTO pacotes (id, nome, descricao, preco, qtd_cartas, chances, garantia, ordem) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
@@ -55,7 +63,11 @@ try {
     }
     $pdo->commit();
     echo 'Tema: ' . $dados['tema'] . ' — ' . count($dados['cartas']) . ' cartas, ' . count($dados['pacotes']) . " pacotes.\n";
+    if (!is_dir(__DIR__ . '/img/cartas')) {
+        @mkdir(__DIR__ . '/img/cartas', 0775, true);
+    }
     echo "Pronto! Abra http://localhost/cartas/\n";
+    echo "Imagens dos personagens: http://localhost/cartas/imagens.html\n";
 } catch (Throwable $e) {
     http_response_code(500);
     echo 'Erro: ' . $e->getMessage() . "\nConfira se o MySQL do XAMPP está ligado e os dados em config.php.\n";

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Imagens dos personagens</title>
+<link rel="stylesheet" href="public/css/estilo.css">
+<style>
+  .linha-img { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+  .opcoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .opcoes img { width: 70px; height: 100px; object-fit: cover; border-radius: 8px; border: 3px solid transparent; cursor: pointer; background: #000; }
+  .opcoes img.sel { border-color: var(--destaque2); }
+  .opcoes input { width: 260px; }
+  .status { color: var(--apagado); font-size: 13px; }
+  .barra-topo { display: flex; gap: 10px; align-items: center; position: sticky; top: 0; background: var(--fundo); padding: 12px 0; z-index: 2; }
+</style>
+</head>
+<body>
+<main id="tela">
+  <h2>Imagens dos personagens</h2>
+  <p class="sub">Busca a imagem de cada personagem no MyAnimeList (pela API pública Jikan) e guarda só o endereço em <code>img/imagens.json</code>, neste computador.
+  Clique numa opção para trocar, ou cole outro endereço https. Para usar um arquivo seu, ponha em <code>img/cartas/&lt;id&gt;.png</code> (tem prioridade).
+  As imagens pertencem aos seus donos: use só para jogar entre amigos.</p>
+  <div class="barra-topo">
+    <button id="buscar" class="principal">Buscar imagens das cartas sem imagem</button>
+    <button id="buscar-todas">Buscar de novo todas</button>
+    <button id="salvar">Salvar</button>
+    <span id="progresso" class="status"></span>
+    <a href="./" style="margin-left:auto;color:var(--destaque2)">Voltar ao jogo</a>
+  </div>
+  <div id="lista"></div>
+</main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let cartas = [];
+const escolha = {};
+async function api(acao, dados) {
+  const r = await fetch('api/imagens.php?acao=' + acao, dados ? { method: 'POST', headers: { 'X-Cartas': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(dados) } : {});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erro);
+  return j;
+}
+function desenhar() {
+  document.getElementById('lista').innerHTML = cartas.map((c) => `
+    <div class="linha-img" data-id="${esc(c.id)}">
+      <div><b>${esc(c.nome)}</b><br><span class="status">${esc(c.titulo)} · id: ${esc(c.id)}</span>
+        ${c.imagem && c.imagem.startsWith('img/') ? '<br><span class="status">usando arquivo local</span>' : ''}</div>
+      <div class="opcoes">
+        ${(c.opcoes || []).map((u) => `<img src="${esc(u)}" class="${escolha[c.id] === u ? 'sel' : ''}" data-url="${esc(u)}" referrerpolicy="no-referrer">`).join('')}
+        ${!c.opcoes && escolha[c.id] ? `<img src="${esc(escolha[c.id])}" class="sel" referrerpolicy="no-referrer">` : ''}
+        <input placeholder="ou cole um endereço https://..." value="${esc(escolha[c.id] || '')}">
+        <span class="status">${esc(c.status || '')}</span>
+      </div>
+    </div>`).join('');
+}
+document.addEventListener('click', (e) => {
+  const img = e.target.closest('img[data-url]');
+  if (!img) return;
+  const id = img.closest('[data-id]').dataset.id;
+  escolha[id] = img.dataset.url;
+  desenhar();
+});
+document.addEventListener('change', (e) => {
+  if (e.target.tagName !== 'INPUT') return;
+  escolha[e.target.closest('[data-id]').dataset.id] = e.target.value.trim();
+});
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+async function buscar(todas) {
+  const alvo = cartas.filter((c) => todas || !escolha[c.id]);
+  for (let i = 0; i < alvo.length; i++) {
+    const c = alvo[i];
+    document.getElementById('progresso').textContent = `Buscando ${i + 1} de ${alvo.length}: ${c.nome}`;
+    try {
+      const r = await fetch('https://api.jikan.moe/v4/characters?limit=6&order_by=favorites&sort=desc&q=' + encodeURIComponent(c.busca));
+      if (r.status === 429) { await pausa(2000); i--; continue; }
+      const j = await r.json();
+      c.opcoes = (j.data || []).map((x) => x.images && x.images.jpg && x.images.jpg.image_url).filter((u) => u && !u.includes('questionmark'));
+      c.status = c.opcoes.length ? '' : 'nada encontrado';
+      if (c.opcoes.length && (todas || !escolha[c.id])) escolha[c.id] = c.opcoes[0];
+    } catch (e) {
+      c.status = 'erro na busca: ' + e.message;
+    }
+    desenhar();
+    await pausa(1100); // a API aceita cerca de 1 pedido por segundo
+  }
+  document.getElementById('progresso').textContent = 'Busca terminada. Confira e clique em Salvar.';
+}
+document.getElementById('buscar').onclick = () => buscar(false);
+document.getElementById('buscar-todas').onclick = () => buscar(true);
+document.getElementById('salvar').onclick = async () => {
+  try {
+    const j = await api('salvar', { urls: escolha });
+    document.getElementById('progresso').textContent = `Salvo! ${j.salvas} cartas com imagem.`;
+  } catch (e) { document.getElementById('progresso').textContent = e.message; }
+};
+api('listar').then((j) => {
+  cartas = j.cartas;
+  cartas.forEach((c) => { if (c.url) escolha[c.id] = c.url; });
+  desenhar();
+}).catch((e) => (document.getElementById('lista').textContent = e.message));
+</script>
+</body>
+</html>

@@ -24,11 +24,20 @@ api(function (string $acao, array $in, string $metodo) {
 
         case 'jogar':
             $atrib = (string)($in['atributo'] ?? '');
-            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) use ($atrib) {
+            $usar = !empty($in['habilidade']);
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) use ($atrib, $usar) {
                 if ($p['status'] !== 'andamento') {
                     falhar('A partida não está em andamento.');
                 }
-                partida_jogar($p, $lado, $atrib);
+                partida_jogar($p, $lado, $atrib, false, $usar);
+            })];
+
+        case 'habilidade':
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
+                if ($p['status'] !== 'andamento') {
+                    falhar('A partida não está em andamento.');
+                }
+                partida_usar_antes($p, $lado);
             })];
 
         case 'desistir':

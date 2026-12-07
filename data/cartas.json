@@ -33,6 +33,88 @@
    "maior_vence": true
   }
  ],
+ "elementos": [
+  {
+   "id": "fogo",
+   "nome": "Fogo",
+   "icone": "🔥",
+   "vence": "vento"
+  },
+  {
+   "id": "vento",
+   "nome": "Vento",
+   "icone": "🌪️",
+   "vence": "terra"
+  },
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "icone": "⛰️",
+   "vence": "raio"
+  },
+  {
+   "id": "raio",
+   "nome": "Raio",
+   "icone": "⚡",
+   "vence": "agua"
+  },
+  {
+   "id": "agua",
+   "nome": "Água",
+   "icone": "💧",
+   "vence": "fogo"
+  }
+ ],
+ "bonus_elemento": 10,
+ "habilidades": [
+  {
+   "id": "espiar",
+   "nome": "Espiar",
+   "custo": 1,
+   "quando": "antes",
+   "descricao": "Mostra a carta do rival antes de você escolher."
+  },
+  {
+   "id": "trocar",
+   "nome": "Trocar",
+   "custo": 1,
+   "quando": "antes",
+   "descricao": "Manda esta carta para o fim do monte e puxa a próxima."
+  },
+  {
+   "id": "foco",
+   "nome": "Foco",
+   "custo": 2,
+   "quando": "jogada",
+   "descricao": "Ignora a vantagem de elemento e o poder de Mestra do rival."
+  },
+  {
+   "id": "escudo",
+   "nome": "Escudo",
+   "custo": 2,
+   "quando": "jogada",
+   "descricao": "Se perder a rodada, esta carta volta para o seu monte."
+  },
+  {
+   "id": "furia",
+   "nome": "Fúria",
+   "custo": 2,
+   "quando": "jogada",
+   "descricao": "+30% no atributo escolhido."
+  },
+  {
+   "id": "dobro",
+   "nome": "Poder máximo",
+   "custo": 4,
+   "quando": "jogada",
+   "descricao": "Dobra o atributo escolhido."
+  }
+ ],
+ "energia": {
+  "inicial": 1,
+  "por_rodada": 1,
+  "maximo": 5
+ },
  "cartas": [
   {
    "id": "goku",
@@ -54,7 +136,10 @@
     "poder": 98,
     "inteligencia": 60,
     "resistencia": 95
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "dobro",
+   "busca": "Son Goku"
   },
   {
    "id": "gojo-satoru",
@@ -76,7 +161,10 @@
     "poder": 99,
     "inteligencia": 92,
     "resistencia": 90
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "foco",
+   "busca": "Satoru Gojou"
   },
   {
    "id": "madara-uchiha",
@@ -98,7 +186,10 @@
     "poder": 97,
     "inteligencia": 88,
     "resistencia": 92
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "foco",
+   "busca": "Madara Uchiha"
   },
   {
    "id": "vegeta",
@@ -120,7 +211,9 @@
     "poder": 94,
     "inteligencia": 70,
     "resistencia": 92
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "furia"
   },
   {
    "id": "sukuna",
@@ -142,7 +235,10 @@
     "poder": 96,
     "inteligencia": 85,
     "resistencia": 88
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "furia",
+   "busca": "Ryoumen Sukuna"
   },
   {
    "id": "naruto-uzumaki",
@@ -164,7 +260,9 @@
     "poder": 95,
     "inteligencia": 60,
     "resistencia": 94
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "dobro"
   },
   {
    "id": "monkey-d-luffy",
@@ -186,7 +284,9 @@
     "poder": 90,
     "inteligencia": 45,
     "resistencia": 96
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "dobro"
   },
   {
    "id": "ichigo-kurosaki",
@@ -208,7 +308,9 @@
     "poder": 91,
     "inteligencia": 58,
     "resistencia": 85
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "foco"
   },
   {
    "id": "all-might",
@@ -230,7 +332,10 @@
     "poder": 88,
     "inteligencia": 70,
     "resistencia": 80
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "dobro",
+   "busca": "All Might"
   },
   {
    "id": "levi-ackerman",
@@ -252,7 +357,9 @@
     "poder": 60,
     "inteligencia": 85,
     "resistencia": 75
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "foco"
   },
   {
    "id": "sasuke-uchiha",
@@ -274,7 +381,9 @@
     "poder": 93,
     "inteligencia": 86,
     "resistencia": 82
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "foco"
   },
   {
    "id": "itachi-uchiha",
@@ -296,7 +405,9 @@
     "poder": 94,
     "inteligencia": 95,
     "resistencia": 65
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "espiar"
   },
   {
    "id": "roronoa-zoro",
@@ -318,7 +429,9 @@
     "poder": 82,
     "inteligencia": 50,
     "resistencia": 93
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "furia"
   },
   {
    "id": "tanjiro-kamado",
@@ -340,7 +453,9 @@
     "poder": 80,
     "inteligencia": 70,
     "resistencia": 85
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "foco"
   },
   {
    "id": "edward-elric",
@@ -362,7 +477,9 @@
     "poder": 85,
     "inteligencia": 88,
     "resistencia": 74
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "foco"
   },
   {
    "id": "light-yagami",
@@ -384,7 +501,9 @@
     "poder": 90,
     "inteligencia": 99,
     "resistencia": 25
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "espiar"
   },
   {
    "id": "l",
@@ -406,7 +525,10 @@
     "poder": 40,
     "inteligencia": 99,
     "resistencia": 30
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "espiar",
+   "busca": "L Lawliet"
   },
   {
    "id": "killua-zoldyck",
@@ -428,7 +550,9 @@
     "poder": 80,
     "inteligencia": 85,
     "resistencia": 70
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "foco"
   },
   {
    "id": "gon-freecss",
@@ -450,7 +574,9 @@
     "poder": 82,
     "inteligencia": 50,
     "resistencia": 80
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "escudo"
   },
   {
    "id": "izuku-midoriya",
@@ -472,7 +598,10 @@
     "poder": 86,
     "inteligencia": 80,
     "resistencia": 75
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "dobro",
+   "busca": "Izuku Midoriya"
   },
   {
    "id": "mikasa-ackerman",
@@ -494,7 +623,9 @@
     "poder": 40,
     "inteligencia": 75,
     "resistencia": 80
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "furia"
   },
   {
    "id": "eren-yeager",
@@ -516,7 +647,10 @@
     "poder": 88,
     "inteligencia": 65,
     "resistencia": 82
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "furia",
+   "busca": "Eren Yeager"
   },
   {
    "id": "kakashi-hatake",
@@ -538,7 +672,9 @@
     "poder": 85,
     "inteligencia": 92,
     "resistencia": 70
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "espiar"
   },
   {
    "id": "sanji",
@@ -560,7 +696,10 @@
     "poder": 78,
     "inteligencia": 70,
     "resistencia": 85
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "furia",
+   "busca": "Sanji"
   },
   {
    "id": "nezuko-kamado",
@@ -582,7 +721,9 @@
     "poder": 76,
     "inteligencia": 40,
     "resistencia": 90
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "escudo"
   },
   {
    "id": "spike-spiegel",
@@ -604,7 +745,9 @@
     "poder": 40,
     "inteligencia": 75,
     "resistencia": 62
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "trocar"
   },
   {
    "id": "inuyasha",
@@ -626,7 +769,9 @@
     "poder": 75,
     "inteligencia": 45,
     "resistencia": 82
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "furia"
   },
   {
    "id": "kuririn",
@@ -648,7 +793,10 @@
     "poder": 72,
     "inteligencia": 60,
     "resistencia": 65
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "trocar",
+   "busca": "Kuririn"
   },
   {
    "id": "rock-lee",
@@ -670,7 +818,9 @@
     "poder": 30,
     "inteligencia": 50,
     "resistencia": 78
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "furia"
   },
   {
    "id": "usopp",
@@ -692,7 +842,9 @@
     "poder": 55,
     "inteligencia": 72,
     "resistencia": 40
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "trocar"
   },
   {
    "id": "zenitsu-agatsuma",
@@ -714,7 +866,9 @@
     "poder": 78,
     "inteligencia": 40,
     "resistencia": 45
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "trocar"
   },
   {
    "id": "inosuke-hashibira",
@@ -736,7 +890,9 @@
     "poder": 60,
     "inteligencia": 30,
     "resistencia": 75
-   }
+   },
+   "elemento": "terra",
+   "habilidade": "furia"
   },
   {
    "id": "ash-ketchum",
@@ -758,7 +914,10 @@
     "poder": 70,
     "inteligencia": 55,
     "resistencia": 50
-   }
+   },
+   "elemento": "raio",
+   "habilidade": "trocar",
+   "busca": "Satoshi"
   },
   {
    "id": "usagi-tsukino",
@@ -780,7 +939,10 @@
     "poder": 85,
     "inteligencia": 45,
     "resistencia": 50
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "escudo",
+   "busca": "Usagi Tsukino"
   },
   {
    "id": "shinji-ikari",
@@ -802,7 +964,9 @@
     "poder": 88,
     "inteligencia": 60,
     "resistencia": 30
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "trocar"
   },
   {
    "id": "saitama",
@@ -824,7 +988,10 @@
     "poder": 50,
     "inteligencia": 30,
     "resistencia": 99
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "dobro",
+   "busca": "Saitama"
   },
   {
    "id": "bulma",
@@ -846,7 +1013,10 @@
     "poder": 40,
     "inteligencia": 95,
     "resistencia": 25
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "espiar",
+   "busca": "Bulma"
   },
   {
    "id": "kirito",
@@ -868,7 +1038,10 @@
     "poder": 60,
     "inteligencia": 70,
     "resistencia": 60
-   }
+   },
+   "elemento": "vento",
+   "habilidade": "trocar",
+   "busca": "Kirito"
   },
   {
    "id": "natsu-dragneel",
@@ -890,7 +1063,9 @@
     "poder": 82,
     "inteligencia": 35,
     "resistencia": 78
-   }
+   },
+   "elemento": "fogo",
+   "habilidade": "furia"
   },
   {
    "id": "yugi-muto",
@@ -912,7 +1087,10 @@
     "poder": 75,
     "inteligencia": 82,
     "resistencia": 30
-   }
+   },
+   "elemento": "agua",
+   "habilidade": "trocar",
+   "busca": "Yuugi Mutou"
   }
  ],
  "pacotes": [

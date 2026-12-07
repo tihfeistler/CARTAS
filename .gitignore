@@ -1,2 +1,5 @@
 config.local.php
 .DS_Store
+img/cartas/*
+!img/cartas/LEIA-ME.txt
+img/imagens.json

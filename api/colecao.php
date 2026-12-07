@@ -7,7 +7,10 @@ api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
     switch ($acao) {
         case 'catalogo':
-            return ['atributos' => atributos(), 'cartas' => array_values(catalogo()), 'tamanho_deck' => (int)config('tamanho_deck'),
+            $d = regras_dados();
+            return ['atributos' => atributos(), 'cartas' => array_values(catalogo()),
+                'elementos' => array_values($d['elementos']), 'bonus_elemento' => $d['bonus_elemento'],
+                'habilidades' => array_values($d['habilidades']), 'energia' => $d['energia'], 'tamanho_deck' => (int)config('tamanho_deck'),
                 'venda_repetida' => config('venda_repetida')];
 
         case 'minha':

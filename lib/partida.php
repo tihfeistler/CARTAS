@@ -28,6 +28,11 @@ function partida_carregar(int $id, bool $travar = false): array
         falhar('Partida não encontrada.', 404);
     }
     $p['estado'] = $p['estado'] ? json_decode($p['estado'], true) : null;
+    if ($p['estado'] && isset($p['estado']['montes'])) {
+        // Partidas criadas antes das habilidades.
+        $en = (int)(regras_dados()['energia']['inicial'] ?? 1);
+        $p['estado'] += ['energia' => ['1' => $en, '2' => $en], 'usadas' => ['1' => [], '2' => []], 'espiada' => null, 'acoes' => []];
+    }
     return $p;
 }
 
@@ -54,16 +59,16 @@ function partida_criar(string $modo, int $j1, ?int $j2, array $deck1, array $dec
 function partida_estado_inicial(string $modo, array $deck1, array $deck2): array
 {
     $seg = $modo === 'ia' ? 0 : (int)config('seg_por_jogada');
-    $e = regras_nova($deck1, $deck2, (int)config('max_rodadas'), time(), $seg);
+    $e = regras_nova($deck1, $deck2, (int)config('max_rodadas'), time(), $seg, regras_dados());
     $e['lance_em'] = time();
     $e['faltas'] = ['1' => 0, '2' => 0];
     return $e;
 }
 
 /** Faz a jogada de um lado e marca a hora do lance. */
-function partida_jogar(array &$p, int $lado, string $atrib, bool $porTempo = false): void
+function partida_jogar(array &$p, int $lado, string $atrib, bool $porTempo = false, bool $usarHab = false): void
 {
-    $e = regras_jogar($p['estado'], $lado, $atrib, catalogo(), atributos(), time());
+    $e = regras_jogar($p['estado'], $lado, $atrib, catalogo(), atributos(), time(), regras_dados(), $usarHab);
     $e['lance_em'] = time();
     $e['faltas'] = $p['estado']['faltas'] ?? ['1' => 0, '2' => 0];
     $e['faltas'][(string)$lado] = $porTempo ? $e['faltas'][(string)$lado] + 1 : 0;
@@ -89,8 +94,7 @@ function partida_avancar(array &$p): bool
         if (time() - (int)$e['lance_em'] < (int)config('pausa_ia')) {
             return false;
         }
-        $carta = catalogo()[$e['montes']['2'][0]];
-        partida_jogar($p, 2, ia_escolher($carta, atributos(), $p['nivel_ia'] ?? 'normal', 'percentil'));
+        partida_turno_ia($p);
         return true;
     }
     if ($p['modo'] !== 'ia' && $e['prazo'] > 0 && time() > $e['prazo']) {
@@ -100,6 +104,31 @@ function partida_avancar(array &$p): bool
         return true;
     }
     return false;
+}
+
+/** Vez do computador: talvez use Espiar/Trocar, depois escolhe o atributo (e talvez a habilidade). */
+function partida_turno_ia(array &$p): void
+{
+    $nivel = $p['nivel_ia'] ?? 'normal';
+    $cat = catalogo();
+    $d = regras_dados();
+    $e = $p['estado'];
+    $h = regras_habilidade_disponivel($e, 2, $cat, $d);
+    if ($h && $h['quando'] === 'antes' && ia_quer_antes($h, $cat[$e['montes']['2'][0]], atributos(), $nivel, 'percentil')
+        && !($h['id'] === 'trocar' && count($e['montes']['2']) < 2)) {
+        $e = regras_usar_antes($e, 2, $cat, $d);
+    }
+    $p['estado'] = $e;
+    $minha = $cat[$e['montes']['2'][0]];
+    $dele = $e['espiada'] === 2 ? $cat[$e['montes']['1'][0]] : null;
+    [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), atributos(), $nivel, 'percentil', $d);
+    partida_jogar($p, 2, $atrib, false, $usar);
+}
+
+/** Habilidade usada antes de escolher (Espiar, Trocar). */
+function partida_usar_antes(array &$p, int $lado): void
+{
+    $p['estado'] = regras_usar_antes($p['estado'], $lado, catalogo(), regras_dados());
 }
 
 /** Paga moedas e conta vitórias/derrotas uma única vez, quando a partida termina. */
@@ -159,7 +188,7 @@ function partida_visao(array $p, int $uid): array
     if (!$p['estado'] || !isset($p['estado']['montes'])) {
         return $base;
     }
-    $v = regras_visao($p['estado'], $lado, catalogo());
+    $v = regras_visao($p['estado'], $lado, catalogo(), regras_dados());
     if ($v['fim'] && isset($p['estado']['premios'][(string)$lado])) {
         $v['fim']['premio'] = $p['estado']['premios'][(string)$lado];
     }
