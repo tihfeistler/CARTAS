@@ -2,7 +2,7 @@
 """Gera data/prompts.json: um prompt de imagem por carta, para colar no Gemini (Nano Banana).
 
 Lê data/cartas.json (cartas), data/fonte/personagens.txt (perfil de cada carta) e
-data/fonte/prompts.txt (título em inglês e cenários de cada anime, dicas por carta, cartas a pular).
+data/fonte/prompts.txt (cenários por anime e por série/arco, descrição de cada carta, cartas a pular).
 Enquadramento, pose, cenário, luz e clima são sorteados de forma fixa por carta (mesmo resultado
 sempre), para as imagens variarem entre si. Rode de novo depois de mudar qualquer um desses arquivos.
 """
@@ -73,7 +73,7 @@ def escolher(lista, cid, sal):
 
 
 def ler_fonte():
-    animes, dicas, criaturas, pular = {}, {}, set(), set()
+    animes, series, cartas, criaturas, pular = {}, {}, {}, set(), set()
     for n, linha in enumerate(FONTE.read_text(encoding='utf-8').splitlines(), 1):
         linha = linha.strip()
         if not linha or (linha.startswith('#') and not linha.startswith('## ')):
@@ -81,18 +81,22 @@ def ler_fonte():
         p = [x.strip() for x in linha.split('|')]
         if linha.startswith('## '):
             animes[p[0][3:].strip()] = {'ingles': p[1], 'cenarios': [c.strip() for c in p[2].split(';') if c.strip()]}
+        elif linha.startswith('%'):
+            series[(p[0][1:].strip(), p[1])] = [c.strip() for c in p[2].split(';') if c.strip()]
         elif linha.startswith('@'):
             cid = p[0][1:].strip()
-            if cid in dicas:
-                sys.exit(f'linha {n}: dica repetida para {cid}')
-            dicas[cid] = p[1] if len(p) > 1 else ''
-            if len(p) > 2 and p[2] == 'criatura':
+            if cid in cartas:
+                sys.exit(f'linha {n}: carta repetida: {cid}')
+            if len(p) < 3 or not p[1] or not p[2]:
+                sys.exit(f'linha {n}: precisa de "@ id | série | descrição": {linha}')
+            cartas[cid] = {'serie': p[1], 'desc': p[2].rstrip('.')}
+            if len(p) > 3 and p[3] == 'criatura':
                 criaturas.add(cid)
         elif linha.startswith('- '):
             pular.add(linha[2:].strip())
         else:
             sys.exit(f'linha {n}: não entendi: {linha}')
-    return animes, dicas, criaturas, pular
+    return animes, series, cartas, criaturas, pular
 
 
 def perfis():
@@ -109,10 +113,11 @@ def perfis():
 def main():
     dados = json.loads(gc.SAIDA.read_text(encoding='utf-8'))
     cartas = {c['id']: c for c in dados['cartas']}
-    animes, dicas, criaturas, pular = ler_fonte()
+    animes, series, dicas, criaturas, pular = ler_fonte()
     perfil = perfis()
-    erros = [f'dica para carta que não existe: {i}' for i in dicas if i not in cartas]
+    erros = [f'descrição para carta que não existe: {i}' for i in dicas if i not in cartas]
     erros += [f'pular carta que não existe: {i}' for i in pular if i not in cartas]
+    erros += [f'carta sem linha @ (descrição): {i}' for i in cartas if i not in dicas and i not in pular]
     erros += [f'anime sem título/cenários em prompts.txt: {t}' for t in {c['titulo'] for c in cartas.values()} if t not in animes]
     if erros:
         sys.exit('\n'.join(erros))
@@ -123,26 +128,21 @@ def main():
         if cid in pular:
             continue
         an = animes[c['titulo']]
-        base = cartas[c['personagem']]
-        nome_en = base['busca'] if 'character image' not in (base['busca'] or '') else base['nome']
-        if nome_en != base['nome'] and gc.slug(nome_en) != gc.slug(base['nome']):
-            nome_en = f"{base['nome']} ({nome_en})"
+        d = dicas[cid]
+        serie = d['serie']
         criatura = cid in criaturas
-        versao = c['versao'] if c['versao'] and cid != c['personagem'] else None
-        dica = dicas.get(cid)
-        quem = f"{nome_en} ({versao})" if versao and not dica else nome_en
         pose = escolher(POSE_CRIATURA if criatura else POSE[perfil.get(cid, 'B')], cid, 'pose')
         hab = c.get('habilidade') or {}
         if hab.get('efeito') == 'bonus' and escolher([0, 0, 1], cid, 'golpe'):
             pose = 'using their signature technique from the anime, with its effects visible'
         enquadra = escolher(ENQUADRAMENTO if not criatura else ENQUADRAMENTO[:6], cid, 'enq')
-        cenario = escolher(an['cenarios'], cid, 'cen')
+        cenario = escolher(series.get((c['titulo'], serie)) or an['cenarios'], cid, 'cen')
         luz = escolher(LUZ, cid, 'luz')
         partes = [
-            f"Anime illustration of {quem} from the anime \"{an['ingles']}\".",
-            f"Character: {dica}." if dica else '',
-            f"Draw the character in the colorful official art style of the {an['ingles']} anime: clean line art, cel shading,"
-            " and accurate hair, eye, skin and outfit colors for this character and this exact form.",
+            f"Anime illustration from \"{serie}\": {d['desc']}.",
+            f"Draw exactly this character at this age and in this exact form and outfit, in the colorful official art"
+            f" style of the {serie} anime: clean line art, cel shading, accurate hair, eye, skin and outfit colors."
+            " Do not mix in looks from other arcs or ages.",
             f"Pose: {pose}.",
             f"Framing: {enquadra}.",
             f"Background: {cenario}, {ELEMENTO.get(c['elemento'], 'atmospheric effects')}.",
@@ -153,7 +153,7 @@ def main():
             "No text, no letters, no logo, no watermark, no signature, no card frame or border.",
         ]
         saida.append({'id': cid, 'nome': c['nome'], 'versao': c['versao'] if cid != c['personagem'] else None,
-                      'titulo': c['titulo'], 'raridade': c['raridade'], 'arquivo': cid + '.png',
+                      'titulo': c['titulo'], 'serie': serie, 'raridade': c['raridade'], 'arquivo': cid + '.png',
                       'prompt': ' '.join(p for p in partes if p)})
     SAIDA.write_text(json.dumps({'pulados': sorted(pular), 'prompts': saida}, ensure_ascii=False, indent=1) + '\n',
                      encoding='utf-8')

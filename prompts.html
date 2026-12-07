@@ -78,7 +78,7 @@ function linhaHTML(p) {
       ${p.imagem ? `<img class="mini" src="${esc(p.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="sem">sem imagem</div>'}
       <div>
         <b>${esc(p.nome)}</b>${p.versao ? ` <span class="status">${esc(p.versao)}</span>` : ''}
-        <span class="status"> · ${esc(p.titulo)} · ${esc(p.raridade)} · salvar como <code>${esc(p.arquivo)}</code></span>
+        <span class="status"> · ${esc(p.serie || p.titulo)} · ${esc(p.raridade)} · salvar como <code>${esc(p.arquivo)}</code></span>
         ${p.feita ? ' <span class="feita">✔ feita por IA</span>' : ''}
         <textarea readonly>${esc(p.prompt)}</textarea>
         <span class="status msg">${esc(p.msg || '')}</span>

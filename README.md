@@ -39,7 +39,7 @@ As imagens ficam só no seu computador (não vão para o GitHub). Duas formas:
 - **Imagens por IA**: abra `http://localhost/cartas/prompts.html`. Cada carta tem um prompt pronto (inglês) para colar no Gemini,
   com enquadramento, pose, cenário e luz variados. Copie a imagem gerada e aperte Ctrl+V na página: ela é recortada em 680x800,
   salva em `img/cartas/<id>.webp` e marcada em `img/cartas/ia.json` (a busca do imagens.html não troca mais essas).
-  Os prompts vêm de `data/fonte/prompts.txt` (cenários por anime, dicas por versão, cartas a pular):
+  Os prompts vêm de `data/fonte/prompts.txt` (descrição de cada carta com série/arco, idade e roupa; cenários por anime e por arco; cartas a pular):
   depois de mudar, rode `python3 scripts/gerar_prompts.py` para gerar `data/prompts.json`.
 
 Carta sem imagem usa a arte gerada (cores, emblema e iniciais).
