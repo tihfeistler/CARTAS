@@ -3,3 +3,4 @@ config.local.php
 img/cartas/*
 !img/cartas/LEIA-ME.txt
 img/imagens.json
+__pycache__/
