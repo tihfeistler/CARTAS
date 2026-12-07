@@ -153,12 +153,8 @@ function colorida(url) {
   });
 }
 async function soColoridas(urls) {
-  const boas = [], duvida = [];
-  for (const u of urls) {
-    const c = await colorida(u);
-    if (c === true) boas.push(u); else if (c === null) duvida.push(u);
-  }
-  return boas.concat(duvida);
+  const res = await Promise.all(urls.map(colorida)); // confere todas ao mesmo tempo
+  return urls.filter((u, i) => res[i] === true).concat(urls.filter((u, i) => res[i] === null));
 }
 
 async function buscarCarta(c) {
@@ -210,9 +206,11 @@ document.getElementById('buscar-todas').onclick = () => buscar(true);
 document.getElementById('trocar-pb').onclick = async () => {
   const alvo = cartas.filter((c) => escolha[c.id] && visivel(c));
   const pb = [];
-  for (let i = 0; i < alvo.length; i++) {
+  for (let i = 0; i < alvo.length; i += 12) {
     document.getElementById('progresso').textContent = `Conferindo cores ${i + 1} de ${alvo.length}...`;
-    if ((await colorida(escolha[alvo[i].id])) === false) pb.push(alvo[i]);
+    const lote = alvo.slice(i, i + 12);
+    const res = await Promise.all(lote.map((c) => colorida(escolha[c.id])));
+    lote.forEach((c, k) => res[k] === false && pb.push(c));
   }
   for (let i = 0; i < pb.length; i++) {
     const c = pb[i];
@@ -220,6 +218,7 @@ document.getElementById('trocar-pb').onclick = async () => {
     c.opcoes = await buscarCarta(c);
     if (c.opcoes.length) escolha[c.id] = c.opcoes[0]; else { delete escolha[c.id]; c.status = 'só achei preto e branco'; }
     desenharLinha(c);
+    if ((i + 1) % 10 === 0) await salvar(true); // guarda o progresso
   }
   await salvar(true);
   document.getElementById('progresso').textContent = `Pronto: ${pb.length} imagens preto e branco trocadas e salvas.`;

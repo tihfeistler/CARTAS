@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   derrotas INT NOT NULL DEFAULT 0,
   empates INT NOT NULL DEFAULT 0,
   pontos INT NOT NULL DEFAULT 1000,
+  admin TINYINT(1) NOT NULL DEFAULT 0,  -- conta de administrador (painel)
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -40,7 +41,8 @@ CREATE TABLE IF NOT EXISTS cartas (
   wiki VARCHAR(60) NULL,               -- wiki fandom do anime (para buscar imagens)
   visual JSON NULL,                    -- cores/ícone para a arte gerada
   valores JSON NOT NULL,               -- {"forca": 80, ...}
-  ativa TINYINT(1) NOT NULL DEFAULT 1
+  ativa TINYINT(1) NOT NULL DEFAULT 1,
+  criada_admin TINYINT(1) NOT NULL DEFAULT 0 -- criada no painel (não vem do cartas.json)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS colecao (
@@ -106,5 +108,82 @@ CREATE TABLE IF NOT EXISTS fila (
   pontos INT NOT NULL,
   entrou_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   visto_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===== Painel do administrador: presentes, eventos, missões e campeonatos =====
+
+-- Cartas/moedas enviadas pelo administrador (o jogador vê o aviso no início)
+CREATE TABLE IF NOT EXISTS presentes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  carta_id VARCHAR(40) NULL,
+  quantidade INT NOT NULL DEFAULT 0,
+  moedas INT NOT NULL DEFAULT 0,
+  mensagem VARCHAR(255) NOT NULL DEFAULT '',
+  visto TINYINT(1) NOT NULL DEFAULT 0,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (usuario_id, visto),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Eventos com prazo: moedas extras nas partidas ou desconto nos pacotes
+CREATE TABLE IF NOT EXISTS eventos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(80) NOT NULL,
+  descricao VARCHAR(255) NOT NULL DEFAULT '',
+  tipo ENUM('moedas','desconto') NOT NULL,
+  valor INT NOT NULL,                  -- % de moedas a mais ou % de desconto
+  inicio DATETIME NOT NULL,
+  fim DATETIME NOT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Missões: objetivo + meta + prêmio (moedas e/ou carta)
+CREATE TABLE IF NOT EXISTS missoes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(80) NOT NULL,
+  descricao VARCHAR(255) NOT NULL DEFAULT '',
+  objetivo VARCHAR(20) NOT NULL,       -- jogar, vencer, vencer_ia, vencer_online, abrir_pacote
+  meta INT NOT NULL,
+  premio_moedas INT NOT NULL DEFAULT 0,
+  premio_carta VARCHAR(40) NULL,
+  inicio DATETIME NOT NULL,
+  fim DATETIME NULL,
+  ativa TINYINT(1) NOT NULL DEFAULT 1,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS missoes_progresso (
+  usuario_id INT NOT NULL,
+  missao_id INT NOT NULL,
+  progresso INT NOT NULL DEFAULT 0,
+  resgatada TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (usuario_id, missao_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (missao_id) REFERENCES missoes(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Campeonatos em pontos corridos: partidas online/sala entre inscritos contam (vitória 3, empate 1)
+CREATE TABLE IF NOT EXISTS campeonatos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(80) NOT NULL,
+  descricao VARCHAR(255) NOT NULL DEFAULT '',
+  inicio DATETIME NOT NULL,
+  fim DATETIME NOT NULL,
+  premios JSON NOT NULL,               -- [{"moedas":1000,"carta":"goku"}, ...] por colocação
+  status ENUM('aberto','encerrado') NOT NULL DEFAULT 'aberto',
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS campeonato_jogadores (
+  campeonato_id INT NOT NULL,
+  usuario_id INT NOT NULL,
+  pontos INT NOT NULL DEFAULT 0,
+  vitorias INT NOT NULL DEFAULT 0,
+  empates INT NOT NULL DEFAULT 0,
+  derrotas INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (campeonato_id, usuario_id),
+  FOREIGN KEY (campeonato_id) REFERENCES campeonatos(id) ON DELETE CASCADE,
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

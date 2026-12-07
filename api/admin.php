@@ -1,0 +1,341 @@
+<?php
+// Painel do administrador: cartas, envio de cartas/moedas, eventos, missões e campeonatos.
+require __DIR__ . '/../lib/base.php';
+require __DIR__ . '/../lib/cartas.php';
+require __DIR__ . '/../lib/extras.php';
+
+function admin_slug(string $t): string
+{
+    $t = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $t) ?: $t;
+    return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($t)), '-');
+}
+
+function admin_data(?string $v, bool $obrig = true): ?string
+{
+    $v = trim((string)$v);
+    if ($v === '') {
+        if ($obrig) {
+            falhar('Preencha as datas.');
+        }
+        return null;
+    }
+    $t = strtotime(str_replace('T', ' ', $v));
+    if ($t === false) {
+        falhar('Data inválida: ' . $v);
+    }
+    return date('Y-m-d H:i:s', $t);
+}
+
+function admin_texto($v, int $max, string $campo, bool $obrig = true): string
+{
+    $v = trim((string)$v);
+    if ($obrig && $v === '') {
+        falhar("Preencha: $campo.");
+    }
+    return mb_substr($v, 0, $max);
+}
+
+/** Valida e monta os campos de uma carta vindos do formulário. */
+function admin_carta(array $in): array
+{
+    $d = regras_dados();
+    $val = [];
+    foreach (atributos() as $a) {
+        $n = (int)($in['valores'][$a['id']] ?? -1);
+        if ($n < 1 || $n > 100) {
+            falhar("{$a['nome']}: use um número de 1 a 100.");
+        }
+        $val[$a['id']] = $n;
+    }
+    $rar = (string)($in['raridade'] ?? '');
+    if (!in_array($rar, ['comum', 'incomum', 'rara', 'epica', 'lendaria'], true)) {
+        falhar('Raridade inválida.');
+    }
+    $grupo = strtoupper((string)($in['grupo'] ?? ''));
+    if (!preg_match('/^[A-H]$/', $grupo)) {
+        falhar('Grupo deve ser de A a H.');
+    }
+    $el = (string)($in['elemento'] ?? '');
+    if (!isset($d['elementos'][$el])) {
+        falhar('Elemento inválido.');
+    }
+    $h = (array)($in['habilidade'] ?? []);
+    $ef = (string)($h['efeito'] ?? '');
+    if (!isset($d['efeitos'][$ef])) {
+        falhar('Efeito do golpe inválido.');
+    }
+    $hab = ['nome' => admin_texto($h['nome'] ?? '', 40, 'nome do golpe'), 'efeito' => $ef, 'custo' => max(1, min(5, (int)($h['custo'] ?? 1)))];
+    if ($ef === 'bonus') {
+        $hab['valor'] = max(1, min(200, (int)($h['valor'] ?? 10)));
+    }
+    $titulo = admin_texto($in['titulo'] ?? '', 80, 'anime');
+    $vis = ['cor1' => '#7c3aed', 'cor2' => '#f59e0b', 'emblema' => '⭐'];
+    foreach (catalogo() as $c) { // usa as cores do anime, se ele já existir
+        if ($c['titulo'] === $titulo && $c['visual']) {
+            $vis = $c['visual'];
+            break;
+        }
+    }
+    return [
+        'nome' => admin_texto($in['nome'] ?? '', 60, 'nome'),
+        'versao' => admin_texto($in['versao'] ?? '', 60, 'versão', false) ?: null,
+        'titulo' => $titulo,
+        'raridade' => $rar,
+        'grupo' => $grupo,
+        'mestra' => !empty($in['mestra']) ? 1 : 0,
+        'descricao' => admin_texto($in['descricao'] ?? '', 255, 'descrição', false),
+        'elemento' => $el,
+        'habilidade' => json_encode($hab, JSON_UNESCAPED_UNICODE),
+        'visual' => json_encode($vis, JSON_UNESCAPED_UNICODE),
+        'valores' => json_encode($val),
+    ];
+}
+
+/** Guarda (ou tira) o endereço da imagem da carta em img/imagens.json. */
+function admin_imagem(string $id, $url): void
+{
+    if ($url === null) {
+        return;
+    }
+    $url = trim((string)$url);
+    if ($url !== '' && !preg_match('#^https://[^\s"<>]+$#', $url)) {
+        falhar('A imagem precisa ser um endereço https://');
+    }
+    $arq = __DIR__ . '/../img/imagens.json';
+    $urls = is_file($arq) ? (json_decode((string)file_get_contents($arq), true) ?: []) : [];
+    if ($url === '') {
+        unset($urls[$id]);
+    } else {
+        $urls[$id] = $url;
+    }
+    if (!is_dir(dirname($arq))) {
+        mkdir(dirname($arq), 0775, true);
+    }
+    file_put_contents($arq, json_encode($urls, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+function admin_jogador(string $nome): int
+{
+    $st = db()->prepare('SELECT id FROM usuarios WHERE nome = ? OR email = ?');
+    $st->execute([$nome, $nome]);
+    $id = (int)$st->fetchColumn();
+    if (!$id) {
+        falhar("Jogador \"$nome\" não encontrado.");
+    }
+    return $id;
+}
+
+api(function (string $acao, array $in, string $metodo) {
+    exigir_admin();
+    $post = fn() => $metodo === 'POST' || falhar('Use POST.', 405);
+    switch ($acao) {
+        case 'resumo':
+            $q = fn($sql) => (int)db()->query($sql)->fetchColumn();
+            return [
+                'jogadores' => $q('SELECT COUNT(*) FROM usuarios'),
+                'cartas' => $q('SELECT COUNT(*) FROM cartas WHERE ativa = 1'),
+                'cartas_criadas' => $q('SELECT COUNT(*) FROM cartas WHERE criada_admin = 1'),
+                'partidas' => $q('SELECT COUNT(*) FROM partidas'),
+                'eventos_ativos' => count(eventos_ativos()),
+                'objetivos' => OBJETIVOS,
+            ];
+
+        case 'cartas': // todas, inclusive desativadas
+            $r = [];
+            foreach (db()->query('SELECT * FROM cartas ORDER BY ativa DESC, grupo, CAST(codigo AS UNSIGNED)') as $c) {
+                $r[] = formatar_carta($c) + ['ativa' => (bool)$c['ativa'], 'criada_admin' => (bool)$c['criada_admin']];
+            }
+            return ['cartas' => $r];
+
+        case 'criar_carta':
+            $post();
+            $k = admin_carta($in);
+            $id = admin_slug($k['nome'] . ' ' . ($k['versao'] ?? ''));
+            if ($id === '') {
+                falhar('Nome inválido.');
+            }
+            $base = $id;
+            for ($i = 2; db()->query('SELECT 1 FROM cartas WHERE id = ' . db()->quote($id))->fetchColumn(); $i++) {
+                $id = "$base-$i";
+            }
+            $st = db()->prepare('SELECT MAX(CAST(codigo AS UNSIGNED)) FROM cartas WHERE grupo = ?');
+            $st->execute([$k['grupo']]);
+            $codigo = ((int)$st->fetchColumn() + 1) . $k['grupo'];
+            $pers = trim((string)($in['personagem'] ?? '')) ?: $id;
+            db()->prepare('INSERT INTO cartas (id, codigo, grupo, nome, versao, personagem, titulo, raridade, mestra, descricao, elemento, habilidade,
+                busca, visual, valores, ativa, criada_admin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)')
+                ->execute([$id, $codigo, $k['grupo'], $k['nome'], $k['versao'], $pers, $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
+                    $k['elemento'], $k['habilidade'], trim($k['nome'] . ' ' . ($k['versao'] ?? '')), $k['visual'], $k['valores']]);
+            admin_imagem($id, $in['imagem'] ?? null);
+            return ['id' => $id, 'codigo' => $codigo];
+
+        case 'editar_carta':
+            $post();
+            $id = (string)($in['id'] ?? '');
+            $st = db()->prepare('SELECT grupo, codigo FROM cartas WHERE id = ?');
+            $st->execute([$id]);
+            $atual = $st->fetch();
+            if (!$atual) {
+                falhar('Carta não encontrada.', 404);
+            }
+            $k = admin_carta($in);
+            $codigo = $atual['codigo'];
+            if ($k['grupo'] !== $atual['grupo']) {
+                $st = db()->prepare('SELECT MAX(CAST(codigo AS UNSIGNED)) FROM cartas WHERE grupo = ?');
+                $st->execute([$k['grupo']]);
+                $codigo = ((int)$st->fetchColumn() + 1) . $k['grupo'];
+            }
+            db()->prepare('UPDATE cartas SET codigo = ?, grupo = ?, nome = ?, versao = ?, titulo = ?, raridade = ?, mestra = ?, descricao = ?,
+                elemento = ?, habilidade = ?, valores = ? WHERE id = ?')
+                ->execute([$codigo, $k['grupo'], $k['nome'], $k['versao'], $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
+                    $k['elemento'], $k['habilidade'], $k['valores'], $id]);
+            admin_imagem($id, $in['imagem'] ?? null);
+            return ['id' => $id, 'codigo' => $codigo, 'aviso' => 'Cartas do cartas.json voltam ao original se você rodar o instalar.php de novo.'];
+
+        case 'ativar_carta':
+            $post();
+            db()->prepare('UPDATE cartas SET ativa = ? WHERE id = ?')->execute([!empty($in['ativa']) ? 1 : 0, (string)($in['id'] ?? '')]);
+            return [];
+
+        case 'jogadores':
+            $r = db()->query('SELECT u.id, u.nome, u.email, u.moedas, u.pontos, u.vitorias, u.derrotas, u.admin, u.criado_em,
+                (SELECT COALESCE(SUM(quantidade), 0) FROM colecao c WHERE c.usuario_id = u.id) AS cartas
+                FROM usuarios u ORDER BY u.nome')->fetchAll();
+            foreach ($r as &$u) {
+                foreach (['id', 'moedas', 'pontos', 'vitorias', 'derrotas', 'cartas'] as $c) {
+                    $u[$c] = (int)$u[$c];
+                }
+                $u['admin'] = (bool)$u['admin'];
+            }
+            return ['jogadores' => $r];
+
+        case 'enviar':
+            $post();
+            $carta = trim((string)($in['carta'] ?? '')) ?: null;
+            if ($carta !== null && !db()->query('SELECT 1 FROM cartas WHERE id = ' . db()->quote($carta))->fetchColumn()) {
+                falhar('Carta não encontrada.');
+            }
+            $qtd = $carta ? max(1, min(99, (int)($in['quantidade'] ?? 1))) : 0;
+            $moedas = max(-1000000, min(1000000, (int)($in['moedas'] ?? 0)));
+            if (!$carta && !$moedas) {
+                falhar('Escolha uma carta ou um valor em moedas.');
+            }
+            $msg = admin_texto($in['mensagem'] ?? '', 255, 'mensagem', false) ?: 'Presente do administrador';
+            $ids = !empty($in['todos'])
+                ? db()->query('SELECT id FROM usuarios')->fetchAll(PDO::FETCH_COLUMN)
+                : array_map('admin_jogador', array_filter(array_map('trim', explode(',', (string)($in['para'] ?? '')))));
+            if (!$ids) {
+                falhar('Diga para quem enviar.');
+            }
+            transacao(function () use ($ids, $carta, $qtd, $moedas, $msg) {
+                foreach (array_unique($ids) as $uid) {
+                    presente_enviar((int)$uid, $carta, $qtd, $moedas, $msg);
+                }
+            });
+            return ['enviados' => count(array_unique($ids))];
+
+        case 'eventos':
+            $r = db()->query('SELECT *, (inicio <= NOW() AND fim > NOW()) AS ativo FROM eventos ORDER BY fim DESC')->fetchAll();
+            return ['eventos' => array_map(fn($e) => ['id' => (int)$e['id'], 'valor' => (int)$e['valor'], 'ativo' => (bool)$e['ativo']] + $e, $r)];
+
+        case 'salvar_evento':
+            $post();
+            $tipo = (string)($in['tipo'] ?? '');
+            if (!in_array($tipo, ['moedas', 'desconto'], true)) {
+                falhar('Tipo de evento inválido.');
+            }
+            $valor = (int)($in['valor'] ?? 0);
+            if ($valor < 1 || $valor > ($tipo === 'desconto' ? 90 : 500)) {
+                falhar($tipo === 'desconto' ? 'Desconto de 1 a 90%.' : 'Moedas extras de 1 a 500%.');
+            }
+            $ini = admin_data($in['inicio'] ?? '');
+            $fim = admin_data($in['fim'] ?? '');
+            if ($fim <= $ini) {
+                falhar('O fim precisa ser depois do início.');
+            }
+            $dados = [admin_texto($in['nome'] ?? '', 80, 'nome'), admin_texto($in['descricao'] ?? '', 255, 'descrição', false), $tipo, $valor, $ini, $fim];
+            if (!empty($in['id'])) {
+                db()->prepare('UPDATE eventos SET nome = ?, descricao = ?, tipo = ?, valor = ?, inicio = ?, fim = ? WHERE id = ?')->execute([...$dados, (int)$in['id']]);
+            } else {
+                db()->prepare('INSERT INTO eventos (nome, descricao, tipo, valor, inicio, fim) VALUES (?, ?, ?, ?, ?, ?)')->execute($dados);
+            }
+            return [];
+
+        case 'apagar_evento':
+            $post();
+            db()->prepare('DELETE FROM eventos WHERE id = ?')->execute([(int)($in['id'] ?? 0)]);
+            return [];
+
+        case 'missoes':
+            $r = [];
+            foreach (db()->query('SELECT m.*, (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.progresso >= m.meta) AS completas,
+                (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.resgatada = 1) AS resgatadas FROM missoes m ORDER BY m.ativa DESC, m.id DESC') as $m) {
+                $r[] = formatar_missao($m) + ['completas' => (int)$m['completas'], 'resgatadas' => (int)$m['resgatadas']];
+            }
+            return ['missoes' => $r, 'objetivos' => OBJETIVOS];
+
+        case 'salvar_missao':
+            $post();
+            $obj = (string)($in['objetivo'] ?? '');
+            if (!isset(OBJETIVOS[$obj])) {
+                falhar('Objetivo inválido.');
+            }
+            $carta = trim((string)($in['premio_carta'] ?? '')) ?: null;
+            if ($carta !== null && !db()->query('SELECT 1 FROM cartas WHERE id = ' . db()->quote($carta))->fetchColumn()) {
+                falhar('Carta do prêmio não encontrada.');
+            }
+            $dados = [admin_texto($in['titulo'] ?? '', 80, 'título'), admin_texto($in['descricao'] ?? '', 255, 'descrição', false), $obj,
+                max(1, min(10000, (int)($in['meta'] ?? 1))), max(0, min(1000000, (int)($in['premio_moedas'] ?? 0))), $carta,
+                admin_data($in['inicio'] ?? '', false) ?? date('Y-m-d H:i:s'), admin_data($in['fim'] ?? '', false), !isset($in['ativa']) || $in['ativa'] ? 1 : 0];
+            if (!empty($in['id'])) {
+                db()->prepare('UPDATE missoes SET titulo = ?, descricao = ?, objetivo = ?, meta = ?, premio_moedas = ?, premio_carta = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ?')
+                    ->execute([...$dados, (int)$in['id']]);
+            } else {
+                db()->prepare('INSERT INTO missoes (titulo, descricao, objetivo, meta, premio_moedas, premio_carta, inicio, fim, ativa) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                    ->execute($dados);
+            }
+            return [];
+
+        case 'apagar_missao':
+            $post();
+            db()->prepare('DELETE FROM missoes WHERE id = ?')->execute([(int)($in['id'] ?? 0)]);
+            return [];
+
+        case 'campeonatos':
+            return ['campeonatos' => campeonatos_lista()];
+
+        case 'salvar_campeonato':
+            $post();
+            $ini = admin_data($in['inicio'] ?? '');
+            $fim = admin_data($in['fim'] ?? '');
+            if ($fim <= $ini) {
+                falhar('O fim precisa ser depois do início.');
+            }
+            $premios = [];
+            foreach (array_slice((array)($in['premios'] ?? []), 0, 10) as $p) {
+                $carta = trim((string)($p['carta'] ?? '')) ?: null;
+                if ($carta !== null && !db()->query('SELECT 1 FROM cartas WHERE id = ' . db()->quote($carta))->fetchColumn()) {
+                    falhar("Carta do prêmio não encontrada: $carta");
+                }
+                $premios[] = ['moedas' => max(0, (int)($p['moedas'] ?? 0)), 'carta' => $carta];
+            }
+            $dados = [admin_texto($in['nome'] ?? '', 80, 'nome'), admin_texto($in['descricao'] ?? '', 255, 'descrição', false), $ini, $fim, json_encode($premios)];
+            if (!empty($in['id'])) {
+                db()->prepare("UPDATE campeonatos SET nome = ?, descricao = ?, inicio = ?, fim = ?, premios = ? WHERE id = ? AND status = 'aberto'")
+                    ->execute([...$dados, (int)$in['id']]);
+            } else {
+                db()->prepare('INSERT INTO campeonatos (nome, descricao, inicio, fim, premios) VALUES (?, ?, ?, ?, ?)')->execute($dados);
+            }
+            return [];
+
+        case 'encerrar_campeonato':
+            $post();
+            return ['premiados' => campeonato_encerrar((int)($in['id'] ?? 0))];
+
+        case 'apagar_campeonato':
+            $post();
+            db()->prepare('DELETE FROM campeonatos WHERE id = ?')->execute([(int)($in['id'] ?? 0)]);
+            return [];
+    }
+    falhar('Ação desconhecida.', 404);
+});

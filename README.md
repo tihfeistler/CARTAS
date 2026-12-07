@@ -70,3 +70,14 @@ docs/PLANO.md            plano do jogo e próximos passos
 ```
 
 Os nomes dos personagens pertencem aos seus autores e estúdios. Os atributos foram inventados para o jogo.
+
+## Painel do administrador
+
+- Torne uma conta administradora: abra `http://localhost/cartas/instalar.php?admin=SEU_NOME` (ou `php instalar.php admin=SEU_NOME`). O botão **Admin** aparece no menu.
+- **Cartas**: ver todas (inclusive desativadas), criar carta nova (com prévia), editar e ativar/desativar. Cartas criadas no painel não são apagadas pelo `instalar.php`; já as edições em cartas do `cartas.json` voltam ao original quando ele roda de novo.
+- **Enviar cartas**: carta e/ou moedas para um ou mais jogadores (ou todos), com mensagem. O jogador vê um aviso de presente ao abrir o início.
+- **Eventos**: com início e fim; moedas extras nas partidas (%) ou desconto nos pacotes (%). Aparecem no início.
+- **Missões**: objetivo (jogar, vencer, vencer o computador, vencer no online, abrir pacotes), quantidade, prêmio em moedas e/ou carta, prazo opcional. O jogador resgata na tela Missões.
+- **Campeonatos**: pontos corridos entre inscritos; partidas online ou em sala entre dois inscritos valem 3 pontos (vitória) e 1 (empate). Ao encerrar, os prêmios vão para os primeiros colocados.
+- Teste: `php tests/admin_test.php http://127.0.0.1:8099`
+

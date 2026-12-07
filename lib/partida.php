@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/cartas.php';
 require_once __DIR__ . '/regras.php';
 require_once __DIR__ . '/ia.php';
+require_once __DIR__ . '/extras.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -152,6 +153,17 @@ function partida_premiar(array &$p): void
         if ($fim['motivo'] === 'abandono' && $res === 'derrotas') {
             $moedas = 0;
         }
+        $bonus = evento_bonus('moedas'); // evento de moedas extras
+        if ($bonus > 0 && $moedas > 0) {
+            $moedas = (int)round($moedas * (1 + $bonus / 100));
+        }
+        missoes_registrar($uid, 'jogar');
+        if ($res === 'vitorias') {
+            missoes_registrar($uid, 'vencer');
+            if (in_array($p['modo'], ['ia', 'online'], true)) {
+                missoes_registrar($uid, 'vencer_' . $p['modo']);
+            }
+        }
         $pontos = 0;
         if ($p['modo'] === 'online') {
             $pontos = $res === 'vitorias' ? 25 : ($res === 'derrotas' ? -20 : 0);
@@ -159,6 +171,9 @@ function partida_premiar(array &$p): void
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?) WHERE id = ?")
             ->execute([$moedas, $pontos, $uid]);
         $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos];
+    }
+    if ($p['j2'] !== null) {
+        campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
     }
     db()->prepare('UPDATE partidas SET recompensa_paga = 1 WHERE id = ?')->execute([$p['id']]);
     $p['recompensa_paga'] = 1;

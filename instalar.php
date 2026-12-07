@@ -37,7 +37,20 @@ try {
     if (stripos($tipoHab, 'text') === false) {
         $pdo->exec('ALTER TABLE cartas MODIFY habilidade TEXT NULL');
     }
+    if (!in_array('admin', $pdo->query('SHOW COLUMNS FROM usuarios')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN admin TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    if (!in_array('criada_admin', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE cartas ADD COLUMN criada_admin TINYINT(1) NOT NULL DEFAULT 0');
+    }
     echo "Tabelas prontas.\n";
+    // Torna uma conta administradora: instalar.php?admin=NOME (ou: php instalar.php admin=NOME)
+    $novoAdmin = $cli ? (preg_match('/^admin=(.+)$/', $argv[1] ?? '', $m) ? $m[1] : '') : (string)($_GET['admin'] ?? '');
+    if ($novoAdmin !== '') {
+        $st = $pdo->prepare('UPDATE usuarios SET admin = 1 WHERE nome = ? OR email = ?');
+        $st->execute([$novoAdmin, $novoAdmin]);
+        echo $st->rowCount() ? "Conta \"$novoAdmin\" agora é administradora.\n" : "Conta \"$novoAdmin\" não encontrada (ou já era admin).\n";
+    }
 
     $dados = json_decode(file_get_contents(__DIR__ . '/data/cartas.json'), true, 512, JSON_THROW_ON_ERROR);
     $pdo->beginTransaction();
@@ -46,7 +59,7 @@ try {
     foreach ($dados['atributos'] as $i => $a) {
         $st->execute([$a['id'], $a['nome'], $a['unidade'] ?? '', $a['maior_vence'] ? 1 : 0, $i]);
     }
-    $pdo->exec('UPDATE cartas SET ativa = 0');
+    $pdo->exec('UPDATE cartas SET ativa = 0 WHERE criada_admin = 0'); // cartas criadas no painel ficam como estão
     $st = $pdo->prepare('INSERT INTO cartas (id, codigo, grupo, nome, titulo, raridade, mestra, descricao, elemento, habilidade, busca, wiki, versao, personagem, visual, valores, ativa)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
         ON DUPLICATE KEY UPDATE codigo = VALUES(codigo), grupo = VALUES(grupo), nome = VALUES(nome), titulo = VALUES(titulo),

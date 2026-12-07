@@ -37,6 +37,7 @@ function atualizarPerfil(u) {
   $('#p-nome').textContent = u.nome;
   $('#p-moedas').textContent = u.moedas.toLocaleString('pt-BR');
   $('#p-pontos').textContent = u.pontos;
+  $('#nav-admin').hidden = !u.admin;
 }
 
 function pararTimer() {
@@ -107,7 +108,8 @@ function rotear() {
   if (!S.usuario) return;
   const [rota, arg] = (location.hash.slice(1) || 'lobby').split('/');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, ranking: telaRanking, partida: () => telaPartida(+arg) }[rota] || telaLobby)();
+  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+    admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
 // Botão ⤢ em qualquer carta abre a carta grande (antes de qualquer outro clique na carta).
@@ -139,6 +141,7 @@ function telaLobby() {
       <h2>Olá, ${esc(u.nome)}!</h2>
       <p>${u.vitorias} vitórias · ${u.derrotas} derrotas · ${u.empates} empates</p>
     </div>
+    <div id="novidades"></div>
     <div class="modos">
       <div class="modo">
         <h3>Contra o computador</h3>
@@ -176,6 +179,7 @@ function telaLobby() {
       </ul>
     </details>
   </section>`;
+  novidadesLobby();
   tela.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = async () => {
     try {
       const j = await api('partida', 'nova_ia', { nivel: b.dataset.nivel });
@@ -355,7 +359,8 @@ async function telaLoja() {
         <div class="pac-arte">${esc(p.qtd_cartas)}<small>cartas</small></div>
         <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
         <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v}%</b></li>`).join('')}</ul>
-        <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.preco} moedas</button>
+        <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.desconto ? `<s>${p.preco_normal}</s> ` : ''}${p.preco} moedas</button>
+        ${p.desconto ? `<p class="ok">Evento: ${p.desconto}% de desconto!</p>` : ''}
       </div>`).join('')}
     </div>
     <div id="abertura"></div>

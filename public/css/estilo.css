@@ -235,3 +235,36 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
   #minha-carta, #carta-dele { justify-self: center; }
   #topo { flex-wrap: wrap; }
 }
+
+/* Novidades do início, missões, campeonatos e painel do administrador */
+#novidades { display: grid; gap: 8px; margin: 12px 0; }
+.nov { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--borda); background: #ffffff0a; }
+.nov.evento { border-color: var(--destaque2); }
+.nov.missao button { margin-left: 8px; }
+.nov small { color: var(--apagado); margin-left: 6px; }
+.lista-missoes { display: grid; gap: 10px; }
+.missao-item { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.missao-item > div:first-child { flex: 1; }
+.missao-item h3 { margin: 0 0 4px; }
+.missao-item.feita { opacity: .55; }
+.missao-item .premio { text-align: right; min-width: 150px; }
+.missao-item .premio button { margin-top: 6px; }
+.camp { margin-bottom: 14px; }
+.camp h3 { margin-top: 0; }
+.tag { font-size: 11px; padding: 1px 7px; border-radius: 6px; background: #ffffff1a; color: var(--apagado); font-weight: 600; }
+.tag.ok, .ok { color: var(--ok); }
+.admin .adm-tab { width: 100%; font-size: 13px; margin-top: 10px; }
+.admin .adm-tab td { vertical-align: top; }
+.admin .adm-tab button { padding: 3px 8px; font-size: 12px; }
+.admin tr.off { opacity: .45; }
+.form-adm { display: grid; gap: 8px; margin-bottom: 14px; }
+.campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.form-adm label, .form-carta label { display: grid; gap: 3px; font-size: 12px; color: var(--apagado); }
+.form-adm input, .form-adm select, .form-carta input, .form-carta select { margin: 0; background: #1d0c33; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 7px 9px; font: inherit; font-size: 14px; }
+label.check { display: flex; align-items: center; gap: 6px; font-size: 14px; color: inherit; }
+label.check input { width: auto; }
+.amp-caixa.form-carta { align-items: flex-start; max-height: 92vh; overflow: auto; }
+.form-carta h3 { margin: 10px 0 4px; font-size: 15px; }
+.amp-caixa.presentes .grade { margin: 10px 0; }
+.form-carta .amp-info { max-width: 560px; }
+#fc-previa { position: sticky; top: 0; }

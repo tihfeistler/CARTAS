@@ -91,7 +91,7 @@ function usuario_id(): int
 
 function usuario(int $id): array
 {
-    $st = db()->prepare('SELECT id, nome, moedas, vitorias, derrotas, empates, pontos FROM usuarios WHERE id = ?');
+    $st = db()->prepare('SELECT id, nome, moedas, vitorias, derrotas, empates, pontos, admin FROM usuarios WHERE id = ?');
     $st->execute([$id]);
     $u = $st->fetch();
     if (!$u) {
@@ -100,7 +100,18 @@ function usuario(int $id): array
     foreach (['id', 'moedas', 'vitorias', 'derrotas', 'empates', 'pontos'] as $k) {
         $u[$k] = (int)$u[$k];
     }
+    $u['admin'] = (bool)$u['admin'];
     return $u;
+}
+
+/** Só deixa passar a conta de administrador. */
+function exigir_admin(): int
+{
+    $uid = usuario_id();
+    if (!usuario($uid)['admin']) {
+        falhar('Só o administrador pode fazer isso.', 403);
+    }
+    return $uid;
 }
 
 function transacao(callable $f)
