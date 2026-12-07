@@ -55,7 +55,7 @@ function cartaHTML(c, o = {}) {
       </div>
     </div>
     ${linhas ? `<div class="c-attrs">${linhas}</div>` : ''}
-    ${hab && !o.semHab ? `<div class="c-hab${o.habUsada ? ' usada' : ''}" title="${esc(hab.descricao)}"><b>⚡${hab.custo} ${esc(hab.nome)}</b> <span>${esc(hab.descricao)}</span></div>` : ''}
+    ${hab && !o.semHab ? `<div class="c-hab${o.habUsada ? ' usada' : ''}" title="${esc(o.habUsada ? 'Golpe já usado nesta partida: cada carta usa o golpe só 1 vez por partida.' : hab.descricao + ' Uma vez por partida.')}">${o.habUsada ? '<em class="hab-usado">USADO</em>' : ''}<b>⚡${hab.custo} ${esc(hab.nome)}</b> <span>${esc(hab.descricao)}</span></div>` : ''}
   </div>`;
 }
 

@@ -411,3 +411,12 @@ body.em-partida #tela { max-width: none; padding: 0; }
   #painel-hab { margin-top: 6px; padding: 6px 10px; }
   #painel-hab .ph-titulo { display: none; }
 }
+#painel-hab button.bloqueado { opacity: .55; cursor: help; }
+#painel-hab button.bloqueado:hover { opacity: .8; transform: none; }
+.selo-hab { display: inline-block; margin: 0 0 6px; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: #f8717133; color: #fecaca; letter-spacing: .5px; }
+.selo-hab.usado { background: #9ca3af33; color: #e5e7eb; }
+.tremer { animation: tremer .4s; }
+@keyframes tremer { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.c-hab.usada { text-decoration: none; }
+.c-hab.usada b, .c-hab.usada span { text-decoration: line-through; }
+.hab-usado { font-style: normal; font-weight: 800; font-size: 10px; background: #9ca3af; color: #111; padding: 0 5px; border-radius: 4px; margin-right: 4px; }

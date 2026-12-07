@@ -646,28 +646,46 @@ function pips(n, max) {
 function painelHab(h, g, sp) {
   if (!h) return '';
   const custo = `<span class="custo">${'⚡'.repeat(h.custo)}</span>`;
-  let estado = '';
-  let botao = '';
+  const nome = g.carta ? g.carta.nome : 'Esta carta';
+  let motivo = '';   // por que não dá para usar (aparece no quadro, ao passar o mouse e ao clicar)
+  let selo = '';
   if (h.usada) {
-    estado = 'Já usado nesta partida (cada carta usa o golpe 1 vez).';
-    botao = `<button disabled>${esc(h.nome)}</button>`;
+    motivo = `${nome} já usou o golpe nesta partida. Cada carta só pode usar o seu golpe 1 vez por partida, mesmo com energia sobrando. A energia fica guardada para o golpe das outras cartas do seu monte.`;
+    selo = '<span class="selo-hab usado">JÁ USADO ✓</span>';
   } else if (!g.minha_vez) {
-    estado = 'Só dá para usar na sua vez.';
-    botao = `<button disabled>${esc(h.nome)} ${custo}</button>`;
+    motivo = 'Agora é a vez do rival. O golpe só pode ser usado na sua vez, antes de escolher o atributo.';
+    selo = '<span class="selo-hab">AGUARDE SUA VEZ</span>';
   } else if (g.energia < h.custo) {
     const f = h.custo - g.energia;
-    estado = `Falta${f > 1 ? 'm' : ''} ${f} de energia (você tem ${g.energia}, custa ${h.custo}). Você ganha +1 a cada 2 rodadas, e +1 extra se perder 2 ou mais seguidas.`;
-    botao = `<button disabled>${esc(h.nome)} ${custo}</button>`;
+    motivo = `Falta${f > 1 ? 'm' : ''} ${f} de energia: este golpe custa ${h.custo} e você tem ${g.energia}. Você ganha +1 a cada 2 rodadas, e +1 extra se perder 2 ou mais seguidas.`;
+    selo = `<span class="selo-hab">FALTA ${f} ⚡</span>`;
+  }
+  let botao;
+  let estado;
+  if (motivo) {
+    estado = motivo;
+    botao = `<button class="bloqueado" data-motivo="${esc(motivo)}" title="${esc(motivo)}">${esc(h.nome)} ${custo}</button>`;
   } else {
     const txt = h.quando === 'antes' ? `USAR ${esc(h.nome)}` : sp.armada ? `${esc(h.nome)} ATIVADO ✓` : `ATIVAR ${esc(h.nome)}`;
     estado = h.quando === 'antes' ? 'Clique para usar agora, antes de escolher o atributo.'
       : sp.armada ? 'Agora clique num atributo da carta. Clique de novo aqui para cancelar.' : 'Clique para ativar e depois escolha o atributo.';
-    botao = `<button id="usar-hab" class="pronto ${sp.armada ? 'armada' : ''}">${txt} ${custo}</button>`;
+    estado += ' Cada carta usa o golpe só 1 vez por partida.';
+    botao = `<button id="usar-hab" class="pronto ${sp.armada ? 'armada' : ''}" title="${esc(h.descricao)}">${txt} ${custo}</button>`;
   }
-  return `<div id="painel-hab" class="${h.pode && g.minha_vez && !h.usada ? 'pode' : ''}">
-    <div class="ph-titulo">Golpe da carta</div>${botao}
-    <div class="dica"><b>${esc(h.descricao)}</b><br>${estado}</div></div>`;
+  return `<div id="painel-hab" class="${motivo ? '' : 'pode'}">
+    <div class="ph-titulo">Golpe da carta</div>${selo}${botao}
+    <div class="dica"><b>${esc(h.descricao)}</b><br>${esc(estado)}</div></div>`;
 }
+
+// Clicar num golpe bloqueado explica o motivo.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#painel-hab .bloqueado');
+  if (!b) return;
+  aviso(b.dataset.motivo);
+  b.classList.remove('tremer');
+  void b.offsetWidth;
+  b.classList.add('tremer');
+});
 
 // Fundo da mesa conforme a arena (imagem em img/arenas/ se existir; senão, o desenho da arena).
 function mostrarArena(a) {
