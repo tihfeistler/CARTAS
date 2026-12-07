@@ -453,3 +453,30 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .fv-imagem .link { display: inline; color: var(--destaque); text-decoration: underline; cursor: pointer; font-size: 13px; }
 @media (max-width: 900px) { .fv-previa.arena .vis-arena { width: 300px; height: 170px; } }
 .form-carta input[type=color] { height: 38px; padding: 3px; cursor: pointer; }
+/* Formulários largos do painel (carta, arena, verso): tudo numa tela, sem rolagem */
+.amp-caixa.form-larga { width: min(1480px, 96vw); max-width: none; max-height: 96vh; overflow-y: auto; overflow-x: hidden; align-items: flex-start; gap: 24px; }
+.form-larga .amp-info { flex: 1; max-width: none; min-width: 0; }
+.form-larga .amp-info h2 { font-size: 24px; margin-bottom: 4px; }
+.form-larga .amp-info h2 small { font-size: 13px; color: var(--apagado); font-weight: 400; }
+.form-larga h3 { margin: 8px 0 3px; font-size: 14px; }
+.form-larga .campos { gap: 6px 10px; }
+.form-larga .campos.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-larga .campos.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.form-larga .campos.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.form-larga .campos.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.form-larga input, .form-larga select { padding: 6px 8px; font-size: 14px; min-width: 0; width: 100%; box-sizing: border-box; }
+.form-larga label.check { align-self: end; padding-bottom: 8px; display: flex; gap: 6px; align-items: center; }
+.form-larga label.check input { width: auto; }
+.form-larga .fc-botoes { margin-top: 10px; align-items: center; }
+.form-larga .fc-botoes .sub { margin: 0; font-size: 12px; }
+.form-larga #fc-previa { flex: 0 0 auto; }
+.form-larga #fc-previa .carta.grande { width: 270px; padding: 8px; }
+.form-larga #fc-previa .carta.grande .c-arte { height: 200px; }
+.form-larga #fc-previa .carta.grande .attr { font-size: 12px; padding: 4px 8px; }
+.form-larga #fc-previa .carta.grande .attr b { font-size: 14px; }
+.form-larga #fc-previa .carta.grande .c-nome { font-size: 20px; }
+.form-larga .fv-imagem { padding: 10px; }
+.form-visual.form-larga .fv-previa.arena .vis-arena { width: 460px; height: 259px; }
+.form-visual.form-larga .fv-previa.verso .carta.verso { width: 230px; height: 322px; }
+@media (max-width: 1100px) { .form-larga .campos.c6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .form-larga .campos.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.form-larga .fv-nota { margin: 0 0 6px; font-size: 12px; }

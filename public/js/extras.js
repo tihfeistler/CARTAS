@@ -220,32 +220,35 @@ function formCarta(c) {
     valores: Object.fromEntries(S.atributos.map((a) => [a.id, 60])), habilidade: { nome: '', efeito: 'bonus', valor: 30, custo: 3 }, imagem: '' };
   const div = document.createElement('div');
   div.id = 'ampliada';
-  div.innerHTML = `<div class="amp-caixa form-carta"><div id="fc-previa"></div>
+  div.innerHTML = `<div class="amp-caixa form-carta form-larga"><div id="fc-previa"></div>
     <form class="amp-info" id="fc">
-      <h2>${c ? 'Editar carta' : 'Nova carta'}</h2>
-      <div class="campos">
+      <h2>${c ? 'Editar carta' : 'Nova carta'}${c ? ` <small>${esc(c.codigo)} · ${esc(c.id)}</small>` : ''}</h2>
+      <div class="campos c4">
         <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60"></label>
         <label>Versão (opcional)<input name="versao" value="${esc(v.versao || '')}" maxlength="60" placeholder="ex.: Super Saiyajin 4"></label>
         <label>Anime<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
-        ${c ? '' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
+        ${c ? '<span></span>' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
         <label>Raridade<select name="raridade">${['comum', 'incomum', 'rara', 'epica', 'lendaria'].map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
         <label>Elemento<select name="elemento">${DADOS.lista_elementos.map((e) => `<option value="${e.id}" ${v.elemento === e.id ? 'selected' : ''}>${e.icone} ${esc(e.nome)}</option>`).join('')}</select></label>
         <label class="check"><input type="checkbox" name="mestra" ${v.mestra ? 'checked' : ''}> Carta Mestra</label>
       </div>
       <h3>Atributos (1 a 100)</h3>
-      <div class="campos">${S.atributos.map((a) => `<label>${esc(a.nome)}<input type="number" min="1" max="100" name="v_${a.id}" value="${v.valores[a.id]}" required></label>`).join('')}</div>
+      <div class="campos c6">${S.atributos.map((a) => `<label>${esc(a.id === 'espirito' ? 'Energia (Chakra, Ki...)' : a.nome)}<input type="number" min="1" max="100" name="v_${a.id}" value="${v.valores[a.id]}" required></label>`).join('')}</div>
       <h3>Golpe</h3>
-      <div class="campos">
+      <div class="campos c4">
         <label>Nome do golpe<input name="h_nome" value="${esc(v.habilidade?.nome || '')}" required maxlength="40"></label>
         <label>Efeito<select name="h_efeito">${Object.values(DADOS.efeitos).map((h) => `<option value="${h.id}" ${v.habilidade?.efeito === h.id ? 'selected' : ''}>${esc(h.nome)}</option>`).join('')}</select></label>
         <label>Bônus % (só Golpe)<input type="number" name="h_valor" min="1" max="200" value="${v.habilidade?.valor || 30}"></label>
         <label>Custo de energia<input type="number" name="h_custo" min="1" max="5" value="${v.habilidade?.custo || 1}"></label>
       </div>
-      <label>Descrição<input name="descricao" value="${esc(v.descricao || '')}" maxlength="255"></label>
-      <label>Imagem (endereço https://, opcional)<input name="imagem" value="${esc(v.imagem && v.imagem.startsWith('http') ? v.imagem : '')}" placeholder="https://..."></label>
-      <div class="filtros"><button class="principal">${c ? 'Salvar' : 'Criar carta'}</button><button type="button" id="fc-cancelar">Cancelar</button></div>
-      ${c && !c.criada_admin ? '<p class="sub">Esta carta vem do arquivo de cartas: se rodar o instalar.php de novo, ela volta ao original.</p>' : ''}
+      <h3>Texto e imagem</h3>
+      <div class="campos c2">
+        <label>Descrição<input name="descricao" value="${esc(v.descricao || '')}" maxlength="255"></label>
+        <label>Imagem (endereço https://, opcional)<input name="imagem" value="${esc(v.imagem && v.imagem.startsWith('http') ? v.imagem : '')}" placeholder="https://..."></label>
+      </div>
+      <div class="filtros fc-botoes"><button class="principal">${c ? 'Salvar' : 'Criar carta'}</button><button type="button" id="fc-cancelar">Cancelar</button>
+      ${c && !c.criada_admin ? '<span class="sub">Esta carta vem do arquivo de cartas: se rodar o instalar.php de novo, ela volta ao original.</span>' : ''}</div>
     </form></div>`;
   document.body.appendChild(div);
   const f = $('#fc');
@@ -479,10 +482,10 @@ function formVisual(it) {
   let remover = false;
   const div = document.createElement('div');
   div.id = 'ampliada';
-  div.innerHTML = `<div class="amp-caixa form-carta form-visual"><div id="fv-previa" class="fv-previa ${v.tipo}"></div>
+  div.innerHTML = `<div class="amp-caixa form-carta form-visual form-larga"><div id="fv-previa" class="fv-previa ${v.tipo}"></div>
     <form class="amp-info" id="fv">
       <h2>${v.tipo === 'arena' ? (novo ? 'Nova arena' : 'Editar arena') : (novo ? 'Novo verso' : 'Editar verso')}</h2>
-      <div class="campos">
+      <div class="campos c3">
         <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60" placeholder="${v.tipo === 'arena' ? 'ex.: Floresta da Morte' : 'ex.: Akatsuki'}"></label>
         <label>Anime (opcional)<input name="anime" list="dl-animes" value="${esc(v.anime || '')}" maxlength="80"></label>
         <label>Ícone (emoji)<input name="icone" value="${esc(v.icone)}" maxlength="8"></label>
@@ -494,8 +497,8 @@ function formVisual(it) {
         <small>${v.tipo === 'arena' ? 'Deitada 16:9 (ex.: 1920x1080).' : 'Em pé 5:7 (ex.: 500x700), sem texto escrito.'}</small></div>
       ${!novo && v.imagem ? '<label class="check"><input type="checkbox" id="fv-remover"> Tirar a imagem atual</label>' : ''}
       <h3>Desenho de reserva</h3>
-      <p class="sub">${v.desenho ? 'Este item tem desenho pronto do jogo, usado quando não há imagem.' : 'Sem imagem, o jogo desenha com estas cores e o ícone.'}</p>
-      <div class="campos">
+      <p class="sub fv-nota">${v.desenho ? 'Este item tem desenho pronto do jogo, usado quando não há imagem.' : 'Sem imagem, o jogo desenha com estas cores e o ícone.'}</p>
+      <div class="campos c2">
         <label>Cor principal<input type="color" name="cor1" value="${esc(v.cor1)}"></label>
         <label>Cor de fundo<input type="color" name="cor2" value="${esc(v.cor2)}"></label>
       </div>
