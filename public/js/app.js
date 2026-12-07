@@ -173,14 +173,14 @@ function telaLobby() {
         <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
         <li>A carta <b>MESTRA</b> vence qualquer carta, menos as do grupo A (código terminado em A).</li>
         <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
-        <li><b>Energia:</b> começa com 1 e todos ganham +1 por rodada (máximo 5).</li>
+        <li><b>Energia:</b> começa com 1 e todos ganham +1 a cada ${S.catalogo.energia_cada || 1} rodadas (máximo 5). Quem está apanhando recebe ajuda: perdeu ${S.catalogo.energia_sequencia || 2} rodadas seguidas, ganha +1 extra, e cada nova derrota seguida dá mais +1. Ao vencer uma rodada, volta ao normal.</li>
         <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
           ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
         <li><b>Arena:</b> cada partida acontece numa arena sorteada, que muda a cada ${S.catalogo.arena_troca} rodadas. Quem <b>escolhe</b> o atributo da arena ganha +${S.catalogo.bonus_arena}% nele.
           <span class="ciclo">${(S.catalogo.arenas || []).map((a) => `${a.icone} ${esc(a.nome)} (${esc(nomeAtributo(a.atributo))})`).join(' · ')}</span></li>
         <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas.</li>
         <li><b>Estrelas:</b> cartas repetidas evoluem a carta (até 5 ★). Cada estrela acima de 1 dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
-        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${80} rodadas.</li>
+        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 30} rodadas.</li>
       </ul>
     </details>
   </section>`;
@@ -484,7 +484,8 @@ async function telaPartida(id) {
       <div class="lado eu">
         <div class="l-num"><b id="n-minhas">-</b><small>cartas</small></div>
         <div class="l-info"><div class="l-nome">Você</div><div class="l-venc">🏆 <b id="v-minhas">0</b> rodadas vencidas</div>
-          <div class="l-energia" title="Energia: paga os golpes. Ganha +1 por rodada."><span>⚡ Energia <b id="et-minha"></b></span><span class="energia" id="e-minha"></span></div></div>
+          <div class="l-energia" title="Energia paga os golpes."><span>⚡ Energia <b id="et-minha"></b></span><span class="energia" id="e-minha"></span><small id="prox-energia"></small></div>
+          <div class="l-seq" id="seq-derrotas"></div></div>
       </div>
       <div class="meio"><div id="rodada"></div><div id="arena"></div><div id="mesa"></div><div id="relogio"></div></div>
       <div class="lado ele">
@@ -591,6 +592,10 @@ function mostrarPartida(p) {
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
   $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
   $('#et-minha').textContent = `${g.energia}/${g.energia_max}`;
+  $('#prox-energia').textContent = g.energia >= g.energia_max ? '(cheia)'
+    : g.energia_cada > 1 ? `+1 em ${g.energia_em} rodada${g.energia_em > 1 ? 's' : ''}` : '';
+  $('#seq-derrotas').textContent = g.seq_derrotas >= 1 && g.energia_sequencia
+    ? (g.seq_derrotas + 1 >= g.energia_sequencia ? `Perdeu ${g.seq_derrotas} seguida${g.seq_derrotas > 1 ? 's' : ''}: se perder a próxima, ganha +1 ⚡ extra` : '') : '';
   $('#et-dele').textContent = `${g.energia_dele}/${g.energia_max}`;
   $('#golpe').innerHTML = painelHab(h, g, sp);
   relogio(p, g);
@@ -624,7 +629,7 @@ function painelHab(h, g, sp) {
     botao = `<button disabled>${esc(h.nome)} ${custo}</button>`;
   } else if (g.energia < h.custo) {
     const f = h.custo - g.energia;
-    estado = `Falta${f > 1 ? 'm' : ''} ${f} de energia (você tem ${g.energia}, custa ${h.custo}). Você ganha +1 por rodada.`;
+    estado = `Falta${f > 1 ? 'm' : ''} ${f} de energia (você tem ${g.energia}, custa ${h.custo}). Você ganha +1 a cada 2 rodadas, e +1 extra se perder 2 ou mais seguidas.`;
     botao = `<button disabled>${esc(h.nome)} ${custo}</button>`;
   } else {
     const txt = h.quando === 'antes' ? `USAR ${esc(h.nome)}` : sp.armada ? `${esc(h.nome)} ATIVADO ✓` : `ATIVAR ${esc(h.nome)}`;
@@ -714,6 +719,7 @@ function revelar(g, p) {
   u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
   u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
   if (u.escudo) ef.push('O Escudo salvou a carta!');
+  if (g.energia_extra) ef.push(`Você perdeu ${g.seq_derrotas} seguidas: +1 ⚡ extra!`);
   $('#msg').innerHTML = `${quem} <b>${esc(atr ? atr.nome : u.atributo)}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);

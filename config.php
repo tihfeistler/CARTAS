@@ -11,7 +11,11 @@ $config = [
     'cartas_iniciais' => 15,        // cartas comuns/incomuns ganhas no cadastro
     'tamanho_deck' => 12,
     'max_mestras_deck' => 1,
-    'max_rodadas' => 80,           // depois disso vence quem tiver mais cartas
+    'max_rodadas' => 30,           // depois disso vence quem tiver mais cartas (3 arenas por partida)
+    // Energia: +1 a cada N rodadas para os dois; quem perde X rodadas seguidas ganha +1 extra a cada derrota seguida
+    // a partir da X-ésima (2ª, 3ª, 4ª...). Vencer uma rodada zera a sequência. Empate não muda a sequência.
+    'energia_cada' => 2,
+    'energia_sequencia' => 2,
     'seg_por_jogada' => 25,        // tempo para escolher atributo no online
     'pausa_ia' => 2,               // segundos que o computador "pensa" antes de jogar
     'recompensas' => [

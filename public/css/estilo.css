@@ -353,3 +353,5 @@ label.check input { width: auto; }
 .mesa-jogo[data-arena="lua"] { background-color: #1a0508; background-image: radial-gradient(circle at 80% 20%, #ef4444 0 70px, #ef444455 72px, transparent 160px), linear-gradient(180deg, #2b0a0f, #0d0204); }
 .mesa-jogo[data-arena="biblioteca"] { background-color: #1f140a; background-image: repeating-linear-gradient(0deg, #00000055 0 4px, transparent 4px 70px), repeating-linear-gradient(90deg, #8b5a2b22 0 18px, #5c3a1a22 18px 30px, transparent 30px 44px), radial-gradient(circle at 50% 40%, #fcd34d33, transparent 55%), linear-gradient(180deg, #3b2412, #160d06); }
 .mesa-jogo[data-arena="fortaleza"] { background-color: #0b1a2b; background-image: radial-gradient(ellipse at 50% 120%, #e0f2fe55, transparent 60%), linear-gradient(135deg, transparent 0 60%, #bae6fd22 60% 62%, transparent 62%), linear-gradient(180deg, #1e3a5f, #0b1a2b); }
+#prox-energia { color: var(--apagado); font-size: 11px; }
+.l-seq { color: var(--destaque2); font-size: 12px; min-height: 0; }

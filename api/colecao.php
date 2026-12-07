@@ -14,7 +14,8 @@ api(function (string $acao, array $in, string $metodo) {
                 'efeitos' => array_values($d['efeitos']), 'energia' => $d['energia'], 'tamanho_deck' => (int)config('tamanho_deck'),
                 'venda_repetida' => config('venda_repetida'), 'arenas' => $d['arenas'], 'bonus_arena' => $d['bonus_arena'],
                 'arena_troca' => $d['arena_troca'], 'sinergia' => config('sinergia'), 'bonus_estrela' => $d['bonus_estrela'],
-                'custo_estrela' => config('custo_estrela'), 'premio_album_por_carta' => (int)config('premio_album_por_carta')];
+                'custo_estrela' => config('custo_estrela'), 'premio_album_por_carta' => (int)config('premio_album_por_carta'),
+                'max_rodadas' => (int)config('max_rodadas'), 'energia_cada' => (int)config('energia_cada'), 'energia_sequencia' => (int)config('energia_sequencia')];
 
         case 'minha':
             return ['colecao' => colecao($uid), 'estrelas' => (object)estrelas($uid), 'deck' => deck($uid)];

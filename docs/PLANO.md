@@ -17,7 +17,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 - **Versões**: o mesmo personagem pode ter várias cartas (Eren soldado, Titã de Ataque, Titã Fundador). Cada versão tem força própria (1-10), que define atributos, raridade e golpe. Elas contam como cartas diferentes no deck.
 - **Força → raridade**: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária. Os grupos A..H saem do ranking de poder (A = as mais fortes).
 - **Elementos**: Fogo vence Vento, Vento vence Terra, Terra vence Raio, Raio vence Água, Água vence Fogo. Quem tem vantagem ganha +10% no atributo escolhido (vale para os dois lados, não só para quem escolheu).
-- **Energia**: cada jogador começa com 1 e ganha +1 por rodada (máximo 5).
+- **Energia**: cada jogador começa com 1 e ganha +1 a cada 2 rodadas (máximo 5). Quem perde 2 rodadas seguidas ganha +1 extra, e cada nova derrota seguida dá mais +1; vencer uma rodada volta ao normal (empate não muda nada). Valores em `config.php` (energia_cada, energia_sequencia).
 - **Golpes**: cada personagem tem o seu golpe (nome, efeito e custo próprios), usado só na sua vez e uma vez por partida. Os efeitos possíveis:
   - Golpe de bônus: +X% no atributo escolhido (ex.: Rasengan +25% por 2, Kamehameha +50% por 4, Soco Sério +100% por 5)
   - Espiar: vê a carta do rival antes de escolher (ex.: Sharingan, Dedução)
@@ -29,7 +29,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 - Sinergia de anime: cartas do mesmo anime no deck ganham bônus em todos os atributos: 2 cartas +3%, 3 +6%, 4 +9%, 5 ou mais +12%.
 - Estrelas: cada carta da coleção vai de 1 a 5 estrelas; cada estrela acima de 1 dá +2% em todos os atributos (5★ = +8%). No difícil, as cartas do computador têm 3★.
 - Todos os bônus se multiplicam (elemento, arena, sinergia, estrelas e golpe). Valores em `config.php`.
-- Fim: quem ficar sem cartas perde. Depois de 80 rodadas, vence quem tiver mais cartas.
+- Fim: quem ficar sem cartas perde. Depois de 30 rodadas (3 arenas), vence quem tiver mais cartas.
 - As cartas "ganhas" na partida voltam para o dono no fim. Ninguém perde cartas da coleção jogando.
 
 ## Modos

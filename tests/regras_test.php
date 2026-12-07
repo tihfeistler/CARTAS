@@ -187,5 +187,36 @@ $e5 = regras_jogar($e, 1, 'p', $cat2, $atr2, 0, $d2);
 $e5 = regras_jogar($e5, $e5['vez'], 'p', $cat2, $atr2, 0, $d2);
 ok($e5['arena']['id'] === 'templo', 'a arena muda depois de N rodadas');
 
+// ----- Energia: +1 a cada 2 rodadas; derrotas seguidas a partir da 2ª dão +1 extra -----
+$d3 = $d2 + ['energia' => ['inicial' => 1, 'maximo' => 5], 'energia_cada' => 2, 'energia_sequencia' => 2];
+$fortes = [];
+$fracas = [];
+for ($i = 0; $i < 8; $i++) {
+    $cat2["f$i"] = ['id' => "f$i", 'grupo' => 'B', 'mestra' => false, 'titulo' => "X$i", 'valores' => ['f' => 90, 'p' => 90]];
+    $cat2["w$i"] = ['id' => "w$i", 'grupo' => 'B', 'mestra' => false, 'titulo' => "Y$i", 'valores' => ['f' => 10, 'p' => 10]];
+    $fortes[] = "f$i";
+    $fracas[] = "w$i";
+}
+$e = regras_nova($fortes, $fracas, 50, 0, 0, ['energia' => ['inicial' => 1, 'maximo' => 5]]);
+$e['arena'] = null;
+$e['montes'] = ['1' => $fortes, '2' => $fracas];
+$e['vez'] = 1;
+$en = [];
+for ($i = 0; $i < 5; $i++) {
+    $e = regras_jogar($e, 1, 'f', $cat2, $atr2, 0, $d3);
+    $en[] = [$e['energia']['1'], $e['energia']['2']];
+}
+// rodada 1: ninguém ganha (1,1); rodada 2: +1 normal e o lado 2 perdeu 2 seguidas (+1) -> (2,3);
+// rodada 3: só a 3ª derrota seguida -> (2,4); rodada 4: normal + 4ª derrota -> (3,5 no teto); rodada 5: (3,5)
+ok($en === [[1, 1], [2, 3], [2, 4], [3, 5], [3, 5]], 'energia: +1 a cada 2 rodadas e +1 por derrota seguida a partir da 2ª (' . json_encode($en) . ')');
+$v = regras_visao($e, 2, $cat2, $d3);
+ok($v['seq_derrotas'] === 5 && $v['energia_extra'] === true, 'tela sabe da sequência de derrotas e da energia extra');
+$e['montes']['2'] = array_merge(['f7'], $e['montes']['2']);
+$e['montes']['1'] = array_values(array_diff($e['montes']['1'], ['f7']));
+$e['energia'] = ['1' => 0, '2' => 0];
+$e = regras_jogar($e, 1, 'f', $cat2, $atr2, 0, $d3); // lado 1 tira w? contra f7: 90 x 90 -> empate
+$e2 = $e;
+ok($e2['seq']['2'] === 5, 'empate não zera a sequência');
+
 echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
 exit($falhas ? 1 : 0);

@@ -12,6 +12,8 @@
 //   'arenas' => [['id' => 'vulcao', 'nome' => 'Vulcão', 'icone' => '🌋', 'atributo' => 'forca'], ...],
 //   'bonus_arena' => 15, 'arena_troca' => 10,   // quem escolhe o atributo da arena ganha +15%; a arena muda a cada 10 rodadas
 //   'bonus_estrela' => 2,                         // % por estrela acima de 1 (cartas evoluídas)
+//   'energia_cada' => 2,       // +1 de energia para os dois a cada 2 rodadas (sem isso: 'por_rodada' toda rodada)
+//   'energia_sequencia' => 2,  // perdeu 2 seguidas: +1 extra; 3ª seguida: +1; 4ª: +1... vencer zera
 // ]
 // Sinergia (cartas do mesmo anime no deck) e estrelas ficam no estado da partida: $e['sinergia'][lado][anime] = %,
 // $e['estrelas'][lado][carta] = 1..5.
@@ -340,10 +342,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     if (!empty($e['arena']) && $troca > 0 && ($e['rodada'] - 1) % $troca === 0) {
         $e['arena'] = regras_sortear_arena($d, $e['arena']);
     }
-    $max = (int)($d['energia']['maximo'] ?? 5);
-    foreach (['1', '2'] as $l) {
-        $e['energia'][$l] = min($max, $e['energia'][$l] + (int)($d['energia']['por_rodada'] ?? 1));
-    }
+    $e = regras_ganhar_energia($e, $venc, $d);
 
     $n1 = count($e['montes']['1']);
     $n2 = count($e['montes']['2']);
@@ -353,6 +352,33 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         $e['fim'] = ['vencedor' => $n1 === $n2 ? 0 : ($n1 > $n2 ? 1 : 2), 'motivo' => 'rodadas'];
     }
     $e['prazo'] = $e['seg_jogada'] > 0 && !$e['fim'] ? $agora + $e['seg_jogada'] : 0;
+    return $e;
+}
+
+/** Energia ao fim da rodada: normal (a cada N rodadas) + extra para quem está perdendo seguidas. */
+function regras_ganhar_energia(array $e, int $venc, array $d): array
+{
+    $max = (int)($d['energia']['maximo'] ?? 5);
+    $cada = (int)($d['energia_cada'] ?? 0);
+    $seqMin = (int)($d['energia_sequencia'] ?? 0);
+    $jogadas = $e['rodada'] - 1; // rodadas já decididas (empates contam)
+    $e['seq'] ??= ['1' => 0, '2' => 0];
+    $e['energia_extra'] = ['1' => 0, '2' => 0];
+    foreach (['1', '2'] as $l) {
+        if ($venc !== 0) {
+            $e['seq'][$l] = (string)$venc === $l ? 0 : $e['seq'][$l] + 1;
+        }
+        if ($cada > 0) {
+            $ganho = $jogadas % $cada === 0 ? 1 : 0;
+        } else {
+            $ganho = (int)($d['energia']['por_rodada'] ?? 1);
+        }
+        if ($seqMin > 0 && $venc !== 0 && (string)$venc !== $l && $e['seq'][$l] >= $seqMin) {
+            $ganho++;
+            $e['energia_extra'][$l] = 1; // para a tela avisar
+        }
+        $e['energia'][$l] = min($max, $e['energia'][$l] + $ganho);
+    }
     return $e;
 }
 
@@ -432,6 +458,11 @@ function regras_visao(array $e, int $jogador, array $cat, array $d = []): array
         'energia' => (int)($e['energia'][$j] ?? 0),
         'energia_dele' => (int)($e['energia'][$op] ?? 0),
         'energia_max' => (int)($d['energia']['maximo'] ?? 5),
+        'energia_cada' => (int)($d['energia_cada'] ?? 0),
+        'energia_em' => ($c = (int)($d['energia_cada'] ?? 0)) > 0 ? $c - (($e['rodada'] - 1) % $c) : 1,
+        'seq_derrotas' => (int)($e['seq'][$j] ?? 0),
+        'energia_sequencia' => (int)($d['energia_sequencia'] ?? 0),
+        'energia_extra' => (bool)($e['energia_extra'][$j] ?? 0),
         'minhas' => count($e['montes'][$j]),
         'vencidas' => (int)($e['stats'][$j]['rodadas'] ?? 0),
         'vencidas_dele' => (int)($e['stats'][$op]['rodadas'] ?? 0),

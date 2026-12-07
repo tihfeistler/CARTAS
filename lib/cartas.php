@@ -47,6 +47,8 @@ function regras_dados(): array
             'bonus_arena' => (int)(config('bonus_arena') ?? 15),
             'arena_troca' => (int)(config('arena_troca') ?? 10),
             'bonus_estrela' => (int)(config('bonus_estrela') ?? 2),
+            'energia_cada' => (int)(config('energia_cada') ?? 1),
+            'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
         ];
     }
     return $d;
