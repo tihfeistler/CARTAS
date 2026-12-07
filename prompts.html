@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Imagens por IA (prompts)</title>
+<link rel="stylesheet" href="public/css/estilo.css">
+<style>
+  .barra-topo { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; background: var(--fundo); padding: 12px 0; z-index: 2; border-bottom: 1px solid var(--borda); }
+  .barra-topo input, .barra-topo select { margin: 0; }
+  .status { color: var(--apagado); font-size: 13px; }
+  .linha-p { display: grid; grid-template-columns: 104px 1fr 190px; gap: 14px; align-items: start; padding: 12px 8px; border-bottom: 1px solid var(--borda); border-radius: 10px; }
+  .linha-p.atual { outline: 2px solid var(--destaque2); background: rgba(255, 255, 255, .04); }
+  .linha-p.arrastando { outline: 2px dashed var(--destaque2); }
+  .linha-p .mini { width: 104px; height: 122px; object-fit: cover; border-radius: 8px; background: #000; display: block; }
+  .linha-p .sem { width: 104px; height: 122px; border-radius: 8px; background: rgba(0, 0, 0, .35); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: var(--apagado); }
+  .linha-p textarea { width: 100%; height: 92px; font-size: 12.5px; resize: vertical; margin: 6px 0 0; }
+  .linha-p .botoes { display: flex; flex-direction: column; gap: 6px; }
+  .linha-p .botoes button { margin: 0; }
+  .feita { color: #4ade80; font-weight: bold; }
+  .ajuda { background: rgba(0, 0, 0, .25); border-radius: 10px; padding: 10px 14px; font-size: 14px; line-height: 1.5; }
+  .ajuda ol { margin: 4px 0 0 18px; padding: 0; }
+  kbd { background: #333; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main id="tela">
+  <h2>Imagens das cartas por IA</h2>
+  <div class="ajuda">
+    Um prompt pronto para cada carta (em inglês, que a IA entende melhor). Cada um tem enquadramento, pose, cenário e luz diferentes, para as cartas não ficarem iguais.
+    As cartas que você já fez à mão (Madara Seis Caminhos, Shanks e DIO) ficam fora da lista.
+    <ol>
+      <li>Clique em <b>Copiar prompt</b> e cole no Gemini (app gratuito, Nano Banana).</li>
+      <li>Na imagem pronta, clique com o botão direito e em <b>Copiar imagem</b>.</li>
+      <li>Volte aqui e aperte <kbd>Ctrl</kbd>+<kbd>V</kbd> (ou clique em <b>Colar imagem</b>): a imagem vai para a carta marcada, já recortada em 680x800 e salva em <code>img/cartas/</code>. A próxima carta fica marcada sozinha.</li>
+    </ol>
+    Também dá para baixar a imagem, arrastar o arquivo para a linha da carta, ou usar <b>Importar arquivos</b> com vários arquivos de uma vez, cada um com o nome da carta (ex.: <code>goku.png</code>).
+  </div>
+  <div class="barra-topo">
+    <select id="mostrar">
+      <option value="faltam">Faltam fazer</option>
+      <option value="feitas">Já feitas por IA</option>
+      <option value="todas">Todas</option>
+    </select>
+    <input id="filtro" type="search" placeholder="Filtrar (nome, versão, anime, id)" style="width:240px">
+    <button id="importar">Importar arquivos</button>
+    <input id="arquivos" type="file" accept="image/*" multiple hidden>
+    <span id="contagem" class="status"></span>
+    <span id="progresso" class="status"></span>
+    <a href="imagens.html" style="margin-left:auto;color:var(--destaque2)">Buscar imagens na wiki</a>
+    <a href="./" style="color:var(--destaque2)">Voltar ao jogo</a>
+  </div>
+  <div id="lista"></div>
+</main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const LARG = 680, ALT = 800; // tamanho da imagem da carta (4:5)
+let itens = [];
+let atual = null; // id da carta que recebe o próximo Ctrl+V
+const $ = (id) => document.getElementById(id);
+
+async function api(acao, dados) {
+  const r = await fetch('api/imagens.php?acao=' + acao, dados ? { method: 'POST', headers: { 'X-Cartas': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(dados) } : {});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erro);
+  return j;
+}
+function visivel(p) {
+  const m = $('mostrar').value;
+  if (m === 'faltam' && p.feita) return false;
+  if (m === 'feitas' && !p.feita) return false;
+  const f = norm($('filtro').value.trim());
+  return !f || norm(`${p.nome} ${p.versao || ''} ${p.titulo} ${p.id}`).includes(f);
+}
+function linhaHTML(p) {
+  return `
+    <div class="linha-p${p.id === atual ? ' atual' : ''}" data-id="${esc(p.id)}">
+      ${p.imagem ? `<img class="mini" src="${esc(p.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="sem">sem imagem</div>'}
+      <div>
+        <b>${esc(p.nome)}</b>${p.versao ? ` <span class="status">${esc(p.versao)}</span>` : ''}
+        <span class="status"> · ${esc(p.titulo)} · ${esc(p.raridade)} · salvar como <code>${esc(p.arquivo)}</code></span>
+        ${p.feita ? ' <span class="feita">✔ feita por IA</span>' : ''}
+        <textarea readonly>${esc(p.prompt)}</textarea>
+        <span class="status msg">${esc(p.msg || '')}</span>
+      </div>
+      <div class="botoes">
+        <button class="principal" data-acao="copiar">Copiar prompt</button>
+        <button data-acao="colar">Colar imagem</button>
+        <button data-acao="arquivo">Escolher arquivo...</button>
+      </div>
+    </div>`;
+}
+function desenhar() {
+  const vis = itens.filter(visivel);
+  $('lista').innerHTML = vis.slice(0, 120).map(linhaHTML).join('')
+    + (vis.length > 120 ? `<p class="status">Mostrando 120 de ${vis.length}. Use o filtro para achar as outras (as feitas somem da lista "Faltam fazer").</p>` : '');
+  contar();
+  // a carta marcada saiu da lista: marca a primeira que falta
+  if (!document.querySelector('.linha-p.atual')) {
+    const prim = vis.slice(0, 120).find((p) => !p.feita) || vis[0];
+    if (prim) marcar(prim.id, false);
+  }
+}
+function redesenhar(p) {
+  const el = document.querySelector(`.linha-p[data-id="${CSS.escape(p.id)}"]`);
+  if (el) el.outerHTML = linhaHTML(p);
+}
+function contar() {
+  const feitas = itens.filter((p) => p.feita).length;
+  $('contagem').textContent = `${feitas} de ${itens.length} feitas por IA`;
+}
+function marcar(id, rolar) {
+  const antes = atual;
+  atual = id;
+  document.querySelectorAll('.linha-p.atual').forEach((e) => e.classList.remove('atual'));
+  const el = document.querySelector(`.linha-p[data-id="${CSS.escape(id)}"]`);
+  if (el) { el.classList.add('atual'); if (rolar && antes !== id) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+
+// Recorta a imagem para 680x800 (preenche tudo; sobra cortada dos lados, ou mais de baixo que de cima,
+// para não cortar a cabeça) e devolve webp em base64.
+function recortar(blob) {
+  return new Promise((ok, erro) => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = LARG; cv.height = ALT;
+      const g = cv.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      const esc = Math.max(LARG / img.width, ALT / img.height);
+      const w = img.width * esc, h = img.height * esc;
+      g.drawImage(img, (LARG - w) / 2, (ALT - h) * 0.2, w, h);
+      URL.revokeObjectURL(img.src);
+      ok(cv.toDataURL('image/webp', 0.9).split(',')[1]);
+    };
+    img.onerror = () => erro(new Error('não consegui abrir a imagem'));
+    img.src = URL.createObjectURL(blob);
+  });
+}
+async function enviar(id, blob, avancar = true) {
+  const p = itens.find((x) => x.id === id);
+  if (!p) throw new Error('carta não encontrada: ' + id);
+  p.msg = 'salvando...'; redesenhar(p);
+  try {
+    const j = await api('enviar', { id, tipo: 'image/webp', dados: await recortar(blob) });
+    p.imagem = j.arquivo; p.feita = true; p.msg = 'Imagem salva em img/cartas/' + id + '.webp';
+  } catch (e) {
+    p.msg = 'Erro: ' + e.message; redesenhar(p); throw e;
+  }
+  redesenhar(p);
+  contar();
+  if (avancar) { // marca a próxima que falta (na ordem da lista)
+    const vis = itens.filter((x) => visivel(x) || x.id === id);
+    const i = vis.findIndex((x) => x.id === id);
+    const prox = vis.slice(i + 1).find((x) => !x.feita);
+    if (prox) marcar(prox.id, true);
+  }
+}
+async function colarDaAreaDeTransferencia(id) {
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const tipo = item.types.find((t) => t.startsWith('image/'));
+      if (tipo) return enviar(id, await item.getType(tipo));
+    }
+    avisar(id, 'Não há imagem copiada. No Gemini: botão direito na imagem > Copiar imagem.');
+  } catch (e) {
+    avisar(id, 'O navegador não deixou ler a área de transferência. Aperte Ctrl+V nesta página.');
+  }
+}
+function avisar(id, msg) {
+  const p = itens.find((x) => x.id === id);
+  if (p) { p.msg = msg; redesenhar(p); }
+}
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-acao]');
+  const linha = e.target.closest('.linha-p');
+  if (!linha) return;
+  const id = linha.dataset.id;
+  marcar(id, false);
+  if (!b) return;
+  if (b.dataset.acao === 'copiar') {
+    const p = itens.find((x) => x.id === id);
+    try { await navigator.clipboard.writeText(p.prompt); } catch (err) { linha.querySelector('textarea').select(); document.execCommand('copy'); }
+    b.textContent = 'Copiado! ✔';
+    setTimeout(() => { b.textContent = 'Copiar prompt'; }, 1500);
+  } else if (b.dataset.acao === 'colar') {
+    colarDaAreaDeTransferencia(id);
+  } else if (b.dataset.acao === 'arquivo') {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = () => inp.files[0] && enviar(id, inp.files[0]);
+    inp.click();
+  }
+});
+// Ctrl+V em qualquer lugar da página: a imagem vai para a carta marcada.
+document.addEventListener('paste', (e) => {
+  const f = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith('image/'));
+  if (!f) return;
+  e.preventDefault();
+  if (!atual) { $('progresso').textContent = 'Clique primeiro na carta que vai receber a imagem.'; return; }
+  enviar(atual, f.getAsFile());
+});
+// Arrastar um arquivo de imagem para a linha da carta.
+document.addEventListener('dragover', (e) => {
+  const l = e.target.closest('.linha-p');
+  if (!l) return;
+  e.preventDefault();
+  document.querySelectorAll('.arrastando').forEach((x) => x.classList.remove('arrastando'));
+  l.classList.add('arrastando');
+});
+document.addEventListener('drop', (e) => {
+  const l = e.target.closest('.linha-p');
+  document.querySelectorAll('.arrastando').forEach((x) => x.classList.remove('arrastando'));
+  if (!l) return;
+  e.preventDefault();
+  const f = [...(e.dataTransfer?.files || [])].find((x) => x.type.startsWith('image/'));
+  if (f) { marcar(l.dataset.id, false); enviar(l.dataset.id, f); } else avisar(l.dataset.id, 'Arraste um arquivo de imagem (baixe a imagem do Gemini antes).');
+});
+// Importar vários arquivos: o nome do arquivo (sem extensão) é o id da carta.
+$('importar').onclick = () => $('arquivos').click();
+$('arquivos').onchange = async () => {
+  const fs = [...$('arquivos').files];
+  let ok = 0; const erros = [];
+  for (let i = 0; i < fs.length; i++) {
+    const id = fs[i].name.replace(/\.[^.]+$/, '').toLowerCase().trim();
+    $('progresso').textContent = `Importando ${i + 1} de ${fs.length}: ${fs[i].name}`;
+    if (!itens.some((x) => x.id === id)) { erros.push(fs[i].name + ' (nome não é de nenhuma carta)'); continue; }
+    try { await enviar(id, fs[i], false); ok++; } catch (e) { erros.push(fs[i].name + ': ' + e.message); }
+  }
+  $('arquivos').value = '';
+  $('progresso').textContent = `${ok} imagens importadas.` + (erros.length ? ` Não importadas: ${erros.join('; ')}` : '');
+  desenhar();
+};
+$('mostrar').onchange = desenhar;
+$('filtro').oninput = desenhar;
+
+api('prompts').then((j) => {
+  itens = j.prompts;
+  desenhar();
+}).catch((e) => ($('lista').textContent = e.message));
+</script>
+</body>
+</html>

@@ -36,6 +36,11 @@ As imagens ficam só no seu computador (não vão para o GitHub). Duas formas:
 
 - Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada carta na wiki do anime (fandom), com o nome da versão, e usa o AniList como reserva. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
 - Ou ponha arquivos em `img/cartas/<id da carta>.png` (ou .jpg/.webp). Arquivo tem prioridade sobre o endereço.
+- **Imagens por IA**: abra `http://localhost/cartas/prompts.html`. Cada carta tem um prompt pronto (inglês) para colar no Gemini,
+  com enquadramento, pose, cenário e luz variados. Copie a imagem gerada e aperte Ctrl+V na página: ela é recortada em 680x800,
+  salva em `img/cartas/<id>.webp` e marcada em `img/cartas/ia.json` (a busca do imagens.html não troca mais essas).
+  Os prompts vêm de `data/fonte/prompts.txt` (cenários por anime, dicas por versão, cartas a pular):
+  depois de mudar, rode `python3 scripts/gerar_prompts.py` para gerar `data/prompts.json`.
 
 Carta sem imagem usa a arte gerada (cores, emblema e iniciais).
 
@@ -65,6 +70,7 @@ lib/cartas.php           catálogo, coleção, deck, sorteio de pacotes
 sql/schema.sql           tabelas
 data/cartas.json         tema, atributos, elementos, habilidades, energia, cartas e pacotes
 imagens.html             ferramenta para buscar imagens dos personagens (só localhost)
+prompts.html             prompts de imagem por IA + importação das imagens geradas (só localhost)
 img/cartas/              imagens locais (fora do git)
 docs/PLANO.md            plano do jogo e próximos passos
 ```

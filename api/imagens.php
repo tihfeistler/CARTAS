@@ -22,8 +22,9 @@ api(function (string $acao, array $in, string $metodo) {
             return ['cartas' => $r, 'animes' => $animes];
 
         case 'salvar':
+            $ia = imagens_ia();
             foreach ((array)($in['urls'] ?? []) as $id => $url) {
-                if (!isset(catalogo()[$id])) {
+                if (!isset(catalogo()[$id]) || isset($ia[$id])) { // imagem feita por IA não é trocada pela busca
                     continue;
                 }
                 if ($url === null || $url === '') {
@@ -79,6 +80,40 @@ api(function (string $acao, array $in, string $metodo) {
             $feitas = imagens_baixadas(true);
             $faltam = count(array_filter($urls, fn($u, $id) => ($feitas[$id] ?? null) !== $u, ARRAY_FILTER_USE_BOTH));
             return ['baixadas' => $ok, 'erros' => $erros, 'faltam' => $faltam];
+
+        // --- Imagens geradas por IA (prompts.html) ---
+        case 'prompts': // prompts prontos (data/prompts.json) + imagem atual de cada carta
+            $p = json_decode((string)file_get_contents(__DIR__ . '/../data/prompts.json'), true);
+            $ia = imagens_ia();
+            foreach ($p['prompts'] as &$x) {
+                $x['imagem'] = imagem_carta($x['id']);
+                $x['feita'] = isset($ia[$x['id']]);
+            }
+            unset($x);
+            return $p;
+
+        case 'enviar': // imagem gerada por IA, já recortada no navegador (680x800)
+            $id = (string)($in['id'] ?? '');
+            if (!isset(catalogo()[$id])) {
+                falhar('Carta não encontrada: ' . $id);
+            }
+            $bytes = base64_decode((string)($in['dados'] ?? ''), true);
+            if ($bytes === false) {
+                falhar('Dados inválidos.');
+            }
+            try {
+                imagem_guardar($id, 'ia', $bytes, (string)($in['tipo'] ?? ''));
+            } catch (RuntimeException $e) {
+                falhar($e->getMessage());
+            }
+            if (isset($urls[$id])) { // o endereço antigo da busca não vale mais
+                unset($urls[$id]);
+                file_put_contents($arq, json_encode($urls, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            }
+            $ia = imagens_ia();
+            $ia[$id] = date('c');
+            file_put_contents(__DIR__ . '/../img/cartas/ia.json', json_encode($ia, JSON_PRETTY_PRINT));
+            return ['arquivo' => imagem_carta($id), 'feitas' => count($ia)];
     }
     falhar('Ação desconhecida.', 404);
 });

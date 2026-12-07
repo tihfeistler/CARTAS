@@ -1,0 +1,256 @@
+# Fonte dos prompts de imagem (para gerar a arte das cartas no Gemini / Nano Banana).
+# Rode: python3 scripts/gerar_prompts.py   (gera data/prompts.json, lido por prompts.html)
+#
+# Anime:      ## Nome do anime (igual ao personagens.txt) | título em inglês | cenário 1; cenário 2; cenário 3 ...
+# Dica:       @ id da carta | descrição em inglês do personagem nesta versão (aparência, roupa, forma)
+# Criatura:   @ id | ... | criatura      (não humano: usa poses de criatura)
+# Pular:      - id                        (carta que já tem imagem feita à mão: fica fora da lista)
+# Os cenários são em inglês; o gerador sorteia (fixo por carta) enquadramento, pose, cenário, luz e clima,
+# para as imagens não ficarem todas iguais.
+
+# Feitas à mão pelo usuário no Gemini (não substituir):
+- madara-uchiha-seis-caminhos
+- shanks
+- dio-brando-dio-parte-3
+
+## Dragon Ball | Dragon Ball Z / Dragon Ball Super | rocky wasteland with mesas and craters; Kami's Lookout floating above the clouds; grassy plains with Capsule Corp domes in the distance; World Martial Arts Tournament stage; Tournament of Power arena floating in the void; green Namek landscape with round trees
+## Naruto | Naruto Shippuden | rooftops of the Hidden Leaf Village with the Hokage faces carved in the cliff; dense forest of giant trees; Valley of the End waterfall with the two giant statues; ninja training ground with wooden posts; battlefield of the Fourth Great Ninja War; misty lake at dusk
+## One Piece | One Piece | deck of the Thousand Sunny pirate ship on the open sea; bustling port town of a Grand Line island; Wano country with cherry blossoms and pagodas; stormy ocean with huge waves; Marineford plaza; tropical beach with palm trees
+## Bleach | Bleach | white walls and rooftops of the Seireitei; endless white desert of Hueco Mundo under a crescent moon; Karakura Town streets at night; Soul Society bamboo forest; ruined Las Noches palace
+## Jujutsu Kaisen | Jujutsu Kaisen | Tokyo Jujutsu High temple grounds; Shibuya streets and station at night; abandoned school hallway with cursed energy; shrine with torii gates; rainy Tokyo rooftop
+## My Hero Academia | My Hero Academia | U.A. High School campus; ruined city street after a villain attack; training ground Gamma with metal pipes; hero agency rooftop at night; stadium of the U.A. Sports Festival
+## Attack on Titan | Attack on Titan | top of the giant Wall Maria; medieval town of Shiganshina with tiled roofs; Forest of Giant Trees; Paradis coastline at sunset; Marley city streets; battlefield with smoke and steam
+## Demon Slayer | Demon Slayer: Kimetsu no Yaiba | moonlit bamboo forest; wisteria flower garden; Mugen Train roof at night; Infinity Castle with impossible corridors; Entertainment District with red lanterns; snowy mountain cabin
+## Fullmetal Alchemist | Fullmetal Alchemist: Brotherhood | Central City streets with European buildings; desert of Ishval; transmutation circle glowing on the ground; snowy Fort Briggs; Resembool countryside
+## Death Note | Death Note | dark room lit by computer monitors; rainy Tokyo street; investigation headquarters; the Shinigami realm wasteland; school classroom at sunset
+## Hunter x Hunter | Hunter x Hunter | Heavens Arena tower; Whale Island forest and lake; York New City skyline at night; Chimera Ant jungle; Zoldyck family mountain gate
+## Saint Seiya | Saint Seiya | Sanctuary with the Twelve Houses of the Zodiac on the mountain; Greek temple with marble columns; starry cosmos; underwater temple of Poseidon; Elysium flower fields
+## One Punch Man | One Punch Man | destroyed City Z street; Hero Association headquarters; rooftop of an apartment at dusk; monster battlefield with giant footprints; outer space above the Earth
+## Sword Art Online | Sword Art Online | floating castle Aincrad; Town of Beginnings plaza; virtual fantasy forest with glowing particles; Underworld cathedral; digital sky with floating windows
+## Fairy Tail | Fairy Tail | Fairy Tail guild hall in Magnolia; Magnolia town with a river; magical forest with glowing runes; Tenrou Island; ruins with dragons in the sky
+## Yu-Gi-Oh! | Yu-Gi-Oh! Duel Monsters | duel arena with holographic monsters; Duelist Kingdom island castle; Battle City rooftop; ancient Egyptian temple; Kaiba Corporation tower
+## Pokémon | Pokémon | grassy route with tall grass; Pokémon Stadium; Viridian forest; Pokémon Center; mountain cave; seaside cliff
+## Sailor Moon | Sailor Moon | Tokyo night skyline with a full moon; Crystal Tokyo palace; Hikawa Shrine; starry sky with sparkles and ribbons; Moon Kingdom ruins
+## Evangelion | Neon Genesis Evangelion | NERV headquarters; Tokyo-3 city with retracting buildings; red LCL sea; Evangelion hangar; empty train carriage at sunset
+## Cowboy Bebop | Cowboy Bebop | the Bebop spaceship interior; neon city on Mars; old church; jazz bar; spaceship cockpit among the stars
+## Inuyasha | Inuyasha | feudal Japan forest with the Sacred Tree; Bone-Eater's Well; village with thatched roofs; mountain shrine; cherry blossom path
+## Chainsaw Man | Chainsaw Man | dark Tokyo alley; Public Safety office; rainy rooftop; apartment kitchen; ruined street with blood-red sky
+## Spy x Family | Spy x Family | Forger family apartment living room; Eden Academy gates; elegant Berlint street; rooftop at night with the city lights; fancy restaurant
+## Tokyo Revengers | Tokyo Revengers | night street with motorcycles; shrine stairs; neon-lit Shibuya; empty parking lot; riverbank at sunset
+## JoJo's Bizarre Adventure | JoJo's Bizarre Adventure | Egyptian desert; Cairo rooftops at night; Morioh town street; Naples coastline; Victorian mansion; prison yard
+## Black Clover | Black Clover | Black Bull base; Clover Kingdom castle; enchanted forest with grimoires floating; royal capital streets; Spade Kingdom battlefield
+## Haikyuu!! | Haikyuu!! | indoor volleyball court; gym with the net and stadium lights; school rooftop; tournament arena with crowd; outdoor court at sunset
+## Kuroko no Basket | Kuroko no Basket | basketball court with stadium lights; outdoor street court; school gym; Winter Cup arena with crowd; locker room
+## Yu Yu Hakusho | Yu Yu Hakusho | Spirit World palace; Dark Tournament arena; Demon World landscape; Japanese city street; forest of the Maze Castle
+## Code Geass | Code Geass | Ashford Academy; Britannian palace; Tokyo Settlement skyline; Knightmare battlefield; chess board room
+## Tokyo Ghoul | Tokyo Ghoul | Anteiku coffee shop; rainy 20th Ward street; dark sewers; CCG headquarters; rooftop under a red moon
+## Mob Psycho 100 | Mob Psycho 100 | Reigen's consulting office; suburban street; Claw headquarters; school courtyard; city skyline with psychic energy in the sky
+## Frieren | Frieren: Beyond Journey's End | flower field at dawn; ruins of an ancient city; snowy mountain path; medieval town; starry night sky over a forest
+## Solo Leveling | Solo Leveling | dark dungeon gate glowing blue; Seoul skyline; stone dungeon chamber with statues; Jeju Island; battlefield of shadows
+## Dr. Stone | Dr. Stone | stone world forest with petrified statues; science lab in a hut; Ishigami village; observatory at night; ocean voyage
+## Fire Force | Fire Force | Tokyo Empire streets; Special Fire Force Company 8 church; burning building; Nether underground; smokestack skyline
+## Vinland Saga | Vinland Saga | Viking ship on a cold sea; snowy battlefield; English castle; farm fields; Icelandic coast
+## Berserk | Berserk | medieval battlefield at night; eclipse sky; dark forest; castle ruins; rocky cliff under storm clouds
+## Gintama | Gintama | Edo streets with spaceships in the sky; Yorozuya office; Kabukicho at night; Shinsengumi barracks; riverbank
+## Re:Zero | Re:Zero | Roswaal mansion; capital city Lugunica; forest at night; Sanctuary; royal palace
+## KonoSuba | KonoSuba | Axel town; Adventurers' Guild tavern; grassy fields with giant frogs; mansion; magic explosion on the horizon
+## Overlord | Overlord | throne room of the Great Tomb of Nazarick; dark corridors with banners; E-Rantel city; battlefield of Katze Plains; forest
+## Tensura | That Time I Got Reincarnated as a Slime | Tempest town; Jura forest; demon lord banquet hall; cave of the storm dragon; battlefield with magic circles
+## Hellsing | Hellsing | Hellsing mansion; foggy London streets at night; church; ruined city in flames; underground dungeon
+## Digimon | Digimon Adventure | File Island; Digital World desert with telephone poles; Infinity Mountain; Tokyo city; forest with digital particles
+## Dandadan | Dandadan | haunted tunnel; abandoned house; Japanese city street at night; alien spaceship interior; school hallway
+## Blue Lock | Blue Lock | Blue Lock facility soccer field; stadium under lights; training room with screens; rainy pitch; locker room
+## Assassination Classroom | Assassination Classroom | Class 3-E wooden school building; forest around the mountain school; classroom; island resort; full moon
+## Steins;Gate | Steins;Gate | Future Gadget Laboratory; Akihabara streets; radio building rooftop; train station; dark time machine room
+## Gurren Lagann | Tengen Toppa Gurren Lagann | underground village; desert surface; spiral galaxy; mech battlefield; red sky at sunset
+## Kaiju No. 8 | Kaiju No. 8 | destroyed Tokyo street with kaiju remains; Defense Force base; training ground; rooftop at night; harbour
+## Magi | Magi: The Labyrinth of Magic | desert city of Balbadd; Arabian palace; dungeon labyrinth; Sindria island; marketplace
+## Rurouni Kenshin | Rurouni Kenshin | Meiji-era Tokyo street; Kamiya dojo; Kyoto at night; bamboo forest; battlefield with flames
+## Hokuto no Ken | Fist of the North Star | post-apocalyptic wasteland; ruined city; desert under a blood-red sky; rocky cliff; fortress
+## Mushoku Tensei | Mushoku Tensei | Buena village; Demon continent desert; magic academy; forest; city of Roa
+## Seven Deadly Sins | The Seven Deadly Sins | Boar Hat tavern; Liones kingdom castle; fairy forest; battlefield; giant ruins
+## Promised Neverland | The Promised Neverland | Grace Field House; forest around the orphanage; the gate; demon village; snowy field
+## Hajime no Ippo | Hajime no Ippo | boxing ring with spotlights; Kamogawa gym; riverbank road at dawn; arena with crowd; locker room
+## Bungo Stray Dogs | Bungo Stray Dogs | Yokohama port; Armed Detective Agency office; Port Mafia building; city at night; library
+## Toradora | Toradora! | school hallway; apartment kitchen; snowy street; shrine; classroom at sunset
+## Kimi no Na wa | Your Name. | Itomori lake town; Tokyo skyline; comet in the sky; shrine; train station
+## Studio Ghibli | Studio Ghibli films | lush green forest; bathhouse at night; magic castle; seaside town; field with wind
+## Akame ga Kill | Akame ga Kill! | Imperial capital; Night Raid hideout; dark forest; battlefield; snowy mountains
+## Soul Eater | Soul Eater | Death City with the smiling moon; DWMA school; Gothic church; desert; dark witch castle
+## Noragami | Noragami | shrine with paper charms; Tokyo street at night; Far Shore realm; bus stop; rooftop
+## Made in Abyss | Made in Abyss | the Abyss rim with the town Orth; giant glowing forest inside the Abyss; Sea of Corpses; Idofront; inverted forest
+## Mashle | Mashle: Magic and Muscles | Easton Magic Academy; forest; magic city; dining hall; dueling stadium
+## Oshi no Ko | Oshi no Ko | idol concert stage with lights; TV studio; city street at night; school; dressing room
+
+# --- Dicas por carta (versões e nomes que confundem) ---
+@ goku-super-saiyajin | Goku in Super Saiyan form: spiky golden hair, green eyes, golden flame aura, orange and blue gi
+@ goku-super-saiyajin-2 | Goku Super Saiyan 2: spiky golden hair with one bang, blue electric sparks in his golden aura, orange gi
+@ goku-super-saiyajin-3 | Goku Super Saiyan 3: very long golden hair down to his back, no eyebrows, golden aura, orange gi
+@ goku-super-saiyajin-deus | Goku Super Saiyan God: slimmer build, red hair and red eyes, red-orange flame aura
+@ goku-super-saiyajin-blue | Goku Super Saiyan Blue: spiky cyan-blue hair, blue eyes, blue flame aura, orange and blue gi
+@ goku-instinto-superior | Goku Mastered Ultra Instinct: silver spiky hair, silver eyes, calm expression, shining silver aura, torn gi
+@ goku-crianca | Kid Goku from the original Dragon Ball: small boy with a monkey tail, spiky black hair, orange gi, Power Pole on his back
+@ vegeta-super-saiyajin | Vegeta as a Super Saiyan: golden flame-shaped hair, blue Saiyan armor suit
+@ vegeta-majin-vegeta | Majin Vegeta: golden hair, black M symbol on his forehead, veins, evil grin, dark aura with electricity
+@ vegeta-super-saiyajin-blue | Vegeta Super Saiyan Blue: cyan-blue hair, blue aura, Saiyan armor
+@ vegeta-ego-superior | Vegeta Ultra Ego: dark purple hair, magenta eyes, purple destructive aura, Beerus-like energy
+@ gohan-super-saiyajin-2-cell | teenage Gohan Super Saiyan 2 from the Cell Games: golden spiky hair, one bang, purple gi, blue lightning sparks
+@ gohan-mistico | Ultimate (Mystic) Gohan: adult Gohan with black spiky hair, orange and blue gi, white aura
+@ gohan-gohan-fera | Gohan Beast: tall spiky silver-white hair, red eyes, intense purple and white aura
+@ trunks-super-saiyajin-futuro | Future Trunks as a Super Saiyan: golden hair, Capsule Corp jacket, sword on his back
+@ freeza-golden-freeza | Golden Frieza: shining golden body with purple accents, smug expression
+@ cell-forma-perfeita | Perfect Cell: green insectoid body with black spots, crown-like head, wings
+@ freeza | Frieza (final form): white and purple alien body, red eyes, smug
+@ majin-boo | Fat Majin Buu: pink round body, antenna on his head, purple and white clothes, cheerful
+@ bills | Beerus, the God of Destruction: purple sphinx-cat god, Egyptian-style clothing, gold jewelry
+@ mestre-kame | Master Roshi (Kame Sennin): old bald martial artist with sunglasses, white beard and a turtle shell
+@ kuririn | Krillin: short bald monk with six dots on his forehead, orange gi
+@ androide-18 | Android 18: short blond bob hair, blue eyes, denim vest and striped long sleeves
+@ androide-17 | Android 17: black hair, orange bandana, green ranger outfit
+@ naruto-uzumaki | young Naruto Uzumaki as a genin: spiky blond hair, whisker marks, orange jumpsuit, Leaf headband
+@ naruto-uzumaki-shippuden | teenage Naruto from Shippuden: orange and black outfit, Leaf headband
+@ naruto-uzumaki-modo-sabio | Naruto in Sage Mode: orange pigment around the eyes, toad eyes, red cloak with black flames
+@ naruto-uzumaki-modo-kurama | Naruto in Kurama Chakra Mode: whole body glowing golden-orange with black seal markings
+@ naruto-uzumaki-seis-caminhos | Naruto in Six Paths Sage Mode: golden chakra cloak, black Truth-Seeking Orbs floating behind him
+@ naruto-uzumaki-modo-baryon | adult Naruto as Seventh Hokage in Baryon Mode: orange glowing aura, red-orange flame cloak, Kurama-like eyes
+@ sasuke-uchiha | young Sasuke Uchiha as a genin: red Sharingan eyes, blue shirt, Leaf headband
+@ sasuke-uchiha-selo-amaldicoado | Sasuke with the Curse Mark of Heaven: grey skin, long grey hair, hand-shaped wings
+@ sasuke-uchiha-mangekyou-sharingan | teenage Sasuke with Mangekyou Sharingan, Akatsuki-era cloak, black flames of Amaterasu
+@ sasuke-uchiha-mangekyou-eterno | Sasuke with Eternal Mangekyou Sharingan, purple Susanoo around him
+@ sasuke-uchiha-rinnegan | adult Sasuke with Rinnegan in his left eye, long black hair, dark cloak
+@ kakashi-hatake | adult Kakashi Hatake: spiky silver hair, mask over his mouth, Leaf headband over one eye, green flak vest
+@ kakashi-hatake-mangekyou-sharingan | adult Kakashi revealing his Mangekyou Sharingan eye, Kamui swirl
+@ kakashi-hatake-dupla-mangekyou | Kakashi with two Mangekyou Sharingan eyes and a blue Perfect Susanoo
+@ kakashi-hatake-kid | Kakashi Hatake as a CHILD (about 6 years old): small boy, silver hair, mask over mouth, short sword on his back
+@ itachi-uchiha-susanoo | Itachi Uchiha with Mangekyou Sharingan surrounded by his red Susanoo with shield and sword
+@ rock-lee-sexto-portao | Rock Lee opening the Sixth Gate: red skin, green aura, intense veins
+@ pain | Pain (Tendo): orange spiky hair, Rinnegan eyes, many black piercings, Akatsuki cloak
+@ monkey-d-luffy | Monkey D. Luffy: straw hat, red open vest, X-shaped scar on chest
+@ monkey-d-luffy-gear-2 | Luffy in Gear Second: pink skin with steam rising from his body
+@ monkey-d-luffy-gear-3 | Luffy in Gear Third: one gigantic inflated arm
+@ monkey-d-luffy-gear-4-boundman | Luffy in Gear Fourth Boundman: muscular body with black Haki tattoos, red steam, bouncing
+@ monkey-d-luffy-gear-5 | Luffy in Gear 5: white hair, white clothes, cloud-like ring, joyful laughing face, cartoony glowing effects
+@ roronoa-zoro-wano | Zoro in Wano outfit: green kimono, black bandana, three swords, scar over his left eye
+@ sanji-raid-suit | Sanji in his Raid Suit: black suit with a cape and goggles, blue flames on his legs
+@ barba-branca | Whitebeard (Edward Newgate): huge old pirate with crescent white mustache, captain coat, bisento
+@ kaido | Kaido: huge pirate with long black hair and big horns
+@ big-mom | Big Mom (Charlotte Linlin): giant woman with pink curly hair, pirate hat
+@ akainu | Admiral Akainu (Sakazuki): Marine admiral with a red suit, cap and magma fists
+@ ichigo-kurosaki | Ichigo Kurosaki as a Substitute Shinigami: orange hair, black shihakusho, huge Zangetsu sword
+@ ichigo-kurosaki-bankai | Ichigo in Bankai: black long coat, black katana Tensa Zangetsu
+@ ichigo-kurosaki-mascara-hollow | Ichigo wearing his white Hollow mask with red stripes, black Bankai coat
+@ ichigo-kurosaki-vasto-lorde | Ichigo Vasto Lorde form: white body, long orange hair, horns, hole in his chest
+@ ichigo-kurosaki-mugetsu | Ichigo Final Getsuga Tensho: long black hair, black bandages, black energy
+@ ichigo-kurosaki-bankai-verdadeiro | Ichigo True Bankai: two swords, one big and one small, white and black outfit
+@ gojo-satoru | Satoru Gojo: white hair, black blindfold, black high-collar uniform
+@ gojo-satoru-estudante | teenage Gojo as a student: white hair, round dark sunglasses, black school uniform
+@ gojo-satoru-expansao-de-dominio | Gojo using Domain Expansion Infinite Void: eyes uncovered, bright blue eyes, cosmic void background
+@ sukuna | Ryomen Sukuna inside Yuji's body: pink hair, extra eyes with markings under them, black tattoos
+@ sukuna-forma-verdadeira | Sukuna true Heian form: four arms, two faces, white kimono, black tattoos
+@ panda | Panda from Jujutsu Kaisen: a talking panda in a school uniform
+@ izuku-midoriya-full-cowl-8 | Deku in Full Cowl: green hero costume, green lightning crackling over his body
+@ izuku-midoriya-one-for-all-100 | Deku at 100% One For All: massive green lightning, determined scream
+@ izuku-midoriya-vigilante | Vigilante Deku: dark worn-out costume, cape, dirty and exhausted
+@ all-might | All Might in his muscular hero form: two antenna-like blond bangs, big smile, blue and red costume
+@ all-might-forma-magra | skinny All Might (Toshinori Yagi): very thin, sunken eyes, oversized clothes
+@ all-might-auge | All Might in his prime: young, muscular, red white and blue Silver Age costume
+@ eren-yeager | young Eren Yeager as a soldier: brown hair, green eyes, Survey Corps uniform with the Wings of Freedom, ODM gear
+@ eren-yeager-tita-de-ataque | the Attack Titan: giant muscular titan with long brown hair and green eyes
+@ eren-yeager-marley | Eren in Marley: long brown hair tied in a bun, beard stubble, dark coat, cold eyes
+@ eren-yeager-tita-fundador | Eren as the Founding Titan: gigantic skeletal titan, colossal scale
+@ armin-arlert | young Armin Arlert: blond bob hair, Survey Corps uniform
+@ armin-arlert-tita-colossal | Armin as the Colossal Titan: giant skinless titan emitting steam
+@ mikasa-ackerman-tropa-de-exploracao | Mikasa in the Survey Corps: red scarf, short black hair, ODM gear with blades
+@ levi-ackerman-capitao | Captain Levi: undercut black hair, cravat, Survey Corps cape, dual blades
+@ tanjiro-kamado-hinokami-kagura | Tanjiro using Hinokami Kagura: flaming sword strike, checkered haori
+@ tanjiro-kamado-marca-do-cacador | Tanjiro with Demon Slayer Mark on his forehead, flaming aura
+@ nezuko-kamado | Nezuko: bamboo muzzle, pink kimono, long black hair with orange tips
+@ nezuko-kamado-despertar | awakened Nezuko: thorny vine markings, horn on her forehead, fierce
+@ zenitsu-agatsuma-setima-forma | Zenitsu using Flaming Thunder God: golden flaming dragon lightning
+@ inosuke-hashibira | Inosuke Hashibira: boar head mask, shirtless, two jagged swords
+@ edward-elric-alquimista-federal | Edward Elric State Alchemist: red coat, automail arm, blond braid
+@ alphonse-elric | Alphonse Elric: a large suit of armor with a red loincloth and glowing eyes
+@ pai | Father (the Homunculus) from Fullmetal Alchemist: old bearded man
+@ light-yagami-kira | Light Yagami as Kira: evil grin, Death Note in hand, red eyes
+@ l | L Lawliet: messy black hair, panda-eyes, crouching barefoot on a chair, white shirt, holding sweets
+@ ryuk | Ryuk the Shinigami: black feathered, grinning, apple in his hand | criatura
+@ rem | Rem the Shinigami from Death Note: white skeletal female Shinigami | criatura
+@ gon-freecss-adulto | adult Gon: very long spiky black hair, muscular, intense Nen aura
+@ killua-zoldyck-godspeed | Killua in Godspeed: silver hair, blue electricity crackling over his body
+@ hisoka-morow | Hisoka: red hair, star and teardrop face paint, playing card
+@ seiya-de-pegaso | Pegasus Seiya in his bronze cloth (first version): red-brown hair
+@ seiya-de-pegaso-armadura-de-bronze-v2 | Pegasus Seiya in the second version of the bronze Pegasus cloth with wings
+@ seiya-de-pegaso-armadura-de-sagitario | Pegasus Seiya wearing the gold Sagittarius cloth with wings and bow
+@ seiya-de-pegaso-armadura-divina | Pegasus Seiya wearing the Pegasus God Cloth (Kamui): shining white armor with large wings
+@ shiryu-de-dragao-armadura-divina | Dragon Shiryu wearing the Dragon God Cloth: shining green and white armor, long black hair
+@ hyoga-de-cisne-armadura-divina | Cygnus Hyoga wearing the Cygnus God Cloth: shining white-blue armor, blond hair
+@ shun-de-andromeda-armadura-divina | Andromeda Shun wearing the Andromeda God Cloth: shining pink armor, chains
+@ ikki-de-fenix-armadura-divina | Phoenix Ikki wearing the Phoenix God Cloth: shining armor with fiery wings
+@ king | King from One Punch Man: tall man with blond hair and three scars over his left eye
+@ sonic-veloz | Speed-o'-Sound Sonic: ninja with purple scarf and black outfit
+@ kirito | Kirito: black long coat, black hair, two swords
+@ kirito-alicization | Kirito in Alicization: black outfit, Night Sky Sword
+@ heathcliff | Heathcliff: red armor, white hair
+@ natsu-dragneel-dragon-force | Natsu Dragon Force: dragon scales on his face and arms, flames
+@ natsu-dragneel-dragao-de-fogo-e-raio | Natsu Lightning Flame Dragon Mode: fire and lightning combined
+@ happy | Happy: blue cat with white wings | criatura
+@ yugi-muto | Yugi Muto: spiky tri-color hair (black, red, blond bangs), Millennium Puzzle
+@ yugi-muto-yami-yugi | Yami Yugi: sharp eyes, school uniform jacket over shoulders, dueling
+@ yugi-muto-farao-atem | Pharaoh Atem: Egyptian clothes, gold jewelry, cape
+@ joey-wheeler | Joey Wheeler (Katsuya Jonouchi): blond messy hair, green jacket
+@ ash-ketchum | Ash Ketchum (Satoshi): red and white cap, blue jacket
+@ ash-ketchum-campeao-mundial | Ash Ketchum as World Champion in Pokémon Journeys
+@ pikachu | Pikachu: yellow electric mouse Pokémon | criatura
+@ meowth | Meowth: cream-colored cat Pokémon with a gold coin on its forehead | criatura
+@ mewtwo | Mewtwo: psychic purple and white Pokémon | criatura
+@ charizard | Charizard: orange dragon Pokémon with flaming tail | criatura
+@ lucario | Lucario: blue and black jackal-like Pokémon with aura | criatura
+@ usagi-tsukino | Sailor Moon: blonde odango hairstyle with long twin tails, sailor uniform
+@ usagi-tsukino-super-sailor-moon | Super Sailor Moon
+@ usagi-tsukino-eternal-sailor-moon | Eternal Sailor Moon: white wings, puffy sleeves
+@ usagi-tsukino-neo-rainha-serenity | Neo-Queen Serenity: white gown, crescent moon mark
+@ shinji-ikari-pilotando-o-eva-01 | Shinji Ikari in his plugsuit inside Evangelion Unit-01
+@ ed | Radical Edward from Cowboy Bebop: girl with red messy hair, goggles
+@ inuyasha-youkai-completo | Inuyasha full demon: red eyes, purple stripes on cheeks
+@ shippo | Shippo: young fox demon | criatura
+@ denji-demonio-da-motosserra | Chainsaw Man: chainsaw head and arms
+@ pochita | Pochita: small orange chainsaw devil dog | criatura
+@ bond-forger | Bond Forger: big white fluffy dog | criatura
+@ asta-forma-demoniaca | Asta Black Asta with devil union: black horn, black wing
+@ dimple | Dimple: small green spirit | criatura
+@ yusuke-urameshi-mazoku | Yusuke Urameshi Mazoku form: long hair, tattoos
+@ sung-jinwoo-cacador-rank-e | Sung Jinwoo as an E-rank hunter: thin, weak, cheap clothes
+@ sung-jinwoo | Sung Jinwoo S-rank hunter: black long coat, glowing blue eyes
+@ sung-jinwoo-monarca-das-sombras | Sung Jinwoo Shadow Monarch: purple-black aura, shadow army behind
+@ igris | Igris: knight in dark crimson armor with red plume | criatura
+@ beru | Beru: ant shadow soldier | criatura
+@ rimuru-tempest | Rimuru Tempest in human form: long blue hair, golden eyes
+@ rimuru-tempest-lorde-demonio | Rimuru as Demon Lord: black outfit, wings
+@ veldora-tempest | Veldora Tempest in human form: tall man with long blond hair
+@ guts-armadura-berserker | Guts in Berserker Armor: dark wolf-like helmet, glowing eyes, Dragon Slayer sword
+@ puck | Puck: tiny elf | criatura
+@ zodd | Nosferatu Zodd: winged demon | criatura
+@ elizabeth | Elizabeth from Gintama: white duck-like alien | criatura
+@ rem-rezero | Rem from Re:Zero: maid uniform, short blue hair
+@ king-7ds | King (Harlequin) from Seven Deadly Sins: fairy boy with spear
+@ elizabeth-liones | Elizabeth Liones: long silver hair
+@ rei-hokuto | Rei from Fist of the North Star: long blue hair
+@ shin | Shin from Fist of the North Star
+@ sebas-tian | Sebas Tian: elderly butler
+@ cocytus | Cocytus: blue insect warrior with four arms | criatura
+@ calcifer | Calcifer the fire demon from Howl's Moving Castle | criatura
+@ totoro | Totoro: big grey forest spirit | criatura
+@ sem-face | No-Face (Kaonashi) from Spirited Away: black shadowy spirit with white mask | criatura
+@ agumon | Agumon | criatura
+@ gabumon | Gabumon | criatura
+@ patamon | Patamon | criatura
+@ gatomon | Gatomon (Tailmon) | criatura
+@ greymon | Greymon | criatura
+@ garurumon | Garurumon | criatura
+@ wargreymon | WarGreymon | criatura
+@ metalgarurumon | MetalGarurumon | criatura
+@ omnimon | Omnimon (Omegamon) | criatura
+@ koro-sensei | Koro-sensei: yellow octopus-like teacher with a big smile | criatura
+@ turbo-granny | Turbo Granny: yokai | criatura
+@ reg | Reg: robot boy
+@ nanachi | Nanachi: rabbit-like hollow | criatura

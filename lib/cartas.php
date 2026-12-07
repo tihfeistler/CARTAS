@@ -142,6 +142,13 @@ function imagens_baixadas(bool $recarregar = false): array
     return $r;
 }
 
+/** Cartas com imagem gerada por IA (prompts.html): {id: data}. A busca do imagens.html não as troca. */
+function imagens_ia(): array
+{
+    $f = __DIR__ . '/../img/cartas/ia.json';
+    return is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
+}
+
 function formatar_carta(array $r): array
 {
     return [

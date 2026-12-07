@@ -121,6 +121,7 @@ try {
     }
     echo "Pronto! Abra http://localhost/cartas/\n";
     echo "Imagens dos personagens: http://localhost/cartas/imagens.html\n";
+    echo "Imagens por IA (prompts para o Gemini): http://localhost/cartas/prompts.html\n";
 } catch (Throwable $e) {
     http_response_code(500);
     echo 'Erro: ' . $e->getMessage() . "\nConfira se o MySQL do XAMPP está ligado e os dados em config.php.\n";
