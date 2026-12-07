@@ -26,10 +26,14 @@ try {
     }
     // Instalações antigas: acrescenta colunas novas que faltarem.
     $cols = $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN);
-    foreach (['elemento' => 'VARCHAR(10) NULL', 'habilidade' => 'VARCHAR(20) NULL', 'busca' => 'VARCHAR(60) NULL'] as $col => $tipo) {
+    foreach (['elemento' => 'VARCHAR(10) NULL', 'habilidade' => 'TEXT NULL', 'busca' => 'VARCHAR(60) NULL'] as $col => $tipo) {
         if (!in_array($col, $cols, true)) {
             $pdo->exec("ALTER TABLE cartas ADD COLUMN $col $tipo AFTER descricao");
         }
+    }
+    $tipoHab = $pdo->query("SHOW COLUMNS FROM cartas LIKE 'habilidade'")->fetch(PDO::FETCH_ASSOC)['Type'] ?? '';
+    if (stripos($tipoHab, 'text') === false) {
+        $pdo->exec('ALTER TABLE cartas MODIFY habilidade TEXT NULL');
     }
     echo "Tabelas prontas.\n";
 
@@ -54,7 +58,7 @@ try {
             }
         }
         $st->execute([$k['id'], $k['codigo'], $k['grupo'], $k['nome'], $k['titulo'] ?? '', $k['raridade'], !empty($k['mestra']) ? 1 : 0,
-            $k['descricao'] ?? '', $k['elemento'] ?? null, $k['habilidade'] ?? null, $k['busca'] ?? null, json_encode($k['visual'] ?? null, JSON_UNESCAPED_UNICODE), json_encode($k['valores'])]);
+            $k['descricao'] ?? '', $k['elemento'] ?? null, isset($k['habilidade']) ? json_encode($k['habilidade'], JSON_UNESCAPED_UNICODE) : null, $k['busca'] ?? null, json_encode($k['visual'] ?? null, JSON_UNESCAPED_UNICODE), json_encode($k['valores'])]);
     }
     $pdo->exec('DELETE FROM pacotes');
     $st = $pdo->prepare('INSERT INTO pacotes (id, nome, descricao, preco, qtd_cartas, chances, garantia, ordem) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');

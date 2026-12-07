@@ -66,48 +66,36 @@
   }
  ],
  "bonus_elemento": 10,
- "habilidades": [
+ "efeitos": [
+  {
+   "id": "bonus",
+   "nome": "Golpe",
+   "quando": "jogada",
+   "descricao": "Aumenta o atributo escolhido na porcentagem do golpe."
+  },
   {
    "id": "espiar",
    "nome": "Espiar",
-   "custo": 1,
    "quando": "antes",
    "descricao": "Mostra a carta do rival antes de você escolher."
   },
   {
    "id": "trocar",
    "nome": "Trocar",
-   "custo": 1,
    "quando": "antes",
    "descricao": "Manda esta carta para o fim do monte e puxa a próxima."
   },
   {
    "id": "foco",
    "nome": "Foco",
-   "custo": 2,
    "quando": "jogada",
    "descricao": "Ignora a vantagem de elemento e o poder de Mestra do rival."
   },
   {
    "id": "escudo",
    "nome": "Escudo",
-   "custo": 2,
    "quando": "jogada",
    "descricao": "Se perder a rodada, esta carta volta para o seu monte."
-  },
-  {
-   "id": "furia",
-   "nome": "Fúria",
-   "custo": 2,
-   "quando": "jogada",
-   "descricao": "+30% no atributo escolhido."
-  },
-  {
-   "id": "dobro",
-   "nome": "Poder máximo",
-   "custo": 4,
-   "quando": "jogada",
-   "descricao": "Dobra o atributo escolhido."
   }
  ],
  "energia": {
@@ -138,7 +126,12 @@
     "resistencia": 95
    },
    "elemento": "vento",
-   "habilidade": "dobro",
+   "habilidade": {
+    "nome": "Kamehameha",
+    "efeito": "bonus",
+    "valor": 50,
+    "custo": 4
+   },
    "busca": "Son Goku"
   },
   {
@@ -163,7 +156,11 @@
     "resistencia": 90
    },
    "elemento": "raio",
-   "habilidade": "foco",
+   "habilidade": {
+    "nome": "Infinito",
+    "efeito": "escudo",
+    "custo": 2
+   },
    "busca": "Satoru Gojou"
   },
   {
@@ -188,7 +185,12 @@
     "resistencia": 92
    },
    "elemento": "fogo",
-   "habilidade": "foco",
+   "habilidade": {
+    "nome": "Susanoo Perfeito",
+    "efeito": "bonus",
+    "valor": 40,
+    "custo": 4
+   },
    "busca": "Madara Uchiha"
   },
   {
@@ -213,7 +215,12 @@
     "resistencia": 92
    },
    "elemento": "fogo",
-   "habilidade": "furia"
+   "habilidade": {
+    "nome": "Final Flash",
+    "efeito": "bonus",
+    "valor": 40,
+    "custo": 3
+   }
   },
   {
    "id": "sukuna",
@@ -237,7 +244,12 @@
     "resistencia": 88
    },
    "elemento": "fogo",
-   "habilidade": "furia",
+   "habilidade": {
+    "nome": "Santuário Malevolente",
+    "efeito": "bonus",
+    "valor": 35,
+    "custo": 3
+   },
    "busca": "Ryoumen Sukuna"
   },
   {
@@ -262,7 +274,12 @@
     "resistencia": 94
    },
    "elemento": "vento",
-   "habilidade": "dobro"
+   "habilidade": {
+    "nome": "Rasengan",
+    "efeito": "bonus",
+    "valor": 25,
+    "custo": 2
+   }
   },
   {
    "id": "monkey-d-luffy",
@@ -286,7 +303,12 @@
     "resistencia": 96
    },
    "elemento": "terra",
-   "habilidade": "dobro"
+   "habilidade": {
+    "nome": "Gear 5",
+    "efeito": "bonus",
+    "valor": 60,
+    "custo": 5
+   }
   },
   {
    "id": "ichigo-kurosaki",
@@ -310,7 +332,12 @@
     "resistencia": 85
    },
    "elemento": "raio",
-   "habilidade": "foco"
+   "habilidade": {
+    "nome": "Getsuga Tensho",
+    "efeito": "bonus",
+    "valor": 30,
+    "custo": 3
+   }
   },
   {
    "id": "all-might",
@@ -334,7 +361,12 @@
     "resistencia": 80
    },
    "elemento": "terra",
-   "habilidade": "dobro",
+   "habilidade": {
+    "nome": "United States of Smash",
+    "efeito": "bonus",
+    "valor": 100,
+    "custo": 5
+   },
    "busca": "All Might"
   },
   {
@@ -359,7 +391,11 @@
     "resistencia": 75
    },
    "elemento": "vento",
-   "habilidade": "foco"
+   "habilidade": {
+    "nome": "Precisão Ackerman",
+    "efeito": "foco",
+    "custo": 2
+   }
   },
   {
    "id": "sasuke-uchiha",
@@ -383,7 +419,12 @@
     "resistencia": 82
    },
    "elemento": "raio",
-   "habilidade": "foco"
+   "habilidade": {
+    "nome": "Chidori",
+    "efeito": "bonus",
+    "valor": 25,
+    "custo": 2
+   }
   },
   {
    "id": "itachi-uchiha",
@@ -407,7 +448,11 @@
     "resistencia": 65
    },
    "elemento": "fogo",
-   "habilidade": "espiar"
+   "habilidade": {
+    "nome": "Tsukuyomi",
+    "efeito": "foco",
+    "custo": 2
+   }
   },
   {
    "id": "roronoa-zoro",
@@ -431,7 +476,12 @@
     "resistencia": 93
    },
    "elemento": "terra",
-   "habilidade": "furia"
+   "habilidade": {
+    "nome": "Santoryu: Oni Giri",
+    "efeito": "bonus",
+    "valor": 30,
+    "custo": 3
+   }
   },
   {
    "id": "tanjiro-kamado",
@@ -455,7 +505,12 @@
     "resistencia": 85
    },
    "elemento": "agua",
-   "habilidade": "foco"
+   "habilidade": {
+    "nome": "Respiração da Água",
+    "efeito": "bonus",
+    "valor": 20,
+    "custo": 2
+   }
   },
   {
    "id": "edward-elric",
@@ -479,7 +534,11 @@
     "resistencia": 74
    },
    "elemento": "terra",
-   "habilidade": "foco"
+   "habilidade": {
+    "nome": "Transmutação",
+    "efeito": "trocar",
+    "custo": 1
+   }
   },
   {
    "id": "light-yagami",
@@ -503,7 +562,11 @@
     "resistencia": 25
    },
    "elemento": "agua",
-   "habilidade": "espiar"
+   "habilidade": {
+    "nome": "Plano Perfeito",
+    "efeito": "espiar",
+    "custo": 1
+   }
   },
   {
    "id": "l",
@@ -527,7 +590,11 @@
     "resistencia": 30
    },
    "elemento": "agua",
-   "habilidade": "espiar",
+   "habilidade": {
+    "nome": "Dedução",
+    "efeito": "espiar",
+    "custo": 1
+   },
    "busca": "L Lawliet"
   },
   {
@@ -552,7 +619,12 @@
     "resistencia": 70
    },
    "elemento": "raio",
-   "habilidade": "foco"
+   "habilidade": {
+    "nome": "Godspeed",
+    "efeito": "bonus",
+    "valor": 30,
+    "custo": 3
+   }
   },
   {
    "id": "gon-freecss",
@@ -576,7 +648,12 @@
     "resistencia": 80
    },
    "elemento": "terra",
-   "habilidade": "escudo"
+   "habilidade": {
+    "nome": "Jajanken: Pedra",
+    "efeito": "bonus",
+    "valor": 35,
+    "custo": 3
+   }
   },
   {
    "id": "izuku-midoriya",
@@ -600,7 +677,12 @@
     "resistencia": 75
    },
    "elemento": "raio",
-   "habilidade": "dobro",
+   "habilidade": {
+    "nome": "Detroit Smash",
+    "efeito": "bonus",
+    "valor": 45,
+    "custo": 4
+   },
    "busca": "Izuku Midoriya"
   },
   {
@@ -625,7 +707,12 @@
     "resistencia": 80
    },
    "elemento": "vento",
-   "habilidade": "furia"
+   "habilidade": {
+    "nome": "Lâminas Duplas",
+    "efeito": "bonus",
+    "valor": 20,
+    "custo": 2
+   }
   },
   {
    "id": "eren-yeager",
@@ -649,7 +736,12 @@
     "resistencia": 82
    },
    "elemento": "terra",
-   "habilidade": "furia",
+   "habilidade": {
+    "nome": "Titã de Ataque",
+    "efeito": "bonus",
+    "valor": 35,
+    "custo": 3
+   },
    "busca": "Eren Yeager"
   },
   {
@@ -674,7 +766,11 @@
     "resistencia": 70
    },
    "elemento": "raio",
-   "habilidade": "espiar"
+   "habilidade": {
+    "nome": "Sharingan",
+    "efeito": "espiar",
+    "custo": 1
+   }
   },
   {
    "id": "sanji",
@@ -698,7 +794,12 @@
     "resistencia": 85
    },
    "elemento": "fogo",
-   "habilidade": "furia",
+   "habilidade": {
+    "nome": "Diable Jambe",
+    "efeito": "bonus",
+    "valor": 25,
+    "custo": 2
+   },
    "busca": "Sanji"
   },
   {
@@ -723,7 +824,11 @@
     "resistencia": 90
    },
    "elemento": "fogo",
-   "habilidade": "escudo"
+   "habilidade": {
+    "nome": "Regeneração de Oni",
+    "efeito": "escudo",
+    "custo": 2
+   }
   },
   {
    "id": "spike-spiegel",
@@ -747,7 +852,11 @@
     "resistencia": 62
    },
    "elemento": "vento",
-   "habilidade": "trocar"
+   "habilidade": {
+    "nome": "See You Space Cowboy",
+    "efeito": "trocar",
+    "custo": 1
+   }
   },
   {
    "id": "inuyasha",
@@ -771,7 +880,12 @@
     "resistencia": 82
    },
    "elemento": "vento",
-   "habilidade": "furia"
+   "habilidade": {
+    "nome": "Ferida do Vento",
+    "efeito": "bonus",
+    "valor": 30,
+    "custo": 3
+   }
   },
   {
    "id": "kuririn",
@@ -795,7 +909,11 @@
     "resistencia": 65
    },
    "elemento": "agua",
-   "habilidade": "trocar",
+   "habilidade": {
+    "nome": "Kienzan",
+    "efeito": "foco",
+    "custo": 2
+   },
    "busca": "Kuririn"
   },
   {
@@ -820,7 +938,12 @@
     "resistencia": 78
    },
    "elemento": "fogo",
-   "habilidade": "furia"
+   "habilidade": {
+    "nome": "Oito Portões",
+    "efeito": "bonus",
+    "valor": 60,
+    "custo": 4
+   }
   },
   {
    "id": "usopp",
@@ -844,7 +967,11 @@
     "resistencia": 40
    },
    "elemento": "terra",
-   "habilidade": "trocar"
+   "habilidade": {
+    "nome": "Fuga Estratégica",
+    "efeito": "trocar",
+    "custo": 1
+   }
   },
   {
    "id": "zenitsu-agatsuma",
@@ -868,7 +995,12 @@
     "resistencia": 45
    },
    "elemento": "raio",
-   "habilidade": "trocar"
+   "habilidade": {
+    "nome": "Relâmpago: Primeira Forma",
+    "efeito": "bonus",
+    "valor": 30,
+    "custo": 2
+   }
   },
   {
    "id": "inosuke-hashibira",
@@ -892,7 +1024,12 @@
     "resistencia": 75
    },
    "elemento": "terra",
-   "habilidade": "furia"
+   "habilidade": {
+    "nome": "Respiração da Fera",
+    "efeito": "bonus",
+    "valor": 20,
+    "custo": 2
+   }
   },
   {
    "id": "ash-ketchum",
@@ -916,7 +1053,11 @@
     "resistencia": 50
    },
    "elemento": "raio",
-   "habilidade": "trocar",
+   "habilidade": {
+    "nome": "Eu escolho você!",
+    "efeito": "trocar",
+    "custo": 1
+   },
    "busca": "Satoshi"
   },
   {
@@ -941,7 +1082,11 @@
     "resistencia": 50
    },
    "elemento": "agua",
-   "habilidade": "escudo",
+   "habilidade": {
+    "nome": "Cristal de Prata",
+    "efeito": "escudo",
+    "custo": 2
+   },
    "busca": "Usagi Tsukino"
   },
   {
@@ -966,7 +1111,12 @@
     "resistencia": 30
    },
    "elemento": "agua",
-   "habilidade": "trocar"
+   "habilidade": {
+    "nome": "Modo Berserk",
+    "efeito": "bonus",
+    "valor": 50,
+    "custo": 4
+   }
   },
   {
    "id": "saitama",
@@ -990,7 +1140,12 @@
     "resistencia": 99
    },
    "elemento": "vento",
-   "habilidade": "dobro",
+   "habilidade": {
+    "nome": "Soco Sério",
+    "efeito": "bonus",
+    "valor": 100,
+    "custo": 5
+   },
    "busca": "Saitama"
   },
   {
@@ -1015,7 +1170,11 @@
     "resistencia": 25
    },
    "elemento": "agua",
-   "habilidade": "espiar",
+   "habilidade": {
+    "nome": "Radar do Dragão",
+    "efeito": "espiar",
+    "custo": 1
+   },
    "busca": "Bulma"
   },
   {
@@ -1040,7 +1199,12 @@
     "resistencia": 60
    },
    "elemento": "vento",
-   "habilidade": "trocar",
+   "habilidade": {
+    "nome": "Starburst Stream",
+    "efeito": "bonus",
+    "valor": 35,
+    "custo": 3
+   },
    "busca": "Kirito"
   },
   {
@@ -1065,7 +1229,12 @@
     "resistencia": 78
    },
    "elemento": "fogo",
-   "habilidade": "furia"
+   "habilidade": {
+    "nome": "Rugido do Dragão de Fogo",
+    "efeito": "bonus",
+    "valor": 30,
+    "custo": 3
+   }
   },
   {
    "id": "yugi-muto",
@@ -1089,7 +1258,11 @@
     "resistencia": 30
    },
    "elemento": "agua",
-   "habilidade": "trocar",
+   "habilidade": {
+    "nome": "Coração das Cartas",
+    "efeito": "trocar",
+    "custo": 1
+   },
    "busca": "Yuugi Mutou"
   }
  ],

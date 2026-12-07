@@ -7,7 +7,7 @@ Jogo de cartas para navegador: cada jogador vira a carta de cima do seu monte, q
 - Sala com código para jogar com um amigo (sem prêmio)
 - Coleção com 40 cartas em 8 grupos (1A a 5H) e 5 raridades, loja com 3 pacotes
 - Elementos (Fogo → Vento → Terra → Raio → Água → Fogo): quem tem vantagem ganha +10% no atributo
-- Cada carta tem uma habilidade (Espiar, Trocar, Foco, Escudo, Fúria, Poder máximo), usada uma vez por partida gastando energia (+1 por rodada, máximo 5)
+- Cada personagem tem o próprio golpe (Kamehameha, Rasengan, Sharingan, Infinito...), usado uma vez por partida gastando energia (+1 por rodada, máximo 5)
 
 Stack: PHP 8 + MySQL/MariaDB, HTML/CSS/JS puro (sem etapa de build).
 

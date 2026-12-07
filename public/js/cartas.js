@@ -1,6 +1,6 @@
 // Desenho das cartas (arte gerada, sem imagens externas).
 // Elementos e habilidades vêm do servidor (catálogo) e são guardados aqui.
-const DADOS = { elementos: {}, habilidades: {} };
+const DADOS = { elementos: {}, efeitos: {} };
 const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString('pt-BR');
 const RARIDADE_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
 
@@ -32,7 +32,7 @@ function cartaHTML(c, o = {}) {
         ? `<s>${esc(c.valores[a.id])}</s> ${fmt(o.efetivo)}` : esc(c.valores[a.id])}${esc(a.unidade)}</b></${tag}>`;
   }).join('');
   const el = DADOS.elementos[c.elemento];
-  const hab = DADOS.habilidades[c.habilidade];
+  const hab = c.habilidade;
   const cls = ['carta', 'r-' + c.raridade];
   if (o.pequena) cls.push('pequena');
   if (o.grande) cls.push('grande');
@@ -61,7 +61,7 @@ function cartaHTML(c, o = {}) {
 function ampliarCarta(c, atributos, extra = '') {
   fecharAmpliada();
   const el = DADOS.elementos[c.elemento];
-  const hab = DADOS.habilidades[c.habilidade];
+  const hab = c.habilidade;
   const perde = el && Object.values(DADOS.elementos).find((x) => x.vence === el.id);
   const div = document.createElement('div');
   div.id = 'ampliada';
@@ -73,7 +73,7 @@ function ampliarCarta(c, atributos, extra = '') {
       <p>${esc(c.descricao)}</p>
       ${c.mestra ? '<p><b>MESTRA:</b> vence qualquer carta, menos as do grupo A (1A a 5A).</p>' : ''}
       ${el ? `<p><b>${esc(el.icone)} ${esc(el.nome)}</b>: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}${perde ? `; perde para ${esc(perde.nome)}` : ''}.</p>` : ''}
-      ${hab ? `<p><b>⚡${hab.custo} ${esc(hab.nome)}</b>: ${esc(hab.descricao)} Uma vez por partida, na sua vez.</p>` : ''}
+      ${hab ? `<p><b>⚡${hab.custo} ${esc(hab.nome)}</b>: ${esc(hab.descricao)} Custa ${hab.custo} de energia; uma vez por partida, na sua vez.</p>` : ''}
       ${extra}
       <button class="principal" id="amp-fechar">Fechar</button>
     </div>

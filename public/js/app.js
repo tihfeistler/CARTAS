@@ -88,7 +88,7 @@ async function entrar() {
     S.catalogo = c;
     S.atributos = c.atributos;
     c.elementos.forEach((e) => (DADOS.elementos[e.id] = e));
-    c.habilidades.forEach((h) => (DADOS.habilidades[h.id] = h));
+    c.efeitos.forEach((h) => (DADOS.efeitos[h.id] = h));
     DADOS.bonus = c.bonus_elemento;
     DADOS.lista_elementos = c.elementos;
     c.cartas.forEach((k) => (S.cartas[k.id] = k));
@@ -170,8 +170,8 @@ function telaLobby() {
         <li>A carta <b>MESTRA</b> vence qualquer carta, menos as do grupo A (código terminado em A).</li>
         <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
         <li><b>Energia:</b> começa com 1 e todos ganham +1 por rodada (máximo 5).</li>
-        <li><b>Habilidade:</b> cada carta tem uma, que só pode ser usada uma vez por partida e na sua vez, gastando energia.
-          ${Object.values(DADOS.habilidades).map((h) => `<br>⚡${h.custo} <b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
+        <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
+          ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
         <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${80} rodadas.</li>
       </ul>
     </details>
@@ -513,7 +513,6 @@ async function jogar(id, atributo, habilidade = false) {
   }
 }
 
-const HAB_NOME = (id) => (DADOS.habilidades[id] || { nome: id }).nome;
 
 function revelar(g, p) {
   const u = g.ultima;
@@ -531,8 +530,8 @@ function revelar(g, p) {
   if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${DADOS.bonus}% para você`);
   if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${DADOS.bonus}% para ${nomeOp}`);
   if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
-  u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(HAB_NOME(h))}`));
-  u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(HAB_NOME(h))}`));
+  u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
+  u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
   if (u.escudo) ef.push('O Escudo salvou a carta!');
   $('#msg').innerHTML = `${quem} <b>${esc(atr ? atr.nome : u.atributo)}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
   $('#relogio').textContent = '';

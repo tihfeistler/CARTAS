@@ -67,17 +67,20 @@ ok($e['fim']['vencedor'] === 2, 'desistência dá a vitória ao outro');
 $d = [
     'elementos' => ['fogo' => ['vence' => 'vento'], 'vento' => ['vence' => 'terra'], 'terra' => ['vence' => 'fogo']],
     'bonus_elemento' => 10,
-    'habilidades' => [
-        'espiar' => ['id' => 'espiar', 'custo' => 1, 'quando' => 'antes'],
-        'trocar' => ['id' => 'trocar', 'custo' => 1, 'quando' => 'antes'],
-        'furia' => ['id' => 'furia', 'custo' => 2, 'quando' => 'jogada'],
-        'dobro' => ['id' => 'dobro', 'custo' => 4, 'quando' => 'jogada'],
-        'foco' => ['id' => 'foco', 'custo' => 2, 'quando' => 'jogada'],
-        'escudo' => ['id' => 'escudo', 'custo' => 2, 'quando' => 'jogada'],
-    ],
+    'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], 'trocar' => ['quando' => 'antes'],
+        'foco' => ['quando' => 'jogada'], 'escudo' => ['quando' => 'jogada']],
     'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
 ];
-$k = fn($id, $g, $f, $el, $hab, $m = false) => ['id' => $id, 'grupo' => $g, 'mestra' => $m, 'elemento' => $el, 'habilidade' => $hab, 'valores' => ['f' => $f, 'p' => 50]];
+$golpes = [
+    'furia' => ['nome' => 'Fúria', 'efeito' => 'bonus', 'valor' => 30, 'custo' => 2],
+    'dobro' => ['nome' => 'Poder máximo', 'efeito' => 'bonus', 'valor' => 100, 'custo' => 4],
+    'espiar' => ['nome' => 'Sharingan', 'efeito' => 'espiar', 'custo' => 1],
+    'trocar' => ['nome' => 'Troca', 'efeito' => 'trocar', 'custo' => 1],
+    'foco' => ['nome' => 'Foco', 'efeito' => 'foco', 'custo' => 2],
+    'escudo' => ['nome' => 'Infinito', 'efeito' => 'escudo', 'custo' => 2],
+];
+$k = fn($id, $g, $f, $el, $hab, $m = false) => ['id' => $id, 'grupo' => $g, 'mestra' => $m, 'elemento' => $el,
+    'habilidade' => regras_hab_carta($golpes[$hab], $d), 'valores' => ['f' => $f, 'p' => 50]];
 $cat = [
     'fogo95' => $k('fogo95', 'B', 95, 'fogo', 'furia'), 'vento100' => $k('vento100', 'B', 100, 'vento', 'espiar'),
     'terra60' => $k('terra60', 'C', 60, 'terra', 'dobro'), 'vento50' => $k('vento50', 'C', 50, 'vento', 'escudo'),
@@ -144,7 +147,8 @@ $e = regras_jogar($e, 1, 'f', $cat, $atr, 0, $d, true);
 ok($e['ultima']['vencedor'] === 2 && $e['ultima']['escudo'] && in_array('vento50', $e['montes']['1'], true) && $e['montes']['2'] === ['fogo95'],
     'Escudo: perdeu, mas a carta volta para o próprio monte');
 $v = regras_visao($e, 2, $cat, $d);
-ok($v['ultima']['hab_dele'] === ['trocar', 'escudo'], 'o rival vê as habilidades usadas na rodada');
+ok($v['ultima']['hab_dele'] === ['Troca', 'Infinito'], 'o rival vê os golpes usados na rodada, pelo nome');
+ok(regras_hab_carta(['nome' => 'Meteoro de Pégaso', 'efeito' => 'bonus', 'valor' => 10, 'custo' => 3], $d)['descricao'] === '+10% no atributo escolhido.', 'golpe com porcentagem própria');
 
 echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
 exit($falhas ? 1 : 0);

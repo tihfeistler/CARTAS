@@ -85,9 +85,9 @@ for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
         if ($h && $h['pode'] && $h['quando'] === 'antes') {
             $r = chamar($j['a'], 'partida', 'habilidade', ['id' => $id]);
             if ($r['ok']) {
-                $usouAntes[$h['id']] = true;
+                $usouAntes[$h['efeito']] = true;
                 $p = $r['partida'];
-                if ($h['id'] === 'espiar') {
+                if ($h['efeito'] === 'espiar') {
                     $viuEspiada = $viuEspiada || !empty($p['jogo']['espiada']);
                 }
                 continue;
@@ -104,7 +104,7 @@ for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
         $p = $r['partida'];
         if ($usar) {
             $usouJogada++;
-            $habOk = $habOk && in_array($h['id'], $p['jogo']['ultima']['hab_minhas'], true);
+            $habOk = $habOk && in_array($h['nome'], $p['jogo']['ultima']['hab_minhas'], true);
         }
     } else {
         $p = chamar($j['a'], 'partida', 'estado', null, ['id' => $id])['partida'];
@@ -114,7 +114,7 @@ ok((bool)$p['jogo']['fim'], 'partida contra o computador termina (' . ($p['jogo'
 ok(isset($p['jogo']['fim']['premio']['moedas']), 'recebe prêmio no fim');
 ok($usouJogada > 0 && $habOk, "usou habilidades de jogada ($usouJogada vezes) e elas aparecem na rodada");
 ok(!isset($usouAntes['espiar']) || $viuEspiada, 'Espiar mostra a carta do rival' . (isset($usouAntes['espiar']) ? '' : ' (não saiu nesta partida)'));
-ok(count(array_filter($cat['cartas'], fn($c) => $c['elemento'] && $c['habilidade'])) === 40, 'todas as cartas têm elemento e habilidade');
+ok(count(array_filter($cat['cartas'], fn($c) => $c['elemento'] && !empty($c['habilidade']['nome']) && $c['habilidade']['custo'] >= 1)) === 40, 'todas as cartas têm elemento e golpe próprio');
 $u1 = chamar($j['a'], 'conta', 'eu', null)['usuario'];
 chamar($j['a'], 'partida', 'estado', null, ['id' => $id]);
 $u2 = chamar($j['a'], 'conta', 'eu', null)['usuario'];

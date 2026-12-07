@@ -115,7 +115,7 @@ function partida_turno_ia(array &$p): void
     $e = $p['estado'];
     $h = regras_habilidade_disponivel($e, 2, $cat, $d);
     if ($h && $h['quando'] === 'antes' && ia_quer_antes($h, $cat[$e['montes']['2'][0]], atributos(), $nivel, 'percentil')
-        && !($h['id'] === 'trocar' && count($e['montes']['2']) < 2)) {
+        && !($h['efeito'] === 'trocar' && count($e['montes']['2']) < 2)) {
         $e = regras_usar_antes($e, 2, $cat, $d);
     }
     $p['estado'] = $e;

@@ -29,7 +29,9 @@ function catalogo(): array
     return $c;
 }
 
-// Elementos, habilidades e energia (vêm direto de data/cartas.json).
+require_once __DIR__ . '/regras.php';
+
+// Elementos, efeitos das habilidades e energia (vêm direto de data/cartas.json).
 function regras_dados(): array
 {
     static $d = null;
@@ -38,7 +40,7 @@ function regras_dados(): array
         $d = [
             'elementos' => array_column($j['elementos'] ?? [], null, 'id'),
             'bonus_elemento' => (int)($j['bonus_elemento'] ?? 10),
-            'habilidades' => array_column($j['habilidades'] ?? [], null, 'id'),
+            'efeitos' => array_column($j['efeitos'] ?? [], null, 'id'),
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
         ];
     }
@@ -76,7 +78,7 @@ function formatar_carta(array $r): array
         'mestra' => (bool)$r['mestra'],
         'descricao' => $r['descricao'],
         'elemento' => $r['elemento'] ?? null,
-        'habilidade' => $r['habilidade'] ?? null,
+        'habilidade' => !empty($r['habilidade']) ? regras_hab_carta(json_decode($r['habilidade'], true), regras_dados()) : null,
         'busca' => $r['busca'] ?? null,
         'imagem' => imagem_carta($r['id']),
         'visual' => $r['visual'] ? json_decode($r['visual'], true) : null,

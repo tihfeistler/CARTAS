@@ -38,7 +38,7 @@ function ia_quer_antes(array $hab, array $carta, array $atributos, string $nivel
         return random_int(1, 100) <= 20;
     }
     $melhor = max(ia_notas($carta, $atributos, $percentil));
-    if ($hab['id'] === 'trocar') {
+    if ($hab['efeito'] === 'trocar') {
         return $melhor < 0.45;
     }
     return true; // espiar: sempre vale a pena para quem pensa
@@ -53,7 +53,7 @@ function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, s
 {
     $podeHab = $hab && $hab['quando'] === 'jogada';
     if ($dele) {
-        $mods = fn($com) => ['2' => $com ? ia_mods($hab['id']) : [], '1' => []];
+        $mods = fn($com) => ['2' => $com ? regras_mods_hab($hab) : [], '1' => []];
         foreach ([false, true] as $com) {
             if ($com && !$podeHab) {
                 continue;
@@ -73,7 +73,7 @@ function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, s
             }
         }
         // Não dá para vencer: guarda a carta com escudo se tiver.
-        return [array_key_first(ia_notas($minha, $atributos, $percentil)), $podeHab && $hab['id'] === 'escudo'];
+        return [array_key_first(ia_notas($minha, $atributos, $percentil)), $podeHab && $hab['efeito'] === 'escudo'];
     }
     $atrib = ia_escolher($minha, $atributos, $nivel, $percentil);
     if (!$podeHab) {
@@ -83,22 +83,11 @@ function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, s
         return [$atrib, random_int(1, 100) <= 15];
     }
     $nota = $percentil($atrib, (float)$minha['valores'][$atrib]);
-    $usar = match ($hab['id']) {
-        'dobro' => $nota >= 0.4,
-        'furia' => $nota >= 0.35 && $nota <= 0.9,
+    $usar = match ($hab['efeito']) {
+        'bonus' => $hab['valor'] >= 50 ? $nota >= 0.4 : ($nota >= 0.35 && $nota <= 0.9),
         'escudo' => $nota < 0.5,
         'foco' => random_int(1, 100) <= 40,
         default => false,
     };
     return [$atrib, $usar];
-}
-
-function ia_mods(string $hab): array
-{
-    return match ($hab) {
-        'furia' => ['mult' => MULT_HABILIDADE['furia']],
-        'dobro' => ['mult' => MULT_HABILIDADE['dobro']],
-        'foco' => ['foco' => true],
-        default => [],
-    };
 }

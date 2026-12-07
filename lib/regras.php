@@ -6,12 +6,46 @@
 // $d (dados das regras) = [
 //   'elementos' => ['fogo' => ['vence' => 'vento', ...], ...],
 //   'bonus_elemento' => 10,                   // % a mais para quem tem vantagem
-//   'habilidades' => ['furia' => ['custo' => 2, 'quando' => 'jogada', ...], ...],
+//   'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], ...],
+// Cada carta tem o próprio golpe: 'habilidade' => ['nome' => 'Kamehameha', 'efeito' => 'bonus', 'valor' => 50, 'custo' => 4].
 //   'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
 // ]
 declare(strict_types=1);
 
-const MULT_HABILIDADE = ['furia' => 1.3, 'dobro' => 2.0];
+const EFEITOS_ANTES = ['espiar', 'trocar'];
+
+/** Completa o golpe da carta com 'quando' (antes/jogada) e uma descrição do efeito. */
+function regras_hab_carta(?array $h, array $d = []): ?array
+{
+    if (!$h || empty($h['efeito'])) {
+        return null;
+    }
+    $h['custo'] = (int)($h['custo'] ?? 1);
+    $h['valor'] = (int)($h['valor'] ?? 0);
+    $h['quando'] = $d['efeitos'][$h['efeito']]['quando'] ?? (in_array($h['efeito'], EFEITOS_ANTES, true) ? 'antes' : 'jogada');
+    $h['descricao'] = match ($h['efeito']) {
+        'bonus' => "+{$h['valor']}% no atributo escolhido.",
+        'espiar' => 'Mostra a carta do rival antes de você escolher.',
+        'trocar' => 'Manda esta carta para o fim do monte e puxa a próxima.',
+        'foco' => 'Ignora a vantagem de elemento e o poder de Mestra do rival.',
+        'escudo' => 'Se perder a rodada, esta carta volta para o seu monte.',
+        default => '',
+    };
+    return $h;
+}
+
+/** Modificadores de comparação que um golpe "jogada" dá a quem o usa. */
+function regras_mods_hab(?array $h): array
+{
+    if (!$h) {
+        return [];
+    }
+    return match ($h['efeito']) {
+        'bonus' => ['mult' => 1 + $h['valor'] / 100],
+        'foco' => ['foco' => true],
+        default => [],
+    };
+}
 
 function regras_nova(array $deck1, array $deck2, int $maxRodadas, int $agora = 0, int $segJogada = 0, array $d = []): array
 {
@@ -93,7 +127,10 @@ function regras_habilidade_disponivel(array $e, int $jogador, array $cat, array 
     if ($topo === null || $e['fim'] || $e['vez'] !== $jogador) {
         return null;
     }
-    $h = $d['habilidades'][$cat[$topo]['habilidade'] ?? ''] ?? null;
+    $h = $cat[$topo]['habilidade'] ?? null;
+    if (is_array($h) && !isset($h['quando'])) {
+        $h = regras_hab_carta($h, $d);
+    }
     if (!$h || in_array($topo, $e['usadas'][(string)$jogador], true) || $e['energia'][(string)$jogador] < $h['custo']) {
         return null;
     }
@@ -117,10 +154,10 @@ function regras_usar_antes(array $e, int $jogador, array $cat, array $d): array
     $topo = $e['montes'][$j][0];
     $e['energia'][$j] -= $h['custo'];
     $e['usadas'][$j][] = $topo;
-    $e['acoes'][] = [$jogador, $h['id'], $topo];
-    if ($h['id'] === 'espiar') {
+    $e['acoes'][] = [$jogador, $h['nome'], $topo];
+    if ($h['efeito'] === 'espiar') {
         $e['espiada'] = $jogador;
-    } elseif ($h['id'] === 'trocar') {
+    } elseif ($h['efeito'] === 'trocar') {
         if (count($e['montes'][$j]) < 2) {
             throw new ErroJogo('Você só tem esta carta.');
         }
@@ -159,15 +196,10 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         if (!$h || $h['quando'] !== 'jogada') {
             throw new ErroJogo('Esta habilidade não pode ser usada agora.');
         }
-        $hab = $h['id'];
+        $hab = $h;
         $e['energia'][$j] -= $h['custo'];
         $e['usadas'][$j][] = $e['montes'][$j][0];
-        if (isset(MULT_HABILIDADE[$hab])) {
-            $mods[$j]['mult'] = MULT_HABILIDADE[$hab];
-        }
-        if ($hab === 'foco') {
-            $mods[$j]['foco'] = true;
-        }
+        $mods[$j] = regras_mods_hab($h);
     }
 
     $id1 = array_shift($e['montes']['1']);
@@ -183,7 +215,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         $perdedor = (string)(3 - $venc);
         $proprias = $venc === 1 ? [$id1, $id2] : [$id2, $id1];
         $resto = array_slice($mesa, 2);
-        if ($hab === 'escudo' && $j === $perdedor) {
+        if ($hab && $hab['efeito'] === 'escudo' && $j === $perdedor) {
             // Escudo: a carta de quem perdeu volta para o fim do próprio monte.
             $e['montes'][$perdedor][] = $proprias[1];
             $proprias = [$proprias[0]];
@@ -203,7 +235,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         'motivo' => $r['motivo'],
         'valores' => $r['valores'],
         'bonus' => $r['bonus'],
-        'habilidades' => array_merge(array_map(fn($a) => [$a[0], $a[1]], $e['acoes']), $hab ? [[$jogador, $hab]] : []),
+        'habilidades' => array_merge(array_map(fn($a) => [$a[0], $a[1]], $e['acoes']), $hab ? [[$jogador, $hab['nome']]] : []),
         'escudo' => $salva,
         'na_mesa' => count($mesa),
     ];
@@ -270,8 +302,8 @@ function regras_visao(array $e, int $jogador, array $cat, array $d = []): array
     }
     $carta = $topo && !$e['fim'] ? $cat[$topo] : null;
     $hab = null;
-    if ($carta && ($h = $d['habilidades'][$carta['habilidade'] ?? ''] ?? null)) {
-        $hab = $h + [
+    if ($carta && ($h = $carta['habilidade'] ?? null)) {
+        $hab = (isset($h['quando']) ? $h : regras_hab_carta($h, $d)) + [
             'usada' => in_array($topo, $e['usadas'][$j] ?? [], true),
             'pode' => regras_habilidade_disponivel($e, $jogador, $cat, $d) !== null,
         ];

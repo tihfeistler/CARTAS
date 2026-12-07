@@ -16,13 +16,13 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 - Carta **Mestra** (hoje: Saitama, 1H): vence qualquer carta, menos as do grupo A (1A a 5A).
 - **Elementos**: Fogo vence Vento, Vento vence Terra, Terra vence Raio, Raio vence Água, Água vence Fogo. Quem tem vantagem ganha +10% no atributo escolhido (vale para os dois lados, não só para quem escolheu).
 - **Energia**: cada jogador começa com 1 e ganha +1 por rodada (máximo 5).
-- **Habilidades**: uma por carta, usada só na sua vez e uma vez por partida (por carta):
-  - Espiar (1): vê a carta do rival antes de escolher
-  - Trocar (1): manda a carta para o fim do monte e puxa a próxima
-  - Foco (2): anula a vantagem de elemento e o poder de Mestra do rival
-  - Escudo (2): se perder, a carta volta para o seu monte
-  - Fúria (2): +30% no atributo
-  - Poder máximo (4): dobra o atributo
+- **Golpes**: cada personagem tem o seu golpe (nome, efeito e custo próprios), usado só na sua vez e uma vez por partida. Os efeitos possíveis:
+  - Golpe de bônus: +X% no atributo escolhido (ex.: Rasengan +25% por 2, Kamehameha +50% por 4, Soco Sério +100% por 5)
+  - Espiar: vê a carta do rival antes de escolher (ex.: Sharingan, Dedução)
+  - Trocar: manda a carta para o fim do monte e puxa a próxima (ex.: Eu escolho você!)
+  - Foco: anula a vantagem de elemento e o poder de Mestra do rival (ex.: Tsukuyomi, Kienzan)
+  - Escudo: se perder, a carta volta para o seu monte (ex.: Infinito, Cristal de Prata)
+  A lista completa fica em `data/cartas.json`, no campo `habilidade` de cada carta.
 - Fim: quem ficar sem cartas perde. Depois de 80 rodadas, vence quem tiver mais cartas.
 - As cartas "ganhas" na partida voltam para o dono no fim. Ninguém perde cartas da coleção jogando.
 
