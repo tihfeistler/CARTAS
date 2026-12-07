@@ -112,6 +112,13 @@ function admin_imagem(string $id, $url): void
         mkdir(dirname($arq), 0775, true);
     }
     file_put_contents($arq, json_encode($urls, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    if ($url !== '') {
+        try {
+            imagem_baixar($id, $url); // guarda uma cópia na pasta do jogo
+        } catch (Throwable $e) {
+            // sem cópia local: a carta usa o link até alguém baixar pela ferramenta de imagens
+        }
+    }
 }
 
 function admin_jogador(string $nome): int

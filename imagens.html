@@ -26,6 +26,7 @@
     <button id="buscar-todas">Buscar de novo todas</button>
     <button id="trocar-pb">Trocar imagens preto e branco</button>
     <button id="salvar">Salvar</button>
+    <button id="baixar">Baixar para a pasta do jogo</button>
     <input id="filtro" type="search" placeholder="Filtrar (nome, versão, anime)" style="width:220px;margin:0">
     <span id="progresso" class="status"></span>
     <a href="./" style="margin-left:auto;color:var(--destaque2)">Voltar ao jogo</a>
@@ -90,7 +91,7 @@ async function fandom(wiki, termo, palavras = []) {
   if (!r.ok) return [];
   const j = await r.json();
   const pags = Object.values(j.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
-  const ruins = /(logo|icon|symbol|kanji|signature|assinatura|flag|map|mapa|chart|volume|cover|capa|sprite|button|banner|\.gif)/i;
+  const ruins = /(logo|icon|symbol|kanji|signature|assinatura|flag|map|mapa|chart|volume|vol\.|cover|capa|sprite|button|banner|\.gif|manga|mangá|chapter|chap\.|cap[ií]tulo|page|panel|colou?red|scan|databook|card|carddass|figure|figura|merch)/i;
   const lista = [];
   pags.forEach((p, k) => {
     const ii = p.imageinfo?.[0];
@@ -98,9 +99,23 @@ async function fandom(wiki, termo, palavras = []) {
     const pe = ii.height / ii.width;
     const url = ii.url.replace(/\/revision\/latest(\?|$)/, '/revision/latest/scale-to-width-down/500$1');
     const temNome = palavras.some((w) => norm(p.title).includes(w)); // arquivo com o nome do personagem vem antes
-    lista.push({ url, nota: k + (pe < 0.8 ? 8 : 0) + (pe > 3 ? 4 : 0) + (temNome ? 0 : 6) + (/close|eye|olho/i.test(p.title) ? 5 : 0) });
+    const anime = /anime/i.test(p.title) ? -3 : 0;
+    lista.push({ url, temNome, nota: k + anime + (pe < 0.8 ? 8 : 0) + (pe > 3 ? 4 : 0) + (temNome ? 0 : 6) + (/close|eye|olho/i.test(p.title) ? 5 : 0) });
   });
-  return lista.sort((a, b) => a.nota - b.nota).map((x) => x.url);
+  const comNome = lista.filter((x) => x.temNome); // se algum arquivo tem o nome do personagem, só esses
+  return (comNome.length ? comNome : lista).sort((a, b) => a.nota - b.nota).map((x) => x.url);
+}
+
+// Imagem principal da página do personagem na wiki (costuma ser a arte oficial do anime).
+async function paginaWiki(wiki, nome, palavras) {
+  const u = `https://${wiki}.fandom.com/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=4`
+    + `&gsrsearch=${encodeURIComponent(nome)}&prop=pageimages&piprop=original`;
+  const r = await fetch(u);
+  if (!r.ok) return [];
+  const pags = Object.values((await r.json()).query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+  const ruins = /(\.gif|\.svg|chapter|cap[ií]tulo|volume|manga|cover|logo)/i;
+  return pags.filter((p) => p.original && palavras.every((w) => norm(p.title).includes(w)) && !ruins.test(decodeURIComponent(p.original.source)))
+    .slice(0, 1).map((p) => p.original.source.replace(/\/revision\/latest(\?|$)/, '/revision/latest/scale-to-width-down/500$1'));
 }
 
 // 2) Reserva: AniList (rosto do personagem; não sabe de versões).
@@ -160,6 +175,15 @@ async function soColoridas(urls) {
 async function buscarCarta(c) {
   const wiki = c.wiki || animes[c.titulo]?.wiki;
   let opcoes = [];
+  const palavrasNome = norm(c.nome).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !['the', 'and', 'von'].includes(w));
+  if (wiki && !c.versao) { // carta normal: começa pela imagem da página do personagem
+    for (const t of [c.nome, c.busca].filter((v, k, a) => v && a.indexOf(v) === k)) {
+      try { opcoes = await soColoridas(await paginaWiki(wiki, t, palavrasNome)); } catch (e) { opcoes = []; }
+      if (opcoes.length) break;
+    }
+  }
+  const daPagina = opcoes;
+  opcoes = [];
   if (wiki) {
     const termos = [c.busca, c.versao ? `${c.nome} ${c.versao}` : null, c.versao ? null : c.nome].filter((v, k, a) => v && a.indexOf(v) === k);
     for (const t of termos) {
@@ -168,6 +192,7 @@ async function buscarCarta(c) {
       await pausa(250);
       if (opcoes.length) break;
     }
+    opcoes = daPagina.concat(opcoes);
   }
   opcoes = await soColoridas([...new Set(opcoes)].slice(0, 10));
   if (opcoes.length < 2) {
@@ -197,8 +222,41 @@ async function buscar(todas) {
 async function salvar(quieto) {
   try {
     const j = await api('salvar', { urls: escolha });
-    if (!quieto) document.getElementById('progresso').textContent = `Salvo! ${j.salvas} cartas com imagem.`;
+    if (!quieto) {
+      document.getElementById('progresso').textContent = `Salvo! ${j.salvas} cartas com imagem.`;
+      if (j.pendentes.length) await baixarTodas();
+    }
   } catch (e) { document.getElementById('progresso').textContent = e.message; }
+}
+// Copia as imagens para img/cartas/ no computador: o jogo não depende mais do link.
+// O navegador baixa a imagem (como faz para mostrar) e manda para o jogo; se o site não deixar, o servidor tenta.
+const b64 = (blob) => new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = erro; r.readAsDataURL(blob); });
+async function baixarUma(id, url) {
+  try {
+    const r = await fetch(url, { mode: 'cors', referrerPolicy: 'no-referrer' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const blob = await r.blob();
+    await api('subir', { id, url, tipo: blob.type, dados: await b64(blob) });
+    return null;
+  } catch (e) {
+    const j = await api('baixar', { ids: [id] });
+    return j.baixadas[id] ? null : (j.erros[id] || e.message);
+  }
+}
+async function baixarTodas() {
+  const prog = document.getElementById('progresso');
+  const pend = Object.entries((await api('pendentes')).pendentes);
+  const erros = {};
+  let feitas = 0;
+  for (let i = 0; i < pend.length; i += 4) {
+    const lote = pend.slice(i, i + 4);
+    const res = await Promise.all(lote.map(([id, url]) => baixarUma(id, url)));
+    lote.forEach(([id], k) => (res[k] ? (erros[id] = res[k]) : feitas++));
+    prog.textContent = `Baixando imagens para a pasta do jogo... ${i + lote.length} de ${pend.length}`;
+  }
+  const ne = Object.keys(erros).length;
+  prog.textContent = `${feitas} imagens baixadas para img/cartas.` + (ne ? ` ${ne} falharam (ficam pelo link): ${Object.entries(erros).slice(0, 5).map(([k, v]) => k + ': ' + v).join('; ')}` : '');
+  return { feitas, erros };
 }
 document.getElementById('buscar').onclick = () => buscar(false);
 document.getElementById('buscar-todas').onclick = () => buscar(true);
@@ -224,6 +282,7 @@ document.getElementById('trocar-pb').onclick = async () => {
   document.getElementById('progresso').textContent = `Pronto: ${pb.length} imagens preto e branco trocadas e salvas.`;
 };
 document.getElementById('salvar').onclick = () => salvar(false);
+document.getElementById('baixar').onclick = () => baixarTodas();
 document.getElementById('filtro').oninput = () => desenhar();
 api('listar').then((j) => {
   cartas = j.cartas;

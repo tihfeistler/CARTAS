@@ -53,17 +53,93 @@ function imagem_carta(string $id): ?string
 {
     static $urls = null;
     $dir = __DIR__ . '/../img/cartas/';
-    foreach (['png', 'jpg', 'jpeg', 'webp'] as $ext) {
-        if (is_file($dir . $id . '.' . $ext)) {
-            return 'img/cartas/' . $id . '.' . $ext . '?v=' . filemtime($dir . $id . '.' . $ext);
-        }
-    }
     if ($urls === null) {
         $f = __DIR__ . '/../img/imagens.json';
         $urls = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
     }
+    $baixada = imagens_baixadas()[$id] ?? null;
+    // arquivo baixado de um endereço antigo (a imagem foi trocada e ainda não baixou): usa o endereço novo
+    $velha = $baixada !== null && isset($urls[$id]) && $urls[$id] !== $baixada;
+    foreach (['png', 'jpg', 'jpeg', 'webp'] as $ext) {
+        if (!$velha && is_file($dir . $id . '.' . $ext)) {
+            return 'img/cartas/' . $id . '.' . $ext . '?v=' . filemtime($dir . $id . '.' . $ext);
+        }
+    }
     $u = $urls[$id] ?? null;
     return is_string($u) && preg_match('#^https://#', $u) ? $u : null;
+}
+
+/**
+ * Baixa a imagem de um endereço https para img/cartas/<id>.<ext>, para o jogo não depender do link.
+ * Guarda em img/cartas/baixadas.json de onde veio cada arquivo. Devolve o caminho ou lança erro.
+ */
+function imagem_baixar(string $id, string $url): string
+{
+    if (!preg_match('/^[a-z0-9-]+$/', $id) || !preg_match('#^https://[^\s"<>]+$#', $url)) {
+        throw new RuntimeException('endereço inválido');
+    }
+    $ch = curl_init($url);
+    $opt = [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3, CURLOPT_TIMEOUT => 25,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_USERAGENT => 'DueloDeCartas/1.0 (jogo local)'];
+    // XAMPP no Windows: o PHP às vezes não acha os certificados; usa o pacote que vem com o Apache do XAMPP.
+    if (!ini_get('curl.cainfo')) {
+        foreach ([__DIR__ . '/../../../apache/bin/curl-ca-bundle.crt', 'C:/xampp/apache/bin/curl-ca-bundle.crt'] as $ca) {
+            if (is_file($ca)) {
+                $opt[CURLOPT_CAINFO] = $ca;
+                break;
+            }
+        }
+    }
+    curl_setopt_array($ch, $opt);
+    $dados = curl_exec($ch);
+    $tipo = (string)curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
+    $cod = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $erro = curl_error($ch);
+    curl_close($ch);
+    if ($dados === false || $cod !== 200) {
+        throw new RuntimeException($erro ?: "HTTP $cod");
+    }
+    return imagem_guardar($id, $url, $dados, $tipo);
+}
+
+/** Grava os bytes de uma imagem (baixada pelo servidor ou enviada pelo navegador) em img/cartas/. */
+function imagem_guardar(string $id, string $url, string $dados, string $tipo): string
+{
+    if (!preg_match('/^[a-z0-9-]+$/', $id)) {
+        throw new RuntimeException('id inválido');
+    }
+    if (strlen($dados) > 8 * 1024 * 1024) {
+        throw new RuntimeException('imagem grande demais');
+    }
+    $ext = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'][strtolower(trim(explode(';', $tipo)[0]))] ?? null;
+    if (!$ext || @getimagesizefromstring($dados) === false) {
+        throw new RuntimeException('não é uma imagem (' . $tipo . ')');
+    }
+    $dir = __DIR__ . '/../img/cartas/';
+    if (!is_dir($dir)) {
+        mkdir($dir, 0775, true);
+    }
+    foreach (['png', 'jpg', 'jpeg', 'webp'] as $e) {
+        if (is_file($dir . $id . '.' . $e)) {
+            unlink($dir . $id . '.' . $e);
+        }
+    }
+    file_put_contents($dir . $id . '.' . $ext, $dados);
+    $reg = is_file($dir . 'baixadas.json') ? (json_decode((string)file_get_contents($dir . 'baixadas.json'), true) ?: []) : [];
+    $reg[$id] = $url;
+    file_put_contents($dir . 'baixadas.json', json_encode($reg, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    return 'img/cartas/' . $id . '.' . $ext;
+}
+
+/** Lista {id: endereço} das imagens já baixadas para a pasta do jogo. */
+function imagens_baixadas(bool $recarregar = false): array
+{
+    static $r = null;
+    if ($r === null || $recarregar) {
+        $f = __DIR__ . '/../img/cartas/baixadas.json';
+        $r = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
+    }
+    return $r;
 }
 
 function formatar_carta(array $r): array

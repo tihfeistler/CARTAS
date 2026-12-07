@@ -16,7 +16,7 @@ api(function (string $acao, array $in, string $metodo) {
             foreach (catalogo() as $c) {
                 $r[] = ['id' => $c['id'], 'nome' => $c['nome'], 'versao' => $c['versao'], 'titulo' => $c['titulo'],
                     'busca' => $c['busca'] ?: $c['nome'], 'wiki' => $c['wiki'],
-                    'url' => $urls[$c['id']] ?? null, 'imagem' => $c['imagem']];
+                    'url' => $urls[$c['id']] ?? null, 'imagem' => $c['imagem'], 'baixada' => isset(imagens_baixadas()[$c['id']])];
             }
             $animes = json_decode((string)file_get_contents(__DIR__ . '/../data/cartas.json'), true)['animes'] ?? [];
             return ['cartas' => $r, 'animes' => $animes];
@@ -36,7 +36,49 @@ api(function (string $acao, array $in, string $metodo) {
                 mkdir(dirname($arq), 0775, true);
             }
             file_put_contents($arq, json_encode($urls, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-            return ['salvas' => count($urls)];
+            // Imagens baixadas de um endereço que mudou ficam desatualizadas: precisam ser baixadas de novo.
+            $baixadas = imagens_baixadas();
+            $pendentes = array_keys(array_filter($urls, fn($u, $id) => ($baixadas[$id] ?? null) !== $u, ARRAY_FILTER_USE_BOTH));
+            return ['salvas' => count($urls), 'pendentes' => $pendentes];
+
+        case 'pendentes': // imagens escolhidas que ainda não estão na pasta do jogo
+            $feitas = imagens_baixadas();
+            return ['pendentes' => array_filter($urls, fn($u, $id) => ($feitas[$id] ?? null) !== $u, ARRAY_FILTER_USE_BOTH)];
+
+        case 'subir': // o navegador já baixou a imagem e manda os bytes (base64)
+            $id = (string)($in['id'] ?? '');
+            if (empty($urls[$id]) || $urls[$id] !== ($in['url'] ?? null)) {
+                falhar('Esta não é a imagem escolhida para a carta.');
+            }
+            $bytes = base64_decode((string)($in['dados'] ?? ''), true);
+            if ($bytes === false) {
+                falhar('Dados inválidos.');
+            }
+            try {
+                return ['arquivo' => imagem_guardar($id, $urls[$id], $bytes, (string)($in['tipo'] ?? ''))];
+            } catch (RuntimeException $e) {
+                falhar($e->getMessage());
+            }
+
+        case 'baixar': // baixa para img/cartas/ as imagens pedidas (ou as que ainda não foram baixadas)
+            $baixadas = imagens_baixadas();
+            $ids = isset($in['ids']) ? array_map('strval', (array)$in['ids'])
+                : array_keys(array_filter($urls, fn($u, $id) => ($baixadas[$id] ?? null) !== $u, ARRAY_FILTER_USE_BOTH));
+            $ok = [];
+            $erros = [];
+            foreach (array_slice($ids, 0, 15) as $id) { // aos poucos, para não estourar o tempo do PHP
+                if (empty($urls[$id])) {
+                    continue;
+                }
+                try {
+                    $ok[$id] = imagem_baixar($id, $urls[$id]);
+                } catch (Throwable $e) {
+                    $erros[$id] = $e->getMessage();
+                }
+            }
+            $feitas = imagens_baixadas(true);
+            $faltam = count(array_filter($urls, fn($u, $id) => ($feitas[$id] ?? null) !== $u, ARRAY_FILTER_USE_BOTH));
+            return ['baixadas' => $ok, 'erros' => $erros, 'faltam' => $faltam];
     }
     falhar('Ação desconhecida.', 404);
 });
