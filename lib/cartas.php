@@ -154,6 +154,18 @@ function imagens_ia(): array
     return is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
 }
 
+/** Imagem de fundo da arena, se existir em img/arenas/<id>.(webp|jpg|png). Sem imagem, a tela usa o fundo desenhado. */
+function imagem_arena(string $id): ?string
+{
+    foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
+        $f = __DIR__ . '/../img/arenas/' . $id . '.' . $ext;
+        if (preg_match('/^[a-z0-9-]+$/', $id) && is_file($f)) {
+            return 'img/arenas/' . $id . '.' . $ext . '?v=' . filemtime($f);
+        }
+    }
+    return null;
+}
+
 function formatar_carta(array $r): array
 {
     return [

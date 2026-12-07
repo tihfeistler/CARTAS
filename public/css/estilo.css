@@ -181,10 +181,6 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
 .energia { display: inline-flex; gap: 3px; margin-left: 6px; }
 .energia i { width: 12px; height: 18px; border-radius: 3px; background: #ffffff1a; transform: skewX(-12deg); }
 .energia i.cheia { background: linear-gradient(180deg, #fde047, #f59e0b); box-shadow: 0 0 6px #fbbf2499; }
-#painel-hab { margin-top: 14px; }
-#painel-hab button { width: 100%; }
-#painel-hab button.armada { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: transparent; font-weight: 700; }
-#painel-hab .dica { color: var(--apagado); font-size: 12px; margin-top: 4px; }
 .efeitos { color: var(--destaque2); font-size: 13px; margin-top: 6px; }
 .ciclo { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
@@ -211,14 +207,11 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
 /* Partida */
 .placar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: var(--painel);
   border: 1px solid var(--borda); border-radius: 14px; padding: 12px 20px; }
-.lado { display: flex; align-items: center; gap: 12px; font-weight: 600; }
-.lado b { font-size: 30px; background: var(--painel2); padding: 2px 14px; border-radius: 10px; min-width: 56px; text-align: center; }
-.lado.ele { flex-direction: row-reverse; justify-content: flex-start; }
 .meio { text-align: center; color: var(--apagado); }
 #relogio { color: var(--destaque2); font-weight: 700; font-size: 18px; }
 #relogio.urgente { color: var(--ruim); }
-.mesa-jogo { display: grid; grid-template-columns: 1fr 260px 1fr; gap: 20px; align-items: center; margin-top: 24px; min-height: 470px; }
-#minha-carta { justify-self: end; } #carta-dele { justify-self: start; }
+.mesa-jogo { position: relative; padding: 20px; border-radius: 18px; display: grid; grid-template-columns: 1fr 260px 1fr; gap: 20px; align-items: center; margin-top: 24px; min-height: 470px; }
+.col-eu { justify-self: end; display: flex; flex-direction: column; align-items: center; } #carta-dele { justify-self: start; }
 #minha-carta .carta, #carta-dele .carta { width: 280px; }
 #minha-carta .c-arte, #carta-dele .c-arte { height: 290px; }
 #centro { text-align: center; }
@@ -311,3 +304,52 @@ label.check input { width: auto; }
 .diaria .barra { max-width: none; }
 .diaria.bau { border-color: var(--destaque2); background: linear-gradient(160deg, #3a2410, var(--painel)); }
 .diaria.feita { opacity: .55; }
+
+/* ----- Placar da partida ----- */
+.lado { display: flex; align-items: center; gap: 14px; }
+.lado.ele { flex-direction: row-reverse; text-align: right; }
+.lado.ele .l-energia { justify-content: flex-end; }
+.l-num { display: flex; flex-direction: column; align-items: center; background: var(--painel2); border-radius: 12px; padding: 4px 14px; min-width: 70px; }
+.l-num b { font-size: 34px; line-height: 1.1; }
+.l-num small { color: var(--apagado); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.lado.eu .l-num { border: 2px solid var(--ok); }
+.lado.ele .l-num { border: 2px solid var(--ruim); }
+.l-nome { font-weight: 700; font-size: 16px; }
+.l-venc { color: var(--apagado); font-size: 13px; }
+.l-venc b { color: var(--texto); }
+.l-energia { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #fde047; }
+.l-energia .energia { margin-left: 0; }
+.energia i { width: 16px; height: 20px; }
+.cabo { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; background: #140b24; }
+.cabo span { display: block; height: 100%; transition: width .6s; }
+#cabo-eu { background: linear-gradient(90deg, #059669, var(--ok)); }
+#cabo-mesa { background: var(--destaque2); }
+#cabo-ele { background: linear-gradient(90deg, var(--ruim), #b91c1c); }
+.regra-vitoria { text-align: center; color: var(--apagado); font-size: 13px; margin: 4px 0 0; }
+.sua-vez { font-size: 22px; color: var(--ok); }
+
+/* ----- Golpe ----- */
+#golpe { width: 280px; }
+#painel-hab { margin-top: 12px; padding: 10px; border-radius: 12px; background: #0006; border: 1px solid var(--borda); text-align: center; }
+#painel-hab.pode { border-color: var(--destaque2); box-shadow: 0 0 18px #ffb54755; }
+.ph-titulo { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--apagado); margin-bottom: 6px; }
+#painel-hab button { width: 100%; font-weight: 700; padding: 10px; }
+#painel-hab button.pronto { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1a0d00; border-color: transparent; animation: pulsar 1.4s infinite; }
+#painel-hab button.armada { background: linear-gradient(135deg, #22c55e, #059669); color: #03140d; animation: none; }
+#painel-hab .dica { color: var(--apagado); font-size: 12px; margin-top: 6px; }
+#painel-hab .dica b { color: #d7cff0; font-weight: 600; }
+@keyframes pulsar { 0%, 100% { box-shadow: 0 0 0 0 #f59e0b88; } 50% { box-shadow: 0 0 0 8px #f59e0b00; } }
+
+/* ----- Fundo da arena ----- */
+.mesa-jogo { background-size: cover; background-position: center; transition: background .6s; overflow: hidden; }
+.mesa-jogo > * { position: relative; z-index: 1; }
+.mesa-jogo::before { content: attr(data-icone); position: absolute; right: 4%; bottom: -40px; font-size: 260px; opacity: .13; z-index: 0; pointer-events: none; filter: blur(1px); }
+.mesa-jogo.com-imagem::before { display: none; }
+.mesa-jogo[data-arena="vulcao"] { background-color: #2a0a05; background-image: radial-gradient(ellipse at 50% 120%, #ff5a1f 0%, #b3200d 25%, transparent 60%), linear-gradient(180deg, #1a0503, #3d0d06); }
+.mesa-jogo[data-arena="coliseu"] { background-color: #2b1d10; background-image: radial-gradient(ellipse at 50% 110%, #e8c38a55 0%, transparent 55%), repeating-linear-gradient(90deg, #00000033 0 60px, transparent 60px 120px), linear-gradient(180deg, #4a3520, #1e140b); }
+.mesa-jogo[data-arena="desfiladeiro"] { background-color: #0c2230; background-image: repeating-linear-gradient(160deg, #ffffff0a 0 3px, transparent 3px 40px), radial-gradient(ellipse at 20% 0%, #7dd3fc44, transparent 50%), linear-gradient(180deg, #164e63, #0b1d26); }
+.mesa-jogo[data-arena="cidade"] { background-color: #0b0b1e; background-image: radial-gradient(2px 2px at 20% 20%, #fff8, transparent), radial-gradient(2px 2px at 70% 15%, #fff6, transparent), radial-gradient(2px 2px at 40% 30%, #fff5, transparent), linear-gradient(0deg, #1e1b4b 0 22%, transparent 22%), linear-gradient(180deg, #0b0b1e, #312e81); }
+.mesa-jogo[data-arena="templo"] { background-color: #1d0f2e; background-image: radial-gradient(circle at 50% 30%, #fbbf2444 0%, transparent 45%), radial-gradient(ellipse at 50% 120%, #f472b655, transparent 60%), linear-gradient(180deg, #2e1065, #1d0f2e); }
+.mesa-jogo[data-arena="lua"] { background-color: #1a0508; background-image: radial-gradient(circle at 80% 20%, #ef4444 0 70px, #ef444455 72px, transparent 160px), linear-gradient(180deg, #2b0a0f, #0d0204); }
+.mesa-jogo[data-arena="biblioteca"] { background-color: #1f140a; background-image: repeating-linear-gradient(0deg, #00000055 0 4px, transparent 4px 70px), repeating-linear-gradient(90deg, #8b5a2b22 0 18px, #5c3a1a22 18px 30px, transparent 30px 44px), radial-gradient(circle at 50% 40%, #fcd34d33, transparent 55%), linear-gradient(180deg, #3b2412, #160d06); }
+.mesa-jogo[data-arena="fortaleza"] { background-color: #0b1a2b; background-image: radial-gradient(ellipse at 50% 120%, #e0f2fe55, transparent 60%), linear-gradient(135deg, transparent 0 60%, #bae6fd22 60% 62%, transparent 62%), linear-gradient(180deg, #1e3a5f, #0b1a2b); }

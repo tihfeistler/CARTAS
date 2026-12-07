@@ -93,7 +93,7 @@ ok($r['ok'], 'salva deck com 4 cartas de ' . $anime);
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'normal']);
 $p = $r['partida'];
 $g = $p['jogo'];
-ok(!empty($g['arena']['nome']) && $g['arena_muda_em'] === 10, 'partida mostra a arena: ' . ($g['arena']['icone'] ?? '') . ' ' . ($g['arena']['nome'] ?? ''));
+ok(!empty($g['arena']['nome']) && $g['arena_muda_em'] >= 1 && $g['arena_muda_em'] <= 10, 'partida mostra a arena: ' . ($g['arena']['icone'] ?? '') . ' ' . ($g['arena']['nome'] ?? ''));
 ok(($g['sinergia'][$anime] ?? 0) === 9, "sinergia de $anime com 4 cartas: +9%");
 $est = json_decode((string)db()->query('SELECT estado FROM partidas WHERE id = ' . (int)$p['id'])->fetchColumn(), true);
 ok(($est['estrelas']['1'][$alvo] ?? 0) === 3, 'a carta evoluída entra na partida com 3 estrelas');

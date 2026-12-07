@@ -229,6 +229,9 @@ function partida_visao(array $p, int $uid): array
         return $base;
     }
     $v = regras_visao($p['estado'], $lado, catalogo(), regras_dados());
+    if (!empty($v['arena'])) {
+        $v['arena']['imagem'] = imagem_arena($v['arena']['id']);
+    }
     if ($v['fim'] && isset($p['estado']['premios'][(string)$lado])) {
         $v['fim']['premio'] = $p['estado']['premios'][(string)$lado];
     }

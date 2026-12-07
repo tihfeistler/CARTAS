@@ -481,12 +481,22 @@ async function telaPartida(id) {
   tela.innerHTML = `
   <section class="partida">
     <div class="placar">
-      <div class="lado eu"><span>Você</span><b id="n-minhas">-</b><span class="energia" id="e-minha" title="Energia"></span></div>
+      <div class="lado eu">
+        <div class="l-num"><b id="n-minhas">-</b><small>cartas</small></div>
+        <div class="l-info"><div class="l-nome">Você</div><div class="l-venc">🏆 <b id="v-minhas">0</b> rodadas vencidas</div>
+          <div class="l-energia" title="Energia: paga os golpes. Ganha +1 por rodada."><span>⚡ Energia <b id="et-minha"></b></span><span class="energia" id="e-minha"></span></div></div>
+      </div>
       <div class="meio"><div id="rodada"></div><div id="arena"></div><div id="mesa"></div><div id="relogio"></div></div>
-      <div class="lado ele"><span id="nome-op">Oponente</span><b id="n-dele">-</b><span class="energia" id="e-dele" title="Energia do rival"></span></div>
+      <div class="lado ele">
+        <div class="l-num"><b id="n-dele">-</b><small>cartas</small></div>
+        <div class="l-info"><div class="l-nome" id="nome-op">Oponente</div><div class="l-venc">🏆 <b id="v-dele">0</b> rodadas vencidas</div>
+          <div class="l-energia"><span>⚡ Energia <b id="et-dele"></b></span><span class="energia" id="e-dele"></span></div></div>
+      </div>
     </div>
-    <div class="mesa-jogo">
-      <div id="minha-carta"></div>
+    <div class="cabo" title="Suas cartas x cartas do rival"><span id="cabo-eu"></span><span id="cabo-mesa"></span><span id="cabo-ele"></span></div>
+    <p class="regra-vitoria" id="regra-vitoria"></p>
+    <div class="mesa-jogo" id="mesa-jogo">
+      <div class="col-eu"><div id="minha-carta"></div><div id="golpe"></div></div>
       <div id="centro"><div id="msg"></div></div>
       <div id="carta-dele"></div>
     </div>
@@ -556,6 +566,14 @@ function mostrarPartida(p) {
   }
   $('#n-minhas').textContent = g.minhas;
   $('#n-dele').textContent = g.dele;
+  $('#v-minhas').textContent = g.vencidas || 0;
+  $('#v-dele').textContent = g.vencidas_dele || 0;
+  const tot = g.total_cartas || (g.minhas + g.dele + g.mesa) || 1;
+  $('#cabo-eu').style.width = (100 * g.minhas / tot) + '%';
+  $('#cabo-mesa').style.width = (100 * g.mesa / tot) + '%';
+  $('#cabo-ele').style.width = (100 * g.dele / tot) + '%';
+  $('#regra-vitoria').innerHTML = `<b>Como ganhar:</b> vença rodadas para tomar as cartas do rival. Quem ficar com as ${tot} cartas vence. Se chegar à rodada ${g.max_rodadas}, ganha quem tiver mais cartas.`;
+  mostrarArena(g.fim ? null : g.arena);
   $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
   $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
   $('#arena').innerHTML = g.arena && !g.fim ? `<span class="arena-box" title="Quem escolher ${esc(nomeAtributo(g.arena.atributo))} ganha +${g.bonus_arena}%">${esc(g.arena.icone)} ${esc(g.arena.nome)}: <b>${esc(nomeAtributo(g.arena.atributo))} +${g.bonus_arena}%</b>
@@ -572,9 +590,12 @@ function mostrarPartida(p) {
   $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML();
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
   $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
+  $('#et-minha').textContent = `${g.energia}/${g.energia_max}`;
+  $('#et-dele').textContent = `${g.energia_dele}/${g.energia_max}`;
+  $('#golpe').innerHTML = painelHab(h, g, sp);
   relogio(p, g);
   if (g.minha_vez) {
-    $('#msg').innerHTML = `<b>Sua vez!</b><br>Escolha um atributo da sua carta.${g.arena ? `<br><small class="sub">${esc(g.arena.icone)} ${esc(nomeAtributo(g.arena.atributo))} vale +${g.bonus_arena}% nesta arena.</small>` : ''}${chipsHTML}${painelHab(h, g, sp)}`;
+    $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${g.arena ? `<br><small class="sub">${esc(g.arena.icone)} ${esc(nomeAtributo(g.arena.atributo))} vale +${g.bonus_arena}% nesta arena.</small>` : ''}${chipsHTML}`;
     $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
@@ -589,12 +610,41 @@ function pips(n, max) {
   return Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'cheia' : ''}"></i>`).join('');
 }
 
+// Painel do golpe, embaixo da sua carta: sempre visível, com o motivo quando não dá para usar.
 function painelHab(h, g, sp) {
   if (!h) return '';
-  if (h.usada) return `<div id="painel-hab"><div class="dica">${esc(h.nome)} já foi usada nesta partida.</div></div>`;
-  if (!h.pode) return `<div id="painel-hab"><button disabled>⚡${h.custo} ${esc(h.nome)}</button><div class="dica">Energia insuficiente (${g.energia}/${h.custo}).</div></div>`;
-  const txt = h.quando === 'antes' ? `Usar ${esc(h.nome)} (⚡${h.custo})` : sp.armada ? `${esc(h.nome)} ATIVADA: escolha o atributo` : `Ativar ${esc(h.nome)} (⚡${h.custo})`;
-  return `<div id="painel-hab"><button id="usar-hab" class="${sp.armada ? 'armada' : ''}">${txt}</button><div class="dica">${esc(h.descricao)}</div></div>`;
+  const custo = `<span class="custo">${'⚡'.repeat(h.custo)}</span>`;
+  let estado = '';
+  let botao = '';
+  if (h.usada) {
+    estado = 'Já usado nesta partida (cada carta usa o golpe 1 vez).';
+    botao = `<button disabled>${esc(h.nome)}</button>`;
+  } else if (!g.minha_vez) {
+    estado = 'Só dá para usar na sua vez.';
+    botao = `<button disabled>${esc(h.nome)} ${custo}</button>`;
+  } else if (g.energia < h.custo) {
+    const f = h.custo - g.energia;
+    estado = `Falta${f > 1 ? 'm' : ''} ${f} de energia (você tem ${g.energia}, custa ${h.custo}). Você ganha +1 por rodada.`;
+    botao = `<button disabled>${esc(h.nome)} ${custo}</button>`;
+  } else {
+    const txt = h.quando === 'antes' ? `USAR ${esc(h.nome)}` : sp.armada ? `${esc(h.nome)} ATIVADO ✓` : `ATIVAR ${esc(h.nome)}`;
+    estado = h.quando === 'antes' ? 'Clique para usar agora, antes de escolher o atributo.'
+      : sp.armada ? 'Agora clique num atributo da carta. Clique de novo aqui para cancelar.' : 'Clique para ativar e depois escolha o atributo.';
+    botao = `<button id="usar-hab" class="pronto ${sp.armada ? 'armada' : ''}">${txt} ${custo}</button>`;
+  }
+  return `<div id="painel-hab" class="${h.pode && g.minha_vez && !h.usada ? 'pode' : ''}">
+    <div class="ph-titulo">Golpe da carta</div>${botao}
+    <div class="dica"><b>${esc(h.descricao)}</b><br>${estado}</div></div>`;
+}
+
+// Fundo da mesa conforme a arena (imagem em img/arenas/ se existir; senão, o desenho da arena).
+function mostrarArena(a) {
+  const m = $('#mesa-jogo');
+  if (!m) return;
+  m.dataset.arena = a ? a.id : '';
+  m.dataset.icone = a ? a.icone : '';
+  m.style.backgroundImage = a && a.imagem ? `linear-gradient(#12091f66, #12091fb3), url("${a.imagem}")` : '';
+  m.classList.toggle('com-imagem', !!(a && a.imagem));
 }
 
 async function usarAntes(id) {
@@ -640,6 +690,7 @@ function revelar(g, p) {
   const atr = S.atributos.find((a) => a.id === u.atributo);
   const inv = { vitoria: 'derrota', derrota: 'vitoria', empate: 'empate' };
   const nomeOp = esc(p.oponente ? p.oponente.nome : 'Oponente');
+  $('#golpe').innerHTML = '';
   $('#minha-carta').innerHTML = cartaHTML(u.minha, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_meu, resultado: u.resultado });
   $('#carta-dele').innerHTML = `<div class="virar">${cartaHTML(u.dele, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_dele, resultado: inv[u.resultado] })}</div>`;
   const quem = u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
@@ -676,6 +727,7 @@ function fimDePartida(p, g) {
   const pr = g.fim.premio;
   $('#minha-carta').innerHTML = versoHTML();
   $('#carta-dele').innerHTML = versoHTML();
+  $('#golpe').innerHTML = '';
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
     ${pr ? `<p>+${pr.moedas} moedas${pr.pontos ? ` · ${pr.pontos > 0 ? '+' : ''}${pr.pontos} pontos` : ''}</p>` : ''}
