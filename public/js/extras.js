@@ -108,7 +108,7 @@ const ADM = { aba: 'cartas' };
 async function telaAdmin(aba) {
   if (!S.usuario.admin) { tela.innerHTML = '<section><p class="vazio">Só o administrador pode ver esta tela.</p></section>'; return; }
   ADM.aba = aba || ADM.aba;
-  const abas = { cartas: 'Cartas', enviar: 'Enviar cartas', eventos: 'Eventos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores' };
+  const abas = { cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', eventos: 'Eventos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores' };
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}</div></div>
     <div id="adm"></div></section>
@@ -120,7 +120,7 @@ async function telaAdmin(aba) {
     $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) ativo(s)`;
   }).catch((e) => aviso(e.message));
   try {
-    await ({ cartas: admCartas, enviar: admEnviar, eventos: admEventos, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores }[ADM.aba] || admCartas)();
+    await ({ cartas: admCartas, enviar: admEnviar, visual: admVisual, eventos: admEventos, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores }[ADM.aba] || admCartas)();
   } catch (e) { aviso(e.message); }
 }
 const form2obj = (f) => Object.fromEntries(new FormData(f));
@@ -421,4 +421,141 @@ async function admJogadores() {
   const j = await api('admin', 'jogadores', { _get: {} });
   $('#adm').innerHTML = `<table class="ranking adm-tab"><tr><th>Jogador</th><th>E-mail</th><th>Moedas</th><th>Cartas</th><th>Pontos</th><th>V/D</th><th>Desde</th></tr>
     ${j.jogadores.map((u) => `<tr><td><b>${esc(u.nome)}</b>${u.admin ? ' <small class="tag">admin</small>' : ''}</td><td>${esc(u.email)}</td><td>${u.moedas}</td><td>${u.cartas}</td><td>${u.pontos}</td><td>${u.vitorias}/${u.derrotas}</td><td>${dataBR(u.criado_em)}</td></tr>`).join('')}</table>`;
+}
+
+// ---------- Arenas e versos (itens visuais) ----------
+const TIPO_VIS = { arena: 'Arena', verso: 'Verso' };
+function previaVisual(it) {
+  return it.tipo === 'arena'
+    ? `<div class="vis-arena partida-mini${semDesenho(it) ? ' sem-desenho' : ''}" data-arena="${esc(it.id || '')}" style="${it.imagem ? `background-image:url('${esc(it.imagem)}')` : semDesenho(it) ? `background:${fundoReserva(it, 'arena')}` : ''}"><span>${esc(it.icone || '')}</span></div>`
+    : versoHTML('', it);
+}
+
+async function admVisual() {
+  const j = await api('admin', 'visuais', { _get: {} });
+  const jog = await api('admin', 'jogadores', { _get: {} });
+  const el = $('#adm');
+  const linha = (it) => `<tr class="${it.ativo ? '' : 'off'}"><td class="adm-vis-previa">${previaVisual(it)}</td>
+    <td><b>${esc(it.icone)} ${esc(it.nome)}</b>${it.criado_admin ? ' <small class="tag">criado aqui</small>' : ''}<br><small>${esc(it.id)}</small></td>
+    <td>${esc(it.anime || '-')}</td><td>${it.preco ? it.preco + ' 🪙' : 'Grátis'}</td>
+    <td>${it.imagem ? 'Imagem' : it.desenho ? 'Desenho pronto' : 'Cores + ícone'}</td><td>${it.preco ? it.donos : 'todos'}</td>
+    <td><button data-ed="${it.tipo}:${esc(it.id)}">Editar</button> <button data-dar="${it.tipo}:${esc(it.id)}">Dar</button>
+      <button data-at="${it.tipo}:${esc(it.id)}">${it.ativo ? 'Desativar' : 'Ativar'}</button></td></tr>`;
+  const tabela = (tipo) => `<table class="ranking adm-tab adm-vis"><tr><th></th><th>${TIPO_VIS[tipo]}</th><th>Anime</th><th>Preço</th><th>Visual</th><th>Donos</th><th></th></tr>
+    ${j.itens.filter((i) => i.tipo === tipo).map(linha).join('')}</table>`;
+  el.innerHTML = `<div class="filtros"><button class="principal" data-novo="arena">+ Nova arena</button><button class="principal" data-novo="verso">+ Novo verso</button></div>
+    <p class="sub">Arenas são o fundo da partida e versos são as costas das cartas. Só visual, não mudam o jogo. Preço 0 = todo mundo já tem.
+      Desativar tira da Loja e de quem usa (volta para o padrão), sem apagar.</p>
+    <h3>Arenas</h3>${tabela('arena')}<h3>Versos</h3>${tabela('verso')}
+    <datalist id="dl-jog">${jog.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join('')}</datalist>`;
+  const achar = (k) => { const [t, id] = k.split(':'); return j.itens.find((i) => i.tipo === t && i.id === id); };
+  el.onclick = async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.novo) formVisual({ tipo: b.dataset.novo });
+    if (b.dataset.ed) formVisual(achar(b.dataset.ed));
+    if (b.dataset.dar) formDarVisual(achar(b.dataset.dar), jog.jogadores.length);
+    if (b.dataset.at) {
+      const it = achar(b.dataset.at);
+      try { await api('admin', 'ativar_visual', { tipo: it.tipo, id: it.id, ativo: !it.ativo }); admVisual(); } catch (err) { aviso(err.message); }
+    }
+  };
+}
+
+function lerImagem(arquivo) {
+  return new Promise((ok, erro) => {
+    if (!arquivo || !/^image\/(png|jpeg|webp)$/.test(arquivo.type)) { erro(new Error('Use uma imagem PNG, JPG ou WEBP.')); return; }
+    const r = new FileReader();
+    r.onload = () => ok({ url: r.result, tipo: arquivo.type, dados: String(r.result).split(',')[1] });
+    r.onerror = () => erro(new Error('Não deu para ler a imagem.'));
+    r.readAsDataURL(arquivo);
+  });
+}
+
+function formVisual(it) {
+  const novo = !it.id;
+  const v = { nome: '', anime: '', icone: it.tipo === 'arena' ? '🏟️' : '🎴', preco: 0, ordem: 50, cor1: '#7c3aed', cor2: '#0f172a', ...it };
+  let imagemNova = null;
+  let remover = false;
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa form-carta form-visual"><div id="fv-previa" class="fv-previa ${v.tipo}"></div>
+    <form class="amp-info" id="fv">
+      <h2>${v.tipo === 'arena' ? (novo ? 'Nova arena' : 'Editar arena') : (novo ? 'Novo verso' : 'Editar verso')}</h2>
+      <div class="campos">
+        <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60" placeholder="${v.tipo === 'arena' ? 'ex.: Floresta da Morte' : 'ex.: Akatsuki'}"></label>
+        <label>Anime (opcional)<input name="anime" list="dl-animes" value="${esc(v.anime || '')}" maxlength="80"></label>
+        <label>Ícone (emoji)<input name="icone" value="${esc(v.icone)}" maxlength="8"></label>
+        <label>Preço em moedas (0 = grátis)<input type="number" name="preco" min="0" value="${v.preco}"></label>
+        <label>Ordem na Loja<input type="number" name="ordem" min="0" max="9999" value="${v.ordem}"></label>
+      </div>
+      <h3>Imagem</h3>
+      <div class="fv-imagem" tabindex="0" id="fv-colar"><span>Clique aqui e cole (Ctrl+V) uma imagem, ou <label class="link">escolha um arquivo<input type="file" id="fv-arquivo" accept="image/png,image/jpeg,image/webp" hidden></label></span>
+        <small>${v.tipo === 'arena' ? 'Deitada 16:9 (ex.: 1920x1080).' : 'Em pé 5:7 (ex.: 500x700), sem texto escrito.'}</small></div>
+      ${!novo && v.imagem ? '<label class="check"><input type="checkbox" id="fv-remover"> Tirar a imagem atual</label>' : ''}
+      <h3>Desenho de reserva</h3>
+      <p class="sub">${v.desenho ? 'Este item tem desenho pronto do jogo, usado quando não há imagem.' : 'Sem imagem, o jogo desenha com estas cores e o ícone.'}</p>
+      <div class="campos">
+        <label>Cor principal<input type="color" name="cor1" value="${esc(v.cor1)}"></label>
+        <label>Cor de fundo<input type="color" name="cor2" value="${esc(v.cor2)}"></label>
+      </div>
+      <div class="filtros"><button class="principal">${novo ? 'Criar' : 'Salvar'}</button><button type="button" id="fv-cancelar">Cancelar</button></div>
+    </form></div>`;
+  document.body.appendChild(div);
+  const f = $('#fv');
+  const previa = () => {
+    const o = form2obj(f);
+    const p = { ...v, ...o, preco: +o.preco, imagem: imagemNova ? imagemNova.url : remover ? null : v.imagem };
+    if (novo || !v.desenho) p.desenho = false;
+    $('#fv-previa').innerHTML = previaVisual(p);
+  };
+  const usar = async (arquivo) => {
+    try { imagemNova = await lerImagem(arquivo); remover = false; $('#fv-colar').classList.add('ok'); previa(); } catch (err) { aviso(err.message); }
+  };
+  f.oninput = previa;
+  $('#fv-arquivo').onchange = (e) => usar(e.target.files[0]);
+  div.addEventListener('paste', (e) => {
+    const item = [...(e.clipboardData || {}).items || []].find((i) => i.type.startsWith('image/'));
+    if (item) { e.preventDefault(); usar(item.getAsFile()); }
+  });
+  if ($('#fv-remover')) $('#fv-remover').onchange = (e) => { remover = e.target.checked; if (remover) imagemNova = null; previa(); };
+  $('#fv-cancelar').onclick = () => div.remove();
+  previa();
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const o = form2obj(f);
+    try {
+      await api('admin', 'salvar_visual', { tipo: v.tipo, id: novo ? '' : v.id, nome: o.nome, anime: o.anime, icone: o.icone, preco: +o.preco,
+        ordem: +o.ordem, cor1: o.cor1, cor2: o.cor2, remover_imagem: remover, imagem: imagemNova ? { dados: imagemNova.dados, tipo: imagemNova.tipo } : null });
+      aviso(novo ? 'Criado! Já aparece na Loja.' : 'Salvo.', 'ok');
+      div.remove();
+      admVisual();
+    } catch (err) { aviso(err.message); }
+  };
+}
+
+function formDarVisual(it, total) {
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa form-carta form-visual"><div class="fv-previa ${it.tipo}">${previaVisual(it)}</div>
+    <form class="amp-info form-adm" id="fd">
+      <h2>Dar ${it.tipo === 'arena' ? 'a arena' : 'o verso'} ${esc(it.nome)}</h2>
+      <label>Para (nomes separados por vírgula)<input name="para" list="dl-jog" placeholder="ex.: protego, amigo"></label>
+      <label class="check"><input type="checkbox" name="todos"> Dar para todos os ${total} jogadores</label>
+      <label>Mensagem (opcional)<input name="mensagem" maxlength="200" placeholder="Você ganhou ${it.tipo === 'arena' ? 'a arena' : 'o verso'} ${esc(it.nome)}!"></label>
+      ${it.preco ? '' : '<p class="sub">Este item é grátis: todo mundo já tem. Dar só manda o aviso.</p>'}
+      <div class="filtros"><button class="principal">Dar</button><button type="button" id="fd-cancelar">Cancelar</button></div>
+    </form></div>`;
+  document.body.appendChild(div);
+  $('#fd-cancelar').onclick = () => div.remove();
+  $('#fd').onsubmit = async (e) => {
+    e.preventDefault();
+    const o = form2obj(e.target);
+    try {
+      const r = await api('admin', 'dar_visual', { tipo: it.tipo, id: it.id, para: o.para, todos: !!o.todos, mensagem: o.mensagem });
+      aviso(`Entregue para ${r.enviados} jogador(es).`, 'ok');
+      div.remove();
+      admVisual();
+    } catch (err) { aviso(err.message); }
+  };
 }

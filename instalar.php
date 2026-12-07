@@ -53,6 +53,13 @@ try {
     if (!in_array('criada_admin', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE cartas ADD COLUMN criada_admin TINYINT(1) NOT NULL DEFAULT 0');
     }
+    // Arenas e versos do config.php entram no banco uma vez (edições feitas no painel são mantidas).
+    $stV = $pdo->prepare('INSERT IGNORE INTO itens_visuais (tipo, id, nome, anime, icone, preco, ordem) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    foreach (['arena' => 'arenas', 'verso' => 'versos'] as $tipoV => $chaveV) {
+        foreach ($c[$chaveV] ?? [] as $i => $it) {
+            $stV->execute([$tipoV, $it['id'], $it['nome'], $it['anime'] ?? null, $it['icone'] ?? '', (int)($it['preco'] ?? 0), $i]);
+        }
+    }
     echo "Tabelas prontas.\n";
     // Torna uma conta administradora: instalar.php?admin=NOME (ou: php instalar.php admin=NOME)
     $novoAdmin = $cli ? (preg_match('/^admin=(.+)$/', $argv[1] ?? '', $m) ? $m[1] : '') : (string)($_GET['admin'] ?? '');

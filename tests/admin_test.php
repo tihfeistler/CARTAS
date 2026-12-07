@@ -100,6 +100,35 @@ ok($r['ok'] && $r['premiados'][0]['nome'] === "Jog$s", 'encerra e premia o 1º l
 ok(chamar($jog, 'conta', 'eu')['usuario']['moedas'] === $antes + 1000, 'prêmio em moedas chegou');
 ok(!chamar($adm, 'admin', 'encerrar_campeonato', ['id' => $camp['id']])['ok'], 'não encerra duas vezes');
 
+// ----- Arenas e versos no painel -----
+$png = base64_encode((string)file_get_contents('data://image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='));
+ok(!chamar($jog, 'admin', 'salvar_visual', ['tipo' => 'verso', 'nome' => 'X'])['ok'], 'jogador comum não cria verso');
+$r = chamar($adm, 'admin', 'salvar_visual', ['tipo' => 'verso', 'nome' => "Verso $s", 'anime' => 'Naruto', 'icone' => '🦊', 'preco' => 250,
+    'cor1' => '#ff8800', 'cor2' => '#111111', 'imagem' => ['dados' => $png, 'tipo' => 'image/png']]);
+ok($r['ok'] && $r['id'] === "verso-$s", 'admin cria um verso com imagem');
+$vid = $r['id'];
+$lista = array_column(array_filter(chamar($adm, 'admin', 'visuais')['itens'], fn($i) => $i['tipo'] === 'verso'), null, 'id');
+ok(isset($lista[$vid]) && $lista[$vid]['imagem'] && !$lista[$vid]['desenho'] && isset($lista['kame']) && $lista['kame']['desenho'], 'lista mostra imagem nova e desenho pronto dos antigos');
+$loja = array_column(chamar($jog, 'loja', 'visuais')['versos'], null, 'id');
+ok(isset($loja[$vid]) && $loja[$vid]['preco'] === 250 && !$loja[$vid]['tenho'] && $loja[$vid]['anime'] === 'Naruto', 'verso novo aparece na Loja para comprar');
+$r = chamar($adm, 'admin', 'salvar_visual', ['tipo' => 'verso', 'id' => $vid, 'nome' => "Verso $s", 'preco' => 300, 'remover_imagem' => true]);
+$loja = array_column(chamar($jog, 'loja', 'visuais')['versos'], null, 'id');
+ok($r['ok'] && $loja[$vid]['preco'] === 300 && $loja[$vid]['imagem'] === null, 'editar muda preço e tira a imagem');
+ok(!chamar($adm, 'admin', 'salvar_visual', ['tipo' => 'verso', 'nome' => 'Y', 'imagem' => ['dados' => base64_encode('nada'), 'tipo' => 'image/png']])['ok'], 'recusa arquivo que não é imagem');
+$r = chamar($adm, 'admin', 'dar_visual', ['tipo' => 'verso', 'id' => $vid, 'para' => "Jog$s"]);
+$loja = array_column(chamar($jog, 'loja', 'visuais')['versos'], null, 'id');
+ok($r['ok'] && $r['enviados'] === 1 && $loja[$vid]['tenho'], 'dar verso para um jogador');
+$nov = chamar($jog, 'extras', 'novidades');
+ok(str_contains(json_encode($nov, JSON_UNESCAPED_UNICODE), "Verso $s"), 'jogador recebe o aviso do presente');
+ok(chamar($jog, 'loja', 'usar_visual', ['tipo' => 'verso', 'id' => $vid])['ok'], 'jogador usa o verso que ganhou');
+chamar($adm, 'admin', 'ativar_visual', ['tipo' => 'verso', 'id' => $vid, 'ativo' => false]);
+$v = chamar($jog, 'loja', 'visuais');
+ok(!in_array($vid, array_column($v['versos'], 'id'), true) && $v['escolha']['verso'] === 'kame', 'desativado some da Loja e o jogador volta ao padrão');
+$r = chamar($adm, 'admin', 'salvar_visual', ['tipo' => 'arena', 'nome' => "Arena $s", 'icone' => '🌲', 'preco' => 0]);
+$loja = array_column(chamar($jog2, 'loja', 'visuais')['arenas'], null, 'id');
+ok($r['ok'] && $loja[$r['id']]['tenho'] && $loja[$r['id']]['desenho'] === false, 'arena grátis criada já é de todos (com desenho de reserva)');
+chamar($adm, 'admin', 'ativar_visual', ['tipo' => 'arena', 'id' => $r['id'], 'ativo' => false]);
+
 // limpa o evento de desconto para não atrapalhar outros testes
 foreach (chamar($adm, 'admin', 'eventos')['eventos'] as $e) {
     if ($e['nome'] === "Desconto $s") {

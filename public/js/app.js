@@ -486,13 +486,13 @@ async function desenharVisuais(dados) {
       <div class="vis-item ${aleat ? 'usando' : ''}"><div class="vis-arena aleatoria"><span>🎲</span></div><b>Aleatória</b><small>Troca a cada 10 rodadas entre as suas arenas</small>
         ${aleat ? '<span class="ok">✓ Em uso</span>' : '<button data-usar="arena:aleatoria">Usar</button>'}</div>
       ${j.arenas.map((a) => `<div class="vis-item ${a.usando ? 'usando' : ''} ${a.tenho ? '' : 'bloq'}">
-        <div class="vis-arena partida-mini" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : ''}><span>${esc(a.icone)}</span></div>
-        <b>${esc(a.nome)}</b>${a.preco ? '' : '<small>Grátis</small>'}${botao('arena', a)}</div>`).join('')}
+        <div class="vis-arena partida-mini${semDesenho(a) ? ' sem-desenho' : ''}" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : semDesenho(a) ? `style="background:${fundoReserva(a, 'arena')}"` : ''}><span>${esc(a.icone)}</span></div>
+        <b>${esc(a.nome)}</b>${a.anime ? `<small>${esc(a.anime)}</small>` : ''}${a.preco ? '' : '<small>Grátis</small>'}${botao('arena', a)}</div>`).join('')}
     </div>
     <h3>Versos das cartas</h3>
     <div class="visuais-grade versos">
       ${j.versos.map((v) => `<div class="vis-item ${v.usando ? 'usando' : ''} ${v.tenho ? '' : 'bloq'}">
-        ${versoHTML('', v)}<b>${esc(v.icone)} ${esc(v.nome)}</b>${v.preco ? '' : '<small>Grátis</small>'}${botao('verso', v)}</div>`).join('')}
+        ${versoHTML('', v)}<b>${esc(v.icone)} ${esc(v.nome)}</b>${v.anime ? `<small>${esc(v.anime)}</small>` : ''}${v.preco ? '' : '<small>Grátis</small>'}${botao('verso', v)}</div>`).join('')}
     </div>`;
   caixa.querySelectorAll('[data-usar],[data-comprar]').forEach((b) => (b.onclick = async () => {
     const comprar = !!b.dataset.comprar;
@@ -672,10 +672,12 @@ function atualizarPlacar(g) {
 function pilhaHTML(n, verso = null) {
   const camadas = Math.min(n, 10);
   const id = verso && verso.id ? verso.id : 'kame';
-  const img = verso && verso.imagem ? `;--verso-img:url('${esc(verso.imagem)}')` : '';
+  let estilo = verso && verso.imagem ? `;--verso-img:url('${esc(verso.imagem)}')` : '';
+  const reserva = !estilo && semDesenho(verso);
+  if (reserva) estilo = `;--vb:${fundoReserva(verso, 'verso')};--vc:${corOk(verso.cor1, '#7c3aed')}`;
   let h = '';
-  for (let i = 0; i < camadas; i++) h += `<i style="--i:${i}"></i>`;
-  return `<div class="pilha-cartas v-${esc(id)}${img ? ' com-img' : ''}" style="--n:${camadas}${img}">${h}${n ? '' : '<span class="vazio-monte">vazio</span>'}</div><b class="pilha-n">${n}</b>`;
+  for (let i = 0; i < camadas; i++) h += `<i style="--i:${i}">${reserva && i === camadas - 1 ? `<span class="verso-emoji">${esc(verso.icone || '')}</span>` : ''}</i>`;
+  return `<div class="pilha-cartas v-${esc(id)}${verso && verso.imagem ? ' com-img' : ''}" style="--n:${camadas}${estilo}">${h}${n ? '' : '<span class="vazio-monte">vazio</span>'}</div><b class="pilha-n">${n}</b>`;
 }
 
 function pips(n, max) {
@@ -733,8 +735,9 @@ function mostrarArena(a) {
   if (!m) return;
   m.dataset.arena = a ? a.id : '';
   m.dataset.icone = a ? a.icone : '';
-  m.style.backgroundImage = a && a.imagem ? `linear-gradient(#12091f66, #12091fb3), url("${a.imagem}")` : '';
+  m.style.backgroundImage = a && a.imagem ? `linear-gradient(#12091f66, #12091fb3), url("${a.imagem}")` : semDesenho(a) ? fundoReserva(a, 'arena') : '';
   m.classList.toggle('com-imagem', !!(a && a.imagem));
+  m.classList.toggle('sem-desenho', semDesenho(a));
 }
 
 async function usarAntes(id) {

@@ -110,9 +110,21 @@ function fecharAmpliada() {
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharAmpliada(); });
 
-// Costas da carta. verso = {id, imagem} (item visual do jogador); sem verso, o Clássico.
+// Item visual (arena ou verso) sem imagem e sem desenho pronto: desenho de reserva com as cores e o ícone do painel.
+const semDesenho = (v) => !!(v && !v.imagem && v.desenho === false);
+const corOk = (c, pad) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : pad);
+function fundoReserva(v, tipo) {
+  const c1 = corOk(v.cor1, '#7c3aed'), c2 = corOk(v.cor2, '#0f172a');
+  return tipo === 'arena'
+    ? `radial-gradient(ellipse at 50% 115%, ${c1} 0%, transparent 60%), linear-gradient(180deg, ${c2}, ${c1})`
+    : `radial-gradient(circle at 50% 50%, ${c1} 0 22%, transparent 23%), repeating-linear-gradient(45deg, ${c2} 0 10px, color-mix(in srgb, ${c2} 70%, ${c1}) 10px 20px)`;
+}
+
+// Costas da carta. verso = {id, imagem, desenho, cor1, cor2, icone} (item visual do jogador); sem verso, o Kame.
 function versoHTML(texto = '', verso = null) {
   const id = verso && verso.id ? verso.id : 'kame';
-  const img = verso && verso.imagem ? ` style="background-image:url('${esc(verso.imagem)}')"` : '';
-  return `<div class="carta verso v-${esc(id)}${img ? ' com-img' : ''}"${img}>${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
+  let estilo = '', extra = '';
+  if (verso && verso.imagem) estilo = `background-image:url('${esc(verso.imagem)}')`;
+  else if (semDesenho(verso)) { estilo = `--vb:${fundoReserva(verso, 'verso')};--vc:${corOk(verso.cor1, '#7c3aed')}`; extra = `<span class="verso-emoji">${esc(verso.icone || '')}</span>`; }
+  return `<div class="carta verso v-${esc(id)}${verso && verso.imagem ? ' com-img' : ''}"${estilo ? ` style="${estilo}"` : ''}>${extra}${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
 }

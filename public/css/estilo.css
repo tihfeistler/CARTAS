@@ -427,7 +427,29 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .vis-arena span { font-size: 40px; filter: drop-shadow(0 2px 4px #000); }
 .vis-arena.aleatoria { background: conic-gradient(from 0deg, #b91c1c, #f59e0b, #65a30d, #0e7490, #1e3a8a, #7c3aed, #b91c1c); }
 .vis-arena.partida-mini span { display: none; }
+.vis-arena.partida-mini.sem-desenho span { display: block; }
+#partida-tela.sem-desenho::before { display: block; }
+.verso-emoji { position: relative; font-size: 64px; filter: drop-shadow(0 3px 6px #000); }
+.pilha-cartas i .verso-emoji { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.vis-item .carta.verso .verso-emoji { font-size: 40px; }
 .vis-item .carta.verso { min-height: 0; width: 120px; height: 168px; padding: 0; }
 /* 6º atributo: energia do anime (Chakra, Ki, Haki...) */
 .attr.energia { background: linear-gradient(90deg, #7c3aed33, #0003); box-shadow: inset 2px 0 0 #a78bfa; }
 .attr.energia .n-longo, .attr.energia .n-curto { color: #e9d5ff; }
+/* Painel: arenas e versos */
+.admin .adm-vis-previa { width: 130px; }
+.admin .adm-vis-previa .vis-arena { width: 120px; height: 68px; }
+.admin .adm-vis-previa .carta.verso { width: 56px; height: 78px; min-height: 0; padding: 0; border-width: 2px; }
+.admin .adm-vis-previa .verso-emoji { font-size: 26px; }
+.admin .adm-vis-previa .carta.verso::before { inset: 5px; }
+.form-visual { gap: 20px; }
+.fv-previa { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+.fv-previa.arena .vis-arena { width: 420px; height: 236px; }
+.fv-previa.arena .vis-arena span { font-size: 70px; }
+.fv-previa.verso .carta.verso { width: 220px; height: 308px; min-height: 0; }
+.fv-imagem { border: 2px dashed var(--borda); border-radius: 10px; padding: 14px; font-size: 13px; color: var(--apagado); cursor: text; display: grid; gap: 4px; }
+.fv-imagem:focus { outline: none; border-color: var(--destaque); }
+.fv-imagem.ok { border-color: #34d399; color: #34d399; }
+.fv-imagem .link { display: inline; color: var(--destaque); text-decoration: underline; cursor: pointer; font-size: 13px; }
+@media (max-width: 900px) { .fv-previa.arena .vis-arena { width: 300px; height: 170px; } }
+.form-carta input[type=color] { height: 38px; padding: 3px; cursor: pointer; }

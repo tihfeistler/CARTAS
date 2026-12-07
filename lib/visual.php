@@ -20,14 +20,73 @@ function visual_imagem(string $tipo, string $id): ?string
     return null;
 }
 
-/** Itens de um tipo, indexados por id, com a imagem (se houver). */
-function visual_itens(string $tipo): array
+/** Ids que têm desenho pronto em public/css/visuais.css (gerado por scripts/gerar_visuais.py). */
+function visual_desenhos(): array
 {
-    $r = [];
-    foreach (config(VISUAL_TIPOS[$tipo]) ?? [] as $i) {
-        $r[$i['id']] = $i + ['preco' => 0, 'imagem' => visual_imagem($tipo, $i['id'])];
+    static $d = null;
+    if ($d === null) {
+        $css = (string)@file_get_contents(__DIR__ . '/../public/css/visuais.css');
+        preg_match_all('/\.v-([a-z0-9-]+) \{/', $css, $v);
+        preg_match_all('/data-arena="([a-z0-9-]+)"/', $css, $a);
+        $d = ['verso' => array_flip($v[1]), 'arena' => array_flip($a[1])];
     }
-    return $r;
+    return $d;
+}
+
+function visual_formatar(array $r): array
+{
+    return ['id' => $r['id'], 'tipo' => $r['tipo'], 'nome' => $r['nome'], 'anime' => $r['anime'], 'icone' => $r['icone'],
+        'preco' => (int)$r['preco'], 'cor1' => $r['cor1'], 'cor2' => $r['cor2'], 'ordem' => (int)$r['ordem'], 'ativo' => (bool)$r['ativo'],
+        'criado_admin' => (bool)$r['criado_admin'], 'desenho' => isset(visual_desenhos()[$r['tipo']][$r['id']]),
+        'imagem' => visual_imagem($r['tipo'], $r['id'])];
+}
+
+/** Itens de um tipo, indexados por id (só os ativos, a não ser que $todos). */
+function visual_itens(string $tipo, bool $todos = false): array
+{
+    static $cache = [];
+    $k = $tipo . ($todos ? '+' : '');
+    if (!isset($cache[$k])) {
+        $st = db()->prepare('SELECT * FROM itens_visuais WHERE tipo = ?' . ($todos ? '' : ' AND ativo = 1') . ' ORDER BY ordem, preco, nome');
+        $st->execute([$tipo]);
+        $cache[$k] = [];
+        foreach ($st->fetchAll() as $r) {
+            $cache[$k][$r['id']] = visual_formatar($r);
+        }
+    }
+    return $cache[$k];
+}
+
+/** Guarda a imagem de um item em img/arenas ou img/versos (troca a anterior). $bytes null = só apaga. */
+function visual_guardar_imagem(string $tipo, string $id, ?string $bytes, string $mime = ''): ?string
+{
+    if (!isset(VISUAL_TIPOS[$tipo]) || !preg_match('/^[a-z0-9-]+$/', $id)) {
+        falhar('Item inválido.');
+    }
+    $ext = null;
+    if ($bytes !== null) {
+        if (strlen($bytes) > 10 * 1024 * 1024) {
+            falhar('Imagem grande demais (máximo 10 MB).');
+        }
+        $ext = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'][strtolower(trim(explode(';', $mime)[0]))] ?? null;
+        if (!$ext || @getimagesizefromstring($bytes) === false) {
+            falhar('Use uma imagem PNG, JPG ou WEBP.');
+        }
+    }
+    $dir = __DIR__ . '/../img/' . VISUAL_TIPOS[$tipo] . '/';
+    if (!is_dir($dir)) {
+        mkdir($dir, 0775, true);
+    }
+    foreach (['webp', 'jpg', 'jpeg', 'png'] as $e) {
+        if (is_file($dir . $id . '.' . $e)) {
+            unlink($dir . $id . '.' . $e);
+        }
+    }
+    if ($bytes === null) {
+        return null;
+    }
+    file_put_contents($dir . $id . '.' . $ext, $bytes);
+    return visual_imagem($tipo, $id);
 }
 
 /** Ids que o jogador tem de um tipo (os gratuitos + os comprados). */
@@ -36,7 +95,8 @@ function visual_meus(int $uid, string $tipo): array
     $st = db()->prepare('SELECT item FROM visuais WHERE usuario_id = ? AND tipo = ?');
     $st->execute([$uid, $tipo]);
     $comprados = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
-    return array_values(array_filter(array_keys(visual_itens($tipo)), fn($id) => visual_itens($tipo)[$id]['preco'] <= 0 || isset($comprados[$id])));
+    $itens = visual_itens($tipo);
+    return array_values(array_filter(array_keys($itens), fn($id) => $itens[$id]['preco'] <= 0 || isset($comprados[$id])));
 }
 
 /** Escolha atual do jogador: ['arena' => id|'aleatoria', 'verso' => id]. */
@@ -121,8 +181,8 @@ function visual_arena_partida(int $uid, int $partidaId, int $rodada): ?array
 function visual_verso(?int $uid): array
 {
     if ($uid === null) { // computador
-        return ['id' => 'ia', 'nome' => 'Computador', 'icone' => '🤖', 'imagem' => visual_imagem('verso', 'ia')];
+        return ['id' => 'ia', 'nome' => 'Computador', 'icone' => '🤖', 'desenho' => true, 'imagem' => visual_imagem('verso', 'ia')];
     }
     $id = visual_escolha($uid)['verso'];
-    return visual_itens('verso')[$id] ?? ['id' => 'kame', 'nome' => 'Kame (Dragon Ball)', 'icone' => '🐢', 'imagem' => null];
+    return visual_itens('verso')[$id] ?? ['id' => 'kame', 'nome' => 'Kame', 'icone' => '🐢', 'desenho' => true, 'imagem' => null];
 }

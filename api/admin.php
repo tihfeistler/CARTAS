@@ -3,6 +3,7 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
+require __DIR__ . '/../lib/visual.php';
 
 function admin_slug(string $t): string
 {
@@ -203,6 +204,91 @@ api(function (string $acao, array $in, string $metodo) {
             $post();
             db()->prepare('UPDATE cartas SET ativa = ? WHERE id = ?')->execute([!empty($in['ativa']) ? 1 : 0, (string)($in['id'] ?? '')]);
             return [];
+
+        case 'visuais': // arenas e versos, inclusive desativados, com quantos jogadores compraram
+            $donos = [];
+            foreach (db()->query('SELECT tipo, item, COUNT(*) n FROM visuais GROUP BY tipo, item') as $r) {
+                $donos[$r['tipo']][$r['item']] = (int)$r['n'];
+            }
+            $r = [];
+            foreach (db()->query('SELECT * FROM itens_visuais ORDER BY tipo, ativo DESC, ordem, preco, nome') as $it) {
+                $r[] = visual_formatar($it) + ['donos' => $donos[$it['tipo']][$it['id']] ?? 0];
+            }
+            return ['itens' => $r];
+
+        case 'salvar_visual':
+            $post();
+            $tipo = (string)($in['tipo'] ?? '');
+            if (!isset(VISUAL_TIPOS[$tipo])) {
+                falhar('Tipo inválido.');
+            }
+            $nome = admin_texto($in['nome'] ?? '', 60, 'nome');
+            $anime = admin_texto($in['anime'] ?? '', 80, 'anime', false) ?: null;
+            $icone = mb_substr(trim((string)($in['icone'] ?? '')), 0, 8);
+            $preco = max(0, min(1000000, (int)($in['preco'] ?? 0)));
+            $ordem = max(0, min(9999, (int)($in['ordem'] ?? 0)));
+            $cor = fn($v, $pad) => preg_match('/^#[0-9a-fA-F]{6}$/', (string)$v) ? strtolower((string)$v) : $pad;
+            $cor1 = $cor($in['cor1'] ?? '', '#7c3aed');
+            $cor2 = $cor($in['cor2'] ?? '', '#0f172a');
+            $id = (string)($in['id'] ?? '');
+            if ($id !== '') {
+                $st = db()->prepare('UPDATE itens_visuais SET nome = ?, anime = ?, icone = ?, preco = ?, ordem = ?, cor1 = ?, cor2 = ? WHERE tipo = ? AND id = ?');
+                $st->execute([$nome, $anime, $icone, $preco, $ordem, $cor1, $cor2, $tipo, $id]);
+                if (!db()->query('SELECT 1 FROM itens_visuais WHERE tipo = ' . db()->quote($tipo) . ' AND id = ' . db()->quote($id))->fetchColumn()) {
+                    falhar('Item não encontrado.', 404);
+                }
+            } else {
+                $base = substr(admin_slug($nome), 0, 26) ?: 'item';
+                $id = $base;
+                for ($i = 2; db()->query('SELECT 1 FROM itens_visuais WHERE tipo = ' . db()->quote($tipo) . ' AND id = ' . db()->quote($id))->fetchColumn() || $id === 'aleatoria' || $id === 'ia'; $i++) {
+                    $id = "$base-$i";
+                }
+                db()->prepare('INSERT INTO itens_visuais (tipo, id, nome, anime, icone, preco, ordem, cor1, cor2, criado_admin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)')
+                    ->execute([$tipo, $id, $nome, $anime, $icone, $preco, $ordem, $cor1, $cor2]);
+            }
+            if (!empty($in['remover_imagem'])) {
+                visual_guardar_imagem($tipo, $id, null);
+            } elseif (!empty($in['imagem']['dados'])) {
+                $bytes = base64_decode((string)$in['imagem']['dados'], true);
+                if ($bytes === false) {
+                    falhar('Imagem inválida.');
+                }
+                visual_guardar_imagem($tipo, $id, $bytes, (string)($in['imagem']['tipo'] ?? ''));
+            }
+            return ['id' => $id];
+
+        case 'ativar_visual':
+            $post();
+            db()->prepare('UPDATE itens_visuais SET ativo = ? WHERE tipo = ? AND id = ?')
+                ->execute([!empty($in['ativo']) ? 1 : 0, (string)($in['tipo'] ?? ''), (string)($in['id'] ?? '')]);
+            return [];
+
+        case 'dar_visual': // dá uma arena ou um verso para jogadores (sem cobrar)
+            $post();
+            $tipo = (string)($in['tipo'] ?? '');
+            $id = (string)($in['id'] ?? '');
+            $st = db()->prepare('SELECT nome FROM itens_visuais WHERE tipo = ? AND id = ?');
+            $st->execute([$tipo, $id]);
+            $nomeItem = $st->fetchColumn();
+            if ($nomeItem === false) {
+                falhar('Item não encontrado.');
+            }
+            $ids = !empty($in['todos'])
+                ? db()->query('SELECT id FROM usuarios')->fetchAll(PDO::FETCH_COLUMN)
+                : array_map('admin_jogador', array_filter(array_map('trim', explode(',', (string)($in['para'] ?? '')))));
+            if (!$ids) {
+                falhar('Diga para quem dar.');
+            }
+            $msg = admin_texto($in['mensagem'] ?? '', 200, 'mensagem', false)
+                ?: ($tipo === 'arena' ? "Você ganhou a arena $nomeItem! Escolha na Loja." : "Você ganhou o verso $nomeItem! Escolha na Loja.");
+            transacao(function () use ($ids, $tipo, $id, $msg) {
+                $ins = db()->prepare('INSERT IGNORE INTO visuais (usuario_id, tipo, item) VALUES (?, ?, ?)');
+                foreach (array_unique($ids) as $uid) {
+                    $ins->execute([(int)$uid, $tipo, $id]);
+                    presente_enviar((int)$uid, null, 0, 0, $msg);
+                }
+            });
+            return ['enviados' => count(array_unique($ids))];
 
         case 'jogadores':
             $r = db()->query('SELECT u.id, u.nome, u.email, u.moedas, u.pontos, u.vitorias, u.derrotas, u.admin, u.criado_em,

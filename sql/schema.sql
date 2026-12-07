@@ -224,3 +224,19 @@ CREATE TABLE IF NOT EXISTS visuais (
   PRIMARY KEY (usuario_id, tipo, item),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Arenas e versos (itens visuais). O instalar.php cria os do config.php, e o painel admin cria, edita e desativa.
+CREATE TABLE IF NOT EXISTS itens_visuais (
+  tipo VARCHAR(10) NOT NULL,            -- arena ou verso
+  id VARCHAR(30) NOT NULL,
+  nome VARCHAR(60) NOT NULL,
+  anime VARCHAR(80) NULL,
+  icone VARCHAR(16) NOT NULL DEFAULT '',
+  preco INT NOT NULL DEFAULT 0,         -- 0 = grátis para todos
+  cor1 VARCHAR(9) NOT NULL DEFAULT '#7c3aed',  -- desenho de reserva (quando não há desenho pronto nem imagem)
+  cor2 VARCHAR(9) NOT NULL DEFAULT '#0f172a',
+  ordem INT NOT NULL DEFAULT 0,
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  criado_admin TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (tipo, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
