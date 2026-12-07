@@ -18,36 +18,75 @@ function iniciais(nome) {
  * opcoes: { atributos, clicavel, destaque (id do atributo), efetivo (valor com bônus), resultado ('vitoria'|'derrota'|'empate'),
  *           qtd, pequena, nova, selo (texto no canto) }
  */
+const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'POD', inteligencia: 'INT', resistencia: 'RES' };
+
 function cartaHTML(c, o = {}) {
   const v = c.visual || { cor1: '#334155', cor2: '#64748b', emblema: '★' };
   const linhas = (o.atributos || []).map((a) => {
     const cls = ['attr'];
     if (o.destaque === a.id) cls.push('destaque', o.resultado || '');
     const tag = o.clicavel ? 'button' : 'div';
-    return `<${tag} class="${cls.join(' ')}" data-atributo="${a.id}">
-      <span>${esc(a.nome)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
+    const curto = CURTO[a.id] || a.nome.slice(0, 3).toUpperCase();
+    return `<${tag} class="${cls.join(' ')}" data-atributo="${a.id}" title="${esc(a.nome)}">
+      <span class="n-longo">${esc(a.nome)}</span><span class="n-curto">${esc(curto)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
         ? `<s>${esc(c.valores[a.id])}</s> ${fmt(o.efetivo)}` : esc(c.valores[a.id])}${esc(a.unidade)}</b></${tag}>`;
   }).join('');
   const el = DADOS.elementos[c.elemento];
   const hab = DADOS.habilidades[c.habilidade];
-  return `<div class="carta r-${c.raridade}${o.pequena ? ' pequena' : ''}${o.clicavel ? ' escolhendo' : ''}" data-id="${esc(c.id)}">
-    <div class="c-topo"><span class="c-codigo">${esc(c.codigo)}</span><span class="c-rar">${RARIDADE_NOME[c.raridade]}</span></div>
+  const cls = ['carta', 'r-' + c.raridade];
+  if (o.pequena) cls.push('pequena');
+  if (o.grande) cls.push('grande');
+  if (o.clicavel) cls.push('escolhendo');
+  return `<div class="${cls.join(' ')}" data-id="${esc(c.id)}">
     <div class="c-arte" style="--c1:${esc(v.cor1)};--c2:${esc(v.cor2)}">
       <span class="c-iniciais">${esc(iniciais(c.nome))}</span>
       ${c.imagem ? `<img class="c-img" src="${esc(c.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
-      <span class="c-emblema">${esc(v.emblema)}</span>
-      ${el ? `<span class="c-elemento el-${esc(el.id)}" title="${esc(el.nome)}: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}">${esc(el.icone)}</span>` : ''}
+      <div class="c-topo"><span class="c-codigo">${esc(c.codigo)}</span><span class="c-rar">${RARIDADE_NOME[c.raridade]}</span></div>
       ${o.selo ? `<span class="c-selo">${esc(o.selo)}</span>` : ''}
       ${c.mestra ? '<span class="c-mestra" title="Vence qualquer carta, menos as do grupo A">MESTRA</span>' : ''}
       ${o.qtd > 1 ? `<span class="c-qtd">x${o.qtd}</span>` : ''}
       ${o.nova ? '<span class="c-nova">NOVA!</span>' : ''}
+      ${o.grande ? '' : `<button class="c-zoom" data-ampliar="${esc(c.id)}" title="Ver carta grande">⤢</button>`}
+      <div class="c-rodape">
+        <div><div class="c-nome">${esc(c.nome)}</div><div class="c-titulo">${esc(v.emblema)} ${esc(c.titulo)}</div></div>
+        ${el ? `<span class="c-elemento el-${esc(el.id)}" title="${esc(el.nome)}: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}">${esc(el.icone)}</span>` : ''}
+      </div>
     </div>
-    <div class="c-nome">${esc(c.nome)}</div>
-    <div class="c-titulo">${esc(c.titulo)}</div>
     ${linhas ? `<div class="c-attrs">${linhas}</div>` : ''}
     ${hab && !o.semHab ? `<div class="c-hab${o.habUsada ? ' usada' : ''}" title="${esc(hab.descricao)}"><b>⚡${hab.custo} ${esc(hab.nome)}</b> <span>${esc(hab.descricao)}</span></div>` : ''}
   </div>`;
 }
+
+// Carta grande na tela, com tudo explicado. Fecha com clique fora ou Esc.
+function ampliarCarta(c, atributos, extra = '') {
+  fecharAmpliada();
+  const el = DADOS.elementos[c.elemento];
+  const hab = DADOS.habilidades[c.habilidade];
+  const perde = el && Object.values(DADOS.elementos).find((x) => x.vence === el.id);
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa">
+    ${cartaHTML(c, { atributos, grande: true })}
+    <div class="amp-info">
+      <h2>${esc(c.nome)}</h2>
+      <p class="sub">${esc(c.titulo)} · carta ${esc(c.codigo)} · ${RARIDADE_NOME[c.raridade]}</p>
+      <p>${esc(c.descricao)}</p>
+      ${c.mestra ? '<p><b>MESTRA:</b> vence qualquer carta, menos as do grupo A (1A a 5A).</p>' : ''}
+      ${el ? `<p><b>${esc(el.icone)} ${esc(el.nome)}</b>: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}${perde ? `; perde para ${esc(perde.nome)}` : ''}.</p>` : ''}
+      ${hab ? `<p><b>⚡${hab.custo} ${esc(hab.nome)}</b>: ${esc(hab.descricao)} Uma vez por partida, na sua vez.</p>` : ''}
+      ${extra}
+      <button class="principal" id="amp-fechar">Fechar</button>
+    </div>
+  </div>`;
+  document.body.appendChild(div);
+  div.addEventListener('click', (e) => { if (e.target === div || e.target.id === 'amp-fechar') fecharAmpliada(); });
+}
+
+function fecharAmpliada() {
+  const a = document.getElementById('ampliada');
+  if (a) a.remove();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharAmpliada(); });
 
 function versoHTML(texto = '') {
   return `<div class="carta verso"><div class="verso-logo">DUELO<br>DE<br>CARTAS</div>${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;

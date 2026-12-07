@@ -103,12 +103,22 @@ async function entrar() {
 // ---------- Rotas ----------
 function rotear() {
   pararTimer();
+  fecharAmpliada();
   if (!S.usuario) return;
   const [rota, arg] = (location.hash.slice(1) || 'lobby').split('/');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
   ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, ranking: telaRanking, partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
+// Botão ⤢ em qualquer carta abre a carta grande (antes de qualquer outro clique na carta).
+document.addEventListener('click', (e) => {
+  const z = e.target.closest('[data-ampliar]');
+  if (!z) return;
+  e.stopPropagation();
+  e.preventDefault();
+  const c = S.cartas[z.dataset.ampliar];
+  if (c) ampliarCarta(c, S.atributos);
+}, true);
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-ir]');
   if (b) location.hash = '#' + b.dataset.ir;
@@ -262,6 +272,10 @@ async function telaColecao() {
     } catch (e) { aviso(e.message); }
   };
   tela.querySelector('[data-f="todas"]').classList.add('ativa');
+  $('#grade').onclick = (ev) => {
+    const c = ev.target.closest('.carta[data-id]');
+    if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, col[c.dataset.id] > 1 ? `<p>Você tem ${col[c.dataset.id]} cópias.</p>` : '');
+  };
   desenhar();
 }
 
