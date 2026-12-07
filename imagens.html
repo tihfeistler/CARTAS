@@ -82,7 +82,7 @@ const norm = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 
 // 1) Wiki do anime (fandom): procura arquivos de imagem com o nome + versão (ex.: "Goku Super Saiyan 2").
 //    Pega imagens em pé (rosto ou corpo inteiro); paisagens largas ficam por último.
-async function fandom(wiki, termo) {
+async function fandom(wiki, termo, palavras = []) {
   const u = `https://${wiki}.fandom.com/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12`
     + `&gsrsearch=${encodeURIComponent(termo)}&prop=imageinfo&iiprop=url|size|mime`;
   const r = await fetch(u);
@@ -96,7 +96,8 @@ async function fandom(wiki, termo) {
     if (!ii || !/image\/(png|jpe?g|webp)/.test(ii.mime) || ii.width < 140 || ii.height < 180 || ruins.test(p.title)) return;
     const pe = ii.height / ii.width;
     const url = ii.url.replace(/\/revision\/latest(\?|$)/, '/revision/latest/scale-to-width-down/500$1');
-    lista.push({ url, nota: k + (pe < 0.8 ? 8 : 0) + (pe > 3 ? 4 : 0) });
+    const temNome = palavras.some((w) => norm(p.title).includes(w)); // arquivo com o nome do personagem vem antes
+    lista.push({ url, nota: k + (pe < 0.8 ? 8 : 0) + (pe > 3 ? 4 : 0) + (temNome ? 0 : 6) + (/close|eye|olho/i.test(p.title) ? 5 : 0) });
   });
   return lista.sort((a, b) => a.nota - b.nota).map((x) => x.url);
 }
@@ -128,7 +129,8 @@ async function buscarCarta(c) {
   if (wiki) {
     const termos = [c.busca, c.versao ? `${c.nome} ${c.versao}` : null, c.versao ? null : c.nome].filter((v, k, a) => v && a.indexOf(v) === k);
     for (const t of termos) {
-      try { opcoes = await fandom(wiki, t); } catch (e) { opcoes = []; }
+      const palavras = norm(c.nome).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !['the', 'and', 'von'].includes(w));
+      try { opcoes = await fandom(wiki, t, palavras); } catch (e) { opcoes = []; }
       await pausa(250);
       if (opcoes.length) break;
     }
