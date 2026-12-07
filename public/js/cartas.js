@@ -2,7 +2,7 @@
 // Elementos e habilidades vêm do servidor (catálogo) e são guardados aqui.
 const DADOS = { elementos: {}, efeitos: {} };
 const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString('pt-BR');
-const RARIDADE_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
+const RARIDADE_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', epica: 'Épica', lendaria: 'Lendária', mitica: 'Mítica', divina: 'Divina' };
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

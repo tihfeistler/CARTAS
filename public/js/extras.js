@@ -228,7 +228,7 @@ function formCarta(c) {
         <label>Versão (opcional)<input name="versao" value="${esc(v.versao || '')}" maxlength="60" placeholder="ex.: Super Saiyajin 4"></label>
         <label>Anime<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
         ${c ? '<span></span>' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
-        <label>Raridade<select name="raridade">${['comum', 'incomum', 'rara', 'epica', 'lendaria'].map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
+        <label>Raridade<select name="raridade">${Object.keys(RARIDADE_NOME).map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
         <label>Elemento<select name="elemento">${DADOS.lista_elementos.map((e) => `<option value="${e.id}" ${v.elemento === e.id ? 'selected' : ''}>${e.icone} ${esc(e.nome)}</option>`).join('')}</select></label>
         <label class="check"><input type="checkbox" name="mestra" ${v.mestra ? 'checked' : ''}> Carta Mestra</label>

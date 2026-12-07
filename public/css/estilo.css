@@ -1,7 +1,7 @@
 :root {
   --fundo: #12091f; --painel: #1e1233; --painel2: #2a1a45; --borda: #3d2a63; --texto: #f1ecff; --apagado: #a99cc7;
   --destaque: #ff4f9a; --destaque2: #ffb547; --ok: #34d399; --ruim: #f87171;
-  --comum: #9ca3af; --incomum: #34d399; --rara: #60a5fa; --epica: #c084fc; --lendaria: #fbbf24;
+  --comum: #9ca3af; --incomum: #34d399; --rara: #60a5fa; --epica: #c084fc; --lendaria: #fbbf24; --mitica: #f43f5e; --divina: #fff7d6;
 }
 * { box-sizing: border-box; }
 body {
@@ -84,6 +84,18 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
 .carta.r-epica { --cor: var(--epica); box-shadow: 0 0 18px #c084fc55, 0 10px 30px #0007; }
 .carta.r-lendaria { --cor: var(--lendaria); box-shadow: 0 0 24px #fbbf2466, 0 10px 30px #0007;
   background: linear-gradient(160deg, #3a2a12, #1d1208 60%, #2b1d47); }
+.carta.r-mitica { --cor: var(--mitica); border-color: #f43f5e; background: linear-gradient(160deg, #4c0519, #1a050b 55%, #3b0764);
+  animation: brilho-mitica 2.6s ease-in-out infinite; }
+@keyframes brilho-mitica { 0%, 100% { box-shadow: 0 0 22px #f43f5e88, 0 10px 30px #0007; } 50% { box-shadow: 0 0 38px #fb7185cc, 0 0 70px #a855f755, 0 10px 30px #0007; } }
+.carta.r-divina { --cor: var(--divina); border: 3px solid transparent; position: relative;
+  background: linear-gradient(160deg, #3b3216, #14110a 55%, #1e2a4a) padding-box,
+    conic-gradient(from var(--ang, 0deg), #fde68a, #fff, #a5f3fc, #f9a8d4, #fde68a) border-box;
+  animation: giro-divina 4s linear infinite, brilho-divina 2.2s ease-in-out infinite; }
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes giro-divina { to { --ang: 360deg; } }
+@keyframes brilho-divina { 0%, 100% { box-shadow: 0 0 26px #fde68a99, 0 10px 30px #0007; } 50% { box-shadow: 0 0 46px #fffbe8, 0 0 90px #a5f3fc66, 0 10px 30px #0007; } }
+.carta.r-divina .c-rar { background: linear-gradient(90deg, #fde68a, #fff, #a5f3fc); color: #1a1206; }
+.carta.r-mitica .c-rar { background: #f43f5e; color: #fff; }
 .c-arte {
   height: 250px; border-radius: 10px; position: relative; overflow: hidden;
   background: radial-gradient(circle at 30% 20%, #ffffff33, transparent 50%), linear-gradient(135deg, var(--c1), var(--c2));
@@ -195,9 +207,11 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
 .pac-arte small { font-size: 13px; font-weight: 600; }
 .p-avancado .pac-arte { background: linear-gradient(135deg, #3b82f6, #6d28d9); }
 .p-supremo .pac-arte { background: linear-gradient(135deg, #fbbf24, #db2777); }
+.p-lendario .pac-arte { background: linear-gradient(135deg, #fde68a, #f43f5e 45%, #7c3aed); box-shadow: 0 0 24px #fde68a88; animation: brilho-divina 2.2s ease-in-out infinite; }
 .chances { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; font-size: 12px; }
 .chances .r-comum { color: var(--comum); } .chances .r-incomum { color: var(--incomum); } .chances .r-rara { color: var(--rara); }
-.chances .r-epica { color: var(--epica); } .chances .r-lendaria { color: var(--lendaria); }
+.chances .r-epica { color: var(--epica); } .chances .r-lendaria { color: var(--lendaria); } .chances .r-mitica { color: var(--mitica); }
+.chances .r-divina { background: linear-gradient(90deg, #fde68a, #fff, #a5f3fc); -webkit-background-clip: text; color: transparent; font-weight: 700; }
 #abertura { margin-top: 24px; }
 .virar { animation: virar .6s both; }
 @keyframes virar { from { transform: rotateY(90deg) scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -280,7 +294,7 @@ label.check input { width: auto; }
 .sel-item .adm-mini { width: 96px; height: 132px; font-size: 40px; margin-bottom: 4px; }
 .sel-item b { font-size: 13px; line-height: 1.2; }
 .sel-item small { opacity: .75; }
-.sel-item.r-lendaria { border-color: #f59e0b; } .sel-item.r-epica { border-color: #a855f7; } .sel-item.r-rara { border-color: #3b82f6; }
+.sel-item.r-divina { border-color: #fde68a; box-shadow: 0 0 8px #fde68a; } .sel-item.r-mitica { border-color: #f43f5e; } .sel-item.r-lendaria { border-color: #f59e0b; } .sel-item.r-epica { border-color: #a855f7; } .sel-item.r-rara { border-color: #3b82f6; }
 
 /* ----- Arena, sinergia, estrelas, álbuns e diárias ----- */
 .c-estrelas { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); z-index: 2; color: #fde047; font-size: 14px; letter-spacing: 1px;

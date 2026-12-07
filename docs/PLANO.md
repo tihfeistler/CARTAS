@@ -15,7 +15,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 - Empate: as cartas ficam na mesa e vão para quem vencer a próxima rodada; quem escolheu escolhe de novo.
 - Carta **Mestra** (hoje: Saitama, 1B): vence qualquer carta, menos as do grupo A.
 - **Versões**: o mesmo personagem pode ter várias cartas (Eren soldado, Titã de Ataque, Titã Fundador). Cada versão tem força própria (1-10), que define atributos, raridade e golpe. Elas contam como cartas diferentes no deck.
-- **Força → raridade**: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária. Os grupos A..H saem do ranking de poder (A = as mais fortes).
+- **Raridades (7)**: Comum, Incomum, Rara, Épica, Lendária, Mítica e Divina. Força → raridade: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária. Mítica (16 cartas) e Divina (6 cartas, a mais rara) são escolhidas à mão entre as formas máximas (listas MITICA e DIVINA em `scripts/gerar_cartas.py`). Chances dos pacotes também ficam lá (PACOTES); há o Pacote Lendário (3000 moedas, garante 1 lendária ou melhor). Os grupos A..H saem do ranking de poder (A = as mais fortes).
 - **Elementos**: Fogo vence Vento, Vento vence Terra, Terra vence Raio, Raio vence Água, Água vence Fogo. Quem tem vantagem ganha +10% no atributo escolhido (vale para os dois lados, não só para quem escolheu).
 - **Energia**: cada jogador começa com 1 e ganha +1 a cada 2 rodadas (máximo 5). Quem perde 2 rodadas seguidas ganha +1 extra, e cada nova derrota seguida dá mais +1; vencer uma rodada volta ao normal (empate não muda nada). Valores em `config.php` (energia_cada, energia_sequencia).
 - **Golpes**: cada personagem tem o seu golpe (nome, efeito e custo próprios), usado só na sua vez e uma vez por partida. Os efeitos possíveis:

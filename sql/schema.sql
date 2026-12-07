@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS cartas (
   versao VARCHAR(60) NULL,             -- fase/forma: Super Saiyajin 2, Mangekyou Sharingan...
   personagem VARCHAR(40) NULL,         -- id da carta base do personagem
   titulo VARCHAR(80) NOT NULL DEFAULT '',
-  raridade ENUM('comum','incomum','rara','epica','lendaria') NOT NULL,
+  raridade ENUM('comum','incomum','rara','epica','lendaria','mitica','divina') NOT NULL,
   mestra TINYINT(1) NOT NULL DEFAULT 0, -- vence todas, menos as do grupo A
   descricao VARCHAR(255) NOT NULL DEFAULT '',
   elemento VARCHAR(10) NULL,           -- fogo, vento, terra, raio, agua

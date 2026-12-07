@@ -1266,7 +1266,7 @@
    "versao": null,
    "personagem": "bills",
    "titulo": "Dragon Ball",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Especialista em técnicas de Dragon Ball.",
    "visual": {
@@ -1302,7 +1302,7 @@
    "versao": null,
    "personagem": "whis",
    "titulo": "Dragon Ball",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Dragon Ball.",
    "visual": {
@@ -1373,7 +1373,7 @@
    "versao": null,
    "personagem": "jiren",
    "titulo": "Dragon Ball",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Aguenta qualquer pancada de Dragon Ball.",
    "visual": {
@@ -6789,7 +6789,7 @@
    "versao": null,
    "personagem": "meruem",
    "titulo": "Hunter x Hunter",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Especialista em técnicas de Hunter x Hunter.",
    "visual": {
@@ -7684,7 +7684,7 @@
    "versao": null,
    "personagem": "saitama",
    "titulo": "One Punch Man",
-   "raridade": "lendaria",
+   "raridade": "divina",
    "mestra": true,
    "descricao": "Herói por hobby que vence com um soco.",
    "visual": {
@@ -8830,7 +8830,7 @@
    "versao": null,
    "personagem": "acnologia",
    "titulo": "Fairy Tail",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Aguenta qualquer pancada de Fairy Tail.",
    "visual": {
@@ -16702,7 +16702,7 @@
    "versao": null,
    "personagem": "alucard",
    "titulo": "Hellsing",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Especialista em técnicas de Hellsing.",
    "visual": {
@@ -21912,7 +21912,7 @@
    "versao": "Instinto Superior",
    "personagem": "goku",
    "titulo": "Dragon Ball",
-   "raridade": "lendaria",
+   "raridade": "divina",
    "mestra": false,
    "descricao": "Goku na fase Instinto Superior. Rápido e difícil de acertar.",
    "visual": {
@@ -22091,7 +22091,7 @@
    "versao": "Ego Superior",
    "personagem": "vegeta",
    "titulo": "Dragon Ball",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Vegeta na fase Ego Superior. Lutador de linha de frente.",
    "visual": {
@@ -22199,7 +22199,7 @@
    "versao": "Gohan Fera",
    "personagem": "gohan",
    "titulo": "Dragon Ball",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Gohan na fase Gohan Fera. Especialista em técnicas.",
    "visual": {
@@ -22451,7 +22451,7 @@
    "versao": "Seis Caminhos",
    "personagem": "naruto-uzumaki",
    "titulo": "Naruto",
-   "raridade": "lendaria",
+   "raridade": "divina",
    "mestra": false,
    "descricao": "Naruto Uzumaki na fase Seis Caminhos. Especialista em técnicas.",
    "visual": {
@@ -22630,7 +22630,7 @@
    "versao": "Rinnegan",
    "personagem": "sasuke-uchiha",
    "titulo": "Naruto",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Sasuke Uchiha na fase Rinnegan. Especialista em técnicas.",
    "visual": {
@@ -22808,7 +22808,7 @@
    "versao": "Seis Caminhos",
    "personagem": "madara-uchiha",
    "titulo": "Naruto",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Madara Uchiha na fase Seis Caminhos. Especialista em técnicas.",
    "visual": {
@@ -22988,7 +22988,7 @@
    "versao": "Gear 5",
    "personagem": "monkey-d-luffy",
    "titulo": "One Piece",
-   "raridade": "lendaria",
+   "raridade": "divina",
    "mestra": false,
    "descricao": "Monkey D. Luffy na fase Gear 5. Especialista em técnicas.",
    "visual": {
@@ -23204,7 +23204,7 @@
    "versao": "Mugetsu",
    "personagem": "ichigo-kurosaki",
    "titulo": "Bleach",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Ichigo Kurosaki na fase Mugetsu. Especialista em técnicas.",
    "visual": {
@@ -23312,7 +23312,7 @@
    "versao": "Expansão de Domínio",
    "personagem": "gojo-satoru",
    "titulo": "Jujutsu Kaisen",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Gojo Satoru na fase Expansão de Domínio. Especialista em técnicas.",
    "visual": {
@@ -23348,7 +23348,7 @@
    "versao": "Forma Verdadeira",
    "personagem": "sukuna",
    "titulo": "Jujutsu Kaisen",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Sukuna na fase Forma Verdadeira. Especialista em técnicas.",
    "visual": {
@@ -23633,7 +23633,7 @@
    "versao": "Titã Fundador",
    "personagem": "eren-yeager",
    "titulo": "Attack on Titan",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Eren Yeager na fase Titã Fundador. Aguenta qualquer pancada.",
    "visual": {
@@ -24136,7 +24136,7 @@
    "versao": "Armadura Divina",
    "personagem": "seiya-de-pegaso",
    "titulo": "Saint Seiya",
-   "raridade": "lendaria",
+   "raridade": "divina",
    "mestra": false,
    "descricao": "Seiya de Pégaso na fase Armadura Divina. Rápido e difícil de acertar.",
    "visual": {
@@ -24280,7 +24280,7 @@
    "versao": "Armadura Divina",
    "personagem": "ikki-de-fenix",
    "titulo": "Saint Seiya",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Ikki de Fênix na fase Armadura Divina. Lutador de linha de frente.",
    "visual": {
@@ -24890,7 +24890,7 @@
    "versao": "Monarca das Sombras",
    "personagem": "sung-jinwoo",
    "titulo": "Solo Leveling",
-   "raridade": "lendaria",
+   "raridade": "divina",
    "mestra": false,
    "descricao": "Sung Jinwoo na fase Monarca das Sombras. Especialista em técnicas.",
    "visual": {
@@ -24926,7 +24926,7 @@
    "versao": "Lorde Demônio",
    "personagem": "rimuru-tempest",
    "titulo": "Tensura",
-   "raridade": "lendaria",
+   "raridade": "mitica",
    "mestra": false,
    "descricao": "Rimuru Tempest na fase Lorde Demônio. Especialista em técnicas.",
    "visual": {
@@ -24999,11 +24999,13 @@
    "preco": 100,
    "qtd_cartas": 4,
    "chances": {
-    "comum": 62,
-    "incomum": 26,
-    "rara": 9,
-    "epica": 2.5,
-    "lendaria": 0.5
+    "comum": 66,
+    "incomum": 25,
+    "rara": 7,
+    "epica": 1.7,
+    "lendaria": 0.25,
+    "mitica": 0.04,
+    "divina": 0.01
    },
    "garantia": null
   },
@@ -25014,11 +25016,13 @@
    "preco": 300,
    "qtd_cartas": 5,
    "chances": {
-    "comum": 35,
-    "incomum": 35,
-    "rara": 20,
-    "epica": 8,
-    "lendaria": 2
+    "comum": 40,
+    "incomum": 36,
+    "rara": 18,
+    "epica": 5,
+    "lendaria": 0.85,
+    "mitica": 0.13,
+    "divina": 0.02
    },
    "garantia": "rara"
   },
@@ -25029,12 +25033,29 @@
    "preco": 1000,
    "qtd_cartas": 5,
    "chances": {
-    "incomum": 30,
-    "rara": 40,
-    "epica": 22,
-    "lendaria": 8
+    "incomum": 35,
+    "rara": 42,
+    "epica": 19,
+    "lendaria": 3.5,
+    "mitica": 0.45,
+    "divina": 0.05
    },
    "garantia": "epica"
+  },
+  {
+   "id": "lendario",
+   "nome": "Pacote Lendário",
+   "descricao": "5 cartas com pelo menos 1 lendária. A melhor chance de Mítica e Divina.",
+   "preco": 3000,
+   "qtd_cartas": 5,
+   "chances": {
+    "rara": 45,
+    "epica": 40,
+    "lendaria": 13,
+    "mitica": 1.8,
+    "divina": 0.2
+   },
+   "garantia": "lendaria"
   }
  ]
 }

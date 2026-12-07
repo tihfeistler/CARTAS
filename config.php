@@ -76,7 +76,7 @@ $config = [
     ],
     'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
     'venda_repetida' => [          // moedas por carta repetida vendida
-        'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250,
+        'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],
 ];
 if (is_file(__DIR__ . '/config.local.php')) {

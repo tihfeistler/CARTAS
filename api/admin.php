@@ -49,7 +49,7 @@ function admin_carta(array $in): array
         $val[$a['id']] = $n;
     }
     $rar = (string)($in['raridade'] ?? '');
-    if (!in_array($rar, ['comum', 'incomum', 'rara', 'epica', 'lendaria'], true)) {
+    if (!in_array($rar, RARIDADES, true)) {
         falhar('Raridade inválida.');
     }
     $grupo = strtoupper((string)($in['grupo'] ?? ''));

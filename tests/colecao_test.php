@@ -130,6 +130,17 @@ $porIdx = array_column($r['diarias'], null, 'idx');
 ok($porIdx[0]['progresso'] === 1 && !chamar($jar, 'extras', 'resgatar_diaria', ['idx' => 0])['ok'], 'baú conta 1 de 3 e ainda não abre');
 ok(chamar($jar, 'extras', 'novidades')['ok'], 'novidades do início funcionam com as diárias');
 
+// ----- Raridades: 7 níveis e Pacote Lendário -----
+$cat2 = array_column(chamar($jar, 'colecao', 'catalogo')['cartas'], null, 'id');
+$porRar = array_count_values(array_column($cat2, 'raridade'));
+ok(($porRar['divina'] ?? 0) >= 5 && ($porRar['divina'] ?? 0) < ($porRar['mitica'] ?? 0) && ($porRar['mitica'] ?? 0) < ($porRar['lendaria'] ?? 0),
+    'Divina < Mítica < Lendária em quantidade de cartas (' . ($porRar['divina'] ?? 0) . '/' . ($porRar['mitica'] ?? 0) . '/' . ($porRar['lendaria'] ?? 0) . ')');
+ok($cat2['goku-instinto-superior']['raridade'] === 'divina' && $cat2['bills']['raridade'] === 'mitica', 'Goku Instinto Superior é Divina e Bills é Mítica');
+db()->prepare('UPDATE usuarios SET moedas = 3000 WHERE id = ?')->execute([$uid]);
+$r = chamar($jar, 'loja', 'abrir', ['pacote' => 'lendario']);
+$rs = array_map(fn($id) => $cat2[$id]['raridade'], $r['cartas'] ?? []);
+ok($r['ok'] && count($rs) === 5 && array_intersect($rs, ['lendaria', 'mitica', 'divina']), 'Pacote Lendário garante uma lendária ou melhor: ' . implode(', ', $rs));
+
 // ----- Arenas e versos (Loja) -----
 $v = chamar($jar, 'loja', 'visuais');
 $arenas = array_column($v['arenas'], null, 'id');

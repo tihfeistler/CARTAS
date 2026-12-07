@@ -291,7 +291,7 @@ async function telaColecao() {
       <h2>Coleção <small>${tem} de ${total} cartas</small></h2>
       <div class="barra"><span style="width:${(100 * tem / total).toFixed(1)}%"></span></div>
       <div class="filtros">
-        ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
+        ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
         <button id="ver-albuns">📖 Álbuns por anime</button>
         <button id="vender" ${repetidas ? '' : 'disabled'} title="Repetidas também servem para evoluir cartas (estrelas). Clique numa carta para evoluir.">Vender ${repetidas} repetida(s)</button>
       </div>
@@ -449,7 +449,7 @@ async function telaLoja() {
       <div class="pacote p-${esc(p.id)}">
         <div class="pac-arte">${esc(p.qtd_cartas)}<small>cartas</small></div>
         <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
-        <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v}%</b></li>`).join('')}</ul>
+        <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%</b></li>`).join('')}</ul>
         <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.desconto ? `<s>${p.preco_normal}</s> ` : ''}${p.preco} moedas</button>
         ${p.desconto ? `<p class="ok">Evento: ${p.desconto}% de desconto!</p>` : ''}
       </div>`).join('')}

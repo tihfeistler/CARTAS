@@ -63,7 +63,7 @@ ok($r['ok'], 'deck válido é salvo');
 $r = chamar($j['a'], 'loja', 'abrir', ['pacote' => 'avancado']);
 $rars = array_map(fn($id) => array_values(array_filter($cat['cartas'], fn($c) => $c['id'] === $id))[0]['raridade'], $r['cartas'] ?? []);
 ok($r['ok'] && count($r['cartas']) === 5 && $r['usuario']['moedas'] === 200, 'abre pacote avançado (5 cartas, -300 moedas)');
-ok((bool)array_intersect($rars, ['rara', 'epica', 'lendaria']), 'pacote avançado garante uma rara ou melhor');
+ok((bool)array_intersect($rars, ['rara', 'epica', 'lendaria', 'mitica', 'divina']), 'pacote avançado garante uma rara ou melhor');
 ok(!chamar($j['a'], 'loja', 'abrir', ['pacote' => 'supremo'])['ok'], 'sem moedas não abre pacote');
 chamar($j['a'], 'loja', 'abrir', ['pacote' => 'basico']);
 chamar($j['a'], 'loja', 'abrir', ['pacote' => 'basico']);

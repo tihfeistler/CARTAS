@@ -2,7 +2,7 @@
 // Catálogo de cartas, coleção do jogador e sorteio de pacotes.
 declare(strict_types=1);
 
-const RARIDADES = ['comum', 'incomum', 'rara', 'epica', 'lendaria'];
+const RARIDADES = ['comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'];
 
 function atributos(): array
 {
@@ -403,7 +403,7 @@ function poder_carta(array $c): float
 function sortear_raridade(array $chances): string
 {
     $total = array_sum($chances);
-    $r = random_int(1, max(1, (int)round($total * 100))) / 100;
+    $r = random_int(1, max(1, (int)round($total * 1000))) / 1000;
     foreach ($chances as $rar => $p) {
         $r -= $p;
         if ($r <= 0) {

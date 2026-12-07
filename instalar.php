@@ -33,6 +33,7 @@ try {
         }
     }
     $pdo->exec('ALTER TABLE cartas MODIFY codigo VARCHAR(5) NOT NULL, MODIFY busca VARCHAR(100) NULL');
+    $pdo->exec("ALTER TABLE cartas MODIFY raridade ENUM('comum','incomum','rara','epica','lendaria','mitica','divina') NOT NULL");
     $tipoHab = $pdo->query("SHOW COLUMNS FROM cartas LIKE 'habilidade'")->fetch(PDO::FETCH_ASSOC)['Type'] ?? '';
     if (stripos($tipoHab, 'text') === false) {
         $pdo->exec('ALTER TABLE cartas MODIFY habilidade TEXT NULL');

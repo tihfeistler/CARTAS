@@ -42,6 +42,23 @@ FRASE = {'L': 'Lutador de linha de frente', 'V': 'Rápido e difícil de acertar'
          'E': 'Estrategista que vence pela cabeça', 'T': 'Aguenta qualquer pancada', 'B': 'Equilibrado em tudo'}
 CUSTO_EFEITO = {'espiar': 1, 'trocar': 1, 'foco': 2, 'escudo': 2}
 GRUPOS = 'ABCDEFGH'
+# Raridades acima de Lendária: só as formas máximas, poucas cartas (Divina = a mais rara de todas).
+DIVINA = {'saitama', 'goku-instinto-superior', 'seiya-de-pegaso-armadura-divina', 'monkey-d-luffy-gear-5',
+          'naruto-uzumaki-seis-caminhos', 'sung-jinwoo-monarca-das-sombras'}
+MITICA = {'bills', 'whis', 'jiren', 'madara-uchiha-seis-caminhos', 'sukuna-forma-verdadeira', 'gojo-satoru-expansao-de-dominio',
+          'ichigo-kurosaki-mugetsu', 'eren-yeager-tita-fundador', 'vegeta-ego-superior', 'sasuke-uchiha-rinnegan',
+          'rimuru-tempest-lorde-demonio', 'meruem', 'acnologia', 'ikki-de-fenix-armadura-divina', 'alucard', 'gohan-gohan-fera'}
+PACOTES = [  # chances em %; garantia = pelo menos 1 carta dessa raridade ou melhor
+    {'id': 'basico', 'nome': 'Pacote Básico', 'descricao': '4 cartas. Bom para completar a coleção.', 'preco': 100, 'qtd_cartas': 4,
+     'chances': {'comum': 66, 'incomum': 25, 'rara': 7, 'epica': 1.7, 'lendaria': 0.25, 'mitica': 0.04, 'divina': 0.01}, 'garantia': None},
+    {'id': 'avancado', 'nome': 'Pacote Avançado', 'descricao': '5 cartas com pelo menos 1 rara.', 'preco': 300, 'qtd_cartas': 5,
+     'chances': {'comum': 40, 'incomum': 36, 'rara': 18, 'epica': 5, 'lendaria': 0.85, 'mitica': 0.13, 'divina': 0.02}, 'garantia': 'rara'},
+    {'id': 'supremo', 'nome': 'Pacote Supremo', 'descricao': '5 cartas com pelo menos 1 épica.', 'preco': 1000, 'qtd_cartas': 5,
+     'chances': {'incomum': 35, 'rara': 42, 'epica': 19, 'lendaria': 3.5, 'mitica': 0.45, 'divina': 0.05}, 'garantia': 'epica'},
+    {'id': 'lendario', 'nome': 'Pacote Lendário', 'descricao': '5 cartas com pelo menos 1 lendária. A melhor chance de Mítica e Divina.', 'preco': 3000, 'qtd_cartas': 5,
+     'chances': {'rara': 45, 'epica': 40, 'lendaria': 13, 'mitica': 1.8, 'divina': 0.2}, 'garantia': 'lendaria'},
+]
+RARIDADES = ['comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina']
 
 
 def slug(t):
@@ -131,7 +148,8 @@ def main():
         if f['versao'] and cid != pers:
             desc = f"{f['nome']} na fase {f['versao']}. {FRASE[f['perfil']]}."
         k = {'id': cid, 'codigo': '', 'grupo': '', 'nome': f['nome'], 'versao': f['versao'] or None,
-             'personagem': pers, 'titulo': an['nome'], 'raridade': raridade(f['forca']), 'mestra': f['mestra'],
+             'personagem': pers, 'titulo': an['nome'],
+             'raridade': 'divina' if cid in DIVINA else 'mitica' if cid in MITICA else raridade(f['forca']), 'mestra': f['mestra'],
              'descricao': desc, 'visual': {'cor1': an['cor1'], 'cor2': an['cor2'], 'emblema': an['emblema'],
                         'sexto': SEXTO.get(an['nome'], SEXTO_PADRAO)[0], 'sexto_curto': SEXTO.get(an['nome'], SEXTO_PADRAO)[1]},
              'valores': valores(cid, f['forca'], f['perfil']), 'elemento': el,
@@ -172,11 +190,14 @@ def main():
     sem = sorted(a for a in animes if a not in SEXTO)
     print('animes com o 6º atributo padrão (Aura):', ', '.join(sem))
     novo['cartas'] = saida
-    novo['pacotes'] = antigo['pacotes']
+    novo['pacotes'] = PACOTES
     SAIDA.write_text(json.dumps(novo, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     base = sum(1 for k in saida if k['id'] == k['personagem'])
     print(f'{len(saida)} cartas ({base} personagens + {len(saida) - base} versões) de {len(animes)} animes')
-    for r in ['comum', 'incomum', 'rara', 'epica', 'lendaria']:
+    falta = (DIVINA | MITICA) - {k['id'] for k in saida}
+    if falta:
+        sys.exit('ids de Mítica/Divina não existem: ' + ', '.join(sorted(falta)))
+    for r in RARIDADES:
         print(' ', r, sum(1 for k in saida if k['raridade'] == r))
 
 
