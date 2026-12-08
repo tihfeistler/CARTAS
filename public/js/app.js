@@ -408,30 +408,22 @@ async function telaDeck() {
   let deck = j.deck.filter((id) => col[id]);
   const tam = S.catalogo.tamanho_deck;
   const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
-  const custo = (id) => ((S.catalogo.deck_custo || {})[S.cartas[id].raridade] || 1) + (S.cartas[id].mestra ? S.catalogo.deck_custo_capita || 0 : 0);
-  const maxPts = S.catalogo.deck_pontos_max || 0;
-  const pontos = () => deck.reduce((t, id) => t + custo(id), 0);
-  const comPreco = (c, html) => html.replace('<div class="carta', `<div data-pts="${custo(c.id)} pts" class="com-pts carta`);
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
-    const pts = pontos();
-    $('#deck-pts').innerHTML = maxPts ? `<b class="${pts > maxPts ? 'ruim' : ''}">${pts}/${maxPts} pontos</b>` : '';
-    $('#no-deck').innerHTML = deck.map((id) => comPreco(S.cartas[id], cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] }))).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
     const sin = sinergiaDeck(deck);
     $('#sinergia').innerHTML = sin.length
       ? sin.map((x) => `<span class="chip">${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
       : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime para ganhar bônus.</span>`;
     const busca = buscaCartas();
-    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => comPreco(c, cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] }))).join('');
-    $('#salvar-deck').disabled = deck.length !== tam || (maxPts && pts > maxPts);
+    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
+    $('#salvar-deck').disabled = deck.length !== tam;
   };
   tela.innerHTML = `
   <section>
     <div class="cabecalho">
       <h2>Meu deck <small id="deck-cont"></small></h2>
-      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Capitã e 1 Divina). Cada carta custa pontos pela raridade
-        (${Object.entries(S.catalogo.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')}; a Capitã custa +${S.catalogo.deck_custo_capita || 0}) e o deck pode ter até ${S.catalogo.deck_pontos_max} pontos. Clique numa carta para tirar ou pôr.</p>
-      <div id="deck-pts" class="deck-pts"></div>
+      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Capitã e 1 Divina; o resto é livre). Clique numa carta para tirar ou pôr.</p>
       <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
     </div>
     <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade"></div>
@@ -445,7 +437,6 @@ async function telaDeck() {
     else if (deck.length >= tam) return aviso(`O deck já tem ${tam} cartas.`);
     else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Capitã no deck.');
     else if (S.cartas[id].raridade === 'divina' && deck.some((x) => S.cartas[x].raridade === 'divina')) return aviso('Só cabe 1 carta Divina no deck.');
-    else if (maxPts && pontos() + custo(id) > maxPts) return aviso(`Passa do limite de ${maxPts} pontos. Tire alguma carta forte antes.`);
     else deck.push(id);
     desenhar();
   };

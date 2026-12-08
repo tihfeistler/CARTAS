@@ -88,10 +88,8 @@ foreach (array_slice($mesmo, 0, 3) as $id) {
     dar_carta($uid, $id);
 }
 $novo = array_merge([$alvo], array_slice($mesmo, 0, 3));
-// Completa com as cartas mais baratas da coleção (o deck tem limite de pontos por raridade).
-$custos = config('deck_custo');
+// Completa com outras cartas da coleção.
 $resto = array_values(array_filter(array_keys($col), fn($id) => isset($cat[$id]) && !in_array($id, $novo, true) && $cat[$id]['titulo'] !== $anime && !$cat[$id]['mestra']));
-usort($resto, fn($a, $b) => $custos[$cat[$a]['raridade']] <=> $custos[$cat[$b]['raridade']]);
 foreach ($resto as $id) {
     if (count($novo) < 12) {
         $novo[] = $id;
@@ -104,16 +102,19 @@ foreach ($caps as $id) {
 }
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => array_merge($caps, array_slice($novo, 2))]);
 ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'Capitã'), 'deck com 2 Capitãs é recusado: ' . ($r['erro'] ?? ''));
-ok(deck_pontos([$caps[0]]) === 1 + (int)config('deck_custo_capita'), 'Capitã comum custa 1 + ' . config('deck_custo_capita') . ' pontos');
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
-ok($r['ok'], 'salva deck com 4 cartas de ' . $anime . ' (' . deck_pontos($novo) . ' pontos) ' . ($r['erro'] ?? ''));
-// Limite de pontos: um deck só de cartas caras é recusado.
+ok($r['ok'], 'salva deck com 4 cartas de ' . $anime . ' ' . ($r['erro'] ?? ''));
+// Sem limite de pontos: 12 épicas cabem no deck.
 $caras = array_slice(array_values(array_filter(array_keys($cat), fn($id) => $cat[$id]['raridade'] === 'epica' && !$cat[$id]['mestra'])), 0, 12);
 foreach ($caras as $id) {
     dar_carta($uid, $id);
 }
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $caras]);
-ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'pontos'), 'deck com 12 épicas (' . deck_pontos($caras) . ' pontos) passa do limite: ' . ($r['erro'] ?? ''));
+ok($r['ok'], 'deck com 12 épicas é aceito (sem limite de pontos) ' . ($r['erro'] ?? ''));
+$auto = chamar($jar, 'colecao', 'deck_automatico', null, [])['deck'] ?? [];
+$capsAuto = count(array_filter($auto, fn($id) => $cat[$id]['mestra']));
+ok(count($auto) === 12 && $capsAuto <= 1, 'Montar o mais forte preenche as 12 cartas (' . count($auto) . ', Capitãs: ' . $capsAuto . ')');
+ok(chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $auto])['ok'], 'o deck montado automaticamente pode ser salvo');
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'normal']);
 $p = $r['partida'];
