@@ -9,7 +9,7 @@
 //   'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], ...],
 // Cada carta tem o próprio golpe: 'habilidade' => ['nome' => 'Kamehameha', 'efeito' => 'bonus', 'valor' => 50, 'custo' => 4].
 //   'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
-//   'bonus_estrela' => 2,                         // % por estrela acima de 1 (cartas evoluídas)
+//   'bonus_estrela' => 3,                         // % por estrela (nível 1 = carta normal, 6 = 5★)
 //   'energia_cada' => 2,       // +1 de energia para os dois a cada 2 rodadas (sem isso: 'por_rodada' toda rodada)
 //   'energia_sequencia' => 2,  // perdeu 2 seguidas: +1 extra; 3ª seguida: +1; 4ª: +1... vencer zera
 // ]

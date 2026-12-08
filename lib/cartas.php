@@ -219,10 +219,10 @@ function evoluir_carta(int $uid, string $cartaId): int
         $est = max(1, (int)$r['estrelas']);
         $custo = custo_evoluir($est);
         if ($custo === null) {
-            falhar('Esta carta já está no nível máximo.');
+            falhar('Esta carta já tem 5 estrelas.');
         }
         if ((int)$r['quantidade'] - 1 < $custo) {
-            falhar("Precisa de $custo repetida(s) desta carta para evoluir.");
+            falhar("Precisa de $custo repetida(s) desta carta para fundir.");
         }
         $pdo->prepare('UPDATE colecao SET quantidade = quantidade - ?, estrelas = estrelas + 1 WHERE usuario_id = ? AND carta_id = ?')
             ->execute([$custo, $uid, $cartaId]);

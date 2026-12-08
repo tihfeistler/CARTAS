@@ -57,7 +57,7 @@ function cartaHTML(c, o = {}) {
       ${o.selo ? `<span class="c-selo">${esc(o.selo)}</span>` : ''}
       ${c.mestra ? '<span class="c-mestra" title="Vence qualquer carta, menos as do grupo A">MESTRA</span>' : ''}
       ${o.qtd > 1 ? `<span class="c-qtd">x${o.qtd}</span>` : ''}
-      ${o.estrelas > 1 ? `<span class="c-estrelas" title="${o.estrelas} estrelas: +${(o.estrelas - 1) * (DADOS.bonus_estrela || 2)}% em todos os atributos">${'★'.repeat(o.estrelas)}</span>` : ''}
+      ${o.estrelas > 1 ? `<span class="c-estrelas" title="${o.estrelas - 1} estrela(s) de fusão: +${(o.estrelas - 1) * (DADOS.bonus_estrela || 3)}% em todos os atributos">${'★'.repeat(o.estrelas - 1)}</span>` : ''}
       ${o.nova ? '<span class="c-nova">NOVA!</span>' : ''}
       ${o.grande ? '' : `<button class="c-zoom" data-ampliar="${esc(c.id)}" title="Ver carta grande">⤢</button>`}
       <div class="c-rodape">

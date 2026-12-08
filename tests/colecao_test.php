@@ -38,11 +38,11 @@ $deck = $m['deck'];
 
 // ----- Estrelas -----
 $alvo = $deck[0];
-dar_carta($uid, $alvo, 3); // 4 cópias: 3 repetidas
+dar_carta($uid, $alvo, 8); // 9 cópias
 $r = chamar($jar, 'colecao', 'evoluir', ['id' => $alvo]);
-ok($r['ok'] && $r['estrelas'] === 2 && $r['colecao'][$alvo] === 3, 'evoluir: 1 repetida sobe para 2 estrelas');
+ok($r['ok'] && $r['estrelas'] === 2 && $r['colecao'][$alvo] === 7, 'fusão: 3 iguais viram 1 de 1★ (gasta 2 repetidas)');
 $r = chamar($jar, 'colecao', 'evoluir', ['id' => $alvo]);
-ok($r['ok'] && $r['estrelas'] === 3 && $r['colecao'][$alvo] === 1, 'evoluir: 2 repetidas sobem para 3 estrelas');
+ok($r['ok'] && $r['estrelas'] === 3 && $r['colecao'][$alvo] === 1, 'fusão: 3 de 1★ viram 1 de 2★ (9 cópias no total)');
 $r = chamar($jar, 'colecao', 'evoluir', ['id' => $alvo]);
 ok(!$r['ok'] && str_contains($r['erro'], 'repetida'), 'sem repetidas suficientes não evolui');
 ok(chamar($jar, 'colecao', 'minha')['estrelas'][$alvo] === 3, 'coleção mostra as estrelas');
@@ -99,7 +99,7 @@ ok($g['visual']['verso_meu']['id'] === 'kame' && $g['visual']['verso_dele']['id'
 ok(!empty($g['carta']['visual']['sexto']), '6º atributo com nome do anime na carta: ' . ($g['carta']['visual']['sexto'] ?? '?'));
 ok(($g['sinergia'][$anime] ?? 0) === 9, "sinergia de $anime com 4 cartas: +9%");
 $est = json_decode((string)db()->query('SELECT estado FROM partidas WHERE id = ' . (int)$p['id'])->fetchColumn(), true);
-ok(($est['estrelas']['1'][$alvo] ?? 0) === 3, 'a carta evoluída entra na partida com 3 estrelas');
+ok(($est['estrelas']['1'][$alvo] ?? 0) === 3, 'a carta fundida entra na partida com 2★ (nível 3)');
 $viuEnergia = false;
 for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
     if ($p['jogo']['minha_vez']) {

@@ -186,7 +186,7 @@ function telaLobby() {
         <li><b>6º atributo (energia):</b> cada anime chama a sua energia de um jeito: Chakra, Ki, Haki, Cosmo, Nen, Mana... É o mesmo atributo, então Chakra 62 enfrenta Ki 87 normalmente. Animes sem energia própria usam Aura.</li>
         <li><b>Visual:</b> na Loja você escolhe a arena (o fundo da partida) e o verso das suas cartas. É só aparência, não muda o jogo.</li>
         <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas.</li>
-        <li><b>Estrelas:</b> cartas repetidas evoluem a carta (até 5 ★). Cada estrela acima de 1 dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
+        <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★. Cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
         <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 30} rodadas.</li>
       </ul>
     </details>
@@ -293,7 +293,7 @@ async function telaColecao() {
       <div class="filtros">
         ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
         <button id="ver-albuns">📖 Álbuns por anime</button>
-        <button id="vender" ${repetidas ? '' : 'disabled'} title="Repetidas também servem para evoluir cartas (estrelas). Clique numa carta para evoluir.">Vender ${repetidas} repetida(s)</button>
+        <button id="vender" ${repetidas ? '' : 'disabled'} title="Repetidas também servem para fundir cartas (estrelas). Clique numa carta para fundir.">Vender ${repetidas} repetida(s)</button>
       </div>
       ${filtroBuscaHTML()}
     </div>
@@ -326,16 +326,20 @@ async function telaColecao() {
   desenhar();
 }
 
-// Painel de estrelas na carta ampliada: quantas repetidas tem e o botão de evoluir.
+// Painel de fusão na carta ampliada: 3 iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
+// estrelas = nível guardado (1 = carta normal, 6 = 5★).
 function evoluirHTML(id, qtd, estrelas) {
+  const est = Math.max(0, (estrelas || 1) - 1);
   const rep = Math.max(0, qtd - 1);
-  const custo = (S.catalogo.custo_estrela || {})[estrelas + 1];
-  const bonus = (estrelas - 1) * S.catalogo.bonus_estrela;
-  return `<div class="evoluir"><div class="estrelas-grandes">${'★'.repeat(estrelas)}${'☆'.repeat(5 - estrelas)}</div>
-    <p>${bonus ? `+${bonus}% em todos os atributos. ` : ''}Você tem ${qtd} cópia(s) (${rep} repetida(s)).</p>
-    ${custo == null ? '<p class="ok">Nível máximo!</p>'
-      : `<button class="principal" data-evoluir="${esc(id)}" ${rep >= custo ? '' : 'disabled'}>Evoluir para ${estrelas + 1}★ (gasta ${custo} repetida${custo > 1 ? 's' : ''})</button>
-         <p class="sub">${estrelas + 1}★ dá +${estrelas * S.catalogo.bonus_estrela}% em todos os atributos.</p>`}</div>`;
+  const custo = (S.catalogo.custo_estrela || {})[est + 2];
+  const b = S.catalogo.bonus_estrela;
+  const precisa = 3 ** (est + 1);
+  return `<div class="evoluir"><div class="estrelas-grandes">${'★'.repeat(est)}${'☆'.repeat(5 - est)}</div>
+    <p>${est ? `${est}★: +${est * b}% em todos os atributos. ` : 'Carta normal, sem estrelas. '}Você tem ${qtd} cópia(s) (${rep} repetida(s)).</p>
+    ${custo == null ? '<p class="ok">5 estrelas: nível máximo!</p>'
+      : `<button class="principal" data-evoluir="${esc(id)}" ${rep >= custo ? '' : 'disabled'}>Fundir para ${est + 1}★</button>
+         <p class="sub">${est === 0 ? '3 cartas iguais viram 1 de 1★' : `3 cartas de ${est}★ viram 1 de ${est + 1}★`} (${precisa} cópias no total; faltam ${Math.max(0, custo - rep)}).
+         ${est + 1}★ dá +${(est + 1) * b}% em todos os atributos.</p>`}</div>`;
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-evoluir]');
@@ -343,7 +347,7 @@ document.addEventListener('click', async (e) => {
   b.disabled = true;
   try {
     const r = await api('colecao', 'evoluir', { id: b.dataset.evoluir });
-    aviso(`${nomeAtributoCarta(b.dataset.evoluir)} agora tem ${r.estrelas}★!`, 'ok');
+    aviso(`Fusão feita! ${nomeAtributoCarta(b.dataset.evoluir)} agora tem ${r.estrelas - 1}★.`, 'ok');
     fecharAmpliada();
     if (location.hash.startsWith('#colecao')) telaColecao();
   } catch (err) { aviso(err.message); b.disabled = false; }
@@ -622,7 +626,7 @@ function mostrarPartida(p) {
   const ex = g.extras_carta || {};
   const chips = [];
   if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
-  if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(g.estrelas)} +${ex.estrelas}%</span>`);
+  if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
   $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);

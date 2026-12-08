@@ -55,9 +55,10 @@ $config = [
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     'sinergia' => [2 => 3, 3 => 6, 4 => 9, 5 => 12],   // quantidade no deck => bônus (5 ou mais = 12%)
-    // ----- Estrelas: repetidas evoluem a carta (1 a 5 estrelas), +% em todos os atributos por estrela acima de 1.
-    'bonus_estrela' => 2,
-    'custo_estrela' => [2 => 1, 3 => 2, 4 => 3, 5 => 4],  // cópias repetidas gastas para chegar a cada nível
+    // ----- Fusão (estrelas): 3 cartas iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
+    // No banco o nível vai de 1 (carta normal, sem estrela) a 6 (5★). Cópias totais: 1★ = 3, 2★ = 9, 3★ = 27, 4★ = 81, 5★ = 243.
+    'bonus_estrela' => 3,  // % em todos os atributos por estrela
+    'custo_estrela' => [2 => 2, 3 => 6, 4 => 18, 5 => 54, 6 => 162],  // repetidas gastas a mais para chegar a cada nível
     'estrelas_ia' => ['facil' => 1, 'normal' => 1, 'dificil' => 3],
     // ----- Álbum: completar todas as cartas de um anime paga moedas (por carta do álbum).
     'premio_album_por_carta' => 60,
