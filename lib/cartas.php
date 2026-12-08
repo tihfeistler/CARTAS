@@ -200,9 +200,10 @@ function estrelas(int $uid): array
 }
 
 /** Quantas cópias repetidas custa levar a carta ao próximo nível (null se já está no máximo). */
-function custo_evoluir(int $estrelasAtuais): ?int
+function custo_evoluir(int $estrelasAtuais, string $raridade = 'comum'): ?int
 {
-    $c = config('custo_estrela')[$estrelasAtuais + 1] ?? null;
+    $tabela = in_array($raridade, config('fusao_2em2') ?? [], true) ? config('custo_estrela_2em2') : config('custo_estrela');
+    $c = $tabela[$estrelasAtuais + 1] ?? null;
     return $c === null ? null : (int)$c;
 }
 
@@ -217,7 +218,7 @@ function evoluir_carta(int $uid, string $cartaId): int
             falhar('Você não tem esta carta.');
         }
         $est = max(1, (int)$r['estrelas']);
-        $custo = custo_evoluir($est);
+        $custo = custo_evoluir($est, (string)(catalogo()[$cartaId]['raridade'] ?? 'comum'));
         if ($custo === null) {
             falhar('Esta carta já tem 5 estrelas.');
         }

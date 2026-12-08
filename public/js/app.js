@@ -186,7 +186,7 @@ function telaLobby() {
         <li><b>6º atributo (energia):</b> cada anime chama a sua energia de um jeito: Chakra, Ki, Haki, Cosmo, Nen, Mana... É o mesmo atributo, então Chakra 62 enfrenta Ki 87 normalmente. Animes sem energia própria usam Aura.</li>
         <li><b>Visual:</b> na Loja você escolhe a arena (o fundo da partida) e o verso das suas cartas. É só aparência, não muda o jogo.</li>
         <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas.</li>
-        <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★. Cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
+        <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★ (Lendária, Mítica e Divina: de 2 em 2). Cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
         <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 30} rodadas.</li>
       </ul>
     </details>
@@ -331,14 +331,17 @@ async function telaColecao() {
 function evoluirHTML(id, qtd, estrelas) {
   const est = Math.max(0, (estrelas || 1) - 1);
   const rep = Math.max(0, qtd - 1);
-  const custo = (S.catalogo.custo_estrela || {})[est + 2];
+  const r = S.cartas[id] ? S.cartas[id].raridade : 'comum';
+  const dois = (S.catalogo.fusao_2em2 || []).includes(r);
+  const n = dois ? 2 : 3;
+  const custo = ((dois ? S.catalogo.custo_estrela_2em2 : S.catalogo.custo_estrela) || {})[est + 2];
   const b = S.catalogo.bonus_estrela;
-  const precisa = 3 ** (est + 1);
+  const precisa = n ** (est + 1);
   return `<div class="evoluir"><div class="estrelas-grandes">${'★'.repeat(est)}${'☆'.repeat(5 - est)}</div>
     <p>${est ? `${est}★: +${est * b}% em todos os atributos. ` : 'Carta normal, sem estrelas. '}Você tem ${qtd} cópia(s) (${rep} repetida(s)).</p>
     ${custo == null ? '<p class="ok">5 estrelas: nível máximo!</p>'
       : `<button class="principal" data-evoluir="${esc(id)}" ${rep >= custo ? '' : 'disabled'}>Fundir para ${est + 1}★</button>
-         <p class="sub">${est === 0 ? '3 cartas iguais viram 1 de 1★' : `3 cartas de ${est}★ viram 1 de ${est + 1}★`} (${precisa} cópias no total; faltam ${Math.max(0, custo - rep)}).
+         <p class="sub">${est === 0 ? `${n} cartas iguais viram 1 de 1★` : `${n} cartas de ${est}★ viram 1 de ${est + 1}★`} (${precisa} cópias no total; faltam ${Math.max(0, custo - rep)}).
          ${est + 1}★ dá +${(est + 1) * b}% em todos os atributos.</p>`}</div>`;
 }
 document.addEventListener('click', async (e) => {

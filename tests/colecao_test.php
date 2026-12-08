@@ -46,6 +46,11 @@ ok($r['ok'] && $r['estrelas'] === 3 && $r['colecao'][$alvo] === 1, 'fusão: 3 de
 $r = chamar($jar, 'colecao', 'evoluir', ['id' => $alvo]);
 ok(!$r['ok'] && str_contains($r['erro'], 'repetida'), 'sem repetidas suficientes não evolui');
 ok(chamar($jar, 'colecao', 'minha')['estrelas'][$alvo] === 3, 'coleção mostra as estrelas');
+dar_carta($uid, 'shanks', 4); // lendária: 2 em 2 (4 cópias = 2★)
+$r = chamar($jar, 'colecao', 'evoluir', ['id' => 'shanks']);
+ok($r['ok'] && $r['estrelas'] === 2 && $r['colecao']['shanks'] === 3, 'lendária: 2 iguais viram 1 de 1★');
+$r = chamar($jar, 'colecao', 'evoluir', ['id' => 'shanks']);
+ok($r['ok'] && $r['estrelas'] === 3 && $r['colecao']['shanks'] === 1, 'lendária: 2 de 1★ viram 1 de 2★ (4 cópias)');
 $r = chamar($jar, 'colecao', 'vender_repetidas', []);
 ok($r['ok'] && chamar($jar, 'colecao', 'minha')['estrelas'][$alvo] === 3, 'vender repetidas não tira estrelas');
 

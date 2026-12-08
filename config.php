@@ -59,6 +59,9 @@ $config = [
     // No banco o nível vai de 1 (carta normal, sem estrela) a 6 (5★). Cópias totais: 1★ = 3, 2★ = 9, 3★ = 27, 4★ = 81, 5★ = 243.
     'bonus_estrela' => 3,  // % em todos os atributos por estrela
     'custo_estrela' => [2 => 2, 3 => 6, 4 => 18, 5 => 54, 6 => 162],  // repetidas gastas a mais para chegar a cada nível
+    // Lendária, Mítica e Divina fundem de 2 em 2: 1★ = 2, 2★ = 4, 3★ = 8, 4★ = 16, 5★ = 32 cópias.
+    'fusao_2em2' => ['lendaria', 'mitica', 'divina'],
+    'custo_estrela_2em2' => [2 => 1, 3 => 2, 4 => 4, 5 => 8, 6 => 16],
     'estrelas_ia' => ['facil' => 1, 'normal' => 1, 'dificil' => 3],
     // ----- Álbum: completar todas as cartas de um anime paga moedas (por carta do álbum).
     'premio_album_por_carta' => 60,
