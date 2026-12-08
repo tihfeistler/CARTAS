@@ -3,6 +3,7 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
+require __DIR__ . '/../lib/decks.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
@@ -38,14 +39,29 @@ api(function (string $acao, array $in, string $metodo) {
             missoes_registrar($uid, 'album');
             return ['moedas' => $m, 'usuario' => usuario($uid)];
 
-        case 'salvar_deck':
+        case 'salvar_deck': // cartas (e nome) de um espaço; sem slot = o deck ativo
+            [, $ativo] = dk_info($uid);
             $ids = array_values(array_map('strval', (array)($in['cartas'] ?? [])));
-            if ($erro = validar_deck($ids, colecao($uid))) {
-                falhar($erro);
+            dk_salvar($uid, (int)($in['slot'] ?? $ativo), $ids, isset($in['nome']) ? (string)$in['nome'] : null);
+            return ['deck' => $ids] + dk_resposta($uid);
+
+        case 'decks': // todos os espaços de deck
+            return dk_resposta($uid);
+
+        case 'renomear_deck':
+            dk_renomear($uid, (int)($in['slot'] ?? 0), (string)($in['nome'] ?? ''));
+            return dk_resposta($uid);
+
+        case 'ativar_deck': // qual deck vai para as partidas
+            dk_ativar($uid, (int)($in['slot'] ?? 0));
+            return dk_resposta($uid);
+
+        case 'comprar_espaco':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
             }
-            db()->prepare('INSERT INTO decks (usuario_id, cartas) VALUES (?, ?) ON DUPLICATE KEY UPDATE cartas = VALUES(cartas)')
-                ->execute([$uid, json_encode($ids)]);
-            return ['deck' => $ids];
+            $preco = dk_comprar_espaco($uid);
+            return ['pago' => $preco, 'usuario' => usuario($uid)] + dk_resposta($uid);
 
         case 'deck_automatico':
             $ids = deck_automatico(colecao($uid));

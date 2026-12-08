@@ -342,3 +342,14 @@ CREATE TABLE IF NOT EXISTS conquistas (
   PRIMARY KEY (usuario_id, conquista, nivel),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Vários decks por jogador: espaços com nome. O deck ativo também fica copiado na tabela decks (usada nas partidas).
+CREATE TABLE IF NOT EXISTS decks_salvos (
+  usuario_id INT NOT NULL,
+  slot TINYINT NOT NULL,
+  nome VARCHAR(24) NOT NULL,
+  cartas JSON NOT NULL,
+  atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, slot),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -51,12 +51,22 @@ async function novidadesLobby() {
   let j;
   try { j = await api('extras', 'novidades', { _get: {} }); } catch (e) { return; }
   const partes = [];
-  if (j.destaque) partes.push(destaqueHTML(j.destaque));
-  j.eventos.forEach((e) => partes.push(`<div class="nov evento"><b>🎉 ${esc(e.nome)}</b> ${e.tipo === 'moedas' ? `+${e.valor}% de moedas nas partidas` : `${e.valor}% de desconto nos pacotes`}
-    <small>até ${dataBR(e.fim)}</small>${e.descricao ? `<br><span>${esc(e.descricao)}</span>` : ''}</div>`));
-  if (j.conquistas_prontas) partes.push(`<div class="nov missao"><b>🏅 ${j.conquistas_prontas} prêmio(s) de conquista para resgatar!</b> <button data-ir="perfil">Ver conquistas</button></div>`);
-  if (j.missoes_prontas) partes.push(`<div class="nov missao"><b>🎯 ${j.missoes_prontas} missão(ões) completa(s)!</b> <button data-ir="missoes">Resgatar prêmio</button></div>`);
-  caixa.innerHTML = partes.join('');
+  // Faixa "Hoje" do início: linhas curtas, cada uma com um atalho.
+  const linha = (ico, tit, txt, ir, botao, cls = '') => `<div class="lb-nov ${cls}"><span class="lb-nov-ico">${ico}</span>
+    <div><b>${tit}</b>${txt ? `<small>${txt}</small>` : ''}</div>${ir ? `<button data-ir="${ir}">${botao}</button>` : ''}</div>`;
+  if (j.destaque) {
+    const d = j.destaque;
+    partes.push(`<div class="lb-nov lb-semana" data-ir="loja"><span class="lb-nov-ico">${esc(d.emblema)}</span>
+      <div><small>⭐ Anime da semana · ${tempoRestante(d.segundos_restantes)}</small><b>${esc(d.anime)}</b>
+      <small>Pacote temático na Loja · +${d.bonus_moedas}% moedas com ${d.cartas_bonus}+ cartas dele</small></div></div>`);
+  }
+  j.eventos.forEach((e) => partes.push(linha('🎉', esc(e.nome), `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`, '', '', 'evento')));
+  if (j.diarias) {
+    const pr = j.missoes_prontas;
+    partes.push(linha('🎯', `Missões do dia ${j.diarias.feitas}/${j.diarias.total}`, pr ? `${pr} prêmio(s) para resgatar!` : 'Complete as 3 para abrir o baú', 'missoes', pr ? 'Resgatar' : 'Ver', pr ? 'pronta' : ''));
+  }
+  if (j.conquistas_prontas) partes.push(linha('🏅', 'Conquistas', `${j.conquistas_prontas} prêmio(s) para resgatar!`, 'perfil', 'Resgatar', 'pronta'));
+  caixa.innerHTML = partes.join('') || '<p class="sub">Nada de novo hoje.</p>';
   if (j.presentes.length) {
     const div = document.createElement('div');
     div.id = 'ampliada';
@@ -71,6 +81,7 @@ async function novidadesLobby() {
     api('extras', 'presentes_vistos', {}).catch(() => {});
     api('conta', 'eu', { _get: {} }).catch(() => {});
   }
+  return j;
 }
 
 // Faixa do anime da semana (início e Loja)

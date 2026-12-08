@@ -121,7 +121,7 @@ function rotear() {
   window.scrollTo(0, 0);
   document.body.classList.toggle('em-partida', rota === 'partida');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+  ({ lobby: telaLobby, colecao: telaColecao, deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -152,132 +152,7 @@ const NIVEIS_IA = [
   { id: 'dificil', nome: 'Difícil', desc: 'Cartas fortes, sempre com Capitã' },
 ];
 
-function telaLobby() {
-  const u = S.usuario;
-  const rec = S.catalogo.recompensas || {};
-  tela.innerHTML = `
-  <section class="lobby">
-    <div class="painel boas-vindas">
-      <div><h2>Olá, ${esc(u.nome)}!</h2><p>Escolha um modo e bora jogar.</p></div>
-      <div class="lobby-stats">
-        <span><b>${u.vitorias}</b>vitórias</span><span><b>${u.derrotas}</b>derrotas</span><span><b>${u.empates}</b>empates</span>
-        <span><b>${u.pontos}</b>pontos</span><button data-ir="perfil">👤 Perfil</button><button data-ir="deck">🃏 Meu deck</button>
-      </div>
-    </div>
-    ${S.tutorialFeito ? '' : `<div class="painel tut-chamada"><span class="modo-icone">🎓</span>
-      <div><h3>Primeira vez por aqui?</h3><p>Jogue o tutorial: uma partida curta com o treinador que ensina atributos, golpes, a Capitã e o par ou ímpar. Na primeira vez você ganha <b>🪙 200 moedas</b>.</p></div>
-      <button class="principal grande" data-tutorial>▶ Começar tutorial</button></div>`}
-    <div id="novidades"></div>
-    <div class="modos">
-      <div class="modo modo-ia">
-        <div class="modo-topo"><span class="modo-icone">🤖</span><div><h3>Contra o computador</h3><p>Treine e ganhe moedas.</p></div></div>
-        <div class="niveis">${NIVEIS_IA.map((n) => `<button data-nivel="${n.id}"><b>${n.nome}</b><small>${n.desc}</small>
-          <span class="nivel-premio">🪙 +${(rec['ia_' + n.id] || [0, 0])[0]} vitória · +${(rec['ia_' + n.id] || [0, 0])[1]} derrota</span></button>`).join('')}</div>
-        <button id="jogar-ia" class="principal grande">▶ Jogar</button>
-      </div>
-      <div class="modo modo-online">
-        <div class="modo-topo"><span class="modo-icone">🌐</span><div><h3>Online</h3><p>Contra outro jogador de nível parecido.</p></div></div>
-        <ul class="modo-info"><li>🪙 +${(rec.online || [0, 0])[0]} na vitória, +${(rec.online || [0, 0])[1]} na derrota</li><li>🏆 Vale pontos no ranking</li><li>⏱ ${S.catalogo.seg_por_jogada || 25}s por jogada</li></ul>
-        <button id="fila" class="principal grande">🔍 Procurar adversário</button>
-        <div id="fila-status"></div>
-      </div>
-      <div class="modo modo-sala">
-        <div class="modo-topo"><span class="modo-icone">🤝</span><div><h3>Sala com amigo</h3><p>Partida amistosa, sem prêmio.</p></div></div>
-        <button id="criar-sala" class="principal grande">＋ Criar sala</button>
-        <p class="ou">ou entre na sala de alguém</p>
-        <form id="f-sala" class="linha"><input name="codigo" placeholder="CÓDIGO" maxlength="6" required><button>Entrar</button></form>
-      </div>
-    </div>
-    <div class="painel modo-historia">
-      <span class="modo-icone">📖</span>
-      <div><h3>Modo História</h3><p>Um caminho por anime: 3 desafios e o chefe, a Capitã do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova desse anime.</p></div>
-      <button data-ir="historia" class="principal grande">▶ Ver os caminhos</button>
-    </div>
-    <details class="painel regras"><summary>Como se joga</summary>
-      <p><button data-tutorial>🎓 Jogar o tutorial (partida guiada)</button></p>
-      <ul>
-        <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
-        <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
-        <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
-        <li>A carta <b>CAPITÃ</b> (uma por anime) vence qualquer carta, menos as do grupo A (código terminado em A). Duas Capitãs se enfrentam pelo atributo.</li>
-        <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
-        <li><b>Energia:</b> começa com 1 e todos ganham +1 a cada ${S.catalogo.energia_cada || 1} rodadas (máximo 5). Quem está apanhando recebe ajuda: perdeu ${S.catalogo.energia_sequencia || 2} rodadas seguidas, ganha +1 extra, e cada nova derrota seguida dá mais +1. Ao vencer uma rodada, volta ao normal.</li>
-        <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
-          ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
-        <li><b>6º atributo (energia):</b> cada anime chama a sua energia de um jeito: Chakra, Ki, Haki, Cosmo, Nen, Mana... É o mesmo atributo, então Chakra 62 enfrenta Ki 87 normalmente. Animes sem energia própria usam Aura.</li>
-        <li><b>Visual:</b> na Loja você escolhe a arena (o fundo da partida) e o verso das suas cartas. É só aparência, não muda o jogo.</li>
-        <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas.</li>
-        <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★ (Lendária, Mítica e Divina: de 2 em 2). Cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
-        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 30} rodadas.</li>
-      </ul>
-    </details>
-  </section>`;
-  novidadesLobby();
-  tela.querySelectorAll('[data-tutorial]').forEach((b) => (b.onclick = () => comecarTutorial(b)));
-  // Dificuldade: clicar só seleciona; o botão Jogar começa a partida.
-  let nivel = localStorage.getItem('nivel_ia') || 'normal';
-  const marcar = () => tela.querySelectorAll('[data-nivel]').forEach((b) => b.classList.toggle('ativo', b.dataset.nivel === nivel));
-  marcar();
-  tela.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = () => { nivel = b.dataset.nivel; localStorage.setItem('nivel_ia', nivel); marcar(); }));
-  $('#jogar-ia').onclick = async () => {
-    const b = $('#jogar-ia');
-    b.disabled = true;
-    try {
-      const j = await api('partida', 'nova_ia', { nivel });
-      location.hash = '#partida/' + j.partida.id;
-    } catch (e) { aviso(e.message); b.disabled = false; }
-  };
-  tela.querySelectorAll('.boas-vindas [data-ir], .modo-historia [data-ir]').forEach((b) => (b.onclick = () => (location.hash = '#' + b.dataset.ir)));
-  $('#fila').onclick = () => (S.naFila ? sairFila() : entrarFila());
-  $('#criar-sala').onclick = async () => {
-    try {
-      const j = await api('online', 'criar_sala', {});
-      location.hash = '#partida/' + j.partida.id;
-    } catch (e) { aviso(e.message); }
-  };
-  $('#f-sala').onsubmit = async (ev) => {
-    ev.preventDefault();
-    try {
-      const j = await api('online', 'entrar_sala', { codigo: new FormData(ev.target).get('codigo') });
-      location.hash = '#partida/' + j.partida.id;
-    } catch (e) { aviso(e.message); }
-  };
-}
-
-async function entrarFila() {
-  try {
-    const j = await api('online', 'entrar_fila', {});
-    S.naFila = true;
-    $('#fila').textContent = 'Cancelar busca';
-    acompanharFila(j);
-  } catch (e) { aviso(e.message); }
-}
-
-async function sairFila() {
-  S.naFila = false;
-  pararTimer();
-  await api('online', 'sair_fila', {}).catch(() => {});
-  if ($('#fila')) {
-    $('#fila').textContent = '🔍 Procurar adversário';
-    $('#fila-status').textContent = '';
-  }
-}
-
-function acompanharFila(j) {
-  if (j.partida) {
-    S.naFila = false;
-    location.hash = '#partida/' + j.partida;
-    return;
-  }
-  if (!j.na_fila || !$('#fila-status')) {
-    S.naFila = false;
-    return;
-  }
-  $('#fila-status').textContent = `Procurando... ${j.espera || 0}s`;
-  S.timer = setTimeout(async () => {
-    try { acompanharFila(await api('online', 'status_fila', { _get: {} })); } catch (e) { S.timer = setTimeout(() => acompanharFila(j), 2000); }
-  }, 1500);
-}
+// telaLobby, fila e regras: public/js/lobby.js
 
 // ---------- Coleção ----------
 // Busca por nome/versão/anime e filtro por anime (coleção e deck).
@@ -430,13 +305,30 @@ function sinergiaDeck(ids) {
 }
 
 // ---------- Deck ----------
-async function telaDeck() {
-  const j = await api('colecao', 'minha', { _get: {} });
+// Vários decks: espaços com nome (5 grátis, mais na Loja). O "ativo" é o que vai para as partidas.
+async function telaDeck(arg) {
+  const [j, dk] = await Promise.all([api('colecao', 'minha', { _get: {} }), api('colecao', 'decks', { _get: {} })]);
   const col = j.colecao;
   const est = j.estrelas || {};
-  let deck = j.deck.filter((id) => col[id]);
+  let info = dk;
+  let slot = +arg || info.ativo;
+  if (!info.decks.some((d) => d.slot === slot)) slot = info.ativo;
+  const atual = () => info.decks.find((d) => d.slot === slot);
+  let deck = atual().cartas.filter((id) => col[id]);
+  let mudou = false;
   const tam = S.catalogo.tamanho_deck;
   const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
+  const espacos = () => {
+    $('#dk-espacos').innerHTML = info.decks.map((d) => `<button class="dk-espaco ${d.slot === slot ? 'sel' : ''}" data-slot="${d.slot}">
+      ${d.ativo ? '<i class="dk-ativo">EM USO</i>' : ''}<b>${esc(d.nome)}</b>
+      <small>${d.vazio ? 'vazio' : d.valido ? `${d.cartas.length} cartas · força ${d.forca}` : 'incompleto'}</small></button>`).join('')
+      + (info.preco_espaco !== null ? `<button class="dk-espaco comprar" id="dk-comprar">＋ Novo espaço<small>🪙 ${info.preco_espaco} moedas</small></button>` : '');
+    const d = atual();
+    $('#dk-nome').value = d.nome;
+    $('#dk-usar').hidden = d.ativo;
+    $('#dk-usar').disabled = mudou || !d.valido;
+    $('#dk-usar').title = mudou ? 'Salve o deck antes' : d.valido ? '' : 'Complete e salve o deck antes';
+  };
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
     $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
@@ -447,18 +339,44 @@ async function telaDeck() {
     const busca = buscaCartas();
     $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
     $('#salvar-deck').disabled = deck.length !== tam;
+    $('#dk-status').textContent = mudou ? '● Alterações não salvas' : '';
+    $('#dk-status').className = 'dk-status ' + (mudou ? 'ruim' : 'ok');
+    espacos();
   };
   tela.innerHTML = `
   <section>
     <div class="cabecalho">
-      <h2>Meu deck <small id="deck-cont"></small></h2>
-      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Capitã e 1 Divina; o resto é livre). Clique numa carta para tirar ou pôr.</p>
-      <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
+      <h2>Meus decks <small id="deck-cont"></small></h2>
+      <p class="sub">Você tem ${info.espacos} espaços de deck (até ${info.max}; compre mais aqui ou na Loja). Cada deck tem ${tam} cartas diferentes, no máximo 1 Capitã e 1 Divina. O deck <b>em uso</b> é o que vai para as partidas.</p>
+      <div id="dk-espacos" class="dk-espacos"></div>
+      <div class="dk-barra">
+        <input id="dk-nome" class="dk-nome" maxlength="24" placeholder="Nome do deck">
+        <button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button>
+        <button id="dk-usar">✓ Usar nas partidas</button><span id="dk-status" class="dk-status"></span>
+      </div>
     </div>
     <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade"></div>
     <h3>Fora do deck</h3>${filtroBuscaHTML()}<div id="fora" class="grade"></div>
   </section>`;
-  tela.onclick = (ev) => {
+  tela.onclick = async (ev) => {
+    const sb = ev.target.closest('[data-slot]');
+    if (sb) {
+      if (mudou && !confirmarClique(sb, 'Clique de novo: perde o que não salvou')) return;
+      location.hash = '#deck/' + sb.dataset.slot;
+      return;
+    }
+    const cb = ev.target.closest('#dk-comprar');
+    if (cb) {
+      if (!confirmarClique(cb, `Clique de novo para pagar 🪙 ${info.preco_espaco}`)) return;
+      try {
+        const r = await api('colecao', 'comprar_espaco', {});
+        atualizarPerfil(r.usuario);
+        info = r;
+        aviso(`Novo espaço de deck! (-${r.pago} moedas)`, 'ok');
+        espacos();
+      } catch (e) { aviso(e.message); }
+      return;
+    }
     const c = ev.target.closest('.carta[data-id]');
     if (!c || !$('#no-deck')) return;
     const id = c.dataset.id;
@@ -467,16 +385,29 @@ async function telaDeck() {
     else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Capitã no deck.');
     else if (S.cartas[id].raridade === 'divina' && deck.some((x) => S.cartas[x].raridade === 'divina')) return aviso('Só cabe 1 carta Divina no deck.');
     else deck.push(id);
+    mudou = true;
     desenhar();
   };
   ligarBusca(desenhar);
   $('#auto').onclick = async () => {
     deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck;
+    mudou = true;
     desenhar();
     if (deck.length < tam) aviso(`Sua coleção só tem ${deck.length} cartas que cabem juntas no deck (no máximo 1 Capitã e 1 Divina). Abra pacotes na Loja para completar as ${tam}.`);
   };
   $('#salvar-deck').onclick = async () => {
-    try { await api('colecao', 'salvar_deck', { cartas: deck }); aviso('Deck salvo!', 'ok'); } catch (e) { aviso(e.message); }
+    try {
+      info = await api('colecao', 'salvar_deck', { slot, cartas: deck, nome: $('#dk-nome').value });
+      mudou = false;
+      aviso('Deck salvo!', 'ok');
+      desenhar();
+    } catch (e) { aviso(e.message); }
+  };
+  $('#dk-nome').onchange = async () => {
+    try { info = await api('colecao', 'renomear_deck', { slot, nome: $('#dk-nome').value }); espacos(); } catch (e) { aviso(e.message); }
+  };
+  $('#dk-usar').onclick = async () => {
+    try { info = await api('colecao', 'ativar_deck', { slot }); aviso(`"${atual().nome}" agora é o deck das partidas.`, 'ok'); espacos(); } catch (e) { aviso(e.message); }
   };
   desenhar();
 }
@@ -500,10 +431,12 @@ async function telaLoja() {
       </div>`).join('')}
     </div>
     <div id="abertura"></div>
+    <div id="dk-loja"></div>
     <div class="cabecalho visual-cab"><h2>Visual</h2><p class="sub">Só aparência, não muda o jogo. A <b>arena</b> é o fundo da sua partida e o <b>verso</b> são as costas das suas cartas, que o rival também vê.</p></div>
     <div id="visuais"></div>
   </section>`;
   desenharVisuais();
+  lojaEspacos();
   const dqSel = $('#dq-anime');
   if (dqSel) dqSel.onchange = async () => {
     try {
@@ -522,6 +455,27 @@ async function telaLoja() {
     } catch (e) { aviso(e.message); }
     b.disabled = false;
   }));
+}
+
+// Espaços de deck à venda na Loja.
+async function lojaEspacos() {
+  const caixa = $('#dk-loja');
+  if (!caixa) return;
+  const dk = await api('colecao', 'decks', { _get: {} }).catch(() => null);
+  if (!dk) return;
+  caixa.innerHTML = `<div class="painel dk-loja"><span class="modo-icone">🗂️</span>
+    <div><h3>Espaço de deck extra</h3><p>Você tem <b>${dk.espacos}</b> de ${dk.max} espaços. Monte decks diferentes (um por anime, um para o ranqueado...) e troque no Início antes de jogar.</p></div>
+    ${dk.preco_espaco !== null ? `<button class="principal" id="dk-comprar-loja">Comprar por ${dk.preco_espaco} moedas</button>` : '<span class="ok">Máximo atingido</span>'}</div>`;
+  const b = $('#dk-comprar-loja');
+  if (b) b.onclick = async () => {
+    if (!confirmarClique(b, `Clique de novo para pagar 🪙 ${dk.preco_espaco}`)) return;
+    try {
+      const r = await api('colecao', 'comprar_espaco', {});
+      atualizarPerfil(r.usuario);
+      aviso(`Novo espaço de deck! Agora você tem ${r.espacos}.`, 'ok');
+      lojaEspacos();
+    } catch (e) { aviso(e.message); }
+  };
 }
 
 // Arenas e versos: comprar e escolher.
@@ -654,6 +608,16 @@ async function telaPartida(id) {
     try { mostrarPartida((await api('partida', 'desistir', { id })).partida); } catch (e) { aviso(e.message); }
   };
   await buscarPartida();
+}
+
+// Ação que pede um segundo clique (sem janela do navegador): o botão mostra o aviso por 3 s.
+function confirmarClique(b, texto) {
+  if (b.dataset.confirmar) return true;
+  const antes = b.innerHTML;
+  b.dataset.confirmar = '1';
+  b.innerHTML = `<b>${esc(texto)}</b>`;
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.innerHTML = antes; } }, 3000);
+  return false;
 }
 
 function confirmarDesistir() {

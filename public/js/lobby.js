@@ -1,0 +1,220 @@
+// ---------- Início (lobby estilo jogo) ----------
+// Herói com a arena do jogador no fundo: jogador e divisão à esquerda, vitrine do deck ativo no meio e o
+// botão JOGAR do modo escolhido à direita. Embaixo, os modos como botões de jogo. Do lado, a faixa "Hoje".
+const MODOS_LOBBY = [
+  { id: 'online', icone: '⚔️', nome: 'Ranqueado', desc: 'Contra jogadores de nível parecido', cor: 'azul' },
+  { id: 'ia', icone: '🤖', nome: 'Computador', desc: 'Treine e ganhe moedas', cor: 'rosa' },
+  { id: 'historia', icone: '📖', nome: 'História', desc: 'Desafios e chefes por anime', cor: 'roxo' },
+  { id: 'sala', icone: '🤝', nome: 'Sala com amigo', desc: 'Amistoso com código', cor: 'verde' },
+  { id: 'tutorial', icone: '🎓', nome: 'Tutorial', desc: 'Partida guiada', cor: 'ouro' },
+];
+
+function capaCarta(c, cls = '') {
+  if (!c) return `<div class="lb-carta vazia ${cls}"><span>?</span></div>`;
+  const v = c.visual || {};
+  const fundo = c.imagem ? `background-image:url('${esc(c.imagem)}')` : `background:linear-gradient(160deg,${esc(v.cor1 || '#333')},${esc(v.cor2 || '#555')})`;
+  return `<div class="lb-carta r-${esc(c.raridade)} ${c.mestra ? 'capita' : ''} ${cls}" style="${fundo}" data-ampliar="${esc(c.id)}">
+    ${c.imagem ? '' : `<span class="lb-emb">${esc(v.emblema || '★')}</span>`}
+    ${c.mestra ? '<i class="lb-selo">CAPITÃ</i>' : ''}<b>${esc(c.nome)}</b></div>`;
+}
+
+function telaLobby() {
+  const u = S.usuario;
+  let modo = localStorage.getItem('modo_lobby') || (S.tutorialFeito ? 'online' : 'tutorial');
+  if (!MODOS_LOBBY.some((m) => m.id === modo)) modo = 'online';
+  tela.innerHTML = `
+  <section class="lobby2">
+    <div class="lb-hero partida-mini" id="lb-hero">
+      <div class="lb-jogador">
+        <button class="lb-avatar" data-ir="perfil" title="Ver perfil"><span>${esc(iniciais(u.nome))}</span><i id="lb-div-ico">🥉</i></button>
+        <div class="lb-nome"><h2>${esc(u.nome)}</h2><span class="lb-div" id="lb-div">…</span></div>
+        <div class="lb-barra" title="Progresso até o próximo nível"><span id="lb-prog" style="width:0"></span></div>
+        <small class="lb-prox" id="lb-prox"></small>
+        <div class="lb-numeros"><span><b>${u.vitorias}</b>vitórias</span><span><b>${u.derrotas}</b>derrotas</span><span><b>${u.pontos}</b>pontos</span></div>
+      </div>
+      <div class="lb-vitrine">
+        <div class="lb-leque" id="lb-leque"></div>
+        <div class="lb-deck">
+          <label>🃏 Deck <select id="lb-deck"></select></label>
+          <button class="discreto" data-ir="deck" title="Montar e editar os decks">✏️</button>
+        </div>
+        <small id="lb-deck-info" class="lb-deck-info"></small>
+      </div>
+      <div class="lb-acao" id="lb-acao"></div>
+    </div>
+    <div class="lb-modos">${MODOS_LOBBY.map((m) => `
+      <button class="lb-modo c-${m.cor}" data-modo="${m.id}">
+        ${m.id === 'tutorial' && !S.tutorialFeito ? '<i class="lb-novo">NOVO</i>' : ''}
+        <span class="lb-modo-ico">${m.icone}</span><b>${m.nome}</b><small>${m.desc}</small></button>`).join('')}
+    </div>
+    <aside class="lb-rail">
+      <h3>Hoje</h3>
+      <div id="novidades" class="lb-novidades"><p class="sub">Carregando…</p></div>
+      <div class="lb-atalhos">
+        <button data-ir="colecao"><span>📚</span>Coleção</button><button data-ir="loja"><span>🛒</span>Loja</button>
+        <button data-ir="mercado"><span>⚖️</span>Mercado</button><button data-ir="ranking"><span>🏆</span>Ranking</button>
+      </div>
+    </aside>
+    <details class="painel regras lb-regras"><summary>Como se joga</summary>
+      <p><button data-tutorial>🎓 Jogar o tutorial (partida guiada)</button></p>
+      <ul>
+        <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
+        <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
+        <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
+        <li>A carta <b>CAPITÃ</b> (uma por anime) vence qualquer carta, menos as do grupo A (código terminado em A). Duas Capitãs se enfrentam pelo atributo.</li>
+        <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
+        <li><b>Energia:</b> começa com 1 e todos ganham +1 a cada ${S.catalogo.energia_cada || 1} rodadas (máximo 5). Quem está apanhando recebe ajuda: perdeu ${S.catalogo.energia_sequencia || 2} rodadas seguidas, ganha +1 extra, e cada nova derrota seguida dá mais +1. Ao vencer uma rodada, volta ao normal.</li>
+        <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
+          ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
+        <li><b>6º atributo (energia):</b> cada anime chama a sua energia de um jeito: Chakra, Ki, Haki, Cosmo, Nen, Mana... É o mesmo atributo, então Chakra 62 enfrenta Ki 87 normalmente. Animes sem energia própria usam Aura.</li>
+        <li><b>Visual:</b> na Loja você escolhe a arena (o fundo da partida) e o verso das suas cartas. É só aparência, não muda o jogo.</li>
+        <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas.</li>
+        <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★ (Lendária, Mítica e Divina: de 2 em 2). Cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
+        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 30} rodadas.</li>
+      </ul>
+    </details>
+  </section>`;
+  const escolher = (m) => {
+    if (S.naFila && m !== 'online') sairFila();
+    modo = m;
+    localStorage.setItem('modo_lobby', m);
+    tela.querySelectorAll('[data-modo]').forEach((b) => b.classList.toggle('ativo', b.dataset.modo === m));
+    acaoLobby(m);
+  };
+  tela.querySelectorAll('[data-modo]').forEach((b) => (b.onclick = () => escolher(b.dataset.modo)));
+  tela.querySelectorAll('[data-tutorial]').forEach((b) => (b.onclick = () => comecarTutorial(b)));
+  escolher(modo);
+  novidadesLobby().then((j) => j && lobbyDados(j));
+}
+
+// Divisão, arena do fundo, deck ativo (vem junto com as novidades).
+function lobbyDados(j) {
+  const hero = $('#lb-hero');
+  if (!hero) return;
+  const d = j.divisao;
+  if (d) {
+    $('#lb-div').textContent = `${d.icone} ${d.rotulo}`;
+    $('#lb-div').className = 'lb-div d-' + d.id;
+    $('#lb-div-ico').textContent = d.icone;
+    hero.querySelector('.lb-avatar').classList.add('d-' + d.id);
+    $('#lb-prog').style.width = (d.progresso ?? 0) + '%';
+    $('#lb-prox').textContent = d.proxima ? `Faltam ${d.proxima.faltam} pontos para ${d.proxima.nome}` : 'Divisão máxima!';
+  }
+  const a = j.arena;
+  if (a) {
+    hero.dataset.arena = a.id;
+    if (a.imagem) hero.style.backgroundImage = `url("${a.imagem}")`;
+  }
+  desenharDeckLobby(j.decks);
+}
+
+function desenharDeckLobby(dk) {
+  if (!dk || !$('#lb-deck')) return;
+  const ativo = dk.decks.find((d) => d.ativo) || dk.decks[0];
+  $('#lb-deck').innerHTML = dk.decks.map((d) => `<option value="${d.slot}" ${d.ativo ? 'selected' : ''} ${d.valido ? '' : 'disabled'}>
+    ${esc(d.nome)}${d.vazio ? ' (vazio)' : d.valido ? ` · força ${d.forca}` : ' (incompleto)'}</option>`).join('');
+  // leque: a capa no meio e duas cartas fortes dos lados
+  const ids = (ativo?.cartas || []).filter((id) => S.cartas[id]);
+  const forca = (id) => S.atributos.reduce((s, a) => s + (S.cartas[id].valores?.[a.id] || 0), 0);
+  const outras = ids.filter((id) => id !== ativo.capa).sort((x, y) => forca(y) - forca(x));
+  const tres = [outras[0], ativo.capa, outras[1]].map((id) => (id ? S.cartas[id] : null));
+  $('#lb-leque').innerHTML = tres.map((c, i) => capaCarta(c, ['esq', 'meio', 'dir'][i])).join('');
+  $('#lb-deck-info').textContent = ativo ? `${ids.length} cartas · força ${ativo.forca}` : '';
+  $('#lb-deck').onchange = async (e) => {
+    try {
+      const r = await api('colecao', 'ativar_deck', { slot: +e.target.value });
+      desenharDeckLobby(r);
+      aviso('Deck trocado!', 'ok');
+    } catch (er) { aviso(er.message); desenharDeckLobby(dk); }
+  };
+}
+
+// Lado direito do herói: o que muda conforme o modo escolhido.
+function acaoLobby(modo) {
+  const caixa = $('#lb-acao');
+  if (!caixa) return;
+  const rec = S.catalogo.recompensas || {};
+  const m = MODOS_LOBBY.find((x) => x.id === modo);
+  let corpo = '';
+  if (modo === 'online') {
+    corpo = `<ul class="lb-info"><li>🪙 +${(rec.online || [0, 0])[0]} vitória · +${(rec.online || [0, 0])[1]} derrota</li><li>🏆 Vale pontos no ranqueado</li><li>⏱ ${S.catalogo.seg_por_jogada || 25}s por jogada</li></ul>`;
+  } else if (modo === 'ia') {
+    const nivel = localStorage.getItem('nivel_ia') || 'normal';
+    corpo = `<div class="lb-niveis">${NIVEIS_IA.map((n) => `<button data-nivel="${n.id}" class="${n.id === nivel ? 'ativo' : ''}" title="${esc(n.desc)}">
+      <b>${n.nome}</b><small>🪙 +${(rec['ia_' + n.id] || [0, 0])[0]}</small></button>`).join('')}</div>
+      <p class="lb-nivel-desc" id="lb-nivel-desc">${esc(NIVEIS_IA.find((n) => n.id === nivel)?.desc || '')}</p>`;
+  } else if (modo === 'sala') {
+    corpo = `<p class="lb-txt">Crie uma sala e mande o código para um amigo, ou entre na dele. Sem prêmio.</p>
+      <form id="f-sala" class="lb-sala"><input name="codigo" placeholder="CÓDIGO" maxlength="6" required><button>Entrar</button></form>`;
+  } else if (modo === 'historia') {
+    corpo = '<p class="lb-txt">Um caminho por anime: 3 desafios e o chefe, a Capitã do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova.</p>';
+  } else if (modo === 'tutorial') {
+    corpo = `<p class="lb-txt">Uma partida curta com o treinador: atributos, golpes, a Capitã e o par ou ímpar.${S.tutorialFeito ? '' : ' Na primeira vitória, <b>🪙 200 moedas</b>.'}</p>`;
+  }
+  const rotulo = { online: '⚔ JOGAR', ia: '▶ JOGAR', sala: '＋ CRIAR SALA', historia: '▶ VER CAMINHOS', tutorial: '▶ COMEÇAR' }[modo];
+  caixa.innerHTML = `<div class="lb-modo-tit"><span>${m.icone}</span><div><small>Modo</small><h3>${m.nome}</h3></div></div>
+    ${corpo}
+    <button id="jogar" class="lb-jogar c-${m.cor}">${S.naFila ? '✖ CANCELAR' : rotulo}</button>
+    <div id="fila-status" class="lb-fila"></div>`;
+  caixa.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = () => {
+    localStorage.setItem('nivel_ia', b.dataset.nivel);
+    caixa.querySelectorAll('[data-nivel]').forEach((x) => x.classList.toggle('ativo', x === b));
+    $('#lb-nivel-desc').textContent = NIVEIS_IA.find((n) => n.id === b.dataset.nivel)?.desc || '';
+  }));
+  const jogar = $('#jogar');
+  jogar.dataset.rotulo = rotulo;
+  jogar.onclick = async () => {
+    if (modo === 'online') return S.naFila ? sairFila() : entrarFila();
+    if (modo === 'historia') return (location.hash = '#historia');
+    if (modo === 'tutorial') return comecarTutorial(jogar);
+    jogar.disabled = true;
+    try {
+      const j = modo === 'ia' ? await api('partida', 'nova_ia', { nivel: localStorage.getItem('nivel_ia') || 'normal' })
+        : await api('online', 'criar_sala', {});
+      location.hash = '#partida/' + j.partida.id;
+    } catch (e) { aviso(e.message); jogar.disabled = false; }
+  };
+  const fs = $('#f-sala');
+  if (fs) fs.onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      const j = await api('online', 'entrar_sala', { codigo: new FormData(ev.target).get('codigo') });
+      location.hash = '#partida/' + j.partida.id;
+    } catch (e) { aviso(e.message); }
+  };
+}
+
+async function entrarFila() {
+  try {
+    const j = await api('online', 'entrar_fila', {});
+    S.naFila = true;
+    if ($('#jogar')) $('#jogar').textContent = '✖ CANCELAR';
+    acompanharFila(j);
+  } catch (e) { aviso(e.message); }
+}
+
+async function sairFila() {
+  S.naFila = false;
+  pararTimer();
+  await api('online', 'sair_fila', {}).catch(() => {});
+  if ($('#jogar')) {
+    $('#jogar').textContent = $('#jogar').dataset.rotulo || '⚔ JOGAR';
+    $('#fila-status').textContent = '';
+  }
+}
+
+function acompanharFila(j) {
+  if (j.partida) {
+    S.naFila = false;
+    location.hash = '#partida/' + j.partida;
+    return;
+  }
+  if (!j.na_fila || !$('#fila-status')) {
+    S.naFila = false;
+    return;
+  }
+  $('#fila-status').innerHTML = `<span class="lb-radar"></span> Procurando adversário… <b>${j.espera || 0}s</b>`;
+  S.timer = setTimeout(async () => {
+    try { acompanharFila(await api('online', 'status_fila', { _get: {} })); } catch (e) { S.timer = setTimeout(() => acompanharFila(j), 2000); }
+  }, 1500);
+}

@@ -60,6 +60,10 @@ try {
     if (!in_array('capita_opcoes', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_opcoes VARCHAR(255) NULL');
     }
+    if (!in_array('deck_ativo', $colsU, true)) { // vários decks: qual está em uso e quantos espaços comprados
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN deck_ativo TINYINT NOT NULL DEFAULT 1');
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN deck_extras TINYINT NOT NULL DEFAULT 0');
+    }
     if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM colecao')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE colecao ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER quantidade');
     }

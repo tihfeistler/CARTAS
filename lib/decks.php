@@ -1,0 +1,167 @@
+<?php
+// Vários decks: cada jogador tem 5 espaços com nome (pode comprar mais na Loja) e escolhe qual usar.
+// O deck ativo também fica copiado na tabela decks, que é o que as partidas usam (deck()).
+declare(strict_types=1);
+
+require_once __DIR__ . '/cartas.php';
+
+function dk_cfg(): array
+{
+    return (config('decks') ?? []) + ['espacos' => 5, 'max' => 10, 'preco' => 1000, 'preco_aumento' => 250];
+}
+
+/** [espaços que o jogador tem, deck ativo, extras comprados]. */
+function dk_info(int $uid): array
+{
+    $st = db()->prepare('SELECT deck_ativo, deck_extras FROM usuarios WHERE id = ?');
+    $st->execute([$uid]);
+    $r = $st->fetch() ?: ['deck_ativo' => 1, 'deck_extras' => 0];
+    $c = dk_cfg();
+    $total = min((int)$c['max'], (int)$c['espacos'] + (int)$r['deck_extras']);
+    return [$total, max(1, min($total, (int)$r['deck_ativo'])), (int)$r['deck_extras']];
+}
+
+/** Preço do próximo espaço (null se já está no máximo). */
+function dk_preco_espaco(int $uid): ?int
+{
+    [$total, , $extras] = dk_info($uid);
+    $c = dk_cfg();
+    return $total >= (int)$c['max'] ? null : (int)$c['preco'] + (int)$c['preco_aumento'] * $extras;
+}
+
+/** Contas antigas: o deck de antes vira o espaço 1. */
+function dk_migrar(int $uid): void
+{
+    $st = db()->prepare('SELECT 1 FROM decks_salvos WHERE usuario_id = ? LIMIT 1');
+    $st->execute([$uid]);
+    if ($st->fetchColumn()) {
+        return;
+    }
+    db()->prepare('INSERT IGNORE INTO decks_salvos (usuario_id, slot, nome, cartas) VALUES (?, 1, ?, ?)')
+        ->execute([$uid, 'Deck principal', json_encode(deck($uid))]);
+}
+
+/** Lista dos espaços (vazios também), com força e se dá para jogar. */
+function dk_lista(int $uid): array
+{
+    dk_migrar($uid);
+    [$total, $ativo] = dk_info($uid);
+    $st = db()->prepare('SELECT slot, nome, cartas FROM decks_salvos WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    $salvos = [];
+    foreach ($st as $r) {
+        $salvos[(int)$r['slot']] = $r;
+    }
+    $col = colecao($uid);
+    $cat = catalogo();
+    $lista = [];
+    for ($i = 1; $i <= $total; $i++) {
+        $ids = isset($salvos[$i]) ? json_decode($salvos[$i]['cartas'], true) : [];
+        $erro = $ids ? validar_deck($ids, $col) : 'Vazio.';
+        $poder = 0.0;
+        $capa = null;
+        foreach ($ids as $id) {
+            if (isset($cat[$id])) {
+                $poder += poder_carta($cat[$id]);
+                if (!$capa || $cat[$id]['mestra'] || (!$cat[$capa]['mestra'] && poder_carta($cat[$id]) > poder_carta($cat[$capa]))) {
+                    $capa = $id; // carta da capa: a Capitã, senão a mais forte
+                }
+            }
+        }
+        $lista[] = ['slot' => $i, 'nome' => $salvos[$i]['nome'] ?? "Deck $i", 'cartas' => $ids, 'vazio' => !$ids,
+            'valido' => $erro === null, 'erro' => $erro, 'ativo' => $i === $ativo, 'capa' => $capa,
+            'forca' => $ids ? (int)round(100 * $poder / max(1, count($ids)) / count(atributos())) : 0];
+    }
+    return $lista;
+}
+
+function dk_resposta(int $uid): array
+{
+    [$total, $ativo] = dk_info($uid);
+    return ['decks' => dk_lista($uid), 'ativo' => $ativo, 'espacos' => $total, 'max' => (int)dk_cfg()['max'],
+        'preco_espaco' => dk_preco_espaco($uid)];
+}
+
+function dk_slot_ok(int $uid, int $slot): void
+{
+    [$total] = dk_info($uid);
+    if ($slot < 1 || $slot > $total) {
+        falhar('Espaço de deck inválido.');
+    }
+}
+
+function dk_nome_ok(string $nome, int $slot): string
+{
+    $nome = trim(preg_replace('/\s+/', ' ', $nome));
+    return $nome === '' ? "Deck $slot" : mb_substr($nome, 0, 24);
+}
+
+/** Salva as cartas (e o nome) de um espaço. Se for o ativo, passa a valer nas partidas. */
+function dk_salvar(int $uid, int $slot, array $ids, ?string $nome = null): void
+{
+    dk_migrar($uid);
+    dk_slot_ok($uid, $slot);
+    if ($erro = validar_deck($ids, colecao($uid))) {
+        falhar($erro);
+    }
+    $nome = $nome === null ? null : dk_nome_ok($nome, $slot);
+    db()->prepare('INSERT INTO decks_salvos (usuario_id, slot, nome, cartas) VALUES (?, ?, ?, ?)
+                   ON DUPLICATE KEY UPDATE cartas = VALUES(cartas)' . ($nome === null ? '' : ', nome = VALUES(nome)'))
+        ->execute([$uid, $slot, $nome ?? "Deck $slot", json_encode(array_values($ids))]);
+    [, $ativo] = dk_info($uid);
+    if ($slot === $ativo) {
+        dk_copiar_ativo($uid, $ids);
+    }
+}
+
+function dk_renomear(int $uid, int $slot, string $nome): void
+{
+    dk_migrar($uid);
+    dk_slot_ok($uid, $slot);
+    $nome = dk_nome_ok($nome, $slot);
+    db()->prepare('INSERT INTO decks_salvos (usuario_id, slot, nome, cartas) VALUES (?, ?, ?, ?)
+                   ON DUPLICATE KEY UPDATE nome = VALUES(nome)')->execute([$uid, $slot, $nome, '[]']);
+}
+
+/** Escolhe o deck que vai para as partidas (precisa estar completo e válido). */
+function dk_ativar(int $uid, int $slot): void
+{
+    dk_migrar($uid);
+    dk_slot_ok($uid, $slot);
+    $st = db()->prepare('SELECT cartas FROM decks_salvos WHERE usuario_id = ? AND slot = ?');
+    $st->execute([$uid, $slot]);
+    $ids = json_decode((string)($st->fetchColumn() ?: '[]'), true);
+    if (!$ids) {
+        falhar('Este deck está vazio: monte ele antes.');
+    }
+    if ($erro = validar_deck($ids, colecao($uid))) {
+        falhar("Este deck não está pronto: $erro");
+    }
+    db()->prepare('UPDATE usuarios SET deck_ativo = ? WHERE id = ?')->execute([$slot, $uid]);
+    dk_copiar_ativo($uid, $ids);
+}
+
+function dk_copiar_ativo(int $uid, array $ids): void
+{
+    db()->prepare('INSERT INTO decks (usuario_id, cartas) VALUES (?, ?) ON DUPLICATE KEY UPDATE cartas = VALUES(cartas)')
+        ->execute([$uid, json_encode(array_values($ids))]);
+}
+
+/** Compra mais um espaço de deck com moedas. */
+function dk_comprar_espaco(int $uid): int
+{
+    return transacao(function ($pdo) use ($uid) {
+        $st = $pdo->prepare('SELECT moedas FROM usuarios WHERE id = ? FOR UPDATE');
+        $st->execute([$uid]);
+        $moedas = (int)$st->fetchColumn();
+        $preco = dk_preco_espaco($uid);
+        if ($preco === null) {
+            falhar('Você já tem o máximo de espaços de deck (' . dk_cfg()['max'] . ').');
+        }
+        if ($moedas < $preco) {
+            falhar("Faltam moedas: o espaço custa $preco.");
+        }
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas - ?, deck_extras = deck_extras + 1 WHERE id = ?')->execute([$preco, $uid]);
+        return $preco;
+    });
+}

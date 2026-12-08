@@ -5,6 +5,9 @@ require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
 require __DIR__ . '/../lib/destaque.php';
 require __DIR__ . '/../lib/perfil.php';
+require_once __DIR__ . '/../lib/ranqueado.php';
+require_once __DIR__ . '/../lib/decks.php';
+require_once __DIR__ . '/../lib/visual.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
@@ -12,7 +15,12 @@ api(function (string $acao, array $in, string $metodo) {
         case 'novidades': // para o início: eventos, presentes não vistos e missões prontas para resgatar
             $pronta = fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada'];
             $prontas = count(array_filter(missoes_do_jogador($uid), $pronta)) + count(array_filter(diarias_do_jogador($uid), $pronta));
-            return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas, 'destaque' => dq_atual(), 'conquistas_prontas' => pf_prontas($uid)];
+            $diarias = diarias_do_jogador($uid);
+            return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas, 'destaque' => dq_atual(), 'conquistas_prontas' => pf_prontas($uid),
+                // para o lobby: divisão, decks, arena do fundo e missões do dia
+                'divisao' => rq_divisao((int)usuario($uid)['pontos']), 'decks' => dk_resposta($uid),
+                'arena' => visual_arena_partida($uid, (int)date('Ymd'), 0),
+                'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
 
         case 'presentes_vistos':
             db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);

@@ -149,6 +149,8 @@ $config = [
         ],
     ],
     // Mercado e trocas entre jogadores (só cartas repetidas). Preço: do valor de venda acima até X vezes ele.
+    // ----- Vários decks: espaços grátis, espaços extras comprados na Loja (preço sobe a cada um) e o máximo -----
+    'decks' => ['espacos' => 5, 'max' => 10, 'preco' => 1000, 'preco_aumento' => 250],
     'mercado' => [
         'taxa' => 10,              // % que o jogo fica de cada venda
         'max_anuncios' => 10,      // anúncios abertos por jogador
