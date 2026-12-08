@@ -200,7 +200,7 @@ h2 small, h3 small { color: var(--apagado); font-weight: 400; font-size: .65em; 
 .ciclo { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
 /* Loja */
-.pacotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pacotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .pacote { text-align: center; }
 .pac-arte { width: 110px; height: 150px; margin: 0 auto 10px; border-radius: 12px; display: flex; flex-direction: column; align-items: center;
   justify-content: center; font-size: 42px; font-weight: 900; background: linear-gradient(135deg, #64748b, #1e293b); box-shadow: 0 8px 24px #0007; }
@@ -686,3 +686,20 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .hist-seta { align-self: center; font-size: 22px; opacity: .5; }
 .hist-ganhou { color: #fbbf24; font-weight: 700; }
 .hist-premio { display: flex; justify-content: center; margin: 6px 0; }
+
+/* ===== Anime da semana ===== */
+.destaque-semana { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 14px; margin-bottom: 12px;
+  background: linear-gradient(100deg, rgba(251,191,36,.22), rgba(236,72,153,.14)); border: 1px solid rgba(251,191,36,.55); }
+.dq-emblema { font-size: 42px; }
+.dq-txt { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.dq-txt small { color: #fbbf24; font-weight: 600; } .dq-txt b { font-size: 22px; } .dq-txt span { opacity: .85; font-size: 14px; }
+.dq-capita .adm-mini { width: 54px; height: 72px; font-size: 26px; }
+.destaque-semana .principal { width: auto; white-space: nowrap; }
+.dq-admin select { background: #1d0c33; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; margin-left: 6px; }
+.pacote.p-destaque { border-color: #fbbf24; box-shadow: 0 0 18px rgba(251,191,36,.25); position: relative; }
+.pacote.p-destaque .pac-arte { background: linear-gradient(150deg, #f59e0b, #ec4899); position: relative; }
+.pac-emblema { position: absolute; top: 6px; left: 8px; font-size: 22px; }
+.pac-selo { display: inline-block; background: #fbbf24; color: #1a0b2e; font-weight: 700; font-size: 12px; padding: 2px 10px; border-radius: 10px; margin-top: 6px; }
+.dq-bonus { color: #fbbf24; }
+.hist-anime.dq { border-color: #fbbf24; position: relative; }
+.hist-dq { position: absolute; top: -9px; right: 10px; background: #fbbf24; color: #1a0b2e; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 8px; }

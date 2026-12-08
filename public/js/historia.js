@@ -6,6 +6,7 @@ let HIST_FILTRO = 'todos';
 async function telaHistoria(animeAberto) {
   const j = await api('partida', 'historia', { _get: {} });
   const rar = RARIDADE_NOME[j.carta_max] || j.carta_max;
+  j.animes.sort((x, y) => (y.anime === j.destaque) - (x.anime === j.destaque));
   tela.innerHTML = `<section class="historia">
     <div class="cabecalho"><h2>📖 Modo História <small>${j.concluidos} de ${j.animes.length} animes concluídos</small></h2>
       <div class="barra"><span style="width:${(100 * j.concluidos / j.animes.length).toFixed(1)}%"></span></div>
@@ -24,7 +25,7 @@ async function telaHistoria(animeAberto) {
     $('#hist-grade').innerHTML = l.map((a) => {
       const chefe = S.cartas[a.fases[a.total - 1].lider];
       const feito = a.vencidas >= a.total;
-      return `<button class="hist-anime ${feito ? 'feito' : ''}" data-anime="${esc(a.anime)}">
+      return `<button class="hist-anime ${feito ? 'feito' : ''} ${a.anime === j.destaque ? 'dq' : ''}" data-anime="${esc(a.anime)}">${a.anime === j.destaque ? '<span class="hist-dq">⭐ Anime da semana</span>' : ''}
         <span class="hist-chefe">${chefe ? miniCarta(chefe) : ''}</span>
         <span class="hist-txt"><b>${esc(a.emblema)} ${esc(a.anime)}</b>
           <span class="hist-pips">${a.fases.map((f) => `<i class="${f.vencida ? 'ok' : ''} ${f.chefe ? 'chefe' : ''}">${f.chefe ? '👑' : ''}</i>`).join('')}</span>

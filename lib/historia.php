@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/cartas.php';
+require_once __DIR__ . '/destaque.php';
 
 function hist_cfg(): array
 {
@@ -94,7 +95,7 @@ function hist_tela(int $uid): array
             'cartas' => count($a['cartas']) + ($a['capita'] ? 1 : 0), 'premio_faltam' => $faltam];
     }
     $concl = count(array_filter($lista, fn($x) => $x['vencidas'] >= $x['total']));
-    return ['animes' => $lista, 'concluidos' => $concl, 'carta_max' => hist_cfg()['carta_max']];
+    return ['animes' => $lista, 'concluidos' => $concl, 'carta_max' => hist_cfg()['carta_max'], 'destaque' => dq_atual()['anime']];
 }
 
 /** Cartas que o chefe pode dar: do anime, até a raridade máxima, que o jogador ainda não tem. */

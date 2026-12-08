@@ -123,6 +123,16 @@ $config = [
         ],
         'carta_max' => 'epica',
     ],
+    // Anime da semana (troca toda segunda, horário de Brasília; o admin pode trocar na Loja).
+    'destaque' => [
+        'chance_pacotes' => 20,   // % de cada carta dos pacotes normais virar uma do anime (mesma raridade)
+        'bonus_moedas' => 10,     // % a mais de moedas ao vencer com 3+ cartas do anime no deck
+        'sem_repetir' => 10,      // não repete os animes das últimas 10 semanas
+        'pacote' => [             // pacote temático, só durante a semana
+            'preco' => 400, 'qtd_cartas' => 5, 'chance_anime' => 70, 'garantia' => 'rara',
+            'chances' => ['comum' => 40, 'incomum' => 36, 'rara' => 18, 'epica' => 5, 'lendaria' => 0.85, 'mitica' => 0.13, 'divina' => 0.02],
+        ],
+    ],
     // Mercado e trocas entre jogadores (só cartas repetidas). Preço: do valor de venda acima até X vezes ele.
     'mercado' => [
         'taxa' => 10,              // % que o jogo fica de cada venda

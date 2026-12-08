@@ -4,12 +4,15 @@ require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
 require __DIR__ . '/../lib/visual.php';
+require __DIR__ . '/../lib/destaque.php';
 
 function pacotes(): array
 {
     $r = [];
     $desc = min(90, evento_bonus('desconto')); // evento de desconto na loja
-    foreach (db()->query('SELECT * FROM pacotes ORDER BY ordem') as $p) {
+    $tema = dq_pacote(dq_atual()); // pacote do anime da semana vem primeiro
+    $tema['chances'] = json_encode($tema['chances']);
+    foreach (array_merge([$tema], db()->query('SELECT * FROM pacotes ORDER BY ordem')->fetchAll()) as $p) {
         $p['preco_normal'] = (int)$p['preco'];
         $p['preco'] = (int)round($p['preco'] * (100 - $desc) / 100);
         $p['desconto'] = $desc;
@@ -25,7 +28,14 @@ api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
     switch ($acao) {
         case 'pacotes':
-            return ['pacotes' => array_values(pacotes())];
+            return ['pacotes' => array_values(pacotes()), 'destaque' => dq_atual(), 'animes' => array_keys(dq_animes())];
+
+        case 'definir_destaque': // admin troca o anime da semana
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            exigir_admin();
+            return ['destaque' => dq_definir((string)($in['anime'] ?? ''))];
 
         case 'visuais':
             return visual_tudo($uid);
@@ -57,7 +67,7 @@ api(function (string $acao, array $in, string $metodo) {
                     falhar('Moedas insuficientes para este pacote.');
                 }
                 $antes = colecao($uid);
-                $ids = sortear_pacote($pac);
+                $ids = dq_sortear_pacote($pac);
                 $pdo->prepare('UPDATE usuarios SET moedas = moedas - ? WHERE id = ?')->execute([$pac['preco'], $uid]);
                 $novas = [];
                 foreach ($ids as $id) {

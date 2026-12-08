@@ -304,3 +304,10 @@ CREATE TABLE IF NOT EXISTS historia_progresso (
   PRIMARY KEY (usuario_id, anime, fase),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Anime da semana (segunda a domingo, horário de Brasília): pacote temático e mais chance nos pacotes
+CREATE TABLE IF NOT EXISTS destaques (
+  semana VARCHAR(10) PRIMARY KEY,
+  anime VARCHAR(100) NOT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

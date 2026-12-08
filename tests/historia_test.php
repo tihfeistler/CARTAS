@@ -46,6 +46,9 @@ $s = substr((string)(int)(microtime(true) * 10), -7);
 $jar = tempnam(sys_get_temp_dir(), 'jar');
 $uid = chamar($jar, 'conta', 'cadastro', ['nome' => "Hi$s", 'email' => "hi$s@teste.com", 'senha' => 'segredo1'])['usuario']['id'];
 
+// anime da semana fora do deck, para o bônus de moedas não mudar as contas
+$noDeck = array_map(fn($id) => catalogo()[$id]['titulo'], deck($uid));
+dq_definir(array_values(array_diff(array_keys(dq_animes()), $noDeck))[0]);
 $h = chamar($jar, 'partida', 'historia', null);
 ok($h['ok'] && count($h['animes']) === count(array_unique(array_column(catalogo(), 'titulo'))) && $h['concluidos'] === 0, 'um caminho por anime: ' . count($h['animes'] ?? []));
 // escolhe um anime com bastante carta

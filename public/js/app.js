@@ -116,6 +116,7 @@ function rotear() {
     location.hash = '#partida/' + S.travaPartida;
     return;
   }
+  window.scrollTo(0, 0);
   document.body.classList.toggle('em-partida', rota === 'partida');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
   ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
@@ -479,9 +480,12 @@ async function telaLoja() {
   tela.innerHTML = `
   <section>
     <div class="cabecalho"><h2>Loja</h2><p class="sub">Use as moedas ganhas nas partidas para abrir pacotes.</p></div>
+    ${destaqueHTML(j.destaque, true)}
+    ${S.usuario.admin ? `<div class="filtros dq-admin"><label>Trocar o anime da semana (admin): <select id="dq-anime">${j.animes.map((a) => `<option ${a === j.destaque.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>` : ''}
     <div class="pacotes">${j.pacotes.map((p) => `
       <div class="pacote p-${esc(p.id)}">
-        <div class="pac-arte">${esc(p.qtd_cartas)}<small>cartas</small></div>
+        <div class="pac-arte">${p.destaque ? `<span class="pac-emblema">${esc(j.destaque.emblema)}</span>` : ''}${esc(p.qtd_cartas)}<small>cartas</small></div>
+        ${p.destaque ? `<span class="pac-selo">⭐ Só esta semana</span>` : ''}
         <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
         <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%</b></li>`).join('')}</ul>
         <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.desconto ? `<s>${p.preco_normal}</s> ` : ''}${p.preco} moedas</button>
@@ -493,6 +497,14 @@ async function telaLoja() {
     <div id="visuais"></div>
   </section>`;
   desenharVisuais();
+  const dqSel = $('#dq-anime');
+  if (dqSel) dqSel.onchange = async () => {
+    try {
+      await api('loja', 'definir_destaque', { anime: dqSel.value });
+      aviso(`Anime da semana agora é ${dqSel.value}.`, 'ok');
+      telaLoja();
+    } catch (e) { aviso(e.message); }
+  };
   tela.querySelectorAll('[data-pacote]').forEach((b) => (b.onclick = async () => {
     b.disabled = true;
     try {
@@ -1076,6 +1088,7 @@ function fimDePartida(p, g) {
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
     ${pr ? `<p>+${pr.moedas} moedas${pr.pontos ? ` · ${pr.pontos > 0 ? '+' : ''}${pr.pontos} pontos` : ''}</p>` : ''}
+    ${pr && pr.destaque ? `<p class="dq-bonus">⭐ +${pr.destaque}% pelo anime da semana no deck</p>` : ''}
     ${historiaFim(p, g, pr)}`;
   $('#desistir').hidden = true;
   api('conta', 'eu', { _get: {} }).catch(() => {});

@@ -51,6 +51,7 @@ async function novidadesLobby() {
   let j;
   try { j = await api('extras', 'novidades', { _get: {} }); } catch (e) { return; }
   const partes = [];
+  if (j.destaque) partes.push(destaqueHTML(j.destaque));
   j.eventos.forEach((e) => partes.push(`<div class="nov evento"><b>🎉 ${esc(e.nome)}</b> ${e.tipo === 'moedas' ? `+${e.valor}% de moedas nas partidas` : `${e.valor}% de desconto nos pacotes`}
     <small>até ${dataBR(e.fim)}</small>${e.descricao ? `<br><span>${esc(e.descricao)}</span>` : ''}</div>`));
   if (j.missoes_prontas) partes.push(`<div class="nov missao"><b>🎯 ${j.missoes_prontas} missão(ões) completa(s)!</b> <button data-ir="missoes">Resgatar prêmio</button></div>`);
@@ -69,6 +70,23 @@ async function novidadesLobby() {
     api('extras', 'presentes_vistos', {}).catch(() => {});
     api('conta', 'eu', { _get: {} }).catch(() => {});
   }
+}
+
+// Faixa do anime da semana (início e Loja)
+function tempoRestante(seg) {
+  const d = Math.floor(seg / 86400);
+  const h = Math.floor((seg % 86400) / 3600);
+  return d ? `${d} dia${d > 1 ? 's' : ''} e ${h}h` : `${h}h`;
+}
+function destaqueHTML(d, naLoja = false) {
+  const cap = d.capita && S.cartas[d.capita];
+  return `<div class="nov destaque-semana">
+    <span class="dq-emblema">${esc(d.emblema)}</span>
+    <div class="dq-txt"><small>⭐ Anime da semana · termina em ${tempoRestante(d.segundos_restantes)}</small><b>${esc(d.anime)}</b>
+      <span>Pacote temático na Loja · +${d.chance_pacotes}% de chance de ${esc(d.anime)} nos outros pacotes · +${d.bonus_moedas}% de moedas ao vencer com ${d.cartas_bonus}+ cartas dele no deck</span></div>
+    ${cap ? `<span class="dq-capita">${miniCarta(cap)}</span>` : ''}
+    ${naLoja ? '' : '<button data-ir="loja" class="principal">Ver o pacote</button>'}
+  </div>`;
 }
 
 // ---------- Missões ----------

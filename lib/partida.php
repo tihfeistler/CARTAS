@@ -8,6 +8,7 @@ require_once __DIR__ . '/ia.php';
 require_once __DIR__ . '/extras.php';
 require_once __DIR__ . '/visual.php';
 require_once __DIR__ . '/historia.php';
+require_once __DIR__ . '/destaque.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -248,7 +249,8 @@ function partida_premiar(array &$p): void
         if ($fim['motivo'] === 'abandono' && $res === 'derrotas') {
             $moedas = 0;
         }
-        $bonus = evento_bonus('moedas'); // evento de moedas extras
+        $dq = $res === 'vitorias' ? dq_bonus_partida($p['estado'], $lado) : 0; // anime da semana no deck
+        $bonus = evento_bonus('moedas') + $dq; // evento de moedas extras
         if ($bonus > 0 && $moedas > 0) {
             $moedas = (int)round($moedas * (1 + $bonus / 100));
         }
@@ -280,7 +282,7 @@ function partida_premiar(array &$p): void
         }
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
-        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []);
+        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []);
     }
     if ($p['j2'] !== null) {
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
