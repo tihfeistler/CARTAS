@@ -11,6 +11,39 @@ async function recarregarCatalogo() {
   c.cartas.forEach((k) => (S.cartas[k.id] = k));
 }
 
+// ---------- Capitã de boas-vindas: escolher 1 de 3 sorteadas ----------
+function escolherCapita(ids) {
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa presentes escolha-capita"><div class="amp-info">
+    <h2>★ Escolha sua Capitã</h2>
+    <p>Sorteamos 3 Capitãs para você. A Capitã vence qualquer carta, menos as do grupo A (código terminado em A). Só cabe 1 por deck. Clique na que você quer e confirme:</p>
+    <div class="grade">${ids.filter((id) => S.cartas[id]).map((id) => cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true })).join('')}</div>
+    <button class="principal" id="capita-ok" disabled>Clique numa carta</button>
+  </div></div>`;
+  document.body.appendChild(div);
+  let escolhida = null;
+  div.onclick = async (e) => {
+    if (e.target.closest('[data-ampliar]')) return;
+    if (e.target.id === 'capita-ok' && escolhida) {
+      try {
+        await api('conta', 'escolher_capita', { id: escolhida });
+        div.remove();
+        aviso(`${S.cartas[escolhida].nome} é sua Capitã! Ela já está na sua coleção.`, 'ok');
+        rotear();
+      } catch (err) { aviso(err.message); }
+      return;
+    }
+    const c = e.target.closest('.carta[data-id]');
+    if (!c) return;
+    escolhida = c.dataset.id;
+    div.querySelectorAll('.carta').forEach((x) => x.classList.toggle('escolhida', x === c));
+    const b = $('#capita-ok');
+    b.disabled = false;
+    b.textContent = `Ficar com ${S.cartas[escolhida].nome}`;
+  };
+}
+
 // ---------- Início: eventos ativos, presentes recebidos e missões prontas ----------
 async function novidadesLobby() {
   const caixa = $('#novidades');

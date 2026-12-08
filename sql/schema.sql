@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   admin TINYINT(1) NOT NULL DEFAULT 0,  -- conta de administrador (painel)
   arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria', -- fundo da partida escolhido (visual)
   verso VARCHAR(30) NOT NULL DEFAULT 'kame',  -- costas das cartas escolhidas (visual)
+  capita_ganha TINYINT(1) NOT NULL DEFAULT 0,  -- já escolheu a Capitã de boas-vindas
+  capita_opcoes VARCHAR(255) NULL,  -- as 3 Capitãs sorteadas para escolher (JSON)
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

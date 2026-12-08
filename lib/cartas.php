@@ -459,3 +459,61 @@ function sortear_pacote(array $pacote): array
     }
     return array_map('sortear_carta', $rars);
 }
+
+/**
+ * Capitã de boas-vindas: sorteia 3 Capitãs diferentes (raridade pelos pesos de config 'capita_inicial')
+ * e o jogador escolhe 1. As opções ficam guardadas (recarregar a página não sorteia de novo).
+ * Devolve [] se a conta já escolheu.
+ */
+function capita_opcoes(int $uid): array
+{
+    $st = db()->prepare('SELECT capita_ganha, capita_opcoes FROM usuarios WHERE id = ?');
+    $st->execute([$uid]);
+    $u = $st->fetch();
+    if (!$u || (int)$u['capita_ganha'] === 1) {
+        return [];
+    }
+    $cat = catalogo();
+    $salvas = array_values(array_filter(json_decode((string)$u['capita_opcoes'], true) ?: [], fn($id) => !empty($cat[$id]['mestra'])));
+    if (count($salvas) === 3) {
+        return $salvas;
+    }
+    $pesos = config('capita_inicial') ?? [];
+    $porRar = [];
+    foreach ($cat as $c) {
+        if ($c['mestra'] && isset($pesos[$c['raridade']])) {
+            $porRar[$c['raridade']][] = $c['id'];
+        }
+    }
+    $ops = [];
+    for ($tent = 0; count($ops) < 3 && $tent < 100; $tent++) {
+        $p = array_intersect_key($pesos, array_filter($porRar));
+        if (!$p) {
+            break;
+        }
+        $sorte = random_int(1, array_sum($p));
+        foreach ($p as $rar => $peso) {
+            if (($sorte -= $peso) <= 0) {
+                break;
+            }
+        }
+        $k = array_rand($porRar[$rar]);
+        $ops[] = $porRar[$rar][$k];
+        unset($porRar[$rar][$k]); // as 3 opções são diferentes
+    }
+    db()->prepare('UPDATE usuarios SET capita_opcoes = ? WHERE id = ?')->execute([json_encode($ops), $uid]);
+    return $ops;
+}
+
+/** O jogador escolhe 1 das 3 Capitãs sorteadas; ela entra na coleção. */
+function escolher_capita(int $uid, string $id): void
+{
+    if (!in_array($id, capita_opcoes($uid), true)) {
+        falhar('Escolha uma das 3 Capitãs sorteadas.');
+    }
+    $st = db()->prepare('UPDATE usuarios SET capita_ganha = 1, capita_opcoes = NULL WHERE id = ? AND capita_ganha = 0');
+    $st->execute([$uid]);
+    if ($st->rowCount() === 1) {
+        dar_carta($uid, $id);
+    }
+}

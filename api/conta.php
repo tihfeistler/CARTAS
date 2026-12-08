@@ -61,7 +61,15 @@ api(function (string $acao, array $in, string $metodo) {
 
         case 'eu':
             $uid = usuario_id();
-            return ['usuario' => usuario($uid), 'partida_atual' => partida_em_andamento($uid)];
+            return ['usuario' => usuario($uid), 'partida_atual' => partida_em_andamento($uid), 'capita_escolha' => capita_opcoes($uid)];
+
+        case 'escolher_capita': // Capitã de boas-vindas: 1 das 3 sorteadas (contas novas e antigas)
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $uid = usuario_id();
+            escolher_capita($uid, (string)($in['id'] ?? ''));
+            return ['colecao' => colecao($uid)];
 
         case 'ranking':
             usuario_id();

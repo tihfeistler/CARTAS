@@ -519,3 +519,11 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .energia.ganhou { animation: energia-pop .7s ease-out; }
 @keyframes energia-pop { 0% { transform: scale(1); filter: none; } 40% { transform: scale(1.35); filter: drop-shadow(0 0 10px #fde047) brightness(1.4); } 100% { transform: scale(1); filter: none; } }
 @media (prefers-reduced-motion: reduce) { .golpe-fx, .carta.venceu-fx, .carta.perdeu-fx, .energia.ganhou { animation: none !important; } }
+
+/* Escolha da Capitã de boas-vindas */
+.escolha-capita .carta { cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.escolha-capita .carta:hover { transform: translateY(-4px); }
+.escolha-capita .carta.escolhida { box-shadow: 0 0 0 4px #fbbf24, 0 0 28px #fbbf24aa; transform: translateY(-6px); }
+.amp-caixa.escolha-capita { max-width: 760px; }
+.escolha-capita .amp-info { width: 700px; max-width: 94vw; }
+.escolha-capita .grade { display: grid; grid-template-columns: repeat(3, 210px); gap: 20px; justify-content: center; }

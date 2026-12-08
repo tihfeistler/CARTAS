@@ -8,6 +8,9 @@ $config = [
     'db_usuario' => 'root',
     'db_senha' => '',
     'moedas_iniciais' => 500,
+    // Capitã de boas-vindas: o jogo sorteia 3 Capitãs (chance de cada raridade em %) e o jogador escolhe 1.
+    // A Divina (Saitama) fica fora do sorteio; só sai em pacote.
+    'capita_inicial' => ['comum' => 40, 'incomum' => 30, 'rara' => 20, 'epica' => 10],
     'cartas_iniciais' => 15,        // cartas comuns/incomuns ganhas no cadastro
     'tamanho_deck' => 12,
     'max_mestras_deck' => 1, // carta Capitã (vence tudo menos o grupo A): 1 por deck, 1 por anime

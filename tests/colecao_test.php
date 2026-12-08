@@ -33,6 +33,29 @@ $r = chamar($jar, 'conta', 'cadastro', ['nome' => "Col$s", 'email' => "col$s@tes
 ok($r['ok'], 'cadastro');
 $uid = $r['usuario']['id'];
 $moedas0 = $r['usuario']['moedas'];
+// ----- Capitã de boas-vindas: 3 sorteadas, o jogador escolhe 1 -----
+$eu = chamar($jar, 'conta', 'eu');
+$ops = $eu['capita_escolha'] ?? [];
+$catC = catalogo();
+ok(count($ops) === 3 && count(array_unique($ops)) === 3 && !array_filter($ops, fn($id) => empty($catC[$id]['mestra']) || $catC[$id]['raridade'] === 'divina'),
+    'conta nova recebe 3 Capitãs diferentes para escolher (sem Divina): ' . implode(', ', $ops));
+ok((chamar($jar, 'conta', 'eu')['capita_escolha'] ?? []) === $ops, 'recarregar não sorteia de novo');
+$outra = current(array_filter(array_keys($catC), fn($id) => $catC[$id]['mestra'] && !in_array($id, $ops, true)));
+ok(!chamar($jar, 'conta', 'escolher_capita', ['id' => $outra])['ok'], 'não dá para escolher Capitã fora das 3');
+$r = chamar($jar, 'conta', 'escolher_capita', ['id' => $ops[1]]);
+ok($r['ok'] && ($r['colecao'][$ops[1]] ?? 0) === 1, 'escolhe a 2ª e ela entra na coleção');
+ok((chamar($jar, 'conta', 'eu')['capita_escolha'] ?? null) === [], 'depois de escolher, não pergunta mais');
+ok(!chamar($jar, 'conta', 'escolher_capita', ['id' => $ops[0]])['ok'], 'não ganha uma segunda');
+// pesos por raridade: em 300 sorteios, comuns saem mais que épicas
+$cont = ['comum' => 0, 'epica' => 0];
+for ($i = 0; $i < 300; $i++) {
+    db()->prepare('UPDATE usuarios SET capita_ganha = 0, capita_opcoes = NULL WHERE id = ?')->execute([$uid]);
+    $rar = $catC[capita_opcoes($uid)[0]]['raridade'];
+    $cont[$rar] = ($cont[$rar] ?? 0) + 1;
+}
+db()->prepare('UPDATE usuarios SET capita_ganha = 1, capita_opcoes = NULL WHERE id = ?')->execute([$uid]);
+ok($cont['comum'] > $cont['epica'] * 2, 'raridade pesa no sorteio: ' . json_encode($cont));
+
 $m = chamar($jar, 'colecao', 'minha');
 $deck = $m['deck'];
 

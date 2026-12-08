@@ -101,6 +101,7 @@ async function entrar() {
     location.hash = '#partida/' + j.partida_atual;
   }
   rotear();
+  if (j.capita_escolha && j.capita_escolha.length && !j.partida_atual) escolherCapita(j.capita_escolha);
 }
 
 // ---------- Rotas ----------

@@ -48,6 +48,12 @@ try {
     if (!in_array('verso', $colsU, true)) {
         $pdo->exec("ALTER TABLE usuarios ADD COLUMN verso VARCHAR(30) NOT NULL DEFAULT 'kame'");
     }
+    if (!in_array('capita_ganha', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_ganha TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    if (!in_array('capita_opcoes', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_opcoes VARCHAR(255) NULL');
+    }
     if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM colecao')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE colecao ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER quantidade');
     }
