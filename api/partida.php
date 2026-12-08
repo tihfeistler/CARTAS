@@ -60,7 +60,7 @@ function deck_ia(string $nivel): array
     $todas = array_values(array_filter(catalogo(), fn($c) => !$c['mestra']));
     usort($todas, fn($a, $b) => poder_carta($a) <=> poder_carta($b));
     $n = count($todas);
-    // fácil: metade mais fraca; normal: todas; difícil: metade mais forte (+ Mestra).
+    // fácil: metade mais fraca; normal: todas (Capitã às vezes); difícil: metade mais forte + uma Capitã.
     $faixa = match ($nivel) {
         'facil' => array_slice($todas, 0, max(12, intdiv($n, 2))),
         'dificil' => array_slice($todas, -max(12, intdiv($n, 2))),
@@ -68,7 +68,7 @@ function deck_ia(string $nivel): array
     };
     shuffle($faixa);
     $deck = array_map(fn($c) => $c['id'], array_slice($faixa, 0, (int)config('tamanho_deck')));
-    if ($nivel === 'dificil') {
+    if ($nivel === 'dificil' || ($nivel === 'normal' && random_int(0, 1) === 1)) {
         $mestras = array_values(array_filter(catalogo(), fn($c) => $c['mestra']));
         if ($mestras) {
             $deck[0] = $mestras[array_rand($mestras)]['id'];

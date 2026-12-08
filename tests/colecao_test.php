@@ -97,6 +97,14 @@ foreach ($resto as $id) {
         $novo[] = $id;
     }
 }
+// Capitã: no máximo 1 por deck e custa pontos a mais.
+$caps = array_slice(array_values(array_filter(array_keys($cat), fn($id) => $cat[$id]['mestra'] && $cat[$id]['raridade'] === 'comum')), 0, 2);
+foreach ($caps as $id) {
+    dar_carta($uid, $id);
+}
+$r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => array_merge($caps, array_slice($novo, 2))]);
+ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'Capitã'), 'deck com 2 Capitãs é recusado: ' . ($r['erro'] ?? ''));
+ok(deck_pontos([$caps[0]]) === 1 + (int)config('deck_custo_capita'), 'Capitã comum custa 1 + ' . config('deck_custo_capita') . ' pontos');
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
 ok($r['ok'], 'salva deck com 4 cartas de ' . $anime . ' (' . deck_pontos($novo) . ' pontos) ' . ($r['erro'] ?? ''));
 // Limite de pontos: um deck só de cartas caras é recusado.

@@ -179,7 +179,7 @@ function telaLobby() {
         <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
         <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
         <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
-        <li>A carta <b>MESTRA</b> vence qualquer carta, menos as do grupo A (código terminado em A).</li>
+        <li>A carta <b>CAPITÃ</b> (uma por anime) vence qualquer carta, menos as do grupo A (código terminado em A). Duas Capitãs se enfrentam pelo atributo.</li>
         <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
         <li><b>Energia:</b> começa com 1 e todos ganham +1 a cada ${S.catalogo.energia_cada || 1} rodadas (máximo 5). Quem está apanhando recebe ajuda: perdeu ${S.catalogo.energia_sequencia || 2} rodadas seguidas, ganha +1 extra, e cada nova derrota seguida dá mais +1. Ao vencer uma rodada, volta ao normal.</li>
         <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
@@ -408,7 +408,7 @@ async function telaDeck() {
   let deck = j.deck.filter((id) => col[id]);
   const tam = S.catalogo.tamanho_deck;
   const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
-  const custo = (id) => (S.catalogo.deck_custo || {})[S.cartas[id].raridade] || 1;
+  const custo = (id) => ((S.catalogo.deck_custo || {})[S.cartas[id].raridade] || 1) + (S.cartas[id].mestra ? S.catalogo.deck_custo_capita || 0 : 0);
   const maxPts = S.catalogo.deck_pontos_max || 0;
   const pontos = () => deck.reduce((t, id) => t + custo(id), 0);
   const comPreco = (c, html) => html.replace('<div class="carta', `<div data-pts="${custo(c.id)} pts" class="com-pts carta`);
@@ -429,8 +429,8 @@ async function telaDeck() {
   <section>
     <div class="cabecalho">
       <h2>Meu deck <small id="deck-cont"></small></h2>
-      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Mestra e 1 Divina). Cada carta custa pontos pela raridade
-        (${Object.entries(S.catalogo.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')}) e o deck pode ter até ${S.catalogo.deck_pontos_max} pontos. Clique numa carta para tirar ou pôr.</p>
+      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Capitã e 1 Divina). Cada carta custa pontos pela raridade
+        (${Object.entries(S.catalogo.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')}; a Capitã custa +${S.catalogo.deck_custo_capita || 0}) e o deck pode ter até ${S.catalogo.deck_pontos_max} pontos. Clique numa carta para tirar ou pôr.</p>
       <div id="deck-pts" class="deck-pts"></div>
       <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
     </div>
@@ -443,7 +443,7 @@ async function telaDeck() {
     const id = c.dataset.id;
     if (deck.includes(id)) deck = deck.filter((x) => x !== id);
     else if (deck.length >= tam) return aviso(`O deck já tem ${tam} cartas.`);
-    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Mestra no deck.');
+    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Capitã no deck.');
     else if (S.cartas[id].raridade === 'divina' && deck.some((x) => S.cartas[x].raridade === 'divina')) return aviso('Só cabe 1 carta Divina no deck.');
     else if (maxPts && pontos() + custo(id) > maxPts) return aviso(`Passa do limite de ${maxPts} pontos. Tire alguma carta forte antes.`);
     else deck.push(id);
@@ -811,8 +811,8 @@ function revelar(g, p) {
   const quem = u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
   const texto = { vitoria: 'Você venceu a rodada!', derrota: 'Você perdeu a rodada.', empate: 'Empate! As cartas ficam na mesa.' }[u.resultado];
   const ef = [];
-  if (u.motivo === 'mestra') ef.push('A carta Mestra vence!');
-  if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a Mestra!');
+  if (u.motivo === 'mestra') ef.push('A Capitã vence!');
+  if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a Capitã!');
   const elNome = (c) => (DADOS.elementos[c.elemento] || {}).nome;
   if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${DADOS.bonus}% para você`);
   if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${DADOS.bonus}% para ${nomeOp}`);

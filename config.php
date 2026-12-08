@@ -10,7 +10,8 @@ $config = [
     'moedas_iniciais' => 500,
     'cartas_iniciais' => 15,        // cartas comuns/incomuns ganhas no cadastro
     'tamanho_deck' => 12,
-    'max_mestras_deck' => 1,
+    'max_mestras_deck' => 1, // carta Capitã (vence tudo menos o grupo A): 1 por deck, 1 por anime
+    'deck_custo_capita' => 5, // pontos a mais que a Capitã custa no deck
     // Pontos do deck: cada carta custa pela raridade; o deck inteiro não pode passar do limite.
     'deck_pontos_max' => 50,
     'deck_custo' => ['comum' => 1, 'incomum' => 2, 'rara' => 3, 'epica' => 5, 'lendaria' => 8, 'mitica' => 12, 'divina' => 15],

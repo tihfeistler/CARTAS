@@ -319,7 +319,7 @@ function validar_deck(array $ids, array $colecao): ?string
         $mestras += $cat[$id]['mestra'] ? 1 : 0;
     }
     if ($mestras > (int)config('max_mestras_deck')) {
-        return 'Só cabe ' . config('max_mestras_deck') . ' carta Mestra por deck.';
+        return 'Só cabe ' . config('max_mestras_deck') . ' carta Capitã por deck.';
     }
     $divinas = count(array_filter(array_keys($usadas), fn($id) => $cat[$id]['raridade'] === 'divina'));
     if ($divinas > (int)(config('deck_max_divinas') ?? 1)) {
@@ -340,9 +340,16 @@ function deck_pontos(array $ids): int
     $custo = config('deck_custo') ?? [];
     $t = 0;
     foreach ($ids as $id) {
-        $t += (int)($custo[$cat[$id]['raridade'] ?? 'comum'] ?? 1);
+        $t += carta_pontos($cat[$id] ?? ['raridade' => 'comum', 'mestra' => false], $custo);
     }
     return $t;
+}
+
+/** Pontos de uma carta no deck: custo da raridade + extra se for Capitã. */
+function carta_pontos(array $c, ?array $custo = null): int
+{
+    $custo ??= config('deck_custo') ?? [];
+    return (int)($custo[$c['raridade']] ?? 1) + (!empty($c['mestra']) ? (int)(config('deck_custo_capita') ?? 0) : 0);
 }
 
 // Monta automaticamente o melhor deck possível com a coleção (soma dos atributos normalizados).
@@ -357,7 +364,7 @@ function deck_automatico(array $colecao): array
     }
     arsort($forca);
     $custo = config('deck_custo') ?? [];
-    $preco = fn($id) => (int)($custo[$cat[$id]['raridade']] ?? 1);
+    $preco = fn($id) => carta_pontos($cat[$id], $custo);
     $tam = (int)config('tamanho_deck');
     $max = (int)config('deck_pontos_max') ?: PHP_INT_MAX;
     $baratos = array_map($preco, array_keys($forca));

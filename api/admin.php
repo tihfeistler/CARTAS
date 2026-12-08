@@ -92,6 +92,19 @@ function admin_carta(array $in): array
     ];
 }
 
+/** Cada anime tem só uma carta Capitã (ativa). */
+function admin_uma_capita(array $k, string $id): void
+{
+    if (!$k['mestra']) {
+        return;
+    }
+    $st = db()->prepare('SELECT nome FROM cartas WHERE titulo = ? AND mestra = 1 AND ativa = 1 AND id <> ? LIMIT 1');
+    $st->execute([$k['titulo'], $id]);
+    if ($outra = $st->fetchColumn()) {
+        falhar("{$k['titulo']} já tem uma Capitã ($outra). Cada anime só pode ter uma: desmarque a outra primeiro.");
+    }
+}
+
 /** Guarda (ou tira) o endereço da imagem da carta em img/imagens.json. */
 function admin_imagem(string $id, $url): void
 {
@@ -158,6 +171,7 @@ api(function (string $acao, array $in, string $metodo) {
         case 'criar_carta':
             $post();
             $k = admin_carta($in);
+            admin_uma_capita($k, '');
             $id = admin_slug($k['nome'] . ' ' . ($k['versao'] ?? ''));
             if ($id === '') {
                 falhar('Nome inválido.');
@@ -187,6 +201,7 @@ api(function (string $acao, array $in, string $metodo) {
                 falhar('Carta não encontrada.', 404);
             }
             $k = admin_carta($in);
+            admin_uma_capita($k, $id);
             $codigo = $atual['codigo'];
             if ($k['grupo'] !== $atual['grupo']) {
                 $st = db()->prepare('SELECT MAX(CAST(codigo AS UNSIGNED)) FROM cartas WHERE grupo = ?');

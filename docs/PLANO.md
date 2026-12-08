@@ -13,7 +13,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 - Maior valor vence (o formato aceita atributos em que o menor vence, para temas futuros).
 - O vencedor põe as duas cartas no fim do seu monte e escolhe o próximo atributo.
 - Empate: as cartas ficam na mesa e vão para quem vencer a próxima rodada; quem escolheu escolhe de novo.
-- Carta **Mestra** (hoje: Saitama, 1B): vence qualquer carta, menos as do grupo A.
+- Carta **Capitã** (uma por anime, 68 no total; é o 1º personagem de cada anime, e em One Punch Man é o Saitama com atributos 99): vence qualquer carta, menos as do grupo A. Capitã x Capitã compara o atributo. No deck: no máximo 1 e custa +5 pontos.
 - **Versões**: o mesmo personagem pode ter várias cartas (Eren soldado, Titã de Ataque, Titã Fundador). Cada versão tem força própria (1-10), que define atributos, raridade e golpe. Elas contam como cartas diferentes no deck.
 - **Raridades (7)**: Comum, Incomum, Rara, Épica, Lendária, Mítica e Divina. Força → raridade: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária. Mítica (16 cartas) e Divina (6 cartas, a mais rara) são escolhidas à mão entre as formas máximas (listas MITICA e DIVINA em `scripts/gerar_cartas.py`). Chances dos pacotes também ficam lá (PACOTES); há o Pacote Lendário (3000 moedas, garante 1 lendária ou melhor). Os grupos A..H saem do ranking de poder (A = as mais fortes).
 - **Elementos**: Fogo vence Vento, Vento vence Terra, Terra vence Raio, Raio vence Água, Água vence Fogo. Quem tem vantagem ganha +10% no atributo escolhido (vale para os dois lados, não só para quem escolheu).
@@ -22,7 +22,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
   - Golpe de bônus: +X% no atributo escolhido (ex.: Rasengan +25% por 2, Kamehameha +50% por 4, Soco Sério +100% por 5)
   - Espiar: vê a carta do rival antes de escolher (ex.: Sharingan, Dedução)
   - Trocar: manda a carta para o fim do monte e puxa a próxima (ex.: Eu escolho você!)
-  - Foco: anula a vantagem de elemento e o poder de Mestra do rival (ex.: Tsukuyomi, Kienzan)
+  - Foco: anula a vantagem de elemento e o poder de Capitã do rival (ex.: Tsukuyomi, Kienzan)
   - Escudo: se perder, a carta volta para o seu monte (ex.: Infinito, Cristal de Prata)
   A lista completa fica em `data/cartas.json`, no campo `habilidade` de cada carta.
 - **6º atributo = energia do anime**: o nome muda por anime (Chakra no Naruto, Ki no Dragon Ball, Haki no One Piece, Energia Amaldiçoada no Jujutsu, Mana no Solo Leveling, Cosmo no Saint Seiya, Nen, Reiatsu...). Por baixo é o mesmo atributo (id `espirito`), então Chakra 62 enfrenta Ki 87. Anime sem energia própria usa "Aura". A lista fica em `scripts/gerar_cartas.py` (SEXTO) e vai no `visual.sexto` de cada carta. O antigo "Poder especial" passou a se chamar "Técnica" para não confundir com a energia.
@@ -37,7 +37,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 
 | Modo | Prêmio | Observação |
 |---|---|---|
-| Contra o computador | fácil 20/5, normal 40/10, difícil 70/15 moedas (vitória/derrota) | Deck do computador fica mais forte por nível; no difícil ele tem uma Mestra |
+| Contra o computador | fácil 20/5, normal 40/10, difícil 70/15 moedas (vitória/derrota) | Deck do computador fica mais forte por nível; no normal às vezes e no difícil sempre ele tem uma Capitã |
 | Online (fila) | 100/25 moedas, +25/-20 pontos | Pareia por pontos; a faixa aceita cresce com a espera. 25 s por jogada; 3 tempos esgotados seguidos = derrota por abandono, sem moedas |
 | Sala com amigo | nenhum | Código de 6 letras; mesmas regras de tempo do online |
 
@@ -49,7 +49,7 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 - Raridades: comum (12 cartas), incomum (10), rara (8), épica (6), lendária (4).
 - Pacotes: Básico 100 moedas (4 cartas), Avançado 300 (5, ao menos 1 rara), Supremo 1000 (5, ao menos 1 épica). Chances aparecem na loja.
 - Repetidas podem ser vendidas: 5 / 12 / 30 / 80 / 250 moedas por raridade.
-- Deck: 12 cartas diferentes, no máximo 1 Mestra. Botão "montar o mais forte". A tela do deck mostra a sinergia.
+- Deck: 12 cartas diferentes, no máximo 1 Capitã e 1 Divina, até 50 pontos (Comum 1 ... Divina 15, Capitã +5). Botão "montar o mais forte". A tela do deck mostra a sinergia.
 - Evoluir: na Coleção, clicando na carta, repetidas viram estrelas: 2★ gasta 1 repetida, 3★ gasta 2, 4★ gasta 3, 5★ gasta 4 (10 no total).
 - Álbuns: completar todas as cartas de um anime paga 60 moedas por carta do álbum (uma vez por anime).
 - Missões do dia: 3 sorteadas por jogador a cada dia (vira à meia-noite de Brasília), de 50 a 150 moedas, e um baú de 150 moedas ao completar as 3.
@@ -57,7 +57,7 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 ## Próximos passos (sugestões)
 
 1. Mais cartas e mais animes (o catálogo é só editar `data/cartas.json` e rodar o instalar).
-3. Mais cartas especiais além da Mestra (Coringa, Vilão final).
+3. Mais cartas especiais além da Capitã (Coringa, Vilão final).
 4. Troca de cartas entre jogadores e mercado.
 5. Divisões no ranking e temporadas.
 6. Partida melhor de 3 no online; chat rápido com emojis.

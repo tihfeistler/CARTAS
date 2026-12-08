@@ -52,6 +52,14 @@ ok(!chamar($jog, 'admin', 'criar_carta', $nova)['ok'], 'jogador comum não cria 
 ok(!chamar($adm, 'admin', 'criar_carta', ['valores' => ['forca' => 500]] + $nova)['ok'], 'atributo fora de 1-100 é recusado');
 $r = chamar($adm, 'admin', 'editar_carta', ['id' => $id, 'valores' => ['forca' => 50] + $nova['valores']] + $nova);
 ok($r['ok'], 'edita a carta');
+$r = chamar($adm, 'admin', 'editar_carta', ['id' => $id, 'mestra' => true] + $nova);
+ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'Capitã'), 'Dragon Ball já tem Capitã: não aceita outra (' . ($r['erro'] ?? '') . ')');
+// Catálogo: uma Capitã por anime.
+$porAnime = [];
+foreach ($cat['cartas'] as $k) {
+    $porAnime[$k['titulo']] = ($porAnime[$k['titulo']] ?? 0) + ($k['mestra'] ? 1 : 0);
+}
+ok(max($porAnime) === 1 && min($porAnime) === 1, 'cada anime tem exatamente 1 Capitã (' . array_sum($porAnime) . ' no total)');
 
 $r = chamar($adm, 'admin', 'enviar', ['para' => "Jog$s", 'carta' => $id, 'quantidade' => 2, 'moedas' => 300, 'mensagem' => 'Bem-vindo']);
 ok($r['ok'] && $r['enviados'] === 1, 'envia carta e moedas');

@@ -159,28 +159,41 @@ def main():
              'wiki': an['wiki'] or None, 'forca_base': f['forca']}
         if f['mestra']:
             k['valores'] = {a: 99 for a in ATRS} | {'inteligencia': 35}
+        k['_fixa'] = f['mestra']  # Saitama: Capitã com atributos 99, vai para o grupo B
         saida.append(k)
+
+    # Carta Capitã: uma por anime. Se o anime tem uma linha marcada MESTRA, é ela;
+    # senão, o primeiro personagem listado (o protagonista). Atributos e grupo não mudam.
+    capitas = {}
+    for k in saida:
+        if k['mestra']:
+            capitas[k['titulo']] = k
+    for k in saida:
+        if k['titulo'] not in capitas and k['id'] == k['personagem']:
+            capitas[k['titulo']] = k
+            k['mestra'] = True
+    assert len(capitas) == len(animes), 'anime sem Capitã'
 
     falta = [k['id'] for k in antigo['cartas'] if k['id'] not in ids]
     if falta:
         sys.exit('cartas antigas sumiram: ' + ', '.join(falta))
 
-    # grupos por poder (média dos atributos + força declarada), A = mais fortes; Mestra vai para o B
+    # grupos por poder (média dos atributos + força declarada), A = mais fortes; Saitama vai para o B
     # (só os 5 atributos originais, para os grupos/códigos não mudarem com o 6º atributo)
     poder = lambda k: sum(k['valores'][a] for a in ATRS[:5]) / 5 + k['forca_base'] * 3
-    ordem = sorted([k for k in saida if not k['mestra']], key=lambda k: (-poder(k), k['id']))
+    ordem = sorted([k for k in saida if not k['_fixa']], key=lambda k: (-poder(k), k['id']))
     por_grupo = -(-len(saida) // 8)
     grupos = {g: [] for g in GRUPOS}
     for i, k in enumerate(ordem):
         grupos[GRUPOS[min(7, i // por_grupo)]].append(k)
     for k in saida:
-        if k['mestra']:
+        if k['_fixa']:
             grupos['B'].insert(0, k)
     for g, lista in grupos.items():
         for i, k in enumerate(lista, 1):
             k['grupo'], k['codigo'] = g, f'{i}{g}'
     for k in saida:
-        del k['forca_base']
+        del k['forca_base'], k['_fixa']
 
     novo = {x: antigo[x] for x in ['tema', 'aviso', 'atributos', 'elementos', 'bonus_elemento', 'efeitos', 'energia']}
     if not any(a['id'] == NOVO_ATR['id'] for a in novo['atributos']):

@@ -1,6 +1,6 @@
 <?php
 // Regras da partida (puras, sem banco): quem escolhe o atributo, comparação,
-// elementos, habilidades, energia, carta Mestra, empates e fim de jogo.
+// elementos, habilidades, energia, carta Capitã, empates e fim de jogo.
 // Testadas em tests/regras_test.php.
 //
 // $d (dados das regras) = [
@@ -32,7 +32,7 @@ function regras_hab_carta(?array $h, array $d = []): ?array
         'bonus' => "+{$h['valor']}% no atributo escolhido.",
         'espiar' => 'Mostra a carta do rival antes de você escolher.',
         'trocar' => 'Manda esta carta para o fim do monte e puxa a próxima.',
-        'foco' => 'Ignora a vantagem de elemento e o poder de Mestra do rival.',
+        'foco' => 'Ignora a vantagem de elemento e o poder de Capitã do rival.',
         'escudo' => 'Se perder a rodada, esta carta volta para o seu monte.',
         default => '',
     };
@@ -133,7 +133,7 @@ function regras_vence_elemento(?string $a, ?string $b, array $d): bool
  * $mods: ['1' => ['mult' => 1.3, 'foco' => true, 'extras' => ['sinergia' => 6, 'estrelas' => 4]], '2' => [...]]
  * (habilidades e bônus extras da rodada).
  * Devolve ['vencedor' => 0|1|2, 'motivo' => ..., 'valores' => [v1, v2], 'bonus' => ['1' => [...], '2' => [...]], 'extras' => [...]].
- * Carta Mestra vence qualquer carta, menos as do grupo A. Foco do rival anula a Mestra.
+ * Carta Capitã vence qualquer carta, menos as do grupo A. Foco do rival anula a Capitã. Capitã x Capitã compara o atributo.
  */
 function regras_comparar(array $c1, array $c2, array $atrib, array $d = [], array $mods = []): array
 {

@@ -25,6 +25,8 @@ ok(regras_comparar($cat['a1'], $cat['b2'], $atr[0])['vencedor'] === 0, 'valores 
 ok(array_slice(regras_comparar($cat['m'], $cat['b1'], $atr[0]), 0, 2) === ['vencedor' => 1, 'motivo' => 'mestra'], 'Mestra vence carta fora do grupo A');
 ok(array_slice(regras_comparar($cat['b1'], $cat['m'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'mestra'], 'Mestra vence do lado 2 também');
 ok(array_slice(regras_comparar($cat['m'], $cat['a1'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'grupo_a'], 'grupo A vence a Mestra');
+$cat['m2'] = $c('m2', 'G', 5, 50, true);
+ok(array_slice(regras_comparar($cat['m'], $cat['m2'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'atributo'], 'Capitã x Capitã: vence o maior atributo');
 
 // Partida controlada: monta o estado na mão.
 $e = regras_nova(['b1', 'a1'], ['b2', 'c1'], 50);
