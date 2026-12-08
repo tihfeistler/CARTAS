@@ -3,7 +3,7 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
-require __DIR__ . '/../lib/decks.php';
+require_once __DIR__ . '/../lib/decks.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();

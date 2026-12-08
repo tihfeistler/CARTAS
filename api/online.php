@@ -13,7 +13,8 @@ api(function (string $acao, array $in, string $metodo) {
                 falhar('Você já tem uma partida em andamento.', 409);
             }
             deck_para_jogar($uid);
-            db()->prepare('REPLACE INTO fila (usuario_id, pontos) VALUES (?, ?)')->execute([$uid, usuario($uid)['pontos']]);
+            $tipo = ($in['tipo'] ?? '') === 'casual' ? 'casual' : 'ranqueado'; // casual: só moedas e XP
+            db()->prepare('REPLACE INTO fila (usuario_id, pontos, tipo) VALUES (?, ?, ?)')->execute([$uid, usuario($uid)['pontos'], $tipo]);
             return fila_status($uid);
 
         case 'status_fila':
@@ -83,7 +84,7 @@ function fila_status(int $uid): array
     }
     $pid = transacao(function ($pdo) use ($uid) {
         $pdo->prepare('DELETE FROM fila WHERE visto_em < NOW() - INTERVAL ' . FILA_TIMEOUT . ' SECOND')->execute();
-        $st = $pdo->prepare('SELECT usuario_id, pontos, TIMESTAMPDIFF(SECOND, entrou_em, NOW()) AS espera FROM fila WHERE usuario_id = ? FOR UPDATE');
+        $st = $pdo->prepare('SELECT usuario_id, pontos, tipo, TIMESTAMPDIFF(SECOND, entrou_em, NOW()) AS espera FROM fila WHERE usuario_id = ? FOR UPDATE');
         $st->execute([$uid]);
         $eu = $st->fetch();
         if (!$eu) {
@@ -91,24 +92,25 @@ function fila_status(int $uid): array
         }
         // Faixa de pontos: até 15 s só nível parecido; de 15 a 30 s vai abrindo (lib/bot.php).
         $faixa = fila_faixa((int)$eu['espera']);
-        $st = $pdo->prepare('SELECT usuario_id FROM fila WHERE usuario_id <> ? AND ABS(pontos - ?) <= ?
+        $st = $pdo->prepare('SELECT usuario_id FROM fila WHERE usuario_id <> ? AND tipo = ? AND ABS(pontos - ?) <= ?
                              ORDER BY ABS(pontos - ?), entrou_em LIMIT 1 FOR UPDATE');
-        $st->execute([$uid, $eu['pontos'], $faixa, $eu['pontos']]);
+        $st->execute([$uid, $eu['tipo'], $eu['pontos'], $faixa, $eu['pontos']]);
+        $casual = $eu['tipo'] === 'casual' ? ['casual' => true] : [];
         $outro = $st->fetchColumn();
         if (!$outro) {
             // Ninguém depois de 30 s e jogador até o Ouro: enfrenta o "jogador" automático, com deck da mesma força.
-            if (!bot_pode((int)$eu['pontos'], (int)$eu['espera'])) {
+            if (!bot_pode((int)$eu['pontos'], (int)$eu['espera'], (bool)$casual)) {
                 return null;
             }
             $pdo->prepare('DELETE FROM fila WHERE usuario_id = ?')->execute([$uid]);
             $meu = deck_para_jogar($uid);
             $deck = bot_deck($meu);
-            return partida_criar('online', $uid, null, $meu, $deck, null, ['bot' => bot_criar((int)$eu['pontos'])] + bot_estrelas($uid, $meu, $deck));
+            return partida_criar('online', $uid, null, $meu, $deck, null, $casual + ['bot' => bot_criar((int)$eu['pontos'])] + bot_estrelas($uid, $meu, $deck));
         }
         $outro = (int)$outro;
         $pdo->prepare('DELETE FROM fila WHERE usuario_id IN (?, ?)')->execute([$uid, $outro]);
         // Quem esperava mais é o jogador 1 (só muda quem aparece primeiro; a vez inicial é sorteada).
-        return partida_criar('online', $outro, $uid, deck_para_jogar($outro), deck_para_jogar($uid));
+        return partida_criar('online', $outro, $uid, deck_para_jogar($outro), deck_para_jogar($uid), null, $casual);
     });
     $st = db()->prepare('SELECT TIMESTAMPDIFF(SECOND, entrou_em, NOW()) FROM fila WHERE usuario_id = ?');
     $st->execute([$uid]);

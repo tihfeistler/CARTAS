@@ -91,15 +91,17 @@ function usuario_id(): int
 
 function usuario(int $id): array
 {
-    $st = db()->prepare('SELECT id, nome, moedas, vitorias, derrotas, empates, pontos, admin FROM usuarios WHERE id = ?');
+    $st = db()->prepare('SELECT id, nome, moedas, vitorias, derrotas, empates, pontos, admin, xp FROM usuarios WHERE id = ?');
     $st->execute([$id]);
     $u = $st->fetch();
     if (!$u) {
         falhar('Conta não encontrada.', 401);
     }
-    foreach (['id', 'moedas', 'vitorias', 'derrotas', 'empates', 'pontos'] as $k) {
+    foreach (['id', 'moedas', 'vitorias', 'derrotas', 'empates', 'pontos', 'xp'] as $k) {
         $u[$k] = (int)$u[$k];
     }
+    require_once __DIR__ . '/nivel.php';
+    $u['nivel'] = xp_nivel($u['xp']);
     $u['admin'] = (bool)$u['admin'];
     return $u;
 }

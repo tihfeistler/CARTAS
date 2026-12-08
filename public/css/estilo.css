@@ -853,7 +853,7 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .lb-radar { width: 12px; height: 12px; border-radius: 50%; background: #60a5fa; box-shadow: 0 0 0 0 #60a5fa; animation: lb-radar 1.2s infinite; }
 @keyframes lb-radar { to { box-shadow: 0 0 0 14px #60a5fa00; } }
 /* modos */
-.lb-modos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.lb-modos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
 .lb-modo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px 14px; border-radius: 16px;
   border: 2px solid #ffffff14; background: linear-gradient(180deg, #2c1a4d, #1b0f30); box-shadow: 0 5px 0 #0c0618; text-align: center; }
 .lb-modo:hover:not(:disabled) { transform: translateY(-3px); }
@@ -901,3 +901,20 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .dk-status.ok { color: var(--ok); } .dk-status.ruim { color: var(--ruim); }
 .dk-loja { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
 .dk-loja .modo-icone { font-size: 40px; } .dk-loja > div { flex: 1; } .dk-loja h3 { margin: 0 0 4px; } .dk-loja p { margin: 0; color: var(--apagado); }
+
+/* modos novos: online ranqueado/casual, treino, nível do jogador */
+.lb-jogar.c-ciano { background: linear-gradient(180deg, #7ff0ff, #06b6d4 55%, #0e7490); box-shadow: 0 6px 0 #164e63, 0 12px 30px #06b6d466; }
+.lb-modo.c-ciano.ativo { border-color: #22d3ee; box-shadow: 0 5px 0 #164e63, 0 0 24px #06b6d466; background: linear-gradient(180deg, #155e75, #1b0f30); }
+.lb-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lb-tipos button { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; }
+.lb-tipos button small { color: var(--apagado); font-size: 11px; }
+.lb-tipos button.ativo { border-color: #60a5fa; background: #3b82f626; box-shadow: 0 0 14px #3b82f655; }
+.lb-campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--apagado); }
+.lb-campo select { background: #1d0c33; color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px; }
+.lb-acao .lb-niveis button { padding: 7px 4px; }
+.lb-nivel { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 700; color: #c4b5fd; margin: 2px 0 6px; }
+.lb-xp { display: inline-block; width: 70px; height: 6px; border-radius: 99px; background: #0008; overflow: hidden; }
+.lb-xp span { display: block; height: 100%; background: linear-gradient(90deg, #a78bfa, #22d3ee); }
+.xp-ganho { color: #a78bfa; }
+.nivel-subiu { color: #22d3ee; font-weight: 800; font-size: 18px; animation: lb-pulsa 1.2s ease-in-out 3; }
+@media (max-width: 1250px) { .lb-modos { grid-template-columns: repeat(3, 1fr); } }

@@ -1063,8 +1063,10 @@ function fimDePartida(p, g) {
   $('#golpe').innerHTML = '';
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
-    ${pr ? `<p>+${pr.moedas} moedas</p>` : ''}
-    ${pr && p.modo === 'online' ? `<p class="rq-delta ${pr.pontos >= 0 ? 'sobe' : 'desce'}">🏆 ${pr.pontos > 0 ? '+' : pr.pontos < 0 ? '−' : ''}${Math.abs(pr.pontos)} pontos no ranqueado
+    ${pr && pr.treino ? '<p>🏋️ Treino: não vale moedas, XP nem pontos.</p>' : pr ? `<p>+${pr.moedas} moedas${pr.xp ? ` · <b class="xp-ganho">+${pr.xp} XP</b>` : ''}</p>` : ''}
+    ${pr && pr.nivel_subiu ? `<p class="nivel-subiu">⬆ Subiu para o nível ${pr.nivel.nivel}! +${pr.moedas_nivel} moedas</p>` : ''}
+    ${pr && p.casual ? '<p class="sub">🎮 Casual: não mexe nos pontos do ranqueado</p>' : ''}
+    ${pr && p.modo === 'online' && !p.casual ? `<p class="rq-delta ${pr.pontos >= 0 ? 'sobe' : 'desce'}">🏆 ${pr.pontos > 0 ? '+' : pr.pontos < 0 ? '−' : ''}${Math.abs(pr.pontos)} pontos no ranqueado
       <small>${pr.dif_rival > 50 ? 'rival mais forte que você' : pr.dif_rival < -50 ? 'rival mais fraco que você' : 'rival do seu nível'}</small></p>` : ''}
     ${pr && pr.destaque ? `<p class="dq-bonus">⭐ +${pr.destaque}% pelo anime da semana no deck</p>` : ''}
     ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}`;

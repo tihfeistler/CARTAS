@@ -165,3 +165,61 @@ function dk_comprar_espaco(int $uid): int
         return $preco;
     });
 }
+
+/** Cartas de um espaço de deck, prontas para jogar (precisa estar completo e válido). */
+function dk_cartas_para_jogar(int $uid, int $slot): array
+{
+    dk_migrar($uid);
+    dk_slot_ok($uid, $slot);
+    $st = db()->prepare('SELECT cartas FROM decks_salvos WHERE usuario_id = ? AND slot = ?');
+    $st->execute([$uid, $slot]);
+    $ids = json_decode((string)($st->fetchColumn() ?: '[]'), true);
+    if (!$ids) {
+        falhar('Este deck está vazio: monte ele antes.');
+    }
+    if ($erro = validar_deck($ids, colecao($uid))) {
+        falhar("Este deck não está pronto: $erro");
+    }
+    return $ids;
+}
+
+/**
+ * Deck temático do Treino: as cartas mais fortes do anime (com a Capitã dele, no máximo 1 Divina).
+ * Animes com menos de 12 cartas completam com cartas de outros animes de força parecida.
+ */
+function treino_deck(string $anime): array
+{
+    $cat = catalogo();
+    $doAnime = array_values(array_filter($cat, fn($c) => $c['titulo'] === $anime));
+    if (!$doAnime) {
+        falhar('Anime inválido.');
+    }
+    usort($doAnime, fn($x, $y) => poder_carta($y) <=> poder_carta($x));
+    $tam = (int)config('tamanho_deck');
+    $deck = [];
+    $capita = false;
+    $divina = false;
+    foreach ($doAnime as $c) {
+        if (count($deck) >= $tam || ($c['mestra'] && $capita) || ($c['raridade'] === 'divina' && $divina)) {
+            continue;
+        }
+        $deck[] = $c['id'];
+        $capita = $capita || $c['mestra'];
+        $divina = $divina || $c['raridade'] === 'divina';
+    }
+    if (count($deck) < $tam) {
+        $media = array_sum(array_map(fn($id) => poder_carta($cat[$id]), $deck)) / max(1, count($deck));
+        $outras = array_values(array_filter($cat, fn($c) => $c['titulo'] !== $anime && !$c['mestra'] && $c['raridade'] !== 'divina'));
+        usort($outras, fn($x, $y) => abs(poder_carta($x) - $media) <=> abs(poder_carta($y) - $media));
+        $op = array_slice($outras, 0, 40);
+        shuffle($op);
+        foreach ($op as $c) {
+            if (count($deck) >= $tam) {
+                break;
+            }
+            $deck[] = $c['id'];
+        }
+    }
+    shuffle($deck);
+    return $deck;
+}

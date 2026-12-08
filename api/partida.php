@@ -19,6 +19,23 @@ api(function (string $acao, array $in, string $metodo) {
             $id = partida_criar('ia', $uid, null, $meu, deck_ia($nivel), $nivel);
             return ['partida' => partida_atualizar($id, $uid)];
 
+        case 'nova_treino': // Treino: um deck seu contra o deck temático de um anime, sem nada em jogo
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $nivel = (string)($in['nivel'] ?? 'normal');
+            if (!in_array($nivel, ['facil', 'normal', 'dificil'], true)) {
+                falhar('Nível inválido.');
+            }
+            if (partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            [, $ativo] = dk_info($uid);
+            $meu = dk_cartas_para_jogar($uid, (int)($in['slot'] ?? $ativo));
+            $anime = (string)($in['anime'] ?? '');
+            $id = partida_criar('ia', $uid, null, $meu, treino_deck($anime), $nivel, ['treino' => ['anime' => $anime]]);
+            return ['partida' => partida_atualizar($id, $uid)];
+
         case 'historia': // tela do modo história
             return hist_tela($uid);
 

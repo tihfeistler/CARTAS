@@ -29,11 +29,11 @@ function fila_faixa(int $espera): int
     return $ate + 10 * ($espera - $s2);
 }
 
-/** Pode cair contra o computador? (só depois de 30 s e até o Ouro). */
-function bot_pode(int $pontos, int $espera): bool
+/** Pode cair contra o computador? (só depois de 30 s; no ranqueado, só até o Ouro; no casual, qualquer um). */
+function bot_pode(int $pontos, int $espera, bool $casual = false): bool
 {
     $c = bot_cfg();
-    return $espera > (int)$c['seg_abrir'] && $pontos < (int)$c['bot_ate_pontos'];
+    return $espera > (int)$c['seg_abrir'] && ($casual || $pontos < (int)$c['bot_ate_pontos']);
 }
 
 /** Nome com cara de jogador, que não é de nenhuma conta. */

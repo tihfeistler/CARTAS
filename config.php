@@ -66,7 +66,8 @@ $config = [
         'ia_facil' => [20, 5],      // [vitória, derrota]
         'ia_normal' => [40, 10],
         'ia_dificil' => [70, 15],
-        'online' => [100, 25],
+        'online' => [100, 25],      // Online ranqueado
+        'casual' => [60, 15],       // Online casual: só moedas e XP (sem pontos do ranqueado)
         'sala' => [0, 0],           // partida entre amigos: sem prêmio
     ],
     // ----- Visual (não muda o jogo): arenas = fundo da partida; versos = costas das cartas. Imagens opcionais em img/arenas e img/versos.
@@ -149,6 +150,8 @@ $config = [
         ],
     ],
     // Mercado e trocas entre jogadores (só cartas repetidas). Preço: do valor de venda acima até X vezes ele.
+    // ----- Nível do jogador (XP por partida; Treino e Sala com amigo não dão). Do nível 1 ao 2: 100 XP; cada nível pede +50.
+    'xp' => ['vitorias' => 30, 'derrotas' => 10, 'empates' => 20, 'base' => 100, 'aumento' => 50, 'premio_nivel' => 100],
     // ----- Vários decks: espaços grátis, espaços extras comprados na Loja (preço sobe a cada um) e o máximo -----
     'decks' => ['espacos' => 5, 'max' => 10, 'preco' => 1000, 'preco_aumento' => 250],
     'mercado' => [

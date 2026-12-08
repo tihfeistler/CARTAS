@@ -12,6 +12,8 @@ require_once __DIR__ . '/destaque.php';
 require_once __DIR__ . '/perfil.php';
 require_once __DIR__ . '/tutorial.php';
 require_once __DIR__ . '/bot.php';
+require_once __DIR__ . '/nivel.php';
+require_once __DIR__ . '/decks.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -258,7 +260,14 @@ function partida_premiar(array &$p): void
     if (!$fim || (int)$p['recompensa_paga'] === 1) {
         return;
     }
-    $chave = $p['modo'] === 'ia' ? 'ia_' . ($p['nivel_ia'] ?? 'normal') : $p['modo'];
+    if (!empty($p['estado']['treino'])) { // treino: não vale nada (nem moedas, XP, missões ou estatísticas)
+        $p['estado']['premios'] = ['1' => ['moedas' => 0, 'pontos' => 0, 'treino' => true]];
+        db()->prepare('UPDATE partidas SET recompensa_paga = 1 WHERE id = ?')->execute([$p['id']]);
+        $p['recompensa_paga'] = 1;
+        return;
+    }
+    $casual = !empty($p['estado']['casual']);
+    $chave = $p['modo'] === 'ia' ? 'ia_' . ($p['nivel_ia'] ?? 'normal') : ($casual ? 'casual' : $p['modo']);
     [$premioV, $premioD] = config('recompensas')[$chave] ?? [0, 0];
     $lados = [1 => (int)$p['j1']];
     if ($p['j2'] !== null) {
@@ -295,7 +304,7 @@ function partida_premiar(array &$p): void
         }
         $pontos = 0;
         $rq = 0;
-        if ($p['modo'] === 'online') { // ranqueado
+        if ($p['modo'] === 'online' && !$casual) { // ranqueado
             $pontos = rq_pontos_partida($pontosAntes[$lado], $pontosAntes[3 - $lado], $res);
             $rq = 1;
         }
@@ -312,8 +321,11 @@ function partida_premiar(array &$p): void
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
+        [$xp, $subiu, $moedasNivel] = $p['modo'] === 'sala' || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
+            ? [0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador
         $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
-            + ($p['modo'] === 'online' ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : []);
+            + ($p['modo'] === 'online' && !$casual ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : [])
+            + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];
     }
     if ($p['j2'] !== null) {
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
@@ -335,6 +347,12 @@ function partida_visao(array $p, int $uid): array
         'codigo_sala' => $p['codigo_sala'],
         'agora' => time(),
     ];
+    if (!empty($p['estado']['casual'])) {
+        $base['casual'] = true;
+    }
+    if (!empty($p['estado']['treino'])) {
+        $base['treino'] = $p['estado']['treino'];
+    }
     $oponente = $lado === 1 ? $p['j2'] : $p['j1'];
     if ($oponente === null) {
         $niveis = ['facil' => 'fácil', 'normal' => 'normal', 'dificil' => 'difícil'];
@@ -344,6 +362,9 @@ function partida_visao(array $p, int $uid): array
         }
         if (isset($p['estado']['historia'])) {
             $base['historia'] = $p['estado']['historia'];
+        }
+        if (!empty($p['estado']['treino'])) {
+            $base['oponente'] = ['nome' => '🏋️ Deck de ' . $p['estado']['treino']['anime']];
         }
         if (!empty($p['estado']['tutorial'])) {
             $base['tutorial'] = true;

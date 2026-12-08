@@ -4,7 +4,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/partida.php';
-require __DIR__ . '/../lib/decks.php';
+require_once __DIR__ . '/../lib/decks.php';
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
 $falhas = 0;

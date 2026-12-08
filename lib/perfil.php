@@ -154,13 +154,15 @@ function pf_resgatar(int $uid, string $id = ''): int
 /** Partidas por modo (história à parte), com vitórias/derrotas/empates. */
 function pf_por_modo(int $uid): array
 {
-    $st = db()->prepare("SELECT CASE WHEN modo = 'ia' AND JSON_EXTRACT(estado, '$.historia') IS NOT NULL THEN 'historia'
+    $st = db()->prepare("SELECT CASE WHEN modo = 'ia' AND JSON_EXTRACT(estado, '$.treino') IS NOT NULL THEN 'treino'
+                                     WHEN modo = 'ia' AND JSON_EXTRACT(estado, '$.historia') IS NOT NULL THEN 'historia'
+                                     WHEN modo = 'online' AND JSON_EXTRACT(estado, '$.casual') IS NOT NULL THEN 'casual'
                                      WHEN modo = 'ia' THEN CONCAT('ia_', nivel_ia) ELSE modo END AS m,
                                 SUM(vencedor = IF(j1 = ?, 1, 2)) v, SUM(vencedor = IF(j1 = ?, 2, 1)) d, SUM(vencedor = 0) e
                          FROM partidas WHERE status = 'fim' AND (j1 = ? OR j2 = ?) AND vencedor IS NOT NULL GROUP BY m");
     $st->execute([$uid, $uid, $uid, $uid]);
-    $nomes = ['ia_facil' => '🤖 Computador fácil', 'ia_normal' => '🤖 Computador normal', 'ia_dificil' => '🤖 Computador difícil',
-        'historia' => '📖 Modo História', 'online' => '🌐 Online (ranqueado)', 'sala' => '🤝 Sala com amigo'];
+    $nomes = ['ia_facil' => '🤖 Batalha fácil', 'ia_normal' => '🤖 Batalha normal', 'ia_dificil' => '🤖 Batalha difícil',
+        'historia' => '📖 Modo História', 'online' => '⚔️ Online ranqueado', 'casual' => '🎮 Online casual', 'treino' => '🏋️ Treino', 'sala' => '🤝 Sala com amigo'];
     $r = [];
     foreach ($st as $l) {
         $r[$l['m']] = ['modo' => $l['m'], 'nome' => $nomes[$l['m']] ?? $l['m'], 'v' => (int)$l['v'], 'd' => (int)$l['d'], 'e' => (int)$l['e']];
@@ -191,7 +193,11 @@ function pf_historico(int $uid, int $n = 20): array
             $op = '🎓 Treinador';
         }
         $modo = !empty($e['tutorial']) ? '🎓 Tutorial' : ($h ? '📖 ' . $h['anime'] . ' · fase ' . $h['fase']
-            : (['ia' => '🤖 Computador', 'online' => '🌐 Online', 'sala' => '🤝 Sala'][$p['modo']] ?? $p['modo']));
+            : (!empty($e['treino']) ? '🏋️ Treino · ' . $e['treino']['anime'] : (!empty($e['casual']) ? '🎮 Online casual'
+            : (['ia' => '🤖 Batalha', 'online' => '⚔️ Ranqueado', 'sala' => '🤝 Sala'][$p['modo']] ?? $p['modo']))));
+        if (!empty($e['treino'])) {
+            $op = '🏋️ Deck de ' . $e['treino']['anime'];
+        }
         $pr = $e['premios'][(string)$lado] ?? [];
         $r[] = ['id' => (int)$p['id'], 'quando' => $p['atualizado_em'], 'modo' => $modo, 'oponente' => $op ?? '?',
             'resultado' => $v === 0 ? 'empate' : ($v === $lado ? 'vitoria' : 'derrota'), 'motivo' => $fim['motivo'] ?? '',
