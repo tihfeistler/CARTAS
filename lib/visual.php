@@ -96,7 +96,7 @@ function visual_meus(int $uid, string $tipo): array
     $st->execute([$uid, $tipo]);
     $comprados = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
     $itens = visual_itens($tipo);
-    return array_values(array_filter(array_keys($itens), fn($id) => $itens[$id]['preco'] <= 0 || isset($comprados[$id])));
+    return array_values(array_filter(array_keys($itens), fn($id) => $itens[$id]['preco'] === 0 || isset($comprados[$id])));
 }
 
 /** Escolha atual do jogador: ['arena' => id|'aleatoria', 'verso' => id]. */
@@ -139,6 +139,9 @@ function visual_comprar(int $uid, string $tipo, string $id): void
     }
     if (in_array($id, visual_meus($uid, $tipo), true)) {
         falhar('Você já tem este item.');
+    }
+    if ($item['preco'] < 0) {
+        falhar('Item exclusivo: só se ganha como prêmio de temporada.');
     }
     transacao(function ($pdo) use ($uid, $tipo, $id, $item) {
         $st = $pdo->prepare('SELECT moedas FROM usuarios WHERE id = ? FOR UPDATE');

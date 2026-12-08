@@ -522,7 +522,7 @@ function formVisual(it) {
         <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60" placeholder="${v.tipo === 'arena' ? 'ex.: Floresta da Morte' : 'ex.: Akatsuki'}"></label>
         <label>Anime (opcional)<input name="anime" list="dl-animes" value="${esc(v.anime || '')}" maxlength="80"></label>
         <label>Ícone (emoji)<input name="icone" value="${esc(v.icone)}" maxlength="8"></label>
-        <label>Preço em moedas (0 = grátis)<input type="number" name="preco" min="0" value="${v.preco}"></label>
+        <label>Preço em moedas (0 = grátis, -1 = exclusivo de temporada)<input type="number" name="preco" min="-1" value="${v.preco}"></label>
         <label>Ordem na Loja<input type="number" name="ordem" min="0" max="9999" value="${v.ordem}"></label>
       </div>
       <h3>Imagem</h3>

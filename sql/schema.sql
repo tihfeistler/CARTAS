@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   verso VARCHAR(30) NOT NULL DEFAULT 'kame',  -- costas das cartas escolhidas (visual)
   capita_ganha TINYINT(1) NOT NULL DEFAULT 0,  -- já escolheu a Capitã de boas-vindas
   capita_opcoes VARCHAR(255) NULL,  -- as 3 Capitãs sorteadas para escolher (JSON)
+  jogos_temporada INT NOT NULL DEFAULT 0,  -- partidas ranqueadas (online) na temporada atual
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -241,4 +242,23 @@ CREATE TABLE IF NOT EXISTS itens_visuais (
   ativo TINYINT(1) NOT NULL DEFAULT 1,
   criado_admin TINYINT(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (tipo, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Ranqueado: temporadas e o resultado de cada jogador no fim delas
+CREATE TABLE IF NOT EXISTS temporadas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(60) NOT NULL,
+  inicio DATETIME NOT NULL,
+  fim DATETIME NOT NULL,
+  encerrada TINYINT(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS temporada_resultados (
+  temporada_id INT NOT NULL,
+  usuario_id INT NOT NULL,
+  pontos INT NOT NULL,
+  divisao VARCHAR(20) NOT NULL,
+  posicao INT NOT NULL,
+  PRIMARY KEY (temporada_id, usuario_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -266,11 +266,14 @@ function partida_premiar(array &$p): void
             }
         }
         $pontos = 0;
-        if ($p['modo'] === 'online') {
-            $pontos = $res === 'vitorias' ? 25 : ($res === 'derrotas' ? -20 : 0);
+        $rq = 0;
+        if ($p['modo'] === 'online') { // ranqueado
+            $cfgR = config('ranqueado') ?? [];
+            $pontos = $res === 'vitorias' ? (int)($cfgR['pontos_vitoria'] ?? 25) : ($res === 'derrotas' ? -(int)($cfgR['pontos_derrota'] ?? 20) : 0);
+            $rq = 1;
         }
-        db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?) WHERE id = ?")
-            ->execute([$moedas, $pontos, $uid]);
+        db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
+            ->execute([$moedas, $pontos, $rq, $uid]);
         $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos];
     }
     if ($p['j2'] !== null) {

@@ -25,6 +25,30 @@ $config = [
     'seg_parimpar' => 15,          // tempo para o par ou ímpar no online (depois, número sorteado)
     'seg_por_jogada' => 25,        // tempo para escolher atributo no online
     'pausa_ia' => 2,               // segundos que o computador "pensa" antes de jogar
+    // ----- Ranqueado (partidas Online): temporadas, divisões pelos pontos e prêmios no fim da temporada -----
+    'ranqueado' => [
+        'dias' => 30,                 // duração de uma temporada
+        'pontos_iniciais' => 1000,
+        'pontos_vitoria' => 25, 'pontos_derrota' => 20,
+        'reinicio' => 0.5,            // na nova temporada os pontos voltam metade do caminho até 1000
+        // prêmio = da divisão em que terminou (só para quem jogou ao menos 1 partida ranqueada).
+        // itens = [tipo, id] de arenas/versos EXCLUSIVOS (preço -1: não estão à venda na Loja)
+        'divisoes' => [
+            ['id' => 'bronze', 'nome' => 'Bronze', 'icone' => '🥉', 'min' => 0, 'premio' => ['moedas' => 100]],
+            ['id' => 'prata', 'nome' => 'Prata', 'icone' => '🥈', 'min' => 1100, 'premio' => ['moedas' => 250]],
+            ['id' => 'ouro', 'nome' => 'Ouro', 'icone' => '🥇', 'min' => 1250, 'premio' => ['moedas' => 500, 'itens' => [['verso', 'temporada-ouro']]]],
+            ['id' => 'platina', 'nome' => 'Platina', 'icone' => '💠', 'min' => 1400, 'premio' => ['moedas' => 800, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina']]]],
+            ['id' => 'diamante', 'nome' => 'Diamante', 'icone' => '💎', 'min' => 1550, 'premio' => ['moedas' => 1200, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes']]]],
+            ['id' => 'mestre', 'nome' => 'Mestre', 'icone' => '👑', 'min' => 1700, 'premio' => ['moedas' => 2000, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['verso', 'coroa-mestre']]]],
+        ],
+        // arenas/versos exclusivos (o instalar.php cria no banco; dá para trocar imagem e cores no painel)
+        'exclusivos' => [
+            ['tipo' => 'verso', 'id' => 'temporada-ouro', 'nome' => 'Ouro da Temporada', 'icone' => '🥇', 'cor1' => '#f59e0b', 'cor2' => '#451a03'],
+            ['tipo' => 'verso', 'id' => 'temporada-platina', 'nome' => 'Platina da Temporada', 'icone' => '💠', 'cor1' => '#67e8f9', 'cor2' => '#0e2a47'],
+            ['tipo' => 'arena', 'id' => 'salao-campeoes', 'nome' => 'Salão dos Campeões', 'icone' => '🏆', 'cor1' => '#fbbf24', 'cor2' => '#1e1033'],
+            ['tipo' => 'verso', 'id' => 'coroa-mestre', 'nome' => 'Coroa do Mestre', 'icone' => '👑', 'cor1' => '#e11d48', 'cor2' => '#1a0510'],
+        ],
+    ],
     'recompensas' => [
         'ia_facil' => [20, 5],      // [vitória, derrota]
         'ia_normal' => [40, 10],

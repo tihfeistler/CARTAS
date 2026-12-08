@@ -240,7 +240,7 @@ api(function (string $acao, array $in, string $metodo) {
             $nome = admin_texto($in['nome'] ?? '', 60, 'nome');
             $anime = admin_texto($in['anime'] ?? '', 80, 'anime', false) ?: null;
             $icone = mb_substr(trim((string)($in['icone'] ?? '')), 0, 8);
-            $preco = max(0, min(1000000, (int)($in['preco'] ?? 0)));
+            $preco = max(-1, min(1000000, (int)($in['preco'] ?? 0)));
             $ordem = max(0, min(9999, (int)($in['ordem'] ?? 0)));
             $cor = fn($v, $pad) => preg_match('/^#[0-9a-fA-F]{6}$/', (string)$v) ? strtolower((string)$v) : $pad;
             $cor1 = $cor($in['cor1'] ?? '', '#7c3aed');
@@ -435,6 +435,13 @@ api(function (string $acao, array $in, string $metodo) {
                 db()->prepare('INSERT INTO campeonatos (nome, descricao, inicio, fim, premios) VALUES (?, ?, ?, ?, ?)')->execute($dados);
             }
             return [];
+
+        case 'encerrar_temporada': // vira a temporada agora (premia e reinicia os pontos)
+            $post();
+            require_once __DIR__ . '/../lib/ranqueado.php';
+            $t = rq_temporada();
+            $pr = rq_encerrar($t['id']);
+            return ['premiados' => $pr, 'nova' => rq_temporada()];
 
         case 'encerrar_campeonato':
             $post();

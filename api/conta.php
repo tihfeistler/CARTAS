@@ -73,8 +73,8 @@ api(function (string $acao, array $in, string $metodo) {
 
         case 'ranking':
             usuario_id();
-            $r = db()->query('SELECT nome, pontos, vitorias, derrotas FROM usuarios ORDER BY pontos DESC, vitorias DESC LIMIT 50')->fetchAll();
-            return ['ranking' => $r];
+            require_once __DIR__ . '/../lib/ranqueado.php';
+            return rq_tela(usuario_id());
     }
     falhar('Ação desconhecida.', 404);
 });

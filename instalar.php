@@ -51,6 +51,9 @@ try {
     if (!in_array('capita_ganha', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_ganha TINYINT(1) NOT NULL DEFAULT 0');
     }
+    if (!in_array('jogos_temporada', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN jogos_temporada INT NOT NULL DEFAULT 0');
+    }
     if (!in_array('capita_opcoes', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_opcoes VARCHAR(255) NULL');
     }
@@ -66,6 +69,11 @@ try {
         foreach ($c[$chaveV] ?? [] as $i => $it) {
             $stV->execute([$tipoV, $it['id'], $it['nome'], $it['anime'] ?? null, $it['icone'] ?? '', (int)($it['preco'] ?? 0), $i]);
         }
+    }
+    // Arenas/versos exclusivos do ranqueado (preço -1 = não vende na Loja; só como prêmio).
+    $stX = $pdo->prepare('INSERT IGNORE INTO itens_visuais (tipo, id, nome, icone, preco, cor1, cor2, ordem) VALUES (?, ?, ?, ?, -1, ?, ?, 900)');
+    foreach ($c['ranqueado']['exclusivos'] ?? [] as $it) {
+        $stX->execute([$it['tipo'], $it['id'], $it['nome'], $it['icone'], $it['cor1'], $it['cor2']]);
     }
     echo "Tabelas prontas.\n";
     // Torna uma conta administradora: instalar.php?admin=NOME (ou: php instalar.php admin=NOME)

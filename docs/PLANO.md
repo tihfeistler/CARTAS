@@ -50,6 +50,7 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 - Pacotes: Básico 100 moedas (4 cartas), Avançado 300 (5, ao menos 1 rara), Supremo 1000 (5, ao menos 1 épica). Chances aparecem na loja.
 - Repetidas podem ser vendidas: 5 / 12 / 30 / 80 / 250 moedas por raridade.
 - Deck: 12 cartas diferentes, no máximo 1 Capitã e 1 Divina; o resto é livre (sem pontos). Botão "montar o mais forte". A tela do deck mostra a sinergia.
+- **Ranqueado com temporadas** (lib/ranqueado.php, config `ranqueado`): partidas Online valem pontos (+25/−20). Divisões Bronze, Prata (1100), Ouro (1250), Platina (1400), Diamante (1550), Mestre (1700). Temporada de 30 dias; no fim, cada um que jogou ganha o prêmio da divisão (moedas + arenas/versos exclusivos, preço −1, que não se vendem na Loja) e os pontos voltam metade do caminho até 1000. Admin pode encerrar na tela do Ranking.
 - Evoluir: na Coleção, clicando na carta, repetidas viram estrelas: 2★ gasta 1 repetida, 3★ gasta 2, 4★ gasta 3, 5★ gasta 4 (10 no total).
 - Álbuns: completar todas as cartas de um anime paga 60 moedas por carta do álbum (uma vez por anime).
 - Missões do dia: 3 sorteadas por jogador a cada dia (vira à meia-noite de Brasília), de 50 a 150 moedas, e um baú de 150 moedas ao completar as 3.

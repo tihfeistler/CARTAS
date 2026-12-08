@@ -507,6 +507,7 @@ async function desenharVisuais(dados) {
   const j = dados || await api('loja', 'visuais', { _get: {} });
   const botao = (tipo, i) => i.usando ? '<span class="ok">✓ Em uso</span>'
     : i.tenho ? `<button data-usar="${tipo}:${esc(i.id)}">Usar</button>`
+    : i.preco < 0 ? '<span class="exclusivo">🏆 Prêmio de temporada</span>'
     : `<button class="principal" data-comprar="${tipo}:${esc(i.id)}">Comprar por ${i.preco} 🪙</button>`;
   const aleat = j.escolha.arena === 'aleatoria';
   caixa.innerHTML = `
@@ -538,10 +539,54 @@ async function desenharVisuais(dados) {
 // ---------- Ranking ----------
 async function telaRanking() {
   const j = await api('conta', 'ranking', { _get: {} });
-  tela.innerHTML = `<section><div class="cabecalho"><h2>Ranking online</h2></div>
-    <table class="ranking"><tr><th>#</th><th>Jogador</th><th>Pontos</th><th>V</th><th>D</th></tr>
-    ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td>${esc(r.nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
-    </table></section>`;
+  const t = j.temporada;
+  const eu = j.eu;
+  const d = eu.divisao;
+  const divs = Object.fromEntries(j.divisoes.map((x) => [x.id, x]));
+  const dias = Math.floor(t.segundos_restantes / 86400);
+  const horas = Math.floor((t.segundos_restantes % 86400) / 3600);
+  const itemHTML = (i) => `<span class="rq-item" title="${i.tipo === 'arena' ? 'Arena' : 'Verso'} exclusivo">${esc(i.icone)} ${esc(i.nome)}</span>`;
+  tela.innerHTML = `<section class="ranqueado">
+    <div class="painel rq-topo">
+      <div><h2>🏆 Ranqueado · ${esc(t.nome)}</h2>
+        <p>Termina em <b>${dias} dia${dias === 1 ? '' : 's'} e ${horas}h</b>. Partidas <b>Online</b> valem pontos: +${j.regras.vitoria} na vitória, −${j.regras.derrota} na derrota.
+        No fim, cada um ganha o prêmio da divisão em que terminou, e os pontos voltam metade do caminho até ${j.regras.inicial}.</p></div>
+      ${S.usuario.admin ? '<button id="rq-encerrar">Encerrar temporada agora (admin)</button>' : ''}
+    </div>
+    <div class="rq-meio">
+      <div class="painel rq-eu div-${d.id}">
+        <div class="rq-emblema">${d.icone}</div>
+        <div class="rq-info"><small>Sua divisão</small><h3>${esc(d.nome)}</h3><b>${eu.pontos} pontos</b>
+          <div class="rq-barra"><i style="width:${d.progresso}%"></i></div>
+          <small>${d.proxima ? `Faltam <b>${d.proxima.faltam}</b> para ${d.proxima.icone} ${esc(d.proxima.nome)}` : 'Divisão máxima!'}</small>
+          <small>${eu.jogos ? `${eu.jogos} partida${eu.jogos > 1 ? 's' : ''} ranqueada${eu.jogos > 1 ? 's' : ''} nesta temporada` : 'Jogue 1 partida Online para entrar no ranking e ganhar prêmio.'}</small>
+        </div>
+        <button data-ir="lobby" class="principal">🌐 Jogar Online</button>
+      </div>
+      <div class="painel rq-premios"><h3>Prêmios da temporada</h3>
+        ${[...j.divisoes].reverse().map((x) => `<div class="rq-premio ${x.id === d.id ? 'atual' : ''}">
+          <span class="rq-div">${x.icone} <b>${esc(x.nome)}</b><small>${x.min}+</small></span>
+          <span>🪙 ${x.premio.moedas || 0}</span><span class="rq-itens">${(x.premio.itens || []).map(itemHTML).join('')}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="painel"><h3>Ranking da temporada</h3>
+      ${j.ranking.length ? `<table class="ranking"><tr><th>#</th><th>Jogador</th><th>Divisão</th><th>Pontos</th><th>V</th><th>D</th></tr>
+      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td>${esc(r.nome)}</td><td>${divs[r.divisao].icone} ${esc(divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
+      </table>` : '<p class="sub">Ninguém jogou Online nesta temporada ainda. Seja o primeiro!</p>'}
+    </div>
+    ${j.historico.length ? `<div class="painel"><h3>Suas temporadas</h3><table class="ranking"><tr><th>Temporada</th><th>Divisão</th><th>Pontos</th><th>Posição</th></tr>
+      ${j.historico.map((h) => `<tr><td>${esc(h.nome)}</td><td>${divs[h.divisao] ? divs[h.divisao].icone + ' ' + esc(divs[h.divisao].nome) : esc(h.divisao)}</td><td>${h.pontos}</td><td>${h.posicao}º</td></tr>`).join('')}</table></div>` : ''}
+  </section>`;
+  tela.querySelectorAll('[data-ir]').forEach((b) => (b.onclick = () => (location.hash = '#' + b.dataset.ir)));
+  const be = $('#rq-encerrar');
+  if (be) be.onclick = async () => {
+    be.disabled = true;
+    try {
+      const r = await api('admin', 'encerrar_temporada', {});
+      aviso(`Temporada encerrada: ${r.premiados.length} jogador(es) premiado(s). Começou a ${r.nova.nome}.`, 'ok');
+      telaRanking();
+    } catch (e) { aviso(e.message); be.disabled = false; }
+  };
 }
 
 // ---------- Partida ----------
