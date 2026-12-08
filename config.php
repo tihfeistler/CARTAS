@@ -29,17 +29,24 @@ $config = [
     'ranqueado' => [
         'dias' => 30,                 // duração de uma temporada
         'pontos_iniciais' => 1000,
-        'pontos_vitoria' => 25, 'pontos_derrota' => 20,
+        // pontos por partida, proporcionais ao rival (estilo Elo): contra alguém com os mesmos pontos, +18 / −12.
+        // Rival mais forte: ganha mais e perde menos; mais fraco: ganha menos e perde mais. A diferença conta até 'escala' pontos.
+        'pontos_vitoria' => 18, 'variacao_vitoria' => 6,   // vitória: de +12 (rival bem mais fraco) a +24 (bem mais forte)
+        'pontos_derrota' => 12, 'variacao_derrota' => 4,   // derrota: de −8 (rival bem mais forte) a −16 (bem mais fraco)
+        'escala' => 400,
         'reinicio' => 0.5,            // na nova temporada os pontos voltam metade do caminho até 1000
+        // cada divisão (Bronze a Diamante) tem 4 níveis, IV → I, de 100 pontos: 400 por divisão (~20 vitórias a mais
+        // que derrotas). Mestre não tem níveis nem teto.
+        'niveis' => 4, 'pontos_nivel' => 100,
         // prêmio = da divisão em que terminou (só para quem jogou ao menos 1 partida ranqueada).
         // itens = [tipo, id] de arenas/versos EXCLUSIVOS (preço -1: não estão à venda na Loja)
         'divisoes' => [
             ['id' => 'bronze', 'nome' => 'Bronze', 'icone' => '🥉', 'min' => 0, 'premio' => ['moedas' => 100]],
-            ['id' => 'prata', 'nome' => 'Prata', 'icone' => '🥈', 'min' => 1100, 'premio' => ['moedas' => 250]],
-            ['id' => 'ouro', 'nome' => 'Ouro', 'icone' => '🥇', 'min' => 1250, 'premio' => ['moedas' => 500, 'itens' => [['verso', 'temporada-ouro']]]],
-            ['id' => 'platina', 'nome' => 'Platina', 'icone' => '💠', 'min' => 1400, 'premio' => ['moedas' => 800, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina']]]],
-            ['id' => 'diamante', 'nome' => 'Diamante', 'icone' => '💎', 'min' => 1550, 'premio' => ['moedas' => 1200, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes']]]],
-            ['id' => 'mestre', 'nome' => 'Mestre', 'icone' => '👑', 'min' => 1700, 'premio' => ['moedas' => 2000, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['verso', 'coroa-mestre']]]],
+            ['id' => 'prata', 'nome' => 'Prata', 'icone' => '🥈', 'min' => 1400, 'premio' => ['moedas' => 300]],
+            ['id' => 'ouro', 'nome' => 'Ouro', 'icone' => '🥇', 'min' => 1800, 'premio' => ['moedas' => 600, 'itens' => [['verso', 'temporada-ouro']]]],
+            ['id' => 'platina', 'nome' => 'Platina', 'icone' => '💠', 'min' => 2200, 'premio' => ['moedas' => 1000, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina']]]],
+            ['id' => 'diamante', 'nome' => 'Diamante', 'icone' => '💎', 'min' => 2600, 'premio' => ['moedas' => 1600, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes']]]],
+            ['id' => 'mestre', 'nome' => 'Mestre', 'icone' => '👑', 'min' => 3000, 'premio' => ['moedas' => 2500, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['verso', 'coroa-mestre']]]],
         ],
         // arenas/versos exclusivos (o instalar.php cria no banco; dá para trocar imagem e cores no painel)
         'exclusivos' => [

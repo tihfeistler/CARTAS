@@ -19,7 +19,7 @@ function desenharPerfil(p) {
     <div class="painel pf-topo">
       <div class="pf-avatar">${esc(iniciais(p.nome))}</div>
       <div class="pf-nome"><h2>${esc(p.nome)}</h2><small>Jogando desde ${dataBR(p.desde)}</small>
-        <span class="pf-div div-${d.id}">${d.icone} ${esc(d.nome)} · ${n.pontos} pts</span></div>
+        <span class="pf-div div-${d.id}">${d.icone} ${esc(d.rotulo || d.nome)} · ${n.pontos} pts</span></div>
       <div class="lobby-stats pf-nums">
         <span><b>${n.jogos}</b>partidas</span><span><b>${n.vitorias}</b>vitórias</span><span><b>${n.derrotas}</b>derrotas</span>
         <span><b>${n.aproveitamento}%</b>aproveitamento</span><span><b>${n.melhor_sequencia}</b>melhor sequência</span>

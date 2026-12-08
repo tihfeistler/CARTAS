@@ -11,9 +11,16 @@ function rq_divisoes(): array
     return config('ranqueado')['divisoes'] ?? [];
 }
 
-/** Divisão de uma pontuação, com o progresso até a próxima. */
+/**
+ * Divisão de uma pontuação, com o nível (IV → I) e o progresso até o próximo nível.
+ * Os níveis ficam nos últimos 400 pontos antes da divisão seguinte (Bronze: 1000-1399; abaixo de 1000 continua Bronze IV).
+ */
 function rq_divisao(int $pontos): array
 {
+    $cfg = config('ranqueado') ?? [];
+    $n = (int)($cfg['niveis'] ?? 4);
+    $tam = (int)($cfg['pontos_nivel'] ?? 100);
+    $romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
     $divs = rq_divisoes();
     $atual = $divs[0];
     $prox = null;
@@ -23,9 +30,33 @@ function rq_divisao(int $pontos): array
             $prox = $divs[$i + 1] ?? null;
         }
     }
-    $prog = $prox ? max(0, min(100, (int)round(100 * ($pontos - $atual['min']) / max(1, $prox['min'] - $atual['min'])))) : 100;
-    return $atual + ['proxima' => $prox ? ['nome' => $prox['nome'], 'icone' => $prox['icone'], 'min' => $prox['min'], 'faltam' => $prox['min'] - $pontos] : null,
-        'progresso' => $prog];
+    if (!$prox) { // Mestre: sem níveis
+        return $atual + ['nivel' => null, 'rotulo' => $atual['nome'], 'proxima' => null, 'progresso' => 100];
+    }
+    $base = $prox['min'] - $n * $tam;                       // início do nível IV
+    $k = max(0, min($n - 1, intdiv(max(0, $pontos - $base), $tam))); // 0 = IV ... n-1 = I
+    $ini = $base + $k * $tam;
+    $fim = $ini + $tam;
+    $nivel = $romanos[$n - 1 - $k];
+    $alvo = $k < $n - 1 ? ['nome' => $atual['nome'] . ' ' . $romanos[$n - 2 - $k], 'icone' => $atual['icone']]
+        : ['nome' => $prox['nome'] . (($divs[array_search($prox, $divs, true) + 1] ?? null) ? ' ' . $romanos[$n - 1] : ''), 'icone' => $prox['icone']];
+    $prog = max(0, min(100, (int)round(100 * ($pontos - $ini) / $tam)));
+    return $atual + ['nivel' => $nivel, 'rotulo' => $atual['nome'] . ' ' . $nivel,
+        'proxima' => $alvo + ['min' => $fim, 'faltam' => $fim - $pontos], 'progresso' => $prog];
+}
+
+/** Pontos de uma partida ranqueada, conforme a diferença para o rival (positivo na vitória, negativo na derrota). */
+function rq_pontos_partida(int $meus, int $dele, string $res): int
+{
+    $c = config('ranqueado') ?? [];
+    $f = max(-1.0, min(1.0, ($dele - $meus) / max(1, (int)($c['escala'] ?? 400)))); // +1 = rival bem mais forte
+    if ($res === 'vitorias') {
+        return (int)round(($c['pontos_vitoria'] ?? 18) + ($c['variacao_vitoria'] ?? 6) * $f);
+    }
+    if ($res === 'derrotas') {
+        return -(int)round(($c['pontos_derrota'] ?? 12) - ($c['variacao_derrota'] ?? 4) * $f);
+    }
+    return 0;
 }
 
 /** Temporada em andamento. Cria a primeira e vira a temporada quando o prazo acaba (encerrando e premiando). */
@@ -76,7 +107,7 @@ function rq_encerrar(int $tid): array
             }
             $moedas = (int)($pr['moedas'] ?? 0);
             $pos = $i + 1;
-            $msg = "$nome encerrada! Você terminou em {$d['icone']} {$d['nome']} ({$u['pontos']} pontos, {$pos}º lugar)."
+            $msg = "$nome encerrada! Você terminou em {$d['icone']} {$d['rotulo']} ({$u['pontos']} pontos, {$pos}º lugar)."
                 . ($itens ? ' Prêmio exclusivo: ' . implode(', ', $itens) . '.' : '');
             if ($moedas) {
                 $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$moedas, $u['id']]);
@@ -103,7 +134,7 @@ function rq_tela(int $uid): array
     $jogos = (int)$st->fetchColumn();
     $rank = db()->query('SELECT nome, pontos, vitorias, derrotas, jogos_temporada FROM usuarios WHERE jogos_temporada > 0 ORDER BY pontos DESC, vitorias DESC LIMIT 100')->fetchAll();
     $rank = array_map(fn($r) => ['nome' => $r['nome'], 'pontos' => (int)$r['pontos'], 'vitorias' => (int)$r['vitorias'], 'derrotas' => (int)$r['derrotas'],
-        'divisao' => rq_divisao((int)$r['pontos'])['id']], $rank);
+        'divisao' => rq_divisao((int)$r['pontos'])['id'], 'rotulo' => rq_divisao((int)$r['pontos'])['rotulo']], $rank);
     $hist = db()->prepare('SELECT t.nome, r.pontos, r.divisao, r.posicao FROM temporada_resultados r JOIN temporadas t ON t.id = r.temporada_id
         WHERE r.usuario_id = ? ORDER BY r.temporada_id DESC LIMIT 10');
     $hist->execute([$uid]);
@@ -119,6 +150,9 @@ function rq_tela(int $uid): array
     }, rq_divisoes());
     return ['temporada' => $t, 'eu' => ['pontos' => $u['pontos'], 'jogos' => $jogos, 'divisao' => rq_divisao($u['pontos'])],
         'divisoes' => $divs, 'ranking' => $rank, 'historico' => $hist->fetchAll(),
-        'regras' => ['vitoria' => (int)(config('ranqueado')['pontos_vitoria'] ?? 25), 'derrota' => (int)(config('ranqueado')['pontos_derrota'] ?? 20),
+        'regras' => ['niveis' => (int)(config('ranqueado')['niveis'] ?? 4), 'pontos_nivel' => (int)(config('ranqueado')['pontos_nivel'] ?? 100),
+            'vitoria' => (int)(config('ranqueado')['pontos_vitoria'] ?? 18), 'derrota' => (int)(config('ranqueado')['pontos_derrota'] ?? 12),
+            'vitoria_min' => rq_pontos_partida(1000, 600, 'vitorias'), 'vitoria_max' => rq_pontos_partida(1000, 1400, 'vitorias'),
+            'derrota_min' => -rq_pontos_partida(1000, 1400, 'derrotas'), 'derrota_max' => -rq_pontos_partida(1000, 600, 'derrotas'),
             'reinicio' => (float)(config('ranqueado')['reinicio'] ?? 0.5), 'inicial' => (int)(config('ranqueado')['pontos_iniciais'] ?? 1000)]];
 }

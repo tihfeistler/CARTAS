@@ -245,6 +245,7 @@ function partida_premiar(array &$p): void
         $lados[2] = (int)$p['j2'];
     }
     $p['estado']['premios'] = [];
+    $pontosAntes = array_map(fn($u) => usuario($u)['pontos'], $lados); // os dois antes de mudar (ranqueado proporcional)
     foreach ($lados as $lado => $uid) {
         $v = $fim['vencedor'];
         $res = $v === 0 ? 'empates' : ($v === $lado ? 'vitorias' : 'derrotas');
@@ -274,8 +275,7 @@ function partida_premiar(array &$p): void
         $pontos = 0;
         $rq = 0;
         if ($p['modo'] === 'online') { // ranqueado
-            $cfgR = config('ranqueado') ?? [];
-            $pontos = $res === 'vitorias' ? (int)($cfgR['pontos_vitoria'] ?? 25) : ($res === 'derrotas' ? -(int)($cfgR['pontos_derrota'] ?? 20) : 0);
+            $pontos = rq_pontos_partida($pontosAntes[$lado], $pontosAntes[3 - $lado] ?? $pontosAntes[$lado], $res);
             $rq = 1;
         }
         $tut = 0;
@@ -291,7 +291,8 @@ function partida_premiar(array &$p): void
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
-        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : []);
+        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
+            + ($p['modo'] === 'online' ? ['dif_rival' => ($pontosAntes[3 - $lado] ?? 0) - $pontosAntes[$lado]] : []);
     }
     if ($p['j2'] !== null) {
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);

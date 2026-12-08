@@ -573,14 +573,15 @@ async function telaRanking() {
   tela.innerHTML = `<section class="ranqueado">
     <div class="painel rq-topo">
       <div><h2>🏆 Ranqueado · ${esc(t.nome)}</h2>
-        <p>Termina em <b>${dias} dia${dias === 1 ? '' : 's'} e ${horas}h</b>. Partidas <b>Online</b> valem pontos: +${j.regras.vitoria} na vitória, −${j.regras.derrota} na derrota.
-        No fim, cada um ganha o prêmio da divisão em que terminou, e os pontos voltam metade do caminho até ${j.regras.inicial}.</p></div>
+        <p>Termina em <b>${dias} dia${dias === 1 ? '' : 's'} e ${horas}h</b>. Partidas <b>Online</b> valem pontos, conforme o rival: contra alguém do seu nível, +${j.regras.vitoria} na vitória e −${j.regras.derrota} na derrota.
+          Vencer alguém mais forte dá até +${j.regras.vitoria_max}; perder para alguém mais fraco tira até −${j.regras.derrota_max} (e perder para um mais forte, só −${j.regras.derrota_min}).
+        Cada divisão tem ${j.regras.niveis} níveis (IV → I) de ${j.regras.pontos_nivel} pontos; Mestre não tem teto. No fim, cada um ganha o prêmio da divisão em que terminou, e os pontos voltam metade do caminho até ${j.regras.inicial}.</p></div>
       ${S.usuario.admin ? '<button id="rq-encerrar">Encerrar temporada agora (admin)</button>' : ''}
     </div>
     <div class="rq-meio">
       <div class="painel rq-eu div-${d.id}">
         <div class="rq-emblema">${d.icone}</div>
-        <div class="rq-info"><small>Sua divisão</small><h3>${esc(d.nome)}</h3><b>${eu.pontos} pontos</b>
+        <div class="rq-info"><small>Sua divisão</small><h3>${esc(d.rotulo || d.nome)}</h3><b>${eu.pontos} pontos</b>
           <div class="rq-barra"><i style="width:${d.progresso}%"></i></div>
           <small>${d.proxima ? `Faltam <b>${d.proxima.faltam}</b> para ${d.proxima.icone} ${esc(d.proxima.nome)}` : 'Divisão máxima!'}</small>
           <small>${eu.jogos ? `${eu.jogos} partida${eu.jogos > 1 ? 's' : ''} ranqueada${eu.jogos > 1 ? 's' : ''} nesta temporada` : 'Jogue 1 partida Online para entrar no ranking e ganhar prêmio.'}</small>
@@ -595,7 +596,7 @@ async function telaRanking() {
     </div>
     <div class="painel"><h3>Ranking da temporada</h3>
       ${j.ranking.length ? `<table class="ranking"><tr><th>#</th><th>Jogador</th><th>Divisão</th><th>Pontos</th><th>V</th><th>D</th></tr>
-      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}">${esc(r.nome)}</a></td><td>${divs[r.divisao].icone} ${esc(divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
+      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}">${esc(r.nome)}</a></td><td>${divs[r.divisao].icone} ${esc(r.rotulo || divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
       </table>` : '<p class="sub">Ninguém jogou Online nesta temporada ainda. Seja o primeiro!</p>'}
     </div>
     ${j.historico.length ? `<div class="painel"><h3>Suas temporadas</h3><table class="ranking"><tr><th>Temporada</th><th>Divisão</th><th>Pontos</th><th>Posição</th></tr>
@@ -1098,7 +1099,9 @@ function fimDePartida(p, g) {
   $('#golpe').innerHTML = '';
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
-    ${pr ? `<p>+${pr.moedas} moedas${pr.pontos ? ` · ${pr.pontos > 0 ? '+' : ''}${pr.pontos} pontos` : ''}</p>` : ''}
+    ${pr ? `<p>+${pr.moedas} moedas</p>` : ''}
+    ${pr && p.modo === 'online' ? `<p class="rq-delta ${pr.pontos >= 0 ? 'sobe' : 'desce'}">🏆 ${pr.pontos > 0 ? '+' : pr.pontos < 0 ? '−' : ''}${Math.abs(pr.pontos)} pontos no ranqueado
+      <small>${pr.dif_rival > 50 ? 'rival mais forte que você' : pr.dif_rival < -50 ? 'rival mais fraco que você' : 'rival do seu nível'}</small></p>` : ''}
     ${pr && pr.destaque ? `<p class="dq-bonus">⭐ +${pr.destaque}% pelo anime da semana no deck</p>` : ''}
     ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}`;
   coachTutorial(p, g, 'fim');
