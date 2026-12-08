@@ -140,6 +140,7 @@ ok(count($auto) === 12 && $capsAuto <= 1, 'Montar o mais forte preenche as 12 ca
 ok(chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $auto])['ok'], 'o deck montado automaticamente pode ser salvo');
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'normal']);
+$r = chamar($jar, 'partida', 'parimpar', ['id' => $r['partida']['id'], 'escolha' => 'par', 'numero' => 1]);
 $p = $r['partida'];
 $g = $p['jogo'];
 ok(!isset($g['arena']) && !empty($g['visual']['arena']['nome']), 'arena é só visual: ' . ($g['visual']['arena']['icone'] ?? '') . ' ' . ($g['visual']['arena']['nome'] ?? ''));

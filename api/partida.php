@@ -32,6 +32,16 @@ api(function (string $acao, array $in, string $metodo) {
                 partida_jogar($p, $lado, $atrib, false, $usar);
             })];
 
+        case 'parimpar': // quem começa: par ou ímpar
+            $escolha = isset($in['escolha']) ? (string)$in['escolha'] : null;
+            $num = (int)($in['numero'] ?? -1);
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) use ($escolha, $num) {
+                if ($p['status'] !== 'andamento') {
+                    falhar('A partida não está em andamento.');
+                }
+                partida_parimpar($p, $lado, $escolha, $num);
+            })];
+
         case 'habilidade':
             return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
                 if ($p['status'] !== 'andamento') {

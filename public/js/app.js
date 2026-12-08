@@ -611,6 +611,25 @@ function mostrarPartida(p) {
   }
   const g = p.jogo;
   if (!g) return;
+  // Par ou ímpar: decide quem começa.
+  const pi = g.parimpar;
+  if (pi && pi.pendente) {
+    atualizarPlacar(g);
+    telaParImpar(p, g);
+    return agendarBusca(1000);
+  }
+  if (pi && !pi.pendente && !sp.piVisto) {
+    sp.piVisto = true;
+    const chave = 'pi-' + p.id;
+    // só anima se ainda não viu (recarregar no meio da partida não repete)
+    if (!g.ultima && !sessionStorage.getItem(chave)) {
+      sessionStorage.setItem(chave, '1');
+      atualizarPlacar(g);
+      resultadoParImpar(pi, p, () => { if (S.partida === sp) mostrarPartida(p); });
+      return;
+    }
+  }
+  $('#parimpar')?.remove();
   // Ao abrir a tela, não repete a última rodada já jogada.
   if (sp.vista === -1) sp.vista = g.ultima ? g.ultima.rodada : 0;
   if (sp.revelando) { sp.pendente = p; return; }
@@ -663,6 +682,88 @@ function mostrarPartida(p) {
     $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
     agendarBusca(1000);
   }
+}
+
+// ---------- Par ou ímpar (quem começa) ----------
+const MAOS = ['✊', '☝️', '✌️', '🤟', '🖖', '🖐️'];
+const PI_NOME = { par: 'PAR', impar: 'ÍMPAR' };
+
+function caixaParImpar() {
+  let d = $('#parimpar');
+  if (!d) {
+    d = document.createElement('div');
+    d.id = 'parimpar';
+    ($('#partida-tela') || document.body).appendChild(d);
+  }
+  return d;
+}
+
+function telaParImpar(p, g) {
+  const pi = g.parimpar;
+  const sp = S.partida;
+  const d = caixaParImpar();
+  const rival = esc(p.oponente ? p.oponente.nome : 'Rival');
+  if (pi.meu_num !== null) {
+    d.innerHTML = `<div class="pi-caixa"><h2>Par ou ímpar</h2>
+      <p>Você é <b>${PI_NOME[pi.minha]}</b> e jogou <span class="pi-mao">${MAOS[pi.meu_num]}</span> <b>${pi.meu_num}</b></p>
+      <p class="pi-espera">Esperando ${rival}... <span id="relogio-pi"></span></p></div>`;
+    relogioPi(p, g);
+    return;
+  }
+  sp.piEscolha = pi.minha || sp.piEscolha || null;
+  const fixa = !!pi.minha;
+  d.innerHTML = `<div class="pi-caixa"><h2>Par ou ímpar</h2>
+    <p>Quem ganhar escolhe o atributo da 1ª rodada. <span id="relogio-pi"></span></p>
+    ${fixa ? `<p class="pi-fixa">${rival} escolheu ${PI_NOME[pi.dele]}: você é <b>${PI_NOME[pi.minha]}</b></p>`
+      : `<div class="pi-lados">${['par', 'impar'].map((x) => `<button data-pi="${x}" class="${sp.piEscolha === x ? 'ativo' : ''}">${PI_NOME[x]}</button>`).join('')}</div>`}
+    <p class="sub">${sp.piEscolha ? 'Agora escolha quantos dedos:' : 'Escolha par ou ímpar e depois quantos dedos:'}</p>
+    <div class="pi-numeros">${MAOS.map((m, n) => `<button data-n="${n}" ${sp.piEscolha ? '' : 'disabled'}><span>${m}</span>${n}</button>`).join('')}</div></div>`;
+  d.querySelectorAll('[data-pi]').forEach((b) => (b.onclick = () => { sp.piEscolha = b.dataset.pi; telaParImpar(p, g); }));
+  d.querySelectorAll('[data-n]').forEach((b) => (b.onclick = async () => {
+    pararTimer();
+    try {
+      mostrarPartida((await api('partida', 'parimpar', { id: p.id, escolha: sp.piEscolha, numero: +b.dataset.n })).partida);
+    } catch (e) { aviso(e.message); buscarPartida(); }
+  }));
+  relogioPi(p, g);
+}
+
+function relogioPi(p, g) {
+  const r = $('#relogio-pi');
+  clearInterval(relogioPi.i);
+  if (!r || !g.prazo) return;
+  const fim = Date.now() + (g.prazo - p.agora) * 1000;
+  const tic = () => { const s = Math.max(0, Math.ceil((fim - Date.now()) / 1000)); r.textContent = `⏱ ${s}s`; };
+  tic();
+  relogioPi.i = setInterval(() => (r.isConnected ? tic() : clearInterval(relogioPi.i)), 250);
+}
+
+// Animação: as duas mãos balançam, abrem com os números, aparece a soma e quem começa.
+function resultadoParImpar(pi, p, depois) {
+  const d = caixaParImpar();
+  const rival = esc(p.oponente ? p.oponente.nome : 'Rival');
+  const eu = pi.comeco === 'eu';
+  d.innerHTML = `<div class="pi-caixa pi-resultado"><h2>Par ou ímpar</h2>
+    <div class="pi-duelo">
+      <div class="pi-lado"><small>Você · ${PI_NOME[pi.minha]}</small><span class="pi-mao grande balanca" id="pi-m1">✊</span><b id="pi-n1">?</b></div>
+      <div class="pi-mais">+</div>
+      <div class="pi-lado"><small>${rival} · ${PI_NOME[pi.dele]}</small><span class="pi-mao grande balanca" id="pi-m2">✊</span><b id="pi-n2">?</b></div>
+    </div>
+    <p class="pi-soma" id="pi-soma">&nbsp;</p><p class="pi-quem" id="pi-quem">&nbsp;</p></div>`;
+  const rapido = semAnimacao();
+  setTimeout(() => {
+    d.querySelectorAll('.balanca').forEach((m) => m.classList.remove('balanca'));
+    $('#pi-m1').textContent = MAOS[pi.meu_num]; $('#pi-n1').textContent = pi.meu_num;
+    $('#pi-m2').textContent = MAOS[pi.dele_num]; $('#pi-n2').textContent = pi.dele_num;
+    d.querySelectorAll('.pi-mao').forEach((m) => m.classList.add('abre'));
+  }, rapido ? 0 : 1100);
+  setTimeout(() => { $('#pi-soma').innerHTML = `${pi.meu_num} + ${pi.dele_num} = <b>${pi.soma}</b> → deu <b>${PI_NOME[pi.deu]}</b>`; }, rapido ? 0 : 1700);
+  setTimeout(() => {
+    const q = $('#pi-quem');
+    q.innerHTML = eu ? '🎉 Você começa escolhendo!' : `${rival} começa escolhendo.`;
+    q.classList.add(eu ? 'ok' : 'ruim');
+  }, rapido ? 0 : 2200);
+  setTimeout(() => { d.remove(); depois(); }, rapido ? 1500 : 3800);
 }
 
 function atualizarPlacar(g) {

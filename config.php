@@ -22,6 +22,7 @@ $config = [
     // a partir da X-ésima (2ª, 3ª, 4ª...). Vencer uma rodada zera a sequência. Empate não muda a sequência.
     'energia_cada' => 2,
     'energia_sequencia' => 2,
+    'seg_parimpar' => 15,          // tempo para o par ou ímpar no online (depois, número sorteado)
     'seg_por_jogada' => 25,        // tempo para escolher atributo no online
     'pausa_ia' => 2,               // segundos que o computador "pensa" antes de jogar
     'recompensas' => [

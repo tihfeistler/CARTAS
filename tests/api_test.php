@@ -78,6 +78,17 @@ ok(!chamar($j['a'], 'partida', 'nova_ia', ['nivel' => 'facil'])['ok'], 'não abr
 $id = $r['partida']['id'];
 $p = $r['partida'];
 ok(isset($p['jogo']['energia']) && $p['jogo']['energia_max'] === 5, 'partida mostra energia');
+// Par ou ímpar decide quem começa
+ok($p['jogo']['parimpar']['pendente'] && !$p['jogo']['minha_vez'], 'partida começa com par ou ímpar (ninguém joga antes)');
+ok(!chamar($j['a'], 'partida', 'jogar', ['id' => $id, 'atributo' => 'forca'])['ok'], 'não joga antes do par ou ímpar');
+ok(!chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'par', 'numero' => 9])['ok'], 'número fora de 0-5 é recusado');
+$r = chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'par', 'numero' => 3]);
+$pi = $r['partida']['jogo']['parimpar'] ?? [];
+ok($r['ok'] && !$pi['pendente'] && $pi['meu_num'] === 3 && $pi['dele'] === 'impar' && $pi['dele_num'] >= 0 && $pi['dele_num'] <= 5,
+    "par ou ímpar contra o computador: 3 + {$pi['dele_num']} = {$pi['soma']} ({$pi['deu']}), começa: {$pi['comeco']}");
+ok(($pi['comeco'] === 'eu') === ($pi['deu'] === 'par') && ($pi['deu'] === 'par') === ($pi['soma'] % 2 === 0), 'quem acertou par/ímpar começa');
+ok(!chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'par', 'numero' => 1])['ok'], 'não joga o par ou ímpar duas vezes');
+$p = chamar($j['a'], 'partida', 'estado', null, ['id' => $id])['partida'];
 $usouAntes = [];
 $viuEspiada = false;
 $usouJogada = 0;
@@ -131,6 +142,12 @@ $ra = chamar($j['a'], 'online', 'status_fila', null);
 ok($r['partida'] && $ra['partida'] === $r['partida'], 'fila junta os dois jogadores na mesma partida');
 $id = $r['partida'];
 $vez = 0;
+$r1 = chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'impar', 'numero' => 2]);
+ok($r1['ok'] && $r1['partida']['jogo']['parimpar']['pendente'], 'online: espera o rival no par ou ímpar');
+$r2 = chamar($j['b'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'impar', 'numero' => 2]);
+$pib = $r2['partida']['jogo']['parimpar'];
+ok($r2['ok'] && $pib['minha'] === 'par' && $pib['soma'] === 4 && $pib['comeco'] === 'eu' && $r2['partida']['jogo']['minha_vez'],
+    'online: o 2º fica com o contrário (par); 2 + 2 = 4, par começa');
 for ($i = 0; $i < 400; $i++) {
     $pa = chamar($j['a'], 'partida', 'estado', null, ['id' => $id])['partida'];
     if ($pa['jogo']['fim']) {
@@ -159,7 +176,7 @@ $s = chamar($j['a'], 'online', 'criar_sala', []);
 ok($s['ok'] && strlen($s['partida']['codigo_sala']) === 6, 'cria sala com código');
 ok(!chamar($j['a'], 'online', 'entrar_sala', ['codigo' => $s['partida']['codigo_sala']])['ok'], 'dono não entra na própria sala');
 $e = chamar($j['b'], 'online', 'entrar_sala', ['codigo' => strtolower($s['partida']['codigo_sala'])]);
-ok($e['ok'] && $e['partida']['jogo']['minhas'] === 12, 'amigo entra pela sala');
+ok($e['ok'] && $e['partida']['jogo']['minhas'] === 12 && $e['partida']['jogo']['parimpar']['pendente'], 'amigo entra pela sala (par ou ímpar)');
 $d = chamar($j['b'], 'partida', 'desistir', ['id' => $e['partida']['id']]);
 ok($d['partida']['jogo']['fim']['resultado'] === 'derrota', 'desistir encerra com derrota');
 $pa = chamar($j['a'], 'partida', 'estado', null, ['id' => $e['partida']['id']])['partida'];

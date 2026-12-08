@@ -76,7 +76,69 @@ function partida_estado_inicial(string $modo, array $deck1, array $deck2, ?int $
     }
     $e['lance_em'] = time();
     $e['faltas'] = ['1' => 0, '2' => 0];
+    // Par ou ímpar decide quem começa: ninguém joga (vez 0) até os dois escolherem.
+    $e['parimpar'] = ['escolha' => ['1' => null, '2' => null], 'num' => ['1' => null, '2' => null], 'resultado' => null];
+    $e['vez'] = 0;
+    $e['prazo'] = $seg > 0 ? time() + (int)(config('seg_parimpar') ?? 15) : 0;
     return $e;
+}
+
+/**
+ * Par ou ímpar: o lado escolhe "par" ou "impar" (quem escolhe primeiro fica com o que quiser; o outro fica
+ * com o contrário) e um número de 0 a 5. Contra o computador, ele joga na hora. Com os dois números, a soma
+ * decide quem escolhe o atributo na 1ª rodada.
+ */
+function partida_parimpar(array &$p, int $lado, ?string $escolha, int $num): void
+{
+    $e = $p['estado'];
+    $pi = $e['parimpar'] ?? null;
+    if (!$pi || $pi['resultado']) {
+        falhar('O par ou ímpar já foi decidido.');
+    }
+    if ($num < 0 || $num > 5) {
+        falhar('Escolha um número de 0 a 5.');
+    }
+    $l = (string)$lado;
+    $o = (string)(3 - $lado);
+    if ($pi['num'][$l] !== null) {
+        falhar('Você já jogou. Esperando o rival.');
+    }
+    if ($pi['escolha'][$l] === null) {
+        if ($pi['escolha'][$o] !== null) {
+            $pi['escolha'][$l] = $pi['escolha'][$o] === 'par' ? 'impar' : 'par';
+        } elseif (in_array($escolha, ['par', 'impar'], true)) {
+            $pi['escolha'][$l] = $escolha;
+            $pi['escolha'][$o] = $escolha === 'par' ? 'impar' : 'par';
+        } else {
+            falhar('Escolha par ou ímpar.');
+        }
+    }
+    $pi['num'][$l] = $num;
+    if ($p['modo'] === 'ia') {
+        $pi['num']['2'] = random_int(0, 5);
+    }
+    $e['parimpar'] = $pi;
+    $p['estado'] = $e;
+    partida_parimpar_decidir($p);
+}
+
+/** Com os dois números, decide quem começa e libera a 1ª rodada. */
+function partida_parimpar_decidir(array &$p): void
+{
+    $e = $p['estado'];
+    $pi = $e['parimpar'];
+    if ($pi['num']['1'] === null || $pi['num']['2'] === null) {
+        return;
+    }
+    $soma = $pi['num']['1'] + $pi['num']['2'];
+    $deu = $soma % 2 === 0 ? 'par' : 'impar';
+    $venc = $pi['escolha']['1'] === $deu ? 1 : 2;
+    $pi['resultado'] = ['soma' => $soma, 'deu' => $deu, 'vencedor' => $venc];
+    $e['parimpar'] = $pi;
+    $e['vez'] = $venc;
+    $e['lance_em'] = time();
+    $e['prazo'] = (int)($e['seg_jogada'] ?? 0) > 0 ? time() + (int)$e['seg_jogada'] : 0;
+    $p['estado'] = $e;
 }
 
 /** Faz a jogada de um lado e marca a hora do lance. */
@@ -102,6 +164,21 @@ function partida_avancar(array &$p): bool
 {
     $e = $p['estado'];
     if (!$e || $e['fim'] || $p['status'] !== 'andamento') {
+        return false;
+    }
+    if (isset($e['parimpar']) && !$e['parimpar']['resultado']) {
+        // online: quem não jogou o par ou ímpar no tempo joga um número qualquer
+        if ($p['modo'] !== 'ia' && $e['prazo'] > 0 && time() > $e['prazo']) {
+            foreach (['1', '2'] as $l) {
+                if ($e['parimpar']['escolha'][$l] === null) {
+                    $e['parimpar']['escolha'][$l] = $l === '1' ? 'par' : 'impar';
+                }
+                $e['parimpar']['num'][$l] ??= random_int(0, 5);
+            }
+            $p['estado'] = $e;
+            partida_parimpar_decidir($p);
+            return true;
+        }
         return false;
     }
     if ($p['modo'] === 'ia' && $e['vez'] === 2) {
@@ -235,6 +312,15 @@ function partida_visao(array $p, int $uid): array
     $v['visual'] = ['arena' => $v['minha_vez'] || !$dele ? $minha : $dele, 'arena_dono' => $v['minha_vez'] || !$dele ? 'eu' : 'ele',
         'arena_minha' => $minha, 'arena_dele' => $dele,
         'verso_meu' => visual_verso($uid), 'verso_dele' => visual_verso($oponente === null ? null : (int)$oponente)];
+    if (isset($p['estado']['parimpar'])) {
+        $pi = $p['estado']['parimpar'];
+        $l = (string)$lado;
+        $o = (string)(3 - $lado);
+        $r = $pi['resultado'];
+        $v['parimpar'] = ['pendente' => !$r, 'minha' => $pi['escolha'][$l], 'dele' => $pi['escolha'][$o],
+            'meu_num' => $pi['num'][$l], 'dele_num' => $r ? $pi['num'][$o] : null, 'ja_jogou_dele' => $pi['num'][$o] !== null,
+            'soma' => $r['soma'] ?? null, 'deu' => $r['deu'] ?? null, 'comeco' => $r ? ($r['vencedor'] === $lado ? 'eu' : 'ele') : null];
+    }
     if ($v['fim'] && isset($p['estado']['premios'][(string)$lado])) {
         $v['fim']['premio'] = $p['estado']['premios'][(string)$lado];
     }

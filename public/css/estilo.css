@@ -534,3 +534,34 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .arena-box.dele { border-color: #f87171; color: #fecaca; }
 .arena-box.minha { border-color: #34d399; }
 @media (prefers-reduced-motion: reduce) { #partida-tela.arena-troca { animation: none; } }
+
+/* ---------- Par ou ímpar ---------- */
+#parimpar { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #0b0614cc; backdrop-filter: blur(3px); }
+.pi-caixa { background: var(--painel, #1d0c33); border: 1px solid var(--borda); border-radius: 18px; padding: 26px 34px; text-align: center; min-width: 420px;
+  box-shadow: 0 20px 60px #0009; animation: pi-entra .35s ease-out; }
+.pi-caixa h2 { margin: 0 0 8px; font-size: 30px; }
+.pi-lados { display: flex; gap: 12px; justify-content: center; margin: 14px 0 6px; }
+.pi-lados button { font-size: 20px; font-weight: 800; padding: 10px 28px; border-radius: 12px; }
+.pi-lados button.ativo { background: var(--destaque, #ec4899); color: #fff; border-color: transparent; transform: scale(1.06); }
+.pi-fixa { margin: 12px 0; }
+.pi-numeros { display: grid; grid-template-columns: repeat(6, 70px); gap: 10px; justify-content: center; margin-top: 10px; }
+.pi-numeros button { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 18px; font-weight: 800; padding: 8px 0; border-radius: 12px; }
+.pi-numeros button span { font-size: 30px; line-height: 1; }
+.pi-numeros button:not(:disabled):hover { transform: translateY(-3px); }
+.pi-mao { font-size: 26px; display: inline-block; }
+.pi-mao.grande { font-size: 84px; }
+.pi-duelo { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 14px 0; }
+.pi-lado { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 150px; }
+.pi-lado b { font-size: 30px; }
+.pi-mais { font-size: 40px; opacity: .6; }
+.pi-soma { font-size: 20px; min-height: 28px; }
+.pi-quem { font-size: 24px; font-weight: 800; min-height: 32px; }
+.pi-quem.ok { color: #34d399; animation: pi-entra .3s ease-out; }
+.pi-quem.ruim { color: #fca5a5; animation: pi-entra .3s ease-out; }
+.pi-espera { opacity: .8; }
+.balanca { animation: pi-balanca .36s ease-in-out 3; transform-origin: 50% 90%; }
+.pi-mao.abre { animation: pi-abre .3s ease-out; }
+@keyframes pi-balanca { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-22px) rotate(-12deg); } }
+@keyframes pi-abre { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes pi-entra { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .balanca, .pi-mao.abre, .pi-caixa, .pi-quem { animation: none !important; } }
