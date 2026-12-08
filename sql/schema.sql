@@ -262,3 +262,35 @@ CREATE TABLE IF NOT EXISTS temporada_resultados (
   PRIMARY KEY (temporada_id, usuario_id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Mercado entre jogadores: a cópia anunciada sai da coleção e fica guardada até vender ou cancelar
+CREATE TABLE IF NOT EXISTS mercado (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  vendedor_id INT NOT NULL,
+  carta_id VARCHAR(40) NOT NULL,
+  preco INT NOT NULL,
+  status ENUM('aberto','vendido','cancelado') NOT NULL DEFAULT 'aberto',
+  comprador_id INT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  fechado_em DATETIME NULL,
+  INDEX (status, carta_id),
+  INDEX (vendedor_id, status),
+  FOREIGN KEY (vendedor_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Trocas: carta por carta (+ moedas opcionais de quem propõe), que também ficam guardadas até a resposta
+CREATE TABLE IF NOT EXISTS trocas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  de_id INT NOT NULL,
+  para_id INT NOT NULL,
+  carta_dou VARCHAR(40) NOT NULL,
+  carta_quero VARCHAR(40) NOT NULL,
+  moedas INT NOT NULL DEFAULT 0,
+  status ENUM('pendente','aceita','recusada','cancelada') NOT NULL DEFAULT 'pendente',
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  fechado_em DATETIME NULL,
+  INDEX (para_id, status),
+  INDEX (de_id, status),
+  FOREIGN KEY (de_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (para_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

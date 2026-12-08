@@ -51,6 +51,7 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 - Repetidas podem ser vendidas: 5 / 12 / 30 / 80 / 250 moedas por raridade.
 - Deck: 12 cartas diferentes, no máximo 1 Capitã e 1 Divina; o resto é livre (sem pontos). Botão "montar o mais forte". A tela do deck mostra a sinergia.
 - **Ranqueado com temporadas** (lib/ranqueado.php, config `ranqueado`): partidas Online valem pontos (+25/−20). Divisões Bronze, Prata (1100), Ouro (1250), Platina (1400), Diamante (1550), Mestre (1700). Temporada de 30 dias; no fim, cada um que jogou ganha o prêmio da divisão (moedas + arenas/versos exclusivos, preço −1, que não se vendem na Loja) e os pontos voltam metade do caminho até 1000. Admin pode encerrar na tela do Ranking.
+- **Mercado e trocas** (lib/mercado.php, api/mercado.php, config `mercado`): só cartas repetidas (sempre fica 1 cópia). Anúncio com preço entre o valor de venda da raridade e 20x ele; a cópia sai da coleção enquanto está anunciada; o jogo fica com 10% de cada venda; até 10 anúncios. Troca: carta repetida (+ moedas opcionais) por uma carta repetida de outro jogador, escolhido pelo nome; aceitar, recusar ou cancelar; avisos chegam como novidades no início.
 - Evoluir: na Coleção, clicando na carta, repetidas viram estrelas: 2★ gasta 1 repetida, 3★ gasta 2, 4★ gasta 3, 5★ gasta 4 (10 no total).
 - Álbuns: completar todas as cartas de um anime paga 60 moedas por carta do álbum (uma vez por anime).
 - Missões do dia: 3 sorteadas por jogador a cada dia (vira à meia-noite de Brasília), de 50 a 150 moedas, e um baú de 150 moedas ao completar as 3.
@@ -59,7 +60,5 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 
 1. Mais cartas e mais animes (o catálogo é só editar `data/cartas.json` e rodar o instalar).
 3. Mais cartas especiais além da Capitã (Coringa, Vilão final).
-4. Troca de cartas entre jogadores e mercado.
-5. Divisões no ranking e temporadas.
 6. Partida melhor de 3 no online; chat rápido com emojis.
 7. Animações e sons na revelação das cartas.

@@ -59,7 +59,7 @@ async function novidadesLobby() {
     const div = document.createElement('div');
     div.id = 'ampliada';
     div.innerHTML = `<div class="amp-caixa presentes"><div class="amp-info">
-      <h2>🎁 Você recebeu presentes!</h2>
+      <h2>${j.presentes.some((p) => p.carta || p.moedas) ? '🎁 Você recebeu presentes!' : '📬 Novidades para você'}</h2>
       ${j.presentes.map((p) => `<p><b>${esc(p.mensagem)}</b><br>${p.carta ? `${p.quantidade}x ${esc(nomeCarta(p.carta))}` : ''}${p.carta && p.moedas ? ' + ' : ''}${p.moedas ? `${p.moedas} moedas` : ''}</p>`).join('')}
       <div class="grade">${j.presentes.filter((p) => p.carta && S.cartas[p.carta]).map((p) => cartaHTML(S.cartas[p.carta], { atributos: S.atributos, pequena: true, nova: true })).join('')}</div>
       <button class="principal" id="amp-fechar">Legal!</button></div></div>`;
@@ -189,11 +189,12 @@ function ligarCamposCarta(form) {
   });
 }
 const atualizarCamposCarta = (form) => form.querySelectorAll('.campo-carta').forEach(mostrarCampoCarta);
-function seletorCarta() {
+// o.ids = { id: quantidade } limita a lista (ex.: só repetidas) e mostra "x2"; o.titulo aparece no topo
+function seletorCarta(o = {}) {
   return new Promise((ok) => {
     const div = document.createElement('div');
     div.id = 'ampliada';
-    div.innerHTML = `<div class="amp-caixa seletor-carta"><div class="filtros busca"><input type="search" placeholder="Buscar carta (nome, versão, anime, código)..."><button type="button" data-fechar>Fechar</button></div>
+    div.innerHTML = `<div class="amp-caixa seletor-carta"><div class="filtros busca">${o.titulo ? `<b class="sel-titulo">${esc(o.titulo)}</b>` : ''}<input type="search" placeholder="Buscar carta (nome, versão, anime, código)..."><button type="button" data-fechar>Fechar</button></div>
       <div class="sel-grade"></div><p class="sub sel-info"></p></div>`;
     document.body.appendChild(div);
     const busca = div.querySelector('input');
@@ -202,8 +203,8 @@ function seletorCarta() {
     document.addEventListener('keydown', tecla);
     const desenhar = () => {
       const t = busca.value.toLowerCase().trim();
-      const l = S.catalogo.cartas.filter((c) => !t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.codigo}`.toLowerCase().includes(t));
-      div.querySelector('.sel-grade').innerHTML = l.slice(0, 60).map((c) => `<button type="button" class="sel-item r-${c.raridade}" data-id="${esc(c.id)}">${miniCarta(c)}
+      const l = S.catalogo.cartas.filter((c) => (!o.ids || o.ids[c.id]) && (!t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.codigo}`.toLowerCase().includes(t)));
+      div.querySelector('.sel-grade').innerHTML = l.slice(0, 60).map((c) => `<button type="button" class="sel-item r-${c.raridade}" data-id="${esc(c.id)}">${miniCarta(c)}${o.ids ? `<i class="sel-qtd">x${o.ids[c.id]}</i>` : ''}
         <b>${esc(c.nome)}</b><small>${esc(c.versao || '')}</small><small>${esc(c.codigo)} · ${RARIDADE_NOME[c.raridade]}</small></button>`).join('') || '<p class="sub">Nenhuma carta.</p>';
       div.querySelector('.sel-info').textContent = l.length > 60 ? `Mostrando 60 de ${l.length}. Digite para filtrar.` : `${l.length} carta(s).`;
     };

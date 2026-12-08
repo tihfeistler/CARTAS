@@ -621,3 +621,36 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .rq-item { font-size: 12px; padding: 3px 8px; border-radius: 8px; background: #ffb5471f; color: var(--destaque2); white-space: nowrap; }
 .exclusivo { font-size: 12px; color: var(--destaque2); }
 @media (max-width: 1000px) { .rq-meio { grid-template-columns: 1fr; } }
+
+/* ===== Mercado e trocas ===== */
+.mc-abas button i { font-style: normal; background: #ef4444; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 12px; margin-left: 4px; }
+.mc-lista { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 16px; }
+.mc-linha { display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; }
+.mc-linha.mc-fechada { opacity: .8; padding: 4px 10px; }
+.mc-linha .mc-carta { flex: 1; }
+.mc-carta { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+.mc-carta .adm-mini { width: 40px; height: 54px; font-size: 20px; flex: none; }
+.mc-carta b { font-size: 14px; }
+.mc-carta.r-divina .adm-mini { box-shadow: 0 0 8px #fde68a; } .mc-carta.r-mitica .adm-mini { outline: 2px solid #f43f5e; } .mc-carta.r-lendaria .adm-mini { outline: 2px solid #f59e0b; } .mc-carta.r-epica .adm-mini { outline: 2px solid #a855f7; } .mc-carta.r-rara .adm-mini { outline: 2px solid #3b82f6; }
+.mc-preco { font-weight: 700; color: #fbbf24; white-space: nowrap; }
+.mc-vend { opacity: .85; }
+.mc-tenho { opacity: .7; } .mc-nova { color: #4ade80; }
+.mc-check { display: inline-flex; align-items: center; gap: 6px; }
+.mc-colunas { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .mc-colunas { grid-template-columns: 1fr; } }
+.mc-novo form { display: flex; flex-direction: column; gap: 12px; }
+.mc-novo label { display: flex; flex-direction: column; gap: 4px; }
+.mc-linha-form { display: flex; gap: 6px; } .mc-linha-form input { flex: 1; }
+.esc-carta .mc-carta { cursor: inherit; }
+.mc-troca { padding: 10px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; }
+.mc-troca p { margin: 0 0 6px; }
+.tr-par { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tr-seta { font-size: 24px; opacity: .8; }
+.tr-botoes { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+.sel-item { position: relative; }
+.sel-qtd { position: absolute; top: 6px; right: 8px; font-style: normal; font-weight: 700; background: #0008; padding: 0 6px; border-radius: 8px; }
+.sel-titulo { align-self: center; margin-right: 8px; white-space: nowrap; }
+.mc-filtros { align-items: center; }
+.mc-filtros select { background: #1d0c33; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; }
+.mc-filtros .mc-check { flex-direction: row; white-space: nowrap; margin-left: 6px; }
+.mc-filtros .mc-check input { width: auto; margin: 0; }

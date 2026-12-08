@@ -118,7 +118,7 @@ function rotear() {
   }
   document.body.classList.toggle('em-partida', rota === 'partida');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, mercado: () => telaMercado(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);

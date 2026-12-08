@@ -112,6 +112,14 @@ $config = [
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],
+    // Mercado e trocas entre jogadores (só cartas repetidas). Preço: do valor de venda acima até X vezes ele.
+    'mercado' => [
+        'taxa' => 10,              // % que o jogo fica de cada venda
+        'max_anuncios' => 10,      // anúncios abertos por jogador
+        'max_trocas' => 10,        // propostas de troca esperando resposta
+        'preco_max_vezes' => 20,   // preço máximo = 20x o valor de venda da raridade
+        'moedas_troca_max' => 5000, // moedas extras que dá para pôr numa troca
+    ],
 ];
 if (is_file(__DIR__ . '/config.local.php')) {
     $config = array_replace($config, require __DIR__ . '/config.local.php');
