@@ -143,36 +143,43 @@ $('#sair').onclick = async () => {
 };
 
 // ---------- Lobby ----------
+const NIVEIS_IA = [
+  { id: 'facil', nome: 'Fácil', desc: 'Cartas mais fracas, joga no chute' },
+  { id: 'normal', nome: 'Normal', desc: 'Cartas de todo nível, às vezes com Capitã' },
+  { id: 'dificil', nome: 'Difícil', desc: 'Cartas fortes, sempre com Capitã' },
+];
+
 function telaLobby() {
   const u = S.usuario;
+  const rec = S.catalogo.recompensas || {};
   tela.innerHTML = `
   <section class="lobby">
     <div class="painel boas-vindas">
-      <h2>Olá, ${esc(u.nome)}!</h2>
-      <p>${u.vitorias} vitórias · ${u.derrotas} derrotas · ${u.empates} empates</p>
+      <div><h2>Olá, ${esc(u.nome)}!</h2><p>Escolha um modo e bora jogar.</p></div>
+      <div class="lobby-stats">
+        <span><b>${u.vitorias}</b>vitórias</span><span><b>${u.derrotas}</b>derrotas</span><span><b>${u.empates}</b>empates</span>
+        <span><b>${u.pontos}</b>pontos</span><button data-ir="deck">🃏 Meu deck</button>
+      </div>
     </div>
     <div id="novidades"></div>
     <div class="modos">
-      <div class="modo">
-        <h3>Contra o computador</h3>
-        <p>Treine e ganhe moedas. Quanto mais difícil, maior o prêmio.</p>
-        <div class="niveis">
-          <button data-nivel="facil">Fácil</button>
-          <button data-nivel="normal" class="principal">Normal</button>
-          <button data-nivel="dificil">Difícil</button>
-        </div>
+      <div class="modo modo-ia">
+        <div class="modo-topo"><span class="modo-icone">🤖</span><div><h3>Contra o computador</h3><p>Treine e ganhe moedas.</p></div></div>
+        <div class="niveis">${NIVEIS_IA.map((n) => `<button data-nivel="${n.id}"><b>${n.nome}</b><small>${n.desc}</small>
+          <span class="nivel-premio">🪙 +${(rec['ia_' + n.id] || [0, 0])[0]} vitória · +${(rec['ia_' + n.id] || [0, 0])[1]} derrota</span></button>`).join('')}</div>
+        <button id="jogar-ia" class="principal grande">▶ Jogar</button>
       </div>
-      <div class="modo">
-        <h3>Online</h3>
-        <p>Enfrente outro jogador de nível parecido. Vale moedas e pontos no ranking.</p>
-        <button id="fila" class="principal">Procurar adversário</button>
+      <div class="modo modo-online">
+        <div class="modo-topo"><span class="modo-icone">🌐</span><div><h3>Online</h3><p>Contra outro jogador de nível parecido.</p></div></div>
+        <ul class="modo-info"><li>🪙 +${(rec.online || [0, 0])[0]} na vitória, +${(rec.online || [0, 0])[1]} na derrota</li><li>🏆 Vale pontos no ranking</li><li>⏱ ${S.catalogo.seg_por_jogada || 25}s por jogada</li></ul>
+        <button id="fila" class="principal grande">🔍 Procurar adversário</button>
         <div id="fila-status"></div>
       </div>
-      <div class="modo">
-        <h3>Sala com amigo</h3>
-        <p>Crie uma sala e passe o código, ou entre na sala de alguém. Sem prêmio.</p>
-        <button id="criar-sala">Criar sala</button>
-        <form id="f-sala" class="linha"><input name="codigo" placeholder="Código" maxlength="6" required><button>Entrar</button></form>
+      <div class="modo modo-sala">
+        <div class="modo-topo"><span class="modo-icone">🤝</span><div><h3>Sala com amigo</h3><p>Partida amistosa, sem prêmio.</p></div></div>
+        <button id="criar-sala" class="principal grande">＋ Criar sala</button>
+        <p class="ou">ou entre na sala de alguém</p>
+        <form id="f-sala" class="linha"><input name="codigo" placeholder="CÓDIGO" maxlength="6" required><button>Entrar</button></form>
       </div>
     </div>
     <details class="painel regras"><summary>Como se joga</summary>
@@ -194,12 +201,20 @@ function telaLobby() {
     </details>
   </section>`;
   novidadesLobby();
-  tela.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = async () => {
+  // Dificuldade: clicar só seleciona; o botão Jogar começa a partida.
+  let nivel = localStorage.getItem('nivel_ia') || 'normal';
+  const marcar = () => tela.querySelectorAll('[data-nivel]').forEach((b) => b.classList.toggle('ativo', b.dataset.nivel === nivel));
+  marcar();
+  tela.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = () => { nivel = b.dataset.nivel; localStorage.setItem('nivel_ia', nivel); marcar(); }));
+  $('#jogar-ia').onclick = async () => {
+    const b = $('#jogar-ia');
+    b.disabled = true;
     try {
-      const j = await api('partida', 'nova_ia', { nivel: b.dataset.nivel });
+      const j = await api('partida', 'nova_ia', { nivel });
       location.hash = '#partida/' + j.partida.id;
-    } catch (e) { aviso(e.message); }
-  }));
+    } catch (e) { aviso(e.message); b.disabled = false; }
+  };
+  tela.querySelectorAll('.boas-vindas [data-ir]').forEach((b) => (b.onclick = () => (location.hash = '#' + b.dataset.ir)));
   $('#fila').onclick = () => (S.naFila ? sairFila() : entrarFila());
   $('#criar-sala').onclick = async () => {
     try {
@@ -230,7 +245,7 @@ async function sairFila() {
   pararTimer();
   await api('online', 'sair_fila', {}).catch(() => {});
   if ($('#fila')) {
-    $('#fila').textContent = 'Procurar adversário';
+    $('#fila').textContent = '🔍 Procurar adversário';
     $('#fila-status').textContent = '';
   }
 }

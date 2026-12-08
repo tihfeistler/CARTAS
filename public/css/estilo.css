@@ -567,3 +567,34 @@ body.em-partida #tela { max-width: none; padding: 0; }
 @keyframes pi-abre { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
 @keyframes pi-entra { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .balanca, .pi-mao.abre, #parimpar, .pi-quem { animation: none !important; } }
+
+/* ---------- Lobby (menu inicial) ---------- */
+.boas-vindas { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  background: linear-gradient(120deg, #2a1550, #1e1233 60%); }
+.lobby-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.lobby-stats span { display: flex; flex-direction: column; align-items: center; min-width: 70px; padding: 6px 10px; border-radius: 10px;
+  background: #ffffff0d; color: var(--apagado); font-size: 12px; }
+.lobby-stats span b { font-size: 20px; color: var(--texto); }
+.modos { align-items: stretch; }
+.modo { display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; transition: transform .15s, border-color .15s; }
+.modo:hover { transform: translateY(-2px); border-color: #6b4fa0; }
+.modo::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; }
+.modo-ia::before { background: linear-gradient(90deg, #ff4f9a, #ffb547); }
+.modo-online::before { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+.modo-sala::before { background: linear-gradient(90deg, #34d399, #a3e635); }
+.modo-topo { display: flex; gap: 12px; align-items: center; }
+.modo-topo p { min-height: 0; margin: 2px 0 0; }
+.modo-icone { font-size: 34px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 14px; background: #ffffff10; flex: none; }
+.niveis { flex-direction: column; gap: 8px; }
+.niveis button { display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 2px 10px; padding: 10px 12px; border-radius: 12px; }
+.niveis button b { font-size: 16px; }
+.niveis button small { grid-column: 1; color: var(--apagado); font-size: 12px; }
+.niveis button .nivel-premio { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 12px; color: var(--destaque2); white-space: nowrap; }
+.niveis button.ativo { border-color: var(--destaque); background: #ff4f9a22; box-shadow: 0 0 0 1px var(--destaque) inset; }
+.niveis button.ativo b::before { content: '✓ '; color: var(--destaque); }
+.modo .grande { margin-top: auto; padding: 14px; font-size: 18px; font-weight: 800; border-radius: 12px; }
+.modo-info { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; color: var(--apagado); }
+.modo-info li { background: #ffffff08; border-radius: 10px; padding: 8px 12px; }
+.modo-sala .grande { margin-top: 0; }
+.modo .ou { text-align: center; color: var(--apagado); font-size: 13px; margin: 0; min-height: 0; }
+#f-sala input { text-transform: uppercase; letter-spacing: 3px; text-align: center; font-weight: 700; }
