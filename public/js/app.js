@@ -497,7 +497,7 @@ async function desenharVisuais(dados) {
   caixa.innerHTML = `
     <h3>Arenas</h3>
     <div class="visuais-grade">
-      <div class="vis-item ${aleat ? 'usando' : ''}"><div class="vis-arena aleatoria"><span>🎲</span></div><b>Aleatória</b><small>Troca a cada 10 rodadas entre as suas arenas</small>
+      <div class="vis-item ${aleat ? 'usando' : ''}"><div class="vis-arena aleatoria"><span>🎲</span></div><b>Aleatória</b><small>Uma das suas arenas, sorteada a cada partida</small>
         ${aleat ? '<span class="ok">✓ Em uso</span>' : '<button data-usar="arena:aleatoria">Usar</button>'}</div>
       ${j.arenas.map((a) => `<div class="vis-item ${a.usando ? 'usando' : ''} ${a.tenho ? '' : 'bloq'}">
         <div class="vis-arena partida-mini${semDesenho(a) ? ' sem-desenho' : ''}" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : semDesenho(a) ? `style="background:${fundoReserva(a, 'arena')}"` : ''}><span>${esc(a.icone)}</span></div>

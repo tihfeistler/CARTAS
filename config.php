@@ -46,7 +46,6 @@ $config = [
         ['id' => 'marineford', 'anime' => 'One Piece', 'nome' => 'Marineford', 'icone' => '⚓', 'preco' => 500],
         ['id' => 'muralha', 'anime' => 'Attack on Titan', 'nome' => 'Muralha Maria', 'icone' => '🧱', 'preco' => 600],
     ],
-    'arena_troca' => 10,  // com "Aleatória", o fundo troca a cada 10 rodadas
     'versos' => [   // padrão inicial (copiado para o banco). O primeiro grátis é o padrão de quem nunca escolheu.
         ['id' => 'kame', 'anime' => 'Dragon Ball', 'nome' => 'Kame (Dragon Ball)', 'icone' => '🐢', 'preco' => 0],
         ['id' => 'akatsuki', 'anime' => 'Naruto', 'nome' => 'Akatsuki', 'icone' => '☁️', 'preco' => 0],

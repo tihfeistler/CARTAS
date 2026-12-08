@@ -163,7 +163,7 @@ function visual_escolher(int $uid, string $tipo, string $id): void
 }
 
 /**
- * Arena de um jogador na partida (na "Aleatória", troca a cada N rodadas entre as que ele tem).
+ * Arena de um jogador na partida (na "Aleatória", uma das que ele tem, sorteada por partida).
  * $uid null = computador: sorteia entre todas as arenas, fixo por partida.
  */
 function visual_arena_partida(?int $uid, int $partidaId, int $rodada): ?array
@@ -175,8 +175,8 @@ function visual_arena_partida(?int $uid, int $partidaId, int $rodada): ?array
         if (!$meus) {
             return null;
         }
-        $troca = max(1, (int)(config('arena_troca') ?? 10));
-        $esc = $meus[(crc32((string)$partidaId) + intdiv(max(0, $rodada - 1), $troca)) % count($meus)];
+        // sorteada uma vez por partida (não troca no meio; o fundo só alterna entre a sua e a do rival)
+        $esc = $meus[crc32((string)$partidaId) % count($meus)];
     }
     return $itens[$esc] ?? null;
 }
