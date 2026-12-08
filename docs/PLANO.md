@@ -13,7 +13,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 - Maior valor vence (o formato aceita atributos em que o menor vence, para temas futuros).
 - O vencedor põe as duas cartas no fim do seu monte e escolhe o próximo atributo.
 - Empate: as cartas ficam na mesa e vão para quem vencer a próxima rodada; quem escolheu escolhe de novo.
-- Carta **Capitã** (uma por anime, 68 no total; é o 1º personagem de cada anime, e em One Punch Man é o Saitama com atributos 99): vence qualquer carta, menos as do grupo A. Capitã x Capitã compara o atributo. No deck: no máximo 1.
+- Carta **Capitã** (uma por anime, 68 no total; é a carta mais forte do anime fora do grupo A, e em One Punch Man é o Saitama com atributos 99): vence qualquer carta, menos as do grupo A. Capitã x Capitã compara o atributo. No deck: no máximo 1.
 - **Versões**: o mesmo personagem pode ter várias cartas (Eren soldado, Titã de Ataque, Titã Fundador). Cada versão tem força própria (1-10), que define atributos, raridade e golpe. Elas contam como cartas diferentes no deck.
 - **Raridades (7)**: Comum, Incomum, Rara, Épica, Lendária, Mítica e Divina. Força → raridade: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária. Mítica (16 cartas) e Divina (6 cartas, a mais rara) são escolhidas à mão entre as formas máximas (listas MITICA e DIVINA em `scripts/gerar_cartas.py`). Chances dos pacotes também ficam lá (PACOTES); há o Pacote Lendário (3000 moedas, garante 1 lendária ou melhor). Os grupos A..H saem do ranking de poder (A = as mais fortes).
 - **Elementos**: Fogo vence Vento, Vento vence Terra, Terra vence Raio, Raio vence Água, Água vence Fogo. Quem tem vantagem ganha +10% no atributo escolhido (vale para os dois lados, não só para quem escolheu).

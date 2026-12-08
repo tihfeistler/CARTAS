@@ -6,7 +6,7 @@
 #           "Nome:espiar", "Nome:trocar", "Nome:foco", "Nome:escudo"
 #   elemento: f fogo, v vento, t terra, r raio, a água (vazio = sorteado pelo nome)
 #   força: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária
-#   MESTRA no fim da linha = Capitã com atributos 99 (Saitama). Nos outros animes a Capitã é o 1º personagem listado.
+#   MESTRA no fim da linha = Capitã com atributos 99 (Saitama). Nos outros animes a Capitã é a carta mais forte fora do grupo A.
 
 ## Dragon Ball | 🐉 | #f97316 | #facc15 | dragonball | dragon ball
 Goku | 8 | L | Kamehameha | v | | | Son Goku

@@ -441,7 +441,11 @@ async function telaDeck() {
     desenhar();
   };
   ligarBusca(desenhar);
-  $('#auto').onclick = async () => { deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck; desenhar(); };
+  $('#auto').onclick = async () => {
+    deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck;
+    desenhar();
+    if (deck.length < tam) aviso(`Sua coleção só tem ${deck.length} cartas que cabem juntas no deck (no máximo 1 Capitã e 1 Divina). Abra pacotes na Loja para completar as ${tam}.`);
+  };
   $('#salvar-deck').onclick = async () => {
     try { await api('colecao', 'salvar_deck', { cartas: deck }); aviso('Deck salvo!', 'ok'); } catch (e) { aviso(e.message); }
   };

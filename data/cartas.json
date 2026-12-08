@@ -767,7 +767,7 @@
    "personagem": "goku",
    "titulo": "Dragon Ball",
    "raridade": "epica",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Saiyajin criado na Terra que vive para achar adversários mais fortes.",
    "visual": {
     "cor1": "#f97316",
@@ -1018,7 +1018,7 @@
    "personagem": "freeza",
    "titulo": "Dragon Ball",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Dragon Ball.",
    "visual": {
     "cor1": "#f97316",
@@ -1516,7 +1516,7 @@
    "personagem": "naruto-uzumaki",
    "titulo": "Naruto",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Ninja de Konoha que nunca volta atrás na palavra.",
    "visual": {
     "cor1": "#ea580c",
@@ -1694,7 +1694,7 @@
    "personagem": "madara-uchiha",
    "titulo": "Naruto",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lenda do clã Uchiha e rival eterno do Primeiro Hokage.",
    "visual": {
     "cor1": "#ea580c",
@@ -2264,7 +2264,7 @@
    "personagem": "monkey-d-luffy",
    "titulo": "One Piece",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Capitão do bando do Chapéu de Palha.",
    "visual": {
     "cor1": "#dc2626",
@@ -2797,7 +2797,7 @@
    "personagem": "dracule-mihawk",
    "titulo": "One Piece",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de One Piece.",
    "visual": {
     "cor1": "#dc2626",
@@ -3012,7 +3012,7 @@
    "personagem": "ichigo-kurosaki",
    "titulo": "Bleach",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Ceifador substituto com poderes de Hollow.",
    "visual": {
     "cor1": "#111827",
@@ -3549,7 +3549,7 @@
    "personagem": "yuji-itadori",
    "titulo": "Jujutsu Kaisen",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
@@ -3977,7 +3977,7 @@
    "personagem": "yuta-okkotsu",
    "titulo": "Jujutsu Kaisen",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Jujutsu Kaisen.",
    "visual": {
     "cor1": "#312e81",
@@ -4084,7 +4084,7 @@
    "personagem": "izuku-midoriya",
    "titulo": "My Hero Academia",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Herdeiro do One For All.",
    "visual": {
     "cor1": "#16a34a",
@@ -4548,7 +4548,7 @@
    "personagem": "tomura-shigaraki",
    "titulo": "My Hero Academia",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de My Hero Academia.",
    "visual": {
     "cor1": "#16a34a",
@@ -4691,7 +4691,7 @@
    "personagem": "eren-yeager",
    "titulo": "Attack on Titan",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Jurou acabar com todos os titãs.",
    "visual": {
     "cor1": "#3f6212",
@@ -5225,7 +5225,7 @@
    "personagem": "tanjiro-kamado",
    "titulo": "Demon Slayer",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Caçador de onis de coração gentil.",
    "visual": {
     "cor1": "#0f766e",
@@ -5692,7 +5692,7 @@
    "personagem": "kokushibo",
    "titulo": "Demon Slayer",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Demon Slayer.",
    "visual": {
     "cor1": "#0f766e",
@@ -5799,7 +5799,7 @@
    "personagem": "edward-elric",
    "titulo": "Fullmetal Alchemist",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "O Alquimista de Aço.",
    "visual": {
     "cor1": "#991b1b",
@@ -6189,7 +6189,7 @@
    "personagem": "van-hohenheim",
    "titulo": "Fullmetal Alchemist",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Fullmetal Alchemist.",
    "visual": {
     "cor1": "#991b1b",
@@ -6261,7 +6261,7 @@
    "personagem": "light-yagami",
    "titulo": "Death Note",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estudante que decidiu julgar o mundo.",
    "visual": {
     "cor1": "#0a0a0a",
@@ -6471,7 +6471,7 @@
    "personagem": "rem",
    "titulo": "Death Note",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Death Note.",
    "visual": {
     "cor1": "#0a0a0a",
@@ -6541,7 +6541,7 @@
    "personagem": "gon-freecss",
    "titulo": "Hunter x Hunter",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Garoto que quer achar o pai Hunter.",
    "visual": {
     "cor1": "#15803d",
@@ -6969,7 +6969,7 @@
    "personagem": "seiya-de-pegaso",
    "titulo": "Saint Seiya",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rápido e difícil de acertar de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
@@ -7362,7 +7362,7 @@
    "personagem": "shaka-de-virgem",
    "titulo": "Saint Seiya",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Saint Seiya.",
    "visual": {
     "cor1": "#1d4ed8",
@@ -8115,7 +8115,7 @@
    "personagem": "kirito",
    "titulo": "Sword Art Online",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Espadachim negro preso no jogo.",
    "visual": {
     "cor1": "#0f172a",
@@ -8438,7 +8438,7 @@
    "personagem": "natsu-dragneel",
    "titulo": "Fairy Tail",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Mago caçador de dragões de fogo.",
    "visual": {
     "cor1": "#be123c",
@@ -8688,7 +8688,7 @@
    "personagem": "laxus-dreyar",
    "titulo": "Fairy Tail",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Fairy Tail.",
    "visual": {
     "cor1": "#be123c",
@@ -8867,7 +8867,7 @@
    "personagem": "yugi-muto",
    "titulo": "Yu-Gi-Oh!",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rei dos Jogos com o Enigma do Milênio.",
    "visual": {
     "cor1": "#6d28d9",
@@ -9150,7 +9150,7 @@
    "personagem": "ash-ketchum",
    "titulo": "Pokémon",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Treinador que quer ser o melhor de todos.",
    "visual": {
     "cor1": "#dc2626",
@@ -9469,7 +9469,7 @@
    "personagem": "charizard",
    "titulo": "Pokémon",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Pokémon.",
    "visual": {
     "cor1": "#dc2626",
@@ -9541,7 +9541,7 @@
    "personagem": "usagi-tsukino",
    "titulo": "Sailor Moon",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Guerreira da lua que luta pelo amor e pela justiça.",
    "visual": {
     "cor1": "#db2777",
@@ -9897,7 +9897,7 @@
    "personagem": "shinji-ikari",
    "titulo": "Evangelion",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Piloto relutante da Unidade 01.",
    "visual": {
     "cor1": "#6d28d9",
@@ -10145,7 +10145,7 @@
    "personagem": "spike-spiegel",
    "titulo": "Cowboy Bebop",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Caçador de recompensas despreocupado.",
    "visual": {
     "cor1": "#1e40af",
@@ -10287,7 +10287,7 @@
    "personagem": "vicious",
    "titulo": "Cowboy Bebop",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Cowboy Bebop.",
    "visual": {
     "cor1": "#1e40af",
@@ -10323,7 +10323,7 @@
    "personagem": "inuyasha",
    "titulo": "Inuyasha",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Meio-youkai com a espada Tessaiga.",
    "visual": {
     "cor1": "#b91c1c",
@@ -10395,7 +10395,7 @@
    "personagem": "sesshomaru",
    "titulo": "Inuyasha",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Inuyasha.",
    "visual": {
     "cor1": "#b91c1c",
@@ -10609,7 +10609,7 @@
    "personagem": "denji",
    "titulo": "Chainsaw Man",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Chainsaw Man.",
    "visual": {
     "cor1": "#f97316",
@@ -10894,7 +10894,7 @@
    "personagem": "pochita",
    "titulo": "Chainsaw Man",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Chainsaw Man.",
    "visual": {
     "cor1": "#f97316",
@@ -10930,7 +10930,7 @@
    "personagem": "loid-forger",
    "titulo": "Spy x Family",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Spy x Family.",
    "visual": {
     "cor1": "#0f766e",
@@ -10965,7 +10965,7 @@
    "personagem": "yor-forger",
    "titulo": "Spy x Family",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Spy x Family.",
    "visual": {
     "cor1": "#0f766e",
@@ -11177,7 +11177,7 @@
    "personagem": "takemichi-hanagaki",
    "titulo": "Tokyo Revengers",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Aguenta qualquer pancada de Tokyo Revengers.",
    "visual": {
     "cor1": "#111827",
@@ -11212,7 +11212,7 @@
    "personagem": "manjiro-sano",
    "titulo": "Tokyo Revengers",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Tokyo Revengers.",
    "visual": {
     "cor1": "#111827",
@@ -11498,7 +11498,7 @@
    "personagem": "jonathan-joestar",
    "titulo": "JoJo's Bizarre Adventure",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de JoJo's Bizarre Adventure.",
    "visual": {
     "cor1": "#7c3aed",
@@ -11675,7 +11675,7 @@
    "personagem": "giorno-giovanna",
    "titulo": "JoJo's Bizarre Adventure",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de JoJo's Bizarre Adventure.",
    "visual": {
     "cor1": "#7c3aed",
@@ -11924,7 +11924,7 @@
    "personagem": "asta",
    "titulo": "Black Clover",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Black Clover.",
    "visual": {
     "cor1": "#111827",
@@ -12067,7 +12067,7 @@
    "personagem": "julius-novachrono",
    "titulo": "Black Clover",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Estrategista que vence pela cabeça de Black Clover.",
    "visual": {
     "cor1": "#111827",
@@ -12317,7 +12317,7 @@
    "personagem": "shoyo-hinata",
    "titulo": "Haikyuu!!",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rápido e difícil de acertar de Haikyuu!!.",
    "visual": {
     "cor1": "#f97316",
@@ -12530,7 +12530,7 @@
    "personagem": "wakatoshi-ushijima",
    "titulo": "Haikyuu!!",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Haikyuu!!.",
    "visual": {
     "cor1": "#f97316",
@@ -12672,7 +12672,7 @@
    "personagem": "tetsuya-kuroko",
    "titulo": "Kuroko no Basket",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Kuroko no Basket.",
    "visual": {
     "cor1": "#1d4ed8",
@@ -12743,7 +12743,7 @@
    "personagem": "daiki-aomine",
    "titulo": "Kuroko no Basket",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Kuroko no Basket.",
    "visual": {
     "cor1": "#1d4ed8",
@@ -12920,7 +12920,7 @@
    "personagem": "yusuke-urameshi",
    "titulo": "Yu Yu Hakusho",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Yu Yu Hakusho.",
    "visual": {
     "cor1": "#1e40af",
@@ -13243,7 +13243,7 @@
    "personagem": "lelouch-lamperouge",
    "titulo": "Code Geass",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Code Geass.",
    "visual": {
     "cor1": "#4c1d95",
@@ -13278,7 +13278,7 @@
    "personagem": "suzaku-kururugi",
    "titulo": "Code Geass",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Code Geass.",
    "visual": {
     "cor1": "#4c1d95",
@@ -13456,7 +13456,7 @@
    "personagem": "ken-kaneki",
    "titulo": "Tokyo Ghoul",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Tokyo Ghoul.",
    "visual": {
     "cor1": "#111827",
@@ -13564,7 +13564,7 @@
    "personagem": "kishou-arima",
    "titulo": "Tokyo Ghoul",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Tokyo Ghoul.",
    "visual": {
     "cor1": "#111827",
@@ -13958,7 +13958,7 @@
    "personagem": "frieren",
    "titulo": "Frieren",
    "raridade": "epica",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Especialista em técnicas de Frieren.",
    "visual": {
     "cor1": "#0ea5e9",
@@ -14066,7 +14066,7 @@
    "personagem": "himmel",
    "titulo": "Frieren",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Frieren.",
    "visual": {
     "cor1": "#0ea5e9",
@@ -14279,7 +14279,7 @@
    "personagem": "sung-jinwoo",
    "titulo": "Solo Leveling",
    "raridade": "epica",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rápido e difícil de acertar de Solo Leveling.",
    "visual": {
     "cor1": "#1e1b4b",
@@ -14458,7 +14458,7 @@
    "personagem": "beru",
    "titulo": "Solo Leveling",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Solo Leveling.",
    "visual": {
     "cor1": "#1e1b4b",
@@ -14530,7 +14530,7 @@
    "personagem": "senku-ishigami",
    "titulo": "Dr. Stone",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Dr. Stone.",
    "visual": {
     "cor1": "#16a34a",
@@ -14600,7 +14600,7 @@
    "personagem": "tsukasa-shishio",
    "titulo": "Dr. Stone",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Dr. Stone.",
    "visual": {
     "cor1": "#16a34a",
@@ -14956,7 +14956,7 @@
    "personagem": "thorfinn",
    "titulo": "Vinland Saga",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rápido e difícil de acertar de Vinland Saga.",
    "visual": {
     "cor1": "#475569",
@@ -15027,7 +15027,7 @@
    "personagem": "thorkell",
    "titulo": "Vinland Saga",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Aguenta qualquer pancada de Vinland Saga.",
    "visual": {
     "cor1": "#475569",
@@ -15633,7 +15633,7 @@
    "personagem": "subaru-natsuki",
    "titulo": "Re:Zero",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Re:Zero.",
    "visual": {
     "cor1": "#6d28d9",
@@ -15847,7 +15847,7 @@
    "personagem": "roswaal-l-mathers",
    "titulo": "Re:Zero",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Re:Zero.",
    "visual": {
     "cor1": "#6d28d9",
@@ -15918,7 +15918,7 @@
    "personagem": "kazuma-sato",
    "titulo": "KonoSuba",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de KonoSuba.",
    "visual": {
     "cor1": "#0ea5e9",
@@ -16060,7 +16060,7 @@
    "personagem": "wiz",
    "titulo": "KonoSuba",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de KonoSuba.",
    "visual": {
     "cor1": "#0ea5e9",
@@ -16703,7 +16703,7 @@
    "personagem": "alucard",
    "titulo": "Hellsing",
    "raridade": "mitica",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Especialista em técnicas de Hellsing.",
    "visual": {
     "cor1": "#111827",
@@ -16810,7 +16810,7 @@
    "personagem": "alexander-anderson",
    "titulo": "Hellsing",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Aguenta qualquer pancada de Hellsing.",
    "visual": {
     "cor1": "#111827",
@@ -16881,7 +16881,7 @@
    "personagem": "agumon",
    "titulo": "Digimon",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Digimon.",
    "visual": {
     "cor1": "#f97316",
@@ -17133,7 +17133,7 @@
    "personagem": "metalgarurumon",
    "titulo": "Digimon",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Digimon.",
    "visual": {
     "cor1": "#f97316",
@@ -17455,7 +17455,7 @@
    "personagem": "yoichi-isagi",
    "titulo": "Blue Lock",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Blue Lock.",
    "visual": {
     "cor1": "#1d4ed8",
@@ -17634,7 +17634,7 @@
    "personagem": "rin-itoshi",
    "titulo": "Blue Lock",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Estrategista que vence pela cabeça de Blue Lock.",
    "visual": {
     "cor1": "#1d4ed8",
@@ -17919,7 +17919,7 @@
    "personagem": "rintaro-okabe",
    "titulo": "Steins;Gate",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Steins;Gate.",
    "visual": {
     "cor1": "#374151",
@@ -17954,7 +17954,7 @@
    "personagem": "kurisu-makise",
    "titulo": "Steins;Gate",
    "raridade": "comum",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Estrategista que vence pela cabeça de Steins;Gate.",
    "visual": {
     "cor1": "#374151",
@@ -18059,7 +18059,7 @@
    "personagem": "simon",
    "titulo": "Gurren Lagann",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Gurren Lagann.",
    "visual": {
     "cor1": "#dc2626",
@@ -18095,7 +18095,7 @@
    "personagem": "kamina",
    "titulo": "Gurren Lagann",
    "raridade": "incomum",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Gurren Lagann.",
    "visual": {
     "cor1": "#dc2626",
@@ -18238,7 +18238,7 @@
    "personagem": "kafka-hibino",
    "titulo": "Kaiju No. 8",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Kaiju No. 8.",
    "visual": {
     "cor1": "#0f766e",
@@ -18274,7 +18274,7 @@
    "personagem": "mina-ashiro",
    "titulo": "Kaiju No. 8",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Kaiju No. 8.",
    "visual": {
     "cor1": "#0f766e",
@@ -18418,7 +18418,7 @@
    "personagem": "aladdin",
    "titulo": "Magi",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Especialista em técnicas de Magi.",
    "visual": {
     "cor1": "#0ea5e9",
@@ -18526,7 +18526,7 @@
    "personagem": "sinbad",
    "titulo": "Magi",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Estrategista que vence pela cabeça de Magi.",
    "visual": {
     "cor1": "#0ea5e9",
@@ -18814,7 +18814,7 @@
    "personagem": "kenshiro",
    "titulo": "Hokuto no Ken",
    "raridade": "epica",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Hokuto no Ken.",
    "visual": {
     "cor1": "#111827",
@@ -18957,7 +18957,7 @@
    "personagem": "rei-hokuto",
    "titulo": "Hokuto no Ken",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Hokuto no Ken.",
    "visual": {
     "cor1": "#111827",
@@ -18993,7 +18993,7 @@
    "personagem": "rudeus-greyrat",
    "titulo": "Mushoku Tensei",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Especialista em técnicas de Mushoku Tensei.",
    "visual": {
     "cor1": "#0f766e",
@@ -19137,7 +19137,7 @@
    "personagem": "ruijerd-superdia",
    "titulo": "Mushoku Tensei",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Rápido e difícil de acertar de Mushoku Tensei.",
    "visual": {
     "cor1": "#0f766e",
@@ -19209,7 +19209,7 @@
    "personagem": "meliodas",
    "titulo": "Seven Deadly Sins",
    "raridade": "epica",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Seven Deadly Sins.",
    "visual": {
     "cor1": "#7c3aed",
@@ -19456,7 +19456,7 @@
    "personagem": "escanor",
    "titulo": "Seven Deadly Sins",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Seven Deadly Sins.",
    "visual": {
     "cor1": "#7c3aed",
@@ -19528,7 +19528,7 @@
    "personagem": "emma",
    "titulo": "Promised Neverland",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Equilibrado em tudo de Promised Neverland.",
    "visual": {
     "cor1": "#166534",
@@ -19633,7 +19633,7 @@
    "personagem": "isabella",
    "titulo": "Promised Neverland",
    "raridade": "incomum",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Estrategista que vence pela cabeça de Promised Neverland.",
    "visual": {
     "cor1": "#166534",
@@ -19668,7 +19668,7 @@
    "personagem": "ippo-makunouchi",
    "titulo": "Hajime no Ippo",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Hajime no Ippo.",
    "visual": {
     "cor1": "#dc2626",
@@ -19704,7 +19704,7 @@
    "personagem": "mamoru-takamura",
    "titulo": "Hajime no Ippo",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Hajime no Ippo.",
    "visual": {
     "cor1": "#dc2626",
@@ -19883,7 +19883,7 @@
    "personagem": "atsushi-nakajima",
    "titulo": "Bungo Stray Dogs",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rápido e difícil de acertar de Bungo Stray Dogs.",
    "visual": {
     "cor1": "#111827",
@@ -19954,7 +19954,7 @@
    "personagem": "chuuya-nakahara",
    "titulo": "Bungo Stray Dogs",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Bungo Stray Dogs.",
    "visual": {
     "cor1": "#111827",
@@ -20132,7 +20132,7 @@
    "personagem": "taki-tachibana",
    "titulo": "Kimi no Na wa",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Equilibrado em tudo de Kimi no Na wa.",
    "visual": {
     "cor1": "#2563eb",
@@ -20167,7 +20167,7 @@
    "personagem": "mitsuha-miyamizu",
    "titulo": "Kimi no Na wa",
    "raridade": "comum",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Kimi no Na wa.",
    "visual": {
     "cor1": "#2563eb",
@@ -20202,7 +20202,7 @@
    "personagem": "totoro",
    "titulo": "Studio Ghibli",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Aguenta qualquer pancada de Studio Ghibli.",
    "visual": {
     "cor1": "#16a34a",
@@ -20381,7 +20381,7 @@
    "personagem": "howl",
    "titulo": "Studio Ghibli",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Studio Ghibli.",
    "visual": {
     "cor1": "#16a34a",
@@ -20559,7 +20559,7 @@
    "personagem": "akame",
    "titulo": "Akame ga Kill",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rápido e difícil de acertar de Akame ga Kill.",
    "visual": {
     "cor1": "#b91c1c",
@@ -20631,7 +20631,7 @@
    "personagem": "esdeath",
    "titulo": "Akame ga Kill",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Especialista em técnicas de Akame ga Kill.",
    "visual": {
     "cor1": "#b91c1c",
@@ -20773,7 +20773,7 @@
    "personagem": "maka-albarn",
    "titulo": "Soul Eater",
    "raridade": "incomum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Lutador de linha de frente de Soul Eater.",
    "visual": {
     "cor1": "#111827",
@@ -20881,7 +20881,7 @@
    "personagem": "death-the-kid",
    "titulo": "Soul Eater",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Estrategista que vence pela cabeça de Soul Eater.",
    "visual": {
     "cor1": "#111827",
@@ -20989,7 +20989,7 @@
    "personagem": "yato",
    "titulo": "Noragami",
    "raridade": "rara",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Rápido e difícil de acertar de Noragami.",
    "visual": {
     "cor1": "#1e40af",
@@ -21095,7 +21095,7 @@
    "personagem": "bishamon",
    "titulo": "Noragami",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Lutador de linha de frente de Noragami.",
    "visual": {
     "cor1": "#1e40af",
@@ -21131,7 +21131,7 @@
    "personagem": "riko",
    "titulo": "Made in Abyss",
    "raridade": "comum",
-   "mestra": true,
+   "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Made in Abyss.",
    "visual": {
     "cor1": "#7c2d12",
@@ -21272,7 +21272,7 @@
    "personagem": "ozen",
    "titulo": "Made in Abyss",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Aguenta qualquer pancada de Made in Abyss.",
    "visual": {
     "cor1": "#7c2d12",
@@ -23169,7 +23169,7 @@
    "personagem": "ichigo-kurosaki",
    "titulo": "Bleach",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Ichigo Kurosaki na fase Vasto Lorde. Especialista em técnicas.",
    "visual": {
     "cor1": "#111827",
@@ -23670,7 +23670,7 @@
    "personagem": "armin-arlert",
    "titulo": "Attack on Titan",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Armin Arlert na fase Titã Colossal. Aguenta qualquer pancada.",
    "visual": {
     "cor1": "#3f6212",
@@ -24029,7 +24029,7 @@
    "personagem": "killua-zoldyck",
    "titulo": "Hunter x Hunter",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Killua Zoldyck na fase Godspeed. Rápido e difícil de acertar.",
    "visual": {
     "cor1": "#15803d",
@@ -24353,7 +24353,7 @@
    "personagem": "yugi-muto",
    "titulo": "Yu-Gi-Oh!",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Yugi Muto na fase Faraó Atem. Estrategista que vence pela cabeça.",
    "visual": {
     "cor1": "#6d28d9",
@@ -24389,7 +24389,7 @@
    "personagem": "kirito",
    "titulo": "Sword Art Online",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Kirito na fase Alicization. Rápido e difícil de acertar.",
    "visual": {
     "cor1": "#0f172a",
@@ -24569,7 +24569,7 @@
    "personagem": "usagi-tsukino",
    "titulo": "Sailor Moon",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Usagi Tsukino na fase Eternal Sailor Moon. Especialista em técnicas.",
    "visual": {
     "cor1": "#db2777",
@@ -24640,7 +24640,7 @@
    "personagem": "shinji-ikari",
    "titulo": "Evangelion",
    "raridade": "rara",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Shinji Ikari na fase Pilotando o EVA-01. Especialista em técnicas.",
    "visual": {
     "cor1": "#6d28d9",
@@ -24820,7 +24820,7 @@
    "personagem": "yusuke-urameshi",
    "titulo": "Yu Yu Hakusho",
    "raridade": "epica",
-   "mestra": false,
+   "mestra": true,
    "descricao": "Yusuke Urameshi na fase Mazoku. Especialista em técnicas.",
    "visual": {
     "cor1": "#1e40af",

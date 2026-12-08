@@ -162,17 +162,6 @@ def main():
         k['_fixa'] = f['mestra']  # Saitama: Capitã com atributos 99, vai para o grupo B
         saida.append(k)
 
-    # Carta Capitã: uma por anime. Se o anime tem uma linha marcada MESTRA, é ela;
-    # senão, o primeiro personagem listado (o protagonista). Atributos e grupo não mudam.
-    capitas = {}
-    for k in saida:
-        if k['mestra']:
-            capitas[k['titulo']] = k
-    for k in saida:
-        if k['titulo'] not in capitas and k['id'] == k['personagem']:
-            capitas[k['titulo']] = k
-            k['mestra'] = True
-    assert len(capitas) == len(animes), 'anime sem Capitã'
 
     falta = [k['id'] for k in antigo['cartas'] if k['id'] not in ids]
     if falta:
@@ -192,6 +181,14 @@ def main():
     for g, lista in grupos.items():
         for i, k in enumerate(lista, 1):
             k['grupo'], k['codigo'] = g, f'{i}{g}'
+    # Carta Capitã: uma por anime. Se o anime tem uma linha marcada MESTRA, é ela (Saitama);
+    # senão, a carta mais forte do anime que não é do grupo A (é a carta "ás" do anime, difícil de tirar).
+    capitas = {k['titulo']: k for k in saida if k['mestra']}
+    for k in sorted(saida, key=lambda k: (-sum(k['valores'][a] for a in ATRS[:5]), k['id'])):
+        if k['titulo'] not in capitas and k['grupo'] != 'A':
+            capitas[k['titulo']] = k
+            k['mestra'] = True
+    assert len(capitas) == len(animes), 'anime sem Capitã'
     for k in saida:
         del k['forca_base'], k['_fixa']
 
