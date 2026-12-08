@@ -54,6 +54,9 @@ try {
     if (!in_array('jogos_temporada', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN jogos_temporada INT NOT NULL DEFAULT 0');
     }
+    if (!in_array('tutorial_feito', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN tutorial_feito TINYINT(1) NOT NULL DEFAULT 0');
+    }
     if (!in_array('capita_opcoes', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_opcoes VARCHAR(255) NULL');
     }

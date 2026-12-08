@@ -34,6 +34,22 @@ api(function (string $acao, array $in, string $metodo) {
             $id = partida_criar('ia', $uid, null, $meu, $h['deck'], $h['nivel'], ['historia' => $h['historia']]);
             return ['partida' => partida_atualizar($id, $uid)];
 
+        case 'nova_tutorial': // partida guiada (não precisa de deck pronto)
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            if (partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            [$eu, $ele] = tut_decks();
+            $id = partida_criar('ia', $uid, null, $eu, $ele, 'facil');
+            transacao(function () use ($id) {
+                $p = partida_carregar($id, true);
+                $p['estado'] = tut_ajustar($p['estado']);
+                partida_salvar($p);
+            });
+            return ['partida' => partida_atualizar($id, $uid)];
+
         case 'estado':
             return ['partida' => partida_atualizar($id, $uid)];
 

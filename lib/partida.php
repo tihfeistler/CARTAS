@@ -10,6 +10,7 @@ require_once __DIR__ . '/visual.php';
 require_once __DIR__ . '/historia.php';
 require_once __DIR__ . '/destaque.php';
 require_once __DIR__ . '/perfil.php';
+require_once __DIR__ . '/tutorial.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -119,7 +120,7 @@ function partida_parimpar(array &$p, int $lado, ?string $escolha, int $num): voi
     }
     $pi['num'][$l] = $num;
     if ($p['modo'] === 'ia') {
-        $pi['num']['2'] = random_int(0, 5);
+        $pi['num']['2'] = !empty($e['tutorial']) ? tut_numero_ia((string)$pi['escolha']['1'], (int)$pi['num']['1']) : random_int(0, 5);
     }
     $e['parimpar'] = $pi;
     $p['estado'] = $e;
@@ -277,6 +278,11 @@ function partida_premiar(array &$p): void
             $pontos = $res === 'vitorias' ? (int)($cfgR['pontos_vitoria'] ?? 25) : ($res === 'derrotas' ? -(int)($cfgR['pontos_derrota'] ?? 20) : 0);
             $rq = 1;
         }
+        $tut = 0;
+        if (!empty($p['estado']['tutorial']) && $lado === 1 && $res === 'vitorias') { // tutorial: prêmio na 1ª vez
+            $tut = tut_concluir($uid);
+            $moedas += $tut;
+        }
         $hist = null;
         if (isset($p['estado']['historia']) && $lado === 1 && $res === 'vitorias') { // modo história: 1ª vitória na fase
             $hist = hist_vitoria($uid, $p['estado']['historia']);
@@ -285,7 +291,7 @@ function partida_premiar(array &$p): void
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
-        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []);
+        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : []);
     }
     if ($p['j2'] !== null) {
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
@@ -313,6 +319,10 @@ function partida_visao(array $p, int $uid): array
         $base['oponente'] = $p['modo'] === 'ia' ? ['nome' => $p['estado']['historia']['nome'] ?? 'Computador (' . ($niveis[$p['nivel_ia']] ?? 'normal') . ')'] : null;
         if (isset($p['estado']['historia'])) {
             $base['historia'] = $p['estado']['historia'];
+        }
+        if (!empty($p['estado']['tutorial'])) {
+            $base['tutorial'] = true;
+            $base['oponente'] = ['nome' => '🎓 Treinador'];
         }
     } else {
         $o = usuario((int)$oponente);

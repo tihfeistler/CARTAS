@@ -187,7 +187,11 @@ function pf_historico(int $uid, int $n = 20): array
         $v = (int)$p['vencedor'];
         $h = $e['historia'] ?? null;
         $op = $p['modo'] === 'ia' ? ($h ? $h['nome'] : 'Computador (' . ($niveis[$p['nivel_ia']] ?? '') . ')') : ($lado === 1 ? $p['n2'] : $p['n1']);
-        $modo = $h ? '📖 ' . $h['anime'] . ' · fase ' . $h['fase'] : ['ia' => '🤖 Computador', 'online' => '🌐 Online', 'sala' => '🤝 Sala'][$p['modo']] ?? $p['modo'];
+        if (!empty($e['tutorial'])) {
+            $op = '🎓 Treinador';
+        }
+        $modo = !empty($e['tutorial']) ? '🎓 Tutorial' : ($h ? '📖 ' . $h['anime'] . ' · fase ' . $h['fase']
+            : (['ia' => '🤖 Computador', 'online' => '🌐 Online', 'sala' => '🤝 Sala'][$p['modo']] ?? $p['modo']));
         $pr = $e['premios'][(string)$lado] ?? [];
         $r[] = ['id' => (int)$p['id'], 'quando' => $p['atualizado_em'], 'modo' => $modo, 'oponente' => $op ?? '?',
             'resultado' => $v === 0 ? 'empate' : ($v === $lado ? 'vitoria' : 'derrota'), 'motivo' => $fim['motivo'] ?? '',

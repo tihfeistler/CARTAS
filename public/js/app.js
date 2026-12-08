@@ -96,6 +96,7 @@ async function entrar() {
     DADOS.golpe_max = c.golpe_max || 10;
     c.cartas.forEach((k) => (S.cartas[k.id] = k));
   }
+  S.tutorialFeito = !!j.tutorial_feito;
   $('#topo').hidden = false;
   if (j.partida_atual && !location.hash.startsWith('#partida')) {
     location.hash = '#partida/' + j.partida_atual;
@@ -108,6 +109,7 @@ async function entrar() {
 function rotear() {
   pararTimer();
   fecharAmpliada();
+  fecharCoach();
   if (!S.usuario) return;
   const [rota, arg] = (location.hash.slice(1) || 'lobby').split('/');
   // Durante uma partida não dá para ir a outras telas: só jogar ou desistir.
@@ -162,6 +164,9 @@ function telaLobby() {
         <span><b>${u.pontos}</b>pontos</span><button data-ir="perfil">👤 Perfil</button><button data-ir="deck">🃏 Meu deck</button>
       </div>
     </div>
+    ${S.tutorialFeito ? '' : `<div class="painel tut-chamada"><span class="modo-icone">🎓</span>
+      <div><h3>Primeira vez por aqui?</h3><p>Jogue o tutorial: uma partida curta com o treinador que ensina atributos, golpes, a Capitã e o par ou ímpar. Na primeira vez você ganha <b>🪙 200 moedas</b>.</p></div>
+      <button class="principal grande" data-tutorial>▶ Começar tutorial</button></div>`}
     <div id="novidades"></div>
     <div class="modos">
       <div class="modo modo-ia">
@@ -189,6 +194,7 @@ function telaLobby() {
       <button data-ir="historia" class="principal grande">▶ Ver os caminhos</button>
     </div>
     <details class="painel regras"><summary>Como se joga</summary>
+      <p><button data-tutorial>🎓 Jogar o tutorial (partida guiada)</button></p>
       <ul>
         <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
         <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
@@ -207,6 +213,7 @@ function telaLobby() {
     </details>
   </section>`;
   novidadesLobby();
+  tela.querySelectorAll('[data-tutorial]').forEach((b) => (b.onclick = () => comecarTutorial(b)));
   // Dificuldade: clicar só seleciona; o botão Jogar começa a partida.
   let nivel = localStorage.getItem('nivel_ia') || 'normal';
   const marcar = () => tela.querySelectorAll('[data-nivel]').forEach((b) => b.classList.toggle('ativo', b.dataset.nivel === nivel));
@@ -693,6 +700,7 @@ function mostrarPartida(p) {
   if (pi && pi.pendente) {
     atualizarPlacar(g);
     telaParImpar(p, g);
+    coachTutorial(p, g, 'parimpar');
     // contra o computador nada muda até você jogar; no online confere o rival
     return p.modo === 'ia' ? undefined : agendarBusca(1500);
   }
@@ -718,6 +726,7 @@ function mostrarPartida(p) {
     sp.revelando = true;
     sp.pendente = null;
     revelar(g, p);
+    coachTutorial(p, g, 'revelar');
     setTimeout(() => {
       sp.revelando = false;
       if (S.partida === sp) mostrarPartida(sp.pendente || p);
@@ -756,7 +765,9 @@ function mostrarPartida(p) {
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
     if (p.modo !== 'ia') agendarBusca(2000); // confere o tempo e desistências
+    coachTutorial(p, g, 'vez');
   } else {
+    coachTutorial(p, g, 'espera');
     $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
     agendarBusca(1000);
   }
@@ -1089,7 +1100,9 @@ function fimDePartida(p, g) {
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
     ${pr ? `<p>+${pr.moedas} moedas${pr.pontos ? ` · ${pr.pontos > 0 ? '+' : ''}${pr.pontos} pontos` : ''}</p>` : ''}
     ${pr && pr.destaque ? `<p class="dq-bonus">⭐ +${pr.destaque}% pelo anime da semana no deck</p>` : ''}
-    ${historiaFim(p, g, pr)}`;
+    ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}`;
+  coachTutorial(p, g, 'fim');
+  if (p.tutorial) S.tutorialFeito = S.tutorialFeito || g.fim.resultado === 'vitoria';
   $('#desistir').hidden = true;
   api('conta', 'eu', { _get: {} }).catch(() => {});
 }

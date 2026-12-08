@@ -123,6 +123,8 @@ $config = [
         ],
         'carta_max' => 'epica',
     ],
+    // Tutorial: partida guiada curta contra o computador, com cartas escolhidas para ensinar.
+    'tutorial' => ['rodadas' => 8, 'cartas' => 5, 'premio' => 200],
     // Anime da semana (troca toda segunda, horário de Brasília; o admin pode trocar na Loja).
     'destaque' => [
         'chance_pacotes' => 20,   // % de cada carta dos pacotes normais virar uma do anime (mesma raridade)
