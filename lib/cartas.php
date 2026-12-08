@@ -43,7 +43,7 @@ function regras_dados(): array
             'efeitos' => array_column($j['efeitos'] ?? [], null, 'id'),
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
             // Estrelas e energia vêm do config.php.
-            'bonus_estrela' => (int)(config('bonus_estrela') ?? 2),
+            'bonus_estrela' => (int)(config('bonus_estrela') ?? 1),
             'energia_cada' => (int)(config('energia_cada') ?? 1),
             'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
         ];
