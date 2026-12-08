@@ -311,3 +311,33 @@ CREATE TABLE IF NOT EXISTS destaques (
   anime VARCHAR(100) NOT NULL,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Perfil: números acumulados, uso de cada carta e conquistas resgatadas
+CREATE TABLE IF NOT EXISTS perfil_stats (
+  usuario_id INT PRIMARY KEY,
+  partidas INT NOT NULL DEFAULT 0,
+  golpes INT NOT NULL DEFAULT 0,
+  rodadas INT NOT NULL DEFAULT 0,
+  sequencia INT NOT NULL DEFAULT 0,
+  melhor_sequencia INT NOT NULL DEFAULT 0,
+  max_pontos INT NOT NULL DEFAULT 0,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS perfil_cartas (
+  usuario_id INT NOT NULL,
+  carta_id VARCHAR(40) NOT NULL,
+  partidas INT NOT NULL DEFAULT 0,
+  rodadas INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (usuario_id, carta_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS conquistas (
+  usuario_id INT NOT NULL,
+  conquista VARCHAR(30) NOT NULL,
+  nivel TINYINT NOT NULL,
+  resgatada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, conquista, nivel),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

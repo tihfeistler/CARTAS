@@ -54,6 +54,7 @@ async function novidadesLobby() {
   if (j.destaque) partes.push(destaqueHTML(j.destaque));
   j.eventos.forEach((e) => partes.push(`<div class="nov evento"><b>🎉 ${esc(e.nome)}</b> ${e.tipo === 'moedas' ? `+${e.valor}% de moedas nas partidas` : `${e.valor}% de desconto nos pacotes`}
     <small>até ${dataBR(e.fim)}</small>${e.descricao ? `<br><span>${esc(e.descricao)}</span>` : ''}</div>`));
+  if (j.conquistas_prontas) partes.push(`<div class="nov missao"><b>🏅 ${j.conquistas_prontas} prêmio(s) de conquista para resgatar!</b> <button data-ir="perfil">Ver conquistas</button></div>`);
   if (j.missoes_prontas) partes.push(`<div class="nov missao"><b>🎯 ${j.missoes_prontas} missão(ões) completa(s)!</b> <button data-ir="missoes">Resgatar prêmio</button></div>`);
   caixa.innerHTML = partes.join('');
   if (j.presentes.length) {

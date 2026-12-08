@@ -9,6 +9,7 @@ require_once __DIR__ . '/extras.php';
 require_once __DIR__ . '/visual.php';
 require_once __DIR__ . '/historia.php';
 require_once __DIR__ . '/destaque.php';
+require_once __DIR__ . '/perfil.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -76,6 +77,7 @@ function partida_estado_inicial(string $modo, array $deck1, array $deck2, ?int $
             $e['estrelas'][$l] = $n > 1 ? array_fill_keys($deck, $n) : [];
         }
     }
+    $e['decks'] = ['1' => array_values($deck1), '2' => array_values($deck2)]; // para o perfil (cartas mais usadas)
     $e['lance_em'] = time();
     $e['faltas'] = ['1' => 0, '2' => 0];
     // Par ou ímpar decide quem começa: ninguém joga (vez 0) até os dois escolherem.
@@ -282,6 +284,7 @@ function partida_premiar(array &$p): void
         }
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
+        pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
         $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []);
     }
     if ($p['j2'] !== null) {

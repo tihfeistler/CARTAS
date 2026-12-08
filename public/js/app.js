@@ -119,7 +119,7 @@ function rotear() {
   window.scrollTo(0, 0);
   document.body.classList.toggle('em-partida', rota === 'partida');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -159,7 +159,7 @@ function telaLobby() {
       <div><h2>Olá, ${esc(u.nome)}!</h2><p>Escolha um modo e bora jogar.</p></div>
       <div class="lobby-stats">
         <span><b>${u.vitorias}</b>vitórias</span><span><b>${u.derrotas}</b>derrotas</span><span><b>${u.empates}</b>empates</span>
-        <span><b>${u.pontos}</b>pontos</span><button data-ir="deck">🃏 Meu deck</button>
+        <span><b>${u.pontos}</b>pontos</span><button data-ir="perfil">👤 Perfil</button><button data-ir="deck">🃏 Meu deck</button>
       </div>
     </div>
     <div id="novidades"></div>
@@ -588,7 +588,7 @@ async function telaRanking() {
     </div>
     <div class="painel"><h3>Ranking da temporada</h3>
       ${j.ranking.length ? `<table class="ranking"><tr><th>#</th><th>Jogador</th><th>Divisão</th><th>Pontos</th><th>V</th><th>D</th></tr>
-      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td>${esc(r.nome)}</td><td>${divs[r.divisao].icone} ${esc(divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
+      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}">${esc(r.nome)}</a></td><td>${divs[r.divisao].icone} ${esc(divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
       </table>` : '<p class="sub">Ninguém jogou Online nesta temporada ainda. Seja o primeiro!</p>'}
     </div>
     ${j.historico.length ? `<div class="painel"><h3>Suas temporadas</h3><table class="ranking"><tr><th>Temporada</th><th>Divisão</th><th>Pontos</th><th>Posição</th></tr>

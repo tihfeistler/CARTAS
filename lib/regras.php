@@ -275,6 +275,8 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     if ($venc !== 0) {
         $v = (string)$venc;
         $e['stats'][$v]['rodadas'] = ($e['stats'][$v]['rodadas'] ?? 0) + 1;
+        $cv = $venc === 1 ? $id1 : $id2; // carta que venceu a rodada (para o perfil: "carta que mais vence")
+        $e['stats'][$v]['cartas'][$cv] = ($e['stats'][$v]['cartas'][$cv] ?? 0) + 1;
         foreach (['sinergia'] as $k) {
             if (isset($r['extras'][$v][$k])) {
                 $e['stats'][$v][$k] = ($e['stats'][$v][$k] ?? 0) + 1;

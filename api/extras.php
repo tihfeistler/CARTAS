@@ -4,6 +4,7 @@ require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
 require __DIR__ . '/../lib/destaque.php';
+require __DIR__ . '/../lib/perfil.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
@@ -11,7 +12,7 @@ api(function (string $acao, array $in, string $metodo) {
         case 'novidades': // para o início: eventos, presentes não vistos e missões prontas para resgatar
             $pronta = fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada'];
             $prontas = count(array_filter(missoes_do_jogador($uid), $pronta)) + count(array_filter(diarias_do_jogador($uid), $pronta));
-            return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas, 'destaque' => dq_atual()];
+            return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas, 'destaque' => dq_atual(), 'conquistas_prontas' => pf_prontas($uid)];
 
         case 'presentes_vistos':
             db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);

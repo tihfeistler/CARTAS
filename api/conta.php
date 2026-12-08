@@ -71,6 +71,28 @@ api(function (string $acao, array $in, string $metodo) {
             escolher_capita($uid, (string)($in['id'] ?? ''));
             return ['colecao' => colecao($uid)];
 
+        case 'perfil': // o meu, ou de outro jogador pelo nome (público: sem histórico)
+            $eu = usuario_id();
+            $nome = trim((string)($_GET['nome'] ?? ''));
+            if ($nome === '' || $nome === usuario($eu)['nome']) {
+                return ['perfil' => pf_perfil($eu, true)];
+            }
+            $st = db()->prepare('SELECT id FROM usuarios WHERE nome = ?');
+            $st->execute([$nome]);
+            $id = $st->fetchColumn();
+            if (!$id) {
+                falhar('Jogador não encontrado.');
+            }
+            return ['perfil' => pf_perfil((int)$id, false)];
+
+        case 'resgatar_conquista':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $uid = usuario_id();
+            $m = pf_resgatar($uid, (string)($in['id'] ?? ''));
+            return ['moedas' => $m, 'usuario' => usuario($uid), 'perfil' => pf_perfil($uid, true)];
+
         case 'ranking':
             usuario_id();
             require_once __DIR__ . '/../lib/ranqueado.php';
