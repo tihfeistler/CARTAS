@@ -89,6 +89,8 @@ def golpe(txt, forca, versao=False):
     if versao:  # forma mais forte nunca tem golpe mais fraco que o padrão da força dela
         valor = max(valor, padrao)
     custo = int(extra[1]) if len(extra) > 1 else max(1, min(5, round(valor / 12)))
+    # golpes regulados (07/12): 60% do valor escrito na fonte, de 10% a 40% (custo de energia continua o mesmo)
+    valor = max(10, min(40, 5 * round(valor * 0.6 / 5)))
     return {'nome': nome, 'efeito': 'bonus', 'valor': valor, 'custo': custo}
 
 

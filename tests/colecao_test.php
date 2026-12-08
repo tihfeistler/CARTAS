@@ -88,13 +88,25 @@ foreach (array_slice($mesmo, 0, 3) as $id) {
     dar_carta($uid, $id);
 }
 $novo = array_merge([$alvo], array_slice($mesmo, 0, 3));
-foreach ($deck as $id) {
-    if (count($novo) < 12 && !in_array($id, $novo, true) && $cat[$id]['titulo'] !== $anime) {
+// Completa com as cartas mais baratas da coleção (o deck tem limite de pontos por raridade).
+$custos = config('deck_custo');
+$resto = array_values(array_filter(array_keys($col), fn($id) => isset($cat[$id]) && !in_array($id, $novo, true) && $cat[$id]['titulo'] !== $anime && !$cat[$id]['mestra']));
+usort($resto, fn($a, $b) => $custos[$cat[$a]['raridade']] <=> $custos[$cat[$b]['raridade']]);
+foreach ($resto as $id) {
+    if (count($novo) < 12) {
         $novo[] = $id;
     }
 }
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
-ok($r['ok'], 'salva deck com 4 cartas de ' . $anime);
+ok($r['ok'], 'salva deck com 4 cartas de ' . $anime . ' (' . deck_pontos($novo) . ' pontos) ' . ($r['erro'] ?? ''));
+// Limite de pontos: um deck só de cartas caras é recusado.
+$caras = array_slice(array_values(array_filter(array_keys($cat), fn($id) => $cat[$id]['raridade'] === 'epica' && !$cat[$id]['mestra'])), 0, 12);
+foreach ($caras as $id) {
+    dar_carta($uid, $id);
+}
+$r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $caras]);
+ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'pontos'), 'deck com 12 épicas (' . deck_pontos($caras) . ' pontos) passa do limite: ' . ($r['erro'] ?? ''));
+$r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'normal']);
 $p = $r['partida'];
 $g = $p['jogo'];
@@ -102,7 +114,7 @@ ok(!isset($g['arena']) && !empty($g['visual']['arena']['nome']), 'arena é só v
 ok(in_array($g['visual']['arena']['id'], ['budokai', 'konoha', 'shibuya'], true), 'na "Aleatória" só aparecem arenas que o jogador tem');
 ok($g['visual']['verso_meu']['id'] === 'kame' && $g['visual']['verso_dele']['id'] === 'ia', 'versos: kame (meu) e do computador');
 ok(!empty($g['carta']['visual']['sexto']), '6º atributo com nome do anime na carta: ' . ($g['carta']['visual']['sexto'] ?? '?'));
-ok(($g['sinergia'][$anime] ?? 0) === 9, "sinergia de $anime com 4 cartas: +9%");
+ok(($g['sinergia'][$anime] ?? 0) === 3, "sinergia de $anime com 4 cartas: +3%");
 $est = json_decode((string)db()->query('SELECT estado FROM partidas WHERE id = ' . (int)$p['id'])->fetchColumn(), true);
 ok(($est['estrelas']['1'][$alvo] ?? 0) === 3, 'a carta fundida entra na partida com 2★ (nível 3)');
 $viuEnergia = false;

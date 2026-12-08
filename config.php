@@ -11,6 +11,11 @@ $config = [
     'cartas_iniciais' => 15,        // cartas comuns/incomuns ganhas no cadastro
     'tamanho_deck' => 12,
     'max_mestras_deck' => 1,
+    // Pontos do deck: cada carta custa pela raridade; o deck inteiro não pode passar do limite.
+    'deck_pontos_max' => 50,
+    'deck_custo' => ['comum' => 1, 'incomum' => 2, 'rara' => 3, 'epica' => 5, 'lendaria' => 8, 'mitica' => 12, 'divina' => 15],
+    'deck_max_divinas' => 1,
+    'golpe_max' => 40,  // teto do bônus % de um golpe (golpes acima disso são cortados)
     'max_rodadas' => 30,           // depois disso vence quem tiver mais cartas
     // Energia: +1 a cada N rodadas para os dois; quem perde X rodadas seguidas ganha +1 extra a cada derrota seguida
     // a partir da X-ésima (2ª, 3ª, 4ª...). Vencer uma rodada zera a sequência. Empate não muda a sequência.
@@ -54,7 +59,7 @@ $config = [
         ['id' => 'esferas', 'anime' => 'Dragon Ball', 'nome' => 'Esferas do Dragão', 'icone' => '🐉', 'preco' => 500],
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
-    'sinergia' => [2 => 3, 3 => 6, 4 => 9, 5 => 12],   // quantidade no deck => bônus (5 ou mais = 12%)
+    'sinergia' => [3 => 2, 4 => 3, 5 => 4],   // cartas do mesmo anime no deck => bônus % (5 ou mais = 4%)
     // ----- Fusão (estrelas): 3 cartas iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
     // No banco o nível vai de 1 (carta normal, sem estrela) a 6 (5★). Cópias totais: 1★ = 3, 2★ = 9, 3★ = 27, 4★ = 81, 5★ = 243.
     'bonus_estrela' => 1,  // % em todos os atributos por estrela (5★ = +5%)

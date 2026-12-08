@@ -26,7 +26,7 @@ function regras_hab_carta(?array $h, array $d = []): ?array
         return null;
     }
     $h['custo'] = (int)($h['custo'] ?? 1);
-    $h['valor'] = (int)($h['valor'] ?? 0);
+    $h['valor'] = min((int)($h['valor'] ?? 0), (int)($d['golpe_max'] ?? 40));
     $h['quando'] = $d['efeitos'][$h['efeito']]['quando'] ?? (in_array($h['efeito'], EFEITOS_ANTES, true) ? 'antes' : 'jogada');
     $h['descricao'] = match ($h['efeito']) {
         'bonus' => "+{$h['valor']}% no atributo escolhido.",

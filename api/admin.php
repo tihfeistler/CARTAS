@@ -67,7 +67,7 @@ function admin_carta(array $in): array
     }
     $hab = ['nome' => admin_texto($h['nome'] ?? '', 40, 'nome do golpe'), 'efeito' => $ef, 'custo' => max(1, min(5, (int)($h['custo'] ?? 1)))];
     if ($ef === 'bonus') {
-        $hab['valor'] = max(1, min(200, (int)($h['valor'] ?? 10)));
+        $hab['valor'] = max(1, min((int)(config('golpe_max') ?? 40), (int)($h['valor'] ?? 10)));
     }
     $titulo = admin_texto($in['titulo'] ?? '', 80, 'anime');
     $vis = ['cor1' => '#7c3aed', 'cor2' => '#f59e0b', 'emblema' => '⭐'];

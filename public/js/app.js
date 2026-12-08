@@ -93,6 +93,7 @@ async function entrar() {
     DADOS.bonus = c.bonus_elemento;
     DADOS.bonus_estrela = c.bonus_estrela;
     DADOS.lista_elementos = c.elementos;
+    DADOS.golpe_max = c.golpe_max || 40;
     c.cartas.forEach((k) => (S.cartas[k.id] = k));
   }
   $('#topo').hidden = false;
@@ -407,22 +408,30 @@ async function telaDeck() {
   let deck = j.deck.filter((id) => col[id]);
   const tam = S.catalogo.tamanho_deck;
   const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
+  const custo = (id) => (S.catalogo.deck_custo || {})[S.cartas[id].raridade] || 1;
+  const maxPts = S.catalogo.deck_pontos_max || 0;
+  const pontos = () => deck.reduce((t, id) => t + custo(id), 0);
+  const comPreco = (c, html) => html.replace('<div class="carta', `<div data-pts="${custo(c.id)} pts" class="com-pts carta`);
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
-    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    const pts = pontos();
+    $('#deck-pts').innerHTML = maxPts ? `<b class="${pts > maxPts ? 'ruim' : ''}">${pts}/${maxPts} pontos</b>` : '';
+    $('#no-deck').innerHTML = deck.map((id) => comPreco(S.cartas[id], cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] }))).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
     const sin = sinergiaDeck(deck);
     $('#sinergia').innerHTML = sin.length
       ? sin.map((x) => `<span class="chip">${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
-      : '<span class="sub">Sem sinergia: coloque 2 ou mais cartas do mesmo anime para ganhar bônus.</span>';
+      : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime para ganhar bônus.</span>`;
     const busca = buscaCartas();
-    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
-    $('#salvar-deck').disabled = deck.length !== tam;
+    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => comPreco(c, cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] }))).join('');
+    $('#salvar-deck').disabled = deck.length !== tam || (maxPts && pts > maxPts);
   };
   tela.innerHTML = `
   <section>
     <div class="cabecalho">
       <h2>Meu deck <small id="deck-cont"></small></h2>
-      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Mestra). Clique numa carta para tirar ou pôr.</p>
+      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Mestra e 1 Divina). Cada carta custa pontos pela raridade
+        (${Object.entries(S.catalogo.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')}) e o deck pode ter até ${S.catalogo.deck_pontos_max} pontos. Clique numa carta para tirar ou pôr.</p>
+      <div id="deck-pts" class="deck-pts"></div>
       <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
     </div>
     <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade"></div>
@@ -435,6 +444,8 @@ async function telaDeck() {
     if (deck.includes(id)) deck = deck.filter((x) => x !== id);
     else if (deck.length >= tam) return aviso(`O deck já tem ${tam} cartas.`);
     else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Mestra no deck.');
+    else if (S.cartas[id].raridade === 'divina' && deck.some((x) => S.cartas[x].raridade === 'divina')) return aviso('Só cabe 1 carta Divina no deck.');
+    else if (maxPts && pontos() + custo(id) > maxPts) return aviso(`Passa do limite de ${maxPts} pontos. Tire alguma carta forte antes.`);
     else deck.push(id);
     desenhar();
   };
@@ -632,7 +643,11 @@ function mostrarPartida(p) {
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
   $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
+  const sp0 = S.partida || {};
+  const ganhouEnergia = sp0.energiaAnt != null && g.energia > sp0.energiaAnt;
+  sp0.energiaAnt = g.energia;
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
+  if (ganhouEnergia && !semAnimacao()) { const e = $('#e-minha'); e.classList.remove('ganhou'); void e.offsetWidth; e.classList.add('ganhou'); }
   $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
   $('#et-minha').textContent = `${g.energia}/${g.energia_max}`;
   $('#prox-energia').textContent = g.energia >= g.energia_max ? '(cheia)'
@@ -821,6 +836,55 @@ function revelar(g, p) {
   $('#msg').innerHTML = `${quem} <b>${nomeEsc}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);
+  animarRodada(u);
+}
+
+// ---------- Animações da rodada ----------
+const semAnimacao = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function efeitoGolpe(alvo, nome, lado) {
+  if (!alvo) return;
+  const fx = document.createElement('div');
+  fx.className = `golpe-fx ${lado}`;
+  fx.innerHTML = `<span>⚡ ${esc(nome)}!</span>`;
+  alvo.appendChild(fx);
+  alvo.classList.add('golpe-ativo');
+  setTimeout(() => { fx.remove(); alvo.classList.remove('golpe-ativo'); }, 1500);
+}
+function voarPara(carta, destino, atraso) {
+  if (!carta || !destino || !carta.animate) return;
+  const a = carta.getBoundingClientRect();
+  const b = destino.getBoundingClientRect();
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  carta.animate([
+    { transform: 'none', opacity: 1 },
+    { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) rotate(${dx > 0 ? 12 : -12}deg) scale(.7)`, opacity: 1, offset: 0.55 },
+    { transform: `translate(${dx}px, ${dy}px) rotate(${dx > 0 ? 20 : -20}deg) scale(.32)`, opacity: 0 },
+  ], { duration: 650, delay: atraso, easing: 'ease-in', fill: 'forwards' });
+}
+function animarRodada(u) {
+  if (semAnimacao()) return;
+  const minha = $('#minha-carta .carta');
+  const dele = $('#carta-dele .carta');
+  // golpes usados na rodada
+  setTimeout(() => {
+    u.hab_minhas.forEach((h) => efeitoGolpe(minha && minha.parentElement, h, 'eu'));
+    u.hab_dele.forEach((h) => efeitoGolpe(dele && dele.parentElement, h, 'ele'));
+  }, 450);
+  // vencedor brilha, perdedor treme
+  setTimeout(() => {
+    if (u.resultado === 'vitoria') { minha && minha.classList.add('venceu-fx'); dele && dele.classList.add('perdeu-fx'); }
+    else if (u.resultado === 'derrota') { dele && dele.classList.add('venceu-fx'); minha && minha.classList.add('perdeu-fx'); }
+    else { minha && minha.classList.add('empate-fx'); dele && dele.classList.add('empate-fx'); }
+  }, 750);
+  // as duas cartas voam para o monte de quem ganhou (ou para a mesa no empate)
+  const destino = u.resultado === 'vitoria' ? $('.monte.meu .pilha') : u.resultado === 'derrota' ? $('.monte.dele .pilha') : $('#centro');
+  const salva = u.escudo ? (u.resultado === 'derrota' ? minha : dele) : null; // escudo: a carta volta para o dono
+  [minha, dele].forEach((c, i) => {
+    const alvo = c === salva ? (c === minha ? $('.monte.meu .pilha') : $('.monte.dele .pilha')) : destino;
+    voarPara(c, alvo, 1850 + i * 90);
+  });
+  if (destino && u.resultado !== 'empate') setTimeout(() => { destino.classList.add('recebeu'); setTimeout(() => destino.classList.remove('recebeu'), 500); }, 2450);
 }
 
 function fimDePartida(p, g) {

@@ -47,7 +47,7 @@ ok($r['ok'] && str_ends_with($r['codigo'], 'A'), 'cria carta nova no grupo A');
 $id = $r['id'] ?? '';
 $cat = chamar($jog, 'colecao', 'catalogo');
 $c = array_column($cat['cartas'], null, 'id')[$id] ?? null;
-ok($c && $c['habilidade']['valor'] === 60 && $c['personagem'] === 'goku', 'carta criada aparece no catálogo com golpe e personagem');
+ok($c && $c['habilidade']['valor'] === 40 && $c['personagem'] === 'goku', 'carta criada aparece no catálogo com golpe (60% vira o teto de 40%) e personagem');
 ok(!chamar($jog, 'admin', 'criar_carta', $nova)['ok'], 'jogador comum não cria carta');
 ok(!chamar($adm, 'admin', 'criar_carta', ['valores' => ['forca' => 500]] + $nova)['ok'], 'atributo fora de 1-100 é recusado');
 $r = chamar($adm, 'admin', 'editar_carta', ['id' => $id, 'valores' => ['forca' => 50] + $nova['valores']] + $nova);

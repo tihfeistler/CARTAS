@@ -494,3 +494,34 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .form-visual.form-larga .fv-previa.verso .carta.verso { width: 230px; height: 322px; }
 @media (max-width: 1100px) { .form-larga .campos.c6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .form-larga .campos.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .form-larga .fv-nota { margin: 0 0 6px; font-size: 12px; }
+/* Pontos do deck */
+.deck-pts { margin: 6px 0; font-size: 18px; }
+.deck-pts .ruim { color: #f87171; }
+.com-pts { position: relative; }
+.com-pts::after { content: attr(data-pts); position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); background: #1d0c33; border: 1px solid var(--borda);
+  border-radius: 10px; padding: 1px 8px; font-size: 11px; font-weight: 700; color: #fde68a; z-index: 2; white-space: nowrap; }
+/* ---------- Animações da partida ---------- */
+.col-eu, #carta-dele { position: relative; }
+.golpe-fx { position: absolute; left: 50%; top: 38%; z-index: 20; pointer-events: none; transform: translate(-50%, -50%); white-space: nowrap; }
+.golpe-fx span { display: inline-block; font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #fff7d6;
+  text-shadow: 0 0 10px #f59e0b, 0 0 24px #f97316, 0 3px 0 #7c2d12; animation: golpe-txt 1.4s ease-out forwards; }
+.golpe-fx::before { content: ""; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, #fde047 30%, #f9731688 55%, transparent 70%); animation: golpe-onda 0.9s ease-out forwards; }
+.golpe-fx.ele span { text-shadow: 0 0 10px #ef4444, 0 0 24px #b91c1c, 0 3px 0 #450a0a; }
+@keyframes golpe-txt { 0% { transform: scale(.2) rotate(-8deg); opacity: 0; } 20% { transform: scale(1.25) rotate(2deg); opacity: 1; }
+  35% { transform: scale(1); } 80% { opacity: 1; } 100% { transform: scale(1.1) translateY(-30px); opacity: 0; } }
+@keyframes golpe-onda { from { transform: scale(.3); opacity: 1; } to { transform: scale(9); opacity: 0; } }
+.golpe-ativo > .carta, .golpe-ativo > .virar > .carta { animation: golpe-carta .5s ease-out 2; }
+@keyframes golpe-carta { 0%, 100% { filter: none; } 50% { filter: brightness(1.6) drop-shadow(0 0 18px #fde047); } }
+.carta.venceu-fx { animation: venceu .6s ease-out forwards; }
+@keyframes venceu { 0% { transform: scale(1); } 50% { transform: scale(1.07); box-shadow: 0 0 40px #34d399, 0 0 80px #34d39966; } 100% { transform: scale(1.03); box-shadow: 0 0 28px #34d399aa; } }
+.carta.perdeu-fx { animation: perdeu .55s ease-in-out forwards; }
+@keyframes perdeu { 0%, 100% { transform: translateX(0); } 15%, 55% { transform: translateX(-10px) rotate(-2deg); } 35%, 75% { transform: translateX(10px) rotate(2deg); }
+  100% { filter: grayscale(.6) brightness(.75); } }
+.carta.empate-fx { animation: empate .7s ease-in-out; }
+@keyframes empate { 50% { transform: scale(.95); filter: brightness(.8); } }
+.pilha.recebeu { animation: recebeu .45s ease-out; }
+@keyframes recebeu { 50% { transform: scale(1.12); filter: brightness(1.4); } }
+.energia.ganhou { animation: energia-pop .7s ease-out; }
+@keyframes energia-pop { 0% { transform: scale(1); filter: none; } 40% { transform: scale(1.35); filter: drop-shadow(0 0 10px #fde047) brightness(1.4); } 100% { transform: scale(1); filter: none; } }
+@media (prefers-reduced-motion: reduce) { .golpe-fx, .carta.venceu-fx, .carta.perdeu-fx, .energia.ganhou { animation: none !important; } }

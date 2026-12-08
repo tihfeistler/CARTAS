@@ -70,7 +70,10 @@ $d = [
     'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], 'trocar' => ['quando' => 'antes'],
         'foco' => ['quando' => 'jogada'], 'escudo' => ['quando' => 'jogada']],
     'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
+    'golpe_max' => 100, // os testes abaixo usam um golpe de +100%; o jogo usa o teto do config (40)
 ];
+ok(regras_hab_carta(['efeito' => 'bonus', 'valor' => 90, 'custo' => 3])['valor'] === 40, 'golpe tem teto de +40% por padrão');
+ok(regras_hab_carta(['efeito' => 'bonus', 'valor' => 25, 'custo' => 3])['valor'] === 25, 'golpe abaixo do teto fica igual');
 $golpes = [
     'furia' => ['nome' => 'Fúria', 'efeito' => 'bonus', 'valor' => 30, 'custo' => 2],
     'dobro' => ['nome' => 'Poder máximo', 'efeito' => 'bonus', 'valor' => 100, 'custo' => 4],

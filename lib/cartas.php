@@ -44,6 +44,7 @@ function regras_dados(): array
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
             // Estrelas e energia vêm do config.php.
             'bonus_estrela' => (int)(config('bonus_estrela') ?? 1),
+            'golpe_max' => (int)(config('golpe_max') ?? 40),
             'energia_cada' => (int)(config('energia_cada') ?? 1),
             'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
         ];
@@ -320,7 +321,28 @@ function validar_deck(array $ids, array $colecao): ?string
     if ($mestras > (int)config('max_mestras_deck')) {
         return 'Só cabe ' . config('max_mestras_deck') . ' carta Mestra por deck.';
     }
+    $divinas = count(array_filter(array_keys($usadas), fn($id) => $cat[$id]['raridade'] === 'divina'));
+    if ($divinas > (int)(config('deck_max_divinas') ?? 1)) {
+        return 'Só cabe ' . config('deck_max_divinas') . ' carta Divina por deck.';
+    }
+    $pontos = deck_pontos($ids);
+    $max = (int)config('deck_pontos_max');
+    if ($max > 0 && $pontos > $max) {
+        return "O deck tem $pontos pontos e o limite é $max. Troque alguma carta forte por uma mais fraca.";
+    }
     return null;
+}
+
+/** Pontos de um deck (soma do custo de cada carta pela raridade). */
+function deck_pontos(array $ids): int
+{
+    $cat = catalogo();
+    $custo = config('deck_custo') ?? [];
+    $t = 0;
+    foreach ($ids as $id) {
+        $t += (int)($custo[$cat[$id]['raridade'] ?? 'comum'] ?? 1);
+    }
+    return $t;
 }
 
 // Monta automaticamente o melhor deck possível com a coleção (soma dos atributos normalizados).
@@ -334,17 +356,34 @@ function deck_automatico(array $colecao): array
         }
     }
     arsort($forca);
+    $custo = config('deck_custo') ?? [];
+    $preco = fn($id) => (int)($custo[$cat[$id]['raridade']] ?? 1);
+    $tam = (int)config('tamanho_deck');
+    $max = (int)config('deck_pontos_max') ?: PHP_INT_MAX;
+    $baratos = array_map($preco, array_keys($forca));
+    sort($baratos);
     $deck = [];
     $mestras = 0;
+    $divinas = 0;
+    $pontos = 0;
     foreach (array_keys($forca) as $id) {
-        if ($cat[$id]['mestra']) {
-            if ($mestras >= (int)config('max_mestras_deck')) {
-                continue;
-            }
-            $mestras++;
+        $p = $preco($id);
+        // guarda pontos para completar o deck com as cartas mais baratas
+        $reserva = array_sum(array_slice($baratos, 0, max(0, $tam - count($deck) - 1)));
+        if ($pontos + $p + $reserva > $max) {
+            continue;
         }
+        if ($cat[$id]['mestra'] && $mestras >= (int)config('max_mestras_deck')) {
+            continue;
+        }
+        if ($cat[$id]['raridade'] === 'divina' && $divinas >= (int)(config('deck_max_divinas') ?? 1)) {
+            continue;
+        }
+        $mestras += $cat[$id]['mestra'] ? 1 : 0;
+        $divinas += $cat[$id]['raridade'] === 'divina' ? 1 : 0;
+        $pontos += $p;
         $deck[] = $id;
-        if (count($deck) === (int)config('tamanho_deck')) {
+        if (count($deck) === $tam) {
             break;
         }
     }
