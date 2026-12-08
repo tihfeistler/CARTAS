@@ -176,7 +176,7 @@ function acaoLobby(modo) {
   } else if (modo === 'tutorial') {
     corpo = `<p class="lb-txt">Uma partida curta com o treinador: atributos, golpes, a Capitã e o par ou ímpar.${S.tutorialFeito ? '' : ' Na primeira vitória, <b>🪙 200 moedas</b>.'}</p>`;
   }
-  const rotulo = { online: '⚔ JOGAR', ia: '▶ JOGAR', treino: '▶ TREINAR', sala: '＋ CRIAR SALA', historia: '▶ VER CAMINHOS', tutorial: '▶ COMEÇAR' }[modo];
+  const rotulo = { online: '⚔ JOGAR', ia: '▶ JOGAR', treino: '▶ TREINAR', sala: '＋ CRIAR SALA', historia: '▶ VER', tutorial: '▶ COMEÇAR' }[modo];
   caixa.innerHTML = `<div class="lb-modo-tit"><span>${m.icone}</span><div><small>Modo</small><h3>${m.nome}</h3></div></div>
     ${corpo}
     <button id="jogar" class="lb-jogar c-${m.cor}">${S.naFila ? '✖ CANCELAR' : rotulo}</button>
@@ -252,4 +252,81 @@ function acompanharFila(j) {
   S.timer = setTimeout(async () => {
     try { acompanharFila(await api('online', 'status_fila', { _get: {} })); } catch (e) { S.timer = setTimeout(() => acompanharFila(j), 2000); }
   }, 1500);
+}
+
+// ---------- Faixa "Hoje": ir para a tela, resgatar aqui mesmo, ver evento ----------
+function irPara(alvo) {
+  if (alvo !== 'conquistas') { location.hash = '#' + alvo; return; }
+  location.hash = '#perfil';
+  let n = 0;
+  const rolar = () => { const el = document.querySelector('.pf-conq'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (n++ < 30) setTimeout(rolar, 100); };
+  setTimeout(rolar, 100);
+}
+
+function janelaLobby(html, cls = '') {
+  document.querySelectorAll('#ampliada').forEach((x) => x.remove());
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa lb-janela ${cls}"><button class="lb-fechar" title="Fechar">✕</button><div class="lb-janela-corpo">${html}</div></div>`;
+  document.body.appendChild(div);
+  const fechar = () => { div.remove(); novidadesLobby(); };
+  div.onclick = (e) => { if (e.target === div || e.target.closest('.lb-fechar') || e.target.closest('[data-fechar]')) fechar(); };
+  return div;
+}
+
+function verEvento(e) {
+  if (!e) return;
+  janelaLobby(`<h2>🎉 ${esc(e.nome)}</h2>
+    <p class="lb-ev-valor">${e.tipo === 'moedas' ? `+${e.valor}% de moedas em todas as partidas que dão prêmio` : `${e.valor}% de desconto nos pacotes da Loja`}</p>
+    ${e.descricao ? `<p>${esc(e.descricao)}</p>` : ''}<p class="sub">Vale até ${dataBR(e.fim)}.</p>
+    <div class="lb-janela-bts">${e.tipo === 'moedas' ? '<button class="principal" data-fechar>Bora jogar!</button>' : '<button class="principal" data-ir="loja" data-fechar>Ir para a Loja</button>'}</div>`);
+}
+
+// Lista do que dá para coletar (missões do dia, especiais ou conquistas), cada um com o seu botão.
+async function abrirResgate(tipo) {
+  const div = janelaLobby('<p class="sub">Carregando…</p>', 'lb-resgate');
+  const corpo = div.querySelector('.lb-janela-corpo');
+  const desenhar = async () => {
+    let itens = [];
+    if (tipo === 'missoes') {
+      const j = await api('extras', 'missoes', { _get: {} });
+      itens = (j.diarias || []).filter((d) => d.progresso >= d.meta && !d.resgatada)
+        .map((d) => ({ ico: d.bau ? '🎁' : '📅', nome: d.texto, sub: d.bau ? 'Baú das missões do dia' : 'Missão do dia', moedas: d.premio, acao: () => api('extras', 'resgatar_diaria', { idx: d.idx }) }))
+        .concat((j.missoes || []).filter((m) => m.progresso >= m.meta && !m.resgatada)
+          .map((m) => ({ ico: '⭐', nome: m.titulo, sub: m.premio_carta ? `+ ${nomeCarta(m.premio_carta)}` : 'Missão especial', moedas: m.premio_moedas, acao: () => api('extras', 'resgatar', { id: m.id }) })));
+    } else {
+      const p = (await api('conta', 'perfil', { _get: {} })).perfil;
+      itens = p.conquistas.filter((c) => c.para_resgatar).map((c) => {
+        const lv = c.niveis.filter((l) => l.alcancado && !l.resgatado);
+        return { ico: c.icone, nome: c.nome, sub: `${lv.length} nível(is): ${lv.map((l) => l.rotulo || l.meta.toLocaleString('pt-BR')).join(', ')}`,
+          moedas: lv.reduce((s, l) => s + l.moedas, 0), acao: () => api('conta', 'resgatar_conquista', { id: c.id }) };
+      });
+    }
+    const total = itens.reduce((s, i) => s + (i.moedas || 0), 0);
+    corpo.innerHTML = `<h2>${tipo === 'missoes' ? '🎯 Prêmios das missões' : '🏅 Prêmios das conquistas'}</h2>
+      ${itens.length ? `<div class="lb-premios">${itens.map((i, k) => `<div class="lb-premio"><span class="lb-premio-ico">${i.ico}</span>
+          <div><b>${esc(i.nome)}</b><small>${esc(i.sub)}</small></div><span class="lb-premio-moedas">🪙 ${i.moedas || 0}</span>
+          <button class="lb-bt-forte" data-coletar="${k}">Coletar</button></div>`).join('')}</div>
+        <div class="lb-janela-bts"><button class="principal" id="lb-coletar-tudo">Coletar tudo · 🪙 ${total}</button>
+          <button data-ir="${tipo === 'missoes' ? 'missoes' : 'perfil'}" data-fechar>Ir para ${tipo === 'missoes' ? 'Missões' : 'Conquistas'}</button></div>`
+      : `<p class="sub">Tudo coletado! ✅</p><div class="lb-janela-bts"><button class="principal" data-fechar>Fechar</button></div>`}`;
+    const coletar = async (lista, botao) => {
+      if (botao) botao.disabled = true;
+      let ganho = 0;
+      try {
+        for (const i of lista) {
+          const r = await i.acao();
+          ganho += r.moedas ?? r.premio?.moedas ?? i.moedas ?? 0;
+          if (r.usuario) atualizarPerfil(r.usuario);
+        }
+        aviso(`+${ganho} moedas!`, 'ok');
+      } catch (e) { aviso(e.message); }
+      api('conta', 'eu', { _get: {} }).then((r) => r.usuario && atualizarPerfil(r.usuario)).catch(() => {});
+      desenhar();
+    };
+    corpo.querySelectorAll('[data-coletar]').forEach((b) => (b.onclick = () => coletar([itens[+b.dataset.coletar]], b)));
+    const tudo = corpo.querySelector('#lb-coletar-tudo');
+    if (tudo) tudo.onclick = () => coletar(itens, tudo);
+  };
+  try { await desenhar(); } catch (e) { corpo.innerHTML = `<p>${esc(e.message)}</p>`; }
 }

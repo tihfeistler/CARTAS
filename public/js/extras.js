@@ -52,21 +52,33 @@ async function novidadesLobby() {
   try { j = await api('extras', 'novidades', { _get: {} }); } catch (e) { return; }
   const partes = [];
   // Faixa "Hoje" do início: linhas curtas, cada uma com um atalho.
-  const linha = (ico, tit, txt, ir, botao, cls = '') => `<div class="lb-nov ${cls}"><span class="lb-nov-ico">${ico}</span>
-    <div><b>${tit}</b>${txt ? `<small>${txt}</small>` : ''}</div>${ir ? `<button data-ir="${ir}">${botao}</button>` : ''}</div>`;
+  // botões: [rótulo, ação, principal?] — ação "ir:rota", "resgatar:missoes|conquistas" ou "evento:índice"
+  const linha = (ico, tit, txt, botoes, cls = '') => `<div class="lb-nov ${cls}"><span class="lb-nov-ico">${ico}</span>
+    <div>${tit}${txt ? `<small>${txt}</small>` : ''}</div>
+    <div class="lb-nov-bts">${botoes.map(([r, a, p]) => `<button class="${p ? 'lb-bt-forte' : ''}" data-nov="${a}">${r}</button>`).join('')}</div></div>`;
   if (j.destaque) {
     const d = j.destaque;
-    partes.push(`<div class="lb-nov lb-semana" data-ir="loja"><span class="lb-nov-ico">${esc(d.emblema)}</span>
-      <div><small>⭐ Anime da semana · ${tempoRestante(d.segundos_restantes)}</small><b>${esc(d.anime)}</b>
-      <small>Pacote temático na Loja · +${d.bonus_moedas}% moedas com ${d.cartas_bonus}+ cartas dele</small></div></div>`);
+    partes.push(linha(esc(d.emblema), `<small class="lb-semana-tag">⭐ Anime da semana · ${tempoRestante(d.segundos_restantes)}</small><b class="lb-semana-nome">${esc(d.anime)}</b>`,
+      `Pacote temático na Loja · +${d.bonus_moedas}% moedas com ${d.cartas_bonus}+ cartas dele`, [['Ver', 'ir:loja']], 'lb-semana'));
   }
-  j.eventos.forEach((e) => partes.push(linha('🎉', esc(e.nome), `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`, '', '', 'evento')));
+  j.eventos.forEach((e, i) => partes.push(linha('🎉', `<b>${esc(e.nome)}</b>`, `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`,
+    [['Ver', e.tipo === 'moedas' ? 'evento:' + i : 'ir:loja']], 'evento')));
   if (j.diarias) {
     const pr = j.missoes_prontas;
-    partes.push(linha('🎯', `Missões do dia ${j.diarias.feitas}/${j.diarias.total}`, pr ? `${pr} prêmio(s) para resgatar!` : 'Complete as 3 para abrir o baú', 'missoes', pr ? 'Resgatar' : 'Ver', pr ? 'pronta' : ''));
+    partes.push(linha('🎯', `<b>Missões do dia ${j.diarias.feitas}/${j.diarias.total}</b>`, pr ? `${pr} prêmio(s) para resgatar!` : 'Complete as 3 para abrir o baú',
+      [...(pr ? [['Resgatar', 'resgatar:missoes', true]] : []), ['Ir para', 'ir:missoes']], pr ? 'pronta' : ''));
   }
-  if (j.conquistas_prontas) partes.push(linha('🏅', 'Conquistas', `${j.conquistas_prontas} prêmio(s) para resgatar!`, 'perfil', 'Resgatar', 'pronta'));
+  const cq = j.conquistas_prontas;
+  partes.push(linha('🏅', '<b>Conquistas</b>', cq ? `${cq} prêmio(s) para resgatar!` : 'Nenhum prêmio pronto agora',
+    [...(cq ? [['Resgatar', 'resgatar:conquistas', true]] : []), ['Ir para', 'ir:conquistas']], cq ? 'pronta' : ''));
   caixa.innerHTML = partes.join('') || '<p class="sub">Nada de novo hoje.</p>';
+  caixa.querySelectorAll('[data-nov]').forEach((b) => (b.onclick = (ev) => {
+    ev.stopPropagation();
+    const [tipo, alvo] = b.dataset.nov.split(':');
+    if (tipo === 'ir') irPara(alvo);
+    else if (tipo === 'resgatar') abrirResgate(alvo);
+    else if (tipo === 'evento') verEvento(j.eventos[+alvo]);
+  }));
   if (j.presentes.length) {
     const div = document.createElement('div');
     div.id = 'ampliada';

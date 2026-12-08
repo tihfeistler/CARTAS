@@ -878,7 +878,7 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .lb-nov-ico { font-size: 26px; width: 40px; text-align: center; flex: none; }
 .lb-nov.pronta { border-color: #4ade80; background: #4ade8014; } .lb-nov.pronta button { border-color: #4ade80; color: #bbf7d0; }
 .lb-nov.evento { border-color: var(--destaque2); background: #ffb54714; }
-.lb-semana { cursor: pointer; background: linear-gradient(120deg, #f59e0b33, #ec489933); border-color: #fbbf2466; }
+.lb-semana { background: linear-gradient(120deg, #f59e0b33, #ec489933); border-color: #fbbf2466; }
 .lb-semana small:first-child { color: #fbbf24; font-weight: 700; } .lb-semana b { font-size: 18px; }
 .lb-atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
 .lb-atalhos button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 12px; font-size: 13px; }
@@ -921,3 +921,22 @@ body.em-partida #tela { max-width: none; padding: 0; }
 /* altura fixa do herói: a do modo mais alto (Treino), para não mudar de tamanho ao trocar de modo */
 .lb-hero { min-height: 530px; }
 @media (max-width: 1250px) { .lb-hero { min-height: 0; } }
+.lb-jogar { white-space: nowrap; }
+/* faixa "Hoje": botões em cada linha e janela de resgate */
+.lb-nov-bts { display: flex; gap: 4px; }
+.lb-nov-bts button { padding: 4px 10px; font-size: 12px; min-width: 64px; }
+.lb-bt-forte { background: linear-gradient(180deg, #4ade80, #16a34a); border-color: transparent !important; color: #052e16 !important; font-weight: 800; }
+.lb-semana-tag { color: #fbbf24 !important; font-weight: 700; } .lb-semana-nome { font-size: 17px !important; }
+.lb-janela { position: relative; flex-direction: column; align-items: stretch; width: min(560px, 94vw); background: linear-gradient(180deg, #2a1748, #170c2a);
+  border: 1px solid var(--borda); border-radius: 18px; padding: 22px; box-shadow: 0 30px 80px #000c; }
+.lb-janela h2 { margin: 0 0 12px; font-size: 22px; }
+.lb-fechar { position: absolute; top: 10px; right: 10px; padding: 2px 9px; background: transparent; }
+.lb-premios { display: flex; flex-direction: column; gap: 8px; max-height: 55vh; overflow: auto; }
+.lb-premio { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #ffffff0a; border: 1px solid #4ade8055; }
+.lb-premio > div { flex: 1; display: flex; flex-direction: column; } .lb-premio small { color: var(--apagado); font-size: 12px; }
+.lb-premio-ico { font-size: 28px; } .lb-premio-moedas { font-weight: 800; color: var(--destaque2); white-space: nowrap; }
+.lb-janela-bts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+.lb-ev-valor { font-size: 18px; font-weight: 700; color: var(--destaque2) !important; }
+.lb-nov { flex-wrap: wrap; }
+.lb-nov > .lb-nov-bts { flex: 0 0 100%; flex-direction: row; justify-content: flex-end; gap: 6px; padding-left: 50px; }
+.lb-nov-bts button { flex: 1; }
