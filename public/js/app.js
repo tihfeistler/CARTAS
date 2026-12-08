@@ -616,7 +616,8 @@ function mostrarPartida(p) {
   if (pi && pi.pendente) {
     atualizarPlacar(g);
     telaParImpar(p, g);
-    return agendarBusca(1000);
+    // contra o computador nada muda até você jogar; no online confere o rival
+    return p.modo === 'ia' ? undefined : agendarBusca(1500);
   }
   if (pi && !pi.pendente && !sp.piVisto) {
     sp.piVisto = true;
@@ -702,6 +703,10 @@ function telaParImpar(p, g) {
   const pi = g.parimpar;
   const sp = S.partida;
   const d = caixaParImpar();
+  // só redesenha quando algo muda (senão a janela pisca a cada consulta ao servidor)
+  const chave = JSON.stringify([pi.minha, pi.dele, pi.meu_num, sp.piEscolha || null, g.prazo]);
+  if (d.dataset.chave === chave) return;
+  d.dataset.chave = chave;
   const rival = esc(p.oponente ? p.oponente.nome : 'Rival');
   if (pi.meu_num !== null) {
     d.innerHTML = `<div class="pi-caixa"><h2>Par ou ímpar</h2>

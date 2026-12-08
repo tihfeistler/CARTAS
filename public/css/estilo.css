@@ -538,7 +538,9 @@ body.em-partida #tela { max-width: none; padding: 0; }
 /* ---------- Par ou ímpar ---------- */
 #parimpar { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #0b0614cc; backdrop-filter: blur(3px); }
 .pi-caixa { background: var(--painel, #1d0c33); border: 1px solid var(--borda); border-radius: 18px; padding: 26px 34px; text-align: center; min-width: 420px;
-  box-shadow: 0 20px 60px #0009; animation: pi-entra .35s ease-out; }
+  box-shadow: 0 20px 60px #0009; }
+#parimpar { animation: pi-fundo .3s ease-out; }
+@keyframes pi-fundo { from { opacity: 0; } to { opacity: 1; } }
 .pi-caixa h2 { margin: 0 0 8px; font-size: 30px; }
 .pi-lados { display: flex; gap: 12px; justify-content: center; margin: 14px 0 6px; }
 .pi-lados button { font-size: 20px; font-weight: 800; padding: 10px 28px; border-radius: 12px; }
@@ -564,4 +566,4 @@ body.em-partida #tela { max-width: none; padding: 0; }
 @keyframes pi-balanca { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-22px) rotate(-12deg); } }
 @keyframes pi-abre { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
 @keyframes pi-entra { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .balanca, .pi-mao.abre, .pi-caixa, .pi-quem { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .balanca, .pi-mao.abre, #parimpar, .pi-quem { animation: none !important; } }
