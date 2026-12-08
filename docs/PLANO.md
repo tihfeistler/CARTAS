@@ -38,7 +38,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 | Modo | Prêmio | Observação |
 |---|---|---|
 | Contra o computador | fácil 20/5, normal 40/10, difícil 70/15 moedas (vitória/derrota) | Deck do computador fica mais forte por nível; no normal às vezes e no difícil sempre ele tem uma Capitã |
-| Online (fila) | 100/25 moedas, +25/-20 pontos | Pareia por pontos; a faixa aceita cresce com a espera. 25 s por jogada; 3 tempos esgotados seguidos = derrota por abandono, sem moedas |
+| Online (fila) | 100/25 moedas, +25/-20 pontos | Pareia por pontos: até 15 s só ±100; de 15 a 30 s abre até ±400. Depois de 30 s, quem está até o Ouro (< 2200) enfrenta um rival controlado pelo computador que parece um jogador (nome comum, pontos ±60, deck da mesma força); vale ranqueado normal. 25 s por jogada; 3 tempos esgotados seguidos = derrota por abandono, sem moedas |
 | Sala com amigo | nenhum | Código de 6 letras; mesmas regras de tempo do online |
 
 O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegador só vê a própria carta, a contagem de cartas e a última rodada revelada. Os navegadores perguntam o estado a cada 1-2 s.

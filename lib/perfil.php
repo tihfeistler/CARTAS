@@ -186,7 +186,7 @@ function pf_historico(int $uid, int $n = 20): array
         }
         $v = (int)$p['vencedor'];
         $h = $e['historia'] ?? null;
-        $op = $p['modo'] === 'ia' ? ($h ? $h['nome'] : 'Computador (' . ($niveis[$p['nivel_ia']] ?? '') . ')') : ($lado === 1 ? $p['n2'] : $p['n1']);
+        $op = $p['modo'] === 'ia' ? ($h ? $h['nome'] : 'Computador (' . ($niveis[$p['nivel_ia']] ?? '') . ')') : ($lado === 1 ? ($p['n2'] ?? $e['bot']['nome'] ?? '?') : $p['n1']);
         if (!empty($e['tutorial'])) {
             $op = '🎓 Treinador';
         }

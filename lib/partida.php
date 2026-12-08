@@ -11,6 +11,7 @@ require_once __DIR__ . '/historia.php';
 require_once __DIR__ . '/destaque.php';
 require_once __DIR__ . '/perfil.php';
 require_once __DIR__ . '/tutorial.php';
+require_once __DIR__ . '/bot.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -146,6 +147,12 @@ function partida_parimpar_decidir(array &$p): void
     $p['estado'] = $e;
 }
 
+/** Partida online contra o "jogador" automático (fila sem rival depois de 30 s). */
+function partida_bot(array $p): bool
+{
+    return $p['modo'] === 'online' && !empty($p['estado']['bot']);
+}
+
 /** Faz a jogada de um lado e marca a hora do lance. */
 function partida_jogar(array &$p, int $lado, string $atrib, bool $porTempo = false, bool $usarHab = false): void
 {
@@ -172,6 +179,17 @@ function partida_avancar(array &$p): bool
         return false;
     }
     if (isset($e['parimpar']) && !$e['parimpar']['resultado']) {
+        // "jogador" automático do online: escolhe depois de alguns segundos, como uma pessoa
+        if (partida_bot($p) && $e['parimpar']['num']['2'] === null && time() - (int)$e['lance_em'] >= bot_pausa((int)$p['id'], 0) - 1) {
+            if ($e['parimpar']['escolha']['2'] === null) {
+                $e['parimpar']['escolha']['2'] = random_int(0, 1) ? 'par' : 'impar';
+                $e['parimpar']['escolha']['1'] = $e['parimpar']['escolha']['2'] === 'par' ? 'impar' : 'par';
+            }
+            $e['parimpar']['num']['2'] = random_int(0, 5);
+            $p['estado'] = $e;
+            partida_parimpar_decidir($p);
+            return true;
+        }
         // online: quem não jogou o par ou ímpar no tempo joga um número qualquer
         if ($p['modo'] !== 'ia' && $e['prazo'] > 0 && time() > $e['prazo']) {
             foreach (['1', '2'] as $l) {
@@ -186,8 +204,10 @@ function partida_avancar(array &$p): bool
         }
         return false;
     }
-    if ($p['modo'] === 'ia' && $e['vez'] === 2) {
-        if (time() - (int)$e['lance_em'] < (int)config('pausa_ia')) {
+    $bot = partida_bot($p);
+    if (($p['modo'] === 'ia' || $bot) && $e['vez'] === 2) {
+        $pausa = $bot ? bot_pausa((int)$p['id'], (int)($e['rodada'] ?? 0)) : (int)config('pausa_ia');
+        if (time() - (int)$e['lance_em'] < $pausa) {
             return false;
         }
         partida_turno_ia($p);
@@ -205,7 +225,7 @@ function partida_avancar(array &$p): bool
 /** Vez do computador: talvez use Espiar/Trocar, depois escolhe o atributo (e talvez a habilidade). */
 function partida_turno_ia(array &$p): void
 {
-    $nivel = $p['nivel_ia'] ?? 'normal';
+    $nivel = $p['estado']['bot']['nivel'] ?? $p['nivel_ia'] ?? 'normal';
     $cat = catalogo();
     $d = regras_dados();
     $e = $p['estado'];
@@ -246,6 +266,7 @@ function partida_premiar(array &$p): void
     }
     $p['estado']['premios'] = [];
     $pontosAntes = array_map(fn($u) => usuario($u)['pontos'], $lados); // os dois antes de mudar (ranqueado proporcional)
+    $pontosAntes[2] ??= (int)($p['estado']['bot']['pontos'] ?? $pontosAntes[1]); // contra o "jogador" automático: os pontos dele
     foreach ($lados as $lado => $uid) {
         $v = $fim['vencedor'];
         $res = $v === 0 ? 'empates' : ($v === $lado ? 'vitorias' : 'derrotas');
@@ -275,7 +296,7 @@ function partida_premiar(array &$p): void
         $pontos = 0;
         $rq = 0;
         if ($p['modo'] === 'online') { // ranqueado
-            $pontos = rq_pontos_partida($pontosAntes[$lado], $pontosAntes[3 - $lado] ?? $pontosAntes[$lado], $res);
+            $pontos = rq_pontos_partida($pontosAntes[$lado], $pontosAntes[3 - $lado], $res);
             $rq = 1;
         }
         $tut = 0;
@@ -292,7 +313,7 @@ function partida_premiar(array &$p): void
             ->execute([$moedas, $pontos, $rq, $uid]);
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
         $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
-            + ($p['modo'] === 'online' ? ['dif_rival' => ($pontosAntes[3 - $lado] ?? 0) - $pontosAntes[$lado]] : []);
+            + ($p['modo'] === 'online' ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : []);
     }
     if ($p['j2'] !== null) {
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
@@ -318,6 +339,9 @@ function partida_visao(array $p, int $uid): array
     if ($oponente === null) {
         $niveis = ['facil' => 'fácil', 'normal' => 'normal', 'dificil' => 'difícil'];
         $base['oponente'] = $p['modo'] === 'ia' ? ['nome' => $p['estado']['historia']['nome'] ?? 'Computador (' . ($niveis[$p['nivel_ia']] ?? 'normal') . ')'] : null;
+        if (partida_bot($p)) { // para o jogador, é um rival como outro qualquer
+            $base['oponente'] = ['nome' => $p['estado']['bot']['nome'], 'pontos' => (int)$p['estado']['bot']['pontos']];
+        }
         if (isset($p['estado']['historia'])) {
             $base['historia'] = $p['estado']['historia'];
         }
@@ -339,7 +363,8 @@ function partida_visao(array $p, int $uid): array
     $dele = visual_arena_partida($oponente === null ? null : (int)$oponente, (int)$p['id'] + 7, (int)$v['rodada']);
     $v['visual'] = ['arena' => $v['minha_vez'] || !$dele ? $minha : $dele, 'arena_dono' => $v['minha_vez'] || !$dele ? 'eu' : 'ele',
         'arena_minha' => $minha, 'arena_dele' => $dele,
-        'verso_meu' => visual_verso($uid), 'verso_dele' => visual_verso($oponente === null ? null : (int)$oponente)];
+        'verso_meu' => visual_verso($uid), 'verso_dele' => partida_bot($p)
+            ? (visual_itens('verso')[$p['estado']['bot']['verso']] ?? visual_verso(null)) : visual_verso($oponente === null ? null : (int)$oponente)];
     if (isset($p['estado']['parimpar'])) {
         $pi = $p['estado']['parimpar'];
         $l = (string)$lado;

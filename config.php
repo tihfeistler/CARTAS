@@ -25,6 +25,12 @@ $config = [
     'seg_parimpar' => 15,          // tempo para o par ou ímpar no online (depois, número sorteado)
     'seg_por_jogada' => 25,        // tempo para escolher atributo no online
     'pausa_ia' => 2,               // segundos que o computador "pensa" antes de jogar
+    // ----- Fila do Online (pareamento) -----
+    // Até 15 s só rivais de nível parecido (±100 pontos); de 15 a 30 s a faixa abre até ±400.
+    // Depois de 30 s sem rival, quem tem menos de 2200 pontos (até o Ouro) enfrenta um "jogador" controlado
+    // pelo computador: nome comum, pontos parecidos (±60) e deck da mesma força. Vale pontos do ranqueado normalmente.
+    'fila' => ['faixa_inicial' => 100, 'faixa_ate' => 400, 'seg_parecido' => 15, 'seg_abrir' => 30,
+        'bot_ate_pontos' => 2200, 'bot_variacao_pontos' => 60],
     // ----- Ranqueado (partidas Online): temporadas, divisões pelos pontos e prêmios no fim da temporada -----
     'ranqueado' => [
         'dias' => 30,                 // duração de uma temporada

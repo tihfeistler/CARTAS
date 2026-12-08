@@ -89,14 +89,21 @@ function fila_status(int $uid): array
         if (!$eu) {
             return null;
         }
-        // A faixa de pontos aceita cresce com a espera: 100 + 25 por segundo.
-        $faixa = 100 + 25 * (int)$eu['espera'];
+        // Faixa de pontos: até 15 s só nível parecido; de 15 a 30 s vai abrindo (lib/bot.php).
+        $faixa = fila_faixa((int)$eu['espera']);
         $st = $pdo->prepare('SELECT usuario_id FROM fila WHERE usuario_id <> ? AND ABS(pontos - ?) <= ?
                              ORDER BY ABS(pontos - ?), entrou_em LIMIT 1 FOR UPDATE');
         $st->execute([$uid, $eu['pontos'], $faixa, $eu['pontos']]);
         $outro = $st->fetchColumn();
         if (!$outro) {
-            return null;
+            // Ninguém depois de 30 s e jogador até o Ouro: enfrenta o "jogador" automático, com deck da mesma força.
+            if (!bot_pode((int)$eu['pontos'], (int)$eu['espera'])) {
+                return null;
+            }
+            $pdo->prepare('DELETE FROM fila WHERE usuario_id = ?')->execute([$uid]);
+            $meu = deck_para_jogar($uid);
+            $deck = bot_deck($meu);
+            return partida_criar('online', $uid, null, $meu, $deck, null, ['bot' => bot_criar((int)$eu['pontos'])] + bot_estrelas($uid, $meu, $deck));
         }
         $outro = (int)$outro;
         $pdo->prepare('DELETE FROM fila WHERE usuario_id IN (?, ?)')->execute([$uid, $outro]);
