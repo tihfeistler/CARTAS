@@ -114,45 +114,82 @@ function destaqueHTML(d, naLoja = false) {
 }
 
 // ---------- Missões ----------
+const ICONE_OBJ = { jogar: '🎮', vencer: '⚔️', vencer_ia: '🤖', vencer_dificil: '💀', vencer_online: '🌐', rodadas: '🃏', usar_golpe: '💥',
+  sinergia: '🔗', abrir_pacote: '🛒', evoluir: '⭐', album: '📚' };
+
+// Tempo até a meia-noite de Brasília (quando as missões do dia viram).
+function ateMeiaNoite() {
+  const agora = new Date();
+  const sp = new Date(agora.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const seg = Math.max(0, Math.floor((new Date(sp).setHours(24, 0, 0, 0) - sp) / 1000));
+  return `${Math.floor(seg / 3600)}h ${String(Math.floor((seg % 3600) / 60)).padStart(2, '0')}min`;
+}
+
 async function telaMissoes() {
   const j = await api('extras', 'missoes', { _get: {} });
-  const diarias = j.diarias || [];
-  tela.innerHTML = `<section><div class="cabecalho"><h2>Missões do dia</h2><p class="sub">Três missões novas todo dia (viram à meia-noite). Complete as três para abrir o baú.</p></div>
-    <div class="diarias">${diarias.map((d) => {
-      const pronta = d.progresso >= d.meta;
-      return `<div class="painel diaria ${d.bau ? 'bau' : ''} ${d.resgatada ? 'feita' : ''}">
-        <h3>${d.bau ? '🎁 ' : '📅 '}${esc(d.texto)}</h3>
-        <div class="barra"><span style="width:${(100 * d.progresso / d.meta).toFixed(0)}%"></span></div>
-        <small>${d.progresso} de ${d.meta} · prêmio ${d.premio} moedas</small>
-        ${d.resgatada ? '<span class="ok">Resgatado</span>' : `<button class="principal" data-diaria="${d.idx}" ${pronta ? '' : 'disabled'}>${d.bau ? 'Abrir baú' : 'Resgatar'}</button>`}
-      </div>`;
-    }).join('')}</div>
-    <div class="cabecalho"><h2>Missões especiais</h2><p class="sub">Criadas pelo administrador. O progresso conta a partir do momento em que a missão começa.</p></div>
-    <div class="lista-missoes">${j.missoes.map((m) => {
-      const pronta = m.progresso >= m.meta;
-      return `<div class="painel missao-item ${m.resgatada ? 'feita' : ''}">
-        <div><h3>${esc(m.titulo)}</h3><p>${esc(m.descricao || m.objetivo_nome)}</p>
-          <div class="barra"><span style="width:${(100 * m.progresso / m.meta).toFixed(0)}%"></span></div>
-          <small>${m.progresso} de ${m.meta} · ${esc(m.objetivo_nome)}${m.fim ? ` · até ${dataBR(m.fim)}` : ''}</small></div>
-        <div class="premio">${m.premio_moedas ? `<b>${m.premio_moedas}</b> moedas` : ''}${m.premio_carta ? `<br>+ ${esc(nomeCarta(m.premio_carta))}` : ''}
-          ${m.resgatada ? '<span class="ok">Resgatado</span>' : `<button class="principal" data-resgatar="${m.id}" ${pronta ? '' : 'disabled'}>Resgatar</button>`}</div>
-      </div>`;
-    }).join('') || '<p class="vazio">Nenhuma missão especial no momento.</p>'}</div></section>`;
-  tela.querySelectorAll('[data-diaria]').forEach((b) => (b.onclick = async () => {
-    b.disabled = true;
+  const todas = j.diarias || [];
+  const diarias = todas.filter((d) => !d.bau);
+  const bau = todas.find((d) => d.bau);
+  const pronta = (m) => m.progresso >= m.meta && !m.resgatada;
+  const prontas = [...todas.filter(pronta).map((d) => ({ tipo: 'd', id: d.idx, moedas: d.premio })),
+    ...j.missoes.filter(pronta).map((m) => ({ tipo: 'm', id: m.id, moedas: m.premio_moedas || 0 }))];
+  const totalPronto = prontas.reduce((s, x) => s + x.moedas, 0);
+  const feitas = diarias.filter((d) => d.progresso >= d.meta).length;
+  const pct = (m) => Math.min(100, Math.round(100 * m.progresso / m.meta));
+  const estado = (m) => (m.resgatada ? 'feita' : m.progresso >= m.meta ? 'pronta' : 'andando');
+  const botao = (m, attr) => (m.resgatada ? '<span class="ms-ok">✓ Coletado</span>'
+    : m.progresso >= m.meta ? `<button class="lb-bt-forte ms-coletar" ${attr}>Coletar</button>` : '<span class="ms-andando">Em andamento</span>');
+  tela.innerHTML = `<section class="ms">
+    <div class="ms-topo">
+      <div><h2>🎯 Missões</h2><p>Missões novas todo dia. Complete as 3 do dia para abrir o baú.</p></div>
+      <div class="ms-relogio"><small>Novas missões em</small><b>⏱ ${ateMeiaNoite()}</b></div>
+      <div class="ms-resumo"><small>Para coletar</small><b>🪙 ${totalPronto}</b>
+        <button class="lb-bt-forte" id="ms-tudo" ${prontas.length ? '' : 'disabled'}>Coletar tudo</button></div>
+    </div>
+    <h3 class="ms-tit">Missões do dia <small>${feitas}/${diarias.length} completas</small></h3>
+    <div class="ms-diarias">${diarias.map((d) => `
+      <div class="ms-card ${estado(d)}">
+        <span class="ms-ico">${ICONE_OBJ[d.objetivo] || '🎯'}</span>
+        <b class="ms-nome">${esc(d.texto)}</b>
+        <div class="ms-barra"><span style="width:${pct(d)}%"></span><i>${d.progresso} / ${d.meta}</i></div>
+        <div class="ms-pe"><span class="ms-premio">🪙 ${d.premio}</span>${botao(d, `data-diaria="${d.idx}"`)}</div>
+      </div>`).join('')}</div>
+    ${bau ? `<div class="ms-bau ${estado(bau)}">
+      <span class="ms-bau-ico">${bau.resgatada ? '📭' : '🎁'}</span>
+      <div class="ms-bau-txt"><b>Baú do dia</b><small>${esc(bau.texto)}</small>
+        <div class="ms-passos">${diarias.map((d) => `<i class="${d.progresso >= d.meta ? 'ok' : ''}">${d.progresso >= d.meta ? '✓' : ''}</i>`).join('')}</div></div>
+      <span class="ms-premio grande">🪙 ${bau.premio}</span>
+      ${bau.resgatada ? '<span class="ms-ok">✓ Aberto</span>' : bau.progresso >= bau.meta ? `<button class="lb-bt-forte ms-coletar" data-diaria="${bau.idx}">Abrir baú</button>` : '<span class="ms-andando">🔒 Trancado</span>'}
+    </div>` : ''}
+    <h3 class="ms-tit">Missões especiais <small>criadas pelo administrador · o progresso conta a partir do início de cada uma</small></h3>
+    <div class="ms-especiais">${j.missoes.map((m) => `
+      <div class="ms-card ms-esp ${estado(m)}">
+        <span class="ms-ico">${ICONE_OBJ[m.objetivo] || '⭐'}</span>
+        <div class="ms-esp-txt"><b class="ms-nome">${esc(m.titulo)}</b><small>${esc(m.descricao || m.objetivo_nome)}</small>
+          <div class="ms-barra"><span style="width:${pct(m)}%"></span><i>${m.progresso} / ${m.meta}</i></div>
+          ${m.fim ? `<small class="ms-prazo">⏳ até ${dataBR(m.fim)}</small>` : ''}</div>
+        <div class="ms-esp-premio">${m.premio_moedas ? `<span class="ms-premio">🪙 ${m.premio_moedas}</span>` : ''}
+          ${m.premio_carta && S.cartas[m.premio_carta] ? `<span class="ms-carta" data-ampliar="${esc(m.premio_carta)}" title="${esc(nomeCarta(m.premio_carta))}">${miniCarta(S.cartas[m.premio_carta])}<small>+ ${esc(nomeCarta(m.premio_carta))}</small></span>` : ''}
+          ${botao(m, `data-resgatar="${m.id}"`)}</div>
+      </div>`).join('') || '<p class="vazio">Nenhuma missão especial no momento.</p>'}</div>
+  </section>`;
+  const coletar = async (lista, b) => {
+    if (b) b.disabled = true;
+    let ganho = 0;
+    const cartas = [];
     try {
-      const r = await api('extras', 'resgatar_diaria', { idx: +b.dataset.diaria });
-      aviso(`+${r.moedas} moedas!`, 'ok');
-      telaMissoes();
-    } catch (e) { aviso(e.message); b.disabled = false; }
-  }));
-  tela.querySelectorAll('[data-resgatar]').forEach((b) => (b.onclick = async () => {
-    try {
-      const r = await api('extras', 'resgatar', { id: +b.dataset.resgatar });
-      aviso(`Prêmio resgatado: ${r.premio.moedas} moedas${r.premio.carta ? ' + ' + nomeCarta(r.premio.carta) : ''}!`, 'ok');
-      telaMissoes();
+      for (const x of lista) {
+        if (x.tipo === 'd') ganho += (await api('extras', 'resgatar_diaria', { idx: x.id })).moedas;
+        else { const r = await api('extras', 'resgatar', { id: x.id }); ganho += r.premio.moedas || 0; if (r.premio.carta) cartas.push(nomeCarta(r.premio.carta)); }
+      }
+      aviso(`+${ganho} moedas${cartas.length ? ' + ' + cartas.join(', ') : ''}!`, 'ok');
     } catch (e) { aviso(e.message); }
-  }));
+    api('conta', 'eu', { _get: {} }).then((r) => r.usuario && atualizarPerfil(r.usuario)).catch(() => {});
+    telaMissoes();
+  };
+  tela.querySelectorAll('[data-diaria]').forEach((b) => (b.onclick = () => coletar([{ tipo: 'd', id: +b.dataset.diaria }], b)));
+  tela.querySelectorAll('[data-resgatar]').forEach((b) => (b.onclick = () => coletar([{ tipo: 'm', id: +b.dataset.resgatar }], b)));
+  $('#ms-tudo').onclick = (e) => coletar(prontas, e.target);
 }
 
 // ---------- Campeonatos ----------

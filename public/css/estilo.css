@@ -940,3 +940,61 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .lb-nov { flex-wrap: wrap; }
 .lb-nov > .lb-nov-bts { flex: 0 0 100%; flex-direction: row; justify-content: flex-end; gap: 6px; padding-left: 50px; }
 .lb-nov-bts button { flex: 1; }
+
+/* botões da faixa "Hoje" com cor e borda de cada cartão */
+.lb-nov-bts button { background: #ffffff14; border: 1px solid #ffffff45; font-weight: 700; color: var(--texto); }
+.lb-nov-bts button:hover:not(:disabled) { background: #ffffff24; }
+.lb-semana .lb-nov-bts button { border-color: #fbbf24; color: #fde68a; background: #fbbf2426; }
+.lb-nov.evento .lb-nov-bts button { border-color: #fb923c; color: #fed7aa; background: #fb923c26; }
+.lb-nov.pronta .lb-nov-bts button:not(.lb-bt-forte) { border-color: #4ade80; color: #bbf7d0; background: #4ade801a; }
+
+/* ===== Tela de Missões (mesmo estilo do Início: verde para o que dá para coletar) ===== */
+.ms-topo { display: flex; align-items: center; gap: 20px; padding: 22px 24px; border-radius: 20px; margin-bottom: 18px;
+  background: radial-gradient(600px 200px at 10% 0%, #14532d88, transparent 70%), linear-gradient(120deg, #1b3a35, #1e1233 60%);
+  border: 1px solid #4ade8044; box-shadow: 0 16px 40px #0008; }
+.ms-topo > div:first-child { flex: 1; } .ms-topo h2 { margin: 0; font-size: 28px; } .ms-topo p { margin: 4px 0 0; color: #c7f0d8; }
+.ms-relogio, .ms-resumo { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 16px; border-radius: 14px; background: #0007; border: 1px solid #ffffff1a; }
+.ms-relogio small, .ms-resumo small { color: var(--apagado); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.ms-relogio b { font-size: 18px; } .ms-resumo b { font-size: 22px; color: var(--destaque2); }
+.ms-resumo button { padding: 6px 14px; }
+.ms-tit { margin: 18px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: var(--apagado); }
+.ms-tit small { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.ms-diarias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ms-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px;
+  background: linear-gradient(180deg, #2a1a45, #1b0f30); border: 2px solid #ffffff14; box-shadow: 0 5px 0 #0c0618; }
+.ms-ico { font-size: 30px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 14px; background: #ffffff12; }
+.ms-nome { font-size: 16px; }
+.ms-barra { position: relative; height: 20px; border-radius: 99px; background: #0009; border: 1px solid #ffffff1a; overflow: hidden; }
+.ms-barra span { display: block; height: 100%; background: linear-gradient(90deg, #14b8a6, #4ade80); transition: width .5s; }
+.ms-barra i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; text-shadow: 0 1px 2px #000; }
+.ms-pe { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.ms-premio { font-weight: 800; color: var(--destaque2); background: #ffb5471f; border: 1px solid #ffb54755; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+.ms-premio.grande { font-size: 20px; padding: 6px 16px; }
+.ms-coletar { padding: 8px 18px; font-size: 14px; }
+.ms-andando { color: var(--apagado); font-size: 13px; border: 1px dashed #ffffff33; padding: 6px 12px; border-radius: 10px; }
+.ms-ok { color: #4ade80; font-weight: 800; font-size: 14px; }
+.ms-card.pronta { border-color: #4ade80; box-shadow: 0 5px 0 #14532d, 0 0 26px #4ade8044; background: linear-gradient(180deg, #14532d66, #1b0f30); }
+.ms-card.feita { opacity: .6; }
+.ms-card.feita .ms-barra span { background: #4ade80; }
+.ms-bau { display: flex; align-items: center; gap: 18px; margin-top: 14px; padding: 18px 22px; border-radius: 18px;
+  background: linear-gradient(110deg, #3a2410, #1e1233 70%); border: 2px solid #f59e0b66; box-shadow: 0 5px 0 #0c0618; }
+.ms-bau-ico { font-size: 56px; filter: drop-shadow(0 6px 12px #000a); }
+.ms-bau-txt { flex: 1; display: flex; flex-direction: column; gap: 4px; } .ms-bau-txt b { font-size: 20px; } .ms-bau-txt small { color: #f5d6a8; }
+.ms-passos { display: flex; gap: 8px; margin-top: 4px; }
+.ms-passos i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 900;
+  background: #0008; border: 2px solid #ffffff33; color: #052e16; }
+.ms-passos i.ok { background: #4ade80; border-color: #4ade80; }
+.ms-bau.pronta { border-color: #4ade80; box-shadow: 0 5px 0 #14532d, 0 0 30px #4ade8055; }
+.ms-bau.pronta .ms-bau-ico { animation: ms-chacoalha 1.4s ease-in-out infinite; }
+.ms-bau.feita { opacity: .6; }
+@keyframes ms-chacoalha { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-10deg) scale(1.08); } 80% { transform: rotate(10deg) scale(1.08); } 90% { transform: rotate(-6deg); } }
+.ms-especiais { display: flex; flex-direction: column; gap: 12px; }
+.ms-esp { flex-direction: row; align-items: center; gap: 16px; }
+.ms-esp-txt { flex: 1; display: flex; flex-direction: column; gap: 6px; } .ms-esp-txt > small { color: var(--apagado); }
+.ms-esp-txt .ms-barra { max-width: 520px; }
+.ms-prazo { color: #fca5a5 !important; font-size: 12px; }
+.ms-esp-premio { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; max-width: 380px; }
+.ms-carta { display: flex; align-items: center; gap: 6px; cursor: zoom-in; } .ms-carta small { color: #e9d5ff; font-weight: 700; }
+.ms-carta .adm-mini { width: 40px; height: 54px; border-radius: 6px; object-fit: cover; }
+@media (max-width: 900px) { .ms-diarias { grid-template-columns: 1fr; } .ms-topo { flex-wrap: wrap; } .ms-esp { flex-wrap: wrap; } }
+.lb-nov-bts button.lb-bt-forte { background: linear-gradient(180deg, #4ade80, #16a34a); border-color: #4ade80; color: #052e16; }

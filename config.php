@@ -115,8 +115,8 @@ $config = [
     'diarias' => [   // [objetivo, meta, moedas, texto]
         ['jogar', 3, 60, 'Jogue 3 partidas'],
         ['vencer', 2, 100, 'Vença 2 partidas'],
-        ['vencer_ia', 2, 80, 'Vença o computador 2 vezes'],
-        ['vencer_dificil', 1, 150, 'Vença o computador no difícil'],
+        ['vencer_ia', 2, 80, 'Vença 2 Batalhas contra a IA'],
+        ['vencer_dificil', 1, 150, 'Vença uma Batalha no difícil'],
         ['rodadas', 20, 80, 'Vença 20 rodadas'],
         ['usar_golpe', 4, 70, 'Use 4 golpes'],
         ['sinergia', 5, 70, 'Vença 5 rodadas com bônus de sinergia'],
