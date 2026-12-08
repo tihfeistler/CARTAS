@@ -654,3 +654,35 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .mc-filtros select { background: #1d0c33; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; }
 .mc-filtros .mc-check { flex-direction: row; white-space: nowrap; margin-left: 6px; }
 .mc-filtros .mc-check input { width: auto; margin: 0; }
+
+/* ===== Modo história ===== */
+.modo-historia { display: flex; align-items: center; gap: 18px; margin: 0 0 16px; background: linear-gradient(100deg, rgba(168,85,247,.18), rgba(236,72,153,.12)); }
+.modo-historia .modo-icone { font-size: 44px; }
+.modo-historia > div { flex: 1; } .modo-historia h3 { margin: 0 0 4px; } .modo-historia p { margin: 0; opacity: .85; }
+.modo-historia .principal { width: auto; white-space: nowrap; }
+.hist-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.hist-anime { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px; }
+.hist-anime.feito { border-color: #4ade80; }
+.hist-chefe .adm-mini { width: 52px; height: 70px; font-size: 26px; }
+.hist-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.hist-txt small { opacity: .75; }
+.hist-pips { display: flex; gap: 5px; }
+.hist-pips i { width: 22px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.15); font-style: normal; font-size: 10px; line-height: 8px; text-align: center; }
+.hist-pips i.ok { background: #4ade80; }
+.hist-pips i.chefe { width: 30px; }
+.hist-pips i.chefe.ok { background: #fbbf24; }
+.hist-caminho { max-width: 1180px; width: 96vw; display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+.hist-caminho h2 small { opacity: .7; font-size: 15px; margin-left: 8px; }
+.hist-caminho > [data-fechar] { align-self: flex-end; }
+.hist-fases { display: flex; align-items: stretch; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+.hist-fase { flex: 1; min-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+.hist-fase.chefe { border-color: #fbbf24; background: rgba(251,191,36,.08); }
+.hist-fase.vencida { border-color: #4ade80; }
+.hist-fase.bloqueada .carta { filter: grayscale(1) brightness(.55); }
+.hist-fase-topo { font-weight: 700; font-size: 16px; }
+.hist-fase-info { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.hist-fase-info small { opacity: .85; }
+.hist-estado { font-size: 13px; opacity: .8; } .hist-estado.ok { color: #4ade80; opacity: 1; }
+.hist-seta { align-self: center; font-size: 22px; opacity: .5; }
+.hist-ganhou { color: #fbbf24; font-weight: 700; }
+.hist-premio { display: flex; justify-content: center; margin: 6px 0; }

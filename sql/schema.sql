@@ -294,3 +294,13 @@ CREATE TABLE IF NOT EXISTS trocas (
   FOREIGN KEY (de_id) REFERENCES usuarios(id) ON DELETE CASCADE,
   FOREIGN KEY (para_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Modo história: fases vencidas por anime (a 1ª vitória em cada fase paga o prêmio)
+CREATE TABLE IF NOT EXISTS historia_progresso (
+  usuario_id INT NOT NULL,
+  anime VARCHAR(100) NOT NULL,
+  fase TINYINT NOT NULL,
+  vencida_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, anime, fase),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

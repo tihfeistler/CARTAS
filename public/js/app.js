@@ -118,7 +118,7 @@ function rotear() {
   }
   document.body.classList.toggle('em-partida', rota === 'partida');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, mercado: () => telaMercado(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -182,6 +182,11 @@ function telaLobby() {
         <form id="f-sala" class="linha"><input name="codigo" placeholder="CÓDIGO" maxlength="6" required><button>Entrar</button></form>
       </div>
     </div>
+    <div class="painel modo-historia">
+      <span class="modo-icone">📖</span>
+      <div><h3>Modo História</h3><p>Um caminho por anime: 3 desafios e o chefe, a Capitã do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova desse anime.</p></div>
+      <button data-ir="historia" class="principal grande">▶ Ver os caminhos</button>
+    </div>
     <details class="painel regras"><summary>Como se joga</summary>
       <ul>
         <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
@@ -214,7 +219,7 @@ function telaLobby() {
       location.hash = '#partida/' + j.partida.id;
     } catch (e) { aviso(e.message); b.disabled = false; }
   };
-  tela.querySelectorAll('.boas-vindas [data-ir]').forEach((b) => (b.onclick = () => (location.hash = '#' + b.dataset.ir)));
+  tela.querySelectorAll('.boas-vindas [data-ir], .modo-historia [data-ir]').forEach((b) => (b.onclick = () => (location.hash = '#' + b.dataset.ir)));
   $('#fila').onclick = () => (S.naFila ? sairFila() : entrarFila());
   $('#criar-sala').onclick = async () => {
     try {
@@ -1071,9 +1076,34 @@ function fimDePartida(p, g) {
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
     ${pr ? `<p>+${pr.moedas} moedas${pr.pontos ? ` · ${pr.pontos > 0 ? '+' : ''}${pr.pontos} pontos` : ''}</p>` : ''}
-    <button class="principal" data-ir="lobby">Voltar ao início</button>`;
+    ${historiaFim(p, g, pr)}`;
   $('#desistir').hidden = true;
   api('conta', 'eu', { _get: {} }).catch(() => {});
+}
+
+// Fim de uma fase do modo história: prêmio da fase, carta do chefe e próximos passos.
+function historiaFim(p, g, pr) {
+  const h = p.historia;
+  if (!h) return '<button class="principal" data-ir="lobby">Voltar ao início</button>';
+  const ph = pr && pr.historia;
+  const c = ph && ph.carta && S.cartas[ph.carta];
+  const venceu = g.fim.resultado === 'vitoria';
+  const caminho = '#historia/' + encodeURIComponent(h.anime);
+  let txt = '';
+  if (ph && ph.primeira) txt += `<p class="hist-ganhou">${h.chefe ? '👑 Chefe derrotado!' : `Fase ${h.fase} vencida!`} Prêmio da fase: 🪙 +${ph.moedas}</p>`;
+  if (c) txt += `<p>🎁 Carta nova de ${esc(h.anime)}:</p><div class="hist-premio">${cartaHTML(c, { atributos: S.atributos, pequena: true, nova: true })}</div>`;
+  const proxima = venceu && !h.chefe ? `<button class="principal" data-hist-prox="${h.fase + 1}">▶ Próxima fase</button>` : '';
+  setTimeout(() => {
+    const b = document.querySelector('[data-hist-prox]');
+    if (b) b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await api('partida', 'nova_historia', { anime: h.anime, fase: +b.dataset.histProx });
+        location.hash = '#partida/' + r.partida.id;
+      } catch (e) { aviso(e.message); b.disabled = false; }
+    };
+  });
+  return `${txt}<div class="linha">${proxima}<button data-ir="${esc(caminho.slice(1))}">📖 Ver o caminho</button><button data-ir="lobby">Início</button></div>`;
 }
 
 // ---------- Início ----------

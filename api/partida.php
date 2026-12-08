@@ -19,6 +19,21 @@ api(function (string $acao, array $in, string $metodo) {
             $id = partida_criar('ia', $uid, null, $meu, deck_ia($nivel), $nivel);
             return ['partida' => partida_atualizar($id, $uid)];
 
+        case 'historia': // tela do modo história
+            return hist_tela($uid);
+
+        case 'nova_historia':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            if (partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            $meu = deck_para_jogar($uid);
+            $h = hist_preparar($uid, (string)($in['anime'] ?? ''), (int)($in['fase'] ?? 0));
+            $id = partida_criar('ia', $uid, null, $meu, $h['deck'], $h['nivel'], ['historia' => $h['historia']]);
+            return ['partida' => partida_atualizar($id, $uid)];
+
         case 'estado':
             return ['partida' => partida_atualizar($id, $uid)];
 

@@ -112,6 +112,17 @@ $config = [
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],
+    // Modo história: fases por anime, em ordem; a 1ª vitória em cada fase paga as moedas; o chefe (a Capitã
+    // do anime) dá também uma carta do anime que o jogador não tem (até a raridade carta_max).
+    'historia' => [
+        'fases' => [
+            ['nome' => 'Desafio 1', 'nivel' => 'facil', 'moedas' => 60],
+            ['nome' => 'Desafio 2', 'nivel' => 'normal', 'moedas' => 90],
+            ['nome' => 'Desafio 3', 'nivel' => 'normal', 'moedas' => 120],
+            ['nome' => 'Chefe', 'nivel' => 'dificil', 'moedas' => 200],
+        ],
+        'carta_max' => 'epica',
+    ],
     // Mercado e trocas entre jogadores (só cartas repetidas). Preço: do valor de venda acima até X vezes ele.
     'mercado' => [
         'taxa' => 10,              // % que o jogo fica de cada venda
