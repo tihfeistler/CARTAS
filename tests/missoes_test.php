@@ -33,7 +33,7 @@ $j = chamar($jar, 'extras', 'missoes', null);
 $sem = $j['semanais'];
 ok(count($sem) === 5 && count(array_filter($sem, fn($m) => $m['bau'])) === 1, '4 missões da semana + baú da semana');
 ok(count($j['diarias']) === 4 && !array_filter($j['diarias'], fn($d) => $d['idx'] >= 10), 'as do dia continuam 3 + baú, sem misturar com as da semana');
-ok(count($j['nivel']) === 10 && !array_filter($j['nivel'], fn($m) => $m['liberada']), 'missões de nível: 10, nenhuma liberada no nível 1');
+ok(count($j['nivel']) === 14 && !array_filter($j['nivel'], fn($m) => $m['liberada']), 'missões de nível: 14, nenhuma liberada no nível 1');
 
 $obj = $sem[0]['objetivo'];
 missoes_registrar($uid, $obj, 1000);
@@ -62,6 +62,19 @@ ok(!chamar($jar, 'extras', 'resgatar_nivel', ['id' => 'n4'])['ok'], 'não resgat
 db()->prepare('UPDATE usuarios SET xp = 99999 WHERE id = ?')->execute([$uid]);
 $n10 = array_values(array_filter(nm_lista($uid), fn($m) => $m['id'] === 'n10'))[0];
 ok($n10['liberada'] && $n10['progresso'] === 0, 'progresso de nível só conta depois de liberar');
+
+// Nível máximo 40
+require_once __DIR__ . '/../lib/nivel.php';
+$t = xp_total_max();
+ok(xp_nivel(99999)['nivel'] === 40 && xp_nivel(99999)['max'] && xp_nivel($t - 1)['nivel'] === 39 && xp_nivel($t)['nivel'] === 40, "nível máximo 40 (precisa $t XP)");
+db()->prepare('UPDATE usuarios SET xp = ? WHERE id = ?')->execute([$t - 10, $uid]);
+$m0 = (int)usuario($uid)['moedas'];
+[$g, $sub, $md] = xp_ganhar($uid, 'vitorias');
+ok($g === 10 && $sub === 1 && $md === 100 && (int)usuario($uid)['xp'] === $t, 'chega no 40: ganha só o XP que falta e o prêmio do nível');
+[$g, $sub, $md] = xp_ganhar($uid, 'vitorias');
+ok($g === 0 && $sub === 0 && $md === 0 && (int)usuario($uid)['xp'] === $t && (int)usuario($uid)['moedas'] - $m0 === 100, 'no 40 não ganha mais XP, nível nem moedas');
+$nv = array_values(array_filter(nm_lista($uid), fn($m) => $m['id'] === 'n40'))[0];
+ok($nv['liberada'] && $nv['carta_raridade'] === 'mitica', 'missão do nível 40 libera e dá carta mítica');
 
 echo $falhas ? "\n$falhas FALHA(S)\n" : "\nTudo certo.\n";
 exit($falhas ? 1 : 0);

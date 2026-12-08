@@ -30,7 +30,7 @@ api(function (string $acao, array $in, string $metodo) {
         case 'missoes':
             require_once __DIR__ . '/../lib/nivel.php';
             return ['missoes' => missoes_do_jogador($uid), 'diarias' => diarias_do_jogador($uid), 'semanais' => semanais_do_jogador($uid),
-                'nivel' => nm_lista($uid), 'meu_nivel' => xp_nivel((int)usuario($uid)['xp'])['nivel']];
+                'nivel' => nm_lista($uid), 'meu_nivel' => xp_nivel((int)usuario($uid)['xp'])['nivel'], 'nivel_max' => (int)xp_cfg()['max']];
 
         case 'resgatar_nivel': // missão de nível
             if ($metodo !== 'POST') {

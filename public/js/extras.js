@@ -145,7 +145,7 @@ async function telaMissoes() {
   const estado = (m) => (m.resgatada ? 'feita' : m.progresso >= m.meta ? 'pronta' : 'andando');
   const botao = (m, attr) => (m.resgatada ? '<span class="ms-ok">✓ Coletado</span>'
     : m.progresso >= m.meta ? `<button class="lb-bt-forte ms-coletar" ${attr}>Coletar</button>` : '<span class="ms-andando">Em andamento</span>');
-  const RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
+  const RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária', mitica: 'Mítica' };
   // bloco de missões que viram (dia ou semana), com o baú no fim
   const bloco = (lista, titulo, quando, nomeBau) => {
     const ms = lista.filter((d) => !d.bau);
@@ -170,7 +170,7 @@ async function telaMissoes() {
   tela.innerHTML = `<section class="ms">
     <div class="ms-topo">
       <div><h2>🎯 Missões</h2><p>Do dia, da semana, de nível e especiais. Complete todas do dia ou da semana para abrir o baú.</p></div>
-      <div class="ms-relogio"><small>Seu nível</small><b>⭐ ${j.meu_nivel || 1}</b></div>
+      <div class="ms-relogio"><small>Seu nível</small><b>⭐ ${j.meu_nivel || 1}${j.nivel_max && j.meu_nivel >= j.nivel_max ? ' · MÁX' : ''}</b></div>
       <div class="ms-resumo"><small>Para coletar</small><b>🪙 ${totalPronto}</b>
         <button class="lb-bt-forte" id="ms-tudo" ${prontas.length ? '' : 'disabled'}>Coletar tudo</button></div>
     </div>

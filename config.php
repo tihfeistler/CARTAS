@@ -157,6 +157,10 @@ $config = [
         ['n12', 12, 'rodadas', 300, 600, null, 'Vença 300 rodadas'],
         ['n15', 15, 'vencer', 50, 800, 'lendaria', 'Vença 50 partidas'],
         ['n20', 20, 'vencer_ranqueado', 25, 1500, 'lendaria', 'Vença 25 partidas ranqueadas'],
+        ['n25', 25, 'vencer', 150, 1800, null, 'Vença 150 partidas'],
+        ['n30', 30, 'vencer_historia', 40, 2000, 'lendaria', 'Vença 40 fases do Modo História'],
+        ['n35', 35, 'rodadas', 2000, 2500, null, 'Vença 2.000 rodadas'],
+        ['n40', 40, 'vencer_ranqueado', 100, 3000, 'mitica', 'Vença 100 partidas ranqueadas'],
     ],
     'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
     'venda_repetida' => [          // moedas por carta repetida vendida
@@ -187,7 +191,7 @@ $config = [
     ],
     // Mercado e trocas entre jogadores (só cartas repetidas). Preço: do valor de venda acima até X vezes ele.
     // ----- Nível do jogador (XP por partida; Treino e Sala com amigo não dão). Do nível 1 ao 2: 100 XP; cada nível pede +50.
-    'xp' => ['vitorias' => 30, 'derrotas' => 10, 'empates' => 20, 'base' => 100, 'aumento' => 50, 'premio_nivel' => 100],
+    'xp' => ['vitorias' => 30, 'derrotas' => 10, 'empates' => 20, 'base' => 100, 'aumento' => 50, 'premio_nivel' => 100, 'max' => 40],  // max = nível máximo
     // ----- Vários decks: espaços grátis, espaços extras comprados na Loja (preço sobe a cada um) e o máximo -----
     'decks' => ['espacos' => 5, 'max' => 10, 'preco' => 1000, 'preco_aumento' => 250],
     'mercado' => [
