@@ -217,7 +217,7 @@ async function admCartas() {
 
 function formCarta(c) {
   const v = c || { nome: '', versao: '', titulo: '', raridade: 'rara', grupo: 'D', elemento: 'fogo', mestra: false, descricao: '',
-    valores: Object.fromEntries(S.atributos.map((a) => [a.id, 60])), habilidade: { nome: '', efeito: 'bonus', valor: 30, custo: 3 }, imagem: '' };
+    valores: Object.fromEntries(S.atributos.map((a) => [a.id, 60])), habilidade: { nome: '', efeito: 'bonus', valor: 5, custo: 3 }, imagem: '' };
   const div = document.createElement('div');
   div.id = 'ampliada';
   div.innerHTML = `<div class="amp-caixa form-carta form-larga"><div id="fc-previa"></div>
@@ -239,7 +239,7 @@ function formCarta(c) {
       <div class="campos c4">
         <label>Nome do golpe<input name="h_nome" value="${esc(v.habilidade?.nome || '')}" required maxlength="40"></label>
         <label>Efeito<select name="h_efeito">${Object.values(DADOS.efeitos).map((h) => `<option value="${h.id}" ${v.habilidade?.efeito === h.id ? 'selected' : ''}>${esc(h.nome)}</option>`).join('')}</select></label>
-        <label>Bônus % (só Golpe, até ${DADOS.golpe_max || 40})<input type="number" name="h_valor" min="1" max="${DADOS.golpe_max || 40}" value="${v.habilidade?.valor || 30}"></label>
+        <label>Bônus % (só Golpe, até ${DADOS.golpe_max || 10})<input type="number" name="h_valor" min="1" max="${DADOS.golpe_max || 10}" value="${v.habilidade?.valor || 5}"></label>
         <label>Custo de energia<input type="number" name="h_custo" min="1" max="5" value="${v.habilidade?.custo || 1}"></label>
       </div>
       <h3>Texto e imagem</h3>

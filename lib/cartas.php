@@ -44,7 +44,7 @@ function regras_dados(): array
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
             // Estrelas e energia vêm do config.php.
             'bonus_estrela' => (int)(config('bonus_estrela') ?? 1),
-            'golpe_max' => (int)(config('golpe_max') ?? 40),
+            'golpe_max' => (int)(config('golpe_max') ?? 10),
             'energia_cada' => (int)(config('energia_cada') ?? 1),
             'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
         ];

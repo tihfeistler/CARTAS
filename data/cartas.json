@@ -788,7 +788,7 @@
    "habilidade": {
     "nome": "Kamehameha",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Son Goku",
@@ -824,7 +824,7 @@
    "habilidade": {
     "nome": "Galick Ho",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Vegeta",
@@ -860,7 +860,7 @@
    "habilidade": {
     "nome": "Masenko",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Son Gohan",
@@ -896,7 +896,7 @@
    "habilidade": {
     "nome": "Makankosappo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Piccolo",
@@ -967,7 +967,7 @@
    "habilidade": {
     "nome": "Burning Attack",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Trunks",
@@ -1003,7 +1003,7 @@
    "habilidade": {
     "nome": "Kamehameha Mirim",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Goten",
@@ -1039,7 +1039,7 @@
    "habilidade": {
     "nome": "Death Ball",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Freezer",
@@ -1075,7 +1075,7 @@
    "habilidade": {
     "nome": "Kamehameha Perfeito",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Cell",
@@ -1181,7 +1181,7 @@
    "habilidade": {
     "nome": "Rouga Fuufuuken",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Yamcha",
@@ -1217,7 +1217,7 @@
    "habilidade": {
     "nome": "Kikoho",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Tenshinhan",
@@ -1288,7 +1288,7 @@
    "habilidade": {
     "nome": "Hakai",
     "efeito": "bonus",
-    "valor": 40,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Beerus",
@@ -1359,7 +1359,7 @@
    "habilidade": {
     "nome": "Gigantic Meteor",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Broly",
@@ -1395,7 +1395,7 @@
    "habilidade": {
     "nome": "Power Impact",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Jiren",
@@ -1431,7 +1431,7 @@
    "habilidade": {
     "nome": "Destructo Disc",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Android 18",
@@ -1537,7 +1537,7 @@
    "habilidade": {
     "nome": "Rasengan",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Naruto Uzumaki",
@@ -1573,7 +1573,7 @@
    "habilidade": {
     "nome": "Chidori",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Sasuke Uchiha",
@@ -1609,7 +1609,7 @@
    "habilidade": {
     "nome": "Punho de Chakra",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Sakura Haruno",
@@ -1715,7 +1715,7 @@
    "habilidade": {
     "nome": "Susanoo Perfeito",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Madara Uchiha",
@@ -1786,7 +1786,7 @@
    "habilidade": {
     "nome": "Oito Trigramas",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Neji Hyuuga",
@@ -1822,7 +1822,7 @@
    "habilidade": {
     "nome": "Oito Portões",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Rock Lee",
@@ -1893,7 +1893,7 @@
    "habilidade": {
     "nome": "Rasengan Gigante",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Jiraiya",
@@ -1964,7 +1964,7 @@
    "habilidade": {
     "nome": "Kusanagi",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Orochimaru",
@@ -2070,7 +2070,7 @@
    "habilidade": {
     "nome": "Shinra Tensei",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Pain",
@@ -2141,7 +2141,7 @@
    "habilidade": {
     "nome": "Tubarão de Água",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kisame Hoshigaki",
@@ -2177,7 +2177,7 @@
    "habilidade": {
     "nome": "Arte Explosiva",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Deidara",
@@ -2213,7 +2213,7 @@
    "habilidade": {
     "nome": "Oitavo Portão:Noite",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Might Guy",
@@ -2249,7 +2249,7 @@
    "habilidade": {
     "nome": "Mokuton:Mil Mãos",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Hashirama Senju",
@@ -2285,7 +2285,7 @@
    "habilidade": {
     "nome": "Gomu Gomu no Pistol",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Monkey D. Luffy",
@@ -2321,7 +2321,7 @@
    "habilidade": {
     "nome": "Santoryu:Oni Giri",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Roronoa Zoro",
@@ -2427,7 +2427,7 @@
    "habilidade": {
     "nome": "Diable Jambe",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Sanji",
@@ -2533,7 +2533,7 @@
    "habilidade": {
     "nome": "Radical Beam",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Franky",
@@ -2569,7 +2569,7 @@
    "habilidade": {
     "nome": "Canção da Alma",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Brook",
@@ -2605,7 +2605,7 @@
    "habilidade": {
     "nome": "Karate dos Homens-Peixe",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Jinbe",
@@ -2676,7 +2676,7 @@
    "habilidade": {
     "nome": "Gura Gura no Mi",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Edward Newgate",
@@ -2712,7 +2712,7 @@
    "habilidade": {
     "nome": "Hiken",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Portgas D. Ace",
@@ -2818,7 +2818,7 @@
    "habilidade": {
     "nome": "Corte do Melhor Espadachim",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Dracule Mihawk",
@@ -2854,7 +2854,7 @@
    "habilidade": {
     "nome": "Boro Breath",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Kaidou",
@@ -2925,7 +2925,7 @@
    "habilidade": {
     "nome": "Desert Spada",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Crocodile",
@@ -2961,7 +2961,7 @@
    "habilidade": {
     "nome": "Punisher Magnético",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Eustass Kid",
@@ -2997,7 +2997,7 @@
    "habilidade": {
     "nome": "Punho de Magma",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Sakazuki",
@@ -3033,7 +3033,7 @@
    "habilidade": {
     "nome": "Getsuga Tensho",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ichigo Kurosaki",
@@ -3069,7 +3069,7 @@
    "habilidade": {
     "nome": "Sode no Shirayuki",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Rukia Kuchiki",
@@ -3140,7 +3140,7 @@
    "habilidade": {
     "nome": "Flecha Quincy",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Uryuu Ishida",
@@ -3176,7 +3176,7 @@
    "habilidade": {
     "nome": "Brazo Izquierda",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Yasutora Sado",
@@ -3212,7 +3212,7 @@
    "habilidade": {
     "nome": "Zabimaru",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Renji Abarai",
@@ -3248,7 +3248,7 @@
    "habilidade": {
     "nome": "Senbonzakura",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Byakuya Kuchiki",
@@ -3284,7 +3284,7 @@
    "habilidade": {
     "nome": "Nozarashi",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Kenpachi Zaraki",
@@ -3320,7 +3320,7 @@
    "habilidade": {
     "nome": "Hyorinmaru",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Toushirou Hitsugaya",
@@ -3426,7 +3426,7 @@
    "habilidade": {
     "nome": "Shunko",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Yoruichi Shihouin",
@@ -3462,7 +3462,7 @@
    "habilidade": {
     "nome": "Lanza del Relámpago",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Ulquiorra Cifer",
@@ -3498,7 +3498,7 @@
    "habilidade": {
     "nome": "Desgarrón",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Grimmjow Jaegerjaquez",
@@ -3534,7 +3534,7 @@
    "habilidade": {
     "nome": "Ryujin Jakka",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Shigekuni Genryuusai Yamamoto",
@@ -3570,7 +3570,7 @@
    "habilidade": {
     "nome": "Punho Divergente",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yuuji Itadori",
@@ -3641,7 +3641,7 @@
    "habilidade": {
     "nome": "Ressonância",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Nobara Kugisaki",
@@ -3712,7 +3712,7 @@
    "habilidade": {
     "nome": "Santuário Malevolente",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Sukuna",
@@ -3748,7 +3748,7 @@
    "habilidade": {
     "nome": "Corpo Celestial",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Maki Zenin",
@@ -3819,7 +3819,7 @@
    "habilidade": {
     "nome": "Modo Gorila",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Panda",
@@ -3855,7 +3855,7 @@
    "habilidade": {
     "nome": "Proporção 7",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Kento Nanami",
@@ -3926,7 +3926,7 @@
    "habilidade": {
     "nome": "Manipulação de Maldições",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Suguru Getou",
@@ -3962,7 +3962,7 @@
    "habilidade": {
     "nome": "Transfiguração Ociosa",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Mahito",
@@ -3998,7 +3998,7 @@
    "habilidade": {
     "nome": "Rika",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Yuuta Okkotsu",
@@ -4069,7 +4069,7 @@
    "habilidade": {
     "nome": "Vulcão",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Jougo",
@@ -4105,7 +4105,7 @@
    "habilidade": {
     "nome": "Detroit Smash",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Izuku Midoriya",
@@ -4141,7 +4141,7 @@
    "habilidade": {
     "nome": "Howitzer Impact",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Katsuki Bakugou",
@@ -4177,7 +4177,7 @@
    "habilidade": {
     "nome": "Fogo e Gelo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shouto Todoroki",
@@ -4248,7 +4248,7 @@
    "habilidade": {
     "nome": "Recipro Burst",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Tenya Iida",
@@ -4354,7 +4354,7 @@
    "habilidade": {
     "nome": "Língua de Sapo",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Tsuyu Asui",
@@ -4390,7 +4390,7 @@
    "habilidade": {
     "nome": "Dark Shadow",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Fumikage Tokoyami",
@@ -4426,7 +4426,7 @@
    "habilidade": {
     "nome": "United States of Smash",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "All Might",
@@ -4497,7 +4497,7 @@
    "habilidade": {
     "nome": "Prominence Burn",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Enji Todoroki",
@@ -4533,7 +4533,7 @@
    "habilidade": {
     "nome": "Penas Afiadas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Hawks",
@@ -4569,7 +4569,7 @@
    "habilidade": {
     "nome": "Decadência",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Tomura Shigaraki",
@@ -4605,7 +4605,7 @@
    "habilidade": {
     "nome": "Chamas Azuis",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Dabi",
@@ -4676,7 +4676,7 @@
    "habilidade": {
     "nome": "Roubo de Individualidade",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "All For One",
@@ -4712,7 +4712,7 @@
    "habilidade": {
     "nome": "Equipamento 3D",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Eren Jaeger (Anime) character image (845)",
@@ -4748,7 +4748,7 @@
    "habilidade": {
     "nome": "Lâminas Duplas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Mikasa Ackerman",
@@ -4889,7 +4889,7 @@
    "habilidade": {
     "nome": "Lança-Trovão",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Hange Zoe",
@@ -4960,7 +4960,7 @@
    "habilidade": {
     "nome": "Explosão Colossal",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Bertholdt Hoover",
@@ -5031,7 +5031,7 @@
    "habilidade": {
     "nome": "Arremesso de Pedras",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Zeke Yeager",
@@ -5067,7 +5067,7 @@
    "habilidade": {
     "nome": "Liderança",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Jean Kirstein",
@@ -5103,7 +5103,7 @@
    "habilidade": {
     "nome": "Disparada",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Connie Springer",
@@ -5139,7 +5139,7 @@
    "habilidade": {
     "nome": "Flecha Certeira",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Sasha Blouse",
@@ -5210,7 +5210,7 @@
    "habilidade": {
     "nome": "Mandíbula",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Porco Galliard",
@@ -5246,7 +5246,7 @@
    "habilidade": {
     "nome": "Respiração da Água",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Tanjirou Kamado",
@@ -5317,7 +5317,7 @@
    "habilidade": {
     "nome": "Relâmpago:Primeira Forma",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Zenitsu Agatsuma",
@@ -5353,7 +5353,7 @@
    "habilidade": {
     "nome": "Respiração da Fera",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Inosuke Hashibira",
@@ -5389,7 +5389,7 @@
    "habilidade": {
     "nome": "Respiração das Flores",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Kanao Tsuyuri",
@@ -5425,7 +5425,7 @@
    "habilidade": {
     "nome": "Calmaria",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Giyuu Tomioka",
@@ -5461,7 +5461,7 @@
    "habilidade": {
     "nome": "Purgatório",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Kyoujurou Rengoku",
@@ -5497,7 +5497,7 @@
    "habilidade": {
     "nome": "Veneno de Glicínia",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shinobu Kochou",
@@ -5533,7 +5533,7 @@
    "habilidade": {
     "nome": "Partitura",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Tengen Uzui",
@@ -5569,7 +5569,7 @@
    "habilidade": {
     "nome": "Respiração do Amor",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Mitsuri Kanroji",
@@ -5605,7 +5605,7 @@
    "habilidade": {
     "nome": "Respiração da Névoa",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Muichirou Tokitou",
@@ -5641,7 +5641,7 @@
    "habilidade": {
     "nome": "Respiração da Pedra",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Gyoumei Himejima",
@@ -5677,7 +5677,7 @@
    "habilidade": {
     "nome": "Destruição Assassina",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Akaza",
@@ -5713,7 +5713,7 @@
    "habilidade": {
     "nome": "Respiração da Lua",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Kokushibou",
@@ -5784,7 +5784,7 @@
    "habilidade": {
     "nome": "Lótus de Gelo",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Douma",
@@ -5890,7 +5890,7 @@
    "habilidade": {
     "nome": "Alquimia de Fogo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Roy Mustang",
@@ -5926,7 +5926,7 @@
    "habilidade": {
     "nome": "Tiro Preciso",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Riza Hawkeye",
@@ -5962,7 +5962,7 @@
    "habilidade": {
     "nome": "Punho de Pedra",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Alex Louis Armstrong",
@@ -6033,7 +6033,7 @@
    "habilidade": {
     "nome": "Braço da Destruição",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Scar",
@@ -6174,7 +6174,7 @@
    "habilidade": {
     "nome": "Muralha de Briggs",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Olivier Mira Armstrong",
@@ -6210,7 +6210,7 @@
    "habilidade": {
     "nome": "Pedra Filosofal",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Van Hohenheim",
@@ -6246,7 +6246,7 @@
    "habilidade": {
     "nome": "Ascensão Divina",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Father",
@@ -6562,7 +6562,7 @@
    "habilidade": {
     "nome": "Jajanken:Pedra",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Gon Freecss",
@@ -6598,7 +6598,7 @@
    "habilidade": {
     "nome": "Godspeed",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Killua Zoldyck",
@@ -6669,7 +6669,7 @@
    "habilidade": {
     "nome": "Soco à Distância",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Leorio Paradinight",
@@ -6775,7 +6775,7 @@
    "habilidade": {
     "nome": "Cem Tipos de Kannon",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Isaac Netero",
@@ -6811,7 +6811,7 @@
    "habilidade": {
     "nome": "Rei das Formigas",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Meruem",
@@ -6882,7 +6882,7 @@
    "habilidade": {
     "nome": "Agulhas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Illumi Zoldyck",
@@ -6918,7 +6918,7 @@
    "habilidade": {
     "nome": "Sol Doloroso",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Feitan",
@@ -6954,7 +6954,7 @@
    "habilidade": {
     "nome": "Forma Real",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Biscuit Krueger",
@@ -6990,7 +6990,7 @@
    "habilidade": {
     "nome": "Meteoro de Pégaso",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 3
    },
    "busca": "Pegasus Seiya",
@@ -7026,7 +7026,7 @@
    "habilidade": {
     "nome": "Cólera do Dragão",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Dragon Shiryuu",
@@ -7062,7 +7062,7 @@
    "habilidade": {
     "nome": "Pó de Diamante",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Cygnus Hyouga",
@@ -7133,7 +7133,7 @@
    "habilidade": {
     "nome": "Ave Fênix",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Phoenix Ikki",
@@ -7239,7 +7239,7 @@
    "habilidade": {
     "nome": "Grande Chifre",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Taurus Aldebaran",
@@ -7275,7 +7275,7 @@
    "habilidade": {
     "nome": "Explosão Galáctica",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Gemini Saga",
@@ -7311,7 +7311,7 @@
    "habilidade": {
     "nome": "Ondas do Inferno",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Cancer Deathmask",
@@ -7347,7 +7347,7 @@
    "habilidade": {
     "nome": "Cápsula do Poder",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Leo Aiolia",
@@ -7418,7 +7418,7 @@
    "habilidade": {
     "nome": "Cem Dragões",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Libra Dohko",
@@ -7454,7 +7454,7 @@
    "habilidade": {
     "nome": "Agulha Escarlate",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Scorpio Milo",
@@ -7490,7 +7490,7 @@
    "habilidade": {
     "nome": "Trovão Atômico",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Sagittarius Aiolos",
@@ -7526,7 +7526,7 @@
    "habilidade": {
     "nome": "Excalibur",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Capricorn Shura",
@@ -7562,7 +7562,7 @@
    "habilidade": {
     "nome": "Execução Aurora",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Aquarius Camus",
@@ -7598,7 +7598,7 @@
    "habilidade": {
     "nome": "Rosa Sangrenta",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Pisces Aphrodite",
@@ -7634,7 +7634,7 @@
    "habilidade": {
     "nome": "Espada de Hades",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Hades",
@@ -7670,7 +7670,7 @@
    "habilidade": {
     "nome": "Tridente",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Poseidon",
@@ -7706,7 +7706,7 @@
    "habilidade": {
     "nome": "Soco Sério",
     "efeito": "bonus",
-    "valor": 40,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Saitama",
@@ -7742,7 +7742,7 @@
    "habilidade": {
     "nome": "Incineração",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Genos",
@@ -7778,7 +7778,7 @@
    "habilidade": {
     "nome": "Telecinese Total",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Tatsumaki",
@@ -7814,7 +7814,7 @@
    "habilidade": {
     "nome": "Inferno Psíquico",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Fubuki",
@@ -7850,7 +7850,7 @@
    "habilidade": {
     "nome": "Punho Água Fluindo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Bang",
@@ -7956,7 +7956,7 @@
    "habilidade": {
     "nome": "Arte Marcial Caçadora",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Garou",
@@ -7992,7 +7992,7 @@
    "habilidade": {
     "nome": "Canhão de Colapso Estelar",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Boros",
@@ -8028,7 +8028,7 @@
    "habilidade": {
     "nome": "Ninjutsu Rápido",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Speed-o'-Sound Sonic",
@@ -8064,7 +8064,7 @@
    "habilidade": {
     "nome": "Espírito de Luta",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Metal Bat",
@@ -8100,7 +8100,7 @@
    "habilidade": {
     "nome": "Corte Atômico",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Atomic Samurai",
@@ -8136,7 +8136,7 @@
    "habilidade": {
     "nome": "Starburst Stream",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kazuto Kirigaya",
@@ -8172,7 +8172,7 @@
    "habilidade": {
     "nome": "Estocada Relâmpago",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Asuna Yuuki",
@@ -8208,7 +8208,7 @@
    "habilidade": {
     "nome": "Tiro Hecate",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Shino Asada",
@@ -8244,7 +8244,7 @@
    "habilidade": {
     "nome": "Vento Verde",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Suguha Kirigaya",
@@ -8280,7 +8280,7 @@
    "habilidade": {
     "nome": "Corte Samurai",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Klein",
@@ -8316,7 +8316,7 @@
    "habilidade": {
     "nome": "Mother's Rosario",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yuuki Konno",
@@ -8352,7 +8352,7 @@
    "habilidade": {
     "nome": "Rosa Azul",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Eugeo",
@@ -8423,7 +8423,7 @@
    "habilidade": {
     "nome": "Crisântemo Dourado",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Alice Zuberg",
@@ -8459,7 +8459,7 @@
    "habilidade": {
     "nome": "Rugido do Dragão de Fogo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Natsu Dragneel",
@@ -8530,7 +8530,7 @@
    "habilidade": {
     "nome": "Make de Gelo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Gray Fullbuster",
@@ -8566,7 +8566,7 @@
    "habilidade": {
     "nome": "Armadura do Céu",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Erza Scarlet",
@@ -8637,7 +8637,7 @@
    "habilidade": {
     "nome": "Rugido do Dragão do Céu",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Wendy Marvell",
@@ -8673,7 +8673,7 @@
    "habilidade": {
     "nome": "Dragão de Ferro",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Gajeel Redfox",
@@ -8709,7 +8709,7 @@
    "habilidade": {
     "nome": "Dragão do Raio",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Laxus Dreyar",
@@ -8780,7 +8780,7 @@
    "habilidade": {
     "nome": "Satan Soul",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Mirajane Strauss",
@@ -8816,7 +8816,7 @@
    "habilidade": {
     "nome": "Magia da Morte",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Zeref Dragneel",
@@ -8852,7 +8852,7 @@
    "habilidade": {
     "nome": "Rugido do Dragão Negro",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Acnologia",
@@ -8923,7 +8923,7 @@
    "habilidade": {
     "nome": "Dragão Branco de Olhos Azuis",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Seto Kaiba",
@@ -8994,7 +8994,7 @@
    "habilidade": {
     "nome": "Harpias",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Mai Kujaku",
@@ -9065,7 +9065,7 @@
    "habilidade": {
     "nome": "Anel do Milênio",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Yami Bakura",
@@ -9206,7 +9206,7 @@
    "habilidade": {
     "nome": "Choque do Trovão",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Pikachu",
@@ -9242,7 +9242,7 @@
    "habilidade": {
     "nome": "Pistola d'Água",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Kasumi",
@@ -9418,7 +9418,7 @@
    "habilidade": {
     "nome": "Fúria de Garras",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Nyarth",
@@ -9454,7 +9454,7 @@
    "habilidade": {
     "nome": "Psíquico",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Mewtwo",
@@ -9490,7 +9490,7 @@
    "habilidade": {
     "nome": "Lança-Chamas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Lizardon",
@@ -9526,7 +9526,7 @@
    "habilidade": {
     "nome": "Esfera de Aura",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Lucario",
@@ -9632,7 +9632,7 @@
    "habilidade": {
     "nome": "Fogo de Marte",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Rei Hino",
@@ -9668,7 +9668,7 @@
    "habilidade": {
     "nome": "Trovão de Júpiter",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Makoto Kino",
@@ -9704,7 +9704,7 @@
    "habilidade": {
     "nome": "Corrente do Amor de Vênus",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Minako Aino",
@@ -9810,7 +9810,7 @@
    "habilidade": {
     "nome": "Revolução Silenciosa",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Hotaru Tomoe",
@@ -9846,7 +9846,7 @@
    "habilidade": {
     "nome": "Tremor de Urano",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Haruka Tenou",
@@ -9882,7 +9882,7 @@
    "habilidade": {
     "nome": "Tsunami de Netuno",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Michiru Kaiou",
@@ -9918,7 +9918,7 @@
    "habilidade": {
     "nome": "Modo Berserk",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Shinji Ikari",
@@ -9989,7 +9989,7 @@
    "habilidade": {
     "nome": "Unidade 02",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Asuka Langley Souryuu",
@@ -10130,7 +10130,7 @@
    "habilidade": {
     "nome": "Modo Besta",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Mari Makinami Illustrious",
@@ -10201,7 +10201,7 @@
    "habilidade": {
     "nome": "Braço Mecânico",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Jet Black",
@@ -10237,7 +10237,7 @@
    "habilidade": {
     "nome": "Tiro Rápido",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Faye Valentine",
@@ -10308,7 +10308,7 @@
    "habilidade": {
     "nome": "Katana",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Vicious",
@@ -10344,7 +10344,7 @@
    "habilidade": {
     "nome": "Ferida do Vento",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Inuyasha",
@@ -10380,7 +10380,7 @@
    "habilidade": {
     "nome": "Flecha Sagrada",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Kagome Higurashi",
@@ -10416,7 +10416,7 @@
    "habilidade": {
     "nome": "Bakusaiga",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Sesshoumaru",
@@ -10452,7 +10452,7 @@
    "habilidade": {
     "nome": "Buraco do Vento",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Miroku",
@@ -10488,7 +10488,7 @@
    "habilidade": {
     "nome": "Hiraikotsu",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Sango",
@@ -10594,7 +10594,7 @@
    "habilidade": {
     "nome": "Flecha Purificadora",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Kikyou",
@@ -10630,7 +10630,7 @@
    "habilidade": {
     "nome": "Motosserra",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Denji",
@@ -10666,7 +10666,7 @@
    "habilidade": {
     "nome": "Martelo de Sangue",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Power",
@@ -10702,7 +10702,7 @@
    "habilidade": {
     "nome": "Demônio da Raposa",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Aki Hayakawa",
@@ -10843,7 +10843,7 @@
    "habilidade": {
     "nome": "Veterano Caçador",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kishibe",
@@ -10879,7 +10879,7 @@
    "habilidade": {
     "nome": "Demônio Bomba",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Reze",
@@ -10915,7 +10915,7 @@
    "habilidade": {
     "nome": "Herói do Inferno",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Pochita",
@@ -10986,7 +10986,7 @@
    "habilidade": {
     "nome": "Princesa dos Espinhos",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yor Forger",
@@ -11092,7 +11092,7 @@
    "habilidade": {
     "nome": "Fúria do Irmão",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Yuri Briar",
@@ -11233,7 +11233,7 @@
    "habilidade": {
     "nome": "Chute Invencível",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Manjirou Sano",
@@ -11269,7 +11269,7 @@
    "habilidade": {
     "nome": "Dragão de Toman",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ken Ryuuguuji",
@@ -11340,7 +11340,7 @@
    "habilidade": {
     "nome": "Fúria de Baji",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Keisuke Baji",
@@ -11376,7 +11376,7 @@
    "habilidade": {
     "nome": "Tigre",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Kazutora Hanemiya",
@@ -11447,7 +11447,7 @@
    "habilidade": {
     "nome": "Rei de Tenjiku",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Izana Kurokawa",
@@ -11483,7 +11483,7 @@
    "habilidade": {
     "nome": "Gigante Gentil",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Hakkai Shiba",
@@ -11519,7 +11519,7 @@
    "habilidade": {
     "nome": "Overdrive Hamon",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Jonathan Joestar",
@@ -11590,7 +11590,7 @@
    "habilidade": {
     "nome": "Star Platinum:The World",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Joutarou Kuujou",
@@ -11766,7 +11766,7 @@
    "habilidade": {
     "nome": "Stone Free",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Jolyne Kuujou",
@@ -11802,7 +11802,7 @@
    "habilidade": {
     "nome": "Killer Queen",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yoshikage Kira",
@@ -11838,7 +11838,7 @@
    "habilidade": {
     "nome": "Silver Chariot",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Jean Pierre Polnareff",
@@ -11874,7 +11874,7 @@
    "habilidade": {
     "nome": "Esmeralda Splash",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Noriaki Kakyouin",
@@ -11980,7 +11980,7 @@
    "habilidade": {
     "nome": "Espírito do Vento",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yuno",
@@ -12016,7 +12016,7 @@
    "habilidade": {
     "nome": "Dragão de Água",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Noelle Silva",
@@ -12052,7 +12052,7 @@
    "habilidade": {
     "nome": "Corte Dimensional",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Yami Sukehiro",
@@ -12123,7 +12123,7 @@
    "habilidade": {
     "nome": "Leoa Furiosa",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Mereoleona Vermillion",
@@ -12159,7 +12159,7 @@
    "habilidade": {
     "nome": "Raio Saltitante",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Luck Voltia",
@@ -12195,7 +12195,7 @@
    "habilidade": {
     "nome": "Bola de Fogo",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Magna Swing",
@@ -12266,7 +12266,7 @@
    "habilidade": {
     "nome": "Ovelha Cozinheira",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Charmy Pappitson",
@@ -12302,7 +12302,7 @@
    "habilidade": {
     "nome": "Demônio da Anti-Magia",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Liebe",
@@ -12338,7 +12338,7 @@
    "habilidade": {
     "nome": "Ataque Rápido",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Shouyou Hinata",
@@ -12479,7 +12479,7 @@
    "habilidade": {
     "nome": "Saque Assassino",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Tooru Oikawa",
@@ -12515,7 +12515,7 @@
    "habilidade": {
     "nome": "Cortada Cruzada",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Koutarou Bokuto",
@@ -12551,7 +12551,7 @@
    "habilidade": {
     "nome": "Canhão Canhoto",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Wakatoshi Ushijima",
@@ -12657,7 +12657,7 @@
    "habilidade": {
     "nome": "Ás de Karasuno",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Asahi Azumane",
@@ -12728,7 +12728,7 @@
    "habilidade": {
     "nome": "Meteoro Jam",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Taiga Kagami",
@@ -12764,7 +12764,7 @@
    "habilidade": {
     "nome": "Arremesso Sem Forma",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Daiki Aomine",
@@ -12835,7 +12835,7 @@
    "habilidade": {
     "nome": "Arremesso da Quadra Toda",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shintarou Midorima",
@@ -12941,7 +12941,7 @@
    "habilidade": {
     "nome": "Leigan",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yuusuke Urameshi",
@@ -12977,7 +12977,7 @@
    "habilidade": {
     "nome": "Espada Espiritual",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Kazuma Kuwabara",
@@ -13013,7 +13013,7 @@
    "habilidade": {
     "nome": "Chicote de Rosa",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kurama",
@@ -13049,7 +13049,7 @@
    "habilidade": {
     "nome": "Chamas Negras do Dragão",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Hiei",
@@ -13085,7 +13085,7 @@
    "habilidade": {
     "nome": "Onda Espiritual",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Genkai",
@@ -13121,7 +13121,7 @@
    "habilidade": {
     "nome": "100% de Poder",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Younger Toguro",
@@ -13157,7 +13157,7 @@
    "habilidade": {
     "nome": "Corpo Sagrado",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Shinobu Sensui",
@@ -13228,7 +13228,7 @@
    "habilidade": {
     "nome": "Punho do Rei",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Raizen",
@@ -13299,7 +13299,7 @@
    "habilidade": {
     "nome": "Lancelot",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Suzaku Kururugi",
@@ -13370,7 +13370,7 @@
    "habilidade": {
     "nome": "Guren",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kallen Stadtfeld",
@@ -13406,7 +13406,7 @@
    "habilidade": {
     "nome": "Marechal da Bruxa",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Cornelia li Britannia",
@@ -13477,7 +13477,7 @@
    "habilidade": {
     "nome": "Kagune Centopeia",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ken Kaneki",
@@ -13513,7 +13513,7 @@
    "habilidade": {
     "nome": "Kagune Ukaku",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Touka Kirishima",
@@ -13549,7 +13549,7 @@
    "habilidade": {
     "nome": "Kagune Rinkaku",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Rize Kamishiro",
@@ -13585,7 +13585,7 @@
    "habilidade": {
     "nome": "IXA",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Kishou Arima",
@@ -13621,7 +13621,7 @@
    "habilidade": {
     "nome": "Foice Jason",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Juuzou Suzuya",
@@ -13657,7 +13657,7 @@
    "habilidade": {
     "nome": "Gourmet",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Shuu Tsukiyama",
@@ -13693,7 +13693,7 @@
    "habilidade": {
     "nome": "Doujima",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Koutarou Amon",
@@ -13729,7 +13729,7 @@
    "habilidade": {
     "nome": "Coruja",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kuzen Yoshimura",
@@ -13765,7 +13765,7 @@
    "habilidade": {
     "nome": "???%",
     "efeito": "bonus",
-    "valor": 40,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Shigeo Kageyama",
@@ -13836,7 +13836,7 @@
    "habilidade": {
     "nome": "Telecinese",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Ritsu Kageyama",
@@ -13872,7 +13872,7 @@
    "habilidade": {
     "nome": "Espada Psíquica",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Teruki Hanazawa",
@@ -13943,7 +13943,7 @@
    "habilidade": {
     "nome": "Força do Sol",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Touichirou Suzuki",
@@ -13979,7 +13979,7 @@
    "habilidade": {
     "nome": "Zoltraak",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Frieren",
@@ -14015,7 +14015,7 @@
    "habilidade": {
     "nome": "Zoltraak Rápido",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Fern",
@@ -14051,7 +14051,7 @@
    "habilidade": {
     "nome": "Golpe do Guerreiro",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Stark",
@@ -14087,7 +14087,7 @@
    "habilidade": {
     "nome": "Espada do Herói",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Himmel",
@@ -14228,7 +14228,7 @@
    "habilidade": {
     "nome": "Magia Primordial",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Serie",
@@ -14264,7 +14264,7 @@
    "habilidade": {
     "nome": "Corte Sem Limites",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ubel",
@@ -14300,7 +14300,7 @@
    "habilidade": {
     "nome": "Exército das Sombras",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Jinwoo Sung",
@@ -14336,7 +14336,7 @@
    "habilidade": {
     "nome": "Dança da Espada",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Hae-In Cha",
@@ -14372,7 +14372,7 @@
    "habilidade": {
     "nome": "Presidente da Associação",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Gunhee Go",
@@ -14443,7 +14443,7 @@
    "habilidade": {
     "nome": "Cavaleiro Sangrento",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Igris",
@@ -14479,7 +14479,7 @@
    "habilidade": {
     "nome": "Formiga Rei",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Beru",
@@ -14515,7 +14515,7 @@
    "habilidade": {
     "nome": "Fera Branca",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yoonho Baek",
@@ -14621,7 +14621,7 @@
    "habilidade": {
     "nome": "Mais Forte da Humanidade",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Tsukasa Shishiou",
@@ -14657,7 +14657,7 @@
    "habilidade": {
     "nome": "Feiticeiro da Ciência",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Chrome",
@@ -14728,7 +14728,7 @@
    "habilidade": {
     "nome": "Guerreira Leoa",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Kohaku",
@@ -14764,7 +14764,7 @@
    "habilidade": {
     "nome": "Pegada do Diabo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shinra Kusakabe",
@@ -14800,7 +14800,7 @@
    "habilidade": {
     "nome": "Excalibur de Plasma",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Arthur Boyle",
@@ -14836,7 +14836,7 @@
    "habilidade": {
     "nome": "Explosão Escarlate",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Benimaru Shinmon",
@@ -14977,7 +14977,7 @@
    "habilidade": {
     "nome": "Adagas Gêmeas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Thorfinn",
@@ -15048,7 +15048,7 @@
    "habilidade": {
     "nome": "Gigante da Guerra",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Thorkell",
@@ -15154,7 +15154,7 @@
    "habilidade": {
     "nome": "Matadora de Dragões",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Guts",
@@ -15190,7 +15190,7 @@
    "habilidade": {
     "nome": "Falcão Branco",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Griffith",
@@ -15226,7 +15226,7 @@
    "habilidade": {
     "nome": "Comandante",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Casca",
@@ -15262,7 +15262,7 @@
    "habilidade": {
     "nome": "Imortal",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Nosferatu Zodd",
@@ -15298,7 +15298,7 @@
    "habilidade": {
     "nome": "Magia Elemental",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Schierke",
@@ -15369,7 +15369,7 @@
    "habilidade": {
     "nome": "Espada de Madeira",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Gintoki Sakata",
@@ -15440,7 +15440,7 @@
    "habilidade": {
     "nome": "Força Yato",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kagura",
@@ -15476,7 +15476,7 @@
    "habilidade": {
     "nome": "Vice-Comandante",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Toushirou Hijikata",
@@ -15512,7 +15512,7 @@
    "habilidade": {
     "nome": "Bazuca Sádica",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Sougo Okita",
@@ -15583,7 +15583,7 @@
    "habilidade": {
     "nome": "Kiheitai",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shinsuke Takasugi",
@@ -15689,7 +15689,7 @@
    "habilidade": {
     "nome": "Gelo de Espírito",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Emilia",
@@ -15725,7 +15725,7 @@
    "habilidade": {
     "nome": "Maça de Ferro",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Rem",
@@ -15761,7 +15761,7 @@
    "habilidade": {
     "nome": "Fura",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Ram",
@@ -15832,7 +15832,7 @@
    "habilidade": {
     "nome": "Santo da Espada",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Reinhard van Astrea",
@@ -15868,7 +15868,7 @@
    "habilidade": {
     "nome": "Magia dos Quatro Elementos",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Roswaal L. Mathers",
@@ -15974,7 +15974,7 @@
    "habilidade": {
     "nome": "God Blow",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Aqua",
@@ -16010,7 +16010,7 @@
    "habilidade": {
     "nome": "EXPLOSÃO!",
     "efeito": "bonus",
-    "valor": 40,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Megumin",
@@ -16081,7 +16081,7 @@
    "habilidade": {
     "nome": "Lich",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Wiz",
@@ -16117,7 +16117,7 @@
    "habilidade": {
     "nome": "Raio de Luz",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Yunyun",
@@ -16153,7 +16153,7 @@
    "habilidade": {
     "nome": "Lamento da Morte",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Ainz Ooal Gown",
@@ -16224,7 +16224,7 @@
    "habilidade": {
     "nome": "Lança Purificadora",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Shalltear Bloodfallen",
@@ -16295,7 +16295,7 @@
    "habilidade": {
     "nome": "Espadas de Gelo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Cocytus",
@@ -16331,7 +16331,7 @@
    "habilidade": {
     "nome": "Mestre de Artes Marciais",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Sebas Tian",
@@ -16367,7 +16367,7 @@
    "habilidade": {
     "nome": "Domadora de Feras",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Aura Bella Fiora",
@@ -16403,7 +16403,7 @@
    "habilidade": {
     "nome": "Terremoto",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Mare Bello Fiore",
@@ -16474,7 +16474,7 @@
    "habilidade": {
     "nome": "Chama do Inferno",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Benimaru",
@@ -16510,7 +16510,7 @@
    "habilidade": {
     "nome": "Corte Massacre",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shion",
@@ -16581,7 +16581,7 @@
    "habilidade": {
     "nome": "Assassino das Sombras",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Souei",
@@ -16617,7 +16617,7 @@
    "habilidade": {
     "nome": "Dragão da Tempestade",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Veldora Tempest",
@@ -16653,7 +16653,7 @@
    "habilidade": {
     "nome": "Drago Nova",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Milim Nava",
@@ -16724,7 +16724,7 @@
    "habilidade": {
     "nome": "Restrição Nível Zero",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Alucard",
@@ -16760,7 +16760,7 @@
    "habilidade": {
     "nome": "Harkonnen",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Seras Victoria",
@@ -16866,7 +16866,7 @@
    "habilidade": {
     "nome": "Fios Mortais",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Walter C. Dornez",
@@ -16902,7 +16902,7 @@
    "habilidade": {
     "nome": "Baby Flame",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Agumon",
@@ -16938,7 +16938,7 @@
    "habilidade": {
     "nome": "Petit Fire",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Gabumon",
@@ -16974,7 +16974,7 @@
    "habilidade": {
     "nome": "Ar Explosivo",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Patamon",
@@ -17010,7 +17010,7 @@
    "habilidade": {
     "nome": "Soco de Gato",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Tailmon",
@@ -17046,7 +17046,7 @@
    "habilidade": {
     "nome": "Mega Chama",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Greymon",
@@ -17082,7 +17082,7 @@
    "habilidade": {
     "nome": "Uivo Azul",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Garurumon",
@@ -17118,7 +17118,7 @@
    "habilidade": {
     "nome": "Força de Gaia",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "WarGreymon",
@@ -17154,7 +17154,7 @@
    "habilidade": {
     "nome": "Lobo Metálico",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "MetalGarurumon",
@@ -17190,7 +17190,7 @@
    "habilidade": {
     "nome": "Espada Transcendente",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Omegamon",
@@ -17261,7 +17261,7 @@
    "habilidade": {
     "nome": "Telecinese",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Momo Ayase",
@@ -17297,7 +17297,7 @@
    "habilidade": {
     "nome": "Maldição de Turbo Granny",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ken Takakura",
@@ -17333,7 +17333,7 @@
    "habilidade": {
     "nome": "Velocidade Fantasma",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Turbo Granny",
@@ -17369,7 +17369,7 @@
    "habilidade": {
     "nome": "Acrobática Sedosa",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Aira Shiratori",
@@ -17405,7 +17405,7 @@
    "habilidade": {
     "nome": "Punho do Deus da Pedra",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Jin Enjouji",
@@ -17511,7 +17511,7 @@
    "habilidade": {
     "nome": "Drible Monstro",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Meguru Bachira",
@@ -17547,7 +17547,7 @@
    "habilidade": {
     "nome": "Chute Canhão",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Rensuke Kunigami",
@@ -17583,7 +17583,7 @@
    "habilidade": {
     "nome": "Arrancada",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Hyouma Chigiri",
@@ -17619,7 +17619,7 @@
    "habilidade": {
     "nome": "Domínio Mágico",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Seishirou Nagi",
@@ -17655,7 +17655,7 @@
    "habilidade": {
     "nome": "Destruição Fria",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Rin Itoshi",
@@ -17691,7 +17691,7 @@
    "habilidade": {
     "nome": "Rei Egoísta",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shouei Barou",
@@ -17762,7 +17762,7 @@
    "habilidade": {
     "nome": "Mach 20",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Koro-sensei",
@@ -17833,7 +17833,7 @@
    "habilidade": {
     "nome": "Provocação",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Karma Akabane",
@@ -17869,7 +17869,7 @@
    "habilidade": {
     "nome": "Treinamento Militar",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Tadaomi Karasuma",
@@ -18080,7 +18080,7 @@
    "habilidade": {
     "nome": "Broca Giga",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Simon",
@@ -18116,7 +18116,7 @@
    "habilidade": {
     "nome": "Quem Diabos Você Pensa Que Sou",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Kamina",
@@ -18152,7 +18152,7 @@
    "habilidade": {
     "nome": "Rifle de Precisão",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Yoko Littner",
@@ -18223,7 +18223,7 @@
    "habilidade": {
     "nome": "Enkidu",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Viral",
@@ -18259,7 +18259,7 @@
    "habilidade": {
     "nome": "Kaiju Nº 8",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kafka Hibino",
@@ -18295,7 +18295,7 @@
    "habilidade": {
     "nome": "Canhão de Precisão",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Mina Ashiro",
@@ -18331,7 +18331,7 @@
    "habilidade": {
     "nome": "Machado Duplo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Kikoru Shinomiya",
@@ -18367,7 +18367,7 @@
    "habilidade": {
     "nome": "Estilo das Duas Espadas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Soushirou Hoshina",
@@ -18403,7 +18403,7 @@
    "habilidade": {
     "nome": "Arma de Gelo",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Reno Ichikawa",
@@ -18439,7 +18439,7 @@
    "habilidade": {
     "nome": "Magia do Rukh",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Aladdin",
@@ -18475,7 +18475,7 @@
    "habilidade": {
     "nome": "Amon",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Alibaba Saluja",
@@ -18511,7 +18511,7 @@
    "habilidade": {
     "nome": "Chute Fanalis",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Morgiana",
@@ -18547,7 +18547,7 @@
    "habilidade": {
     "nome": "Sete Djinns",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Sinbad",
@@ -18583,7 +18583,7 @@
    "habilidade": {
     "nome": "Magia das Trevas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Judar",
@@ -18619,7 +18619,7 @@
    "habilidade": {
     "nome": "Amakakeru Ryu no Hirameki",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Kenshin Himura",
@@ -18655,7 +18655,7 @@
    "habilidade": {
     "nome": "Futae no Kiwami",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Sanosuke Sagara",
@@ -18691,7 +18691,7 @@
    "habilidade": {
     "nome": "Estilo Kamiya",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Kaoru Kamiya",
@@ -18727,7 +18727,7 @@
    "habilidade": {
     "nome": "Gatotsu",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Hajime Saitou",
@@ -18763,7 +18763,7 @@
    "habilidade": {
     "nome": "Guren Kaina",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Makoto Shishio",
@@ -18799,7 +18799,7 @@
    "habilidade": {
     "nome": "Kodachi Duplo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Aoshi Shinomori",
@@ -18835,7 +18835,7 @@
    "habilidade": {
     "nome": "Hokuto Hyakuretsu Ken",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Kenshirou",
@@ -18871,7 +18871,7 @@
    "habilidade": {
     "nome": "Punho do Rei",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Raoh",
@@ -18942,7 +18942,7 @@
    "habilidade": {
     "nome": "Nanto Seiken",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Shin",
@@ -18978,7 +18978,7 @@
    "habilidade": {
     "nome": "Nanto Suichou Ken",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Rei",
@@ -19014,7 +19014,7 @@
    "habilidade": {
     "nome": "Canhão de Pedra",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Rudeus Greyrat",
@@ -19050,7 +19050,7 @@
    "habilidade": {
     "nome": "Magia da Água",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Roxy Migurdia",
@@ -19086,7 +19086,7 @@
    "habilidade": {
     "nome": "Espada do Deus",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Eris Boreas Greyrat",
@@ -19122,7 +19122,7 @@
    "habilidade": {
     "nome": "Magia Sem Encantamento",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Sylphiette",
@@ -19158,7 +19158,7 @@
    "habilidade": {
     "nome": "Lança Supard",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ruijerd Superdia",
@@ -19194,7 +19194,7 @@
    "habilidade": {
     "nome": "Deus Dragão",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Orsted",
@@ -19335,7 +19335,7 @@
    "habilidade": {
     "nome": "Lança Espiritual Chastiefol",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Harlequin",
@@ -19371,7 +19371,7 @@
    "habilidade": {
     "nome": "Martelo Gigante",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Diane",
@@ -19477,7 +19477,7 @@
    "habilidade": {
     "nome": "Cruel Sun",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Escanor",
@@ -19513,7 +19513,7 @@
    "habilidade": {
     "nome": "Full Counter",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Estarossa",
@@ -19689,7 +19689,7 @@
    "habilidade": {
     "nome": "Dempsey Roll",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ippo Makunouchi",
@@ -19725,7 +19725,7 @@
    "habilidade": {
     "nome": "Campeão Mundial",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Mamoru Takamura",
@@ -19796,7 +19796,7 @@
    "habilidade": {
     "nome": "Smash",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Takeshi Sendou",
@@ -19832,7 +19832,7 @@
    "habilidade": {
     "nome": "Flicker",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ryou Mashiba",
@@ -19868,7 +19868,7 @@
    "habilidade": {
     "nome": "Estilo Selvagem",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Bryan Hawk",
@@ -19904,7 +19904,7 @@
    "habilidade": {
     "nome": "Besta Sob o Luar",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Atsushi Nakajima",
@@ -19975,7 +19975,7 @@
    "habilidade": {
     "nome": "Corruption",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Chuuya Nakahara",
@@ -20011,7 +20011,7 @@
    "habilidade": {
     "nome": "Rashomon",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Ryuunosuke Akutagawa",
@@ -20082,7 +20082,7 @@
    "habilidade": {
     "nome": "Tigre de Bolso",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Taiga Aisaka",
@@ -20223,7 +20223,7 @@
    "habilidade": {
     "nome": "Rugido da Floresta",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Totoro",
@@ -20259,7 +20259,7 @@
    "habilidade": {
     "nome": "Princesa dos Lobos",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "San",
@@ -20295,7 +20295,7 @@
    "habilidade": {
     "nome": "Flecha Amaldiçoada",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Ashitaka",
@@ -20366,7 +20366,7 @@
    "habilidade": {
     "nome": "Dragão do Rio",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Haku",
@@ -20402,7 +20402,7 @@
    "habilidade": {
     "nome": "Magia do Mago",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Howl",
@@ -20438,7 +20438,7 @@
    "habilidade": {
     "nome": "Demônio do Fogo",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Calcifer",
@@ -20474,7 +20474,7 @@
    "habilidade": {
     "nome": "Vassoura Voadora",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Kiki",
@@ -20580,7 +20580,7 @@
    "habilidade": {
     "nome": "Murasame",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Akame",
@@ -20616,7 +20616,7 @@
    "habilidade": {
     "nome": "Incursio",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Tatsumi",
@@ -20687,7 +20687,7 @@
    "habilidade": {
     "nome": "Lionelle",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Leone",
@@ -20723,7 +20723,7 @@
    "habilidade": {
     "nome": "Pumpkin",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Mine",
@@ -20794,7 +20794,7 @@
    "habilidade": {
     "nome": "Caçadora de Bruxas",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Maka Albarn",
@@ -20830,7 +20830,7 @@
    "habilidade": {
     "nome": "Ressonância",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Soul Eater Evans",
@@ -20866,7 +20866,7 @@
    "habilidade": {
     "nome": "Velocidade Estelar",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Black☆Star",
@@ -20902,7 +20902,7 @@
    "habilidade": {
     "nome": "Simetria Perfeita",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Death the Kid",
@@ -20938,7 +20938,7 @@
    "habilidade": {
     "nome": "Chop Shinigami",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Shinigami",
@@ -20974,7 +20974,7 @@
    "habilidade": {
     "nome": "Vetor de Flechas",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Medusa Gorgon",
@@ -21010,7 +21010,7 @@
    "habilidade": {
     "nome": "Sekki",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Yato",
@@ -21116,7 +21116,7 @@
    "habilidade": {
     "nome": "Deusa da Guerra",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Bishamonten",
@@ -21187,7 +21187,7 @@
    "habilidade": {
     "nome": "Incinerador",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Reg",
@@ -21293,7 +21293,7 @@
    "habilidade": {
     "nome": "Imovível",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Ozen",
@@ -21399,7 +21399,7 @@
    "habilidade": {
     "nome": "Gravidade",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Lance Crown",
@@ -21435,7 +21435,7 @@
    "habilidade": {
     "nome": "Explosão",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Dot Barrett",
@@ -21506,7 +21506,7 @@
    "habilidade": {
     "nome": "Marionetes",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Abel Walker",
@@ -21542,7 +21542,7 @@
    "habilidade": {
     "nome": "Magia Suprema",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Innocent Zero",
@@ -21648,7 +21648,7 @@
    "habilidade": {
     "nome": "Estrela Nascente",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 1
    },
    "busca": "Ruby Hoshino",
@@ -21754,7 +21754,7 @@
    "habilidade": {
     "nome": "Kamehameha Super Saiyajin",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Goku Super Saiyan",
@@ -21790,7 +21790,7 @@
    "habilidade": {
     "nome": "Kamehameha SSJ2",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Goku Super Saiyan 2",
@@ -21826,7 +21826,7 @@
    "habilidade": {
     "nome": "Punho do Dragão",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Goku Super Saiyan 3",
@@ -21862,7 +21862,7 @@
    "habilidade": {
     "nome": "Kamehameha Divino",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Goku Super Saiyan God",
@@ -21898,7 +21898,7 @@
    "habilidade": {
     "nome": "Kamehameha Azul",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Goku Super Saiyan Blue",
@@ -21969,7 +21969,7 @@
    "habilidade": {
     "nome": "Kamehameha",
     "efeito": "bonus",
-    "valor": 15,
+    "valor": 4,
     "custo": 2
    },
    "busca": "Kid Goku",
@@ -22005,7 +22005,7 @@
    "habilidade": {
     "nome": "Final Flash",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Vegeta Super Saiyan",
@@ -22041,7 +22041,7 @@
    "habilidade": {
     "nome": "Explosão Final",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Majin Vegeta",
@@ -22077,7 +22077,7 @@
    "habilidade": {
     "nome": "Final Flash Azul",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Vegeta Super Saiyan Blue",
@@ -22113,7 +22113,7 @@
    "habilidade": {
     "nome": "Ego Superior",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Vegeta Ultra Ego",
@@ -22149,7 +22149,7 @@
    "habilidade": {
     "nome": "Kamehameha Pai e Filho",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Gohan Super Saiyan 2",
@@ -22185,7 +22185,7 @@
    "habilidade": {
     "nome": "Masenko Místico",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Ultimate Gohan",
@@ -22221,7 +22221,7 @@
    "habilidade": {
     "nome": "Makankosappo Fera",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Gohan Beast",
@@ -22257,7 +22257,7 @@
    "habilidade": {
     "nome": "Espada do Futuro",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Future Trunks Super Saiyan",
@@ -22293,7 +22293,7 @@
    "habilidade": {
     "nome": "Death Ball Dourada",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Golden Frieza",
@@ -22329,7 +22329,7 @@
    "habilidade": {
     "nome": "Kamehameha Solar",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Perfect Cell",
@@ -22365,7 +22365,7 @@
    "habilidade": {
     "nome": "Rasengan Gigante",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Naruto Shippuden",
@@ -22401,7 +22401,7 @@
    "habilidade": {
     "nome": "Rasenshuriken",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Naruto Sage Mode",
@@ -22437,7 +22437,7 @@
    "habilidade": {
     "nome": "Bijuu Dama",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Naruto Kurama Chakra Mode",
@@ -22473,7 +22473,7 @@
    "habilidade": {
     "nome": "Rasenshuriken dos Seis Caminhos",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Naruto Six Paths Sage Mode",
@@ -22509,7 +22509,7 @@
    "habilidade": {
     "nome": "Modo Baryon",
     "efeito": "bonus",
-    "valor": 35,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Naruto Baryon Mode",
@@ -22545,7 +22545,7 @@
    "habilidade": {
     "nome": "Chidori Nagashi",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Sasuke Curse Mark",
@@ -22581,7 +22581,7 @@
    "habilidade": {
     "nome": "Amaterasu",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Sasuke Mangekyou Sharingan",
@@ -22652,7 +22652,7 @@
    "habilidade": {
     "nome": "Indra's Arrow",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Sasuke Rinnegan",
@@ -22723,7 +22723,7 @@
    "habilidade": {
     "nome": "Susanoo Perfeito de Kakashi",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Kakashi Perfect Susanoo",
@@ -22759,7 +22759,7 @@
    "habilidade": {
     "nome": "Lâmina Branca Mirim",
     "efeito": "bonus",
-    "valor": 10,
+    "valor": 3,
     "custo": 2
    },
    "busca": "Kakashi Hatake Kid",
@@ -22830,7 +22830,7 @@
    "habilidade": {
     "nome": "Limbo",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Madara Six Paths",
@@ -22866,7 +22866,7 @@
    "habilidade": {
     "nome": "Portão da Visão",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Rock Lee Gates",
@@ -22902,7 +22902,7 @@
    "habilidade": {
     "nome": "Jet Pistol",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Luffy Gear Second",
@@ -22938,7 +22938,7 @@
    "habilidade": {
     "nome": "Gomu Gomu no Elephant Gun",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Luffy Gear Third",
@@ -22974,7 +22974,7 @@
    "habilidade": {
     "nome": "Kong Gun",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Luffy Gear Fourth Boundman",
@@ -23010,7 +23010,7 @@
    "habilidade": {
     "nome": "Bajrang Gun",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Luffy Gear 5",
@@ -23046,7 +23046,7 @@
    "habilidade": {
     "nome": "Rei do Inferno",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Zoro Wano",
@@ -23082,7 +23082,7 @@
    "habilidade": {
     "nome": "Ifrit Jambe",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Sanji Raid Suit",
@@ -23118,7 +23118,7 @@
    "habilidade": {
     "nome": "Getsuga Tensho Negro",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Ichigo Bankai",
@@ -23154,7 +23154,7 @@
    "habilidade": {
     "nome": "Cero Hollow",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Ichigo Hollow Mask",
@@ -23190,7 +23190,7 @@
    "habilidade": {
     "nome": "Gran Rey Cero",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Vasto Lorde Ichigo",
@@ -23226,7 +23226,7 @@
    "habilidade": {
     "nome": "Mugetsu",
     "efeito": "bonus",
-    "valor": 35,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Ichigo Mugetsu",
@@ -23262,7 +23262,7 @@
    "habilidade": {
     "nome": "Duas Zanpakutō",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Ichigo True Bankai",
@@ -23298,7 +23298,7 @@
    "habilidade": {
     "nome": "Azul",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 3
    },
    "busca": "Satoru Gojo young",
@@ -23334,7 +23334,7 @@
    "habilidade": {
     "nome": "Vazio Infinito",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Gojo Unlimited Void",
@@ -23370,7 +23370,7 @@
    "habilidade": {
     "nome": "Fuga",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Sukuna Heian",
@@ -23406,7 +23406,7 @@
    "habilidade": {
     "nome": "Shoot Style",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Deku Full Cowl",
@@ -23442,7 +23442,7 @@
    "habilidade": {
     "nome": "Detroit Smash 100%",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Deku 100%",
@@ -23548,7 +23548,7 @@
    "habilidade": {
     "nome": "Plus Ultra",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "All Might Prime",
@@ -23584,7 +23584,7 @@
    "habilidade": {
     "nome": "Punho Endurecido",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Attack Titan (Anime) character image (Eren Jaeger)",
@@ -23655,7 +23655,7 @@
    "habilidade": {
     "nome": "O Rumbling",
     "efeito": "bonus",
-    "valor": 35,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Eren Jaeger (Anime) character image (Founding Titan)",
@@ -23691,7 +23691,7 @@
    "habilidade": {
     "nome": "Explosão Colossal",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Armin Colossal Titan",
@@ -23727,7 +23727,7 @@
    "habilidade": {
     "nome": "Despertar Ackerman",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Mikasa Survey Corps",
@@ -23763,7 +23763,7 @@
    "habilidade": {
     "nome": "Lâmina Giratória",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Levi Ackerman captain",
@@ -23799,7 +23799,7 @@
    "habilidade": {
     "nome": "Dança do Deus do Fogo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 2
    },
    "busca": "Tanjiro Hinokami Kagura",
@@ -23835,7 +23835,7 @@
    "habilidade": {
     "nome": "Lâmina Vermelha",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 4
    },
    "busca": "Tanjiro Demon Slayer Mark",
@@ -23871,7 +23871,7 @@
    "habilidade": {
     "nome": "Sangue Explosivo",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 3
    },
    "busca": "Nezuko awakened",
@@ -23907,7 +23907,7 @@
    "habilidade": {
     "nome": "Deus do Trovão",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Zenitsu Flaming Thunder God",
@@ -23943,7 +23943,7 @@
    "habilidade": {
     "nome": "Pedra Filosofal",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Edward Elric State Alchemist",
@@ -24014,7 +24014,7 @@
    "habilidade": {
     "nome": "Jajanken Adulto",
     "efeito": "bonus",
-    "valor": 35,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Adult Gon",
@@ -24050,7 +24050,7 @@
    "habilidade": {
     "nome": "Godspeed:Whirlwind",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 4
    },
    "busca": "Killua Godspeed",
@@ -24086,7 +24086,7 @@
    "habilidade": {
     "nome": "Cometa de Pégaso",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 3
    },
    "busca": "Pegasus Seiya cloth second",
@@ -24122,7 +24122,7 @@
    "habilidade": {
     "nome": "Meteoro de Sagitário",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Seiya Sagittarius cloth",
@@ -24158,7 +24158,7 @@
    "habilidade": {
     "nome": "Meteoro de Pégaso Divino",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Pegasus Seiya God Cloth",
@@ -24194,7 +24194,7 @@
    "habilidade": {
     "nome": "Excalibur",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Dragon Shiryu God Cloth",
@@ -24230,7 +24230,7 @@
    "habilidade": {
     "nome": "Execução Aurora",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Cygnus Hyoga God Cloth",
@@ -24266,7 +24266,7 @@
    "habilidade": {
     "nome": "Tempestade Nebular",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Andromeda Shun God Cloth",
@@ -24302,7 +24302,7 @@
    "habilidade": {
     "nome": "Golpe Fantasma de Fênix",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Phoenix Ikki God Cloth",
@@ -24338,7 +24338,7 @@
    "habilidade": {
     "nome": "Mago Negro",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Yami Yugi",
@@ -24374,7 +24374,7 @@
    "habilidade": {
     "nome": "Exodia, o Proibido",
     "efeito": "bonus",
-    "valor": 35,
+    "valor": 10,
     "custo": 5
    },
    "busca": "Atem Pharaoh",
@@ -24410,7 +24410,7 @@
    "habilidade": {
     "nome": "The Eclipse",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 4
    },
    "busca": "Kirito Alicization",
@@ -24446,7 +24446,7 @@
    "habilidade": {
     "nome": "Lótus Explosiva",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 4
    },
    "busca": "Natsu Dragon Force",
@@ -24482,7 +24482,7 @@
    "habilidade": {
     "nome": "Chamas do Dragão do Raio",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Natsu Lightning Flame Dragon Mode",
@@ -24518,7 +24518,7 @@
    "habilidade": {
     "nome": "Dynamax",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 3
    },
    "busca": "Ash Ketchum Journeys",
@@ -24554,7 +24554,7 @@
    "habilidade": {
     "nome": "Ação de Graças Cósmica",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 5,
     "custo": 3
    },
    "busca": "Super Sailor Moon",
@@ -24590,7 +24590,7 @@
    "habilidade": {
     "nome": "Coração de Prata Eterno",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Eternal Sailor Moon",
@@ -24661,7 +24661,7 @@
    "habilidade": {
     "nome": "Despertar do EVA-01",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 4
    },
    "busca": "Evangelion Unit-01",
@@ -24697,7 +24697,7 @@
    "habilidade": {
     "nome": "Bakuryuuha",
     "efeito": "bonus",
-    "valor": 20,
+    "valor": 6,
     "custo": 3
    },
    "busca": "Inuyasha full demon",
@@ -24733,7 +24733,7 @@
    "habilidade": {
     "nome": "Herói do Inferno",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Chainsaw Man hybrid",
@@ -24769,7 +24769,7 @@
    "habilidade": {
     "nome": "Rolo Compressor",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "DIO",
@@ -24805,7 +24805,7 @@
    "habilidade": {
     "nome": "Lâmina Negra",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Asta Black Asta Devil Union",
@@ -24841,7 +24841,7 @@
    "habilidade": {
     "nome": "Leigan Mazoku",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 7,
     "custo": 4
    },
    "busca": "Yusuke Mazoku",
@@ -24912,7 +24912,7 @@
    "habilidade": {
     "nome": "Monarca das Sombras",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Shadow Monarch",
@@ -24948,7 +24948,7 @@
    "habilidade": {
     "nome": "Belzebu",
     "efeito": "bonus",
-    "valor": 25,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Rimuru Demon Lord",
@@ -24984,7 +24984,7 @@
    "habilidade": {
     "nome": "Armadura Berserker",
     "efeito": "bonus",
-    "valor": 30,
+    "valor": 8,
     "custo": 5
    },
    "busca": "Guts Berserker Armor",

@@ -125,6 +125,10 @@ ok(!empty($g['carta']['visual']['sexto']), '6º atributo com nome do anime na ca
 ok(($g['sinergia'][$anime] ?? 0) === 3, "sinergia de $anime com 4 cartas: +3%");
 $est = json_decode((string)db()->query('SELECT estado FROM partidas WHERE id = ' . (int)$p['id'])->fetchColumn(), true);
 ok(($est['estrelas']['1'][$alvo] ?? 0) === 3, 'a carta fundida entra na partida com 2★ (nível 3)');
+// Garante que o jogador escolhe a 1ª rodada (se o computador ganhar todas, ele nunca escolheria).
+$est['vez'] = 1;
+db()->prepare('UPDATE partidas SET estado = ? WHERE id = ?')->execute([json_encode($est), (int)$p['id']]);
+$p = chamar($jar, 'partida', 'estado', null, ['id' => $p['id']])['partida'];
 $viuEnergia = false;
 for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
     if ($p['jogo']['minha_vez']) {
