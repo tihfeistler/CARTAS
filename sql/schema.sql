@@ -353,3 +353,14 @@ CREATE TABLE IF NOT EXISTS decks_salvos (
   PRIMARY KEY (usuario_id, slot),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Missões de nível: liberam ao chegar ao nível (config missoes_nivel), o progresso conta a partir daí
+CREATE TABLE IF NOT EXISTS missoes_nivel (
+  usuario_id INT NOT NULL,
+  missao VARCHAR(20) NOT NULL,
+  progresso INT NOT NULL DEFAULT 0,
+  resgatada TINYINT(1) NOT NULL DEFAULT 0,
+  liberada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, missao),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

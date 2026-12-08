@@ -998,3 +998,19 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .ms-carta .adm-mini { width: 40px; height: 54px; border-radius: 6px; object-fit: cover; }
 @media (max-width: 900px) { .ms-diarias { grid-template-columns: 1fr; } .ms-topo { flex-wrap: wrap; } .ms-esp { flex-wrap: wrap; } }
 .lb-nov-bts button.lb-bt-forte { background: linear-gradient(180deg, #4ade80, #16a34a); border-color: #4ade80; color: #052e16; }
+/* missões da semana e de nível */
+.ms-diarias.c4 { grid-template-columns: repeat(4, 1fr); }
+.ms-niveis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.ms-nv { padding-top: 22px; }
+.ms-nv .ms-nome { font-size: 14px; min-height: 36px; }
+.ms-nv .ms-ico { width: 44px; height: 44px; font-size: 24px; }
+.ms-nv-selo { position: absolute; top: 10px; right: 10px; font-size: 12px; font-weight: 900; padding: 2px 9px; border-radius: 99px;
+  background: linear-gradient(90deg, #a78bfa, #22d3ee); color: #0b0616; }
+.ms-nv .ms-pe { flex-wrap: wrap; }
+.ms-nv .ms-premio { font-size: 13px; white-space: normal; }
+.ms-premio i { font-style: normal; font-size: 11px; font-weight: 800; }
+.ms-premio i.r-rara { color: var(--rara); } .ms-premio i.r-epica { color: var(--epica); } .ms-premio i.r-lendaria { color: var(--lendaria); }
+.ms-card.bloq { opacity: .55; filter: grayscale(.6); border-style: dashed; }
+.ms-card.bloq .ms-nv-selo { background: #ffffff33; color: var(--texto); }
+.ms-bloq { color: var(--apagado); font-size: 12px; }
+@media (max-width: 1100px) { .ms-niveis { grid-template-columns: repeat(2, 1fr); } .ms-diarias.c4 { grid-template-columns: repeat(2, 1fr); } }

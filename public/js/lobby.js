@@ -290,10 +290,17 @@ async function abrirResgate(tipo) {
     let itens = [];
     if (tipo === 'missoes') {
       const j = await api('extras', 'missoes', { _get: {} });
-      itens = (j.diarias || []).filter((d) => d.progresso >= d.meta && !d.resgatada)
-        .map((d) => ({ ico: d.bau ? '🎁' : '📅', nome: d.texto, sub: d.bau ? 'Baú das missões do dia' : 'Missão do dia', moedas: d.premio, acao: () => api('extras', 'resgatar_diaria', { idx: d.idx }) }))
-        .concat((j.missoes || []).filter((m) => m.progresso >= m.meta && !m.resgatada)
-          .map((m) => ({ ico: '⭐', nome: m.titulo, sub: m.premio_carta ? `+ ${nomeCarta(m.premio_carta)}` : 'Missão especial', moedas: m.premio_moedas, acao: () => api('extras', 'resgatar', { id: m.id }) })));
+      const pr = (m) => m.progresso >= m.meta && !m.resgatada;
+      const RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
+      itens = [...(j.diarias || []), ...(j.semanais || [])].filter(pr)
+        .map((d) => ({ ico: d.bau ? '🎁' : d.idx >= 10 ? '🗓️' : '📅', nome: d.texto, sub: d.bau ? (d.idx >= 10 ? 'Baú da semana' : 'Baú do dia') : d.idx >= 10 ? 'Missão da semana' : 'Missão do dia',
+          moedas: d.premio, chave: { tipo: 'd', id: d.idx } }))
+        .concat((j.nivel || []).filter((m) => m.liberada && pr(m))
+          .map((m) => ({ ico: '⭐', nome: m.texto, sub: `Missão de nível ${m.nivel}${m.carta_raridade ? ` · + carta ${RAR[m.carta_raridade]}` : ''}`, moedas: m.premio, chave: { tipo: 'n', id: m.id } })))
+        .concat((j.missoes || []).filter(pr)
+          .map((m) => ({ ico: '✨', nome: m.titulo, sub: m.premio_carta ? `+ ${nomeCarta(m.premio_carta)}` : 'Missão especial', moedas: m.premio_moedas, chave: { tipo: 'm', id: m.id } })));
+      itens.forEach((i) => (i.acao = async () => { const r = await coletarMissoes([i.chave]); return { moedas: r.moedas }; }));
+      itens.sort((a, b) => (a.ico === '🎁') - (b.ico === '🎁'));
     } else {
       const p = (await api('conta', 'perfil', { _get: {} })).perfil;
       itens = p.conquistas.filter((c) => c.para_resgatar).map((c) => {

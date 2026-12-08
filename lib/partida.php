@@ -298,6 +298,12 @@ function partida_premiar(array &$p): void
             if (in_array($p['modo'], ['ia', 'online'], true)) {
                 missoes_registrar($uid, 'vencer_' . $p['modo']);
             }
+            if ($p['modo'] === 'online' && empty($p['estado']['casual'])) {
+                missoes_registrar($uid, 'vencer_ranqueado');
+            }
+            if (isset($p['estado']['historia'])) {
+                missoes_registrar($uid, 'vencer_historia');
+            }
             if ($p['modo'] === 'ia' && $p['nivel_ia'] === 'dificil') {
                 missoes_registrar($uid, 'vencer_dificil');
             }

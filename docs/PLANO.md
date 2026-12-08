@@ -62,6 +62,7 @@ O servidor é quem decide tudo (embaralha, compara, guarda o estado). O navegado
 - **Tutorial** (lib/tutorial.php, public/js/tutorial.js, config `tutorial`): partida guiada de 5 cartas e até 8 rodadas contra o Treinador, com cartas fixas em ordem (atributo alto, golpe com energia cheia, Capitã) e par ou ímpar sempre a favor. Um balão explica cada passo e destaca o que clicar. A 1ª vitória paga 200 moedas (usuarios.tutorial_feito). Aparece no Início para quem ainda não fez e em "Como se joga".
 - Evoluir: na Coleção, clicando na carta, repetidas viram estrelas: 2★ gasta 1 repetida, 3★ gasta 2, 4★ gasta 3, 5★ gasta 4 (10 no total).
 - Álbuns: completar todas as cartas de um anime paga 60 moedas por carta do álbum (uma vez por anime).
+- **Missões da semana e de nível** (08/12): 4 missões da semana sorteadas toda segunda (Brasília) + baú da semana (300), guardadas na tabela diarias com dia = segunda e idx 10+. 10 missões de nível (config `missoes_nivel`, tabela missoes_nivel) que liberam ao chegar ao nível 2, 3, 4, 5, 6, 8, 10, 12, 15 e 20; o progresso conta a partir daí; prêmios de 150 a 1500 moedas e algumas dão carta Rara/Épica/Lendária (de preferência nova). O sorteio das diárias passou de 8 para 15 tipos.
 - Missões do dia: 3 sorteadas por jogador a cada dia (vira à meia-noite de Brasília), de 50 a 150 moedas, e um baú de 150 moedas ao completar as 3.
 
 ## Próximos passos (sugestões)

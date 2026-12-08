@@ -14,7 +14,8 @@ api(function (string $acao, array $in, string $metodo) {
     switch ($acao) {
         case 'novidades': // para o início: eventos, presentes não vistos e missões prontas para resgatar
             $pronta = fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada'];
-            $prontas = count(array_filter(missoes_do_jogador($uid), $pronta)) + count(array_filter(diarias_do_jogador($uid), $pronta));
+            $prontas = count(array_filter(missoes_do_jogador($uid), $pronta)) + count(array_filter(diarias_do_jogador($uid), $pronta))
+                + count(array_filter(semanais_do_jogador($uid), $pronta)) + count(array_filter(nm_lista($uid), $pronta));
             $diarias = diarias_do_jogador($uid);
             return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas, 'destaque' => dq_atual(), 'conquistas_prontas' => pf_prontas($uid),
                 // para o lobby: divisão, decks, arena do fundo e missões do dia
@@ -27,7 +28,16 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
 
         case 'missoes':
-            return ['missoes' => missoes_do_jogador($uid), 'diarias' => diarias_do_jogador($uid)];
+            require_once __DIR__ . '/../lib/nivel.php';
+            return ['missoes' => missoes_do_jogador($uid), 'diarias' => diarias_do_jogador($uid), 'semanais' => semanais_do_jogador($uid),
+                'nivel' => nm_lista($uid), 'meu_nivel' => xp_nivel((int)usuario($uid)['xp'])['nivel']];
+
+        case 'resgatar_nivel': // missão de nível
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $r = nm_resgatar($uid, (string)($in['id'] ?? ''));
+            return ['premio' => $r, 'usuario' => usuario($uid)];
 
         case 'resgatar_diaria':
             if ($metodo !== 'POST') {

@@ -121,6 +121,42 @@ $config = [
         ['usar_golpe', 4, 70, 'Use 4 golpes'],
         ['sinergia', 5, 70, 'Vença 5 rodadas com bônus de sinergia'],
         ['abrir_pacote', 1, 50, 'Abra 1 pacote'],
+        ['jogar', 5, 90, 'Jogue 5 partidas'],
+        ['vencer_online', 1, 100, 'Vença 1 partida online'],
+        ['vencer_ranqueado', 1, 120, 'Vença 1 partida ranqueada'],
+        ['vencer_historia', 1, 90, 'Vença 1 fase do Modo História'],
+        ['usar_golpe', 8, 100, 'Use 8 golpes'],
+        ['rodadas', 40, 120, 'Vença 40 rodadas'],
+        ['evoluir', 1, 80, 'Faça 1 fusão de cartas'],
+    ],
+    // Missões da semana (viram na segunda-feira, Brasília): 4 sorteadas + baú da semana ao completar as 4.
+    'semanais_qtd' => 4,
+    'semanais_bau' => 300,
+    'semanais' => [  // [objetivo, meta, moedas, texto]
+        ['vencer', 15, 200, 'Vença 15 partidas'],
+        ['jogar', 25, 180, 'Jogue 25 partidas'],
+        ['vencer_online', 5, 250, 'Vença 5 partidas online'],
+        ['vencer_dificil', 3, 220, 'Vença 3 Batalhas no difícil'],
+        ['rodadas', 150, 200, 'Vença 150 rodadas'],
+        ['usar_golpe', 30, 180, 'Use 30 golpes'],
+        ['sinergia', 30, 180, 'Vença 30 rodadas com bônus de sinergia'],
+        ['abrir_pacote', 5, 180, 'Abra 5 pacotes'],
+        ['vencer_historia', 4, 220, 'Vença 4 fases do Modo História'],
+        ['evoluir', 3, 180, 'Faça 3 fusões de cartas'],
+    ],
+    // Missões de nível: liberam quando o jogador chega ao nível; o progresso conta a partir daí.
+    // [id, nível, objetivo, meta, moedas, raridade da carta de prêmio (ou null), texto]
+    'missoes_nivel' => [
+        ['n2', 2, 'vencer_ia', 3, 150, null, 'Vença 3 Batalhas contra a IA'],
+        ['n3', 3, 'vencer_online', 1, 200, null, 'Vença sua 1ª partida online'],
+        ['n4', 4, 'vencer_historia', 3, 200, 'rara', 'Vença 3 fases do Modo História'],
+        ['n5', 5, 'evoluir', 1, 250, null, 'Faça sua 1ª fusão de cartas'],
+        ['n6', 6, 'sinergia', 20, 250, null, 'Vença 20 rodadas com bônus de sinergia'],
+        ['n8', 8, 'vencer_ranqueado', 5, 400, 'epica', 'Vença 5 partidas ranqueadas'],
+        ['n10', 10, 'vencer_dificil', 5, 500, 'epica', 'Vença 5 Batalhas no difícil'],
+        ['n12', 12, 'rodadas', 300, 600, null, 'Vença 300 rodadas'],
+        ['n15', 15, 'vencer', 50, 800, 'lendaria', 'Vença 50 partidas'],
+        ['n20', 20, 'vencer_ranqueado', 25, 1500, 'lendaria', 'Vença 25 partidas ranqueadas'],
     ],
     'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
     'venda_repetida' => [          // moedas por carta repetida vendida
