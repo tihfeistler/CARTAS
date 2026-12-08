@@ -680,10 +680,10 @@ function atualizarPlacar(g) {
   $('#cabo-mesa').style.width = (100 * g.mesa / tot) + '%';
   $('#cabo-ele').style.width = (100 * g.dele / tot) + '%';
   $('#regra-vitoria').innerHTML = `<b>Como ganhar:</b> vença rodadas para tomar as cartas do rival. Quem ficar com as ${tot} cartas vence. Se chegar à rodada ${g.max_rodadas}, ganha quem tiver mais cartas.`;
-  mostrarArena(vis.arena);
+  mostrarArena(vis.arena, vis.arena_dono);
   $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
   $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
-  $('#arena').innerHTML = vis.arena ? `<span class="arena-box" title="Arena é só visual. Troque na Loja.">${esc(vis.arena.icone)} ${esc(vis.arena.nome)}</span>` : '';
+  $('#arena').innerHTML = vis.arena ? `<span class="arena-box ${vis.arena_dono === 'ele' ? 'dele' : 'minha'}" title="O fundo é a arena de quem escolhe o atributo nesta rodada. Arena é só visual: troque a sua na Loja.">${esc(vis.arena.icone)} ${vis.arena_dono === 'ele' ? 'Arena do rival' : 'Sua arena'}: ${esc(vis.arena.nome)}</span>` : '';
 }
 
 // Monte de cartas viradas: a altura da pilha cresce com a quantidade.
@@ -748,9 +748,18 @@ document.addEventListener('click', (e) => {
 });
 
 // Fundo da mesa conforme a arena (imagem em img/arenas/ se existir; senão, o desenho da arena).
-function mostrarArena(a) {
+function mostrarArena(a, dono = 'eu') {
   const m = $('#partida-tela');
   if (!m) return;
+  const chave = (a ? a.id : '') + '|' + dono;
+  if (m.dataset.chaveArena && m.dataset.chaveArena !== chave) {
+    // troca de dono da arena: transição rápida
+    m.classList.remove('arena-troca');
+    void m.offsetWidth;
+    m.classList.add('arena-troca');
+  }
+  m.dataset.chaveArena = chave;
+  m.dataset.dono = dono;
   m.dataset.arena = a ? a.id : '';
   m.dataset.icone = a ? a.icone : '';
   m.style.backgroundImage = a && a.imagem ? `linear-gradient(#12091f66, #12091fb3), url("${a.imagem}")` : semDesenho(a) ? fundoReserva(a, 'arena') : '';

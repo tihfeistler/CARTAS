@@ -527,3 +527,10 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .amp-caixa.escolha-capita { max-width: 760px; }
 .escolha-capita .amp-info { width: 700px; max-width: 94vw; }
 .escolha-capita .grade { display: grid; grid-template-columns: repeat(3, 210px); gap: 20px; justify-content: center; }
+
+/* Fundo da partida alterna: arena de quem escolhe o atributo */
+@keyframes arena-troca { 0% { filter: brightness(.25) saturate(.4); } 100% { filter: none; } }
+#partida-tela.arena-troca { animation: arena-troca .7s ease-out; }
+.arena-box.dele { border-color: #f87171; color: #fecaca; }
+.arena-box.minha { border-color: #34d399; }
+@media (prefers-reduced-motion: reduce) { #partida-tela.arena-troca { animation: none; } }

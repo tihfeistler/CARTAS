@@ -162,13 +162,16 @@ function visual_escolher(int $uid, string $tipo, string $id): void
     db()->prepare("UPDATE usuarios SET $tipo = ? WHERE id = ?")->execute([$id, $uid]);
 }
 
-/** Arena que este jogador vê na partida (na "Aleatória", troca a cada N rodadas entre as que ele tem). */
-function visual_arena_partida(int $uid, int $partidaId, int $rodada): ?array
+/**
+ * Arena de um jogador na partida (na "Aleatória", troca a cada N rodadas entre as que ele tem).
+ * $uid null = computador: sorteia entre todas as arenas, fixo por partida.
+ */
+function visual_arena_partida(?int $uid, int $partidaId, int $rodada): ?array
 {
-    $esc = visual_escolha($uid)['arena'];
+    $esc = $uid === null ? 'aleatoria' : visual_escolha($uid)['arena'];
     $itens = visual_itens('arena');
     if ($esc === 'aleatoria') {
-        $meus = visual_meus($uid, 'arena');
+        $meus = $uid === null ? array_keys($itens) : visual_meus($uid, 'arena');
         if (!$meus) {
             return null;
         }

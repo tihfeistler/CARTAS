@@ -228,8 +228,12 @@ function partida_visao(array $p, int $uid): array
         return $base;
     }
     $v = regras_visao($p['estado'], $lado, catalogo(), regras_dados());
-    // Visual: cada um vê a própria arena; os versos são os de cada jogador.
-    $v['visual'] = ['arena' => visual_arena_partida($uid, (int)$p['id'], (int)$v['rodada']),
+    // Visual: o fundo é a arena de quem está escolhendo o atributo (quem venceu a rodada anterior);
+    // os versos são os de cada jogador.
+    $minha = visual_arena_partida($uid, (int)$p['id'], (int)$v['rodada']);
+    $dele = visual_arena_partida($oponente === null ? null : (int)$oponente, (int)$p['id'] + 7, (int)$v['rodada']);
+    $v['visual'] = ['arena' => $v['minha_vez'] || !$dele ? $minha : $dele, 'arena_dono' => $v['minha_vez'] || !$dele ? 'eu' : 'ele',
+        'arena_minha' => $minha, 'arena_dele' => $dele,
         'verso_meu' => visual_verso($uid), 'verso_dele' => visual_verso($oponente === null ? null : (int)$oponente)];
     if ($v['fim'] && isset($p['estado']['premios'][(string)$lado])) {
         $v['fim']['premio'] = $p['estado']['premios'][(string)$lado];

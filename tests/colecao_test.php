@@ -143,7 +143,9 @@ $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'normal']);
 $p = $r['partida'];
 $g = $p['jogo'];
 ok(!isset($g['arena']) && !empty($g['visual']['arena']['nome']), 'arena é só visual: ' . ($g['visual']['arena']['icone'] ?? '') . ' ' . ($g['visual']['arena']['nome'] ?? ''));
-ok(in_array($g['visual']['arena']['id'], ['budokai', 'konoha', 'shibuya'], true), 'na "Aleatória" só aparecem arenas que o jogador tem');
+ok(in_array($g['visual']['arena_minha']['id'], ['budokai', 'konoha', 'shibuya'], true), 'na "Aleatória" só aparecem arenas que o jogador tem');
+ok(($g['visual']['arena_dono'] === 'eu') === $g['minha_vez'] && $g['visual']['arena']['id'] === ($g['minha_vez'] ? $g['visual']['arena_minha'] : $g['visual']['arena_dele'])['id'],
+    'o fundo é a arena de quem escolhe (' . $g['visual']['arena_dono'] . ')');
 ok($g['visual']['verso_meu']['id'] === 'kame' && $g['visual']['verso_dele']['id'] === 'ia', 'versos: kame (meu) e do computador');
 ok(!empty($g['carta']['visual']['sexto']), '6º atributo com nome do anime na carta: ' . ($g['carta']['visual']['sexto'] ?? '?'));
 ok(($g['sinergia'][$anime] ?? 0) === 3, "sinergia de $anime com 4 cartas: +3%");
@@ -213,7 +215,7 @@ ok($r['ok'] && $r['escolha']['verso'] === 'esferas', 'compra o verso esferas');
 ok(chamar($jar, 'loja', 'usar_visual', ['tipo' => 'verso', 'id' => 'akatsuki'])['ok'], 'troca para o verso akatsuki (grátis)');
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'facil']);
 $g = $r['partida']['jogo'];
-ok($g['visual']['arena']['id'] === 'muralha' && $g['visual']['verso_meu']['id'] === 'akatsuki', 'a partida usa a arena e o verso escolhidos');
+ok($g['visual']['arena_minha']['id'] === 'muralha' && $g['visual']['verso_meu']['id'] === 'akatsuki', 'a partida usa a arena e o verso escolhidos');
 chamar($jar, 'partida', 'desistir', ['id' => $r['partida']['id']]);
 
 echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
