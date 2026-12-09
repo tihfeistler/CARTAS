@@ -888,6 +888,9 @@ Tanjiro Kamado | 7 | L | Dança do Deus do Fogo | f | Hinokami Kagura | tanjiro-
 Tanjiro Kamado | 8 | L | Lâmina Vermelha:35:4 | f | Marca do Caçador | tanjiro-kamado | Tanjiro Demon Slayer Mark
 Nezuko Kamado | 7 | T | Sangue Explosivo:30:3 | f | Despertar | nezuko-kamado | Nezuko awakened
 Zenitsu Agatsuma | 6 | V | Deus do Trovão:40:4 | r | Sétima Forma | zenitsu-agatsuma | Zenitsu Flaming Thunder God
+Rui | 6 | E | Fios de Sangue | v | | | Rui
+Enmu | 6 | E | Sono Profundo:espiar | a | | | Enmu
+Kyogai | 4 | T | Tambor da Casa:trocar | t | | | Kyogai
 
 ## Fullmetal Alchemist
 Edward Elric | 8 | E | Pedra Filosofal:30:3 | t | Alquimista Federal | edward-elric | Edward Elric State Alchemist

@@ -179,7 +179,7 @@ function livroHTML(a) {
   const inicios = [];
   lista.forEach((fo, i) => { if (!inicios.some((x) => x.secao === fo.secao)) inicios.push({ secao: fo.secao, titulo: fo.titulo, folha: i, grupo: fo.grupo }); });
   const atual = lista[ini]?.secao;
-  const atalhos = inicios.length > 1 ? `<div class="alb-secoes">${inicios.map((x) => `<button class="discreto ${x.secao === atual || lista[Math.min(folhas - 1, ini + porVez - 1)]?.secao === x.secao ? 'ativa' : ''}" data-folha="${x.folha}">${x.grupo ? '🔗 ' + esc(x.titulo) : '📖 Todas as cartas'}</button>`).join('')}</div>` : '';
+  const atalhos = `<div class="alb-secoes">${inicios.map((x) => `<button class="discreto ${x.secao === atual || lista[Math.min(folhas - 1, ini + porVez - 1)]?.secao === x.secao ? 'ativa' : ''}" data-folha="${x.folha}">${x.grupo ? '🔗 ' + esc(x.titulo) : '📖 Todas as cartas'}</button>`).join('')}</div>`; // sempre, para todos os livros terem a mesma altura
   const abertas = [];
   for (let f = ini; f < ini + porVez; f++) abertas.push(f < folhas ? folhaHTML(f) : '<div class="alb-folha em-branco"><div class="alb-folha-topo"><span>&nbsp;</span><span></span></div><div class="alb-fim">✦ fim do álbum ✦</div></div>');
   return `<div class="alb-capa"><h3>${esc(a.emblema || '📖')} ${esc(a.nome)}</h3>

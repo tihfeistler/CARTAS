@@ -253,7 +253,10 @@
   "akaza",
   "doma",
   "kokushibo",
-  "nezuko-kamado"
+  "nezuko-kamado",
+  "rui",
+  "enmu",
+  "kyogai"
  ],
  "Classe 1-A": [
   "izuku-midoriya",
@@ -565,5 +568,10 @@
   "lucario",
   "mewtwo",
   "meowth"
+ ],
+ "Luas Inferiores": [
+  "enmu",
+  "rui",
+  "kyogai"
  ]
 }

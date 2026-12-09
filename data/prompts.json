@@ -7056,6 +7056,36 @@
    "prompt": "Anime illustration from \"Demon Slayer: Kimetsu no Yaiba\": Zenitsu Agatsuma using Thunder Breathing Seventh Form: Flaming Thunder God: yellow-orange hair, triangle patterned haori, sword drawn, golden flaming lightning dragon. Draw exactly this character at this age and in this exact form and outfit, in the colorful official art style of the Demon Slayer: Kimetsu no Yaiba anime: clean line art, cel shading, accurate body shape, markings, hair, eye, skin and outfit colors. Do not mix in looks from other arcs, forms or ages. Pose: using their signature technique from the anime, with its effects visible. Framing: full-body shot in dynamic perspective, character filling the frame. Background (important, detailed and clearly visible, not plain, not just an aura or a blur): Mount Sagiri misty mountain, under a dark stormy sky with lightning in the distance, with crackling electric sparks in the air. Show strong perspective lines of the place leading toward the character. Color palette of the background and lighting: soft pastel tones (keep the character's own colors accurate). A subtle glowing aura around the character. Vertical portrait image, aspect ratio 4:5 (680x800 pixels). The face must be fully visible in the upper third of the image, with nothing cut off at the top of the head. No text, no letters, no logo, no watermark, no signature, no card frame or border."
   },
   {
+   "id": "rui",
+   "nome": "Rui",
+   "versao": null,
+   "titulo": "Demon Slayer",
+   "serie": "Demon Slayer: Kimetsu no Yaiba",
+   "raridade": "rara",
+   "arquivo": "rui.png",
+   "prompt": "Anime illustration from \"Demon Slayer: Kimetsu no Yaiba\": Rui from Demon Slayer: Lower Rank Five demon, small pale boy with white hair and red eyes, red spots on his face, white kimono with red patterns, sharp blood-red spider threads around him, spider web forest at night. Draw exactly this character at this age and in this exact form and outfit, in the colorful official art style of the Demon Slayer: Kimetsu no Yaiba anime: clean line art, cel shading, accurate body shape, markings, hair, eye, skin and outfit colors. Do not mix in looks from other arcs, forms or ages. Pose: using their signature technique from the anime, with its effects visible. Framing: full-body shot in dynamic perspective, character filling the frame. Background (important, detailed and clearly visible, not plain, not just an aura or a blur): Final Selection mountain with wisteria, at dawn, pale pink sky and soft low sunlight, with strong wind swirling leaves and dust. Show the place seen from a high vantage point, landscape far below. Color palette of the background and lighting: warm orange and gold tones (keep the character's own colors accurate). A subtle glowing aura around the character. Vertical portrait image, aspect ratio 4:5 (680x800 pixels). The face must be fully visible in the upper third of the image, with nothing cut off at the top of the head. No text, no letters, no logo, no watermark, no signature, no card frame or border."
+  },
+  {
+   "id": "enmu",
+   "nome": "Enmu",
+   "versao": null,
+   "titulo": "Demon Slayer",
+   "serie": "Demon Slayer: Kimetsu no Yaiba",
+   "raridade": "rara",
+   "arquivo": "enmu.png",
+   "prompt": "Anime illustration from \"Demon Slayer: Kimetsu no Yaiba\": Enmu from Demon Slayer: Lower Rank One demon, pale young man with black hair with a teal streak, the kanji for \"Lower One\" in one eye, dark vest and shorts, a mouth on the palm of his hand, standing on top of a night train. Draw exactly this character at this age and in this exact form and outfit, in the colorful official art style of the Demon Slayer: Kimetsu no Yaiba anime: clean line art, cel shading, accurate body shape, markings, hair, eye, skin and outfit colors. Do not mix in looks from other arcs, forms or ages. Pose: adjusting their clothes with a knowing look. Framing: knee-up shot, camera slightly above, looking up at the viewer. Background (important, detailed and clearly visible, not plain, not just an aura or a blur): Tsuzumi mansion rooms, in light rain with wet reflective surfaces and grey clouds, with drops of rain and splashing water. Show a wide view of the place stretching far behind the character. Color palette of the background and lighting: earthy brown and olive tones (keep the character's own colors accurate). A subtle glowing aura around the character. Vertical portrait image, aspect ratio 4:5 (680x800 pixels). The face must be fully visible in the upper third of the image, with nothing cut off at the top of the head. No text, no letters, no logo, no watermark, no signature, no card frame or border."
+  },
+  {
+   "id": "kyogai",
+   "nome": "Kyogai",
+   "versao": null,
+   "titulo": "Demon Slayer",
+   "serie": "Demon Slayer: Kimetsu no Yaiba",
+   "raridade": "incomum",
+   "arquivo": "kyogai.png",
+   "prompt": "Anime illustration from \"Demon Slayer: Kimetsu no Yaiba\": Kyogai from Demon Slayer: former Lower Rank Six demon, large man with long brown hair, wearing a small kimono, several tsuzumi drums embedded in his shoulders, belly and leg, inside a tilted traditional Japanese house. Draw exactly this character at this age and in this exact form and outfit, in the colorful official art style of the Demon Slayer: Kimetsu no Yaiba anime: clean line art, cel shading, accurate body shape, markings, hair, eye, skin and outfit colors. Do not mix in looks from other arcs, forms or ages. Pose: raising a guard, scratched but unbeaten. Framing: full-body shot in dynamic perspective, character filling the frame. Background (important, detailed and clearly visible, not plain, not just an aura or a blur): Asakusa city at night with streetlamps, at night lit by fires and glowing lights, with cracked ground and floating rock debris. Show the place seen from a low angle, towering above the character. Color palette of the background and lighting: vivid green and yellow tones (keep the character's own colors accurate). Vertical portrait image, aspect ratio 4:5 (680x800 pixels). The face must be fully visible in the upper third of the image, with nothing cut off at the top of the head. No text, no letters, no logo, no watermark, no signature, no card frame or border."
+  },
+  {
    "id": "edward-elric-alquimista-federal",
    "nome": "Edward Elric",
    "versao": "Alquimista Federal",

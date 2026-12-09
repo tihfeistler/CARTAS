@@ -26033,6 +26033,112 @@
    "wiki": "kimetsu-no-yaiba"
   },
   {
+   "id": "rui",
+   "codigo": "130E",
+   "grupo": "E",
+   "nome": "Rui",
+   "versao": null,
+   "personagem": "rui",
+   "titulo": "Demon Slayer",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de Demon Slayer.",
+   "visual": {
+    "cor1": "#0f766e",
+    "cor2": "#be123c",
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
+   },
+   "valores": {
+    "forca": 52,
+    "velocidade": 61,
+    "poder": 64,
+    "inteligencia": 92,
+    "resistencia": 63,
+    "espirito": 62
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Fios de Sangue",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Rui",
+   "wiki": "kimetsu-no-yaiba"
+  },
+  {
+   "id": "enmu",
+   "codigo": "131E",
+   "grupo": "E",
+   "nome": "Enmu",
+   "versao": null,
+   "personagem": "enmu",
+   "titulo": "Demon Slayer",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de Demon Slayer.",
+   "visual": {
+    "cor1": "#0f766e",
+    "cor2": "#be123c",
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
+   },
+   "valores": {
+    "forca": 55,
+    "velocidade": 62,
+    "poder": 58,
+    "inteligencia": 86,
+    "resistencia": 58,
+    "espirito": 64
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Sono Profundo",
+    "efeito": "espiar",
+    "custo": 1
+   },
+   "busca": "Enmu",
+   "wiki": "kimetsu-no-yaiba"
+  },
+  {
+   "id": "kyogai",
+   "codigo": "150G",
+   "grupo": "G",
+   "nome": "Kyogai",
+   "versao": null,
+   "personagem": "kyogai",
+   "titulo": "Demon Slayer",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de Demon Slayer.",
+   "visual": {
+    "cor1": "#0f766e",
+    "cor2": "#be123c",
+    "emblema": "🌸",
+    "sexto": "Respiração",
+    "sexto_curto": "RSP"
+   },
+   "valores": {
+    "forca": 50,
+    "velocidade": 34,
+    "poder": 42,
+    "inteligencia": 37,
+    "resistencia": 60,
+    "espirito": 55
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Tambor da Casa",
+    "efeito": "trocar",
+    "custo": 1
+   },
+   "busca": "Kyogai",
+   "wiki": "kimetsu-no-yaiba"
+  },
+  {
    "id": "edward-elric-alquimista-federal",
    "codigo": "54B",
    "grupo": "B",

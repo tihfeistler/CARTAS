@@ -346,6 +346,9 @@
 @ tanjiro-kamado-hinokami-kagura | Demon Slayer: Kimetsu no Yaiba | Tanjiro using Hinokami Kagura: swinging his black katana in a big blazing fire arc, checkered haori
 @ tanjiro-kamado-marca-do-cacador | Demon Slayer: Kimetsu no Yaiba | Tanjiro Kamado with the Demon Slayer Mark: flame-shaped red mark on his forehead, glowing red-hot crimson katana, checkered green and black haori, hanafuda earrings
 @ nezuko-kamado-despertar | Demon Slayer: Kimetsu no Yaiba | awakened Nezuko: vine-like markings on her face and body, single horn on her forehead, long hair, pink kimono, fierce demon eyes
+@ rui | Demon Slayer: Kimetsu no Yaiba | Rui from Demon Slayer: Lower Rank Five demon, small pale boy with white hair and red eyes, red spots on his face, white kimono with red patterns, sharp blood-red spider threads around him, spider web forest at night
+@ enmu | Demon Slayer: Kimetsu no Yaiba | Enmu from Demon Slayer: Lower Rank One demon, pale young man with black hair with a teal streak, the kanji for "Lower One" in one eye, dark vest and shorts, a mouth on the palm of his hand, standing on top of a night train
+@ kyogai | Demon Slayer: Kimetsu no Yaiba | Kyogai from Demon Slayer: former Lower Rank Six demon, large man with long brown hair, wearing a small kimono, several tsuzumi drums embedded in his shoulders, belly and leg, inside a tilted traditional Japanese house
 @ zenitsu-agatsuma-setima-forma | Demon Slayer: Kimetsu no Yaiba | Zenitsu Agatsuma using Thunder Breathing Seventh Form: Flaming Thunder God: yellow-orange hair, triangle patterned haori, sword drawn, golden flaming lightning dragon
 # Fullmetal Alchemist
 @ edward-elric | Fullmetal Alchemist: Brotherhood | 15-year-old Edward Elric: short stature, long blond braid, golden eyes, black jacket and black leather pants, white gloves, metal automail right arm visible, clapping hands for alchemy
