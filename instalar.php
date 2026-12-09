@@ -82,6 +82,9 @@ try {
     if (!in_array('criada_admin', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE cartas ADD COLUMN criada_admin TINYINT(1) NOT NULL DEFAULT 0');
     }
+    if (!in_array('arco', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // arco da carta (etiqueta)
+        $pdo->exec('ALTER TABLE cartas ADD COLUMN arco VARCHAR(80) NULL');
+    }
     if (!in_array('evento_id', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // missões de evento temático
         $pdo->exec('ALTER TABLE missoes ADD COLUMN evento_id INT NULL, ADD KEY (evento_id)');
     }
@@ -162,6 +165,15 @@ try {
         $stRn = $pdo->prepare('UPDATE cartas SET titulo = ? WHERE titulo = ? AND criada_admin = 0');
         $stRn->execute([$rn['novo'], $rn['antigo']]);
         $nRen += $stRn->rowCount();
+    }
+    // cartas movidas de parte no painel, uma a uma
+    if (!in_array('mestra', $pdo->query('SHOW COLUMNS FROM carta_partes')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE carta_partes ADD COLUMN mestra TINYINT(1) NULL');
+    }
+    $stMv = $pdo->prepare('UPDATE cartas SET titulo = ?, mestra = COALESCE(?, mestra) WHERE id = ? AND criada_admin = 0');
+    foreach ($pdo->query('SELECT carta_id, titulo, mestra FROM carta_partes')->fetchAll(PDO::FETCH_ASSOC) as $mv) {
+        $stMv->execute([$mv['titulo'], $mv['mestra'], $mv['carta_id']]);
+        $nRen += $stMv->rowCount();
     }
     if ($nRen) {
         echo "Nomes de anime trocados no painel reaplicados em $nRen carta(s).\n";

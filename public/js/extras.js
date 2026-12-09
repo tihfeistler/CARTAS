@@ -401,33 +401,115 @@ function seletorCarta(o = {}) {
   });
 }
 
-// Cartas: lista (com desativadas), criar e editar
+// Cartas: lista (com desativadas), filtros por anime/parte e arco, ações em lote, criar e editar
 async function admCartas() {
   const j = await api('admin', 'cartas', { _get: {} });
   const el = $('#adm');
-  const desenhar = () => {
-    const t = (($('#adm-busca') || {}).value || '').toLowerCase();
-    const l = j.cartas.filter((c) => !t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo}`.toLowerCase().includes(t));
-    $('#adm-lista').innerHTML = `<table class="ranking adm-tab"><tr><th></th><th>Cód.</th><th>Carta</th><th>Anime</th><th>Raridade</th><th>Golpe</th><th></th></tr>
-      ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'}"><td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
-        <td>${esc(c.titulo)}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
-        <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
-      </table>${l.length > 300 ? `<p class="sub">Mostrando 300 de ${l.length}. Use a busca.</p>` : ''}`;
+  const sel = new Set();
+  const animes = [...new Set(j.cartas.map((c) => c.titulo))].sort((a, b) => a.localeCompare(b));
+  const filtro = { busca: '', anime: ADM.cartasAnime || '', arco: '' };
+  const lista = () => j.cartas.filter((c) => (!filtro.anime || c.titulo === filtro.anime) && (!filtro.arco || (filtro.arco === '-' ? !c.arco : c.arco === filtro.arco))
+    && (!filtro.busca || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.arco || ''}`.toLowerCase().includes(filtro.busca)));
+  const arcosDe = (an) => [...new Set(j.cartas.filter((c) => (!an || c.titulo === an) && c.arco).map((c) => c.arco))].sort((a, b) => a.localeCompare(b));
+  const desenharFiltros = () => {
+    const arcos = arcosDe(filtro.anime);
+    $('#f-arco').innerHTML = `<option value="">Todos os arcos</option><option value="-" ${filtro.arco === '-' ? 'selected' : ''}>Sem arco</option>${arcos.map((a) => `<option ${a === filtro.arco ? 'selected' : ''}>${esc(a)}</option>`).join('')}`;
+    $('#dl-arcos').innerHTML = arcosDe('').map((a) => `<option value="${esc(a)}">`).join('');
   };
-  el.innerHTML = `<div class="filtros busca"><input id="adm-busca" type="search" placeholder="Buscar carta (nome, versão, anime, id)..."><button class="principal" id="nova-carta">+ Nova carta</button></div>
-    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem.</p><div id="adm-lista"></div>`;
-  $('#adm-busca').oninput = desenhar;
-  $('#nova-carta').onclick = () => formCarta(null);
+  const desenhar = () => {
+    const l = lista();
+    const resumo = filtro.anime ? (() => {
+      const da = j.cartas.filter((c) => c.ativa && c.titulo === filtro.anime);
+      const porArco = {};
+      da.forEach((c) => (porArco[c.arco || 'sem arco'] = (porArco[c.arco || 'sem arco'] || 0) + 1));
+      return `<p class="sub cl-resumo"><b>${esc(filtro.anime)}</b>: ${da.length} cartas ativas${da.some((c) => c.mestra) ? '' : ' · <span class="an-falta">sem Capitã</span>'} · ${Object.entries(porArco).map(([a, n]) => `${esc(a)} ${n}`).join(' · ')}</p>`;
+    })() : '';
+    $('#adm-lista').innerHTML = `${resumo}<table class="ranking adm-tab"><tr><th><input type="checkbox" id="cl-todas" title="Marcar todas as da lista"></th><th></th><th>Cód.</th><th>Carta</th><th>Anime / parte</th><th>Arco</th><th>Raridade</th><th>Golpe</th><th></th></tr>
+      ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'} ${sel.has(c.id) ? 'cl-sel' : ''}"><td><input type="checkbox" data-sel="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''}></td>
+        <td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.mestra ? ' <small class="tag capita-tag">Capitã</small>' : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
+        <td>${esc(c.titulo)}</td><td>${c.arco ? `<small class="tag">${esc(c.arco)}</small>` : '<small class="sub">—</small>'}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
+        <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-capita="${esc(c.id)}" title="Uma Capitã por anime/parte">${c.mestra ? 'Tirar Capitã' : 'Capitã'}</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
+      </table>${l.length > 300 ? `<p class="sub">Mostrando 300 de ${l.length}. Use a busca ou os filtros.</p>` : ''}`;
+    $('#cl-todas').checked = l.length > 0 && l.slice(0, 300).every((c) => sel.has(c.id));
+    desenharLote();
+  };
+  const desenharLote = () => {
+    const bar = $('#cl-lote');
+    bar.hidden = !sel.size;
+    $('#cl-n').textContent = `${sel.size} carta${sel.size > 1 ? 's' : ''} marcada${sel.size > 1 ? 's' : ''}`;
+  };
+  el.innerHTML = `<div class="filtros busca"><input id="adm-busca" type="search" placeholder="Buscar carta (nome, versão, anime, arco, id)...">
+      <select id="f-anime"><option value="">Todos os animes</option>${animes.map((a) => `<option ${a === filtro.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+      <select id="f-arco"></select><button class="principal" id="nova-carta">+ Nova carta</button></div>
+    <datalist id="dl-arcos"></datalist>
+    <div class="painel cl-lote" id="cl-lote" hidden><b id="cl-n"></b>
+      <span class="cl-acao"><input id="cl-arco" list="dl-arcos" maxlength="80" placeholder="Arco (vazio = tirar)"><button id="cl-def-arco">Definir arco</button></span>
+      <span class="cl-acao"><select id="cl-parte">${animes.map((a) => `<option>${esc(a)}</option>`).join('')}</select><button id="cl-mover">Mover para esta parte</button></span>
+      <button class="discreto" id="cl-limpar">Desmarcar</button><p class="sub cl-aviso" id="cl-aviso"></p></div>
+    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem. O <b>arco</b> é só uma etiqueta para organizar; a <b>parte</b> (anime) muda o jogo: sinergia, Capitã, álbum e História.</p><div id="adm-lista"></div>`;
+  // partes criadas no painel que ainda não têm cartas também podem receber cartas
+  api('admin', 'animes', { _get: {} }).then((r) => {
+    const todos = [...new Set([...animes, ...r.animes.map((a) => a.nome)])].sort((a, b) => a.localeCompare(b));
+    $('#cl-parte').innerHTML = todos.map((a) => `<option>${esc(a)}</option>`).join('');
+  }).catch(() => {});
+  $('#adm-busca').oninput = (e) => { filtro.busca = e.target.value.toLowerCase(); desenhar(); };
+  $('#f-anime').onchange = (e) => { filtro.anime = e.target.value; ADM.cartasAnime = filtro.anime; filtro.arco = ''; desenharFiltros(); desenhar(); };
+  $('#f-arco').onchange = (e) => { filtro.arco = e.target.value; desenhar(); };
+  $('#nova-carta').onclick = () => formCarta(null, filtro.anime ? { titulo: filtro.anime, arco: filtro.arco && filtro.arco !== '-' ? filtro.arco : '' } : {});
+  $('#cl-limpar').onclick = () => { sel.clear(); desenhar(); };
+  const aplicar = async (dados, msg) => {
+    try {
+      const r = await api('admin', 'cartas_lote', { ids: [...sel], ...dados });
+      aviso(`${msg}: ${r.alteradas} carta(s).`, 'ok');
+      sel.clear();
+      await recarregarCatalogo();
+      admCartas();
+    } catch (err) { aviso(err.message); }
+  };
+  $('#cl-def-arco').onclick = () => aplicar({ arco: $('#cl-arco').value.trim() }, $('#cl-arco').value.trim() ? `Arco "${$('#cl-arco').value.trim()}" definido` : 'Arco tirado');
+  // mover de parte: avisa antes se alguma parte fica com menos cartas que um deck ou sem Capitã
+  const btMover = $('#cl-mover');
+  btMover.onclick = () => {
+    const destino = $('#cl-parte').value;
+    const mov = j.cartas.filter((c) => sel.has(c.id) && c.titulo !== destino);
+    if (!mov.length) return aviso('As cartas marcadas já estão nesta parte.');
+    const tam = S.catalogo.tamanho_deck || 12;
+    const avisos = [];
+    const origens = [...new Set(mov.map((c) => c.titulo))];
+    origens.forEach((o) => {
+      const fica = j.cartas.filter((c) => c.ativa && c.titulo === o && !sel.has(c.id));
+      if (fica.length && fica.length < tam) avisos.push(`${o} fica com ${fica.length} carta(s): sai da História e do deck temático até ter ${tam}.`);
+      if (fica.length && !fica.some((c) => c.mestra)) avisos.push(`${o} fica sem Capitã.`);
+    });
+    const dest = j.cartas.filter((c) => c.ativa && (c.titulo === destino || (sel.has(c.id) && c.titulo !== destino)));
+    if (dest.length < tam) avisos.push(`${destino} fica com ${dest.length} carta(s): ainda faltam ${tam - dest.length} para a História e o deck temático.`);
+    if (!dest.some((c) => c.mestra)) avisos.push(`${destino} ainda não tem Capitã.`);
+    if (avisos.length && btMover.dataset.certeza !== destino) {
+      $('#cl-aviso').innerHTML = `⚠️ ${avisos.map(esc).join('<br>⚠️ ')}<br>Clique de novo em "Mover" para confirmar.`;
+      btMover.dataset.certeza = destino;
+      btMover.textContent = 'Mover mesmo assim';
+      return;
+    }
+    aplicar({ parte: destino }, `Movidas para ${destino}`);
+  };
+  $('#cl-parte').onchange = () => { btMover.dataset.certeza = ''; btMover.textContent = 'Mover para esta parte'; $('#cl-aviso').innerHTML = ''; };
   el.onclick = async (e) => {
+    const cb = e.target.closest('[data-sel]');
+    if (cb) { cb.checked ? sel.add(cb.dataset.sel) : sel.delete(cb.dataset.sel); cb.closest('tr').classList.toggle('cl-sel', cb.checked); $('#cl-parte').onchange(); desenharLote(); return; }
+    if (e.target.id === 'cl-todas') { lista().slice(0, 300).forEach((c) => (e.target.checked ? sel.add(c.id) : sel.delete(c.id))); desenhar(); return; }
     const b = e.target.closest('button');
     if (!b) return;
-    const c = j.cartas.find((x) => x.id === (b.dataset.ver || b.dataset.editar || b.dataset.ativar));
+    const c = j.cartas.find((x) => x.id === (b.dataset.ver || b.dataset.editar || b.dataset.ativar || b.dataset.capita));
     if (b.dataset.ver && c) ampliarCarta(c, S.atributos);
     if (b.dataset.editar && c) formCarta(c);
+    if (b.dataset.capita && c) {
+      try { await api('admin', 'definir_capita', { id: c.id, capita: !c.mestra }); c.mestra = !c.mestra; aviso(c.mestra ? `${c.nome} agora é a Capitã de ${c.titulo}.` : 'Capitã tirada.', 'ok'); desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
+    }
     if (b.dataset.ativar && c) {
       try { await api('admin', 'ativar_carta', { id: c.id, ativa: !c.ativa }); c.ativa = !c.ativa; desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
     }
   };
+  desenharFiltros();
   desenhar();
 }
 
@@ -442,7 +524,8 @@ function formCarta(c, pre = {}, depois = admCartas) {
       <div class="campos c4">
         <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60"></label>
         <label>Versão (opcional)<input name="versao" value="${esc(v.versao || '')}" maxlength="60" placeholder="ex.: Super Saiyajin 4"></label>
-        <label>Anime<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
+        <label>Anime / parte<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
+        <label>Arco (etiqueta, opcional)<input name="arco" list="dl-arcos" value="${esc(v.arco || '')}" maxlength="80" placeholder="ex.: Dressrosa"></label>
         ${c ? '<span></span>' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
         <label>Raridade<select name="raridade">${Object.keys(RARIDADE_NOME).map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
@@ -472,7 +555,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
   const montar = () => {
     const o = form2obj(f);
     return {
-      id: c ? c.id : undefined, nome: o.nome, versao: o.versao, titulo: o.titulo, personagem: o.personagem, raridade: o.raridade, grupo: o.grupo,
+      id: c ? c.id : undefined, nome: o.nome, versao: o.versao, titulo: o.titulo, arco: o.arco, personagem: o.personagem, raridade: o.raridade, grupo: o.grupo,
       elemento: o.elemento, mestra: !!o.mestra, descricao: o.descricao, imagem: o.imagem,
       valores: Object.fromEntries(S.atributos.map((a) => [a.id, +o['v_' + a.id]])),
       habilidade: { nome: o.h_nome, efeito: o.h_efeito, valor: +o.h_valor, custo: +o.h_custo },

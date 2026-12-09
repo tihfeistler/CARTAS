@@ -170,9 +170,30 @@ api(function (string $acao, array $in, string $metodo) {
             if ($novo && (db()->query('SELECT 1 FROM cartas WHERE titulo = ' . db()->quote($nome))->fetchColumn() || isset(an_dados()[$nome]))) {
                 falhar("Já existe um anime chamado $nome.");
             }
+            if ($novo && ($virou = db()->query('SELECT novo FROM anime_renomes WHERE antigo = ' . db()->quote($nome))->fetchColumn())) {
+                falhar("O nome $nome já foi usado e hoje se chama $virou. Escolha outro nome (ou renomeie $virou de volta).");
+            }
             an_salvar(['nome' => $nome, 'serie' => admin_texto($in['serie'] ?? '', 80, 'série', false), 'parte' => admin_texto($in['parte'] ?? '', 80, 'parte', false),
                 'emblema' => mb_substr(trim((string)($in['emblema'] ?? '')), 0, 4), 'cor1' => $cor('cor1'), 'cor2' => $cor('cor2'),
                 'sexto' => admin_texto($in['sexto'] ?? '', 30, '6º atributo', false), 'lancamento' => admin_data($in['lancamento'] ?? '', false)]);
+            return ['animes' => an_lista()];
+
+        case 'cartas_lote': // várias cartas de uma vez: definir arco ou mover para outra parte
+            $post();
+            $ids = array_values(array_filter(array_map('strval', (array)($in['ids'] ?? []))));
+            if (!$ids) {
+                falhar('Marque pelo menos uma carta.');
+            }
+            if (isset($in['arco'])) {
+                $n = an_definir_arco($ids, (string)$in['arco']);
+            } else {
+                $n = an_mover_cartas($ids, admin_texto($in['parte'] ?? '', 80, 'parte'));
+            }
+            return ['alteradas' => $n, 'animes' => an_lista()];
+
+        case 'definir_capita': // marca ou tira a Capitã de uma carta (uma por anime)
+            $post();
+            an_definir_capita((string)($in['id'] ?? ''), !empty($in['capita']));
             return ['animes' => an_lista()];
 
         case 'renomear_anime':
@@ -305,13 +326,14 @@ api(function (string $acao, array $in, string $metodo) {
                 busca, visual, valores, ativa, criada_admin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)')
                 ->execute([$id, $codigo, $k['grupo'], $k['nome'], $k['versao'], $pers, $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
                     $k['elemento'], $k['habilidade'], trim($k['nome'] . ' ' . ($k['versao'] ?? '')), $k['visual'], $k['valores']]);
+            an_definir_arco([$id], (string)($in['arco'] ?? ''));
             admin_imagem($id, $in['imagem'] ?? null);
             return ['id' => $id, 'codigo' => $codigo];
 
         case 'editar_carta':
             $post();
             $id = (string)($in['id'] ?? '');
-            $st = db()->prepare('SELECT grupo, codigo FROM cartas WHERE id = ?');
+            $st = db()->prepare('SELECT grupo, codigo, titulo, mestra, criada_admin FROM cartas WHERE id = ?');
             $st->execute([$id]);
             $atual = $st->fetch();
             if (!$atual) {
@@ -329,6 +351,13 @@ api(function (string $acao, array $in, string $metodo) {
                 elemento = ?, habilidade = ?, valores = ? WHERE id = ?')
                 ->execute([$codigo, $k['grupo'], $k['nome'], $k['versao'], $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
                     $k['elemento'], $k['habilidade'], $k['valores'], $id]);
+            an_definir_arco([$id], (string)($in['arco'] ?? ''));
+            if (!(int)$atual['criada_admin'] && ($k['titulo'] !== $atual['titulo'] || $k['mestra'] !== (int)$atual['mestra'])) {
+                // mudou de parte ou de Capitã: vale também depois do instalar.php
+                db()->prepare('INSERT INTO carta_partes (carta_id, titulo, mestra) VALUES (?, ?, ?)
+                    ON DUPLICATE KEY UPDATE titulo = VALUES(titulo), mestra = IF(VALUES(mestra) IS NULL, mestra, VALUES(mestra))')
+                    ->execute([$id, $k['titulo'], $k['mestra'] !== (int)$atual['mestra'] ? $k['mestra'] : null]);
+            }
             admin_imagem($id, $in['imagem'] ?? null);
             return ['id' => $id, 'codigo' => $codigo, 'aviso' => 'Cartas do cartas.json voltam ao original se você rodar o instalar.php de novo.'];
 

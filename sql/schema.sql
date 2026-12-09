@@ -49,7 +49,8 @@ CREATE TABLE IF NOT EXISTS cartas (
   visual JSON NULL,                    -- cores/ícone para a arte gerada
   valores JSON NOT NULL,               -- {"forca": 80, ...}
   ativa TINYINT(1) NOT NULL DEFAULT 1,
-  criada_admin TINYINT(1) NOT NULL DEFAULT 0 -- criada no painel (não vem do cartas.json)
+  criada_admin TINYINT(1) NOT NULL DEFAULT 0, -- criada no painel (não vem do cartas.json)
+  arco VARCHAR(80) NULL                  -- arco da carta (etiqueta para filtrar, não muda o jogo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS colecao (
@@ -615,5 +616,12 @@ CREATE TABLE IF NOT EXISTS animes (
 CREATE TABLE IF NOT EXISTS anime_renomes (
   antigo VARCHAR(80) PRIMARY KEY,
   novo VARCHAR(80) NOT NULL,
+  criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Cartas do cartas.json movidas para outra parte (anime) ou com a Capitã trocada no painel: o instalar.php aplica de novo
+CREATE TABLE IF NOT EXISTS carta_partes (
+  carta_id VARCHAR(60) PRIMARY KEY,
+  titulo VARCHAR(80) NOT NULL,
+  mestra TINYINT(1) NULL,                -- Capitã marcada ou tirada no painel (vazio = a do cartas.json)
   criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

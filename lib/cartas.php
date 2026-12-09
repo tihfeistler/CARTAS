@@ -166,6 +166,7 @@ function formatar_carta(array $r): array
         'versao' => $r['versao'] ?? null,
         'personagem' => $r['personagem'] ?? $r['id'],
         'titulo' => $r['titulo'],
+        'arco' => ($r['arco'] ?? null) ?: null,
         'raridade' => $r['raridade'],
         'mestra' => (bool)$r['mestra'],
         'descricao' => $r['descricao'],

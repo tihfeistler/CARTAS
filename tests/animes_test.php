@@ -48,7 +48,7 @@ $r = chamar($adm, 'admin', 'salvar_anime', ['novo' => 1, 'serie' => "Série $s",
     'sexto' => 'Chakra', 'lancamento' => $futuro]);
 $a = array_values(array_filter($r['animes'] ?? [], fn($x) => $x['nome'] === $parte))[0] ?? null;
 ok($r['ok'] && $a && !$a['lancado'] && $a['cartas'] === 0 && in_array('sem Capitã', $a['falta'], true), 'parte criada, ainda não lançada, sem cartas');
-ok(!chamar($adm, 'admin', 'salvar_anime', ['novo' => 1, 'nome' => 'Naruto'])['ok'], 'não cria parte com nome de anime que já existe');
+ok(!chamar($adm, 'admin', 'salvar_anime', ['novo' => 1, 'nome' => 'Dragon Ball'])['ok'], 'não cria parte com nome de anime que já existe');
 $res = chamar($adm, 'admin', 'resumo');
 ok(in_array($parte, $res['animes'] ?? [], true), 'a parte aparece na lista de animes do formulário de carta');
 

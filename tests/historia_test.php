@@ -51,7 +51,13 @@ $uid = chamar($jar, 'conta', 'cadastro', ['nome' => "Hi$s", 'email' => "hi$s@tes
 $noDeck = array_map(fn($id) => catalogo()[$id]['titulo'], deck($uid));
 dq_definir(array_values(array_diff(array_keys(dq_animes()), $noDeck))[0]);
 $h = chamar($jar, 'partida', 'historia', null);
-ok($h['ok'] && count($h['animes']) === count(array_unique(array_column(catalogo(), 'titulo'))) && $h['concluidos'] === 0, 'um caminho por anime: ' . count($h['animes'] ?? []));
+$completos = []; // animes (partes) com Capitã e cartas para um deck
+foreach (catalogo() as $k) {
+    $completos[$k['titulo']]['n'] = ($completos[$k['titulo']]['n'] ?? 0) + 1;
+    $completos[$k['titulo']]['cap'] = ($completos[$k['titulo']]['cap'] ?? false) || $k['mestra'];
+}
+$completos = array_filter($completos, fn($a) => $a['cap'] && $a['n'] >= (int)config('tamanho_deck'));
+ok($h['ok'] && count($h['animes']) === count($completos) && $h['concluidos'] === 0, 'um caminho por anime: ' . count($h['animes'] ?? []));
 // escolhe um anime com bastante carta (mais de 12: os rivais são sorteados)
 usort($h['animes'], fn($a, $b) => $b['cartas'] <=> $a['cartas']);
 $a = $h['animes'][0];

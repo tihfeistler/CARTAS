@@ -55,12 +55,15 @@ $r = chamar($adm, 'admin', 'editar_carta', ['id' => $id, 'valores' => ['forca' =
 ok($r['ok'], 'edita a carta');
 $r = chamar($adm, 'admin', 'editar_carta', ['id' => $id, 'mestra' => true] + $nova);
 ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'Capitã'), 'Dragon Ball já tem Capitã: não aceita outra (' . ($r['erro'] ?? '') . ')');
-// Catálogo: uma Capitã por anime.
+// Catálogo: no máximo uma Capitã por anime, e exatamente uma nos completos (partes novas podem estar sem)
 $porAnime = [];
+$qtd = [];
 foreach ($cat['cartas'] as $k) {
     $porAnime[$k['titulo']] = ($porAnime[$k['titulo']] ?? 0) + ($k['mestra'] ? 1 : 0);
+    $qtd[$k['titulo']] = ($qtd[$k['titulo']] ?? 0) + 1;
 }
-ok(max($porAnime) === 1 && min($porAnime) === 1, 'cada anime tem exatamente 1 Capitã (' . array_sum($porAnime) . ' no total)');
+$completos = array_filter($porAnime, fn($t) => $qtd[$t] >= 12, ARRAY_FILTER_USE_KEY);
+ok(max($porAnime) === 1 && min($completos) === 1, 'no máximo 1 Capitã por anime, e 1 em cada anime completo (' . array_sum($porAnime) . ' no total)');
 
 $r = chamar($adm, 'admin', 'enviar', ['para' => "Jog$s", 'carta' => $id, 'quantidade' => 2, 'moedas' => 300, 'mensagem' => 'Bem-vindo']);
 ok($r['ok'] && $r['enviados'] === 1, 'envia carta e moedas');

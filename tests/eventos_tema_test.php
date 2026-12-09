@@ -48,8 +48,10 @@ $jar = tempnam(sys_get_temp_dir(), 'jar');
 $uid = (int)chamar($jar, 'conta', 'cadastro', ['nome' => "Ej$s", 'email' => "ej$s@teste.com", 'senha' => 'segredo1'])['usuario']['id'];
 ok($uid > 0, 'jogador criado');
 
-$carta = db()->query("SELECT id FROM cartas WHERE titulo = 'Naruto' AND raridade = 'epica' LIMIT 1")->fetchColumn();
-$ev = ['nome' => "Festival $s", 'descricao' => 'Teste', 'emblema' => '🍥', 'cor' => '#ff8800', 'animes' => ['Naruto', 'One Piece'],
+// dois animes com cartas épicas (os nomes mudam quando o admin divide um anime em partes)
+[$an1, $an2] = db()->query("SELECT titulo FROM cartas WHERE ativa = 1 AND raridade = 'epica' GROUP BY titulo HAVING COUNT(*) >= 2 ORDER BY COUNT(*) DESC LIMIT 2")->fetchAll(PDO::FETCH_COLUMN);
+$carta = db()->query("SELECT id FROM cartas WHERE titulo = " . db()->quote($an1) . " AND raridade = 'epica' LIMIT 1")->fetchColumn();
+$ev = ['nome' => "Festival $s", 'descricao' => 'Teste', 'emblema' => '🍥', 'cor' => '#ff8800', 'animes' => [$an1, $an2],
     'inicio' => $data(3600), 'fim' => $data(86400 * 3), 'aviso_dias' => 2, 'bonus_moedas' => 20, 'chance_pacotes' => 10,
     'pacote' => true, 'pacote_nome' => "Pacote Festival $s", 'pacote_preco' => 300, 'pacote_qtd' => 5, 'pacote_chance' => 100, 'pacote_garantia' => 'rara',
     'final_moedas' => 500, 'final_carta' => $carta, 'publicado' => false,
@@ -96,14 +98,14 @@ ok(count($pac) === 1 && $pac[0]['preco'] <= 300, 'pacote do evento na Loja');
 db()->exec("UPDATE usuarios SET moedas = moedas + 1000 WHERE id = $uid");
 $ab = chamar($jar, 'loja', 'abrir', ['pacote' => 'evento-' . $eid]);
 $tit = array_map(fn($id) => catalogo()[$id]['titulo'], $ab['cartas'] ?? []);
-ok($ab['ok'] && count($tit) === 5 && !array_diff($tit, ['Naruto', 'One Piece']), 'pacote do evento: as 5 cartas são dos animes (' . implode(', ', array_unique($tit)) . ')');
+ok($ab['ok'] && count($tit) === 5 && !array_diff($tit, [$an1, $an2]), 'pacote do evento: as 5 cartas são dos animes (' . implode(', ', array_unique($tit)) . ')');
 
 // Partida vencida com 3+ cartas de Naruto: bônus e missões "com o time"
 $p = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'facil']);
 $pid = (int)($p['partida']['id'] ?? 0);
-$pr = transacao(function () use ($pid) {
+$pr = transacao(function () use ($pid, $an1) {
     $p = partida_carregar($pid, true);
-    $p['estado']['sinergia']['1'] = ['Naruto' => 2];
+    $p['estado']['sinergia']['1'] = [$an1 => 2];
     $p['estado']['sinergia']['2'] = [];
     $p['estado']['fim'] = ['vencedor' => 1, 'motivo' => 'cartas'];
     partida_premiar($p);
