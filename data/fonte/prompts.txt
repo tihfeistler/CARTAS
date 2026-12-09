@@ -860,3 +860,272 @@
 @ ruby-hoshino | Oshi no Ko | Ruby Hoshino: teenage girl with long blond hair, star pupil in her left eye, pink idol outfit
 @ kana-arima | Oshi no Ko | Kana Arima: girl with short red bob hair, red eyes, beret, idol outfit
 @ akane-kurokawa | Oshi no Ko | Akane Kurokawa: girl with long navy blue hair, actress outfit, intense eyes
+
+# ===================== CARTAS EXTRAS (09/12): 12+ por anime =====================
+@ touta-matsuda | Death Note | Touta Matsuda: young police detective in his twenties, short spiky black hair, cheerful naive face, dark suit with loose tie, holding a pistol nervously
+@ teru-mikami | Death Note | Teru Mikami: prosecutor in his twenties, neat black hair to the chin, glasses, black suit and tie, fanatical intense stare, writing furiously in a black notebook
+@ watari | Death Note | Watari (Quillsh Wammy): elderly gentleman with white hair and white mustache, round glasses, black hat and long dark coat, calm butler posture, laptop under his arm
+@ silica | Sword Art Online (Aincrad arc) | Silica: young girl about 13 with short brown hair in two small pigtails with red ribbons, red-brown eyes, red and white light armor, holding a dagger, small blue feathered dragon Pina on her shoulder
+@ lisbeth | Sword Art Online (Aincrad arc) | Lisbeth: teenage girl with short wavy pink hair, freckles, red blacksmith dress with white apron, carrying a big smithing mace
+@ agil | Sword Art Online (Aincrad arc) | Agil: very tall muscular dark-skinned man with shaved head and goatee, brown merchant armor, huge two-handed battle axe on his shoulder
+@ tristan-taylor | Yu-Gi-Oh! Duel Monsters | Tristan Taylor: teenage boy with brown hair styled into a pointed pompadour, blue Domino High school uniform jacket open, friendly tough grin
+@ ishizu-ishtar | Yu-Gi-Oh! Duel Monsters | Ishizu Ishtar: young Egyptian woman with long straight black hair, blue eyes, gold headdress and white robe, golden Millennium Necklace on her chest
+@ ritsuko-akagi | Neon Genesis Evangelion | Ritsuko Akagi: scientist woman about 30 with short bleached blond hair and dark eyebrows, beauty mark under her eye, white lab coat over blue blouse, cigarette and clipboard
+@ kozo-fuyutsuki | Neon Genesis Evangelion | Kozo Fuyutsuki: tall elderly man with neat grey hair, wrinkled calm face, grey NERV commander uniform, hands behind his back
+@ ryoji-kaji | Neon Genesis Evangelion | Ryoji Kaji: man about 30 with long dark hair tied in a short ponytail, stubble, loose tie and rolled-up shirt sleeves, relaxed smirk, watering can for his watermelon garden
+@ toji-suzuhara | Neon Genesis Evangelion | Toji Suzuhara: 14-year-old boy with short black buzzcut hair, tanned skin, black school track suit, tough honest face, black and white plugsuit helmet in hand
+@ ein | Cowboy Bebop | Ein: small orange and white Pembroke Welsh Corgi dog with big ears and intelligent eyes, red collar | criatura
+@ julia | Cowboy Bebop | Julia: woman with long wavy golden blond hair, blue eyes, beauty mark, black dress with red lipstick, holding a revolver, melancholic look
+@ gren | Cowboy Bebop | Gren: tall slender man with long blond hair, one blue and one green eye, dark coat, holding a saxophone, sad gentle face
+@ andy-von-de-oniyate | Cowboy Bebop | Andy von de Oniyate: cowboy bounty hunter with long blond hair, big white cowboy hat, fringed white outfit, riding a white horse, swinging a lasso
+@ vincent-volaju | Cowboy Bebop | Vincent Volaju: tall man with long dark messy hair, pale face, long dark trenchcoat, holding a large black pistol, cold eyes, glowing red butterflies around him
+@ punch-e-judy | Cowboy Bebop | Punch and Judy: TV hosts of the show Big Shot; Punch a tanned man with cowboy hat, mustache and bolo tie, Judy a blond woman in a cowgirl outfit with a sheriff star, both posing on a TV set
+@ mad-pierrot | Cowboy Bebop | Mad Pierrot (Tongpu): round heavy man in a black top hat and black cape, pale clown face with a creepy smile, small eyes, bullets bouncing off him
+@ koga | Inuyasha | Koga: wolf demon youth with long black hair in a high ponytail, blue eyes, brown fur armor, wolf tail, orange headband, Shikon shards glowing in his legs
+@ kagura-inuyasha | Inuyasha | Kagura: wind sorceress with dark hair in a bun with feathers, red eyes, red lipstick, kimono, holding a big folding fan, a giant feather floating behind her
+@ jaken | Inuyasha | Jaken: tiny green imp-like demon with big yellow eyes and beak-like mouth, brown robe and black cap, holding the two-headed Staff of Heads | criatura
+@ angel-devil | Chainsaw Man | Angel Devil: androgynous young person with shoulder-length light hair, halo above the head, small white wings, Public Safety suit, bored sleepy expression
+@ galgali | Chainsaw Man | Galgali (Violence Fiend): tall muscular man in a Public Safety suit wearing a plague doctor style gas mask, big hands, polite pose
+@ sylvia-sherwood | Spy x Family | Sylvia Sherwood: woman in her thirties with short wavy blond hair, sharp eyes, dark green suit with long skirt, smoking cigarette, office of WISE agency
+@ henry-henderson | Spy x Family | Henry Henderson: elderly man with grey hair and thick curled mustache, round glasses, black teacher robe, proud pose shouting "Elegance"
+@ fiona-frost | Spy x Family | Fiona Frost: young woman with long straight silver-white hair, expressionless face, grey business suit, holding a knife
+@ becky-blackbell | Spy x Family | Becky Blackbell: little girl about 6 with dark hair in two buns, big eyes, Eden Academy black uniform with gold trim, cheerful rich girl pose
+@ donovan-desmond | Spy x Family | Donovan Desmond: middle-aged politician with slicked-back black hair, dark circles under cold eyes, black suit, imposing stance
+@ hajime-kokonoi | Tokyo Revengers | Hajime Kokonoi: teenage delinquent with long white hair shaved on one side, sharp eyes, black Tokyo Manji gang uniform, counting money
+@ takashi-mitsuya | Tokyo Revengers | Takashi Mitsuya: teenage boy with lavender buzz-cut hair, dragon tattoo on his temple, earring, Toman gang captain uniform, sewing needle in hand
+@ shuji-hanma | Tokyo Revengers | Shuji Hanma: very tall young man with long black hair with a blond streak, tattoos "Crime" and "Punishment" on his hands, Valhalla uniform, mocking grin
+@ ryunosuke-tanaka | Haikyuu!! | Ryunosuke Tanaka: high school boy with shaved head, fierce face, black Karasuno volleyball uniform number 5, jumping for a cross shot
+@ tetsuro-kuroo | Haikyuu!! | Tetsuro Kuroo: tall boy with spiky black bedhead hair, sly smile, red Nekoma volleyball uniform number 1, arms up blocking at the net
+@ junpei-hyuga | Kuroko's Basketball | Junpei Hyuga: high school boy with short black hair and glasses, white and black Seirin basketball uniform number 4, shooting a three-pointer
+@ shun-izuki | Kuroko's Basketball | Shun Izuki: boy with straight black hair, calm eyes, Seirin basketball uniform number 5, dribbling with wide vision
+@ teppei-kiyoshi | Kuroko's Basketball | Teppei Kiyoshi: very tall boy with short brown hair, gentle smile, Seirin uniform number 7, big hand holding the ball under the basket
+@ kazunari-takao | Kuroko's Basketball | Kazunari Takao: boy with black hair parted in the middle, grin, orange Shutoku uniform number 10, passing the ball
+@ shogo-haizaki | Kuroko's Basketball | Shogo Haizaki: delinquent boy with grey cornrow hair, ear piercings, arrogant smirk, Fukuda Sogo uniform, stealing the ball
+@ koenma | Yu Yu Hakusho | Koenma: toddler-looking prince of the Spirit World with brown hair, blue cap with the kanji Jr., pacifier in his mouth, blue robe, sitting on a desk full of papers
+@ yomi | Yu Yu Hakusho | Yomi: tall demon king with long dark hair, six horns, blind with closed eyes, elegant robe, calm and powerful, huge ears
+@ jeremiah-gottwald | Code Geass | Jeremiah Gottwald: tall man with blue-green hair and tanned skin, orange-ish mechanical mask over his left eye, white and orange Britannian officer uniform, cyborg blades
+@ rolo-lamperouge | Code Geass | Rolo Lamperouge: teenage boy with light brown hair, purple eyes with red Geass symbol, Ashford Academy black uniform, heart-shaped locket
+@ nunnally-vi-britannia | Code Geass | Nunnally vi Britannia: young girl with long wavy light brown hair, eyes closed, gentle smile, pink dress, sitting in a wheelchair
+@ charles-zi-britannia | Code Geass | Charles zi Britannia: huge emperor with tall white rolled hair curls, purple eyes, white and gold imperial robes, cape, commanding pose
+@ bismarck-waldstein | Code Geass | Bismarck Waldstein: tall Knight of One with long brown hair, scar over his closed left eye, white and blue knight cape, giant sword
+@ euphemia-li-britannia | Code Geass | Euphemia li Britannia: young princess with long wavy pink hair tied in a bun, violet eyes, white and pink princess dress, kind smile
+@ hideyoshi-nagachika | Tokyo Ghoul | Hideyoshi Nagachika: teenage boy with messy orange-blond hair, headphones around his neck, orange hoodie, cheerful grin
+@ ayato-kirishima | Tokyo Ghoul | Ayato Kirishima: teenage boy with dark blue-black hair, bandana and black coat with Aogiri Tree outfit, red ghoul eye, crystal-like wing kagune
+@ eto-yoshimura | Tokyo Ghoul | Eto Yoshimura: small woman with long messy greenish hair and bandaged body under a hooded cloak, one red ghoul eye, giant kagune behind her
+@ yamori | Tokyo Ghoul | Yamori (Jason): huge muscular man with shaved head and white mask with teeth, black tank top, cracking his finger, torture room vibe
+@ shou-suzuki | Mob Psycho 100 | Sho Suzuki: middle school boy with spiky dark hair, confident smirk, dark hoodie, glowing psychic orbs floating around him
+@ musashi-goda | Mob Psycho 100 | Musashi Goda: very muscular high school boy with short hair and gentle eyes, tank top of the Body Improvement Club, flexing proudly
+@ tome-kurata | Mob Psycho 100 | Tome Kurata: middle school girl with short dark hair and a bob, excited face, school uniform, Telepathy Club pamphlet
+@ katsuya-serizawa | Mob Psycho 100 | Katsuya Serizawa: man in his thirties with curly dark hair and timid face, grey suit, holding an umbrella crackling with psychic power
+@ mogami-keiji | Mob Psycho 100 | Keiji Mogami: pale ghost-like man with long black hair, black eyes, dark coat, sinister calm, purple spirit aura
+@ shimazaki | Mob Psycho 100 | Shimazaki: tall man with slicked-back hair and eyes always closed, sharp suit, sly smile, teleporting in a blur
+@ lugner | Frieren: Beyond Journey's End | Lugner: demon with short red hair, small horns, black aristocratic coat, cold smirk, floating streams of blood forming blades
+@ linie | Frieren: Beyond Journey's End | Linie: demon girl with long blond hair in braids, small horns, dark dress, axe in hand, imitating a warrior's stance
+@ sein | Frieren: Beyond Journey's End | Sein: priest man in his twenties with dark hair, cigarette, priest robe with gold trim, healing magic glowing in his hand
+@ choi-jong-in | Solo Leveling | Choi Jong-In: S-rank mage with short slicked hair, glasses, white suit, enormous fireball above his raised hand
+@ yoo-jinho | Solo Leveling | Yoo Jinho: young man with short brown hair, friendly face, expensive gold armor and shield, nervous smile
+@ kang-taeshik | Solo Leveling | Kang Taeshik: assassin-like man in a black suit with slicked hair, cold smile, two daggers, fading into shadows
+@ gobta | That Time I Got Reincarnated as a Slime | Gobta: small goblin with green skin, big round eyes, short black hair, leather armor, riding a black wolf, goofy smile
+@ ranga | That Time I Got Reincarnated as a Slime | Ranga: giant black tempest wolf with glowing horn, blue lightning around its fur, loyal fierce eyes | criatura
+@ geld | That Time I Got Reincarnated as a Slime | Geld: huge orc lord with tusks, tanned green skin, heavy steel armor and cleaver, dignified protector stance
+@ hawk | The Seven Deadly Sins | Hawk: small pink pig wearing a large green helmet-like cap with a scar, proud brave face | criatura
+@ zeldris | The Seven Deadly Sins | Zeldris: young demon with black hair in a ponytail, dark markings on his face, black demon clan outfit and cape, dark sword
+@ gilthunder | The Seven Deadly Sins | Gilthunder: young Holy Knight with long red hair, blue armor with lightning motifs, horned helmet, spear crackling with lightning
+@ yuzuriha-ogawa | Dr. Stone | Yuzuriha Ogawa: teenage girl with long light-brown hair, kind face, primitive animal-skin dress, sewing tools in her hands
+@ ukyo-saionji | Dr. Stone | Ukyo Saionji: young man with long silver hair under a cap, bow and arrows, gentle listening face, fur clothes
+@ hyoga | Dr. Stone | Hyoga: tall man with long black hair, white fur coat and white mask on his lower face, pipe-shaped spear, cold eyes
+@ kaseki | Dr. Stone | Kaseki: old craftsman with bald head and white beard, muscles bursting from his clothes when excited, working on glass
+@ ryusui-nanami | Dr. Stone | Ryusui Nanami: confident young captain with blond hair and a ship captain coat, finger snapping, sea wind
+@ suika | Dr. Stone | Suika: small girl with blond hair wearing a watermelon rind helmet with eye holes, green clothes, cute pose
+@ tamaki-kotatsu | Fire Force | Tamaki Kotatsu: teenage girl with black hair in twin tails, cat-shaped flames forming ears and tails, firefighter uniform
+@ hinawa-takehisa | Fire Force | Takehisa Hinawa: lieutenant with glasses and slicked-back black hair, stern face, Company 8 firefighter uniform, two guns
+@ iris | Fire Force | Iris: young nun with long blond hair, gentle face, black and white sister habit, praying hands with candlelight
+@ sho-kusakabe | Fire Force | Sho Kusakabe: young boy with white hair and red eyes, cold expression, white Evangelist knight robes, sword, stars around him
+@ haumea | Fire Force | Haumea: young woman with messy blond hair, blindfold with a zipper, black dress, crazy smile, neural lightning
+@ leonard-burns | Fire Force | Leonard Burns: tall imposing captain with short greying hair, one eye glowing red, Company 1 cloak, crossed arms
+@ leif-erikson | Vinland Saga | Leif Erikson: old Viking explorer with long grey beard and hair, weathered smile, simple tunic and fur cloak, telling stories of Vinland
+@ einar | Vinland Saga | Einar: young farmer slave with short dark hair, scar near his eye, simple tunic, working the fields with a hoe
+@ bjorn | Vinland Saga | Bjorn: big Viking warrior with blond hair and beard, berserker grin, chain mail, chewing mushrooms
+@ floki | Vinland Saga | Floki: old Jomsviking commander with long grey hair and beard, cunning eyes, fur cloak and armor
+@ ketil | Vinland Saga | Ketil: middle-aged landowner with brown beard, kind farmer face, rich wool clothes
+@ snake | Vinland Saga | Snake: lean swordsman with long dark hair and stubble, scarred face, relaxed bodyguard pose, sword drawn
+@ garm | Vinland Saga | Garm: young Jomsviking with wild hair, unhinged grin, spear and shield
+@ serpico | Berserk | Serpico: young knight with silver-blond hair and narrow fox-like eyes, green cape, wind sword
+@ farnese | Berserk | Farnese: young woman with long blond hair, noble black dress or witch apprentice clothes, holding a staff
+@ isidro | Berserk | Isidro: teenage boy with messy brown hair, cheeky grin, leather armor, throwing stones with a sling
+@ skull-knight | Berserk | Skull Knight: armored knight with a skull-shaped helmet, black armor, large red cape, riding a black horse
+@ judeau | Berserk | Judeau: young mercenary with long blond hair, friendly face, light armor, throwing knives
+@ isao-kondo | Gintama | Isao Kondo: Shinsengumi commander with spiky dark hair, goatee, gorilla-like build, black Shinsengumi uniform, katana
+@ tae-shimura | Gintama | Tae Shimura: young woman with long brown hair tied up, kind smile with scary aura, pink kimono, clenched fist
+@ sadaharu | Gintama | Sadaharu: giant white dog with red markings on his face, big paws, cute but dangerous expression | criatura
+@ kamui | Gintama | Kamui: young Yato warrior with braided red-orange hair, closed-eye smile, Chinese-style clothes, umbrella
+@ otto-suwen | Re:Zero | Otto Suwen: young merchant with grey hair and green eyes, nervous smile, green merchant coat
+@ garfiel-tinsel | Re:Zero | Garfiel Tinsel: short young man with spiky blond hair, fang, scar on forehead, aggressive grin, armored gauntlets
+@ crusch-karsten | Re:Zero | Crusch Karsten: young woman with long green hair, red eyes, military uniform with cape, sword
+@ petelgeuse | Re:Zero | Petelgeuse Romanee-Conti: thin pale man with green hair, dark robes, crazed expression, invisible hands forming behind him
+@ narberal-gamma | Overlord | Narberal Gamma: young woman with long black hair in a ponytail, maid outfit with armor plates, cold face, lightning in her hand
+@ pandora-s-actor | Overlord | Pandora's Actor: doppelganger with egg-shaped face and three holes, military uniform with medals, dramatic salute
+@ victim | Overlord | Victim: small pink fetus-like angel with tiny wings and a halo, floating peacefully | criatura
+@ clementine | Overlord | Clementine: young woman with short blond hair, wide crazy grin, armor made of adventurer plates, dagger
+@ ego-jinpachi | Blue Lock | Jinpachi Ego: thin man with long black hair, glasses, pale face, black suit, sinister grin, monitors behind him
+@ gin-gagamaru | Blue Lock | Gin Gagamaru: tall lanky boy with short black hair and sleepy eyes, Blue Lock goalkeeper uniform, stretched pose
+@ reo-mikage | Blue Lock | Reo Mikage: tall boy with purple hair and confident smile, Blue Lock uniform, dribbling the ball
+@ michael-kaiser | Blue Lock | Michael Kaiser: young man with blond hair with blue tips, arrogant smile, Bastard München uniform, striking the ball
+@ don | The Promised Neverland | Don: tall boy about 10 with dark skin and short black hair, white orphanage clothes, strong grin
+@ gilda | The Promised Neverland | Gilda: girl about 10 with long brown hair and glasses, white orphanage clothes, observant face
+@ phil | The Promised Neverland | Phil: small boy about 4 with brown hair and big eyes, white orphanage clothes, hopeful face
+@ krone | The Promised Neverland | Sister Krone: tall dark-skinned woman with short curly black hair, caretaker uniform, wide grin
+@ sonju | The Promised Neverland | Sonju: tall demon with a dark mask-like face, long robe and spear, hunting pose
+@ mujika | The Promised Neverland | Mujika: young demon girl with long hair and a dark mask-like face, travel cloak, gentle expression
+@ leuvis | The Promised Neverland | Leuvis: aristocrat demon with a dark mask and long white coat, hunting rifle, elegant evil pose
+@ peter-ratri | The Promised Neverland | Peter Ratri: tall man with slicked blond hair, glasses, white suit, cold smile
+@ masaru-aoki | Hajime no Ippo | Masaru Aoki: boxer with pompadour hairstyle, goofy face, boxing gloves, taunting stance
+@ tatsuya-kimura | Hajime no Ippo | Tatsuya Kimura: boxer with dark hair and bandana, focused face, boxing gloves, jumping uppercut
+@ genji-kamogawa | Hajime no Ippo | Genji Kamogawa: old boxing coach with white hair and cane, stern face, gym clothes
+@ volg-zangief | Hajime no Ippo | Volg Zangief: Russian boxer with blond hair, calm face, red boxing gloves
+@ ricardo-martinez | Hajime no Ippo | Ricardo Martinez: tall champion boxer with dark hair and mustache, calm confident stance
+@ kumi-mashiba | Hajime no Ippo | Kumi Mashiba: young nurse with long dark hair, gentle smile, nurse uniform
+@ doppo-kunikida | Bungo Stray Dogs | Doppo Kunikida: tall man with long blond hair in ponytail, glasses, beige vest, notebook
+@ kyoka-izumi | Bungo Stray Dogs | Kyoka Izumi: girl with long dark hair in pigtails, pink kimono, knife, ghostly demon behind her
+@ akiko-yosano | Bungo Stray Dogs | Akiko Yosano: woman with short black hair and butterfly clip, black dress and gloves, cleaver
+@ yukichi-fukuzawa | Bungo Stray Dogs | Yukichi Fukuzawa: man with silver hair and stern face, traditional dark kimono, katana
+@ ogai-mori | Bungo Stray Dogs | Ogai Mori: thin man with dark hair, red scarf, black coat, scalpel
+@ fyodor-dostoevsky | Bungo Stray Dogs | Fyodor Dostoevsky: pale young man with black hair, white Russian ushanka hat, white cape
+@ francis-fitzgerald | Bungo Stray Dogs | Francis Scott Key Fitzgerald: blond man with slicked hair, rich suit, arrogant pose
+@ porco-rosso | Porco Rosso | Porco Rosso: pig-headed aviator in a tan trench coat, sunglasses and hat, red seaplane behind him
+@ sophie-hatter | Howl's Moving Castle | Sophie Hatter: young woman with silver-grey hair braid, blue dress, gentle smile, castle backdrop
+@ lubbock | Akame ga Kill! | Lubbock: teen with green hair and goggles, Night Raid outfit, glowing wire threads
+@ sheele | Akame ga Kill! | Sheele: woman with purple hair and glasses, giant scissors
+@ bulat | Akame ga Kill! | Bulat: muscular man with pompadour hairstyle, Incursio armor
+@ kurome | Akame ga Kill! | Kurome: girl with short black hair, sailor uniform, katana, puppet corpses behind her
+@ wave | Akame ga Kill! | Wave: young man with dark hair, navy sailor outfit, Grand Chariot armor
+@ honest | Akame ga Kill! | Prime Minister Honest: fat old man with white beard, rich robes, eating meat, evil smile
+@ tsubaki-nakatsukasa | Soul Eater | Tsubaki Nakatsukasa: tall girl with long black ponytail, ninja outfit, chain scythe
+@ crona | Soul Eater | Crona: thin person with pink hair, black robe, black blood sword Ragnarok
+@ franken-stein | Soul Eater | Franken Stein: tall man with silver hair, screw through his head, stitched lab coat
+@ spirit-albarn | Soul Eater | Spirit Albarn: man with red hair, black suit, scythe arm
+@ liz-e-patty | Soul Eater | Liz and Patty Thompson: two sisters, one tall with long blonde hair and one short blonde, cowgirl outfits, twin pistols
+@ asura | Soul Eater | Asura: Kishin covered in bandages, red eyes, scarves of skin floating
+@ kofuku | Noragami | Kofuku: god of poverty, pink hair, cute pink outfit
+@ daikoku | Noragami | Daikoku: tall man with long dark hair, cigarette, Shinki shield
+@ kazuma | Noragami | Kazuma: man with glasses and long hair, guide Shinki earrings
+@ tenjin | Noragami | Tenjin: old god of wisdom, white beard, plum blossom robe
+@ nora | Noragami | Nora: girl with black hair, white kimono, red markings, cold smile
+@ rabo | Noragami | Rabo: tall god with long white hair, cruel grin, sword
+@ ebisu | Noragami | Ebisu: young god with blond hair, glasses, suit, magic brush
+@ kugaha | Noragami | Kugaha: Shinki with white hair, elegant robe, scheming smile
+@ prushka | Made in Abyss | Prushka: small girl with long blonde hair, blue dress, white whistle
+@ mitty | Made in Abyss | Mitty: small furry creature with big eyes, sad expression | criatura
+@ lyza | Made in Abyss | Lyza: adventurer woman with long dark hair, white whistle, spiked armor
+@ marulk | Made in Abyss | Marulk: small child with short dark hair, black dress, red whistle
+@ faputa | Made in Abyss | Faputa: wild girl with long white hair, claws, white fur
+@ vueko | Made in Abyss | Vueko: woman with long white hair, sad face, simple dress
+@ wazukyan | Made in Abyss | Wazukyan: tall man with dark hair, scars, leader of the Ganja, cunning grin
+@ rayne-ames | Mashle: Magic and Muscles | Rayne Ames: young man with silver hair, cold face, black and white robes, swords floating around him
+@ domina-blizzard | Mashle: Magic and Muscles | Domina Blizzard: boy with icy blue hair, cold expression, Easton uniform, ice spikes
+@ wahlberg-baigan | Mashle: Magic and Muscles | Wahlberg Baigan: old wizard with long white beard and hair, robes, staff
+@ margarette-macaron | Mashle: Magic and Muscles | Margarette Macaron: tall person with long purple hair, elegant robe, violin
+@ ryoh-grantz | Mashle: Magic and Muscles | Ryoh Grantz: young man with dark hair, calm face, Easton uniform, gravity magic orb
+@ miyako-saitou | Oshi no Ko | Miyako Saitou: woman with long blond hair, business suit, manager pose
+@ mem-cho | Oshi no Ko | MEM-cho: idol with orange twin ponytails, pink idol dress, peace sign
+@ ichigo-saitou | Oshi no Ko | Ichigo Saitou: man with brown hair, sunglasses, suit, cigarette
+@ hikaru-kamiki | Oshi no Ko | Hikaru Kamiki: young man with short black hair, dark star-shaped pupils, dark suit, sinister smile
+@ taiki-himekawa | Oshi no Ko | Taiki Himekawa: young actor with blond hair, charming smile, stage outfit
+@ frill-shiranui | Oshi no Ko | Frill Shiranui: young woman with long black hair, model outfit, perfect smile
+@ kaburagi-masaya | Oshi no Ko | Masaya Kaburagi: producer with black hair, beard, glasses, suit
+@ kaede-kayano | Assassination Classroom | Kaede Kayano: girl with green hair in pigtails, school uniform, tentacles hidden
+@ ritsu | Assassination Classroom | Ritsu: AI girl on a screen, purple hair, smiling
+@ itona-horibe | Assassination Classroom | Itona Horibe: boy with white hair, tentacle hair, blank face
+@ shiro | Assassination Classroom | Shiro: man in white robe and hood, mask over face
+@ akira-takaoka | Assassination Classroom | Akira Takaoka: tall muscular man with curly hair, mustache, fake smile
+@ lovro-brovski | Assassination Classroom | Lovro Brovski: old man with grey beard, suit, wise eyes
+@ ryoma-terasaka | Assassination Classroom | Ryoma Terasaka: tall boy with spiky hair, loose uniform, tough grin
+@ rossiu-adai | Tengen Toppa Gurren Lagann | Rossiu Adai: teenage boy with dark hair, serious face, beige outfit
+@ leeron-littner | Tengen Toppa Gurren Lagann | Leeron Littner: man with green mohawk, makeup, tank top, wrench
+@ kittan-bachika | Tengen Toppa Gurren Lagann | Kittan Bachika: muscular man with blond hair, blue jacket, cigarette
+@ lordgenome | Tengen Toppa Gurren Lagann | Lordgenome: bald muscular man, beard, red cloak, throne
+@ boota | Tengen Toppa Gurren Lagann | Boota: tiny pig-mole creature with pink skin, cute face | criatura
+@ anti-spiral | Tengen Toppa Gurren Lagann | Anti-Spiral: dark humanoid silhouette with a glowing spiral eye, cosmic background
+@ dayakka-littner | Tengen Toppa Gurren Lagann | Dayakka Littner: man with long hair, mustache, mechanic outfit
+@ isao-shinomiya | Kaiju No. 8 | Isao Shinomiya: older man with grey hair, scar over eye, military suit, Kaiju No. 2 armor
+@ gen-narumi | Kaiju No. 8 | Gen Narumi: young man with messy black hair, glasses, military suit, rifle
+@ kaiju-no-9 | Kaiju No. 8 | Kaiju No. 9: humanoid monster with mask-like face, glowing eyes, dark body | criatura
+@ kaiju-no-10 | Kaiju No. 8 | Kaiju No. 10: huge armored humanoid kaiju with a beastlike head, spikes on its shoulders, battle-hungry grin | criatura
+@ iharu-furuhashi | Kaiju No. 8 | Iharu Furuhashi: young man with dark hair, Defense Force suit, assault rifle
+@ haruichi-izumo | Kaiju No. 8 | Haruichi Izumo: young man with long hair, Defense Force suit, grenade
+@ konomi-okonogi | Kaiju No. 8 | Konomi Okonogi: young woman with brown hair, headset, operator uniform
+@ hakuryuu-ren | Magi: The Labyrinth of Magic | Hakuryuu Ren: young prince with black hair, burned face, Kou Empire robes, spear
+@ kouen-ren | Magi: The Labyrinth of Magic | Kouen Ren: tall man with red hair, beard, Kou Empire armor, fire sword
+@ ja-far | Magi: The Labyrinth of Magic | Ja'far: young man with white hair, green robe, dagger on string
+@ masrur | Magi: The Labyrinth of Magic | Masrur: tall red-haired Fanalis, stoic face, Sindria robes
+@ yamuraiha | Magi: The Labyrinth of Magic | Yamuraiha: magician with blue hair, shell bra, wizard hat, water magic
+@ hakuei-ren | Magi: The Labyrinth of Magic | Hakuei Ren: young woman with black hair, Kou Empire robes, fan
+@ kougyoku-ren | Magi: The Labyrinth of Magic | Kougyoku Ren: princess with pink hair, Kou robes, hairpin sword
+@ yuria | Fist of the North Star | Yuria: woman with long dark hair, white dress, gentle expression
+@ bat | Fist of the North Star | Bat: boy with spiky brown hair, wasteland outfit, mischievous smile
+@ lin | Fist of the North Star | Lin: girl with short brown hair, simple dress, brave face
+@ souther | Fist of the North Star | Souther: tall muscular man with blond hair, white cape, holy emperor throne
+@ jagi | Fist of the North Star | Jagi: man in helmet with scarred face, shotgun
+@ juza | Fist of the North Star | Juza: man with spiky hair, wild expression, wasteland outfit
+@ shew | Fist of the North Star | Shu: blind man with long hair, closed eyes, white robe
+@ yahiko-myojin | Rurouni Kenshin | Yahiko Myojin: boy with spiky dark hair, gi, wooden sword
+@ megumi-takani | Rurouni Kenshin | Megumi Takani: woman with long dark hair, doctor's kimono, sly smile
+@ misao-makimachi | Rurouni Kenshin | Misao Makimachi: girl with long braid, ninja outfit, kunai
+@ seta-sojiro | Rurouni Kenshin | Seta Sojiro: young man with short dark hair, always smiling, kimono, katana
+@ udo-jin-e | Rurouni Kenshin | Udo Jin-e: tall man with black hat and cloak, crazed grin, katana
+@ enishi-yukishiro | Rurouni Kenshin | Enishi Yukishiro: man with white hair, sunglasses, Chinese outfit, sword
+@ paul-greyrat | Mushoku Tensei | Paul Greyrat: man with short brown hair, stubble, swordsman outfit
+@ zenith-greyrat | Mushoku Tensei | Zenith Greyrat: woman with long blond hair, kind smile, healer robe
+@ ghislaine-dedoldia | Mushoku Tensei | Ghislaine Dedoldia: muscular beastwoman with dark skin, eyepatch, cat ears, sword
+@ nanahoshi-shizuka | Mushoku Tensei | Nanahoshi Shizuka: girl with black hair, white mask, robe
+@ badigadi | Mushoku Tensei | Badigadi: huge dark-skinned demon king with six arms, loud laugh
+@ hitogami | Mushoku Tensei | Hitogami: blurred figure with no face, white void, smiling
+@ chris | KonoSuba | Chris: girl with short silver hair, scar on cheek, thief outfit
+@ vanir | KonoSuba | Vanir: tall demon with black-and-white mask, black suit
+@ iris-belzerg | KonoSuba | Iris Belzerg: young princess with blond hair, royal dress, holy sword
+@ sylvia | KonoSuba | Sylvia: demon general with long green hair, horns, dark armor
+@ luna | KonoSuba | Luna: guild receptionist with long blond hair, uniform, polite smile
+@ hans | KonoSuba | Hans: man with spiky hair, dark coat, slime body
+@ kinta-sakata | Dandadan | Kinta Sakata: boy with glasses, robot fan shirt, excited face
+@ rin-sawaki | Dandadan | Rin Sawaki: girl with long dark hair, school uniform, psychic energy
+@ vamola | Dandadan | Vamola: alien girl with long hair, tight suit, giant robot body
+@ acrobatic-silky | Dandadan | Acrobatic Silky: tall ghost woman with long red hair, red dress, ribbons
+@ serpo | Dandadan | Serpoian: tall alien with bodybuilder figure, human face mask
+@ unji-zuma | Dandadan | Unji Zuma: delinquent boy with spiky hair, psychic aura, school uniform
+@ pip-bernadotte | Hellsing Ultimate | Pip Bernadotte: mercenary with braided hair, eyepatch, rifle
+@ o-major | Hellsing Ultimate | The Major: short fat man with blond hair, glasses, white suit
+@ rip-van-winkle | Hellsing Ultimate | Rip Van Winkle: woman with dark hair, glasses, black uniform, musket
+@ zorin-blitz | Hellsing Ultimate | Zorin Blitz: tall woman with tattoos, white hair, scythe
+@ hans-gunsche | Hellsing Ultimate | Hans Gunsche: tall man with white hair, mask, uniform
+@ schrodinger | Hellsing Ultimate | Schrödinger: catboy with blond hair, cat ears, plain shorts-and-shirt uniform with cap, playful grin
+@ tubalcain-alhambra | Hellsing Ultimate | Tubalcain Alhambra: man in suit with playing cards
+@ matt-ishida | Digimon Adventure | Matt Ishida: boy with blond hair, green shirt, harmonica
+@ kari-kamiya | Digimon Adventure | Kari Kamiya: girl with brown hair, pink outfit, whistle
+@ suzuha-amane | Steins;Gate | Suzuha Amane: girl with dark braid, track jacket, bicycle
+@ ruka-urushibara | Steins;Gate | Ruka Urushibara: shrine maiden with short purple hair, kimono, broom
+@ faris-nyannyan | Steins;Gate | Faris NyanNyan: girl with pink hair, cat ears, maid outfit
+@ moeka-kiryu | Steins;Gate | Moeka Kiryu: girl with short purple hair, glasses, phone
+@ yugo-tennouji | Steins;Gate | Mr. Braun: tall muscular man with beard, sleeveless shirt
+@ kagari-shiina | Steins;Gate | Kagari Shiina: girl with long blond hair, white dress, singing
+@ maho-hiyajo | Steins;Gate | Maho Hiyajo: small woman with black hair, lab coat, tablet
+@ alexis-leskinen | Steins;Gate | Alexis Leskinen: tall man with white hair, glasses, suit
+@ minori-kushieda | Toradora! | Minori Kushieda: girl with short orange hair, school uniform, softball bat
+@ ami-kawashima | Toradora! | Ami Kawashima: tall girl with long dark hair, model pose, school uniform
+@ yusaku-kitamura | Toradora! | Yusaku Kitamura: boy with dark hair, glasses, school uniform, cheerful
+@ sumire-kano | Toradora! | Sumire Kano: tall girl with long dark hair, glasses, student council uniform
+@ yasuko-takasu | Toradora! | Yasuko Takasu: young mother with long blond hair, casual clothes
+@ inko-chan | Toradora! | Inko-chan: yellow parakeet with a weird face, in a cage | criatura
+@ yuri-koigakubo | Toradora! | Yuri Koigakubo: teacher with short dark hair, glasses, suit
+@ kota-haruta | Toradora! | Kota Haruta: boy with messy hair, goofy smile, school uniform
+@ hisamitsu-noto | Toradora! | Hisamitsu Noto: boy with dark hair, glasses, school uniform
+@ maya-kihara | Toradora! | Maya Kihara: girl with long brown hair, school uniform, blushing
+@ yotsuha-miyamizu | Your Name. | Yotsuha Miyamizu: little girl with short dark hair in pigtails, shrine maiden outfit
+@ hitoha-miyamizu | Your Name. | Hitoha Miyamizu: old woman with grey hair, kimono, braiding cord
+@ katsuhiko-teshigawara | Your Name. | Katsuhiko Teshigawara: boy with buzz cut, glasses, jacket
+@ sayaka-natori | Your Name. | Sayaka Natori: girl with short brown hair in braids, school uniform
+@ miki-okudera | Your Name. | Miki Okudera: young woman with long brown hair, waitress uniform
+@ toshiki-miyamizu | Your Name. | Toshiki Miyamizu: middle-aged man with dark hair, glasses, suit
+@ tsukasa-fujii | Your Name. | Tsukasa Fujii: boy with glasses, school uniform
+@ shinta-takagi | Your Name. | Shinta Takagi: tall boy with short dark hair, school uniform
+@ futaba-miyamizu | Your Name. | Futaba Miyamizu: young woman with long dark hair, shrine maiden outfit, gentle smile
+@ yukari-yukino | Your Name. | Yukari Yukino: young woman with short brown hair, glasses, teacher's outfit, book

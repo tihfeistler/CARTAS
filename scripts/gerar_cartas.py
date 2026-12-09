@@ -170,20 +170,42 @@ def main():
     # grupos por poder (média dos atributos + força declarada), A = mais fortes; Saitama vai para o B
     # (só os 5 atributos originais, para os grupos/códigos não mudarem com o 6º atributo)
     poder = lambda k: sum(k['valores'][a] for a in ATRS[:5]) / 5 + k['forca_base'] * 3
-    ordem = sorted([k for k in saida if not k['_fixa']], key=lambda k: (-poder(k), k['id']))
-    por_grupo = -(-len(saida) // 8)
-    grupos = {g: [] for g in GRUPOS}
-    for i, k in enumerate(ordem):
-        grupos[GRUPOS[min(7, i // por_grupo)]].append(k)
-    for k in saida:
-        if k['_fixa']:
-            grupos['B'].insert(0, k)
-    for g, lista in grupos.items():
-        for i, k in enumerate(lista, 1):
-            k['grupo'], k['codigo'] = g, f'{i}{g}'
+    velhas = {k['id']: k for k in antigo['cartas']}
+    if not velhas:  # primeira geração: grupos por posição no ranking de poder
+        ordem = sorted([k for k in saida if not k['_fixa']], key=lambda k: (-poder(k), k['id']))
+        por_grupo = -(-len(saida) // 8)
+        grupos = {g: [] for g in GRUPOS}
+        for i, k in enumerate(ordem):
+            grupos[GRUPOS[min(7, i // por_grupo)]].append(k)
+        for k in saida:
+            if k['_fixa']:
+                grupos['B'].insert(0, k)
+        for g, lista in grupos.items():
+            for i, k in enumerate(lista, 1):
+                k['grupo'], k['codigo'] = g, f'{i}{g}'
+    else:
+        # (09/12) cartas que já existiam mantêm grupo, código e Capitã: coleções e decks dos jogadores não mudam.
+        # Carta nova entra no grupo pelo poder (piso de cada grupo = a carta antiga mais fraca dele) e ganha o próximo código.
+        piso = {}
+        for k in saida:
+            if k['id'] in velhas and not k['_fixa']:
+                g = velhas[k['id']]['grupo']
+                piso[g] = min(piso.get(g, 1e9), poder(k))
+        prox = {g: 1 + max([int(v['codigo'][:-1]) for v in velhas.values() if v['grupo'] == g] or [0]) for g in GRUPOS}
+        for k in sorted(saida, key=lambda k: (-poder(k), k['id'])):
+            if k['id'] in velhas:
+                k['grupo'], k['codigo'] = velhas[k['id']]['grupo'], velhas[k['id']]['codigo']
+                continue
+            g = next((g for g in GRUPOS if g in piso and poder(k) >= piso[g]), GRUPOS[-1])
+            k['grupo'], k['codigo'] = g, f'{prox[g]}{g}'
+            prox[g] += 1
     # Carta Capitã: uma por anime. Se o anime tem uma linha marcada MESTRA, é ela (Saitama);
-    # senão, a carta mais forte do anime que não é do grupo A (é a carta "ás" do anime, difícil de tirar).
+    # se o anime já tinha Capitã, continua a mesma; senão, a carta mais forte do anime que não é do grupo A.
     capitas = {k['titulo']: k for k in saida if k['mestra']}
+    for k in saida:
+        if k['titulo'] not in capitas and velhas.get(k['id'], {}).get('mestra'):
+            capitas[k['titulo']] = k
+            k['mestra'] = True
     for k in sorted(saida, key=lambda k: (-sum(k['valores'][a] for a in ATRS[:5]), k['id'])):
         if k['titulo'] not in capitas and k['grupo'] != 'A':
             capitas[k['titulo']] = k
