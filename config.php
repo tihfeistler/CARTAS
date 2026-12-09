@@ -269,13 +269,17 @@ $config = [
         'moeda' => 'BRL',
         'validade_min' => 60,            // minutos que um pedido de pagamento fica aberto
     ],
-    // Torneio automático de fim de semana: chave de 8 (mata-mata). Inscrição a semana toda até sábado 15h (Brasília).
-    // Vagas que sobram são completadas por rivais automáticos. Cada fase tem prazo (horas contadas a partir de sábado 0h):
-    // quem não jogar até o prazo perde por W.O. As partidas são Online casual (não mexem nos pontos do ranqueado).
+    // Torneios automáticos de fim de semana: um no SÁBADO e outro no DOMINGO, cada um num dia só. Chave de 16 (mata-mata).
+    // Inscrição até 'inicio_hora' do dia (Brasília); as vagas que sobram viram rivais automáticos. Cada fase tem prazo
+    // ('rodadas_ate' = hora do mesmo dia): quem não jogar até o prazo perde por W.O. As partidas são Online casual.
+    // Prêmio: sai das inscrições de pessoas de verdade. 'premio_pct'% do total vira o prêmio (o resto some da economia),
+    // com um mínimo garantido pelo jogo ('garantia'), dividido conforme 'divisao' (% do prêmio; 3 = cada semifinalista).
     'torneio' => [
-        'vagas' => 8, 'inscricao' => 200, 'inicio_hora' => 15,
-        'rodadas_ate' => [22, 36, 46],   // quartas até sáb 22h, semifinal até dom 12h, final até dom 22h
-        'premios' => [1 => 1500, 2 => 700, 3 => 300],  // campeão, vice, semifinalistas
+        'vagas' => 16, 'inscricao' => 200, 'inicio_hora' => 14,
+        'rodadas_ate' => [16, 18, 20, 22],   // oitavas até 16h, quartas 18h, semifinal 20h, final 22h
+        'dias' => ['sab' => 'Sábado', 'dom' => 'Domingo'],
+        'premio_pct' => 90, 'garantia' => 400,
+        'divisao' => [1 => 50, 2 => 25, 3 => 12.5],  // campeão, vice, cada semifinalista
         'item_campeao' => ['verso', 'taca-torneio', 'Taça do Torneio', '🏆', '#fde047', '#3b0764'],
         'pronto_seg' => 25,               // contra outra pessoa: os dois precisam estar prontos ao mesmo tempo
     ],

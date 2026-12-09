@@ -1240,11 +1240,17 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .tn-premios { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; margin: 4px 0 6px; }
 .tn-premios span { background: var(--painel2); border: 1px solid var(--borda); border-radius: 999px; padding: 4px 12px; }
 .tn-status { font-size: 15px; }
+.tn-premios b { align-self: center; font-size: 14px; }
+.tn-regra-premio { flex-basis: 100%; color: var(--apagado); font-size: 12px; }
+.tn-abas { display: flex; gap: 8px; margin-bottom: 10px; }
+.tn-aba { flex: 1; text-align: left; background: var(--painel2); border: 1px solid var(--borda); border-radius: 10px; padding: 8px 12px; font-weight: 700; color: inherit; cursor: pointer; }
+.tn-aba small { display: block; font-weight: 500; color: var(--apagado); font-size: 12px; }
+.tn-aba.ativa { border-color: #fbbf24; box-shadow: 0 0 0 1px #fbbf24 inset; }
 .tn-campeao b { color: #fde047; }
 .tn-bt { font-size: 16px; padding: 10px 22px; }
 .tn-espera { margin-top: 8px; color: var(--destaque2); }
 .tn-admin { margin-top: 8px; font-size: 12px; opacity: .8; }
-.tn-chave { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 16px; }
+.tn-chave { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 14px; margin-top: 16px; }
 .tn-fase h4 { margin: 0 0 8px; text-align: center; font-size: 14px; } .tn-fase h4 small { display: block; color: var(--apagado); font-weight: 500; font-size: 11px; }
 .tn-fase.atual h4 { color: #fde047; }
 .tn-jogos { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; height: calc(100% - 44px); min-height: 280px; }

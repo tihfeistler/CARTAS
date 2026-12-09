@@ -69,7 +69,7 @@ async function novidadesLobby() {
       : tn.status === 'andamento' ? (tn.situacao === 'jogar' ? `Sua partida: ${esc(tn.meu_jogo.fase)} contra ${esc(tn.meu_jogo.rival)}!` : tn.situacao === 'classificado' ? 'Você passou de fase!' : `${esc(tn.fase)} em andamento`)
       : `Campeão: ${esc(tn.campeao || '?')}`;
     const pronto = tn.status === 'andamento' && tn.situacao === 'jogar';
-    partes.push(linha('🏆', '<b>Torneio do fim de semana</b>', txt, [[pronto ? 'Jogar' : tn.status === 'inscricoes' && !tn.inscrito ? 'Inscrever' : 'Ver', 'ir:campeonatos', pronto]], pronto ? 'pronta' : ''));
+    partes.push(linha('🏆', `<b>Torneio de ${esc((tn.dia_nome || 'fim de semana').toLowerCase())}</b>`, txt, [[pronto ? 'Jogar' : tn.status === 'inscricoes' && !tn.inscrito ? 'Inscrever' : 'Ver', 'ir:campeonatos', pronto]], pronto ? 'pronta' : ''));
   }
   if (j.passe) {
     const ps = j.passe;

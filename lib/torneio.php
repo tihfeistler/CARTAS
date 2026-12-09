@@ -1,15 +1,18 @@
 <?php
-// Torneio automático de fim de semana: chave de 8 em mata-mata, inscrição com moedas, prêmios para campeão, vice e semis.
+// Torneios automáticos de fim de semana: um no sábado e outro no domingo, cada um num dia só. Chave de 16 em mata-mata,
+// inscrição com moedas; o prêmio sai das inscrições de pessoas de verdade (com um mínimo garantido).
 // Tudo anda "sozinho": cada vez que alguém abre a tela (ou o Início), tn_atual() fecha inscrições, resolve prazos e
 // cria a próxima fase. Vagas que sobram viram rivais automáticos (mesmo sistema do Online). Horários em segundos Unix.
+// A coluna torneios.sabado guarda o DIA do torneio (sábado ou domingo).
 declare(strict_types=1);
 
 require_once __DIR__ . '/partida.php';
 
 function tn_cfg(): array
 {
-    return (config('torneio') ?? []) + ['vagas' => 8, 'inscricao' => 200, 'inicio_hora' => 15, 'rodadas_ate' => [22, 36, 46],
-        'premios' => [1 => 1500, 2 => 700, 3 => 300], 'item_campeao' => null, 'pronto_seg' => 25];
+    return (config('torneio') ?? []) + ['vagas' => 16, 'inscricao' => 200, 'inicio_hora' => 14, 'rodadas_ate' => [16, 18, 20, 22],
+        'dias' => ['sab' => 'Sábado', 'dom' => 'Domingo'], 'premio_pct' => 90, 'garantia' => 400,
+        'divisao' => [1 => 50, 2 => 25, 3 => 12.5], 'item_campeao' => null, 'pronto_seg' => 25];
 }
 
 function tn_fuso(): DateTimeZone
@@ -24,10 +27,41 @@ function tn_sabado(?int $agora = null): string
     return $d->modify('saturday this week')->format('Y-m-d');
 }
 
-/** Momento (Unix) de sábado 0h + horas. */
-function tn_hora(string $sabado, float $horas): int
+/** Dia do torneio desta semana: 'sab' ou 'dom'. */
+function tn_dia(string $qual, ?int $agora = null): string
 {
-    return (new DateTimeImmutable($sabado . ' 00:00:00', tn_fuso()))->getTimestamp() + (int)round($horas * 3600);
+    $sab = tn_sabado($agora);
+    return $qual === 'dom' ? (new DateTimeImmutable($sab))->modify('+1 day')->format('Y-m-d') : $sab;
+}
+
+/** Qual torneio mostrar primeiro: o de sábado até ele acabar (ou até virar domingo); depois, o de domingo. */
+function tn_qual_auto(): string
+{
+    $hoje = (new DateTimeImmutable('now', tn_fuso()))->format('Y-m-d');
+    if ($hoje === tn_dia('dom')) {
+        return 'dom';
+    }
+    $st = db()->prepare('SELECT status FROM torneios WHERE sabado = ?');
+    $st->execute([tn_dia('sab')]);
+    return in_array($st->fetchColumn(), ['fim', 'cancelado'], true) ? 'dom' : 'sab';
+}
+
+/** Momento (Unix) do dia do torneio 0h + horas. */
+function tn_hora(string $dia, float $horas): int
+{
+    return (new DateTimeImmutable($dia . ' 00:00:00', tn_fuso()))->getTimestamp() + (int)round($horas * 3600);
+}
+
+/** Prêmios em moedas: % das inscrições de pessoas de verdade (os rivais automáticos não pagam), com mínimo garantido. */
+function tn_premios(int $reais): array
+{
+    $c = tn_cfg();
+    $total = max((int)$c['garantia'], intdiv($reais * (int)$c['inscricao'] * (int)$c['premio_pct'], 100));
+    $r = [];
+    foreach ($c['divisao'] as $pos => $pct) {
+        $r[$pos] = (int)floor($total * (float)$pct / 100);
+    }
+    return ['total' => $total, 'pos' => $r];
 }
 
 function tn_rodadas(): int
@@ -62,16 +96,20 @@ function tn_carregar(int $id): array
     return $t;
 }
 
-/** O torneio desta semana (cria na primeira vez) já atualizado: inscrições fechadas, prazos e fases resolvidos. */
-function tn_atual(): array
+/** O torneio de sábado ou domingo desta semana (cria na primeira vez) já atualizado: inscrições, prazos e fases. */
+function tn_atual(string $qual = ''): array
 {
-    $sab = tn_sabado();
-    db()->prepare('INSERT IGNORE INTO torneios (sabado, inicio) VALUES (?, ?)')->execute([$sab, tn_hora($sab, (float)tn_cfg()['inicio_hora'])]);
+    $qual = in_array($qual, ['sab', 'dom'], true) ? $qual : tn_qual_auto();
+    $dia = tn_dia($qual);
+    $inicio = tn_hora($dia, (float)tn_cfg()['inicio_hora']);
+    db()->prepare('INSERT IGNORE INTO torneios (sabado, inicio) VALUES (?, ?)')->execute([$dia, $inicio]);
+    // horário mudou no config: vale para quem ainda está nas inscrições
+    db()->prepare("UPDATE torneios SET inicio = ? WHERE sabado = ? AND status = 'inscricoes'")->execute([$inicio, $dia]);
     $st = db()->prepare('SELECT id FROM torneios WHERE sabado = ?');
-    $st->execute([$sab]);
+    $st->execute([$dia]);
     $id = (int)$st->fetchColumn();
     tn_avancar($id);
-    return tn_carregar($id);
+    return tn_carregar($id) + ['qual' => $qual];
 }
 
 /** Faz o torneio andar: começa na hora, resolve jogos entre rivais automáticos, aplica W.O. no prazo e abre a próxima fase. */
@@ -223,10 +261,18 @@ function tn_definir(int $id, int $r, int $jogo, int $vencedor, bool $wo): void
         ->execute([$vencedor, $wo ? 1 : 0, $id, $r, $jogo]);
 }
 
+function tn_reais(int $id): int
+{
+    $st = db()->prepare('SELECT COUNT(*) FROM torneio_inscritos WHERE torneio_id = ?');
+    $st->execute([$id]);
+    return (int)$st->fetchColumn();
+}
+
 /** Fim do torneio: campeão, vice e semifinalistas (só contas, não os rivais automáticos) ganham moedas; o campeão, o verso exclusivo. */
 function tn_premiar(array $t, array $final): void
 {
     $cfg = tn_cfg();
+    $cfg['premios'] = tn_premios(tn_reais($t['id']))['pos'];
     $quem = tn_lugares($t['id']);
     $pos = [$final['vencedor'] => 1, ($final['vencedor'] === $final['a'] ? $final['b'] : $final['a']) => 2];
     foreach (tn_jogos($t['id'], tn_rodadas() - 1) as $j) { // perdedores da semifinal
@@ -239,14 +285,15 @@ function tn_premiar(array $t, array $final): void
         if ($st->rowCount() === 0) {
             return;
         }
-        $data = (new DateTimeImmutable($t['sabado']))->format('d/m');
+        $dt = new DateTimeImmutable($t['sabado']);
+        $data = ($dt->format('N') === '7' ? 'domingo ' : 'sábado ') . $dt->format('d/m');
         foreach ($pos as $slot => $p) {
             $l = $quem[$slot] ?? null;
             if (!$l || $l['bot']) {
                 continue;
             }
             $moedas = (int)($cfg['premios'][$p] ?? 0);
-            $txt = [1 => '🏆 Você é o CAMPEÃO', 2 => '🥈 Você foi vice-campeão', 3 => '🥉 Você chegou à semifinal'][$p] . " do Torneio do fim de semana ($data)!";
+            $txt = [1 => '🏆 Você é o CAMPEÃO', 2 => '🥈 Você foi vice-campeão', 3 => '🥉 Você chegou à semifinal'][$p] . " do Torneio de $data!";
             if ($p === 1 && ($it = $cfg['item_campeao'])) {
                 $pdo->prepare('INSERT IGNORE INTO visuais (usuario_id, tipo, item) VALUES (?, ?, ?)')->execute([$l['uid'], $it[0], $it[1]]);
                 $txt .= ' Prêmio exclusivo: verso ' . $it[2] . '.';
@@ -260,9 +307,9 @@ function tn_premiar(array $t, array $final): void
     });
 }
 
-function tn_inscrever(int $uid): void
+function tn_inscrever(int $uid, string $qual = ''): void
 {
-    $t = tn_atual();
+    $t = tn_atual($qual);
     $cfg = tn_cfg();
     if ($t['status'] !== 'inscricoes') {
         falhar('As inscrições deste torneio já fecharam.');
@@ -288,9 +335,9 @@ function tn_inscrever(int $uid): void
 }
 
 /** Desiste da inscrição antes de começar (as moedas voltam). */
-function tn_sair(int $uid): void
+function tn_sair(int $uid, string $qual = ''): void
 {
-    $t = tn_atual();
+    $t = tn_atual($qual);
     if ($t['status'] !== 'inscricoes') {
         falhar('O torneio já começou.');
     }
@@ -327,10 +374,18 @@ function tn_meu_jogo(array $t, int $uid): ?array
  * Jogar a partida da chave. Contra rival automático começa na hora. Contra outra pessoa, marca "pronto" e
  * a partida começa quando os dois estiverem prontos ao mesmo tempo. Devolve ['partida' => id] ou ['esperando' => true].
  */
-function tn_jogar(int $uid): array
+function tn_jogar(int $uid, string $qual = ''): array
 {
-    $t = tn_atual();
+    $t = tn_atual($qual);
     $j = tn_meu_jogo($t, $uid);
+    if (!$j && $qual === '') { // sem dizer qual: procura nos dois
+        foreach (['sab', 'dom'] as $q) {
+            $t = tn_atual($q);
+            if ($j = tn_meu_jogo($t, $uid)) {
+                break;
+            }
+        }
+    }
     if (!$j) {
         falhar('Você não tem partida para jogar agora no torneio.');
     }
@@ -399,13 +454,12 @@ function tn_resultado(array $estado, int $vencedorLado): void
 }
 
 /** Tudo para a tela do torneio. */
-function tn_tela(int $uid): array
+function tn_tela(int $uid, string $qual = ''): array
 {
-    $t = tn_atual();
+    $t = tn_atual($qual);
     $cfg = tn_cfg();
-    $st = db()->prepare('SELECT COUNT(*) FROM torneio_inscritos WHERE torneio_id = ?');
-    $st->execute([$t['id']]);
-    $inscritos = (int)$st->fetchColumn();
+    $inscritos = tn_reais($t['id']);
+    $premios = tn_premios($inscritos);
     $st = db()->prepare('SELECT 1 FROM torneio_inscritos WHERE torneio_id = ? AND usuario_id = ?');
     $st->execute([$t['id'], $uid]);
     $inscrito = (bool)$st->fetchColumn();
@@ -444,21 +498,37 @@ function tn_tela(int $uid): array
             }
         }
     }
-    return ['torneio' => ['id' => $t['id'], 'sabado' => $t['sabado'], 'status' => $t['status'], 'rodada' => $t['rodada'],
+    // os dois torneios do fim de semana, para as abas
+    $dias = [];
+    foreach ($cfg['dias'] as $q => $nome) {
+        $st = db()->prepare('SELECT t.status, (SELECT COUNT(*) FROM torneio_inscritos i WHERE i.torneio_id = t.id AND i.usuario_id = ?) eu
+            FROM torneios t WHERE t.sabado = ?');
+        $st->execute([$uid, tn_dia($q)]);
+        $x = $st->fetch() ?: ['status' => 'inscricoes', 'eu' => 0];
+        $dias[] = ['qual' => $q, 'nome' => $nome, 'dia' => tn_dia($q), 'status' => $x['status'], 'inscrito' => (bool)$x['eu']];
+    }
+    return ['dias' => $dias, 'torneio' => ['id' => $t['id'], 'qual' => $t['qual'], 'dia_nome' => $cfg['dias'][$t['qual']] ?? '', 'sabado' => $t['sabado'], 'status' => $t['status'], 'rodada' => $t['rodada'],
         'fase' => $t['rodada'] ? tn_nome_fase($t['rodada']) : null, 'inicio' => $t['inicio'], 'agora' => time(),
         'prazo' => $t['status'] === 'andamento' ? tn_prazo($t, $t['rodada']) : null, 'campeao' => $campeao],
         'vagas' => (int)$cfg['vagas'], 'inscritos' => $inscritos, 'inscrito' => $inscrito, 'inscricao' => (int)$cfg['inscricao'],
-        'premios' => $cfg['premios'], 'item_campeao' => $cfg['item_campeao'] ? $cfg['item_campeao'][2] : null,
+        'premios' => $premios['pos'], 'premio_total' => $premios['total'], 'premio_pct' => (int)$cfg['premio_pct'], 'garantia' => (int)$cfg['garantia'],
+        'item_campeao' => $cfg['item_campeao'] ? $cfg['item_campeao'][2] : null,
         'fases' => $fases, 'meu_jogo' => $meu ? ['rival' => $meu['rival']['nome'], 'fase' => tn_nome_fase($t['rodada']),
             'jogando' => (bool)$meu['partida_id'], 'pronto' => (bool)$meu['pronto_' . $meu['meu']]] : null,
         'situacao' => $situacao];
 }
 
-/** Resumo curto para o Início. */
+/** Resumo curto para o Início: o torneio em que tenho jogo agora, senão o atual. */
 function tn_resumo(int $uid): array
 {
     $tl = tn_tela($uid);
+    if (!$tl['meu_jogo']) {
+        $outro = tn_tela($uid, $tl['torneio']['qual'] === 'sab' ? 'dom' : 'sab');
+        if ($outro['meu_jogo']) {
+            $tl = $outro;
+        }
+    }
     return ['status' => $tl['torneio']['status'], 'inscrito' => $tl['inscrito'], 'inscritos' => $tl['inscritos'], 'vagas' => $tl['vagas'],
         'inicio' => $tl['torneio']['inicio'], 'agora' => time(), 'meu_jogo' => $tl['meu_jogo'], 'fase' => $tl['torneio']['fase'],
-        'campeao' => $tl['torneio']['campeao'], 'inscricao' => $tl['inscricao'], 'situacao' => $tl['situacao']];
+        'campeao' => $tl['torneio']['campeao'], 'inscricao' => $tl['inscricao'], 'situacao' => $tl['situacao'], 'dia_nome' => $tl['torneio']['dia_nome']];
 }

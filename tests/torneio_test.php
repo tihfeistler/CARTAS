@@ -1,7 +1,7 @@
 <?php
-// Torneio de fim de semana: inscrição, chave com rivais automáticos, partida entre pessoas (os dois prontos),
+// Torneios de sábado e domingo: inscrição, chave com rivais automáticos, partida entre pessoas (os dois prontos),
 // partida contra rival automático, W.O. no prazo e prêmios.
-// ATENÇÃO: apaga o torneio desta semana. Rode só num banco de teste.
+// ATENÇÃO: apaga os torneios desta semana. Rode só num banco de teste.
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/torneio_test.php http://127.0.0.1:8099
 declare(strict_types=1);
 require __DIR__ . '/../lib/base.php';
@@ -44,9 +44,9 @@ function moedas(int $uid): int
 }
 function limpar(): void
 {
-    $st = db()->prepare('SELECT id FROM torneios WHERE sabado = ?');
-    $st->execute([tn_sabado()]);
-    if ($id = $st->fetchColumn()) {
+    $st = db()->prepare('SELECT id FROM torneios WHERE sabado IN (?, ?)');
+    $st->execute([tn_dia('sab'), tn_dia('dom')]);
+    foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $id) {
         foreach (['torneio_jogos', 'torneio_jogadores', 'torneio_inscritos'] as $tb) {
             db()->prepare("DELETE FROM $tb WHERE torneio_id = ?")->execute([$id]);
         }
@@ -67,12 +67,28 @@ foreach (['A', 'B', 'C'] as $k) {
 [$A, $B, $C] = [$c['A'], $c['B'], $c['C']];
 db()->prepare('UPDATE usuarios SET admin = 1 WHERE id = ?')->execute([$A['id']]);
 
-// Datas: sábado desta semana, começa sábado 15h de Brasília
-$t = chamar($A['jar'], 'torneio', 'tela', null);
-ok($t['ok'] && $t['torneio']['status'] === 'inscricoes' && $t['torneio']['sabado'] === tn_sabado(), 'torneio da semana aberto para inscrição (sábado ' . $t['torneio']['sabado'] . ')');
+// Prêmios: % das inscrições de pessoas, com mínimo garantido
+$p16 = tn_premios(16);
+ok($p16['total'] === 2880 && $p16['pos'] === [1 => 1440, 2 => 720, 3 => 360], '16 pessoas: total 2880 = 1440 / 720 / 360 (cada semi)');
+ok(tn_premios(1)['total'] === (int)$cfg['garantia'] && tn_premios(0)['pos'][1] === 200, 'poucas pessoas: mínimo garantido de ' . $cfg['garantia']);
+ok($p16['pos'][1] + $p16['pos'][2] + 2 * $p16['pos'][3] <= $p16['total'] && $p16['total'] < 16 * $cfg['inscricao'], 'prêmio nunca passa do que as inscrições pagam (com 16 pessoas)');
+
+// Datas: um torneio no sábado e outro no domingo, começam às 14h de Brasília
+$t = chamar($A['jar'], 'torneio', 'tela', null, ['dia' => 'sab']);
+ok($t['ok'] && $t['torneio']['status'] === 'inscricoes' && $t['torneio']['sabado'] === tn_sabado() && $t['torneio']['qual'] === 'sab', 'torneio de sábado aberto para inscrição (' . $t['torneio']['sabado'] . ')');
 $dt = (new DateTimeImmutable('@' . $t['torneio']['inicio']))->setTimezone(tn_fuso());
-ok($dt->format('N H:i') === '6 15:00', 'começa sábado às 15h (Brasília)');
-ok(count($t['fases']) === 3 && $t['fases'][0]['nome'] === 'Quartas de final' && $t['fases'][2]['nome'] === 'Final', 'três fases: quartas, semifinal e final');
+ok($dt->format('N H:i') === '6 14:00', 'sábado começa às 14h (Brasília)');
+ok(count($t['fases']) === 4 && $t['fases'][0]['nome'] === 'Oitavas de final' && $t['fases'][3]['nome'] === 'Final', 'quatro fases: oitavas, quartas, semifinal e final');
+$dtf = (new DateTimeImmutable('@' . $t['fases'][3]['prazo']))->setTimezone(tn_fuso());
+ok($dtf->format('N H:i') === '6 22:00', 'a final acaba no mesmo dia, às 22h');
+ok(count($t['dias']) === 2 && $t['dias'][1]['qual'] === 'dom', 'abas de sábado e domingo');
+$d = chamar($A['jar'], 'torneio', 'tela', null, ['dia' => 'dom']);
+$dtd = (new DateTimeImmutable('@' . $d['torneio']['inicio']))->setTimezone(tn_fuso());
+ok($d['torneio']['id'] !== $t['torneio']['id'] && $dtd->format('N H:i') === '7 14:00', 'torneio de domingo é outro e começa domingo às 14h');
+$r = chamar($C['jar'], 'torneio', 'inscrever', ['dia' => 'dom']);
+ok($r['ok'] && $r['inscrito'] && $r['torneio']['qual'] === 'dom' && moedas($C['id']) === 1000 - $cfg['inscricao'], 'C se inscreve no de domingo');
+ok(!chamar($C['jar'], 'torneio', 'tela', null, ['dia' => 'sab'])['inscrito'], 'inscrição de domingo não vale no sábado');
+chamar($C['jar'], 'torneio', 'sair', ['dia' => 'dom']);
 
 // Inscrição
 $r = chamar($A['jar'], 'torneio', 'inscrever', []);
@@ -85,12 +101,12 @@ $r = chamar($B['jar'], 'torneio', 'inscrever', []);
 ok($r['inscritos'] === 2, '2 inscritos');
 ok(!chamar($B['jar'], 'torneio', 'adiantar', [])['ok'], 'só o admin adianta o torneio');
 
-// Começa: chave de 8 com rivais automáticos
+// Começa: chave de 16 com rivais automáticos
 $r = chamar($A['jar'], 'torneio', 'adiantar', []);
 ok($r['ok'] && $r['torneio']['status'] === 'andamento' && $r['torneio']['rodada'] === 1, 'admin fecha as inscrições: torneio começa');
 $tid = $r['torneio']['id'];
 $lug = tn_lugares($tid);
-ok(count($lug) === 8 && count(array_filter($lug, fn($l) => $l['bot'])) === 6, '8 lugares: 2 pessoas e 6 rivais automáticos');
+ok(count($lug) === 16 && count(array_filter($lug, fn($l) => $l['bot'])) === 14, '16 lugares: 2 pessoas e 14 rivais automáticos');
 ok(!chamar($C['jar'], 'torneio', 'inscrever', [])['ok'], 'depois de começar ninguém se inscreve');
 ok(!chamar($C['jar'], 'torneio', 'jogar', [])['ok'], 'quem não está no torneio não joga');
 
@@ -110,7 +126,7 @@ db()->prepare('UPDATE torneio_jogos SET vencedor = NULL, wo = 0 WHERE torneio_id
 $t = chamar($A['jar'], 'torneio', 'tela', null);
 $j1 = $t['fases'][0]['jogos'][0];
 ok($j1['a']['eu'] && $j1['b']['nome'] === $B['nome'] && $t['situacao'] === 'jogar', 'jogo 1: A x B');
-ok(count(array_filter($t['fases'][0]['jogos'], fn($j) => $j['vencedor'] !== null)) === 3, 'os 3 jogos entre rivais automáticos já foram decididos');
+ok(count(array_filter($t['fases'][0]['jogos'], fn($j) => $j['vencedor'] !== null)) === 7, 'os 7 jogos entre rivais automáticos já foram decididos');
 
 $r = chamar($A['jar'], 'torneio', 'jogar', []);
 ok($r['ok'] && !empty($r['esperando']), 'A fica pronto e espera B');
@@ -120,46 +136,53 @@ $pid = (int)$r['partida'];
 $r = chamar($A['jar'], 'torneio', 'jogar', []);
 ok((int)($r['partida'] ?? 0) === $pid, 'A recebe a mesma partida');
 $v = chamar($A['jar'], 'partida', 'estado', null, ['id' => $pid])['partida'];
-ok($v['modo'] === 'online' && !empty($v['casual']) && ($v['torneio']['fase'] ?? '') === 'Quartas de final', 'partida Online casual marcada como Quartas de final');
+ok($v['modo'] === 'online' && !empty($v['casual']) && ($v['torneio']['fase'] ?? '') === 'Oitavas de final', 'partida Online casual marcada como Oitavas de final');
 $pts = (int)db()->query("SELECT pontos FROM usuarios WHERE id = {$B['id']}")->fetchColumn();
 $ladoA = (int)db()->query("SELECT IF(j1 = {$A['id']}, 1, 2) FROM partidas WHERE id = $pid")->fetchColumn();
 terminar($pid, $ladoA);
 ok((int)db()->query("SELECT pontos FROM usuarios WHERE id = {$B['id']}")->fetchColumn() === $pts, 'derrota no torneio não tira pontos do ranqueado');
 $t = chamar($A['jar'], 'torneio', 'tela', null);
-ok($t['torneio']['rodada'] === 2 && $t['fases'][0]['jogos'][0]['vencedor'] === 1, 'A vence e a chave vai para a semifinal');
+ok($t['torneio']['rodada'] === 2 && $t['fases'][0]['jogos'][0]['vencedor'] === 1, 'A vence e a chave vai para as quartas');
 ok(chamar($B['jar'], 'torneio', 'tela', null)['situacao'] === 'eliminado', 'B aparece como eliminado');
 
-// Semifinal contra rival automático: começa na hora
+// Quartas e semifinal contra rivais automáticos: começam na hora
 $rival = $t['fases'][1]['jogos'][0]['b']['nome'];
 $r = chamar($A['jar'], 'torneio', 'jogar', []);
-ok($r['ok'] && !empty($r['partida']), 'semifinal contra rival automático começa na hora');
+ok($r['ok'] && !empty($r['partida']), 'quartas contra rival automático começa na hora');
 $v = chamar($A['jar'], 'partida', 'estado', null, ['id' => $r['partida']])['partida'];
 ok($v['oponente']['nome'] === $rival, "o rival é $rival, como na chave");
 terminar((int)$r['partida'], 1);
+$r = chamar($A['jar'], 'torneio', 'jogar', []);
+terminar((int)$r['partida'], 1);
 $t = chamar($A['jar'], 'torneio', 'tela', null);
-ok($t['torneio']['rodada'] === 3 && $t['fases'][1]['jogos'][1]['vencedor'] !== null && $t['torneio']['fase'] === 'Final', 'A na final (a outra semi já foi decidida)');
+ok($t['torneio']['rodada'] === 4 && $t['fases'][2]['jogos'][1]['vencedor'] !== null && $t['torneio']['fase'] === 'Final', 'A na final (a outra semi já foi decidida)');
 
 // Final: A não joga e o prazo acaba (admin adianta) = W.O.
 $m0 = moedas($A['id']);
 $r = chamar($A['jar'], 'torneio', 'adiantar', []);
-ok($r['torneio']['status'] === 'fim' && $r['fases'][2]['jogos'][0]['wo'] && $r['torneio']['campeao'] !== $A['nome'], 'sem jogar a final, A perde por W.O.');
-ok(moedas($A['id']) === $m0 + $cfg['premios'][2], 'vice-campeão ganha ' . $cfg['premios'][2] . ' moedas');
+ok($r['torneio']['status'] === 'fim' && $r['fases'][3]['jogos'][0]['wo'] && $r['torneio']['campeao'] !== $A['nome'], 'sem jogar a final, A perde por W.O.');
+$vice = tn_premios(2)['pos'][2];
+ok(moedas($A['id']) === $m0 + $vice, "vice-campeão ganha $vice moedas (2 pessoas: vale o mínimo garantido)");
 $pr = db()->query("SELECT mensagem FROM presentes WHERE usuario_id = {$A['id']} ORDER BY id DESC LIMIT 1")->fetchColumn();
 ok(str_contains((string)$pr, 'vice'), 'aviso de prêmio para A');
-ok((int)db()->query("SELECT COUNT(*) FROM presentes WHERE usuario_id = {$B['id']} AND mensagem LIKE '%Torneio%'")->fetchColumn() === 0, 'B (eliminado nas quartas) não ganha prêmio');
+ok((int)db()->query("SELECT COUNT(*) FROM presentes WHERE usuario_id = {$B['id']} AND mensagem LIKE '%Torneio%'")->fetchColumn() === 0, 'B (eliminado nas oitavas) não ganha prêmio');
 
-// Campeão humano ganha o verso exclusivo
+// Campeão humano (no domingo) ganha o verso exclusivo
 limpar();
-tn_atual();
-chamar($C['jar'], 'torneio', 'inscrever', []);
-chamar($A['jar'], 'torneio', 'adiantar', []);
+tn_atual('dom');
+chamar($C['jar'], 'torneio', 'inscrever', ['dia' => 'dom']);
+chamar($A['jar'], 'torneio', 'adiantar', ['dia' => 'dom']);
 $jogadas = 0;
-while (($t = chamar($C['jar'], 'torneio', 'tela', null))['situacao'] === 'jogar' && $jogadas++ < 5) {
-    $r = chamar($C['jar'], 'torneio', 'jogar', []);
+$m0 = moedas($C['id']);
+while (($t = chamar($C['jar'], 'torneio', 'tela', null, ['dia' => 'dom']))['situacao'] === 'jogar' && $jogadas++ < 6) {
+    $r = chamar($C['jar'], 'torneio', 'jogar', ['dia' => 'dom']);
     terminar((int)$r['partida'], 1);
 }
-$t = chamar($C['jar'], 'torneio', 'tela', null);
-ok($t['torneio']['status'] === 'fim' && $t['torneio']['campeao'] === $C['nome'] && $jogadas === 3, 'C vence as 3 partidas e é campeão');
+$t = chamar($C['jar'], 'torneio', 'tela', null, ['dia' => 'dom']);
+ok($t['torneio']['status'] === 'fim' && $t['torneio']['campeao'] === $C['nome'] && $jogadas === 4, 'C vence as 4 partidas e é campeão de domingo');
+ok(moedas($C['id']) - $m0 >= tn_premios(1)['pos'][1], 'campeão recebe ' . tn_premios(1)['pos'][1] . ' moedas');
+$pr = db()->query("SELECT mensagem FROM presentes WHERE usuario_id = {$C['id']} ORDER BY id DESC LIMIT 1")->fetchColumn();
+ok(str_contains((string)$pr, 'domingo'), 'aviso diz que foi o torneio de domingo');
 ok((int)db()->query("SELECT COUNT(*) FROM visuais WHERE usuario_id = {$C['id']} AND item = 'taca-torneio'")->fetchColumn() === 1, 'campeão ganha o verso Taça do Torneio');
 
 // Empate decide por rodadas vencidas
@@ -174,8 +197,8 @@ ok((function () {
 
 // Sem inscritos: cancelado
 limpar();
-tn_atual();
-$r = chamar($A['jar'], 'torneio', 'adiantar', []);
+tn_atual('sab');
+$r = chamar($A['jar'], 'torneio', 'adiantar', ['dia' => 'sab']);
 ok($r['torneio']['status'] === 'cancelado', 'sem inscritos, o torneio é cancelado');
 limpar();
 
