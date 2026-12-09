@@ -10,13 +10,13 @@ O que já protege o jogo (revisão de 09/12/2026):
 - **Contas em massa.** No máximo 3 contas novas por endereço por hora, para evitar contas falsas criadas para juntar prêmios. O próprio computador (localhost) não tem esse limite.
 - **Sessão.** O cookie é `HttpOnly` e `SameSite=Lax`, e passa a ser `Secure` quando o site usa HTTPS. O modo estrito não aceita um id de sessão inventado, e o id muda no login.
 - **Páginas e arquivos.** As respostas não podem ser abertas dentro de outro site (`X-Frame-Options`). O `.htaccess` bloqueia `tests/`, `scripts/`, `sql/`, `docs/`, `data/fonte/`, `.git` e cópias de configuração. Os testes só rodam pela linha de comando.
-- **Ferramentas locais.** `instalar.php`, `imagens.html` e `prompts.html` (api/imagens.php) só funcionam no próprio computador.
+- **Ferramentas.** `instalar.php` só roda no próprio computador. `imagens.html` e `prompts.html` (api/imagens.php) só abrem para o administrador logado e ficam linkadas no painel Admin.
 - **Textos na tela.** Nomes e textos passam por `esc()` antes de ir para o HTML. O nome de jogador aceita só letras, números, espaço, ponto, hífen e _.
 - **Segredos.** O token do Mercado Pago fica só em `config.local.php`, fora do git.
 
 ## Antes de colocar num servidor público
 
 - Use HTTPS (o cookie fica `Secure` sozinho).
-- Se o servidor ficar atrás de um proxy (Cloudflare ou nginx), o endereço do jogador vem em outro cabeçalho. Ajuste `seg_ip()` em `lib/seguranca.php`, e a checagem de "localhost" do `instalar.php` e do `api/imagens.php`, para não tratar todo mundo como local.
+- Se o servidor ficar atrás de um proxy (Cloudflare ou nginx), o endereço do jogador vem em outro cabeçalho. Ajuste `seg_ip()` em `lib/seguranca.php`, e a checagem de "localhost" do `instalar.php`, para não tratar todo mundo como local.
 - Troque a senha do MySQL (no XAMPP o padrão é root sem senha) e coloque-a em `config.local.php`.
 - Confira se o Apache lê o `.htaccess` (`AllowOverride All`). Se for nginx, bloqueie as mesmas pastas na configuração.

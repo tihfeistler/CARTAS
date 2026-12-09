@@ -1367,3 +1367,5 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .atu-form textarea, .aj-quando select { background: #0005; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 8px 10px; font: inherit; }
 .aj-quando select option { background: #1a1030; }
 .aj-acoes a.discreto { color: var(--apagado); font-size: 13px; }
+.adm-link { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 10px; border: 1px dashed var(--borda); color: var(--destaque2); text-decoration: none; font-size: 14px; }
+.adm-link:hover { border-color: var(--destaque2); background: #ffb5471a; }

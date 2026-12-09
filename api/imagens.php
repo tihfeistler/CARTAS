@@ -1,13 +1,11 @@
 <?php
-// Ferramenta de imagens dos personagens (só no próprio computador).
+// Ferramenta de imagens dos personagens (imagens.html e prompts.html): só para o administrador logado.
 // Salva endereços de imagem em img/imagens.json. Arquivos em img/cartas/ têm prioridade.
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 
 api(function (string $acao, array $in, string $metodo) {
-    if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
-        falhar('A ferramenta de imagens só funciona no próprio computador (localhost).', 403);
-    }
+    exigir_admin(); // só o administrador (entre no jogo com a conta de admin; links no painel Admin)
     $arq = __DIR__ . '/../img/imagens.json';
     $urls = is_file($arq) ? (json_decode((string)file_get_contents($arq), true) ?: []) : [];
     switch ($acao) {
