@@ -49,6 +49,7 @@ const Som = (() => {
   const EFEITOS = {
     clique: (t) => nota(N(84), t, 0.05, { tipo: 'triangle', vol: 0.06 }),
     virar: (t) => ruido(t, 0.22, { vol: 0.18, de: 600, ate: 4000 }),
+    folha: (t) => { ruido(t, 0.3, { vol: 0.1, de: 1200, ate: 5000, tipo: 'highpass' }); ruido(t + 0.12, 0.22, { vol: 0.08, de: 3500, ate: 900 }); },
     voar: (t) => ruido(t, 0.35, { vol: 0.12, de: 2500, ate: 500 }),
     vitoria: (t) => [72, 76, 79, 84].forEach((m, i) => nota(N(m), t + i * 0.07, 0.35, { tipo: 'triangle', vol: 0.22 })),
     derrota: (t) => [67, 63, 60].forEach((m, i) => nota(N(m), t + i * 0.12, 0.4, { tipo: 'sawtooth', vol: 0.08, filtro: 1400 })),

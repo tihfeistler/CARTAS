@@ -39,7 +39,7 @@ function desenharAlbum() {
   tela.querySelectorAll('[data-alb-tipo]').forEach((b) => (b.onclick = () => { ALB.tipo = b.dataset.albTipo; ALB.aberto = null; ALB.folha = 0; desenharAlbum(); }));
   $('#alb-escolha').onchange = (ev) => { ALB.aberto = ev.target.value || null; ALB.folha = 0; desenharAlbum(); };
   tela.querySelectorAll('[data-alb]').forEach((b) => (b.onclick = () => { ALB.aberto = b.dataset.alb; ALB.folha = 0; desenharAlbum(); }));
-  tela.querySelectorAll('[data-folha]').forEach((b) => (b.onclick = () => { ALB.folha = +b.dataset.folha; desenharAlbum(); }));
+  tela.querySelectorAll('[data-folha]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); virarFolha(+b.dataset.folha); }));
   const r = $('#alb-resgatar');
   if (r) r.onclick = async () => {
     r.disabled = true;
@@ -136,8 +136,57 @@ function livroHTML(a) {
       ${a.resgatado ? '<span class="ok">✓ Prêmio resgatado</span>'
         : a.completo ? `<button class="principal" id="alb-resgatar">🎁 Resgatar ${a.premio} moedas</button>`
         : `<span class="sub">Complete para ganhar 🪙 ${a.premio}</span>`}</div>
-    <div class="alb-paginas ${a.fundo?.imagem ? 'com-imagem' : ''}">${fundoHTML(a.fundo)}${abertas.join('')}</div>
+    <div class="alb-paginas ${a.fundo?.imagem ? 'com-imagem' : ''}" style="--por-vez:${porVez}">${fundoHTML(a.fundo)}${abertas.join('')}
+      ${ini > 0 ? `<button class="alb-ponta ant" data-folha="${Math.max(0, ini - porVez)}" title="Folha anterior (←)"><span>‹</span></button>` : ''}
+      ${ini + porVez < folhas ? `<button class="alb-ponta prox" data-folha="${ini + porVez}" title="Próxima folha (→)"><span>›</span></button>` : ''}</div>
     <div class="alb-nav"><button data-folha="${Math.max(0, ini - porVez)}" ${ini === 0 ? 'disabled' : ''}>‹ Folhas anteriores</button>
       <span>${folhas > 1 ? `Folha${porVez > 1 && ini + 1 < folhas ? `s ${ini + 1}–${Math.min(folhas, ini + porVez)}` : ` ${ini + 1}`} de ${folhas}` : 'Folha única'}</span>
       <button data-folha="${ini + porVez}" ${ini + porVez >= folhas ? 'disabled' : ''}>Próximas folhas ›</button></div>`;
 }
+
+// ---------- Virar a folha: animação de página (a folha gira no meio do livro) + som ----------
+let ALB_VIRANDO = false;
+function virarFolha(nova) {
+  if (ALB_VIRANDO || nova === ALB.folha) return;
+  const pag = tela.querySelector('.alb-paginas');
+  const velhas = pag ? [...pag.querySelectorAll('.alb-folha')] : [];
+  const frente = nova > ALB.folha; // para a frente: a folha da direita vira para a esquerda
+  const parado = !pag || !velhas.length || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const caixas = velhas.map((f) => ({ html: f.outerHTML, l: f.offsetLeft, t: f.offsetTop, w: f.offsetWidth, h: f.offsetHeight }));
+  const fundo = pag?.querySelector('.alb-fundo-img')?.outerHTML || '';
+  ALB.folha = nova;
+  if (typeof Som !== 'undefined') Som.tocar('folha');
+  desenharAlbum();
+  if (parado) return;
+  const p2 = tela.querySelector('.alb-paginas');
+  const novas = [...p2.querySelectorAll('.alb-folha')];
+  if (!novas.length) return;
+  // cada face leva o fundo do álbum recortado na posição certa, para não ficar transparente
+  const face = (html, cx, cls) => `<div class="alb-face ${cls}"><div class="alb-face-fundo" style="left:${-cx.l}px;top:${-cx.t}px;width:${p2.offsetWidth}px;height:${p2.offsetHeight}px">${fundo}</div>${html}</div>`;
+  const doisLados = caixas.length > 1 && novas.length > 1;
+  const sai = frente ? caixas[caixas.length - 1] : caixas[0]; // folha que vira
+  const fica = doisLados ? (frente ? caixas[0] : caixas[caixas.length - 1]) : null; // a outra folha antiga, coberta pela que vira
+  const chega = doisLados ? (frente ? novas[0] : novas[novas.length - 1]) : null; // verso da folha que vira
+  const camada = document.createElement('div');
+  camada.className = 'alb-virando';
+  const pos = (c) => `left:${c.l}px;top:${c.t}px;width:${c.w}px;height:${c.h}px`;
+  const verso = chega ? { html: chega.outerHTML, l: chega.offsetLeft, t: chega.offsetTop } : sai;
+  camada.innerHTML = (fica ? `<div class="alb-fica" style="${pos(fica)}">${face(fica.html, fica, '')}</div>` : '')
+    + `<div class="alb-folha-virando ${frente ? 'frente' : 'tras'} ${doisLados ? '' : 'sozinha'}" style="${pos(sai)}">
+        ${face(sai.html, sai, 'f-frente')}${chega ? face(verso.html, verso, 'f-verso') : ''}</div>`;
+  p2.appendChild(camada);
+  ALB_VIRANDO = true;
+  const fim = () => { camada.remove(); ALB_VIRANDO = false; };
+  const folha = camada.querySelector('.alb-folha-virando');
+  folha.addEventListener('animationend', (ev) => ev.target === folha && fim());
+  setTimeout(() => camada.isConnected && fim(), 1200);
+}
+
+// setas do teclado viram a folha quando um álbum está aberto
+document.addEventListener('keydown', (ev) => {
+  if (!location.hash.startsWith('#album') || !tela.querySelector('.alb-paginas')) return;
+  if (ev.target.closest('input, select, textarea') || document.querySelector('#ampliada')) return;
+  const sel = { ArrowRight: '.alb-ponta.prox', ArrowLeft: '.alb-ponta.ant' }[ev.key];
+  const b = sel && tela.querySelector(sel);
+  if (b) { ev.preventDefault(); virarFolha(+b.dataset.folha); }
+});

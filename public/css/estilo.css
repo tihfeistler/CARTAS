@@ -1550,3 +1550,30 @@ button.bt-fundir { border-color: var(--destaque2); }
 .alb-paginas .alb-espaco.vazio .alb-sil { opacity: .55; filter: grayscale(1) drop-shadow(0 1px 3px #000); }
 .alb-paginas .alb-espaco.vazio.r-divina { background: #f3e7c440; }
 .alb-paginas .alb-num { text-shadow: none; color: #5a4120; }
+
+/* setas na lateral das folhas (com a ponta da folha dobrada) e a folha virando */
+.alb-paginas { padding: 10px 44px; }
+.alb-ponta { position: absolute; top: 10px; bottom: 10px; width: 40px; padding: 0; border: 0; border-radius: 0; background: transparent; z-index: 3; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.alb-ponta.ant { left: 2px; } .alb-ponta.prox { right: 2px; }
+.alb-ponta span { width: 34px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 34px; line-height: 1; color: #5a3a14;
+  background: linear-gradient(90deg, #f8f1e3, #e6d3a8); box-shadow: 0 2px 8px #0007; transition: transform .15s, background .15s; }
+.alb-ponta.prox span { border-radius: 4px 18px 18px 4px; } .alb-ponta.ant span { border-radius: 18px 4px 4px 18px; background: linear-gradient(270deg, #f8f1e3, #e6d3a8); }
+.alb-ponta:hover:not(:disabled) { transform: none; background: linear-gradient(90deg, #0000, #0003); }
+.alb-ponta.ant:hover:not(:disabled) { background: linear-gradient(270deg, #0000, #0003); }
+.alb-ponta:hover span { transform: scale(1.12); background: #fff8e6; }
+.alb-virando { position: absolute; inset: 0; z-index: 6; pointer-events: none; perspective: 2400px; }
+.alb-fica, .alb-folha-virando { position: absolute; }
+.alb-folha-virando { transform-style: preserve-3d; animation: .8s cubic-bezier(.45, .05, .35, 1) forwards alb-vira-frente; transform-origin: left center; }
+.alb-folha-virando.tras { animation-name: alb-vira-tras; transform-origin: right center; }
+.alb-face { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; background: #6b3f1d; backface-visibility: hidden; isolation: isolate; }
+.alb-face-fundo { position: absolute; z-index: -1; }
+.alb-face-fundo .alb-fundo-img { z-index: 0; }
+.alb-face > .alb-folha { height: 100%; box-sizing: border-box; }
+.alb-face.f-verso { transform: rotateY(180deg); }
+.alb-folha-virando .alb-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; animation: .8s ease-in-out forwards alb-sombra; }
+.alb-fica { animation: .8s steps(1, end) forwards alb-some; }
+@keyframes alb-vira-frente { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes alb-vira-tras { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes alb-sombra { 0% { background: #0000; } 50% { background: #0006; } 100% { background: #0000; } }
+@keyframes alb-some { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (max-width: 700px) { .alb-paginas { padding: 8px 30px; } .alb-ponta { width: 28px; } .alb-ponta span { width: 24px; height: 48px; font-size: 26px; } }
