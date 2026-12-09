@@ -1577,3 +1577,11 @@ button.bt-fundir { border-color: var(--destaque2); }
 @keyframes alb-sombra { 0% { background: #0000; } 50% { background: #0006; } 100% { background: #0000; } }
 @keyframes alb-some { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @media (max-width: 700px) { .alb-paginas { padding: 8px 30px; } .alb-ponta { width: 28px; } .alb-ponta span { width: 24px; height: 48px; font-size: 26px; } }
+
+/* seta para o álbum vizinho (fim/início do álbum) e opções do seletor legíveis */
+.alb-ponta.outro { flex-direction: column; gap: 6px; }
+.alb-ponta.outro span { background: linear-gradient(90deg, #fbe7a1, #d4a017); }
+.alb-ponta.outro small { writing-mode: vertical-rl; font-size: 11px; font-weight: 700; color: #fbe7a1; text-shadow: 0 1px 3px #000; max-height: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alb-ponta.ant.outro small { transform: rotate(180deg); }
+#alb-escolha option, #alb-escolha optgroup { background: #1d0c33; color: #f1eaff; }
+#alb-escolha optgroup { color: var(--destaque2); font-style: normal; }
