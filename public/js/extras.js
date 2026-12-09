@@ -11,6 +11,39 @@ async function recarregarCatalogo() {
   c.cartas.forEach((k) => (S.cartas[k.id] = k));
 }
 
+// ---------- Mestre de boas-vindas: escolher 1 de 3 sorteadas ----------
+function escolherCapita(ids) {
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa presentes escolha-capita"><div class="amp-info">
+    <h2>★ Escolha sua carta Mestre</h2>
+    <p>Sorteamos 3 cartas Mestre para você. A carta Mestre vence qualquer carta, menos as do grupo A (código terminado em A). Só cabe 1 por deck. Clique na que você quer e confirme:</p>
+    <div class="grade">${ids.filter((id) => S.cartas[id]).map((id) => cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true })).join('')}</div>
+    <button class="principal" id="capita-ok" disabled>Clique numa carta</button>
+  </div></div>`;
+  document.body.appendChild(div);
+  let escolhida = null;
+  div.onclick = async (e) => {
+    if (e.target.closest('[data-ampliar]')) return;
+    if (e.target.id === 'capita-ok' && escolhida) {
+      try {
+        await api('conta', 'escolher_capita', { id: escolhida });
+        div.remove();
+        aviso(`${S.cartas[escolhida].nome} é sua carta Mestre! Ela já está na sua coleção.`, 'ok');
+        rotear();
+      } catch (err) { aviso(err.message); }
+      return;
+    }
+    const c = e.target.closest('.carta[data-id]');
+    if (!c) return;
+    escolhida = c.dataset.id;
+    div.querySelectorAll('.carta').forEach((x) => x.classList.toggle('escolhida', x === c));
+    const b = $('#capita-ok');
+    b.disabled = false;
+    b.textContent = `Ficar com ${S.cartas[escolhida].nome}`;
+  };
+}
+
 // ---------- Início: eventos ativos, presentes recebidos e missões prontas ----------
 async function novidadesLobby() {
   const caixa = $('#novidades');
@@ -18,15 +51,69 @@ async function novidadesLobby() {
   let j;
   try { j = await api('extras', 'novidades', { _get: {} }); } catch (e) { return; }
   const partes = [];
-  j.eventos.forEach((e) => partes.push(`<div class="nov evento"><b>🎉 ${esc(e.nome)}</b> ${e.tipo === 'moedas' ? `+${e.valor}% de moedas nas partidas` : `${e.valor}% de desconto nos pacotes`}
-    <small>até ${dataBR(e.fim)}</small>${e.descricao ? `<br><span>${esc(e.descricao)}</span>` : ''}</div>`));
-  if (j.missoes_prontas) partes.push(`<div class="nov missao"><b>🎯 ${j.missoes_prontas} missão(ões) completa(s)!</b> <button data-ir="missoes">Resgatar prêmio</button></div>`);
-  caixa.innerHTML = partes.join('');
+  // Faixa "Hoje" do início: linhas curtas, cada uma com um atalho.
+  // botões: [rótulo, ação, principal?] — ação "ir:rota", "resgatar:missoes|conquistas" ou "evento:índice"
+  const linha = (ico, tit, txt, botoes, cls = '') => `<div class="lb-nov ${cls}"><span class="lb-nov-ico">${ico}</span>
+    <div>${tit}${txt ? `<small>${txt}</small>` : ''}</div>
+    <div class="lb-nov-bts">${botoes.map(([r, a, p]) => `<button class="${p ? 'lb-bt-forte' : ''}" data-nov="${a}">${r}</button>`).join('')}</div></div>`;
+  if (j.destaque) {
+    const d = j.destaque;
+    partes.push(linha(esc(d.emblema), `<small class="lb-semana-tag">⭐ Anime da semana · ${tempoRestante(d.segundos_restantes)}</small><b class="lb-semana-nome">${esc(d.anime)}</b>`,
+      `Pacote temático na Loja · +${d.bonus_moedas}% moedas com ${d.cartas_bonus}+ cartas dele`, [['Ver', 'ir:loja']], 'lb-semana'));
+  }
+  partes.push(...partesHoje(j.partes, linha));
+  partes.push(...eventosHoje(j.eventos_tema, linha));
+  j.eventos.forEach((e, i) => partes.push(linha('🎉', `<b>${esc(e.nome)}</b>`, `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`,
+    [['Ver', e.tipo === 'moedas' ? 'evento:' + i : 'ir:loja']], 'evento')));
+  if (j.torneio && j.torneio.status !== 'cancelado') {
+    const tn = j.torneio;
+    const txt = tn.status === 'inscricoes' ? (tn.inscrito ? `Você está inscrito · começa ${quandoTn(tn.inicio)}` : `Inscrições abertas · ${tn.inscritos}/${tn.vagas} · 🪙 ${tn.inscricao}`)
+      : tn.status === 'andamento' ? (tn.situacao === 'jogar' ? `Sua partida: ${esc(tn.meu_jogo.fase)} contra ${esc(tn.meu_jogo.rival)}!` : tn.situacao === 'classificado' ? 'Você passou de fase!' : `${esc(tn.fase)} em andamento`)
+      : `Campeão: ${esc(tn.campeao || '?')}`;
+    const pronto = tn.status === 'andamento' && tn.situacao === 'jogar';
+    partes.push(linha('🏆', `<b>Torneio de ${esc((tn.dia_nome || 'fim de semana').toLowerCase())}</b>`, txt, [[pronto ? 'Jogar' : tn.status === 'inscricoes' && !tn.inscrito ? 'Inscrever' : 'Ver', 'ir:campeonatos', pronto]], pronto ? 'pronta' : ''));
+  }
+  if (j.atualizacao) {
+    const a = j.atualizacao;
+    partes.push(linha('📢', `<b>${a.status === 'agendada' ? 'Atualização chegando' : 'Atualização nova'}</b>`,
+      `${esc(a.titulo)} · ${a.cartas} carta${a.cartas > 1 ? 's' : ''} · ${a.status === 'agendada' ? `vale ${quandoAtu(a.vigor)}` : 'já em vigor'}`, [['Ver notas', 'ir:notas', a.status === 'agendada']], 'atu-linha'));
+  }
+  if (j.passe) {
+    const ps = j.passe;
+    partes.push(linha('🎟️', `<b>Passe · nível ${ps.nivel}/${ps.max}</b>${ps.premium ? ' 👑' : ''}`,
+      `${ps.prontos ? `${ps.prontos} prêmio(s) para resgatar!` : ps.nivel >= ps.max ? 'Passe completo!' : `${ps.progresso}% para o próximo nível`}<i class="lb-ps-barra"><span style="width:${ps.nivel >= ps.max ? 100 : ps.progresso}%"></span></i>`,
+      [[ps.prontos ? 'Resgatar' : 'Ver', 'ir:passe', !!ps.prontos]], ps.prontos ? 'pronta' : ''));
+  }
+  if (j.diarias) {
+    const pr = j.missoes_prontas;
+    partes.push(linha('🎯', `<b>Missões do dia ${j.diarias.feitas}/${j.diarias.total}</b>`, pr ? `${pr} prêmio(s) para resgatar!` : 'Complete as 3 para abrir o baú',
+      [...(pr ? [['Resgatar', 'resgatar:missoes', true]] : []), ['Ir para', 'ir:missoes']], pr ? 'pronta' : ''));
+  }
+  const cq = j.conquistas_prontas;
+  partes.push(linha('🏅', '<b>Conquistas</b>', cq ? `${cq} prêmio(s) para resgatar!` : 'Nenhum prêmio pronto agora',
+    [...(cq ? [['Resgatar', 'resgatar:conquistas', true]] : []), ['Ir para', 'ir:conquistas']], cq ? 'pronta' : ''));
+  caixa.innerHTML = partes.join('') || '<p class="sub">Nada de novo hoje.</p>';
+  caixa.querySelectorAll('[data-nov]').forEach((b) => (b.onclick = (ev) => {
+    ev.stopPropagation();
+    const [tipo, alvo] = b.dataset.nov.split(':');
+    if (tipo === 'ir') irPara(alvo);
+    else if (tipo === 'resgatar') abrirResgate(alvo);
+    else if (tipo === 'evento') verEvento(j.eventos[+alvo]);
+  }));
+  if (j.login && j.login.pode) {
+    partes.unshift(linha('📆', `<b>Prêmio do dia ${j.login.dia}/7</b>`, `${loginPremioTxt(j.login.premios[j.login.dia - 1])} · pegue antes da meia-noite`, [['Pegar', 'login:', true]], 'pronta lb-login-linha'));
+    caixa.innerHTML = partes.join('');
+    caixa.querySelector('[data-nov="login:"]').onclick = (ev) => { ev.stopPropagation(); janelaLogin(j.login); };
+  }
+  if (!j.presentes.length && j.login && j.login.pode && localStorage.getItem('login_visto') !== j.login.hoje && !document.querySelector('#ampliada')) {
+    localStorage.setItem('login_visto', j.login.hoje);
+    janelaLogin(j.login);
+  } else if (!j.presentes.length && j.atualizacao) avisoAtualizacao(j.atualizacao);
   if (j.presentes.length) {
     const div = document.createElement('div');
     div.id = 'ampliada';
     div.innerHTML = `<div class="amp-caixa presentes"><div class="amp-info">
-      <h2>🎁 Você recebeu presentes!</h2>
+      <h2>${j.presentes.some((p) => p.carta || p.moedas) ? '🎁 Você recebeu presentes!' : '📬 Novidades para você'}</h2>
       ${j.presentes.map((p) => `<p><b>${esc(p.mensagem)}</b><br>${p.carta ? `${p.quantidade}x ${esc(nomeCarta(p.carta))}` : ''}${p.carta && p.moedas ? ' + ' : ''}${p.moedas ? `${p.moedas} moedas` : ''}</p>`).join('')}
       <div class="grade">${j.presentes.filter((p) => p.carta && S.cartas[p.carta]).map((p) => cartaHTML(S.cartas[p.carta], { atributos: S.atributos, pequena: true, nova: true })).join('')}</div>
       <button class="principal" id="amp-fechar">Legal!</button></div></div>`;
@@ -36,29 +123,172 @@ async function novidadesLobby() {
     api('extras', 'presentes_vistos', {}).catch(() => {});
     api('conta', 'eu', { _get: {} }).catch(() => {});
   }
+  return j;
+}
+
+// ---------- Prêmio de login diário: 7 dias seguidos, o 7º é o maior ----------
+const LOGIN_RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
+const loginPremioTxt = (p) => (p ? `🪙 ${p.moedas}${p.carta ? ` + carta ${LOGIN_RAR[p.carta] || p.carta}` : ''}` : '');
+
+function janelaLogin(l) {
+  const caixas = l.premios.map((p) => {
+    const est = p.dia < l.dia || (p.dia === l.dia && l.pegou_hoje) ? 'pego' : p.dia === l.dia ? 'hoje' : 'depois';
+    return `<div class="ld-dia ${est} ${p.carta ? 'grande' : ''}"><small>Dia ${p.dia}</small>
+      <span class="ld-ico">${est === 'pego' ? '✅' : p.carta ? '🎁' : '🪙'}</span><b>${p.moedas}</b>${p.carta ? `<i>+ ${LOGIN_RAR[p.carta] || p.carta}</i>` : ''}</div>`;
+  }).join('');
+  const div = janelaLobby(`<h2>📆 Prêmio de login</h2>
+    <p class="sub">${l.perdeu ? 'Você perdeu um dia e a sequência recomeçou. ' : ''}Entre todo dia para seguir a sequência. No 7º dia o prêmio é maior. Se faltar um dia, volta para o dia 1.</p>
+    <div class="ld-dias">${caixas}</div>
+    <div class="ld-ganho" id="ld-ganho"></div>
+    <div class="lb-janela-bts">${l.pode ? `<button class="principal" id="ld-pegar">Pegar prêmio do dia ${l.dia}</button>` : '<button class="principal" data-fechar>Volte amanhã!</button>'}</div>`, 'ld-janela');
+  const bt = div.querySelector('#ld-pegar');
+  if (!bt) return;
+  bt.onclick = async () => {
+    bt.disabled = true;
+    try {
+      const r = await api('extras', 'login_resgatar', {});
+      if (r.usuario) atualizarPerfil(r.usuario);
+      if (typeof Som !== 'undefined') Som.tocar('premio');
+      const dia = div.querySelector('.ld-dia.hoje');
+      if (dia) { dia.className = dia.className.replace('hoje', 'pego'); dia.querySelector('.ld-ico').textContent = '✅'; }
+      div.querySelector('#ld-ganho').innerHTML = `<p class="lb-ev-valor">+🪙 ${r.moedas}</p>${r.carta && S.cartas[r.carta]
+        ? `<p>E uma carta nova:</p><div class="grade">${cartaHTML(S.cartas[r.carta], { atributos: S.atributos, pequena: true, nova: true })}</div>` : ''}`;
+      bt.outerHTML = '<button class="principal" data-fechar>Legal!</button>';
+    } catch (e) { aviso(e.message); bt.disabled = false; }
+  };
+}
+
+// Faixa do anime da semana (início e Loja)
+function tempoRestante(seg) {
+  const d = Math.floor(seg / 86400);
+  const h = Math.floor((seg % 86400) / 3600);
+  return d ? `${d} dia${d > 1 ? 's' : ''} e ${h}h` : `${h}h`;
+}
+function destaqueHTML(d, naLoja = false) {
+  const cap = d.capita && S.cartas[d.capita];
+  return `<div class="nov destaque-semana">
+    <span class="dq-emblema">${esc(d.emblema)}</span>
+    <div class="dq-txt"><small>⭐ Anime da semana · termina em ${tempoRestante(d.segundos_restantes)}</small><b>${esc(d.anime)}</b>
+      <span>Pacote temático na Loja · +${d.chance_pacotes}% de chance de ${esc(d.anime)} nos outros pacotes · +${d.bonus_moedas}% de moedas ao vencer com ${d.cartas_bonus}+ cartas dele no deck</span></div>
+    ${cap ? `<span class="dq-capita">${miniCarta(cap)}</span>` : ''}
+    ${naLoja ? '' : '<button data-ir="loja" class="principal">Ver o pacote</button>'}
+  </div>`;
 }
 
 // ---------- Missões ----------
+const ICONE_OBJ = { vencer_ranqueado: '🏆', vencer_historia: '📖', jogar: '🎮', vencer: '⚔️', vencer_ia: '🤖', vencer_dificil: '💀', vencer_online: '🌐', rodadas: '🃏', usar_golpe: '💥',
+  sinergia: '🔗', abrir_pacote: '🛒', evoluir: '⭐', album: '📚' };
+
+// Tempo até a meia-noite de Brasília (missões do dia) ou até a próxima segunda (missões da semana).
+function tempoAte(semana = false) {
+  const agora = new Date();
+  const sp = new Date(agora.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const fim = new Date(sp);
+  fim.setHours(24, 0, 0, 0);
+  if (semana) fim.setDate(fim.getDate() + ((8 - fim.getDay()) % 7)); // até segunda 00:00
+  const seg = Math.max(0, Math.floor((fim - sp) / 1000));
+  const d = Math.floor(seg / 86400);
+  const h = Math.floor((seg % 86400) / 3600);
+  return d ? `${d}d ${h}h` : `${h}h ${String(Math.floor((seg % 3600) / 60)).padStart(2, '0')}min`;
+}
+
 async function telaMissoes() {
   const j = await api('extras', 'missoes', { _get: {} });
-  tela.innerHTML = `<section><div class="cabecalho"><h2>Missões</h2><p class="sub">Complete objetivos e resgate prêmios. O progresso conta a partir do momento em que a missão começa.</p></div>
-    <div class="lista-missoes">${j.missoes.map((m) => {
-      const pronta = m.progresso >= m.meta;
-      return `<div class="painel missao-item ${m.resgatada ? 'feita' : ''}">
-        <div><h3>${esc(m.titulo)}</h3><p>${esc(m.descricao || m.objetivo_nome)}</p>
-          <div class="barra"><span style="width:${(100 * m.progresso / m.meta).toFixed(0)}%"></span></div>
-          <small>${m.progresso} de ${m.meta} · ${esc(m.objetivo_nome)}${m.fim ? ` · até ${dataBR(m.fim)}` : ''}</small></div>
-        <div class="premio">${m.premio_moedas ? `<b>${m.premio_moedas}</b> moedas` : ''}${m.premio_carta ? `<br>+ ${esc(nomeCarta(m.premio_carta))}` : ''}
-          ${m.resgatada ? '<span class="ok">Resgatado</span>' : `<button class="principal" data-resgatar="${m.id}" ${pronta ? '' : 'disabled'}>Resgatar</button>`}</div>
-      </div>`;
-    }).join('') || '<p class="vazio">Nenhuma missão no momento.</p>'}</div></section>`;
-  tela.querySelectorAll('[data-resgatar]').forEach((b) => (b.onclick = async () => {
+  const pronta = (m) => m.progresso >= m.meta && !m.resgatada;
+  const diarias = j.diarias || [];
+  const semanais = j.semanais || [];
+  const nivel = j.nivel || [];
+  const prontas = [...diarias.filter(pronta).map((d) => ({ tipo: 'd', id: d.idx, moedas: d.premio })),
+    ...semanais.filter(pronta).map((d) => ({ tipo: 'd', id: d.idx, moedas: d.premio })),
+    ...nivel.filter((m) => m.liberada && pronta(m)).map((m) => ({ tipo: 'n', id: m.id, moedas: m.premio })),
+    ...j.missoes.filter(pronta).map((m) => ({ tipo: 'm', id: m.id, moedas: m.premio_moedas || 0 }))];
+  const totalPronto = prontas.reduce((s, x) => s + x.moedas, 0);
+  const pct = (m) => Math.min(100, Math.round(100 * m.progresso / m.meta));
+  const estado = (m) => (m.resgatada ? 'feita' : m.progresso >= m.meta ? 'pronta' : 'andando');
+  const botao = (m, attr) => (m.resgatada ? '<span class="ms-ok">✓ Coletado</span>'
+    : m.progresso >= m.meta ? `<button class="lb-bt-forte ms-coletar" ${attr}>Coletar</button>` : '<span class="ms-andando">Em andamento</span>');
+  const RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária', mitica: 'Mítica' };
+  // bloco de missões que viram (dia ou semana), com o baú no fim
+  const bloco = (lista, titulo, quando, nomeBau) => {
+    const ms = lista.filter((d) => !d.bau);
+    const bau = lista.find((d) => d.bau);
+    const feitas = ms.filter((d) => d.progresso >= d.meta).length;
+    return `<h3 class="ms-tit">${titulo} <small>${feitas}/${ms.length} completas · novas em ⏱ ${quando}</small></h3>
+    <div class="ms-diarias c${ms.length}">${ms.map((d) => `
+      <div class="ms-card ${estado(d)}">
+        <span class="ms-ico">${ICONE_OBJ[d.objetivo] || '🎯'}</span>
+        <b class="ms-nome">${esc(d.texto)}</b>
+        <div class="ms-barra"><span style="width:${pct(d)}%"></span><i>${d.progresso} / ${d.meta}</i></div>
+        <div class="ms-pe"><span class="ms-premio">🪙 ${d.premio}</span>${botao(d, `data-diaria="${d.idx}"`)}</div>
+      </div>`).join('')}</div>
+    ${bau ? `<div class="ms-bau ${estado(bau)}">
+      <span class="ms-bau-ico">${bau.resgatada ? '📭' : '🎁'}</span>
+      <div class="ms-bau-txt"><b>${nomeBau}</b><small>${esc(bau.texto)}</small>
+        <div class="ms-passos">${ms.map((d) => `<i class="${d.progresso >= d.meta ? 'ok' : ''}">${d.progresso >= d.meta ? '✓' : ''}</i>`).join('')}</div></div>
+      <span class="ms-premio grande">🪙 ${bau.premio}</span>
+      ${bau.resgatada ? '<span class="ms-ok">✓ Aberto</span>' : bau.progresso >= bau.meta ? `<button class="lb-bt-forte ms-coletar" data-diaria="${bau.idx}">Abrir baú</button>` : '<span class="ms-andando">🔒 Trancado</span>'}
+    </div>` : ''}`;
+  };
+  tela.innerHTML = `<section class="ms">
+    <div class="ms-topo">
+      <div><h2>🎯 Missões</h2><p>Do dia, da semana, de nível e especiais. Complete todas do dia ou da semana para abrir o baú.</p></div>
+      <div class="ms-relogio"><small>Seu nível</small><b>⭐ ${j.meu_nivel || 1}${j.nivel_max && j.meu_nivel >= j.nivel_max ? ' · MÁX' : ''}</b></div>
+      <div class="ms-resumo"><small>Para coletar</small><b>🪙 ${totalPronto}</b>
+        <button class="lb-bt-forte" id="ms-tudo" ${prontas.length ? '' : 'disabled'}>Coletar tudo</button></div>
+    </div>
+    ${bloco(diarias, 'Missões do dia', tempoAte(false), 'Baú do dia')}
+    ${bloco(semanais, 'Missões da semana', tempoAte(true), 'Baú da semana')}
+    <h3 class="ms-tit">Missões de nível <small>liberam quando você sobe de nível · o progresso conta a partir daí</small></h3>
+    <div class="ms-niveis">${nivel.map((m) => `
+      <div class="ms-card ms-nv ${m.liberada ? estado(m) : 'bloq'}">
+        <span class="ms-nv-selo">Nv ${m.nivel}</span>
+        <span class="ms-ico">${m.liberada ? ICONE_OBJ[m.objetivo] || '⭐' : '🔒'}</span>
+        <b class="ms-nome">${esc(m.texto)}</b>
+        ${m.liberada ? `<div class="ms-barra"><span style="width:${pct(m)}%"></span><i>${m.progresso} / ${m.meta}</i></div>` : `<small class="ms-bloq">Libera no nível ${m.nivel}</small>`}
+        <div class="ms-pe"><span class="ms-premio">🪙 ${m.premio}${m.carta_raridade ? ` <i class="r-${m.carta_raridade}">+ carta ${RAR[m.carta_raridade] || ''}</i>` : ''}</span>
+          ${m.liberada ? botao(m, `data-nivel-m="${m.id}"`) : ''}</div>
+      </div>`).join('')}</div>
+    <h3 class="ms-tit">Missões especiais <small>criadas pelo administrador · o progresso conta a partir do início de cada uma</small></h3>
+    <div class="ms-especiais">${j.missoes.map((m) => `
+      <div class="ms-card ms-esp ${estado(m)}">
+        <span class="ms-ico">${ICONE_OBJ[m.objetivo] || '⭐'}</span>
+        <div class="ms-esp-txt"><b class="ms-nome">${esc(m.titulo)}</b><small>${esc(m.descricao || m.objetivo_nome)}</small>
+          <div class="ms-barra"><span style="width:${pct(m)}%"></span><i>${m.progresso} / ${m.meta}</i></div>
+          ${m.fim ? `<small class="ms-prazo">⏳ até ${dataBR(m.fim)}</small>` : ''}</div>
+        <div class="ms-esp-premio">${m.premio_moedas ? `<span class="ms-premio">🪙 ${m.premio_moedas}</span>` : ''}
+          ${m.premio_carta && S.cartas[m.premio_carta] ? `<span class="ms-carta" data-ampliar="${esc(m.premio_carta)}" title="${esc(nomeCarta(m.premio_carta))}">${miniCarta(S.cartas[m.premio_carta])}<small>+ ${esc(nomeCarta(m.premio_carta))}</small></span>` : ''}
+          ${botao(m, `data-resgatar="${m.id}"`)}</div>
+      </div>`).join('') || '<p class="vazio">Nenhuma missão especial no momento.</p>'}</div>
+  </section>`;
+  const coletar = async (lista, b) => {
+    if (b) b.disabled = true;
     try {
-      const r = await api('extras', 'resgatar', { id: +b.dataset.resgatar });
-      aviso(`Prêmio resgatado: ${r.premio.moedas} moedas${r.premio.carta ? ' + ' + nomeCarta(r.premio.carta) : ''}!`, 'ok');
-      telaMissoes();
+      const r = await coletarMissoes(lista);
+      aviso(`+${r.moedas} moedas${r.cartas.length ? ' + ' + r.cartas.join(', ') : ''}!`, 'ok');
     } catch (e) { aviso(e.message); }
-  }));
+    api('conta', 'eu', { _get: {} }).then((r) => r.usuario && atualizarPerfil(r.usuario)).catch(() => {});
+    telaMissoes();
+  };
+  tela.querySelectorAll('[data-diaria]').forEach((b) => (b.onclick = () => coletar([{ tipo: 'd', id: +b.dataset.diaria }], b)));
+  tela.querySelectorAll('[data-nivel-m]').forEach((b) => (b.onclick = () => coletar([{ tipo: 'n', id: b.dataset.nivelM }], b)));
+  tela.querySelectorAll('[data-resgatar]').forEach((b) => (b.onclick = () => coletar([{ tipo: 'm', id: +b.dataset.resgatar }], b)));
+  $('#ms-tudo').onclick = (e) => coletar(prontas, e.target);
+}
+
+// Resgata uma lista de missões ({tipo: d = do dia/semana, n = de nível, m = especial, id}). Baús por último.
+async function coletarMissoes(lista) {
+  const ordem = [...lista].sort((a, b) => (a.tipo === 'd' && (a.id === 0 || a.id === 10)) - (b.tipo === 'd' && (b.id === 0 || b.id === 10)));
+  let moedas = 0;
+  const cartas = [];
+  for (const x of ordem) {
+    if (x.tipo === 'd') moedas += (await api('extras', 'resgatar_diaria', { idx: x.id })).moedas;
+    else {
+      const r = x.tipo === 'n' ? await api('extras', 'resgatar_nivel', { id: x.id }) : await api('extras', 'resgatar', { id: x.id });
+      moedas += r.premio.moedas || 0;
+      if (r.premio.carta) cartas.push(nomeCarta(r.premio.carta));
+    }
+  }
+  return { moedas, cartas };
 }
 
 // ---------- Campeonatos ----------
@@ -72,36 +302,41 @@ function premiosCamp(c) {
 }
 async function telaCampeonatos() {
   const j = await api('extras', 'campeonatos', { _get: {} });
-  tela.innerHTML = `<section><div class="cabecalho"><h2>Campeonatos</h2>
+  tela.innerHTML = `<section><div id="torneio-caixa"><p class="sub">Carregando o torneio...</p></div><div class="cabecalho"><h2>Campeonatos</h2>
     <p class="sub">Inscreva-se e jogue partidas <b>online ou em sala</b> contra outros inscritos durante o campeonato. Vitória vale 3 pontos e empate 1. No fim, os primeiros colocados ganham os prêmios.</p></div>
     ${j.campeonatos.map((c) => `<div class="painel camp">
       <h3>${esc(c.nome)} ${c.status === 'encerrado' ? '<small class="tag">encerrado</small>' : ''}</h3>
       <p>${esc(c.descricao)}</p><p class="sub">${dataBR(c.inicio)} até ${dataBR(c.fim)}${c.premios.length ? ' · Prêmios: ' + premiosCamp(c) : ''}</p>
       ${c.status === 'aberto' ? (c.inscrito ? '<p class="ok">Você está inscrito.</p>' : `<button class="principal" data-inscrever="${c.id}">Inscrever-me</button>`) : ''}
       ${tabelaCamp(c)}</div>`).join('') || '<p class="vazio">Nenhum campeonato por enquanto.</p>'}</section>`;
+  painelTorneio($('#torneio-caixa'));
   tela.querySelectorAll('[data-inscrever]').forEach((b) => (b.onclick = async () => {
     try { await api('extras', 'inscrever', { id: +b.dataset.inscrever }); aviso('Inscrição feita!', 'ok'); telaCampeonatos(); } catch (e) { aviso(e.message); }
   }));
 }
 
 // ---------- Painel do administrador ----------
-const ADM = { aba: 'cartas' };
+const ADM = { aba: 'estatisticas' };
 async function telaAdmin(aba) {
   if (!S.usuario.admin) { tela.innerHTML = '<section><p class="vazio">Só o administrador pode ver esta tela.</p></section>'; return; }
   ADM.aba = aba || ADM.aba;
-  const abas = { cartas: 'Cartas', enviar: 'Enviar cartas', eventos: 'Eventos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores' };
+  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', animes: '📚 Animes e partes', eventos: '⚡ Eventos rápidos', temas: '🎪 Eventos temáticos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores', compras: '💳 Passe e compras' };
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
-    <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}</div></div>
+    <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}
+      <a class="adm-link" href="imagens.html" target="_blank" rel="noopener" title="Escolher e baixar as imagens dos personagens">🖼️ Imagens das cartas ↗</a>
+      <a class="adm-link" href="prompts.html" target="_blank" rel="noopener" title="Prompts para gerar as imagens no Gemini e importar">🎨 Imagens por IA (prompts) ↗</a>
+      <a class="adm-link" href="fundos.html" target="_blank" rel="noopener" title="Imagem de fundo das folhas de cada álbum (prompts para o Gemini)">📖 Fundos do álbum ↗</a></div></div>
     <div id="adm"></div></section>
     <datalist id="dl-cartas">${S.catalogo.cartas.map((c) => `<option value="${esc(c.id)}">${esc(nomeCarta(c.id))} · ${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}</option>`).join('')}</datalist>
     <datalist id="dl-animes">${[...new Set(S.catalogo.cartas.map((c) => c.titulo))].sort().map((a) => `<option value="${esc(a)}">`).join('')}</datalist>`;
   tela.querySelectorAll('[data-aba-adm]').forEach((b) => (b.onclick = () => (location.hash = '#admin/' + b.dataset.abaAdm)));
   api('admin', 'resumo', { _get: {} }).then((r) => {
     ADM.objetivos = r.objetivos;
+    if (r.animes) $('#dl-animes').innerHTML = r.animes.map((a) => `<option value="${esc(a)}">`).join(''); // com as partes ainda não lançadas
     $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) ativo(s)`;
   }).catch((e) => aviso(e.message));
   try {
-    await ({ cartas: admCartas, enviar: admEnviar, eventos: admEventos, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores }[ADM.aba] || admCartas)();
+    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, animes: admAnimes, eventos: admEventos, temas: admEventosTema, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores, compras: admCompras }[ADM.aba] || admCartas)();
   } catch (e) { aviso(e.message); }
 }
 const form2obj = (f) => Object.fromEntries(new FormData(f));
@@ -137,11 +372,12 @@ function ligarCamposCarta(form) {
   });
 }
 const atualizarCamposCarta = (form) => form.querySelectorAll('.campo-carta').forEach(mostrarCampoCarta);
-function seletorCarta() {
+// o.ids = { id: quantidade } limita a lista (ex.: só repetidas) e mostra "x2"; o.titulo aparece no topo
+function seletorCarta(o = {}) {
   return new Promise((ok) => {
     const div = document.createElement('div');
     div.id = 'ampliada';
-    div.innerHTML = `<div class="amp-caixa seletor-carta"><div class="filtros busca"><input type="search" placeholder="Buscar carta (nome, versão, anime, código)..."><button type="button" data-fechar>Fechar</button></div>
+    div.innerHTML = `<div class="amp-caixa seletor-carta"><div class="filtros busca">${o.titulo ? `<b class="sel-titulo">${esc(o.titulo)}</b>` : ''}<input type="search" placeholder="Buscar carta (nome, versão, anime, código)..."><button type="button" data-fechar>Fechar</button></div>
       <div class="sel-grade"></div><p class="sub sel-info"></p></div>`;
     document.body.appendChild(div);
     const busca = div.querySelector('input');
@@ -150,8 +386,8 @@ function seletorCarta() {
     document.addEventListener('keydown', tecla);
     const desenhar = () => {
       const t = busca.value.toLowerCase().trim();
-      const l = S.catalogo.cartas.filter((c) => !t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.codigo}`.toLowerCase().includes(t));
-      div.querySelector('.sel-grade').innerHTML = l.slice(0, 60).map((c) => `<button type="button" class="sel-item r-${c.raridade}" data-id="${esc(c.id)}">${miniCarta(c)}
+      const l = S.catalogo.cartas.filter((c) => (!o.ids || o.ids[c.id]) && (!t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.codigo}`.toLowerCase().includes(t)));
+      div.querySelector('.sel-grade').innerHTML = l.slice(0, 60).map((c) => `<button type="button" class="sel-item r-${c.raridade}" data-id="${esc(c.id)}">${miniCarta(c)}${o.ids ? `<i class="sel-qtd">x${o.ids[c.id]}</i>` : ''}
         <b>${esc(c.nome)}</b><small>${esc(c.versao || '')}</small><small>${esc(c.codigo)} · ${RARIDADE_NOME[c.raridade]}</small></button>`).join('') || '<p class="sub">Nenhuma carta.</p>';
       div.querySelector('.sel-info').textContent = l.length > 60 ? `Mostrando 60 de ${l.length}. Digite para filtrar.` : `${l.length} carta(s).`;
     };
@@ -166,67 +402,167 @@ function seletorCarta() {
   });
 }
 
-// Cartas: lista (com desativadas), criar e editar
+// Cartas: lista (com desativadas), filtros por anime/parte e arco, ações em lote, criar e editar
 async function admCartas() {
   const j = await api('admin', 'cartas', { _get: {} });
   const el = $('#adm');
-  const desenhar = () => {
-    const t = (($('#adm-busca') || {}).value || '').toLowerCase();
-    const l = j.cartas.filter((c) => !t || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo}`.toLowerCase().includes(t));
-    $('#adm-lista').innerHTML = `<table class="ranking adm-tab"><tr><th></th><th>Cód.</th><th>Carta</th><th>Anime</th><th>Raridade</th><th>Golpe</th><th></th></tr>
-      ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'}"><td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
-        <td>${esc(c.titulo)}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
-        <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
-      </table>${l.length > 300 ? `<p class="sub">Mostrando 300 de ${l.length}. Use a busca.</p>` : ''}`;
+  const sel = new Set();
+  const animes = [...new Set(j.cartas.map((c) => c.titulo))].sort((a, b) => a.localeCompare(b));
+  const filtro = { busca: '', anime: ADM.cartasAnime || '', arco: '', grupo: '' };
+  const lista = () => j.cartas.filter((c) => (!filtro.anime || c.titulo === filtro.anime) && (!filtro.arco || (filtro.arco === '-' ? !c.arco : c.arco === filtro.arco))
+    && (!filtro.grupo || (filtro.grupo === '-' ? !(c.tags || []).length : (c.tags || []).includes(filtro.grupo)))
+    && (!filtro.busca || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.arco || ''}`.toLowerCase().includes(filtro.busca)));
+  const arcosDe = (an) => [...new Set(j.cartas.filter((c) => (!an || c.titulo === an) && c.arco).map((c) => c.arco))].sort((a, b) => a.localeCompare(b));
+  const desenharFiltros = () => {
+    const arcos = arcosDe(filtro.anime);
+    $('#f-arco').innerHTML = `<option value="">Todos os arcos</option><option value="-" ${filtro.arco === '-' ? 'selected' : ''}>Sem arco</option>${arcos.map((a) => `<option ${a === filtro.arco ? 'selected' : ''}>${esc(a)}</option>`).join('')}`;
+    $('#dl-arcos').innerHTML = arcosDe('').map((a) => `<option value="${esc(a)}">`).join('');
   };
-  el.innerHTML = `<div class="filtros busca"><input id="adm-busca" type="search" placeholder="Buscar carta (nome, versão, anime, id)..."><button class="principal" id="nova-carta">+ Nova carta</button></div>
-    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem.</p><div id="adm-lista"></div>`;
-  $('#adm-busca').oninput = desenhar;
-  $('#nova-carta').onclick = () => formCarta(null);
+  const desenhar = () => {
+    const l = lista();
+    const resumo = filtro.anime ? (() => {
+      const da = j.cartas.filter((c) => c.ativa && c.titulo === filtro.anime);
+      const porArco = {};
+      da.forEach((c) => (porArco[c.arco || 'sem arco'] = (porArco[c.arco || 'sem arco'] || 0) + 1));
+      return `<p class="sub cl-resumo"><b>${esc(filtro.anime)}</b>: ${da.length} cartas ativas${da.some((c) => c.mestra) ? '' : ' · <span class="an-falta">sem Mestre</span>'} · ${Object.entries(porArco).map(([a, n]) => `${esc(a)} ${n}`).join(' · ')}</p>`;
+    })() : '';
+    $('#adm-lista').innerHTML = `${resumo}<table class="ranking adm-tab"><tr><th><input type="checkbox" id="cl-todas" title="Marcar todas as da lista"></th><th></th><th>Cód.</th><th>Carta</th><th>Anime / parte</th><th>Arco</th><th>Grupos</th><th>Raridade</th><th>Golpe</th><th></th></tr>
+      ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'} ${sel.has(c.id) ? 'cl-sel' : ''}"><td><input type="checkbox" data-sel="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''}></td>
+        <td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.mestra ? ' <small class="tag capita-tag">Mestre</small>' : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
+        <td>${esc(c.titulo)}</td><td>${c.arco ? `<small class="tag">${esc(c.arco)}</small>` : '<small class="sub">—</small>'}</td>
+        <td>${(c.tags || []).map((t) => `<small class="tag grupo-tag">${esc(t)}</small>`).join(' ') || '<small class="sub">—</small>'}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
+        <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-capita="${esc(c.id)}" title="Uma carta Mestre por anime/parte">${c.mestra ? 'Tirar Mestre' : 'Mestre'}</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
+      </table>${l.length > 300 ? `<p class="sub">Mostrando 300 de ${l.length}. Use a busca ou os filtros.</p>` : ''}`;
+    $('#cl-todas').checked = l.length > 0 && l.slice(0, 300).every((c) => sel.has(c.id));
+    desenharLote();
+  };
+  const desenharLote = () => {
+    const bar = $('#cl-lote');
+    bar.hidden = !sel.size;
+    $('#cl-n').textContent = `${sel.size} carta${sel.size > 1 ? 's' : ''} marcada${sel.size > 1 ? 's' : ''}`;
+  };
+  el.innerHTML = `<div class="filtros busca"><input id="adm-busca" type="search" placeholder="Buscar carta (nome, versão, anime, arco, id)...">
+      <select id="f-anime"><option value="">Todos os animes</option>${animes.map((a) => `<option ${a === filtro.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+      <select id="f-arco"></select>
+      <select id="f-grupo"><option value="">Todos os grupos</option><option value="-">Sem grupo</option>${Object.entries(j.grupos || {}).map(([g, n]) => `<option value="${esc(g)}">${esc(g)} (${n})</option>`).join('')}</select>
+      <button class="principal" id="nova-carta">+ Nova carta</button></div>
+    <datalist id="dl-arcos"></datalist><datalist id="dl-grupos">${Object.keys(j.grupos || {}).map((g) => `<option value="${esc(g)}">`).join('')}</datalist>
+    <div class="painel cl-lote" id="cl-lote" hidden><b id="cl-n"></b>
+      <span class="cl-acao"><input id="cl-arco" list="dl-arcos" maxlength="80" placeholder="Arco (vazio = tirar)"><button id="cl-def-arco">Definir arco</button></span>
+      <span class="cl-acao"><input id="cl-grupo" list="dl-grupos" maxlength="40" placeholder="Grupo (ex.: Akatsuki)"><button id="cl-add-grupo">+ Pôr no grupo</button><button id="cl-tira-grupo">− Tirar do grupo</button></span>
+      <span class="cl-acao"><select id="cl-parte">${animes.map((a) => `<option>${esc(a)}</option>`).join('')}</select><button id="cl-mover">Mover para esta parte</button></span>
+      <button class="discreto" id="cl-limpar">Desmarcar</button><p class="sub cl-aviso" id="cl-aviso"></p></div>
+    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem. O <b>arco</b> é uma etiqueta para organizar e vira álbum; a <b>parte</b> (anime) muda o jogo: sinergia, Mestre, álbum e História. Os <b>grupos</b> (Akatsuki, Kage...) dão sinergia de grupo e têm álbum próprio.</p><div id="adm-lista"></div>`;
+  // partes criadas no painel que ainda não têm cartas também podem receber cartas
+  api('admin', 'animes', { _get: {} }).then((r) => {
+    const todos = [...new Set([...animes, ...r.animes.map((a) => a.nome)])].sort((a, b) => a.localeCompare(b));
+    $('#cl-parte').innerHTML = todos.map((a) => `<option>${esc(a)}</option>`).join('');
+  }).catch(() => {});
+  $('#adm-busca').oninput = (e) => { filtro.busca = e.target.value.toLowerCase(); desenhar(); };
+  $('#f-anime').onchange = (e) => { filtro.anime = e.target.value; ADM.cartasAnime = filtro.anime; filtro.arco = ''; desenharFiltros(); desenhar(); };
+  $('#f-arco').onchange = (e) => { filtro.arco = e.target.value; desenhar(); };
+  $('#f-grupo').onchange = (e) => { filtro.grupo = e.target.value; desenhar(); };
+  $('#nova-carta').onclick = () => formCarta(null, filtro.anime ? { titulo: filtro.anime, arco: filtro.arco && filtro.arco !== '-' ? filtro.arco : '' } : {});
+  $('#cl-limpar').onclick = () => { sel.clear(); desenhar(); };
+  const aplicar = async (dados, msg) => {
+    try {
+      const r = await api('admin', 'cartas_lote', { ids: [...sel], ...dados });
+      aviso(`${msg}: ${r.alteradas} carta(s).`, 'ok');
+      sel.clear();
+      await recarregarCatalogo();
+      admCartas();
+    } catch (err) { aviso(err.message); }
+  };
+  $('#cl-def-arco').onclick = () => aplicar({ arco: $('#cl-arco').value.trim() }, $('#cl-arco').value.trim() ? `Arco "${$('#cl-arco').value.trim()}" definido` : 'Arco tirado');
+  const grupoLote = (modo) => {
+    const g = $('#cl-grupo').value.trim();
+    if (!g) return aviso('Escreva o nome do grupo.');
+    aplicar({ grupo: g, modo }, modo === 'tirar' ? `Tiradas do grupo ${g}` : `Postas no grupo ${g}`);
+  };
+  $('#cl-add-grupo').onclick = () => grupoLote('somar');
+  $('#cl-tira-grupo').onclick = () => grupoLote('tirar');
+  // mover de parte: avisa antes se alguma parte fica com menos cartas que um deck ou sem Mestre
+  const btMover = $('#cl-mover');
+  btMover.onclick = () => {
+    const destino = $('#cl-parte').value;
+    const mov = j.cartas.filter((c) => sel.has(c.id) && c.titulo !== destino);
+    if (!mov.length) return aviso('As cartas marcadas já estão nesta parte.');
+    const tam = S.catalogo.tamanho_deck || 12;
+    const avisos = [];
+    const origens = [...new Set(mov.map((c) => c.titulo))];
+    origens.forEach((o) => {
+      const fica = j.cartas.filter((c) => c.ativa && c.titulo === o && !sel.has(c.id));
+      if (fica.length && fica.length < tam) avisos.push(`${o} fica com ${fica.length} carta(s): sai da História e do deck temático até ter ${tam}.`);
+      if (fica.length && !fica.some((c) => c.mestra)) avisos.push(`${o} fica sem Mestre.`);
+    });
+    const dest = j.cartas.filter((c) => c.ativa && (c.titulo === destino || (sel.has(c.id) && c.titulo !== destino)));
+    if (dest.length < tam) avisos.push(`${destino} fica com ${dest.length} carta(s): ainda faltam ${tam - dest.length} para a História e o deck temático.`);
+    if (!dest.some((c) => c.mestra)) avisos.push(`${destino} ainda não tem Mestre.`);
+    if (avisos.length && btMover.dataset.certeza !== destino) {
+      $('#cl-aviso').innerHTML = `⚠️ ${avisos.map(esc).join('<br>⚠️ ')}<br>Clique de novo em "Mover" para confirmar.`;
+      btMover.dataset.certeza = destino;
+      btMover.textContent = 'Mover mesmo assim';
+      return;
+    }
+    aplicar({ parte: destino }, `Movidas para ${destino}`);
+  };
+  $('#cl-parte').onchange = () => { btMover.dataset.certeza = ''; btMover.textContent = 'Mover para esta parte'; $('#cl-aviso').innerHTML = ''; };
   el.onclick = async (e) => {
+    const cb = e.target.closest('[data-sel]');
+    if (cb) { cb.checked ? sel.add(cb.dataset.sel) : sel.delete(cb.dataset.sel); cb.closest('tr').classList.toggle('cl-sel', cb.checked); $('#cl-parte').onchange(); desenharLote(); return; }
+    if (e.target.id === 'cl-todas') { lista().slice(0, 300).forEach((c) => (e.target.checked ? sel.add(c.id) : sel.delete(c.id))); desenhar(); return; }
     const b = e.target.closest('button');
     if (!b) return;
-    const c = j.cartas.find((x) => x.id === (b.dataset.ver || b.dataset.editar || b.dataset.ativar));
+    const c = j.cartas.find((x) => x.id === (b.dataset.ver || b.dataset.editar || b.dataset.ativar || b.dataset.capita));
     if (b.dataset.ver && c) ampliarCarta(c, S.atributos);
     if (b.dataset.editar && c) formCarta(c);
+    if (b.dataset.capita && c) {
+      try { await api('admin', 'definir_capita', { id: c.id, capita: !c.mestra }); c.mestra = !c.mestra; aviso(c.mestra ? `${c.nome} agora é a carta Mestre de ${c.titulo}.` : 'Carta Mestre tirada.', 'ok'); desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
+    }
     if (b.dataset.ativar && c) {
       try { await api('admin', 'ativar_carta', { id: c.id, ativa: !c.ativa }); c.ativa = !c.ativa; desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
     }
   };
+  desenharFiltros();
   desenhar();
 }
 
-function formCarta(c) {
-  const v = c || { nome: '', versao: '', titulo: '', raridade: 'rara', grupo: 'D', elemento: 'fogo', mestra: false, descricao: '',
-    valores: Object.fromEntries(S.atributos.map((a) => [a.id, 60])), habilidade: { nome: '', efeito: 'bonus', valor: 30, custo: 3 }, imagem: '' };
+function formCarta(c, pre = {}, depois = admCartas) {
+  const v = c || { ...{ nome: '', versao: '', titulo: '', raridade: 'rara', grupo: 'D', elemento: 'fogo', mestra: false, descricao: '',
+    valores: Object.fromEntries(S.atributos.map((a) => [a.id, 60])), habilidade: { nome: '', efeito: 'bonus', valor: 5, custo: 3 }, imagem: '' }, ...pre };
   const div = document.createElement('div');
   div.id = 'ampliada';
-  div.innerHTML = `<div class="amp-caixa form-carta"><div id="fc-previa"></div>
+  div.innerHTML = `<div class="amp-caixa form-carta form-larga"><div id="fc-previa"></div>
     <form class="amp-info" id="fc">
-      <h2>${c ? 'Editar carta' : 'Nova carta'}</h2>
-      <div class="campos">
+      <h2>${c ? 'Editar carta' : 'Nova carta'}${c ? ` <small>${esc(c.codigo)} · ${esc(c.id)}</small>` : ''}</h2>
+      <div class="campos c4">
         <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60"></label>
         <label>Versão (opcional)<input name="versao" value="${esc(v.versao || '')}" maxlength="60" placeholder="ex.: Super Saiyajin 4"></label>
-        <label>Anime<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
-        ${c ? '' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
-        <label>Raridade<select name="raridade">${['comum', 'incomum', 'rara', 'epica', 'lendaria'].map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
+        <label>Anime / parte<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
+        <label>Arco (etiqueta, opcional)<input name="arco" list="dl-arcos" value="${esc(v.arco || '')}" maxlength="80" placeholder="ex.: Dressrosa"></label>
+        <label>Grupos (separe por vírgula)<input name="tags" value="${esc((v.tags || []).join(', '))}" maxlength="250" placeholder="ex.: Akatsuki, Vila da Folha"></label>
+        ${c ? '<span></span>' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
+        <label>Raridade<select name="raridade">${Object.keys(RARIDADE_NOME).map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
         <label>Elemento<select name="elemento">${DADOS.lista_elementos.map((e) => `<option value="${e.id}" ${v.elemento === e.id ? 'selected' : ''}>${e.icone} ${esc(e.nome)}</option>`).join('')}</select></label>
-        <label class="check"><input type="checkbox" name="mestra" ${v.mestra ? 'checked' : ''}> Carta Mestra</label>
+        <label class="check"><input type="checkbox" name="mestra" ${v.mestra ? 'checked' : ''}> Carta Mestre (1 por anime)</label>
       </div>
       <h3>Atributos (1 a 100)</h3>
-      <div class="campos">${S.atributos.map((a) => `<label>${esc(a.nome)}<input type="number" min="1" max="100" name="v_${a.id}" value="${v.valores[a.id]}" required></label>`).join('')}</div>
+      <div class="campos c6">${S.atributos.map((a) => `<label>${esc(a.id === 'espirito' ? 'Energia (Chakra, Ki...)' : a.nome)}<input type="number" min="1" max="100" name="v_${a.id}" value="${v.valores[a.id]}" required></label>`).join('')}</div>
       <h3>Golpe</h3>
-      <div class="campos">
+      <div class="campos c4">
         <label>Nome do golpe<input name="h_nome" value="${esc(v.habilidade?.nome || '')}" required maxlength="40"></label>
         <label>Efeito<select name="h_efeito">${Object.values(DADOS.efeitos).map((h) => `<option value="${h.id}" ${v.habilidade?.efeito === h.id ? 'selected' : ''}>${esc(h.nome)}</option>`).join('')}</select></label>
-        <label>Bônus % (só Golpe)<input type="number" name="h_valor" min="1" max="200" value="${v.habilidade?.valor || 30}"></label>
+        <label>Bônus % (só Golpe, até ${DADOS.golpe_max || 10})<input type="number" name="h_valor" min="1" max="${DADOS.golpe_max || 10}" value="${v.habilidade?.valor || 5}"></label>
         <label>Custo de energia<input type="number" name="h_custo" min="1" max="5" value="${v.habilidade?.custo || 1}"></label>
       </div>
-      <label>Descrição<input name="descricao" value="${esc(v.descricao || '')}" maxlength="255"></label>
-      <label>Imagem (endereço https://, opcional)<input name="imagem" value="${esc(v.imagem && v.imagem.startsWith('http') ? v.imagem : '')}" placeholder="https://..."></label>
-      <div class="filtros"><button class="principal">${c ? 'Salvar' : 'Criar carta'}</button><button type="button" id="fc-cancelar">Cancelar</button></div>
-      ${c && !c.criada_admin ? '<p class="sub">Esta carta vem do arquivo de cartas: se rodar o instalar.php de novo, ela volta ao original.</p>' : ''}
+      <h3>Texto e imagem</h3>
+      <div class="campos c2">
+        <label>Descrição<input name="descricao" value="${esc(v.descricao || '')}" maxlength="255"></label>
+        <label>Imagem (endereço https://, opcional)<input name="imagem" value="${esc(v.imagem && v.imagem.startsWith('http') ? v.imagem : '')}" placeholder="https://..."></label>
+      </div>
+      <div class="filtros fc-botoes"><button class="principal">${c ? 'Salvar' : 'Criar carta'}</button><button type="button" id="fc-cancelar">Cancelar</button>
+      ${c && !c.criada_admin ? '<span class="sub">Esta carta vem do arquivo de cartas: se rodar o instalar.php de novo, ela volta ao original.</span>' : ''}</div>
     </form></div>`;
   document.body.appendChild(div);
   const f = $('#fc');
@@ -234,7 +570,7 @@ function formCarta(c) {
   const montar = () => {
     const o = form2obj(f);
     return {
-      id: c ? c.id : undefined, nome: o.nome, versao: o.versao, titulo: o.titulo, personagem: o.personagem, raridade: o.raridade, grupo: o.grupo,
+      id: c ? c.id : undefined, nome: o.nome, versao: o.versao, titulo: o.titulo, arco: o.arco, tags: o.tags || '', personagem: o.personagem, raridade: o.raridade, grupo: o.grupo,
       elemento: o.elemento, mestra: !!o.mestra, descricao: o.descricao, imagem: o.imagem,
       valores: Object.fromEntries(S.atributos.map((a) => [a.id, +o['v_' + a.id]])),
       habilidade: { nome: o.h_nome, efeito: o.h_efeito, valor: +o.h_valor, custo: +o.h_custo },
@@ -256,7 +592,7 @@ function formCarta(c) {
       aviso(c ? 'Carta salva.' : `Carta criada: ${r.codigo}.`, 'ok');
       div.remove();
       await recarregarCatalogo();
-      admCartas();
+      depois();
     } catch (err) { aviso(err.message); }
   };
 }
@@ -402,4 +738,502 @@ async function admJogadores() {
   const j = await api('admin', 'jogadores', { _get: {} });
   $('#adm').innerHTML = `<table class="ranking adm-tab"><tr><th>Jogador</th><th>E-mail</th><th>Moedas</th><th>Cartas</th><th>Pontos</th><th>V/D</th><th>Desde</th></tr>
     ${j.jogadores.map((u) => `<tr><td><b>${esc(u.nome)}</b>${u.admin ? ' <small class="tag">admin</small>' : ''}</td><td>${esc(u.email)}</td><td>${u.moedas}</td><td>${u.cartas}</td><td>${u.pontos}</td><td>${u.vitorias}/${u.derrotas}</td><td>${dataBR(u.criado_em)}</td></tr>`).join('')}</table>`;
+}
+
+// ---------- Passe premium: compras pelo Mercado Pago e liberação à mão ----------
+const COMPRA_STATUS = { pendente: '⏳ Esperando pagamento', aprovado: '✅ Pago', recusado: '❌ Recusado', expirado: '⌛ Expirou', liberado: '🎁 Liberado pelo admin', retirado: '↩️ Retirado pelo admin' };
+async function admCompras() {
+  const j = await api('admin', 'compras', { _get: {} });
+  const real = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const pagos = j.compras.filter((c) => c.status === 'aprovado');
+  $('#adm').innerHTML = `<div class="est-totais">${esc(j.temporada)} · tema <b>${esc(j.tema)}</b> · <b>${j.premium}</b> jogador(es) com premium ·
+      ${pagos.length} pagamento(s), ${real(pagos.reduce((a, c) => a + c.valor, 0))} no total · preço atual ${real(j.preco)}</div>
+    <div class="painel adm-pg ${j.configurado ? 'ok' : ''}">${j.configurado
+      ? '<b>✅ Mercado Pago ligado.</b> O jogador paga com Pix ou cartão na página do Mercado Pago e o jogo libera sozinho quando o pagamento é aprovado.'
+      : `<b>⚠️ Mercado Pago ainda não ligado.</b> Os jogadores veem o botão, mas o pagamento não abre. Para ligar, crie as credenciais na sua conta do Mercado Pago
+        (Suas integrações → Criar aplicação → Credenciais de produção) e coloque o <i>Access Token</i> no arquivo <code>config.local.php</code>:
+        <code>'pagamento' => ['access_token' => 'APP_USR-...', 'preco_passe' => 9.90]</code>. Enquanto isso, libere à mão aqui embaixo.`}</div>
+    <form id="adm-lib" class="painel linha adm-lib"><b>Liberar Passe premium à mão</b>
+      <input name="nome" list="dl-jog-pg" placeholder="Nome do jogador" required><input name="obs" placeholder="Observação (ex.: pagou por Pix direto)" maxlength="200">
+      <button class="principal" name="dar" value="1">👑 Dar premium</button><button name="dar" value="0">Tirar</button></form>
+    <datalist id="dl-jog-pg"></datalist>
+    <h3>Histórico</h3>
+    <table class="ranking adm-tab"><tr><th>Quando</th><th>Jogador</th><th>Valor</th><th>Situação</th><th>Detalhe</th><th></th></tr>
+    ${j.compras.map((c) => `<tr><td>${new Date(c.criado * 1000).toLocaleString('pt-BR')}</td><td><b>${esc(c.jogador)}</b></td><td>${c.valor ? real(c.valor) : '-'}</td>
+      <td>${COMPRA_STATUS[c.status] || esc(c.status)}</td><td><small>${c.pagamento ? `Pagamento MP ${esc(c.pagamento)}` : ''}${c.admin ? `por ${esc(c.admin)}` : ''}${c.obs ? ` · ${esc(c.obs)}` : ''}</small></td>
+      <td>${c.status === 'pendente' ? `<button data-pg-ver="${c.id}">Conferir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="sub">Nenhuma compra ainda.</td></tr>'}</table>`;
+  api('admin', 'jogadores', { _get: {} }).then((r) => { $('#dl-jog-pg').innerHTML = r.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join(''); }).catch(() => {});
+  const f = $('#adm-lib');
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const dar = e.submitter ? e.submitter.value === '1' : true;
+    try {
+      const r = await api('admin', 'liberar_premium', { nome: f.nome.value, obs: f.obs.value, dar });
+      aviso(`${r.jogador}: premium ${r.premium ? 'liberado' : 'retirado'}.`, 'ok');
+      admCompras();
+    } catch (err) { aviso(err.message); }
+  };
+  $('#adm').querySelectorAll('[data-pg-ver]').forEach((b) => (b.onclick = async () => {
+    try { const r = await api('admin', 'verificar_compra', { id: +b.dataset.pgVer }); aviso('Situação: ' + (COMPRA_STATUS[r.status] || r.status), 'ok'); admCompras(); } catch (err) { aviso(err.message); }
+  }));
+}
+
+// ---------- Estatísticas de balanceamento ----------
+const EST = { modo: 'valendo', dias: 30, todos: false, sub: 'cartas', min: 10, busca: '', ord: {} };
+const EST_SUBS = { cartas: '🃏 Cartas', animes: '🎌 Animes', atributos: '🎯 Atributos e raridades', capitas: '👑 Mestres', decks: '🗂️ Decks', golpes: '💥 Golpes', ajustes: '📝 Ajustes', atualizacoes: '📅 Atualizações' };
+const EFEITO_NOME = { bonus: 'Bônus no atributo', espiar: 'Espiar', trocar: 'Trocar carta', foco: 'Foco', escudo: 'Escudo', furia: 'Fúria', dobro: 'Dobro' };
+async function admEstatisticas() {
+  const caixa = $('#adm');
+  caixa.innerHTML = '<p class="sub">Carregando estatísticas…</p>';
+  const j = await api('admin', 'estatisticas', { _get: { modo: EST.modo, dias: EST.dias, todos: EST.todos ? 1 : '' } });
+  EST.dados = j;
+  const modos = { valendo: 'Tudo que vale (sem Treino e Tutorial)', todos: 'Todos os modos', ...j.modos };
+  const porModo = j.totais.por_modo.map((m) => `${esc(j.modos[m.modo] || m.modo)} ${m.n}`).join(' · ');
+  caixa.innerHTML = `<div class="est-filtros">
+      <label>Modo <select id="est-modo">${Object.entries(modos).map(([k, n]) => `<option value="${k}" ${k === EST.modo ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <label>Período <select id="est-dias">${[[1, 'Último dia'], [7, '7 dias'], [30, '30 dias'], [90, '90 dias'], [0, 'Desde o começo']].map(([d, n]) => `<option value="${d}" ${d === EST.dias ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label>Mínimo de jogos <input id="est-min" type="number" min="1" value="${EST.min}" style="width:70px"></label>
+      <label class="est-chk"><input type="checkbox" id="est-todos" ${EST.todos ? 'checked' : ''}> Contar também o lado do computador</label>
+    </div>
+    <div class="est-totais"><b>${j.totais.partidas}</b> partidas · <b>${j.totais.rodadas}</b> rodadas${porModo ? ` <small>(${porModo})</small>` : ''}
+      ${j.totais.vit_sem_golpe !== null ? ` · rodadas sem golpe vencidas: <b>${j.totais.vit_sem_golpe}%</b>` : ''}</div>
+    <p class="sub est-ajuda">Taxas perto de 50% = equilibrado. <span class="est-alta">Vermelho</span>: acima de 60% (forte demais?) · <span class="est-baixa">Azul</span>: abaixo de 40% (fraco?). Só pinta quando tem pelo menos o mínimo de jogos.
+      As rodadas contam a partir de hoje; partidas antigas entram só com o deck e o resultado.</p>
+    <div class="filtros est-subs">${Object.entries(EST_SUBS).map(([k, n]) => `<button data-est-sub="${k}" class="${k === EST.sub ? 'ativa' : ''}">${n}</button>`).join('')}</div>
+    <div id="est-corpo"></div>`;
+  $('#est-modo').onchange = (ev) => { EST.modo = ev.target.value; admEstatisticas(); };
+  $('#est-dias').onchange = (ev) => { EST.dias = +ev.target.value; admEstatisticas(); };
+  $('#est-todos').onchange = (ev) => { EST.todos = ev.target.checked; admEstatisticas(); };
+  $('#est-min').onchange = (ev) => { EST.min = Math.max(1, +ev.target.value || 1); estCorpo(); };
+  caixa.querySelectorAll('[data-est-sub]').forEach((b) => (b.onclick = () => {
+    EST.sub = b.dataset.estSub;
+    caixa.querySelectorAll('[data-est-sub]').forEach((x) => x.classList.toggle('ativa', x === b));
+    estCorpo();
+  }));
+  estCorpo();
+}
+// pinta a taxa: vermelha se alta, azul se baixa (com amostra suficiente)
+function estTaxa(t, n) {
+  if (t === null || t === undefined) return '<span class="sub">–</span>';
+  const cls = n >= EST.min ? (t > 60 ? 'est-alta' : t < 40 ? 'est-baixa' : '') : 'est-pouco';
+  return `<span class="est-taxa ${cls}"><i style="width:${Math.max(2, t)}%"></i><b>${t}%</b></span>`;
+}
+function estCartaCel(id) {
+  const c = S.cartas[id];
+  return `<span class="est-carta" data-det-carta="${esc(id)}" title="Ver o cruzamento desta carta">${miniCarta(c)}<span><b>${esc(c ? c.nome : id)}</b>${c && c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br>
+    <small>${c ? `${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}${c.mestra ? ' · 👑 Mestre' : ''}` : ''}</small></span></span>`;
+}
+// tabela ordenável: cols = [[chave, título, render(l), numérico?]]
+function estTabela(nome, linhas, cols, padrao) {
+  const o = EST.ord[nome] || padrao;
+  const val = (l, k) => (l[k] === null || l[k] === undefined ? -1 : l[k]);
+  const ord = [...linhas].sort((a, b) => {
+    const x = val(a, o.k), y = val(b, o.k);
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (o.d ? -1 : 1);
+  }).slice(0, 300);
+  return `<table class="adm-tab est-tab" data-est-tab="${nome}"><thead><tr>${cols.map(([k, t]) => `<th data-k="${k}" class="${o.k === k ? 'ord' : ''}">${t}${o.k === k ? (o.d ? ' ▾' : ' ▴') : ''}</th>`).join('')}</tr></thead>
+    <tbody>${ord.map((l) => `<tr>${cols.map(([, , r]) => `<td>${r(l)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="sub">Ainda sem dados neste filtro.</td></tr>`}</tbody>
+    ${linhas.length > 300 ? `<caption class="sub">Mostrando 300 de ${linhas.length}</caption>` : ''}</table>`;
+}
+function estCorpo() {
+  const j = EST.dados, c = $('#est-corpo');
+  if (!j || !c) return;
+  const atrNome = (id) => nomeAtributo(id);
+  let h = '';
+  if (EST.sub === 'cartas') {
+    const q = EST.busca.toLowerCase();
+    const linhas = j.cartas.filter((l) => !q || `${(S.cartas[l.id] || {}).nome} ${(S.cartas[l.id] || {}).titulo}`.toLowerCase().includes(q))
+      .map((l) => ({ ...l, nome: (S.cartas[l.id] || {}).nome || l.id }));
+    h = `<p><input id="est-busca" placeholder="Buscar carta ou anime…" value="${esc(EST.busca)}"></p>
+      <p class="sub">Vitória na rodada = quantas rodadas a carta ganhou quando foi jogada. Vitória com ela no deck = partidas vencidas por quem levou a carta.</p>` +
+      estTabela('cartas', linhas, [
+        ['nome', 'Carta', (l) => estCartaCel(l.id)],
+        ['jogadas', 'Rodadas jogadas', (l) => l.jogadas],
+        ['vit_rodada', 'Vitória na rodada', (l) => estTaxa(l.vit_rodada, l.jogadas)],
+        ['partidas', 'Partidas no deck', (l) => l.partidas],
+        ['vit_partida', 'Vitória com ela no deck', (l) => estTaxa(l.vit_partida, l.partidas)],
+      ], { k: 'jogadas', d: true });
+  } else if (EST.sub === 'animes') {
+    h = `<p class="sub">Rodadas = cartas do anime jogadas. Deck do anime = partidas em que ele era o anime com mais cartas no deck (média de cartas dele no deck).</p>` +
+      estTabela('animes', j.animes, [
+        ['anime', 'Anime', (l) => `<b class="est-link" data-det-anime="${esc(l.anime)}" title="Ver o cruzamento deste anime">${esc(l.anime)} 🔎</b>`],
+        ['jogadas', 'Rodadas', (l) => l.jogadas],
+        ['vit_rodada', 'Vitória na rodada', (l) => estTaxa(l.vit_rodada, l.jogadas)],
+        ['decks', 'Partidas como deck principal', (l) => `${l.decks}${l.media_cartas ? ` <small class="sub">(~${l.media_cartas} cartas)</small>` : ''}`],
+        ['vit_deck', 'Vitória do deck', (l) => estTaxa(l.vit_deck, l.decks)],
+      ], { k: 'jogadas', d: true });
+  } else if (EST.sub === 'atributos') {
+    h = `<h3>Atributo escolhido</h3><p class="sub">Quantas vezes cada atributo foi escolhido e quanto quem escolheu venceu a rodada.</p>` +
+      estTabela('atributos', j.atributos, [
+        ['atributo', 'Atributo', (l) => `<b>${esc(atrNome(l.atributo))}</b>`],
+        ['n', 'Escolhas', (l) => l.n],
+        ['taxa', 'Vitória de quem escolheu', (l) => estTaxa(l.taxa, l.n)],
+        ['empates', 'Empates', (l) => (l.empates ?? 0) + '%'],
+      ], { k: 'n', d: true }) +
+      `<h3>Raridade</h3>` + estTabela('raridades', j.raridades, [
+        ['raridade', 'Raridade', (l) => `<b>${esc(RARIDADE_NOME[l.raridade] || l.raridade)}</b>`],
+        ['n', 'Rodadas', (l) => l.n],
+        ['taxa', 'Vitória na rodada', (l) => estTaxa(l.taxa, l.n)],
+      ], { k: 'n', d: true });
+  } else if (EST.sub === 'capitas') {
+    h = `<p class="sub">Partidas com a carta Mestre no deck e quanto esses decks venceram.</p>` + estTabela('capitas', j.capitas.map((l) => ({ ...l, nome: (S.cartas[l.carta] || {}).nome || l.carta })), [
+      ['nome', 'Mestre', (l) => estCartaCel(l.carta)],
+      ['partidas', 'Partidas', (l) => l.partidas],
+      ['taxa', 'Vitória', (l) => estTaxa(l.taxa, l.partidas)],
+    ], { k: 'partidas', d: true });
+  } else if (EST.sub === 'decks') {
+    h = `<p class="sub">Decks iguais (as mesmas 12 cartas) são somados. Clique no deck para ver as cartas.</p>` + estTabela('decks', j.decks.map((l, i) => ({ ...l, i })), [
+      ['i', 'Deck', (l) => `<button class="est-deck" data-deck="${l.i}">${Object.entries(l.animes).map(([a, n]) => `${esc(a)} ×${n}`).join(' · ')}</button>`],
+      ['capita', 'Mestre', (l) => (l.capita ? esc(nomeCarta(l.capita)) : '<span class="sub">sem</span>')],
+      ['partidas', 'Partidas', (l) => l.partidas],
+      ['taxa', 'Vitória', (l) => estTaxa(l.taxa, l.partidas)],
+    ], { k: 'partidas', d: true });
+  } else if (EST.sub === 'golpes') {
+    h = `<h3>Por tipo de golpe</h3>` + estTabela('efeitos', j.efeitos, [
+      ['efeito', 'Tipo', (l) => `<b>${esc(EFEITO_NOME[l.efeito] || l.efeito)}</b>`],
+      ['usos', 'Usos', (l) => l.usos],
+      ['taxa', 'Vitória na rodada com golpe', (l) => estTaxa(l.taxa, l.usos)],
+    ], { k: 'usos', d: true }) +
+    `<h3>Por golpe</h3><p class="sub">Efeito = vitória com o golpe menos a vitória da mesma carta sem golpe (ou a média geral, se a carta tem poucas rodadas sem golpe).</p>` +
+    estTabela('golpes', j.golpes.map((l) => ({ ...l, cn: (S.cartas[l.carta] || {}).nome || l.carta })), [
+      ['cn', 'Carta', (l) => estCartaCel(l.carta)],
+      ['nome', 'Golpe', (l) => `<b>${esc(l.nome)}</b><br><small class="sub">${esc(EFEITO_NOME[l.efeito] || l.efeito)}${l.valor ? ` +${l.valor}%` : ''}</small>`],
+      ['usos', 'Usos', (l) => l.usos],
+      ['taxa', 'Vitória com golpe', (l) => estTaxa(l.taxa, l.usos)],
+      ['ganho', 'Efeito', (l) => (l.ganho === null ? '–' : `<b class="${l.ganho > 15 ? 'est-alta' : l.ganho < 0 ? 'est-baixa' : ''}">${l.ganho > 0 ? '+' : ''}${l.ganho} pts</b>`)],
+    ], { k: 'usos', d: true });
+  }
+  if (EST.sub === 'ajustes') { estAjustesAba(c); return; }
+  if (EST.sub === 'atualizacoes') { estAtualizacoesAba(c); return; }
+  c.innerHTML = `<p class="sub est-dica">🔎 Clique numa carta, Mestre ou anime para cruzar: atributos, golpe, rivais e parceiras de deck.</p>` + h;
+  ligarDetalhe(c);
+  c.querySelectorAll('.est-tab th').forEach((th) => (th.onclick = () => {
+    const nome = th.closest('table').dataset.estTab, k = th.dataset.k;
+    const at = EST.ord[nome];
+    EST.ord[nome] = { k, d: at && at.k === k ? !at.d : true };
+    estCorpo();
+  }));
+  const b = $('#est-busca');
+  if (b) b.oninput = () => { EST.busca = b.value; const pos = b.selectionStart; estCorpo(); const n = $('#est-busca'); n.focus(); n.setSelectionRange(pos, pos); };
+  c.querySelectorAll('[data-deck]').forEach((bt) => (bt.onclick = () => {
+    const d = j.decks[+bt.dataset.deck];
+    document.querySelectorAll('#ampliada').forEach((x) => x.remove());
+    const div = document.createElement('div');
+    div.id = 'ampliada';
+    div.onclick = (e) => { if (e.target === div || e.target.closest('.lb-fechar')) div.remove(); };
+    document.body.appendChild(div);
+    div.innerHTML = `<div class="amp-caixa lb-janela est-janela"><button class="lb-fechar" title="Fechar">✕</button><div class="lb-janela-corpo"><h3>Deck · ${d.partidas} partidas · ${d.taxa}% de vitória</h3><div class="est-deck-cartas">${d.cartas.map((id) => estCartaCel(id)).join('')}</div></div></div>`;
+    ligarDetalhe(div);
+  }));
+}
+
+function ligarDetalhe(raiz) {
+  raiz.querySelectorAll('[data-det-carta]').forEach((el) => (el.onclick = (ev) => { ev.stopPropagation(); estDetalhe('carta', el.dataset.detCarta); }));
+  raiz.querySelectorAll('[data-det-anime]').forEach((el) => (el.onclick = (ev) => { ev.stopPropagation(); estDetalhe('anime', el.dataset.detAnime); }));
+}
+// tabelinha do detalhe: linhas [{chave, n, taxa}], nome(l) = célula do nome
+function estMini(titulo, linhas, nome, rotN = 'Rodadas', vazio = 'Sem dados ainda.') {
+  return `<div class="est-bloco"><h4>${titulo}</h4>${linhas.length ? `<table class="adm-tab est-tab est-mini"><thead><tr><th></th><th>${rotN}</th><th>Vitória</th></tr></thead><tbody>
+    ${linhas.map((l) => `<tr><td>${nome(l)}</td><td>${l.n}</td><td>${estTaxa(l.taxa, l.n)}</td></tr>`).join('')}</tbody></table>` : `<p class="sub">${vazio}</p>`}</div>`;
+}
+async function estDetalhe(tipo, id) {
+  document.querySelectorAll('#ampliada').forEach((x) => x.remove());
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.onclick = (e) => { if (e.target === div || e.target.closest('.lb-fechar')) div.remove(); };
+  div.innerHTML = '<div class="amp-caixa lb-janela est-janela est-det"><div class="lb-janela-corpo"><p class="sub">Cruzando os dados…</p></div></div>';
+  document.body.appendChild(div);
+  let j;
+  try { j = await api('admin', 'estatisticas_detalhe', { _get: { tipo, id, modo: EST.modo, dias: EST.dias, todos: EST.todos ? 1 : '' } }); }
+  catch (e) { div.remove(); aviso(e.message); return; }
+  const min = Math.min(EST.min, 3);
+  const cartaMini = (cid) => { const c = S.cartas[cid]; return `<span class="est-carta est-carta-p" data-det-carta="${esc(cid)}">${miniCarta(c)}<span><b>${esc(c ? c.nome : cid)}</b>${c && c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br><small>${c ? `${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}` : ''}</small></span></span>`; };
+  const animeLink = (a) => `<b class="est-link" data-det-anime="${esc(a)}">${esc(a)}</b>`;
+  const com = j.rivais.filter((l) => l.n >= min);
+  const perde = [...com].sort((a, b) => a.taxa - b.taxa).slice(0, 8);
+  const vence = [...com].sort((a, b) => b.taxa - a.taxa).slice(0, 8);
+  const filtro = `${({ valendo: 'Tudo que vale', todos: 'Todos os modos', ...(EST.dados ? EST.dados.modos : {}) })[EST.modo] || EST.modo} · ${EST.dias ? `${EST.dias} dia(s)` : 'desde o começo'}`;
+  const cab = tipo === 'carta' ? estCartaCel(id) : `<span class="est-anime-cab">${esc((S.cartas[Object.keys(S.cartas).find((k) => S.cartas[k].titulo === id)] || { visual: {} }).visual.emblema || '🎌')} <b>${esc(id)}</b></span>`;
+  div.querySelector('.est-det').innerHTML = `<button class="lb-fechar" title="Fechar">✕</button><div class="lb-janela-corpo">
+    <div class="est-det-cab">${cab}<small class="sub">${esc(filtro)}</small></div>
+    <div class="est-chips">
+      <span><small>Rodadas</small><b>${j.rodadas}</b></span><span><small>Vitória na rodada</small>${estTaxa(j.vit_rodada, j.rodadas)}</span>
+      <span><small>Partidas no deck</small><b>${j.partidas}</b></span><span><small>Vitória no deck</small>${estTaxa(j.vit_partida, j.partidas)}</span>
+    </div>
+    <div class="est-det-grade">
+      ${estMini('🎯 Atributo quando ' + (tipo === 'carta' ? 'ela escolhe' : 'o anime escolhe'), j.ataque, (l) => esc(nomeAtributo(l.atributo)), 'Vezes')}
+      ${estMini('🛡️ Atributo quando o rival escolhe', j.defesa, (l) => esc(nomeAtributo(l.atributo)), 'Vezes')}
+      ${estMini('💥 Golpe', j.golpe, (l) => (l.uso === 'com' ? 'Com golpe' : 'Sem golpe'), 'Rodadas')}
+      ${estMini('💎 Raridade do rival', j.rival_raridade, (l) => esc(RARIDADE_NOME[l.raridade] || l.raridade))}
+      ${estMini(`😵 Mais perde para <small>(${min}+ rodadas)</small>`, perde, (l) => cartaMini(l.carta), 'Rodadas', 'Poucos dados: nenhum rival enfrentado ' + min + '+ vezes.')}
+      ${estMini(`😎 Mais vence de <small>(${min}+ rodadas)</small>`, vence, (l) => cartaMini(l.carta), 'Rodadas', 'Poucos dados: nenhum rival enfrentado ' + min + '+ vezes.')}
+      ${estMini('⚔️ Contra qual anime', j.rival_anime.slice(0, 10), (l) => animeLink(l.anime))}
+      ${tipo === 'anime' ? estMini('🃏 Cartas do anime', j.cartas.slice(0, 15), (l) => cartaMini(l.carta)) : ''}
+      ${estMini('🤝 No deck junto com (cartas)', j.junto_cartas.slice(0, 10), (l) => cartaMini(l.carta), 'Partidas')}
+      ${estMini('🤝 No deck junto com (animes)', j.junto_animes.slice(0, 10), (l) => animeLink(l.anime), 'Partidas')}
+    </div>${tipo === 'carta' ? '<div id="aj-painel" class="aj-painel"><p class="sub">Carregando o ajuste…</p></div>' : ''}</div>`;
+  ligarDetalhe(div);
+  if (tipo === 'carta') ajPainel(div.querySelector('#aj-painel'), id, j);
+}
+
+// ---------- Ajustes de balanceamento (atributos e golpe) ----------
+const AJ_CAMPO = (k) => (k === 'golpe_valor' ? 'Golpe: força' : k === 'golpe_custo' ? 'Golpe: custo' : nomeAtributo(k));
+const ajFmt = (k, v) => (k === 'golpe_valor' ? `${v}%` : k === 'golpe_custo' ? `${v} ⚡` : v);
+function ajStats(s) {
+  const um = (x) => (x.taxa === null ? '<span class="sub">sem jogos</span>' : `${estTaxa(x.taxa, x.n)} <small class="sub">${x.n} rod.</small>`);
+  return `<div class="aj-stat">${um(s.geral)}${s.atributo ? `<small class="sub">no atributo:</small> ${um(s.atributo)}` : ''}</div>`;
+}
+function ajLinhas(lista, comCarta) {
+  if (!lista.length) return '<p class="sub">Nenhum ajuste ainda.</p>';
+  return `<table class="adm-tab est-tab aj-hist"><thead><tr>${comCarta ? '<th>Carta</th>' : ''}<th>Mudança</th><th>Motivo</th><th>Quando</th><th>Antes do ajuste</th><th>Depois do ajuste</th><th></th></tr></thead><tbody>
+    ${lista.map((a) => `<tr class="${a.desfeito ? 'aj-desfeito' : ''}">${comCarta ? `<td>${estCartaCel(a.carta)}</td>` : ''}
+      <td><b>${esc(AJ_CAMPO(a.campo))}</b><br>${ajFmt(a.campo, a.antes)} → <b class="${(a.depois > a.antes) !== (a.campo === 'golpe_custo') ? 'aj-sobe' : 'aj-desce'}" title="Verde = carta mais forte · vermelho = mais fraca">${ajFmt(a.campo, a.depois)}</b></td>
+      <td>${esc(a.motivo || '')}${a.desfeito ? '<br><small class="tag">desfeito</small>' : ''}</td>
+      <td><small>${esc(dataBR(a.criado))}<br>${esc(a.admin || '')}</small></td>
+      <td>${ajStats(a.antes_stats)}</td><td>${ajStats(a.depois_stats)}</td>
+      <td>${a.desfeito ? '' : `<button data-aj-desfazer="${a.id}">Desfazer</button>`}</td></tr>`).join('')}</tbody></table>`;
+}
+function ajLigarDesfazer(raiz, depois) {
+  raiz.querySelectorAll('[data-aj-desfazer]').forEach((b) => (b.onclick = async () => {
+    try { await api('admin', 'desfazer_ajuste', { id: +b.dataset.ajDesfazer }); aviso('Ajuste desfeito.', 'ok'); depois(); } catch (e) { aviso(e.message); }
+  }));
+}
+// atualiza a carta na memória da página depois de um ajuste
+function ajAplicarLocal(id, atual) {
+  const c = S.cartas[id];
+  if (!c) return;
+  for (const [k, v] of Object.entries(atual)) {
+    if (k === 'golpe_valor' && c.habilidade) c.habilidade.valor = v;
+    else if (k === 'golpe_custo' && c.habilidade) c.habilidade.custo = v;
+    else if (c.valores) c.valores[k] = v;
+  }
+}
+async function ajPainel(el, id, det) {
+  if (!el) return;
+  let j;
+  try { j = await api('admin', 'ajustes', { _get: { carta: id, dias: 14 } }); } catch (e) { el.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  const min = EST.min;
+  const ata = Object.fromEntries((det.ataque || []).map((l) => [l.atributo, l]));
+  const def = Object.fromEntries((det.defesa || []).map((l) => [l.atributo, l]));
+  const g = Object.fromEntries((det.golpe || []).map((l) => [l.uso, l]));
+  const dica = (l, rot) => `<small class="aj-dica"><span>${rot}</span>${l ? `${estTaxa(l.taxa, l.n)}<span>${l.n}×</span>` : '<span class="sub">–</span><span></span>'}</small>`;
+  const campos = Object.keys(j.atual);
+  const hab = (S.cartas[id] || {}).habilidade;
+  const lim = (k) => (k === 'golpe_valor' || k === 'golpe_custo' ? j.limites[k] : j.limites.atributo);
+  const cel = (k) => `<label class="aj-campo" data-k="${k}"><span><b>${esc(AJ_CAMPO(k))}</b></span>
+      <input type="number" data-aj="${k}" min="${lim(k)[0]}" max="${lim(k)[1]}" value="${j.atual[k]}">
+      ${k === 'golpe_valor' || k === 'golpe_custo' ? '' : dica(ata[k], 'escolhendo') + dica(def[k], 'rival escolhe')}</label>`;
+  el.innerHTML = `<h3>⚖️ Ajustar esta carta</h3>
+    <p class="sub">Mude os números e salve: vale na hora para todo mundo, ou na data de uma atualização planejada (📅). Tudo fica no histórico (dá para desfazer). Atributos de ${j.limites.atributo[0]} a ${j.limites.atributo[1]}.
+      "Sugerir" mexe só onde há pelo menos ${min} jogos: tira pontos do atributo que vence demais e dá ao que perde demais.</p>
+    <div class="aj-grade">${campos.filter((k) => k !== 'golpe_valor' && k !== 'golpe_custo').map(cel).join('')}</div>
+    ${hab ? `<div class="aj-grade aj-golpe"><div class="aj-golpe-nome">💥 <b>${esc(hab.nome || 'Golpe')}</b><br><small class="sub">${esc(EFEITO_NOME[hab.efeito] || hab.efeito || '')}</small><br>
+      ${dica(g.com, 'com golpe')}${dica(g.sem, 'sem golpe')}</div>${campos.filter((k) => k === 'golpe_valor' || k === 'golpe_custo').map(cel).join('')}</div>` : ''}
+    <div class="aj-acoes"><button id="aj-sugerir">💡 Sugerir pelos números</button><button id="aj-voltar">↺ Voltar aos atuais</button>
+      <input id="aj-motivo" maxlength="200" placeholder="Motivo (ex.: vence 70% com Força)">
+      <label class="aj-quando">Quando vale <select id="aj-quando"><option value="">Agora (na hora, para todo mundo)</option>
+        ${(j.atualizacoes ? j.atualizacoes.abertas : []).map((a) => `<option value="${a.id}">📅 ${esc(a.titulo)} · ${quandoAtu(a.vigor)}${a.status === 'rascunho' ? ' (rascunho)' : ''}</option>`).join('')}</select></label>
+      <button class="principal" id="aj-salvar">Salvar ajuste</button></div>
+    ${j.atualizacoes && !j.atualizacoes.abertas.length ? '<p class="sub">Para agendar com data e notas, crie uma atualização na aba 📅 Atualizações.</p>' : ''}
+    ${j.atualizacoes && j.atualizacoes.planejado.length ? `<h4>📅 Já planejado para esta carta</h4><ul class="aj-planejado">${j.atualizacoes.planejado.map((p) => `<li>
+      <b>${esc(AJ_CAMPO(p.campo))}</b> ${ajFmt(p.campo, p.antes)} → <b class="${(p.depois > p.antes) !== (p.campo === 'golpe_custo') ? 'aj-sobe' : 'aj-desce'}">${ajFmt(p.campo, p.depois)}</b>
+      <small class="sub">em "${esc(p.titulo)}" · ${quandoAtu(p.vigor)}</small> <button class="discreto" data-aj-tirar="${p.id}">✕ tirar</button></li>`).join('')}</ul>` : ''}
+    <h4>Histórico desta carta</h4><div id="aj-hist">${ajLinhas(j.ajustes, false)}</div>`;
+  const inputs = () => [...el.querySelectorAll('[data-aj]')];
+  const marcar = () => inputs().forEach((i) => i.closest('.aj-campo').classList.toggle('aj-mudou', +i.value !== j.atual[i.dataset.aj]));
+  inputs().forEach((i) => (i.oninput = marcar));
+  el.querySelector('#aj-voltar').onclick = () => { inputs().forEach((i) => (i.value = j.atual[i.dataset.aj])); marcar(); };
+  el.querySelector('#aj-sugerir').onclick = () => {
+    const motivos = [];
+    for (const i of inputs()) {
+      const k = i.dataset.aj, [lo, hi] = lim(k);
+      let d = 0;
+      if (k === 'golpe_valor' || (k === 'golpe_custo' && !('golpe_valor' in j.atual))) {
+        // golpe forte demais: menos força (ou, se o golpe não tem força, mais caro); fraco: o contrário
+        if (g.com && g.sem && g.com.n >= min && g.sem.n >= min) {
+          const ganho = g.com.taxa - g.sem.taxa;
+          d = ganho > 15 ? -1 : ganho < 0 ? 1 : 0;
+          if (k === 'golpe_custo') d = -d;
+          if (d) motivos.push(`golpe ${ganho > 0 ? '+' : ''}${Math.round(ganho)} pts`);
+        }
+      } else if (k !== 'golpe_custo' && ata[k] && ata[k].n >= min && (ata[k].taxa > 60 || ata[k].taxa < 40)) {
+        d = Math.max(-5, Math.min(5, Math.round((50 - ata[k].taxa) / 4)));
+        motivos.push(`${nomeAtributo(k)} ${ata[k].taxa}%`);
+      }
+      i.value = Math.max(lo, Math.min(hi, j.atual[k] + d));
+    }
+    marcar();
+    if (motivos.length) el.querySelector('#aj-motivo').value = 'Vitória: ' + motivos.join(', ');
+    else aviso(`Nada a sugerir: nenhum atributo fora de 40–60% com ${min}+ jogos.`, 'ok');
+  };
+  const quando = el.querySelector('#aj-quando');
+  quando.onchange = () => (el.querySelector('#aj-salvar').textContent = quando.value ? 'Colocar na atualização' : 'Salvar ajuste');
+  el.querySelectorAll('[data-aj-tirar]').forEach((b) => (b.onclick = async () => {
+    try { await api('admin', 'atu_tirar', { item: +b.dataset.ajTirar }); ajPainel(el, id, det); } catch (e) { aviso(e.message); }
+  }));
+  el.querySelector('#aj-salvar').onclick = async () => {
+    const valores = Object.fromEntries(inputs().map((i) => [i.dataset.aj, +i.value]));
+    if (quando.value) {
+      try {
+        const mudou = Object.fromEntries(Object.entries(valores).filter(([k, v]) => v !== j.atual[k])); // só o que mudou (o resto já planejado fica)
+        const r = await api('admin', 'atu_planejar', { id: +quando.value, carta: id, valores: mudou, motivo: el.querySelector('#aj-motivo').value });
+        aviso(`Planejado (${r.mudou} mudança${r.mudou > 1 ? 's' : ''}): vale na data da atualização.`, 'ok');
+        ajPainel(el, id, det);
+      } catch (e) { aviso(e.message); }
+      return;
+    }
+    try {
+      const r = await api('admin', 'ajustar', { carta: id, valores, motivo: el.querySelector('#aj-motivo').value });
+      ajAplicarLocal(id, r.atual);
+      aviso(`Ajuste salvo (${r.mudou} mudança${r.mudou > 1 ? 's' : ''}).`, 'ok');
+      ajPainel(el, id, det);
+    } catch (e) { aviso(e.message); }
+  };
+  ajLigarDesfazer(el, async () => { const r = await api('admin', 'ajustes', { _get: { carta: id } }); ajAplicarLocal(id, r.atual); ajPainel(el, id, det); });
+}
+async function estAjustesAba(c) {
+  c.innerHTML = '<p class="sub">Carregando os ajustes…</p>';
+  let j;
+  try { j = await api('admin', 'ajustes', { _get: { dias: 14 } }); } catch (e) { c.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  c.innerHTML = `<p class="sub est-dica">📝 Todo ajuste feito pelo painel. "Antes" = vitória da carta nos 14 dias antes do ajuste · "Depois" = desde o ajuste até agora (sem Treino e Tutorial).
+    Para ajustar, clique numa carta nas outras abas. Desfazer só vale para o ajuste mais novo de cada carta e atributo.</p>${ajLinhas(j.ajustes, true)}`;
+  ligarDetalhe(c);
+  ajLigarDesfazer(c, () => estAjustesAba(c));
+}
+
+// ---------- Arenas e versos (itens visuais) ----------
+const TIPO_VIS = { arena: 'Arena', verso: 'Verso' };
+function previaVisual(it) {
+  return it.tipo === 'arena'
+    ? `<div class="vis-arena partida-mini${semDesenho(it) ? ' sem-desenho' : ''}" data-arena="${esc(it.id || '')}" style="${it.imagem ? `background-image:url('${esc(it.imagem)}')` : semDesenho(it) ? `background:${fundoReserva(it, 'arena')}` : ''}"><span>${esc(it.icone || '')}</span></div>`
+    : versoHTML('', it);
+}
+
+async function admVisual() {
+  const j = await api('admin', 'visuais', { _get: {} });
+  const jog = await api('admin', 'jogadores', { _get: {} });
+  const el = $('#adm');
+  const linha = (it) => `<tr class="${it.ativo ? '' : 'off'}"><td class="adm-vis-previa">${previaVisual(it)}</td>
+    <td><b>${esc(it.icone)} ${esc(it.nome)}</b>${it.criado_admin ? ' <small class="tag">criado aqui</small>' : ''}<br><small>${esc(it.id)}</small></td>
+    <td>${esc(it.anime || '-')}</td><td>${it.preco ? it.preco + ' 🪙' : 'Grátis'}</td>
+    <td>${it.imagem ? 'Imagem' : it.desenho ? 'Desenho pronto' : 'Cores + ícone'}</td><td>${it.preco ? it.donos : 'todos'}</td>
+    <td><button data-ed="${it.tipo}:${esc(it.id)}">Editar</button> <button data-dar="${it.tipo}:${esc(it.id)}">Dar</button>
+      <button data-at="${it.tipo}:${esc(it.id)}">${it.ativo ? 'Desativar' : 'Ativar'}</button></td></tr>`;
+  const tabela = (tipo) => `<table class="ranking adm-tab adm-vis"><tr><th></th><th>${TIPO_VIS[tipo]}</th><th>Anime</th><th>Preço</th><th>Visual</th><th>Donos</th><th></th></tr>
+    ${j.itens.filter((i) => i.tipo === tipo).map(linha).join('')}</table>`;
+  el.innerHTML = `<div class="filtros"><button class="principal" data-novo="arena">+ Nova arena</button><button class="principal" data-novo="verso">+ Novo verso</button></div>
+    <p class="sub">Arenas são o fundo da partida e versos são as costas das cartas. Só visual, não mudam o jogo. Preço 0 = todo mundo já tem.
+      Desativar tira da Loja e de quem usa (volta para o padrão), sem apagar.</p>
+    <h3>Arenas</h3>${tabela('arena')}<h3>Versos</h3>${tabela('verso')}
+    <datalist id="dl-jog">${jog.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join('')}</datalist>`;
+  const achar = (k) => { const [t, id] = k.split(':'); return j.itens.find((i) => i.tipo === t && i.id === id); };
+  el.onclick = async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.novo) formVisual({ tipo: b.dataset.novo });
+    if (b.dataset.ed) formVisual(achar(b.dataset.ed));
+    if (b.dataset.dar) formDarVisual(achar(b.dataset.dar), jog.jogadores.length);
+    if (b.dataset.at) {
+      const it = achar(b.dataset.at);
+      try { await api('admin', 'ativar_visual', { tipo: it.tipo, id: it.id, ativo: !it.ativo }); admVisual(); } catch (err) { aviso(err.message); }
+    }
+  };
+}
+
+function lerImagem(arquivo) {
+  return new Promise((ok, erro) => {
+    if (!arquivo || !/^image\/(png|jpeg|webp)$/.test(arquivo.type)) { erro(new Error('Use uma imagem PNG, JPG ou WEBP.')); return; }
+    const r = new FileReader();
+    r.onload = () => ok({ url: r.result, tipo: arquivo.type, dados: String(r.result).split(',')[1] });
+    r.onerror = () => erro(new Error('Não deu para ler a imagem.'));
+    r.readAsDataURL(arquivo);
+  });
+}
+
+function formVisual(it) {
+  const novo = !it.id;
+  const v = { nome: '', anime: '', icone: it.tipo === 'arena' ? '🏟️' : '🎴', preco: 0, ordem: 50, cor1: '#7c3aed', cor2: '#0f172a', ...it };
+  let imagemNova = null;
+  let remover = false;
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa form-carta form-visual form-larga"><div id="fv-previa" class="fv-previa ${v.tipo}"></div>
+    <form class="amp-info" id="fv">
+      <h2>${v.tipo === 'arena' ? (novo ? 'Nova arena' : 'Editar arena') : (novo ? 'Novo verso' : 'Editar verso')}</h2>
+      <div class="campos c3">
+        <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60" placeholder="${v.tipo === 'arena' ? 'ex.: Floresta da Morte' : 'ex.: Akatsuki'}"></label>
+        <label>Anime (opcional)<input name="anime" list="dl-animes" value="${esc(v.anime || '')}" maxlength="80"></label>
+        <label>Ícone (emoji)<input name="icone" value="${esc(v.icone)}" maxlength="8"></label>
+        <label>Preço em moedas (0 = grátis, -1 = exclusivo de temporada)<input type="number" name="preco" min="-1" value="${v.preco}"></label>
+        <label>Ordem na Loja<input type="number" name="ordem" min="0" max="9999" value="${v.ordem}"></label>
+      </div>
+      <h3>Imagem</h3>
+      <div class="fv-imagem" tabindex="0" id="fv-colar"><span>Clique aqui e cole (Ctrl+V) uma imagem, ou <label class="link">escolha um arquivo<input type="file" id="fv-arquivo" accept="image/png,image/jpeg,image/webp" hidden></label></span>
+        <small>${v.tipo === 'arena' ? 'Deitada 16:9 (ex.: 1920x1080).' : 'Em pé 5:7 (ex.: 500x700), sem texto escrito.'}</small></div>
+      ${!novo && v.imagem ? '<label class="check"><input type="checkbox" id="fv-remover"> Tirar a imagem atual</label>' : ''}
+      <h3>Desenho de reserva</h3>
+      <p class="sub fv-nota">${v.desenho ? 'Este item tem desenho pronto do jogo, usado quando não há imagem.' : 'Sem imagem, o jogo desenha com estas cores e o ícone.'}</p>
+      <div class="campos c2">
+        <label>Cor principal<input type="color" name="cor1" value="${esc(v.cor1)}"></label>
+        <label>Cor de fundo<input type="color" name="cor2" value="${esc(v.cor2)}"></label>
+      </div>
+      <div class="filtros"><button class="principal">${novo ? 'Criar' : 'Salvar'}</button><button type="button" id="fv-cancelar">Cancelar</button></div>
+    </form></div>`;
+  document.body.appendChild(div);
+  const f = $('#fv');
+  const previa = () => {
+    const o = form2obj(f);
+    const p = { ...v, ...o, preco: +o.preco, imagem: imagemNova ? imagemNova.url : remover ? null : v.imagem };
+    if (novo || !v.desenho) p.desenho = false;
+    $('#fv-previa').innerHTML = previaVisual(p);
+  };
+  const usar = async (arquivo) => {
+    try { imagemNova = await lerImagem(arquivo); remover = false; $('#fv-colar').classList.add('ok'); previa(); } catch (err) { aviso(err.message); }
+  };
+  f.oninput = previa;
+  $('#fv-arquivo').onchange = (e) => usar(e.target.files[0]);
+  div.addEventListener('paste', (e) => {
+    const item = [...(e.clipboardData || {}).items || []].find((i) => i.type.startsWith('image/'));
+    if (item) { e.preventDefault(); usar(item.getAsFile()); }
+  });
+  if ($('#fv-remover')) $('#fv-remover').onchange = (e) => { remover = e.target.checked; if (remover) imagemNova = null; previa(); };
+  $('#fv-cancelar').onclick = () => div.remove();
+  previa();
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const o = form2obj(f);
+    try {
+      await api('admin', 'salvar_visual', { tipo: v.tipo, id: novo ? '' : v.id, nome: o.nome, anime: o.anime, icone: o.icone, preco: +o.preco,
+        ordem: +o.ordem, cor1: o.cor1, cor2: o.cor2, remover_imagem: remover, imagem: imagemNova ? { dados: imagemNova.dados, tipo: imagemNova.tipo } : null });
+      aviso(novo ? 'Criado! Já aparece na Loja.' : 'Salvo.', 'ok');
+      div.remove();
+      admVisual();
+    } catch (err) { aviso(err.message); }
+  };
+}
+
+function formDarVisual(it, total) {
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa form-carta form-visual"><div class="fv-previa ${it.tipo}">${previaVisual(it)}</div>
+    <form class="amp-info form-adm" id="fd">
+      <h2>Dar ${it.tipo === 'arena' ? 'a arena' : 'o verso'} ${esc(it.nome)}</h2>
+      <label>Para (nomes separados por vírgula)<input name="para" list="dl-jog" placeholder="ex.: protego, amigo"></label>
+      <label class="check"><input type="checkbox" name="todos"> Dar para todos os ${total} jogadores</label>
+      <label>Mensagem (opcional)<input name="mensagem" maxlength="200" placeholder="Você ganhou ${it.tipo === 'arena' ? 'a arena' : 'o verso'} ${esc(it.nome)}!"></label>
+      ${it.preco ? '' : '<p class="sub">Este item é grátis: todo mundo já tem. Dar só manda o aviso.</p>'}
+      <div class="filtros"><button class="principal">Dar</button><button type="button" id="fd-cancelar">Cancelar</button></div>
+    </form></div>`;
+  document.body.appendChild(div);
+  $('#fd-cancelar').onclick = () => div.remove();
+  $('#fd').onsubmit = async (e) => {
+    e.preventDefault();
+    const o = form2obj(e.target);
+    try {
+      const r = await api('admin', 'dar_visual', { tipo: it.tipo, id: it.id, para: o.para, todos: !!o.todos, mensagem: o.mensagem });
+      aviso(`Entregue para ${r.enviados} jogador(es).`, 'ok');
+      div.remove();
+      admVisual();
+    } catch (err) { aviso(err.message); }
+  };
 }

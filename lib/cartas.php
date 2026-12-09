@@ -2,7 +2,7 @@
 // Catálogo de cartas, coleção do jogador e sorteio de pacotes.
 declare(strict_types=1);
 
-const RARIDADES = ['comum', 'incomum', 'rara', 'epica', 'lendaria'];
+const RARIDADES = ['comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'];
 
 function atributos(): array
 {
@@ -22,7 +22,9 @@ function catalogo(): array
     static $c = null;
     if ($c === null) {
         $c = [];
-        foreach (db()->query('SELECT * FROM cartas WHERE ativa = 1 ORDER BY grupo, CAST(codigo AS UNSIGNED)') as $r) {
+        // partes (animes) com lançamento marcado para depois ficam de fora até a data
+        foreach (db()->query('SELECT * FROM cartas WHERE ativa = 1 AND titulo NOT IN (SELECT nome FROM animes WHERE lancamento IS NOT NULL AND lancamento > NOW())
+            ORDER BY grupo, CAST(codigo AS UNSIGNED)') as $r) {
             $c[$r['id']] = formatar_carta($r);
         }
     }
@@ -42,6 +44,12 @@ function regras_dados(): array
             'bonus_elemento' => (int)($j['bonus_elemento'] ?? 10),
             'efeitos' => array_column($j['efeitos'] ?? [], null, 'id'),
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
+            // Estrelas e energia vêm do config.php.
+            'bonus_estrela' => (int)(config('bonus_estrela') ?? 1),
+            'golpe_max' => (int)(config('golpe_max') ?? 10),
+            'energia_cada' => (int)(config('energia_cada') ?? 1),
+            'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
+            'sinergia_teto' => (int)(config('sinergia_teto') ?? 6),
         ];
     }
     return $d;
@@ -159,6 +167,8 @@ function formatar_carta(array $r): array
         'versao' => $r['versao'] ?? null,
         'personagem' => $r['personagem'] ?? $r['id'],
         'titulo' => $r['titulo'],
+        'arco' => ($r['arco'] ?? null) ?: null,
+        'tags' => json_decode((string)($r['tags'] ?? ''), true) ?: [], // grupos (organizações): sinergia de grupo e álbuns
         'raridade' => $r['raridade'],
         'mestra' => (bool)$r['mestra'],
         'descricao' => $r['descricao'],
@@ -181,6 +191,137 @@ function colecao(int $uid): array
         $r[$l['carta_id']] = (int)$l['quantidade'];
     }
     return $r;
+}
+
+/** Estrelas de cada carta da coleção (1 a 5). */
+function estrelas(int $uid): array
+{
+    $st = db()->prepare('SELECT carta_id, estrelas FROM colecao WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    $r = [];
+    foreach ($st as $l) {
+        $r[$l['carta_id']] = max(1, (int)$l['estrelas']);
+    }
+    return $r;
+}
+
+/** Quantas cópias repetidas custa levar a carta ao próximo nível (null se já está no máximo). */
+function custo_evoluir(int $estrelasAtuais, string $raridade = 'comum'): ?int
+{
+    $tabela = in_array($raridade, config('fusao_2em2') ?? [], true) ? config('custo_estrela_2em2') : config('custo_estrela');
+    $c = $tabela[$estrelasAtuais + 1] ?? null;
+    return $c === null ? null : (int)$c;
+}
+
+/** Evolui a carta gastando cópias repetidas. Devolve o novo nível. */
+function evoluir_carta(int $uid, string $cartaId): int
+{
+    return transacao(function ($pdo) use ($uid, $cartaId) {
+        $st = $pdo->prepare('SELECT quantidade, estrelas FROM colecao WHERE usuario_id = ? AND carta_id = ? FOR UPDATE');
+        $st->execute([$uid, $cartaId]);
+        $r = $st->fetch();
+        if (!$r) {
+            falhar('Você não tem esta carta.');
+        }
+        $est = max(1, (int)$r['estrelas']);
+        $custo = custo_evoluir($est, (string)(catalogo()[$cartaId]['raridade'] ?? 'comum'));
+        if ($custo === null) {
+            falhar('Esta carta já tem 5 estrelas.');
+        }
+        if ((int)$r['quantidade'] - 1 < $custo) {
+            falhar("Precisa de $custo repetida(s) desta carta para fundir.");
+        }
+        $pdo->prepare('UPDATE colecao SET quantidade = quantidade - ?, estrelas = estrelas + 1 WHERE usuario_id = ? AND carta_id = ?')
+            ->execute([$custo, $uid, $cartaId]);
+        return $est + 1;
+    });
+}
+
+/**
+ * Álbuns de figurinhas: um por anime (parte), um por grupo (Akatsuki, Kage...) e um por arco (etiqueta).
+ * Cada álbum traz as cartas na ordem das folhas (personagem e as versões dele juntas), quantas o jogador tem
+ * e o prêmio de completar. 'anime' = chave do resgate (nome do anime, "grupo:Nome" ou "arco:Nome").
+ */
+function albuns(int $uid): array
+{
+    require_once __DIR__ . '/animes.php';
+    require_once __DIR__ . '/album_fundos.php';
+    $col = colecao($uid);
+    $st = db()->prepare('SELECT anime FROM albuns_resgatados WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    $feitos = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
+    $an = an_dados();
+    $cat = catalogo();
+    // ordem das folhas: o personagem na ordem em que aparece no catálogo, com as versões dele logo depois
+    $primeiro = [];
+    $i = 0;
+    foreach ($cat as $c) {
+        $primeiro[$c['personagem']] ??= $i;
+        $i++;
+    }
+    $pos = array_flip(array_keys($cat));
+    $min = (int)(config('album_min_cartas') ?? 3);
+    $listas = [];
+    foreach ($cat as $c) {
+        $listas['anime'][$c['titulo']][] = $c['id'];
+        foreach ($c['tags'] as $t) {
+            $listas['grupo'][$t][] = $c['id'];
+        }
+        if ($c['arco']) {
+            $listas['arco'][$c['arco']][] = $c['id'];
+        }
+    }
+    $r = [];
+    foreach ($listas as $tipo => $grupos) {
+        foreach ($grupos as $nome => $ids) {
+            if ($tipo !== 'anime' && count($ids) < $min) {
+                continue;
+            }
+            usort($ids, fn($x, $y) => [$primeiro[$cat[$x]['personagem']], $pos[$x]] <=> [$primeiro[$cat[$y]['personagem']], $pos[$y]]);
+            $chave = $tipo === 'anime' ? $nome : "$tipo:$nome";
+            $tenho = count(array_filter($ids, fn($id) => ($col[$id] ?? 0) > 0));
+            $primeira = $cat[$ids[0]];
+            $freq = array_count_values(array_map(fn($id) => $cat[$id]['titulo'], $ids));
+            arsort($freq);
+            $principal = (string)array_key_first($freq);
+            $base = $primeira['titulo'] === $principal ? $primeira : $cat[array_values(array_filter($ids, fn($id) => $cat[$id]['titulo'] === $principal))[0]];
+            $r[] = [
+                'tipo' => $tipo, 'anime' => $chave, 'nome' => $nome,
+                'emblema' => $tipo === 'grupo' ? '🔗' : ($tipo === 'arco' ? '📜' : ($primeira['visual']['emblema'] ?? '')),
+                'serie' => $tipo === 'anime' ? (($an[$nome]['serie'] ?? '') ?: $nome) : null,
+                'animes' => array_values(array_unique(array_map(fn($id) => $cat[$id]['titulo'], $ids))),
+                'cartas' => $ids, 'total' => count($ids), 'tenho' => $tenho,
+                'faltam' => array_values(array_filter($ids, fn($id) => !($col[$id] ?? 0))),
+                'premio' => count($ids) * (int)($tipo === 'anime' ? config('premio_album_por_carta') : (config('premio_album_grupo_por_carta') ?? 20)),
+                'completo' => $tenho === count($ids),
+                'resgatado' => isset($feitos[$chave]),
+                'principal' => $principal,
+                'fundo' => alb_fundo($chave, $principal, $base['visual'] ?? []),
+            ];
+        }
+    }
+    usort($r, fn($x, $y) => [$x['resgatado'], -($x['tenho'] / $x['total']), $x['nome']] <=> [$y['resgatado'], -($y['tenho'] / $y['total']), $y['nome']]);
+    return $r;
+}
+
+function album_resgatar(int $uid, string $anime): int
+{
+    return transacao(function ($pdo) use ($uid, $anime) {
+        $a = array_values(array_filter(albuns($uid), fn($x) => $x['anime'] === $anime))[0] ?? null;
+        if (!$a) {
+            falhar('Álbum não encontrado.');
+        }
+        if (!$a['completo']) {
+            falhar('Ainda faltam ' . ($a['total'] - $a['tenho']) . ' carta(s) neste álbum.');
+        }
+        $st = $pdo->prepare('INSERT IGNORE INTO albuns_resgatados (usuario_id, anime) VALUES (?, ?)');
+        $st->execute([$uid, mb_substr($anime, 0, 80)]);
+        if ($st->rowCount() === 0) {
+            falhar('Prêmio deste álbum já resgatado.');
+        }
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$a['premio'], $uid]);
+        return $a['premio'];
+    });
 }
 
 function dar_carta(int $uid, string $cartaId, int $qtd = 1): void
@@ -221,7 +362,11 @@ function validar_deck(array $ids, array $colecao): ?string
         $mestras += $cat[$id]['mestra'] ? 1 : 0;
     }
     if ($mestras > (int)config('max_mestras_deck')) {
-        return 'Só cabe ' . config('max_mestras_deck') . ' carta Mestra por deck.';
+        return 'Só cabe ' . config('max_mestras_deck') . ' carta Mestre por deck.';
+    }
+    $divinas = count(array_filter(array_keys($usadas), fn($id) => $cat[$id]['raridade'] === 'divina'));
+    if ($divinas > (int)(config('deck_max_divinas') ?? 1)) {
+        return 'Só cabe ' . config('deck_max_divinas') . ' carta Divina por deck.';
     }
     return null;
 }
@@ -237,17 +382,21 @@ function deck_automatico(array $colecao): array
         }
     }
     arsort($forca);
+    $tam = (int)config('tamanho_deck');
     $deck = [];
     $mestras = 0;
+    $divinas = 0;
     foreach (array_keys($forca) as $id) {
-        if ($cat[$id]['mestra']) {
-            if ($mestras >= (int)config('max_mestras_deck')) {
-                continue;
-            }
-            $mestras++;
+        if ($cat[$id]['mestra'] && $mestras >= (int)config('max_mestras_deck')) {
+            continue;
         }
+        if ($cat[$id]['raridade'] === 'divina' && $divinas >= (int)(config('deck_max_divinas') ?? 1)) {
+            continue;
+        }
+        $mestras += $cat[$id]['mestra'] ? 1 : 0;
+        $divinas += $cat[$id]['raridade'] === 'divina' ? 1 : 0;
         $deck[] = $id;
-        if (count($deck) === (int)config('tamanho_deck')) {
+        if (count($deck) === $tam) {
             break;
         }
     }
@@ -307,7 +456,7 @@ function poder_carta(array $c): float
 function sortear_raridade(array $chances): string
 {
     $total = array_sum($chances);
-    $r = random_int(1, max(1, (int)round($total * 100))) / 100;
+    $r = random_int(1, max(1, (int)round($total * 1000))) / 1000;
     foreach ($chances as $rar => $p) {
         $r -= $p;
         if ($r <= 0) {
@@ -352,4 +501,62 @@ function sortear_pacote(array $pacote): array
         }
     }
     return array_map('sortear_carta', $rars);
+}
+
+/**
+ * Mestre de boas-vindas: sorteia 3 cartas Mestre diferentes (raridade pelos pesos de config 'capita_inicial')
+ * e o jogador escolhe 1. As opções ficam guardadas (recarregar a página não sorteia de novo).
+ * Devolve [] se a conta já escolheu.
+ */
+function capita_opcoes(int $uid): array
+{
+    $st = db()->prepare('SELECT capita_ganha, capita_opcoes FROM usuarios WHERE id = ?');
+    $st->execute([$uid]);
+    $u = $st->fetch();
+    if (!$u || (int)$u['capita_ganha'] === 1) {
+        return [];
+    }
+    $cat = catalogo();
+    $salvas = array_values(array_filter(json_decode((string)$u['capita_opcoes'], true) ?: [], fn($id) => !empty($cat[$id]['mestra'])));
+    if (count($salvas) === 3) {
+        return $salvas;
+    }
+    $pesos = config('capita_inicial') ?? [];
+    $porRar = [];
+    foreach ($cat as $c) {
+        if ($c['mestra'] && isset($pesos[$c['raridade']])) {
+            $porRar[$c['raridade']][] = $c['id'];
+        }
+    }
+    $ops = [];
+    for ($tent = 0; count($ops) < 3 && $tent < 100; $tent++) {
+        $p = array_intersect_key($pesos, array_filter($porRar));
+        if (!$p) {
+            break;
+        }
+        $sorte = random_int(1, array_sum($p));
+        foreach ($p as $rar => $peso) {
+            if (($sorte -= $peso) <= 0) {
+                break;
+            }
+        }
+        $k = array_rand($porRar[$rar]);
+        $ops[] = $porRar[$rar][$k];
+        unset($porRar[$rar][$k]); // as 3 opções são diferentes
+    }
+    db()->prepare('UPDATE usuarios SET capita_opcoes = ? WHERE id = ?')->execute([json_encode($ops), $uid]);
+    return $ops;
+}
+
+/** O jogador escolhe 1 das 3 cartas Mestre sorteadas; ela entra na coleção. */
+function escolher_capita(int $uid, string $id): void
+{
+    if (!in_array($id, capita_opcoes($uid), true)) {
+        falhar('Escolha uma das 3 cartas Mestre sorteadas.');
+    }
+    $st = db()->prepare('UPDATE usuarios SET capita_ganha = 1, capita_opcoes = NULL WHERE id = ? AND capita_ganha = 0');
+    $st->execute([$uid]);
+    if ($st->rowCount() === 1) {
+        dar_carta($uid, $id);
+    }
 }

@@ -1,0 +1,129 @@
+/* ===== Celular (telas até 700px) =====
+   Carregado depois do estilo.css: aqui só o que muda no celular.
+   Topo compacto + barra de navegação embaixo (public/js/celular.js), partida em coluna. */
+#nav-baixo, #mais-menu { display: none; }
+
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden; }
+  body { -webkit-tap-highlight-color: transparent; }
+  main#tela { padding: 10px 10px calc(76px + env(safe-area-inset-bottom)); }
+  input, select, textarea { font-size: 16px; } /* o iPhone não dá zoom ao tocar no campo */
+  h2 { font-size: 20px; }
+
+  /* topo: só a marca, moedas e pontos; o resto vai para "Mais" */
+  #topo { flex-wrap: nowrap; gap: 8px; padding: 8px 12px calc(8px); padding-top: calc(8px + env(safe-area-inset-top)); position: sticky; top: 0; z-index: 20; }
+  #topo nav, #topo .som-bt, #topo #sair { display: none; }
+  #topo .marca { font-size: 18px; white-space: nowrap; }
+  #topo .perfil { margin-left: auto; gap: 10px; font-size: 14px; }
+  #topo #p-nome { display: none; }
+
+  /* barra de baixo */
+  #nav-baixo { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: #12091fee; backdrop-filter: blur(8px); border-top: 1px solid var(--borda); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  #nav-baixo button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 2px; border: 0; background: none; font-size: 11px; color: var(--apagado); position: relative; border-radius: 10px; }
+  #nav-baixo button span { font-size: 21px; line-height: 1.1; }
+  #nav-baixo button.ativa { color: var(--destaque2); background: #ffffff0d; }
+  #nav-baixo button:hover { transform: none; }
+  #nav-baixo .nb-ponto { position: absolute; top: 4px; right: 26%; width: 9px; height: 9px; border-radius: 50%; background: var(--destaque); }
+  body.em-partida #nav-baixo, #topo[hidden] ~ #nav-baixo { display: none; }
+
+  #mais-menu { position: fixed; inset: 0; z-index: 40; background: #0008; align-items: flex-end; }
+  #mais-menu.aberto { display: flex; }
+  #mais-menu .mm-caixa { width: 100%; background: var(--painel); border-radius: 18px 18px 0 0; border-top: 1px solid var(--borda);
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); animation: mm-sobe .18s ease-out; max-height: 80vh; overflow: auto; }
+  @keyframes mm-sobe { from { transform: translateY(40px); opacity: 0; } }
+  #mais-menu .mm-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #mais-menu .mm-grade button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; font-size: 13px; position: relative; }
+  #mais-menu .mm-grade button span { font-size: 24px; }
+  #mais-menu .mm-linha { display: flex; gap: 8px; margin-top: 10px; }
+  #mais-menu .mm-linha button { flex: 1; }
+  #mais-menu .am-badge { position: absolute; top: 4px; right: 8px; }
+
+  /* mercado e ranking */
+  .mc-linha { flex-wrap: wrap; gap: 6px 10px; padding: 8px; }
+  .mc-linha .mc-carta { flex: 1 1 100%; }
+  .mc-vend { flex: 1; font-size: 13px; }
+  .rq-topo { flex-direction: column; align-items: stretch; }
+
+  /* janelas e listas */
+  .amp-caixa { flex-direction: column; max-height: 92vh; overflow: auto; padding: 14px; width: calc(100vw - 20px); max-width: none; }
+  .amp-caixa .carta.grande { width: min(300px, 80vw); }
+  .amp-caixa .carta.grande .c-arte { height: min(300px, 40vh); }
+  .grade { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; justify-items: center; }
+  .carta.pequena { width: 100%; max-width: 170px; }
+  .carta.pequena .c-arte { height: 160px; }
+  .filtros { flex-wrap: wrap; }
+  table { font-size: 13px; }
+  .cabecalho { flex-wrap: wrap; gap: 6px; }
+
+  /* início (lobby) */
+  .lobby2 { gap: 12px; }
+  .lb-hero { padding: 14px 10px; overflow: hidden; }
+  .lb-leque { height: 210px; }
+  .lb-deck { white-space: normal; flex-wrap: wrap; justify-content: center; }
+  .lb-deck select { max-width: 60vw; }
+  .lb-acao { padding: 14px; }
+  .lb-jogar { font-size: 22px; }
+  .lb-modos { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .lb-modo { padding: 10px 4px; }
+  .lb-modo small { display: none; }
+
+  /* par ou ímpar */
+  .pi-caixa { padding: 16px 12px; min-width: 0; width: calc(100vw - 20px); box-sizing: border-box; }
+  .pi-numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; justify-items: stretch; }
+  .pi-numeros button { width: auto; }
+
+  /* ----- partida em coluna ----- */
+  .partida { padding: calc(6px + env(safe-area-inset-top)) 8px 8px; }
+  .partida .placar { grid-template-columns: 1fr auto 1fr; padding: 6px 8px; gap: 6px; border-radius: 12px; }
+  .lado { gap: 6px; }
+  .l-num { min-width: 42px; padding: 2px 6px; border-radius: 9px; }
+  .l-num b { font-size: 22px; }
+  .l-num small { font-size: 8px; letter-spacing: 0; }
+  .l-nome { font-size: 13px; max-width: 26vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .l-venc, .l-seq, #prox-energia, .l-energia > span:first-child { display: none; }
+  .energia i { width: 8px; height: 12px; }
+  .meio { font-size: 11px; max-width: 70px; }
+  .meio #arena, .meio #mesa { display: none; }
+  #relogio { font-size: 15px; }
+  .cabo { margin: 6px 0 2px; height: 6px; }
+  .partida .regra-vitoria { display: none; }
+  .mesa-jogo { grid-template-columns: 1fr 1fr; grid-template-areas: "centro centro" "eu ele"; gap: 8px; margin-top: 6px; align-items: start; align-content: start; }
+  .mesa-jogo .monte { display: none; }
+  .mesa-jogo #centro { grid-area: centro; min-height: 0; padding: 8px 10px; }
+  .mesa-jogo .col-eu { grid-area: eu; width: 100%; }
+  .mesa-jogo #carta-dele { grid-area: ele; width: 100%; }
+  #msg { font-size: 14px; } .sua-vez { font-size: 17px; }
+  #minha-carta, #carta-dele { width: 100%; }
+  #minha-carta .carta, #carta-dele .carta { width: 100%; padding: 4px; border-width: 2px; }
+  #minha-carta .c-arte, #carta-dele .c-arte { height: 130px; }
+  .mesa-jogo .c-iniciais { font-size: 40px; margin-bottom: 20px; }
+  .mesa-jogo .c-nome { font-size: 13px; }
+  .mesa-jogo .c-titulo, .mesa-jogo .c-versao { font-size: 9px; }
+  .mesa-jogo .c-elemento { width: 22px; height: 22px; font-size: 12px; }
+  .mesa-jogo .c-rodape { padding: 16px 5px 4px; }
+  .mesa-jogo .c-attrs { grid-template-columns: 1fr; gap: 3px; }
+  .mesa-jogo .attr { font-size: 12px; padding: 6px 7px; min-height: 32px; }
+  .mesa-jogo .attr:last-child:nth-child(odd) { grid-column: auto; }
+  .mesa-jogo .c-hab { font-size: 10px; white-space: normal; }
+  #golpe { width: 100%; }
+  #painel-hab { margin-top: 6px; padding: 6px; }
+  #painel-hab .ph-titulo, #painel-hab .dica { display: none; }
+  #painel-hab button { padding: 8px 4px; font-size: 13px; }
+  .partida .acoes { margin-top: 6px; }
+  .golpe-fx { font-size: 22px !important; }
+
+  /* balão do tutorial: em cima, para não cobrir a carta nem os números */
+  #coach { left: 8px; right: 8px; bottom: auto; top: calc(6px + env(safe-area-inset-top)); width: auto; max-width: none; font-size: 13px; padding: 10px 12px; }
+
+  /* fim da partida e outras telas com duas colunas */
+  .fim-caixa, .resultado { padding: 14px; }
+  .rq-meio, .pf-meio, .mc-colunas { grid-template-columns: 1fr; }
+  .tn-chave { overflow-x: auto; grid-auto-columns: minmax(150px, 1fr); }
+  .tn-abas { flex-direction: column; }
+  .atu-cartas { grid-template-columns: 1fr; }
+  .atu-topo { flex-direction: column; } .atu-quando { text-align: left; }
+  .hist-mapa { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) { #topo #instalar-app { display: none !important; } }
+#instalar-app { font-size: 13px; }

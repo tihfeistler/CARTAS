@@ -3,20 +3,84 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
+require __DIR__ . '/../lib/destaque.php';
+require __DIR__ . '/../lib/perfil.php';
+require_once __DIR__ . '/../lib/ranqueado.php';
+require_once __DIR__ . '/../lib/decks.php';
+require_once __DIR__ . '/../lib/visual.php';
+require_once __DIR__ . '/../lib/login_diario.php';
+require_once __DIR__ . '/../lib/eventos_tema.php';
+require_once __DIR__ . '/../lib/animes.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
     switch ($acao) {
         case 'novidades': // para o início: eventos, presentes não vistos e missões prontas para resgatar
-            $prontas = count(array_filter(missoes_do_jogador($uid), fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada']));
-            return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas];
+            $pronta = fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada'];
+            $prontas = count(array_filter(missoes_do_jogador($uid), $pronta)) + count(array_filter(diarias_do_jogador($uid), $pronta))
+                + count(array_filter(semanais_do_jogador($uid), $pronta)) + count(array_filter(nm_lista($uid), $pronta));
+            $diarias = diarias_do_jogador($uid);
+            return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas, 'destaque' => dq_atual(), 'conquistas_prontas' => pf_prontas($uid),
+                // para o lobby: divisão, decks, arena do fundo e missões do dia
+                'divisao' => rq_divisao((int)usuario($uid)['pontos']), 'decks' => dk_resposta($uid),
+                'arena' => visual_arena_partida($uid, (int)date('Ymd'), 0),
+                'passe' => (function () use ($uid) {
+                    require_once __DIR__ . '/../lib/passe.php';
+                    $ps = ps_tela($uid);
+                    return ['nivel' => $ps['nivel'], 'max' => $ps['max'], 'prontos' => $ps['prontos'], 'premium' => $ps['premium'],
+                        'progresso' => (int)round(100 * $ps['no_nivel'] / max(1, $ps['pontos_nivel']))];
+                })(),
+                'torneio' => (function () use ($uid) {
+                    require_once __DIR__ . '/../lib/torneio.php';
+                    return tn_resumo($uid);
+                })(),
+                'atualizacao' => (function () {
+                    require_once __DIR__ . '/../lib/atualizacoes.php';
+                    return atu_resumo();
+                })(),
+                'login' => ld_estado($uid),
+                'eventos_tema' => et_resumo($uid),
+                'partes' => an_novidades(), // partes (animes) lançadas há pouco ou chegando
+                'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
+
+        case 'atualizacoes': // notas da atualização: as próximas (já avisadas) e as últimas aplicadas
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            return atu_publicas();
+
+        case 'eventos_tema': // tela dos eventos temáticos: ativos e anunciados, com missões
+            return ['eventos' => et_tela($uid)];
+
+        case 'evento_final':
+            return et_resgatar_final($uid, (int)($in['id'] ?? 0)) + ['usuario' => usuario($uid), 'eventos' => et_tela($uid)];
+
+        case 'login_diario': // sequência de 7 dias do prêmio de login
+            return ld_estado($uid);
+
+        case 'login_resgatar':
+            return ld_resgatar($uid) + ['usuario' => usuario($uid), 'login' => ld_estado($uid)];
 
         case 'presentes_vistos':
             db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);
             return [];
 
         case 'missoes':
-            return ['missoes' => missoes_do_jogador($uid)];
+            require_once __DIR__ . '/../lib/nivel.php';
+            return ['missoes' => missoes_do_jogador($uid), 'diarias' => diarias_do_jogador($uid), 'semanais' => semanais_do_jogador($uid),
+                'nivel' => nm_lista($uid), 'meu_nivel' => xp_nivel((int)usuario($uid)['xp'])['nivel'], 'nivel_max' => (int)xp_cfg()['max']];
+
+        case 'resgatar_nivel': // missão de nível
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $r = nm_resgatar($uid, (string)($in['id'] ?? ''));
+            return ['premio' => $r, 'usuario' => usuario($uid)];
+
+        case 'resgatar_diaria':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $m = diaria_resgatar($uid, (int)($in['idx'] ?? -1));
+            return ['moedas' => $m, 'diarias' => diarias_do_jogador($uid), 'usuario' => usuario($uid)];
 
         case 'resgatar':
             if ($metodo !== 'POST') {
@@ -41,4 +105,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['campeonatos' => campeonatos_lista($uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['novidades', 'atualizacoes', 'missoes', 'campeonatos', 'login_diario', 'eventos_tema']);

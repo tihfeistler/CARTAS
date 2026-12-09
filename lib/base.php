@@ -33,6 +33,8 @@ function responder(array $dados, int $status = 200): void
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
     echo json_encode($dados, JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -43,7 +45,9 @@ function falhar(string $msg, int $status = 400): void
 }
 
 // Roda a ação de um endpoint, transformando erros em JSON.
-function api(callable $acoes): void
+// $leitura = ações que só leem e podem vir por GET; todas as outras exigem POST com o cabeçalho X-Cartas
+// (assim outro site não consegue disparar uma ação pela conta do jogador com um link ou imagem).
+function api(callable $acoes, array $leitura = []): void
 {
     try {
         iniciar_sessao();
@@ -57,6 +61,10 @@ function api(callable $acoes): void
             $entrada = json_decode(file_get_contents('php://input') ?: '{}', true) ?: [];
         }
         $acao = (string)($_GET['acao'] ?? $entrada['acao'] ?? '');
+        if ($metodo !== 'POST' && !in_array($acao, $leitura, true)) {
+            falhar('Use POST.', 405);
+        }
+        atualizacoes_vencidas();
         $res = $acoes($acao, $entrada, $metodo);
         responder(['ok' => true] + ($res ?? []));
     } catch (ErroJogo $e) {
@@ -68,13 +76,36 @@ function api(callable $acoes): void
     }
 }
 
+/** Atualizações de balanceamento agendadas cuja hora chegou entram em vigor (lib/atualizacoes.php). Consulta leve. */
+function atualizacoes_vencidas(): void
+{
+    static $feito = false;
+    if ($feito) {
+        return;
+    }
+    $feito = true;
+    try {
+        $st = db()->prepare("SELECT 1 FROM atualizacoes WHERE status = 'agendada' AND vigor <= ? LIMIT 1");
+        $st->execute([time()]);
+        if (!$st->fetchColumn()) {
+            return;
+        }
+    } catch (PDOException $e) {
+        return; // instalação antiga, sem a tabela (rodar o instalar.php)
+    }
+    require_once __DIR__ . '/atualizacoes.php';
+    atu_aplicar_vencidas();
+}
+
 function iniciar_sessao(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
     session_name('cartas_sessao');
-    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+    ini_set('session.use_strict_mode', '1'); // não aceita um id de sessão inventado por outra pessoa
+    $https = ($_SERVER['HTTPS'] ?? '') !== '' && ($_SERVER['HTTPS'] ?? '') !== 'off';
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/', 'secure' => $https]);
     session_start();
 }
 
@@ -86,20 +117,24 @@ function usuario_id(): int
     }
     // Libera a sessão para não travar requisições paralelas (polling).
     session_write_close();
+    // Último sinal (amigos veem quem está online). Só grava se passou meio minuto.
+    db()->prepare('UPDATE usuarios SET visto_em = NOW() WHERE id = ? AND (visto_em IS NULL OR visto_em < NOW() - INTERVAL 30 SECOND)')->execute([$id]);
     return $id;
 }
 
 function usuario(int $id): array
 {
-    $st = db()->prepare('SELECT id, nome, moedas, vitorias, derrotas, empates, pontos, admin FROM usuarios WHERE id = ?');
+    $st = db()->prepare('SELECT id, nome, moedas, vitorias, derrotas, empates, pontos, admin, xp FROM usuarios WHERE id = ?');
     $st->execute([$id]);
     $u = $st->fetch();
     if (!$u) {
         falhar('Conta não encontrada.', 401);
     }
-    foreach (['id', 'moedas', 'vitorias', 'derrotas', 'empates', 'pontos'] as $k) {
+    foreach (['id', 'moedas', 'vitorias', 'derrotas', 'empates', 'pontos', 'xp'] as $k) {
         $u[$k] = (int)$u[$k];
     }
+    require_once __DIR__ . '/nivel.php';
+    $u['nivel'] = xp_nivel($u['xp']);
     $u['admin'] = (bool)$u['admin'];
     return $u;
 }
@@ -117,6 +152,9 @@ function exigir_admin(): int
 function transacao(callable $f)
 {
     $pdo = db();
+    if ($pdo->inTransaction()) { // já dentro de outra: faz parte dela
+        return $f($pdo);
+    }
     $pdo->beginTransaction();
     try {
         $r = $f($pdo);

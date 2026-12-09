@@ -3,9 +3,15 @@
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/api_test.php http://127.0.0.1:8099
 // Para ir rápido, ponha 'pausa_ia' => 0 no config.local.php.
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
 $falhas = 0;
+require_once __DIR__ . '/../lib/base.php';
+function fila_limpar_teste(): void
+{
+    db()->exec('DELETE FROM fila');
+}
 function ok(bool $c, string $msg): void
 {
     global $falhas;
@@ -43,7 +49,7 @@ curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CU
 ok(curl_getinfo($ch) && str_contains((string)curl_exec($ch), 'recusada'), 'POST sem cabeçalho X-Cartas é recusado');
 
 $cat = chamar($j['a'], 'colecao', 'catalogo', null);
-ok(count($cat['cartas']) >= 500 && count($cat['atributos']) === 5, 'catálogo com 500+ cartas e 5 atributos');
+ok(count($cat['cartas']) >= 500 && count($cat['atributos']) === 6, 'catálogo com 500+ cartas e 6 atributos');
 $porId = array_column($cat['cartas'], null, 'id');
 ok(($porId['eren-yeager-tita-fundador']['versao'] ?? '') === 'Titã Fundador' && $porId['eren-yeager-tita-fundador']['personagem'] === 'eren-yeager'
     && array_sum($porId['eren-yeager-tita-fundador']['valores']) > array_sum($porId['eren-yeager']['valores']), 'versões: Eren Titã Fundador é mais forte que o Eren soldado');
@@ -63,7 +69,7 @@ ok($r['ok'], 'deck válido é salvo');
 $r = chamar($j['a'], 'loja', 'abrir', ['pacote' => 'avancado']);
 $rars = array_map(fn($id) => array_values(array_filter($cat['cartas'], fn($c) => $c['id'] === $id))[0]['raridade'], $r['cartas'] ?? []);
 ok($r['ok'] && count($r['cartas']) === 5 && $r['usuario']['moedas'] === 200, 'abre pacote avançado (5 cartas, -300 moedas)');
-ok((bool)array_intersect($rars, ['rara', 'epica', 'lendaria']), 'pacote avançado garante uma rara ou melhor');
+ok((bool)array_intersect($rars, ['rara', 'epica', 'lendaria', 'mitica', 'divina']), 'pacote avançado garante uma rara ou melhor');
 ok(!chamar($j['a'], 'loja', 'abrir', ['pacote' => 'supremo'])['ok'], 'sem moedas não abre pacote');
 chamar($j['a'], 'loja', 'abrir', ['pacote' => 'basico']);
 chamar($j['a'], 'loja', 'abrir', ['pacote' => 'basico']);
@@ -78,9 +84,21 @@ ok(!chamar($j['a'], 'partida', 'nova_ia', ['nivel' => 'facil'])['ok'], 'não abr
 $id = $r['partida']['id'];
 $p = $r['partida'];
 ok(isset($p['jogo']['energia']) && $p['jogo']['energia_max'] === 5, 'partida mostra energia');
+// Par ou ímpar decide quem começa
+ok($p['jogo']['parimpar']['pendente'] && !$p['jogo']['minha_vez'], 'partida começa com par ou ímpar (ninguém joga antes)');
+ok(!chamar($j['a'], 'partida', 'jogar', ['id' => $id, 'atributo' => 'forca'])['ok'], 'não joga antes do par ou ímpar');
+ok(!chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'par', 'numero' => 9])['ok'], 'número fora de 0-5 é recusado');
+$r = chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'par', 'numero' => 3]);
+$pi = $r['partida']['jogo']['parimpar'] ?? [];
+ok($r['ok'] && !$pi['pendente'] && $pi['meu_num'] === 3 && $pi['dele'] === 'impar' && $pi['dele_num'] >= 0 && $pi['dele_num'] <= 5,
+    "par ou ímpar contra o computador: 3 + {$pi['dele_num']} = {$pi['soma']} ({$pi['deu']}), começa: {$pi['comeco']}");
+ok(($pi['comeco'] === 'eu') === ($pi['deu'] === 'par') && ($pi['deu'] === 'par') === ($pi['soma'] % 2 === 0), 'quem acertou par/ímpar começa');
+ok(!chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'par', 'numero' => 1])['ok'], 'não joga o par ou ímpar duas vezes');
+$p = chamar($j['a'], 'partida', 'estado', null, ['id' => $id])['partida'];
 $usouAntes = [];
 $viuEspiada = false;
 $usouJogada = 0;
+$podiaJogada = 0; // partidas curtas podem acabar sem nenhum golpe de jogada disponível
 $habOk = true;
 for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
     if ($p['jogo']['minha_vez']) {
@@ -99,6 +117,7 @@ for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
         $vals = $p['jogo']['carta']['valores'];
         arsort($vals);
         $usar = $h && $h['pode'] && $h['quando'] === 'jogada';
+        $podiaJogada += (int)$usar;
         $r = chamar($j['a'], 'partida', 'jogar', ['id' => $id, 'atributo' => array_key_first($vals), 'habilidade' => $usar]);
         if (!$r['ok']) {
             ok(false, 'jogada recusada: ' . $r['erro']);
@@ -115,7 +134,7 @@ for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
 }
 ok((bool)$p['jogo']['fim'], 'partida contra o computador termina (' . ($p['jogo']['fim']['resultado'] ?? '?') . ', rodada ' . $p['jogo']['rodada'] . ')');
 ok(isset($p['jogo']['fim']['premio']['moedas']), 'recebe prêmio no fim');
-ok($usouJogada > 0 && $habOk, "usou habilidades de jogada ($usouJogada vezes) e elas aparecem na rodada");
+ok($usouJogada === $podiaJogada && $habOk, "usou habilidades de jogada ($usouJogada vezes) e elas aparecem na rodada");
 ok(!isset($usouAntes['espiar']) || $viuEspiada, 'Espiar mostra a carta do rival' . (isset($usouAntes['espiar']) ? '' : ' (não saiu nesta partida)'));
 ok(count(array_filter($cat['cartas'], fn($c) => $c['elemento'] && !empty($c['habilidade']['nome']) && $c['habilidade']['custo'] >= 1)) === count($cat['cartas']), 'todas as cartas têm elemento e golpe próprio');
 $u1 = chamar($j['a'], 'conta', 'eu', null)['usuario'];
@@ -124,13 +143,20 @@ $u2 = chamar($j['a'], 'conta', 'eu', null)['usuario'];
 ok($u1['moedas'] === $u2['moedas'] && $u1['vitorias'] + $u1['derrotas'] + $u1['empates'] === 1, 'prêmio é pago uma vez só');
 ok(!chamar($j['b'], 'partida', 'estado', null, ['id' => $id])['ok'], 'outro jogador não vê a partida');
 
-// Online: os dois entram na fila e jogam
+// Online: os dois entram na fila e jogam (sem sobras de outros testes na fila, que podiam parear com outro jogador)
+fila_limpar_teste();
 chamar($j['a'], 'online', 'entrar_fila', []);
 $r = chamar($j['b'], 'online', 'entrar_fila', []);
 $ra = chamar($j['a'], 'online', 'status_fila', null);
 ok($r['partida'] && $ra['partida'] === $r['partida'], 'fila junta os dois jogadores na mesma partida');
 $id = $r['partida'];
 $vez = 0;
+$r1 = chamar($j['a'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'impar', 'numero' => 2]);
+ok($r1['ok'] && $r1['partida']['jogo']['parimpar']['pendente'], 'online: espera o rival no par ou ímpar');
+$r2 = chamar($j['b'], 'partida', 'parimpar', ['id' => $id, 'escolha' => 'impar', 'numero' => 2]);
+$pib = $r2['partida']['jogo']['parimpar'];
+ok($r2['ok'] && $pib['minha'] === 'par' && $pib['soma'] === 4 && $pib['comeco'] === 'eu' && $r2['partida']['jogo']['minha_vez'],
+    'online: o 2º fica com o contrário (par); 2 + 2 = 4, par começa');
 for ($i = 0; $i < 400; $i++) {
     $pa = chamar($j['a'], 'partida', 'estado', null, ['id' => $id])['partida'];
     if ($pa['jogo']['fim']) {
@@ -159,7 +185,7 @@ $s = chamar($j['a'], 'online', 'criar_sala', []);
 ok($s['ok'] && strlen($s['partida']['codigo_sala']) === 6, 'cria sala com código');
 ok(!chamar($j['a'], 'online', 'entrar_sala', ['codigo' => $s['partida']['codigo_sala']])['ok'], 'dono não entra na própria sala');
 $e = chamar($j['b'], 'online', 'entrar_sala', ['codigo' => strtolower($s['partida']['codigo_sala'])]);
-ok($e['ok'] && $e['partida']['jogo']['minhas'] === 12, 'amigo entra pela sala');
+ok($e['ok'] && $e['partida']['jogo']['minhas'] === 12 && $e['partida']['jogo']['parimpar']['pendente'], 'amigo entra pela sala (par ou ímpar)');
 $d = chamar($j['b'], 'partida', 'desistir', ['id' => $e['partida']['id']]);
 ok($d['partida']['jogo']['fim']['resultado'] === 'derrota', 'desistir encerra com derrota');
 $pa = chamar($j['a'], 'partida', 'estado', null, ['id' => $e['partida']['id']])['partida'];

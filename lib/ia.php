@@ -25,7 +25,9 @@ function ia_notas(array $carta, array $atributos, callable $percentil): array
 {
     $notas = [];
     foreach ($atributos as $a) {
-        $notas[$a['id']] = $percentil($a['id'], (float)$carta['valores'][$a['id']]);
+        $v = (float)$carta['valores'][$a['id']];
+        $pc = $percentil($a['id'], $v);
+        $notas[$a['id']] = empty($a['invertido']) ? $pc : 1 - $pc; // regra do modo História: o menor vence
     }
     arsort($notas);
     return $notas;
@@ -49,11 +51,15 @@ function ia_quer_antes(array $hab, array $carta, array $atributos, string $nivel
  * e procura um atributo que vença (de preferência sem gastar a habilidade).
  * Devolve [atributo, usarHabilidade].
  */
-function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, string $nivel, callable $percentil, array $d): array
+function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, string $nivel, callable $percentil, array $d,
+    ?callable $extras = null): array
 {
     $podeHab = $hab && $hab['quando'] === 'jogada';
     if ($dele) {
-        $mods = fn($com) => ['2' => $com ? regras_mods_hab($hab) : [], '1' => []];
+        $mods = function ($com, $atrib) use ($hab, $extras) {
+            $x = $extras ? $extras($atrib) : ['1' => [], '2' => []];
+            return ['2' => ($com ? regras_mods_hab($hab) : []) + ['extras' => $x['2']], '1' => ['extras' => $x['1']]];
+        };
         foreach ([false, true] as $com) {
             if ($com && !$podeHab) {
                 continue;
@@ -62,7 +68,7 @@ function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, s
             foreach (ia_notas($minha, $atributos, $percentil) as $id => $nota) {
                 $a = array_values(array_filter($atributos, fn($x) => $x['id'] === $id))[0];
                 // A IA é sempre o lado 2 aqui.
-                $r = regras_comparar($dele, $minha, $a, $d, $mods($com));
+                $r = regras_comparar($dele, $minha, $a, $d, $mods($com, $id));
                 if ($r['vencedor'] === 2) {
                     $melhor = $id;
                     break;

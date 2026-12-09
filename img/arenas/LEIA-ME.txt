@@ -1,0 +1,16 @@
+Imagens de fundo das arenas (opcional). A arena é só visual: é o cenário da partida, não dá bônus.
+Salve aqui com o id da arena (.webp, .jpg ou .png), formato deitado 16:9, por exemplo 1920x1080:
+  budokai, konoha, shibuya (grátis); vale-do-fim, namek, santuario, seireitei, las-noches, marineford, muralha (Loja).
+Sem imagem, a partida usa o desenho do jogo (scripts/gerar_visuais.py). As cartas ficam no meio: peça o centro mais calmo.
+
+Prompts para o Gemini (cenário vazio, sem personagens, sem texto, estilo anime colorido):
+budokai     - Anime background art, wide 16:9, the World Martial Arts Tournament stage from classic Dragon Ball: a square stone-tiled fighting platform in the center, red-roofed Chinese style temple buildings on both sides, palm trees and green hills, bright sunny blue sky, empty stands, no people, no text.
+konoha      - Anime background art, wide 16:9, the Hidden Leaf Village from Naruto seen from the streets: the Hokage stone faces carved into the cliff, the round red Hokage building with the fire kanji, colorful rooftops, warm sunset sky, no people, no text.
+shibuya     - Anime background art, wide 16:9, Shibuya at night on Halloween as in Jujutsu Kaisen: the scramble crossing with zebra stripes, the cylindrical 109 building, neon signs, a dark cursed barrier dome covering the sky, purple glow, empty streets, no people, no text.
+vale-do-fim - Anime background art, wide 16:9, the Valley of the End from Naruto: a huge waterfall between two giant stone statues of rival ninja facing each other on the cliffs, river below, cloudy grey sky, no people, no text.
+namek       - Anime background art, wide 16:9, Planet Namek from Dragon Ball Z: green sky, turquoise sea, blue-green grass, tall thin trees with round tops, white dome houses with round windows, small rocky islands, no people, no text.
+santuario   - Anime background art, wide 16:9, the Sanctuary of Saint Seiya: a rocky mountain with a long zigzag stairway connecting twelve Greek zodiac temples, the giant golden Athena statue at the top, dramatic dawn sky, no people, no text.
+seireitei   - Anime background art, wide 16:9, the Seireitei in the Soul Society from Bleach: endless white walls and traditional Japanese buildings with brown roofs, a tall white tower, Sokyoku hill in the distance, clear blue sky, no people, no text.
+las-noches  - Anime background art, wide 16:9, Las Noches in Hueco Mundo from Bleach: an endless white sand desert under a black night sky with a crescent moon, a gigantic white dome palace with thin white towers, white quartz trees, no people, no text.
+marineford  - Anime background art, wide 16:9, Marineford from One Piece: the Marine headquarters fortress with the kanji for justice, a big plaza by the bay, warships with white sails on a blue sea, bright sky, no people, no text.
+muralha     - Anime background art, wide 16:9, the giant Wall Maria from Attack on Titan with a medieval town in front, the head of the Colossal Titan (red skinless face with exposed teeth) looking over the top of the wall, steam clouds, orange sunset sky, no other people, no text.

@@ -1,13 +1,11 @@
 <?php
-// Ferramenta de imagens dos personagens (só no próprio computador).
+// Ferramenta de imagens dos personagens (imagens.html e prompts.html) e dos fundos do álbum (fundos.html): só para o administrador logado.
 // Salva endereços de imagem em img/imagens.json. Arquivos em img/cartas/ têm prioridade.
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 
 api(function (string $acao, array $in, string $metodo) {
-    if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
-        falhar('A ferramenta de imagens só funciona no próprio computador (localhost).', 403);
-    }
+    $uid = exigir_admin(); // só o administrador (entre no jogo com a conta de admin; links no painel Admin)
     $arq = __DIR__ . '/../img/imagens.json';
     $urls = is_file($arq) ? (json_decode((string)file_get_contents($arq), true) ?: []) : [];
     switch ($acao) {
@@ -114,6 +112,28 @@ api(function (string $acao, array $in, string $metodo) {
             $ia[$id] = date('c');
             file_put_contents(__DIR__ . '/../img/cartas/ia.json', json_encode($ia, JSON_PRETTY_PRINT));
             return ['arquivo' => imagem_carta($id), 'feitas' => count($ia)];
+
+        case 'fundos': // fundos das folhas do álbum (fundos.html): um por álbum, com prompt pronto
+            require_once __DIR__ . '/../lib/album_fundos.php';
+            return ['albuns' => array_map(fn($a) => ['chave' => $a['anime'], 'tipo' => $a['tipo'], 'nome' => $a['nome'],
+                'principal' => $a['principal'], 'cartas' => $a['total'], 'arquivo' => alb_slug($a['anime']),
+                'fundo' => $a['fundo'], 'prompt' => alb_prompt($a, $a['principal'])], albuns($uid))];
+
+        case 'fundo_enviar': // imagem já recortada no navegador (1500x1000); sem dados = apagar
+            require_once __DIR__ . '/../lib/album_fundos.php';
+            $chave = (string)($in['chave'] ?? '');
+            if (!array_filter(albuns($uid), fn($a) => $a['anime'] === $chave)) {
+                falhar('Álbum não encontrado: ' . $chave);
+            }
+            $bytes = isset($in['dados']) ? base64_decode((string)$in['dados'], true) : null;
+            if ($bytes === false) {
+                falhar('Dados inválidos.');
+            }
+            try {
+                return ['imagem' => alb_guardar($chave, $bytes, (string)($in['tipo'] ?? ''))];
+            } catch (RuntimeException $e) {
+                falhar($e->getMessage());
+            }
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['listar', 'pendentes', 'prompts', 'fundos']);

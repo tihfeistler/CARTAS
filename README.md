@@ -54,6 +54,7 @@ As cartas, atributos e pacotes ficam em `data/cartas.json`. Depois de editar, ab
 php tests/regras_test.php                       # regras da partida
 php -S 127.0.0.1:8099                           # em outro terminal, na pasta do jogo
 php tests/api_test.php http://127.0.0.1:8099    # API de ponta a ponta (cria contas de teste)
+php tests/colecao_test.php http://127.0.0.1:8099 # estrelas, álbuns, missões do dia, arena e sinergia
 ```
 
 Para o teste da API ir rápido, use `'pausa_ia' => 0` no `config.local.php`.

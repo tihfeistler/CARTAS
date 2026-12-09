@@ -1,0 +1,94 @@
+// Celular e app instalável (PWA): barra de navegação embaixo + menu "Mais" (só aparece em tela pequena, ver celular.css),
+// botão "Instalar app" e o service worker (sw.js) que guarda os arquivos do jogo para abrir mais rápido.
+const NAV_BAIXO = [['lobby', '🏠', 'Início'], ['colecao', '📚', 'Coleção'], ['deck', '🃏', 'Deck'], ['loja', '🛒', 'Loja']];
+const NAV_MAIS = [['mercado', '⚖️', 'Mercado'], ['missoes', '🎯', 'Missões'], ['campeonatos', '🏆', 'Campeonatos'], ['ranking', '📊', 'Ranking'],
+  ['amigos', '🤝', 'Amigos'], ['passe', '🎟️', 'Passe'], ['historia', '📖', 'História'], ['perfil', '👤', 'Perfil'], ['eventos', '🎪', 'Eventos'], ['notas', '📢', 'Notas'], ['admin', '🛠️', 'Admin']];
+let pedidoInstalar = null;
+const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const instalado = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+function montarNavCelular() {
+  if ($('#nav-baixo')) return;
+  const nav = document.createElement('nav');
+  nav.id = 'nav-baixo';
+  nav.innerHTML = NAV_BAIXO.map(([r, i, n]) => `<button data-ir="${r}"><span>${i}</span>${n}</button>`).join('')
+    + '<button id="nb-mais"><span>☰</span>Mais<i class="nb-ponto" hidden></i></button>';
+  $('#tela').after(nav);
+  const menu = document.createElement('div');
+  menu.id = 'mais-menu';
+  document.body.appendChild(menu);
+  $('#nb-mais').onclick = abrirMaisMenu;
+  menu.onclick = (e) => { if (e.target === menu || e.target.closest('[data-ir]') || e.target.closest('[data-mm-fechar]')) menu.classList.remove('aberto'); };
+  marcarNavCelular();
+  // ponto no "Mais" quando há pedido de amizade (o badge do menu de cima é atualizado por amigos.js)
+  new MutationObserver(marcarNavCelular).observe($('#nav-amigos'), { childList: true, subtree: true });
+}
+
+function marcarNavCelular() {
+  const rota = (location.hash.slice(1) || 'lobby').split('/')[0];
+  document.querySelectorAll('#nav-baixo [data-ir]').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
+  const mais = $('#nb-mais');
+  if (mais) {
+    mais.classList.toggle('ativa', NAV_MAIS.some(([r]) => r === rota));
+    mais.querySelector('.nb-ponto').hidden = !$('#nav-amigos .am-badge');
+  }
+}
+
+function abrirMaisMenu() {
+  const menu = $('#mais-menu');
+  const admin = !$('#nav-admin').hidden;
+  const badge = $('#nav-amigos .am-badge');
+  const som = $('#som-fx'), mus = $('#som-musica');
+  menu.innerHTML = `<div class="mm-caixa"><div class="mm-grade">
+      ${NAV_MAIS.filter(([r]) => r !== 'admin' || admin).map(([r, i, n]) => `<button data-ir="${r}"><span>${i}</span>${n}${r === 'amigos' && badge ? badge.outerHTML : ''}</button>`).join('')}</div>
+    <div class="mm-linha"><button id="mm-som">${som ? som.textContent : '🔊'} Efeitos</button><button id="mm-musica">${mus ? mus.textContent : '🎵'} Música</button></div>
+    ${!instalado() && (pedidoInstalar || ehIOS) ? '<div class="mm-linha"><button class="principal" id="mm-instalar">📲 Instalar o jogo</button></div>' : ''}
+    <div class="mm-linha"><button data-mm-fechar>Fechar</button><button id="mm-sair" class="discreto">Sair da conta</button></div></div>`;
+  menu.classList.add('aberto');
+  menu.querySelector('#mm-som').onclick = () => { som.click(); abrirMaisMenu(); };
+  menu.querySelector('#mm-musica').onclick = () => { mus.click(); abrirMaisMenu(); };
+  menu.querySelector('#mm-sair').onclick = () => { menu.classList.remove('aberto'); $('#sair').click(); };
+  const bi = menu.querySelector('#mm-instalar');
+  if (bi) bi.onclick = () => { menu.classList.remove('aberto'); instalarApp(); };
+}
+
+// ---------- Instalar como aplicativo ----------
+async function instalarApp() {
+  if (pedidoInstalar) {
+    pedidoInstalar.prompt();
+    const r = await pedidoInstalar.userChoice.catch(() => null);
+    pedidoInstalar = null;
+    atualizarBotaoInstalar();
+    if (r && r.outcome === 'accepted') aviso('Pronto! O Duelo de Cartas agora tem ícone na sua tela.', 'ok');
+    return;
+  }
+  if (ehIOS) {
+    aviso('No iPhone: toque em Compartilhar (□↑) no Safari e depois em "Adicionar à Tela de Início".', 'ok');
+  }
+}
+function atualizarBotaoInstalar() {
+  const b = $('#instalar-app');
+  if (b) b.hidden = !pedidoInstalar || instalado();
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // guarda o pedido para mostrar no nosso botão
+  pedidoInstalar = e;
+  atualizarBotaoInstalar();
+});
+window.addEventListener('appinstalled', () => { pedidoInstalar = null; atualizarBotaoInstalar(); });
+
+// ---------- Início ----------
+window.addEventListener('hashchange', marcarNavCelular);
+montarNavCelular();
+const btInstalar = document.createElement('button');
+btInstalar.id = 'instalar-app';
+btInstalar.className = 'discreto';
+btInstalar.title = 'Instalar o jogo como aplicativo';
+btInstalar.textContent = '📲 Instalar';
+btInstalar.hidden = true;
+btInstalar.onclick = instalarApp;
+$('#sair').before(btInstalar);
+// Service worker: só funciona em HTTPS ou no localhost.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

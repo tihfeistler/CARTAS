@@ -91,24 +91,39 @@ async function entrar() {
     c.elementos.forEach((e) => (DADOS.elementos[e.id] = e));
     c.efeitos.forEach((h) => (DADOS.efeitos[h.id] = h));
     DADOS.bonus = c.bonus_elemento;
+    DADOS.bonus_estrela = c.bonus_estrela;
     DADOS.lista_elementos = c.elementos;
+    DADOS.golpe_max = c.golpe_max || 10;
     c.cartas.forEach((k) => (S.cartas[k.id] = k));
   }
+  S.tutorialFeito = !!j.tutorial_feito;
   $('#topo').hidden = false;
   if (j.partida_atual && !location.hash.startsWith('#partida')) {
     location.hash = '#partida/' + j.partida_atual;
   }
   rotear();
+  pulsoAmigos();
+  if (j.capita_escolha && j.capita_escolha.length && !j.partida_atual) escolherCapita(j.capita_escolha);
 }
 
 // ---------- Rotas ----------
 function rotear() {
   pararTimer();
   fecharAmpliada();
+  fecharCoach();
   if (!S.usuario) return;
   const [rota, arg] = (location.hash.slice(1) || 'lobby').split('/');
+  // Durante uma partida não dá para ir a outras telas: só jogar ou desistir.
+  if (S.travaPartida && !(rota === 'partida' && +arg === S.travaPartida)) {
+    aviso('Termine ou desista da partida antes de sair.');
+    location.hash = '#partida/' + S.travaPartida;
+    return;
+  }
+  window.scrollTo(0, 0);
+  document.body.classList.toggle('em-partida', rota === 'partida');
+  if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: telaDeck, loja: telaLoja, ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -133,109 +148,13 @@ $('#sair').onclick = async () => {
 };
 
 // ---------- Lobby ----------
-function telaLobby() {
-  const u = S.usuario;
-  tela.innerHTML = `
-  <section class="lobby">
-    <div class="painel boas-vindas">
-      <h2>Olá, ${esc(u.nome)}!</h2>
-      <p>${u.vitorias} vitórias · ${u.derrotas} derrotas · ${u.empates} empates</p>
-    </div>
-    <div id="novidades"></div>
-    <div class="modos">
-      <div class="modo">
-        <h3>Contra o computador</h3>
-        <p>Treine e ganhe moedas. Quanto mais difícil, maior o prêmio.</p>
-        <div class="niveis">
-          <button data-nivel="facil">Fácil</button>
-          <button data-nivel="normal" class="principal">Normal</button>
-          <button data-nivel="dificil">Difícil</button>
-        </div>
-      </div>
-      <div class="modo">
-        <h3>Online</h3>
-        <p>Enfrente outro jogador de nível parecido. Vale moedas e pontos no ranking.</p>
-        <button id="fila" class="principal">Procurar adversário</button>
-        <div id="fila-status"></div>
-      </div>
-      <div class="modo">
-        <h3>Sala com amigo</h3>
-        <p>Crie uma sala e passe o código, ou entre na sala de alguém. Sem prêmio.</p>
-        <button id="criar-sala">Criar sala</button>
-        <form id="f-sala" class="linha"><input name="codigo" placeholder="Código" maxlength="6" required><button>Entrar</button></form>
-      </div>
-    </div>
-    <details class="painel regras"><summary>Como se joga</summary>
-      <ul>
-        <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
-        <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
-        <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
-        <li>A carta <b>MESTRA</b> vence qualquer carta, menos as do grupo A (código terminado em A).</li>
-        <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
-        <li><b>Energia:</b> começa com 1 e todos ganham +1 por rodada (máximo 5).</li>
-        <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
-          ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
-        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${80} rodadas.</li>
-      </ul>
-    </details>
-  </section>`;
-  novidadesLobby();
-  tela.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = async () => {
-    try {
-      const j = await api('partida', 'nova_ia', { nivel: b.dataset.nivel });
-      location.hash = '#partida/' + j.partida.id;
-    } catch (e) { aviso(e.message); }
-  }));
-  $('#fila').onclick = () => (S.naFila ? sairFila() : entrarFila());
-  $('#criar-sala').onclick = async () => {
-    try {
-      const j = await api('online', 'criar_sala', {});
-      location.hash = '#partida/' + j.partida.id;
-    } catch (e) { aviso(e.message); }
-  };
-  $('#f-sala').onsubmit = async (ev) => {
-    ev.preventDefault();
-    try {
-      const j = await api('online', 'entrar_sala', { codigo: new FormData(ev.target).get('codigo') });
-      location.hash = '#partida/' + j.partida.id;
-    } catch (e) { aviso(e.message); }
-  };
-}
+const NIVEIS_IA = [
+  { id: 'facil', nome: 'Fácil', desc: 'Cartas mais fracas, joga no chute' },
+  { id: 'normal', nome: 'Normal', desc: 'Cartas de todo nível, às vezes com Mestre' },
+  { id: 'dificil', nome: 'Difícil', desc: 'Cartas fortes, sempre com Mestre' },
+];
 
-async function entrarFila() {
-  try {
-    const j = await api('online', 'entrar_fila', {});
-    S.naFila = true;
-    $('#fila').textContent = 'Cancelar busca';
-    acompanharFila(j);
-  } catch (e) { aviso(e.message); }
-}
-
-async function sairFila() {
-  S.naFila = false;
-  pararTimer();
-  await api('online', 'sair_fila', {}).catch(() => {});
-  if ($('#fila')) {
-    $('#fila').textContent = 'Procurar adversário';
-    $('#fila-status').textContent = '';
-  }
-}
-
-function acompanharFila(j) {
-  if (j.partida) {
-    S.naFila = false;
-    location.hash = '#partida/' + j.partida;
-    return;
-  }
-  if (!j.na_fila || !$('#fila-status')) {
-    S.naFila = false;
-    return;
-  }
-  $('#fila-status').textContent = `Procurando... ${j.espera || 0}s`;
-  S.timer = setTimeout(async () => {
-    try { acompanharFila(await api('online', 'status_fila', { _get: {} })); } catch (e) { S.timer = setTimeout(() => acompanharFila(j), 2000); }
-  }, 1500);
-}
+// telaLobby, fila e regras: public/js/lobby.js
 
 // ---------- Coleção ----------
 // Busca por nome/versão/anime e filtro por anime (coleção e deck).
@@ -261,15 +180,17 @@ function ligarBusca(desenhar) {
 async function telaColecao() {
   const j = await api('colecao', 'minha', { _get: {} });
   const col = j.colecao;
+  const est = j.estrelas || {};
   const total = S.catalogo.cartas.length;
   const tem = Object.keys(col).length;
   const repetidas = Object.values(col).reduce((s, n) => s + Math.max(0, n - 1), 0);
   let filtro = 'todas';
+  const fundiveis = new Set(S.catalogo.cartas.filter((c) => podeFundir(c.id, col[c.id] || 0, est[c.id] || 1)).map((c) => c.id));
   const desenhar = () => {
     const busca = buscaCartas();
-    const lista = S.catalogo.cartas.filter((c) => (filtro === 'todas' || (filtro === 'tenho' ? col[c.id] : filtro === 'faltam' ? !col[c.id] : filtro === c.raridade)) && busca(c));
+    const lista = S.catalogo.cartas.filter((c) => (filtro === 'todas' || (filtro === 'fundir' ? fundiveis.has(c.id) : filtro === 'tenho' ? col[c.id] : filtro === 'faltam' ? !col[c.id] : filtro === c.raridade)) && busca(c));
     $('#grade').innerHTML = lista.map((c) => col[c.id]
-      ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true })
+      ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true, estrelas: est[c.id], selo: fundiveis.has(c.id) ? '⭐ FUNDIR' : '' })
       : `<div class="carta pequena falta r-${c.raridade}"><div class="c-codigo">${esc(c.codigo)}</div><div class="falta-txt">?</div><div class="c-rar">${RARIDADE_NOME[c.raridade]}</div><div class="falta-anime">${esc(c.visual?.emblema || '')} ${esc(c.titulo)}</div></div>`).join('') || '<p class="vazio">Nenhuma carta com esse filtro.</p>';
   };
   tela.innerHTML = `
@@ -278,10 +199,13 @@ async function telaColecao() {
       <h2>Coleção <small>${tem} de ${total} cartas</small></h2>
       <div class="barra"><span style="width:${(100 * tem / total).toFixed(1)}%"></span></div>
       <div class="filtros">
-        ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
-        <button id="vender" ${repetidas ? '' : 'disabled'}>Vender ${repetidas} repetida(s)</button>
+        ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
+        <button data-f="fundir" class="bt-fundir" title="Cartas com repetidas suficientes para ganhar estrela">⭐ Pode fundir (${fundiveis.size})</button>
+        <a class="botao" href="#album">📖 Álbum</a>
+        <button id="vender" ${repetidas ? '' : 'disabled'} title="Repetidas também servem para fundir cartas (estrelas). Clique numa carta para fundir.">Vender ${repetidas} repetida(s)</button>
       </div>
       ${filtroBuscaHTML()}
+      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>.</p>
     </div>
     <div id="grade" class="grade"></div>
   </section>`;
@@ -301,49 +225,177 @@ async function telaColecao() {
   ligarBusca(desenhar);
   $('#grade').onclick = (ev) => {
     const c = ev.target.closest('.carta[data-id]');
-    if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, col[c.dataset.id] > 1 ? `<p>Você tem ${col[c.dataset.id]} cópias.</p>` : '');
+    if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, evoluirHTML(c.dataset.id, col[c.dataset.id], est[c.dataset.id] || 1));
   };
   desenhar();
 }
 
+// Dá para fundir agora? (mesma conta do painel de fusão abaixo)
+function podeFundir(id, qtd, estrelas) {
+  if (!qtd) return false;
+  const est = Math.max(0, (estrelas || 1) - 1);
+  const r = S.cartas[id] ? S.cartas[id].raridade : 'comum';
+  const dois = (S.catalogo.fusao_2em2 || []).includes(r);
+  const custo = ((dois ? S.catalogo.custo_estrela_2em2 : S.catalogo.custo_estrela) || {})[est + 2];
+  return custo != null && qtd - 1 >= custo;
+}
+
+// Painel de fusão na carta ampliada: 3 iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
+// estrelas = nível guardado (1 = carta normal, 6 = 5★).
+function evoluirHTML(id, qtd, estrelas) {
+  const est = Math.max(0, (estrelas || 1) - 1);
+  const rep = Math.max(0, qtd - 1);
+  const r = S.cartas[id] ? S.cartas[id].raridade : 'comum';
+  const dois = (S.catalogo.fusao_2em2 || []).includes(r);
+  const n = dois ? 2 : 3;
+  const custo = ((dois ? S.catalogo.custo_estrela_2em2 : S.catalogo.custo_estrela) || {})[est + 2];
+  const b = S.catalogo.bonus_estrela;
+  const precisa = n ** (est + 1);
+  return `<div class="evoluir"><div class="estrelas-grandes">${'★'.repeat(est)}${'☆'.repeat(5 - est)}</div>
+    <p>${est ? `${est}★: +${est * b}% em todos os atributos. ` : 'Carta normal, sem estrelas. '}Você tem ${qtd} cópia(s) (${rep} repetida(s)).</p>
+    ${custo == null ? '<p class="ok">5 estrelas: nível máximo!</p>'
+      : `<button class="principal" data-evoluir="${esc(id)}" ${rep >= custo ? '' : 'disabled'}>Fundir para ${est + 1}★</button>
+         <p class="sub">${est === 0 ? `${n} cartas iguais viram 1 de 1★` : `${n} cartas de ${est}★ viram 1 de ${est + 1}★`} (${precisa} cópias no total; faltam ${Math.max(0, custo - rep)}).
+         ${est + 1}★ dá +${(est + 1) * b}% em todos os atributos.</p>`}</div>`;
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-evoluir]');
+  if (!b) return;
+  b.disabled = true;
+  try {
+    const r = await api('colecao', 'evoluir', { id: b.dataset.evoluir });
+    aviso(`Fusão feita! ${nomeAtributoCarta(b.dataset.evoluir)} agora tem ${r.estrelas - 1}★.`, 'ok');
+    fecharAmpliada();
+    if (location.hash.startsWith('#colecao')) telaColecao();
+    if (location.hash.startsWith('#album')) telaAlbum();
+  } catch (err) { aviso(err.message); b.disabled = false; }
+});
+const nomeAtributoCarta = (id) => (S.cartas[id] ? S.cartas[id].nome : id);
+const nomeAtributo = (id) => (S.atributos.find((a) => a.id === id) || { nome: id }).nome;
+
+// Bônus de sinergia de uma lista de cartas: [{anime, qtd, pct, grupo}] (anime e grupos: Akatsuki, Kage...).
+function sinergiaDeck(ids) {
+  const conta = (tab, n, grupo) => Object.entries(n).map(([anime, qtd]) => {
+    let pct = 0;
+    Object.entries(tab || {}).forEach(([min, p]) => { if (qtd >= +min) pct = p; });
+    return { anime, qtd, pct, grupo };
+  }).filter((x) => x.pct > 0).sort((a, b) => b.pct - a.pct || b.qtd - a.qtd);
+  const n = {};
+  const g = {};
+  [...new Set(ids)].forEach((id) => {
+    const c = S.cartas[id];
+    if (!c) return;
+    n[c.titulo] = (n[c.titulo] || 0) + 1;
+    (c.tags || []).forEach((t) => (g[t] = (g[t] || 0) + 1));
+  });
+  return [...conta(S.catalogo.sinergia, n, false), ...conta(S.catalogo.sinergia_grupo, g, true)];
+}
+
 // ---------- Deck ----------
-async function telaDeck() {
-  const j = await api('colecao', 'minha', { _get: {} });
+// Vários decks: espaços com nome (5 grátis, mais na Loja). O "ativo" é o que vai para as partidas.
+async function telaDeck(arg) {
+  const [j, dk] = await Promise.all([api('colecao', 'minha', { _get: {} }), api('colecao', 'decks', { _get: {} })]);
   const col = j.colecao;
-  let deck = j.deck.filter((id) => col[id]);
+  const est = j.estrelas || {};
+  let info = dk;
+  let slot = +arg || info.ativo;
+  if (!info.decks.some((d) => d.slot === slot)) slot = info.ativo;
+  const atual = () => info.decks.find((d) => d.slot === slot);
+  let deck = atual().cartas.filter((id) => col[id]);
+  let mudou = false;
   const tam = S.catalogo.tamanho_deck;
   const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
+  const espacos = () => {
+    $('#dk-espacos').innerHTML = info.decks.map((d) => `<button class="dk-espaco ${d.slot === slot ? 'sel' : ''}" data-slot="${d.slot}">
+      ${d.ativo ? '<i class="dk-ativo">EM USO</i>' : ''}<b>${esc(d.nome)}</b>
+      <small>${d.vazio ? 'vazio' : d.valido ? `${d.cartas.length} cartas · força ${d.forca}` : 'incompleto'}</small></button>`).join('')
+      + (info.preco_espaco !== null ? `<button class="dk-espaco comprar" id="dk-comprar">＋ Novo espaço<small>🪙 ${info.preco_espaco} moedas</small></button>` : '');
+    const d = atual();
+    $('#dk-nome').value = d.nome;
+    $('#dk-usar').hidden = d.ativo;
+    $('#dk-usar').disabled = mudou || !d.valido;
+    $('#dk-usar').title = mudou ? 'Salve o deck antes' : d.valido ? '' : 'Complete e salve o deck antes';
+  };
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
-    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    const sin = sinergiaDeck(deck);
+    $('#sinergia').innerHTML = sin.length
+      ? sin.map((x) => `<span class="chip ${x.grupo ? 'grupo' : ''}">${x.grupo ? '🔗' : '🎌'} ${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
+        + `<span class="sub sin-teto">Anime e grupos somam, até +${S.catalogo.sinergia_teto || 6}% por carta.</span>`
+      : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime, ou 2 do mesmo grupo (Akatsuki, Kage...), para ganhar bônus.</span>`;
     const busca = buscaCartas();
-    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos })).join('');
+    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
     $('#salvar-deck').disabled = deck.length !== tam;
+    $('#dk-status').textContent = mudou ? '● Alterações não salvas' : '';
+    $('#dk-status').className = 'dk-status ' + (mudou ? 'ruim' : 'ok');
+    espacos();
   };
   tela.innerHTML = `
   <section>
     <div class="cabecalho">
-      <h2>Meu deck <small id="deck-cont"></small></h2>
-      <p class="sub">Monte um deck com ${tam} cartas diferentes (no máximo 1 Mestra). Clique numa carta para tirar ou pôr.</p>
-      <div class="filtros"><button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button></div>
+      <h2>Meus decks <small id="deck-cont"></small></h2>
+      <p class="sub">Você tem ${info.espacos} espaços de deck (até ${info.max}; compre mais aqui ou na Loja). Cada deck tem ${tam} cartas diferentes, no máximo 1 Mestre e 1 Divina. O deck <b>em uso</b> é o que vai para as partidas.</p>
+      <div id="dk-espacos" class="dk-espacos"></div>
+      <div class="dk-barra">
+        <input id="dk-nome" class="dk-nome" maxlength="24" placeholder="Nome do deck">
+        <button id="auto">Montar o mais forte</button><button id="salvar-deck" class="principal">Salvar deck</button>
+        <button id="dk-usar">✓ Usar nas partidas</button><span id="dk-status" class="dk-status"></span>
+      </div>
     </div>
-    <h3>No deck</h3><div id="no-deck" class="grade"></div>
+    <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade"></div>
     <h3>Fora do deck</h3>${filtroBuscaHTML()}<div id="fora" class="grade"></div>
   </section>`;
-  tela.onclick = (ev) => {
+  tela.onclick = async (ev) => {
+    const sb = ev.target.closest('[data-slot]');
+    if (sb) {
+      if (mudou && !confirmarClique(sb, 'Clique de novo: perde o que não salvou')) return;
+      location.hash = '#deck/' + sb.dataset.slot;
+      return;
+    }
+    const cb = ev.target.closest('#dk-comprar');
+    if (cb) {
+      if (!confirmarClique(cb, `Clique de novo para pagar 🪙 ${info.preco_espaco}`)) return;
+      try {
+        const r = await api('colecao', 'comprar_espaco', {});
+        atualizarPerfil(r.usuario);
+        info = r;
+        aviso(`Novo espaço de deck! (-${r.pago} moedas)`, 'ok');
+        espacos();
+      } catch (e) { aviso(e.message); }
+      return;
+    }
     const c = ev.target.closest('.carta[data-id]');
     if (!c || !$('#no-deck')) return;
     const id = c.dataset.id;
     if (deck.includes(id)) deck = deck.filter((x) => x !== id);
     else if (deck.length >= tam) return aviso(`O deck já tem ${tam} cartas.`);
-    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Mestra no deck.');
+    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Mestre no deck.');
+    else if (S.cartas[id].raridade === 'divina' && deck.some((x) => S.cartas[x].raridade === 'divina')) return aviso('Só cabe 1 carta Divina no deck.');
     else deck.push(id);
+    mudou = true;
     desenhar();
   };
   ligarBusca(desenhar);
-  $('#auto').onclick = async () => { deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck; desenhar(); };
+  $('#auto').onclick = async () => {
+    deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck;
+    mudou = true;
+    desenhar();
+    if (deck.length < tam) aviso(`Sua coleção só tem ${deck.length} cartas que cabem juntas no deck (no máximo 1 Mestre e 1 Divina). Abra pacotes na Loja para completar as ${tam}.`);
+  };
   $('#salvar-deck').onclick = async () => {
-    try { await api('colecao', 'salvar_deck', { cartas: deck }); aviso('Deck salvo!', 'ok'); } catch (e) { aviso(e.message); }
+    try {
+      info = await api('colecao', 'salvar_deck', { slot, cartas: deck, nome: $('#dk-nome').value });
+      mudou = false;
+      aviso('Deck salvo!', 'ok');
+      desenhar();
+    } catch (e) { aviso(e.message); }
+  };
+  $('#dk-nome').onchange = async () => {
+    try { info = await api('colecao', 'renomear_deck', { slot, nome: $('#dk-nome').value }); espacos(); } catch (e) { aviso(e.message); }
+  };
+  $('#dk-usar').onclick = async () => {
+    try { info = await api('colecao', 'ativar_deck', { slot }); aviso(`"${atual().nome}" agora é o deck das partidas.`, 'ok'); espacos(); } catch (e) { aviso(e.message); }
   };
   desenhar();
 }
@@ -354,36 +406,158 @@ async function telaLoja() {
   tela.innerHTML = `
   <section>
     <div class="cabecalho"><h2>Loja</h2><p class="sub">Use as moedas ganhas nas partidas para abrir pacotes.</p></div>
+    ${destaqueHTML(j.destaque, true)}
+    ${S.usuario.admin ? `<div class="filtros dq-admin"><label>Trocar o anime da semana (admin): <select id="dq-anime">${j.animes.map((a) => `<option ${a === j.destaque.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>` : ''}
     <div class="pacotes">${j.pacotes.map((p) => `
-      <div class="pacote p-${esc(p.id)}">
-        <div class="pac-arte">${esc(p.qtd_cartas)}<small>cartas</small></div>
+      <div class="pacote p-${esc(p.id)} ${p.evento ? 'p-evento' : ''}">
+        <div class="pac-arte">${p.destaque ? `<span class="pac-emblema">${esc(j.destaque.emblema)}</span>` : ''}${p.evento ? `<span class="pac-emblema">${esc(p.emblema)}</span>` : ''}${esc(p.qtd_cartas)}<small>cartas</small></div>
+        ${p.destaque ? `<span class="pac-selo">⭐ Só esta semana</span>` : ''}${p.evento ? `<span class="pac-selo ev">🎪 ${esc(p.evento_nome)} · até ${dataBR(p.fim)}</span>` : ''}
         <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
-        <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v}%</b></li>`).join('')}</ul>
+        <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%</b></li>`).join('')}</ul>
         <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.desconto ? `<s>${p.preco_normal}</s> ` : ''}${p.preco} moedas</button>
         ${p.desconto ? `<p class="ok">Evento: ${p.desconto}% de desconto!</p>` : ''}
       </div>`).join('')}
     </div>
     <div id="abertura"></div>
+    <div id="dk-loja"></div>
+    <div class="cabecalho visual-cab"><h2>Visual</h2><p class="sub">Só aparência, não muda o jogo. A <b>arena</b> é o fundo da sua partida e o <b>verso</b> são as costas das suas cartas, que o rival também vê.</p></div>
+    <div id="visuais"></div>
   </section>`;
+  desenharVisuais();
+  lojaEspacos();
+  const dqSel = $('#dq-anime');
+  if (dqSel) dqSel.onchange = async () => {
+    try {
+      await api('loja', 'definir_destaque', { anime: dqSel.value });
+      aviso(`Anime da semana agora é ${dqSel.value}.`, 'ok');
+      telaLoja();
+    } catch (e) { aviso(e.message); }
+  };
   tela.querySelectorAll('[data-pacote]').forEach((b) => (b.onclick = async () => {
     b.disabled = true;
     try {
       const r = await api('loja', 'abrir', { pacote: b.dataset.pacote });
-      const ab = $('#abertura');
-      ab.innerHTML = `<h3>Você tirou:</h3><div class="grade revelar">${r.cartas.map((id, i) => `<div class="virar" style="animation-delay:${i * 0.35}s">${cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true, nova: r.novas[i] })}</div>`).join('')}</div>`;
-      ab.scrollIntoView({ behavior: 'smooth' });
+      revelarPacote(r.cartas, r.novas, () => {
+        const ab = $('#abertura');
+        if (!ab) return;
+        ab.innerHTML = `<h3>Você tirou:</h3><div class="grade revelar">${r.cartas.map((id, i) => `<div class="virar brilho-${esc(S.cartas[id].raridade)}" style="animation-delay:${i * 0.35}s">${cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true, nova: r.novas[i] })}</div>`).join('')}</div>`;
+        r.cartas.forEach((id, i) => { Som.tocar('virar', i * 350); if (S.cartas[id].raridade === 'rara') Som.tocar('rara', i * 350 + 250); });
+        ab.scrollIntoView({ behavior: 'smooth' });
+      });
     } catch (e) { aviso(e.message); }
     b.disabled = false;
+  }));
+}
+
+// Espaços de deck à venda na Loja.
+async function lojaEspacos() {
+  const caixa = $('#dk-loja');
+  if (!caixa) return;
+  const dk = await api('colecao', 'decks', { _get: {} }).catch(() => null);
+  if (!dk) return;
+  caixa.innerHTML = `<div class="painel dk-loja"><span class="modo-icone">🗂️</span>
+    <div><h3>Espaço de deck extra</h3><p>Você tem <b>${dk.espacos}</b> de ${dk.max} espaços. Monte decks diferentes (um por anime, um para o ranqueado...) e troque no Início antes de jogar.</p></div>
+    ${dk.preco_espaco !== null ? `<button class="principal" id="dk-comprar-loja">Comprar por ${dk.preco_espaco} moedas</button>` : '<span class="ok">Máximo atingido</span>'}</div>`;
+  const b = $('#dk-comprar-loja');
+  if (b) b.onclick = async () => {
+    if (!confirmarClique(b, `Clique de novo para pagar 🪙 ${dk.preco_espaco}`)) return;
+    try {
+      const r = await api('colecao', 'comprar_espaco', {});
+      atualizarPerfil(r.usuario);
+      aviso(`Novo espaço de deck! Agora você tem ${r.espacos}.`, 'ok');
+      lojaEspacos();
+    } catch (e) { aviso(e.message); }
+  };
+}
+
+// Arenas e versos: comprar e escolher.
+async function desenharVisuais(dados) {
+  const caixa = $('#visuais');
+  if (!caixa) return;
+  const j = dados || await api('loja', 'visuais', { _get: {} });
+  const botao = (tipo, i) => i.usando ? '<span class="ok">✓ Em uso</span>'
+    : i.tenho ? `<button data-usar="${tipo}:${esc(i.id)}">Usar</button>`
+    : i.preco < 0 ? '<span class="exclusivo">🏆 Prêmio de temporada</span>'
+    : `<button class="principal" data-comprar="${tipo}:${esc(i.id)}">Comprar por ${i.preco} 🪙</button>`;
+  const aleat = j.escolha.arena === 'aleatoria';
+  caixa.innerHTML = `
+    <h3>Arenas</h3>
+    <div class="visuais-grade">
+      <div class="vis-item ${aleat ? 'usando' : ''}"><div class="vis-arena aleatoria"><span>🎲</span></div><b>Aleatória</b><small>Uma das suas arenas, sorteada a cada partida</small>
+        ${aleat ? '<span class="ok">✓ Em uso</span>' : '<button data-usar="arena:aleatoria">Usar</button>'}</div>
+      ${j.arenas.map((a) => `<div class="vis-item ${a.usando ? 'usando' : ''} ${a.tenho ? '' : 'bloq'}">
+        <div class="vis-arena partida-mini${semDesenho(a) ? ' sem-desenho' : ''}" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : semDesenho(a) ? `style="background:${fundoReserva(a, 'arena')}"` : ''}><span>${esc(a.icone)}</span></div>
+        <b>${esc(a.nome)}</b>${a.anime ? `<small>${esc(a.anime)}</small>` : ''}${a.preco ? '' : '<small>Grátis</small>'}${botao('arena', a)}</div>`).join('')}
+    </div>
+    <h3>Versos das cartas</h3>
+    <div class="visuais-grade versos">
+      ${j.versos.map((v) => `<div class="vis-item ${v.usando ? 'usando' : ''} ${v.tenho ? '' : 'bloq'}">
+        ${versoHTML('', v)}<b>${esc(v.icone)} ${esc(v.nome)}</b>${v.anime ? `<small>${esc(v.anime)}</small>` : ''}${v.preco ? '' : '<small>Grátis</small>'}${botao('verso', v)}</div>`).join('')}
+    </div>`;
+  caixa.querySelectorAll('[data-usar],[data-comprar]').forEach((b) => (b.onclick = async () => {
+    const comprar = !!b.dataset.comprar;
+    const [tipo, id] = (b.dataset.comprar || b.dataset.usar).split(':');
+    b.disabled = true;
+    try {
+      const r = await api('loja', comprar ? 'comprar_visual' : 'usar_visual', { tipo, id });
+      if (comprar) aviso('Comprado e já em uso!', 'ok');
+      desenharVisuais(r);
+    } catch (e) { aviso(e.message); b.disabled = false; }
   }));
 }
 
 // ---------- Ranking ----------
 async function telaRanking() {
   const j = await api('conta', 'ranking', { _get: {} });
-  tela.innerHTML = `<section><div class="cabecalho"><h2>Ranking online</h2></div>
-    <table class="ranking"><tr><th>#</th><th>Jogador</th><th>Pontos</th><th>V</th><th>D</th></tr>
-    ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td>${esc(r.nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
-    </table></section>`;
+  const t = j.temporada;
+  const eu = j.eu;
+  const d = eu.divisao;
+  const divs = Object.fromEntries(j.divisoes.map((x) => [x.id, x]));
+  const dias = Math.floor(t.segundos_restantes / 86400);
+  const horas = Math.floor((t.segundos_restantes % 86400) / 3600);
+  const itemHTML = (i) => `<span class="rq-item" title="${i.tipo === 'arena' ? 'Arena' : 'Verso'} exclusivo">${esc(i.icone)} ${esc(i.nome)}</span>`;
+  tela.innerHTML = `<section class="ranqueado">
+    <div class="painel rq-topo">
+      <div><h2>🏆 Ranqueado · ${esc(t.nome)}</h2>
+        <p>Termina em <b>${dias} dia${dias === 1 ? '' : 's'} e ${horas}h</b>. Partidas <b>Online</b> valem pontos, conforme o rival: contra alguém do seu nível, +${j.regras.vitoria} na vitória e −${j.regras.derrota} na derrota.
+          Vencer alguém mais forte dá até +${j.regras.vitoria_max}; perder para alguém mais fraco tira até −${j.regras.derrota_max} (e perder para um mais forte, só −${j.regras.derrota_min}).
+        Cada divisão tem ${j.regras.niveis} níveis (IV → I) de ${j.regras.pontos_nivel} pontos; Grão-Mestre não tem teto. No fim, cada um ganha o prêmio da divisão em que terminou, e os pontos voltam metade do caminho até ${j.regras.inicial}.</p></div>
+      ${S.usuario.admin ? '<button id="rq-encerrar">Encerrar temporada agora (admin)</button>' : ''}
+    </div>
+    <div class="rq-meio">
+      <div class="painel rq-eu div-${d.id}">
+        <div class="rq-emblema">${d.icone}</div>
+        <div class="rq-info"><small>Sua divisão</small><h3>${esc(d.rotulo || d.nome)}</h3><b>${eu.pontos} pontos</b>
+          <div class="rq-barra"><i style="width:${d.progresso}%"></i></div>
+          <small>${d.proxima ? `Faltam <b>${d.proxima.faltam}</b> para ${d.proxima.icone} ${esc(d.proxima.nome)}` : 'Divisão máxima!'}</small>
+          <small>${eu.jogos ? `${eu.jogos} partida${eu.jogos > 1 ? 's' : ''} ranqueada${eu.jogos > 1 ? 's' : ''} nesta temporada` : 'Jogue 1 partida Online para entrar no ranking e ganhar prêmio.'}</small>
+        </div>
+        <button data-ir="lobby" class="principal">🌐 Jogar Online</button>
+      </div>
+      <div class="painel rq-premios"><h3>Prêmios da temporada</h3>
+        ${[...j.divisoes].reverse().map((x) => `<div class="rq-premio ${x.id === d.id ? 'atual' : ''}">
+          <span class="rq-div">${x.icone} <b>${esc(x.nome)}</b><small>${x.min}+</small></span>
+          <span>🪙 ${x.premio.moedas || 0}</span><span class="rq-itens">${(x.premio.itens || []).map(itemHTML).join('')}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="painel"><h3>Ranking da temporada</h3>
+      ${j.ranking.length ? `<table class="ranking"><tr><th>#</th><th>Jogador</th><th>Divisão</th><th>Pontos</th><th>V</th><th>D</th></tr>
+      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}">${esc(r.nome)}</a></td><td>${divs[r.divisao].icone} ${esc(r.rotulo || divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
+      </table>` : '<p class="sub">Ninguém jogou Online nesta temporada ainda. Seja o primeiro!</p>'}
+    </div>
+    ${j.historico.length ? `<div class="painel"><h3>Suas temporadas</h3><table class="ranking"><tr><th>Temporada</th><th>Divisão</th><th>Pontos</th><th>Posição</th></tr>
+      ${j.historico.map((h) => `<tr><td>${esc(h.nome)}</td><td>${divs[h.divisao] ? divs[h.divisao].icone + ' ' + esc(divs[h.divisao].nome) : esc(h.divisao)}</td><td>${h.pontos}</td><td>${h.posicao}º</td></tr>`).join('')}</table></div>` : ''}
+  </section>`;
+  tela.querySelectorAll('[data-ir]').forEach((b) => (b.onclick = () => (location.hash = '#' + b.dataset.ir)));
+  const be = $('#rq-encerrar');
+  if (be) be.onclick = async () => {
+    be.disabled = true;
+    try {
+      const r = await api('admin', 'encerrar_temporada', {});
+      aviso(`Temporada encerrada: ${r.premiados.length} jogador(es) premiado(s). Começou a ${r.nova.nome}.`, 'ok');
+      telaRanking();
+    } catch (e) { aviso(e.message); be.disabled = false; }
+  };
 }
 
 // ---------- Partida ----------
@@ -395,18 +569,31 @@ const MOTIVOS = {
 async function telaPartida(id) {
   S.partida = { id, vista: -1, revelando: false, pendente: null };
   tela.innerHTML = `
-  <section class="partida">
+  <section class="partida" id="partida-tela">
     <div class="placar">
-      <div class="lado eu"><span>Você</span><b id="n-minhas">-</b><span class="energia" id="e-minha" title="Energia"></span></div>
-      <div class="meio"><div id="rodada"></div><div id="mesa"></div><div id="relogio"></div></div>
-      <div class="lado ele"><span id="nome-op">Oponente</span><b id="n-dele">-</b><span class="energia" id="e-dele" title="Energia do rival"></span></div>
+      <div class="lado eu">
+        <div class="l-num"><b id="n-minhas">-</b><small>cartas</small></div>
+        <div class="l-info"><div class="l-nome">Você</div><div class="l-venc">🏆 <b id="v-minhas">0</b> rodadas vencidas</div>
+          <div class="l-energia" title="Energia paga os golpes."><span>⚡ Energia <b id="et-minha"></b></span><span class="energia" id="e-minha"></span><small id="prox-energia"></small></div>
+          <div class="l-seq" id="seq-derrotas"></div></div>
+      </div>
+      <div class="meio"><div id="rodada"></div><div id="arena"></div><div id="mesa"></div><div id="relogio"></div></div>
+      <div class="lado ele">
+        <div class="l-num"><b id="n-dele">-</b><small>cartas</small></div>
+        <div class="l-info"><div class="l-nome" id="nome-op">Oponente</div><div class="l-venc">🏆 <b id="v-dele">0</b> rodadas vencidas</div>
+          <div class="l-energia"><span>⚡ Energia <b id="et-dele"></b></span><span class="energia" id="e-dele"></span></div></div>
+      </div>
     </div>
-    <div class="mesa-jogo">
-      <div id="minha-carta"></div>
-      <div id="centro"><div id="msg"></div></div>
+    <div class="cabo" title="Suas cartas x cartas do rival"><span id="cabo-eu"></span><span id="cabo-mesa"></span><span id="cabo-ele"></span></div>
+    <p class="regra-vitoria" id="regra-vitoria"></p>
+    <div class="mesa-jogo" id="mesa-jogo">
+      <div class="monte meu"><div class="pilha" id="pilha-minha"></div><div class="monte-txt">Seu monte</div></div>
+      <div class="col-eu"><div id="minha-carta"></div><div id="golpe"></div></div>
+      <div id="centro"><div id="msg"></div><div class="monte mesa-centro" id="monte-mesa" hidden><div class="pilha" id="pilha-mesa"></div><div class="monte-txt">Na mesa (empate)</div></div></div>
       <div id="carta-dele"></div>
+      <div class="monte dele"><div class="pilha" id="pilha-dele"></div><div class="monte-txt" id="monte-dele-txt">Monte do rival</div></div>
     </div>
-    <div class="acoes"><button id="desistir" class="discreto">Desistir</button></div>
+    <div class="acoes"><button id="desistir" class="discreto">🏳 Desistir</button></div>
   </section>`;
   $('#desistir').onclick = async () => {
     if (!confirmarDesistir()) return;
@@ -415,12 +602,22 @@ async function telaPartida(id) {
   await buscarPartida();
 }
 
+// Ação que pede um segundo clique (sem janela do navegador): o botão mostra o aviso por 3 s.
+function confirmarClique(b, texto) {
+  if (b.dataset.confirmar) return true;
+  const antes = b.innerHTML;
+  b.dataset.confirmar = '1';
+  b.innerHTML = `<b>${esc(texto)}</b>`;
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.innerHTML = antes; } }, 3000);
+  return false;
+}
+
 function confirmarDesistir() {
   const b = $('#desistir');
   if (b.dataset.confirmar) return true;
   b.dataset.confirmar = '1';
-  b.textContent = 'Clique de novo para desistir';
-  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = 'Desistir'; } }, 3000);
+  b.textContent = 'Clique de novo para desistir (conta como derrota)';
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = '🏳 Desistir'; } }, 3000);
   return false;
 }
 
@@ -444,25 +641,51 @@ function agendarBusca(ms) {
 function mostrarPartida(p) {
   if (!S.partida || S.partida.id !== p.id || !$('#minha-carta')) return;
   const sp = S.partida;
+  S.travaPartida = p.status === 'fim' || (p.jogo && p.jogo.fim) ? null : p.id;
   $('#nome-op').textContent = p.oponente ? p.oponente.nome : 'Aguardando...';
+  chatPartida(p);
   if (p.status === 'aguardando') {
     $('#minha-carta').innerHTML = versoHTML();
     $('#carta-dele').innerHTML = versoHTML('?');
-    $('#msg').innerHTML = `<div class="codigo-sala">Código da sala<b>${esc(p.codigo_sala)}</b></div><p>Passe o código para o seu amigo entrar.</p>`;
+    if (!$('#sala-amigos')) $('#msg').innerHTML = `<div class="codigo-sala">Código da sala<b>${esc(p.codigo_sala)}</b></div><p>Passe o código para o seu amigo entrar, ou chame um amigo online.</p>`;
+    salaConvidados(p);
     $('#desistir').textContent = 'Cancelar sala';
     return agendarBusca(1500);
   }
   const g = p.jogo;
   if (!g) return;
+  // Par ou ímpar: decide quem começa.
+  const pi = g.parimpar;
+  if (pi && pi.pendente && !g.fim) { // (partida que acabou no par ou ímpar, por desistência ou tempo, vai direto para o fim)
+    atualizarPlacar(g);
+    telaParImpar(p, g);
+    coachTutorial(p, g, 'parimpar');
+    // contra o computador nada muda até você jogar; no online confere o rival
+    return p.modo === 'ia' ? undefined : agendarBusca(1500);
+  }
+  if (pi && !pi.pendente && !sp.piVisto) {
+    sp.piVisto = true;
+    const chave = 'pi-' + p.id;
+    // só anima se ainda não viu (recarregar no meio da partida não repete)
+    if (!g.ultima && !sessionStorage.getItem(chave)) {
+      sessionStorage.setItem(chave, '1');
+      atualizarPlacar(g);
+      resultadoParImpar(pi, p, () => { if (S.partida === sp) mostrarPartida(p); });
+      return;
+    }
+  }
+  $('#parimpar')?.remove();
   // Ao abrir a tela, não repete a última rodada já jogada.
   if (sp.vista === -1) sp.vista = g.ultima ? g.ultima.rodada : 0;
   if (sp.revelando) { sp.pendente = p; return; }
+  atualizarPlacar(g);
   // Uma rodada nova foi decidida: mostra as duas cartas antes de seguir.
   if (g.ultima && g.ultima.rodada > sp.vista) {
     sp.vista = g.ultima.rodada;
     sp.revelando = true;
     sp.pendente = null;
     revelar(g, p);
+    coachTutorial(p, g, 'revelar');
     setTimeout(() => {
       sp.revelando = false;
       if (S.partida === sp) mostrarPartida(sp.pendente || p);
@@ -470,40 +693,254 @@ function mostrarPartida(p) {
     if (!g.fim) agendarBusca(1200);
     return;
   }
-  $('#n-minhas').textContent = g.minhas;
-  $('#n-dele').textContent = g.dele;
-  $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
-  $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
+
   if (g.fim) return fimDePartida(p, g);
   const h = g.habilidade;
   if (sp.armada && !(h && h.pode && h.quando === 'jogada' && g.minha_vez)) sp.armada = false;
-  $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada });
-  $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML();
+  $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada, estrelas: g.estrelas });
+  const rgs = p.historia ? (p.historia.regras || (p.historia.regra ? [p.historia.regra] : [])) : [];
+  rgs.forEach((rg) => {
+    const bt = rg.atributo && $('#minha-carta').querySelector(`[data-atributo="${rg.atributo}"]`);
+    if (!bt) return;
+    if (rg.tipo === 'bloqueio') { bt.disabled = true; bt.classList.add('bloqueado'); bt.title = `Bloqueado pela regra ${rg.nome}`; }
+    if (rg.tipo === 'invertido') { bt.classList.add('invertido'); bt.title = `Regra ${rg.nome}: aqui vence o MENOR valor`; }
+  });
+  const ex = g.extras_carta || {};
+  const chips = [];
+  rgs.forEach((rg) => chips.push(`<span class="chip regra" title="${esc(rg.texto || '')}">📜 ${esc(rg.nome)}: ${esc(rg.texto || '')}</span>`));
+  if (ex.casa) chips.push(`<span class="chip">🏠 ${esc(g.carta.titulo)} +${ex.casa}%</span>`);
+  if (p.torneio) chips.push(`<span class="chip torneio">🏆 Torneio · ${esc(p.torneio.fase)}</span>`);
+  if (ex.sinergia) chips.push(`<span class="chip">🔗 Sinergia +${ex.sinergia}%</span>`);
+  if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
+  const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
+  $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: g.trunfo ? 'REVELADA' : 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
+  const sp0 = S.partida || {};
+  const ganhouEnergia = sp0.energiaAnt != null && g.energia > sp0.energiaAnt;
+  sp0.energiaAnt = g.energia;
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
+  if (ganhouEnergia) Som.tocar('energia');
+  if (ganhouEnergia && !semAnimacao()) { const e = $('#e-minha'); e.classList.remove('ganhou'); void e.offsetWidth; e.classList.add('ganhou'); }
   $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
+  $('#et-minha').textContent = `${g.energia}/${g.energia_max}`;
+  $('#prox-energia').textContent = g.energia >= g.energia_max ? '(cheia)'
+    : g.energia_cada > 1 ? `+1 em ${g.energia_em} rodada${g.energia_em > 1 ? 's' : ''}` : '';
+  $('#seq-derrotas').textContent = g.seq_derrotas >= 1 && g.energia_sequencia
+    ? (g.seq_derrotas + 1 >= g.energia_sequencia ? `Perdeu ${g.seq_derrotas} seguida${g.seq_derrotas > 1 ? 's' : ''}: se perder a próxima, ganha +1 ⚡ extra` : '') : '';
+  $('#et-dele').textContent = `${g.energia_dele}/${g.energia_max}`;
+  $('#golpe').innerHTML = painelHab(h, g, sp);
   relogio(p, g);
   if (g.minha_vez) {
-    $('#msg').innerHTML = `<b>Sua vez!</b><br>Escolha um atributo da sua carta.${painelHab(h, g, sp)}`;
-    $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
+    $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${chipsHTML}`;
+    $('#minha-carta').querySelectorAll('[data-atributo]:not(.bloqueado)').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
+    // Mestre: com a carta Mestre na mão, declara sem escolher atributo. A carta do rival é revelada:
+    // comum perde, grupo A vence; se for outra carta Mestre, aí sim quem declarou escolhe o atributo.
+    if (g.trunfo) {
+      $('#msg').innerHTML = `<b class="sua-vez">👑 Mestre!</b><br>A carta do rival também é <b>Mestre</b>.<br>Escolha o atributo para decidir.${chipsHTML}`;
+    } else if (g.carta.mestra && !rgs.some((rg) => rg.tipo === 'sem_capita')) {
+      $('#msg').insertAdjacentHTML('beforeend', `<div class="trunfo-box"><button class="trunfo" id="b-trunfo">👑 Mestre!</button>
+        <small>Sua carta Mestre vence qualquer carta, menos as do grupo A. Se o rival também tiver Mestre, você escolhe o atributo.</small></div>`);
+      $('#b-trunfo').onclick = () => trunfo(p.id);
+    }
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
     if (p.modo !== 'ia') agendarBusca(2000); // confere o tempo e desistências
+    coachTutorial(p, g, 'vez');
   } else {
-    $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...`;
+    coachTutorial(p, g, 'espera');
+    $('#msg').innerHTML = g.trunfo_dele
+      ? `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> declarou 👑 Mestre!<br>Sua carta também é Mestre: ele escolhe o atributo...${chipsHTML}`
+      : `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
     agendarBusca(1000);
   }
+}
+
+// ---------- Par ou ímpar (quem começa) ----------
+// 4: não existe emoji de 4 dedos com o polegar dobrado (🖖 mostra os 5), então é um desenho próprio
+const MAOS = ['✊', '☝️', '✌️', '🤟', '<svg class="pi-svg" viewBox="0 0 36 36" width="1em" height="1em" aria-label="4 dedos" role="img"><g fill="#ffc83d" stroke="#c98a00" stroke-width="1.3" stroke-linejoin="round"><rect x="6.6" y="4.5" width="5.4" height="18" rx="2.7"/><rect x="12.2" y="1" width="5.4" height="21" rx="2.7"/><rect x="17.8" y="1.8" width="5.4" height="20" rx="2.7"/><rect x="23.4" y="5.5" width="5.2" height="17" rx="2.6"/><rect x="6" y="14" width="23.2" height="21" rx="8"/><rect x="4.4" y="19.5" width="17.5" height="6.6" rx="3.3" transform="rotate(-10 13 22.8)"/></g></svg>', '🖐️'];
+const PI_NOME = { par: 'PAR', impar: 'ÍMPAR' };
+
+function caixaParImpar() {
+  let d = $('#parimpar');
+  if (!d) {
+    d = document.createElement('div');
+    d.id = 'parimpar';
+    ($('#partida-tela') || document.body).appendChild(d);
+  }
+  return d;
+}
+
+function telaParImpar(p, g) {
+  const pi = g.parimpar;
+  const sp = S.partida;
+  const d = caixaParImpar();
+  // só redesenha quando algo muda (senão a janela pisca a cada consulta ao servidor)
+  const chave = JSON.stringify([pi.minha, pi.dele, pi.meu_num, sp.piEscolha || null, g.prazo]);
+  if (d.dataset.chave === chave) return;
+  d.dataset.chave = chave;
+  const rival = esc(p.oponente ? p.oponente.nome : 'Rival');
+  if (pi.meu_num !== null) {
+    d.innerHTML = `<div class="pi-caixa"><h2>Par ou ímpar</h2>
+      <p>Você é <b>${PI_NOME[pi.minha]}</b> e jogou <span class="pi-mao">${MAOS[pi.meu_num]}</span> <b>${pi.meu_num}</b></p>
+      <p class="pi-espera">Esperando ${rival}... <span id="relogio-pi"></span></p></div>`;
+    relogioPi(p, g);
+    return;
+  }
+  sp.piEscolha = pi.minha || sp.piEscolha || null;
+  const fixa = !!pi.minha;
+  d.innerHTML = `<div class="pi-caixa"><h2>Par ou ímpar</h2>
+    <p>Quem ganhar escolhe o atributo da 1ª rodada. <span id="relogio-pi"></span></p>
+    ${fixa ? `<p class="pi-fixa">${rival} escolheu ${PI_NOME[pi.dele]}: você é <b>${PI_NOME[pi.minha]}</b></p>`
+      : `<div class="pi-lados">${['par', 'impar'].map((x) => `<button data-pi="${x}" class="${sp.piEscolha === x ? 'ativo' : ''}">${PI_NOME[x]}</button>`).join('')}</div>`}
+    <p class="sub">${sp.piEscolha ? 'Agora escolha quantos dedos:' : 'Escolha par ou ímpar e depois quantos dedos:'}</p>
+    <div class="pi-numeros">${MAOS.map((m, n) => `<button data-n="${n}" ${sp.piEscolha ? '' : 'disabled'}><span>${m}</span>${n}</button>`).join('')}</div></div>`;
+  d.querySelectorAll('[data-pi]').forEach((b) => (b.onclick = () => { sp.piEscolha = b.dataset.pi; telaParImpar(p, g); }));
+  d.querySelectorAll('[data-n]').forEach((b) => (b.onclick = async () => {
+    pararTimer();
+    try {
+      mostrarPartida((await api('partida', 'parimpar', { id: p.id, escolha: sp.piEscolha, numero: +b.dataset.n })).partida);
+    } catch (e) { aviso(e.message); buscarPartida(); }
+  }));
+  relogioPi(p, g);
+}
+
+function relogioPi(p, g) {
+  const r = $('#relogio-pi');
+  clearInterval(relogioPi.i);
+  if (!r || !g.prazo) return;
+  const fim = Date.now() + (g.prazo - p.agora) * 1000;
+  const tic = () => { const s = Math.max(0, Math.ceil((fim - Date.now()) / 1000)); r.textContent = `⏱ ${s}s`; };
+  tic();
+  relogioPi.i = setInterval(() => (r.isConnected ? tic() : clearInterval(relogioPi.i)), 250);
+}
+
+// Animação: as duas mãos balançam, abrem com os números, aparece a soma e quem começa.
+function resultadoParImpar(pi, p, depois) {
+  const d = caixaParImpar();
+  const rival = esc(p.oponente ? p.oponente.nome : 'Rival');
+  const eu = pi.comeco === 'eu';
+  d.innerHTML = `<div class="pi-caixa pi-resultado"><h2>Par ou ímpar</h2>
+    <div class="pi-duelo">
+      <div class="pi-lado"><small>Você · ${PI_NOME[pi.minha]}</small><span class="pi-mao grande balanca" id="pi-m1">✊</span><b id="pi-n1">?</b></div>
+      <div class="pi-mais">+</div>
+      <div class="pi-lado"><small>${rival} · ${PI_NOME[pi.dele]}</small><span class="pi-mao grande balanca" id="pi-m2">✊</span><b id="pi-n2">?</b></div>
+    </div>
+    <p class="pi-soma" id="pi-soma">&nbsp;</p><p class="pi-quem" id="pi-quem">&nbsp;</p></div>`;
+  const rapido = semAnimacao();
+  setTimeout(() => {
+    d.querySelectorAll('.balanca').forEach((m) => m.classList.remove('balanca'));
+    $('#pi-m1').innerHTML = MAOS[pi.meu_num]; $('#pi-n1').textContent = pi.meu_num;
+    $('#pi-m2').innerHTML = MAOS[pi.dele_num]; $('#pi-n2').textContent = pi.dele_num;
+    d.querySelectorAll('.pi-mao').forEach((m) => m.classList.add('abre'));
+  }, rapido ? 0 : 1100);
+  setTimeout(() => { $('#pi-soma').innerHTML = `${pi.meu_num} + ${pi.dele_num} = <b>${pi.soma}</b> → deu <b>${PI_NOME[pi.deu]}</b>`; }, rapido ? 0 : 1700);
+  setTimeout(() => {
+    const q = $('#pi-quem');
+    q.innerHTML = eu ? '🎉 Você começa escolhendo!' : `${rival} começa escolhendo.`;
+    q.classList.add(eu ? 'ok' : 'ruim');
+  }, rapido ? 0 : 2200);
+  setTimeout(() => { d.remove(); depois(); }, rapido ? 1500 : 3800);
+}
+
+function atualizarPlacar(g) {
+  $('#n-minhas').textContent = g.minhas;
+  $('#n-dele').textContent = g.dele;
+  $('#v-minhas').textContent = g.vencidas || 0;
+  const vis = g.visual || {};
+  $('#pilha-minha').innerHTML = pilhaHTML(g.minhas, vis.verso_meu);
+  $('#pilha-dele').innerHTML = pilhaHTML(g.dele, vis.verso_dele);
+  $('#pilha-mesa').innerHTML = pilhaHTML(g.mesa, vis.verso_meu);
+  $('#monte-mesa').hidden = !g.mesa;
+  $('#v-dele').textContent = g.vencidas_dele || 0;
+  const tot = g.total_cartas || (g.minhas + g.dele + g.mesa) || 1;
+  $('#cabo-eu').style.width = (100 * g.minhas / tot) + '%';
+  $('#cabo-mesa').style.width = (100 * g.mesa / tot) + '%';
+  $('#cabo-ele').style.width = (100 * g.dele / tot) + '%';
+  $('#regra-vitoria').innerHTML = `<b>Como ganhar:</b> vença rodadas para tomar as cartas do rival. Quem ficar com as ${tot} cartas vence. Se chegar à rodada ${g.max_rodadas}, ganha quem tiver mais cartas.`;
+  mostrarArena(vis.arena, vis.arena_dono);
+  $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
+  $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
+  $('#arena').innerHTML = vis.arena ? `<span class="arena-box ${vis.arena_dono === 'ele' ? 'dele' : 'minha'}" title="O fundo é a arena de quem escolhe o atributo nesta rodada. Arena é só visual: troque a sua na Loja.">${esc(vis.arena.icone)} ${vis.arena_dono === 'ele' ? 'Arena do rival' : 'Sua arena'}: ${esc(vis.arena.nome)}</span>` : '';
+}
+
+// Monte de cartas viradas: a altura da pilha cresce com a quantidade.
+function pilhaHTML(n, verso = null) {
+  const camadas = Math.min(n, 10);
+  const id = verso && verso.id ? verso.id : 'kame';
+  let estilo = verso && verso.imagem ? `;--verso-img:url('${esc(verso.imagem)}')` : '';
+  const reserva = !estilo && semDesenho(verso);
+  if (reserva) estilo = `;--vb:${fundoReserva(verso, 'verso')};--vc:${corOk(verso.cor1, '#7c3aed')}`;
+  let h = '';
+  for (let i = 0; i < camadas; i++) h += `<i style="--i:${i}">${reserva && i === camadas - 1 ? `<span class="verso-emoji">${esc(verso.icone || '')}</span>` : ''}</i>`;
+  return `<div class="pilha-cartas v-${esc(id)}${verso && verso.imagem ? ' com-img' : ''}" style="--n:${camadas}${estilo}">${h}${n ? '' : '<span class="vazio-monte">vazio</span>'}</div><b class="pilha-n">${n}</b>`;
 }
 
 function pips(n, max) {
   return Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'cheia' : ''}"></i>`).join('');
 }
 
+// Painel do golpe, embaixo da sua carta: sempre visível, com o motivo quando não dá para usar.
 function painelHab(h, g, sp) {
   if (!h) return '';
-  if (h.usada) return `<div id="painel-hab"><div class="dica">${esc(h.nome)} já foi usada nesta partida.</div></div>`;
-  if (!h.pode) return `<div id="painel-hab"><button disabled>⚡${h.custo} ${esc(h.nome)}</button><div class="dica">Energia insuficiente (${g.energia}/${h.custo}).</div></div>`;
-  const txt = h.quando === 'antes' ? `Usar ${esc(h.nome)} (⚡${h.custo})` : sp.armada ? `${esc(h.nome)} ATIVADA: escolha o atributo` : `Ativar ${esc(h.nome)} (⚡${h.custo})`;
-  return `<div id="painel-hab"><button id="usar-hab" class="${sp.armada ? 'armada' : ''}">${txt}</button><div class="dica">${esc(h.descricao)}</div></div>`;
+  const custo = `<span class="custo">${'⚡'.repeat(h.custo)}</span>`;
+  const nome = g.carta ? g.carta.nome : 'Esta carta';
+  let motivo = '';   // por que não dá para usar (aparece no quadro, ao passar o mouse e ao clicar)
+  let selo = '';
+  if (h.usada) {
+    motivo = `${nome} já usou o golpe nesta partida. Cada carta só pode usar o seu golpe 1 vez por partida, mesmo com energia sobrando. A energia fica guardada para o golpe das outras cartas do seu monte.`;
+    selo = '<span class="selo-hab usado">JÁ USADO ✓</span>';
+  } else if (!g.minha_vez) {
+    motivo = 'Agora é a vez do rival. O golpe só pode ser usado na sua vez, antes de escolher o atributo.';
+    selo = '<span class="selo-hab">AGUARDE SUA VEZ</span>';
+  } else if (g.energia < h.custo) {
+    const f = h.custo - g.energia;
+    motivo = `Falta${f > 1 ? 'm' : ''} ${f} de energia: este golpe custa ${h.custo} e você tem ${g.energia}. Você ganha +1 a cada 2 rodadas, e +1 extra se perder 2 ou mais seguidas.`;
+    selo = `<span class="selo-hab">FALTA ${f} ⚡</span>`;
+  }
+  let botao;
+  let estado;
+  if (motivo) {
+    estado = motivo;
+    botao = `<button class="bloqueado" data-motivo="${esc(motivo)}" title="${esc(motivo)}">${esc(h.nome)} ${custo}</button>`;
+  } else {
+    const txt = h.quando === 'antes' ? `USAR ${esc(h.nome)}` : sp.armada ? `${esc(h.nome)} ATIVADO ✓` : `ATIVAR ${esc(h.nome)}`;
+    estado = h.quando === 'antes' ? 'Clique para usar agora, antes de escolher o atributo.'
+      : sp.armada ? 'Agora clique num atributo da carta. Clique de novo aqui para cancelar.' : 'Clique para ativar e depois escolha o atributo.';
+    estado += ' Cada carta usa o golpe só 1 vez por partida.';
+    botao = `<button id="usar-hab" class="pronto ${sp.armada ? 'armada' : ''}" title="${esc(h.descricao)}">${txt} ${custo}</button>`;
+  }
+  return `<div id="painel-hab" class="${motivo ? '' : 'pode'}">
+    <div class="ph-titulo">Golpe da carta</div>${selo}${botao}
+    <div class="dica"><b>${esc(h.descricao)}</b><br>${esc(estado)}</div></div>`;
+}
+
+// Clicar num golpe bloqueado explica o motivo.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#painel-hab .bloqueado');
+  if (!b) return;
+  aviso(b.dataset.motivo);
+  b.classList.remove('tremer');
+  void b.offsetWidth;
+  b.classList.add('tremer');
+});
+
+// Fundo da mesa conforme a arena (imagem em img/arenas/ se existir; senão, o desenho da arena).
+function mostrarArena(a, dono = 'eu') {
+  const m = $('#partida-tela');
+  if (!m) return;
+  const chave = (a ? a.id : '') + '|' + dono;
+  if (m.dataset.chaveArena && m.dataset.chaveArena !== chave) {
+    // troca de dono da arena: transição rápida
+    m.classList.remove('arena-troca');
+    void m.offsetWidth;
+    m.classList.add('arena-troca');
+  }
+  m.dataset.chaveArena = chave;
+  m.dataset.dono = dono;
+  m.dataset.arena = a ? a.id : '';
+  m.dataset.icone = a ? a.icone : '';
+  m.style.backgroundImage = a && a.imagem ? `linear-gradient(#12091f66, #12091fb3), url("${a.imagem}")` : semDesenho(a) ? fundoReserva(a, 'arena') : '';
+  m.classList.toggle('com-imagem', !!(a && a.imagem));
+  m.classList.toggle('sem-desenho', semDesenho(a));
 }
 
 async function usarAntes(id) {
@@ -531,8 +968,21 @@ function relogio(p, g) {
   relogio.i = setInterval(() => (r.isConnected ? tic() : clearInterval(relogio.i)), 250);
 }
 
+async function trunfo(id) {
+  if ($('#b-trunfo')) $('#b-trunfo').disabled = true;
+  $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.disabled = true));
+  pararTimer();
+  try {
+    mostrarPartida((await api('partida', 'trunfo', { id })).partida);
+  } catch (e) {
+    aviso(e.message);
+    buscarPartida();
+  }
+}
+
 async function jogar(id, atributo, habilidade = false) {
   $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.disabled = true));
+  if ($('#b-trunfo')) $('#b-trunfo').disabled = true;
   pararTimer();
   if (S.partida) S.partida.armada = false;
   try {
@@ -549,39 +999,161 @@ function revelar(g, p) {
   const atr = S.atributos.find((a) => a.id === u.atributo);
   const inv = { vitoria: 'derrota', derrota: 'vitoria', empate: 'empate' };
   const nomeOp = esc(p.oponente ? p.oponente.nome : 'Oponente');
+  $('#golpe').innerHTML = '';
   $('#minha-carta').innerHTML = cartaHTML(u.minha, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_meu, resultado: u.resultado });
   $('#carta-dele').innerHTML = `<div class="virar">${cartaHTML(u.dele, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_dele, resultado: inv[u.resultado] })}</div>`;
-  const quem = u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
+  const trunfo = (u.motivo === 'mestra' || u.motivo === 'grupo_a') && (u.escolheu === 'eu' ? u.minha : u.dele).mestra;
+  const quem = trunfo ? (u.escolheu === 'eu' ? '👑 Você jogou a carta Mestre' : `👑 ${nomeOp} jogou a carta Mestre`)
+    : u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
   const texto = { vitoria: 'Você venceu a rodada!', derrota: 'Você perdeu a rodada.', empate: 'Empate! As cartas ficam na mesa.' }[u.resultado];
   const ef = [];
-  if (u.motivo === 'mestra') ef.push('A carta Mestra vence!');
-  if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a Mestra!');
+  if (u.motivo === 'mestra') ef.push('A carta Mestre vence!');
+  if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a carta Mestre!');
   const elNome = (c) => (DADOS.elementos[c.elemento] || {}).nome;
   if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${DADOS.bonus}% para você`);
   if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${DADOS.bonus}% para ${nomeOp}`);
   if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
+  const xm = u.extras_meu || {};
+  const xd = u.extras_dele || {};
+  if (xm.sinergia) ef.push(`Sinergia: +${xm.sinergia}% para você`);
+  if (xd.sinergia) ef.push(`Sinergia: +${xd.sinergia}% para ${nomeOp}`);
+  if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
+  if (xd.estrelas) ef.push(`Estrelas: +${xd.estrelas}% para ${nomeOp}`);
+  const rgNome = (tipo) => { const r = p.historia && (p.historia.regras || [p.historia.regra]).find((x) => x && x.tipo === tipo); return esc(r ? r.nome : 'da fase'); };
+  if (xd.regra) ef.push(`📜 Regra ${rgNome('bonus')}: +${xd.regra}% para ${nomeOp}`);
+  if (xm.casa) ef.push(`🏠 Regra ${rgNome('casa')}: +${xm.casa}% para você`);
+  if (p.historia && (p.historia.regras || []).some((r) => r.tipo === 'invertido' && r.atributo === u.atributo)) ef.push(`🔃 Regra ${rgNome('invertido')}: o menor valor venceu`);
   u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
   u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
   if (u.escudo) ef.push('O Escudo salvou a carta!');
-  $('#msg').innerHTML = `${quem} <b>${esc(atr ? atr.nome : u.atributo)}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
+  if (g.energia_extra) ef.push(`Você perdeu ${g.seq_derrotas} seguidas: +1 ⚡ extra!`);
+  let nomeEsc = esc(atr ? atr.nome : u.atributo);
+  if (atr && u.atributo === 'espirito') {
+    const nm = nomeAtr(u.minha, atr).nome, nd = nomeAtr(u.dele, atr).nome;
+    nomeEsc = nm === nd ? esc(nm) : `energia: ${esc(nm)} × ${esc(nd)}`;
+    ef.unshift(`${esc(nm)} ${fmt(u.valor_meu)} × ${esc(nd)} ${fmt(u.valor_dele)}`);
+  }
+  $('#msg').innerHTML = `${quem}${trunfo ? "!" : ` <b>${nomeEsc}</b>`}<div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);
+  Som.tocar('virar');
+  if (u.hab_minhas.length || u.hab_dele.length) Som.tocar('golpe', 450);
+  Som.tocar(u.resultado, 800);
+  Som.tocar('voar', 1850);
+  animarRodada(u);
+}
+
+// ---------- Animações da rodada ----------
+const semAnimacao = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function efeitoGolpe(alvo, nome, lado) {
+  if (!alvo) return;
+  const fx = document.createElement('div');
+  fx.className = `golpe-fx ${lado}`;
+  fx.innerHTML = `<span>⚡ ${esc(nome)}!</span>`;
+  alvo.appendChild(fx);
+  alvo.classList.add('golpe-ativo');
+  setTimeout(() => { fx.remove(); alvo.classList.remove('golpe-ativo'); }, 1500);
+}
+function voarPara(carta, destino, atraso) {
+  if (!carta || !destino || !carta.animate) return;
+  const a = carta.getBoundingClientRect();
+  const b = destino.getBoundingClientRect();
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  carta.animate([
+    { transform: 'none', opacity: 1 },
+    { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) rotate(${dx > 0 ? 12 : -12}deg) scale(.7)`, opacity: 1, offset: 0.55 },
+    { transform: `translate(${dx}px, ${dy}px) rotate(${dx > 0 ? 20 : -20}deg) scale(.32)`, opacity: 0 },
+  ], { duration: 650, delay: atraso, easing: 'ease-in', fill: 'forwards' });
+}
+function animarRodada(u) {
+  if (semAnimacao()) return;
+  const minha = $('#minha-carta .carta');
+  const dele = $('#carta-dele .carta');
+  // golpes usados na rodada
+  setTimeout(() => {
+    u.hab_minhas.forEach((h) => efeitoGolpe(minha && minha.parentElement, h, 'eu'));
+    u.hab_dele.forEach((h) => efeitoGolpe(dele && dele.parentElement, h, 'ele'));
+  }, 450);
+  // vencedor brilha, perdedor treme
+  setTimeout(() => {
+    if (u.resultado === 'vitoria') { minha && minha.classList.add('venceu-fx'); dele && dele.classList.add('perdeu-fx'); }
+    else if (u.resultado === 'derrota') { dele && dele.classList.add('venceu-fx'); minha && minha.classList.add('perdeu-fx'); }
+    else { minha && minha.classList.add('empate-fx'); dele && dele.classList.add('empate-fx'); }
+  }, 750);
+  // as duas cartas voam para o monte de quem ganhou (ou para a mesa no empate)
+  const destino = u.resultado === 'vitoria' ? $('.monte.meu .pilha') : u.resultado === 'derrota' ? $('.monte.dele .pilha') : $('#centro');
+  const salva = u.escudo ? (u.resultado === 'derrota' ? minha : dele) : null; // escudo: a carta volta para o dono
+  [minha, dele].forEach((c, i) => {
+    const alvo = c === salva ? (c === minha ? $('.monte.meu .pilha') : $('.monte.dele .pilha')) : destino;
+    voarPara(c, alvo, 1850 + i * 90);
+  });
+  if (destino && u.resultado !== 'empate') setTimeout(() => { destino.classList.add('recebeu'); setTimeout(() => destino.classList.remove('recebeu'), 500); }, 2450);
 }
 
 function fimDePartida(p, g) {
   pararTimer();
+  S.travaPartida = null;
   clearInterval(relogio.i);
   $('#relogio').textContent = '';
   const t = { vitoria: 'Vitória!', derrota: 'Derrota', empate: 'Empate' }[g.fim.resultado];
   const pr = g.fim.premio;
-  $('#minha-carta').innerHTML = versoHTML();
-  $('#carta-dele').innerHTML = versoHTML();
+  if (!S.partida.somFim) { S.partida.somFim = true; Som.tocar({ vitoria: 'fim_vitoria', derrota: 'fim_derrota' }[g.fim.resultado] || 'empate'); }
+  if (pr && (pr.nivel_subiu || (pr.passe && pr.passe.subiu))) Som.tocar('premio', 1500);
+  $('#minha-carta').innerHTML = versoHTML('', g.visual && g.visual.verso_meu);
+  $('#carta-dele').innerHTML = versoHTML('', g.visual && g.visual.verso_dele);
+  $('#golpe').innerHTML = '';
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
-    ${pr ? `<p>+${pr.moedas} moedas${pr.pontos ? ` · ${pr.pontos > 0 ? '+' : ''}${pr.pontos} pontos` : ''}</p>` : ''}
-    <button class="principal" data-ir="lobby">Voltar ao início</button>`;
+    ${pr && pr.treino ? '<p>🏋️ Treino: não vale moedas, XP nem pontos.</p>' : pr ? `<p>+${pr.moedas} moedas${pr.xp ? ` · <b class="xp-ganho">+${pr.xp} XP</b>` : ''}</p>` : ''}
+    ${pr && pr.passe ? `<p class="ps-fim">🎟️ +${pr.passe.pontos} no Passe${pr.passe.subiu ? ` · <b>nível ${pr.passe.nivel}!</b> <a href="#passe">resgatar</a>` : ''}</p>` : ''}
+    ${pr && pr.nivel_subiu ? `<p class="nivel-subiu">⬆ Subiu para o nível ${pr.nivel.nivel}! +${pr.moedas_nivel} moedas</p>` : ''}
+    ${pr && p.casual ? '<p class="sub">🎮 Casual: não mexe nos pontos do ranqueado</p>' : ''}
+    ${pr && p.modo === 'online' && !p.casual ? `<p class="rq-delta ${pr.pontos >= 0 ? 'sobe' : 'desce'}">🏆 ${pr.pontos > 0 ? '+' : pr.pontos < 0 ? '−' : ''}${Math.abs(pr.pontos)} pontos no ranqueado
+      <small>${pr.dif_rival > 50 ? 'rival mais forte que você' : pr.dif_rival < -50 ? 'rival mais fraco que você' : 'rival do seu nível'}</small></p>` : ''}
+    ${pr && pr.destaque ? `<p class="dq-bonus">⭐ +${pr.destaque}% pelo anime da semana no deck</p>` : ''}
+    ${pr && pr.evento_tema ? `<p class="dq-bonus">🎪 +${pr.evento_tema}% de moedas pelo evento</p>` : ''}
+    ${p.torneio ? `<p class="tn-fim">🏆 Torneio · ${esc(p.torneio.fase)}: ${g.fim.resultado === 'vitoria' ? 'você passou!' : g.fim.resultado === 'derrota' ? 'você foi eliminado.' : 'empate: passa quem venceu mais rodadas.'}</p>
+      <button class="principal" data-ir="campeonatos">Ver a chave do torneio</button>` : ''}
+    ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}`;
+  coachTutorial(p, g, 'fim');
+  if (p.tutorial) S.tutorialFeito = S.tutorialFeito || g.fim.resultado === 'vitoria';
   $('#desistir').hidden = true;
   api('conta', 'eu', { _get: {} }).catch(() => {});
+}
+
+// Fim de uma fase do modo história: prêmio da fase, carta do chefe e próximos passos.
+function historiaFim(p, g, pr) {
+  const h = p.historia;
+  if (!h) return '<button class="principal" data-ir="lobby">Voltar ao início</button>';
+  const ph = pr && pr.historia;
+  const c = ph && ph.carta && S.cartas[ph.carta];
+  const venceu = g.fim.resultado === 'vitoria';
+  const caminho = '#historia/' + encodeURIComponent(h.anime);
+  let txt = '';
+  const fala = venceu ? (h.fala_derrota || '') : 'Volte quando estiver mais forte.';
+  if (h.chefe && fala) txt += `<div class="hist-balao fim">${S.cartas[h.lider] ? miniCarta(S.cartas[h.lider]) : ''}<p>“${esc(fala)}”</p></div>`;
+  if (ph && ph.estrelas) {
+    txt += `<p class="hist-estrelas-fim">${[1, 2, 3].map((i) => `<i class="${i <= ph.estrelas ? 'on' : ''}">★</i>`).join('')}</p>
+      <p class="sub">${ph.estrelas < 3 ? `Para ${ph.estrelas + 1}★: vença ${ph.estrelas === 1 ? '60%' : '75%'} ou mais das rodadas.` : 'Fase perfeita!'}
+      ${ph.melhor > ph.estrelas ? ` Seu recorde nesta fase: ${ph.melhor}★.` : ''}</p>`;
+    if (ph.moedas_estrelas) txt += `<p class="hist-ganhou">⭐ Estrela nova: 🪙 +${ph.moedas_estrelas}</p>`;
+    if (ph.bau_anime) txt += `<p class="hist-ganhou">🎁 Todas as estrelas de ${esc(h.anime)}! Baú do anime: 🪙 +${ph.bau_anime}</p>`;
+  }
+  if (ph && ph.primeira) txt += `<p class="hist-ganhou">${h.chefe ? '👑 Chefe derrotado! Você completou ' + esc(h.anime) + '!' : `Duelo ${h.fase} de ${h.total - 1} vencido!`} Prêmio da fase: 🪙 +${ph.moedas}</p>`;
+  if (c) txt += `<p>🎁 A carta do chefe agora é sua:</p><div class="hist-premio">${cartaHTML(c, { atributos: S.atributos, pequena: true, nova: true })}</div>`;
+  const proxima = venceu && !h.chefe ? `<button class="principal" data-hist-prox="${h.fase + 1}">▶ Próxima fase</button>` : '';
+  setTimeout(() => {
+    const b = document.querySelector('[data-hist-prox]');
+    if (b) b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await api('partida', 'nova_historia', { anime: h.anime, fase: +b.dataset.histProx });
+        location.hash = '#partida/' + r.partida.id;
+      } catch (e) { aviso(e.message); b.disabled = false; }
+    };
+  });
+  return `${txt}<div class="linha">${proxima}<button data-ir="${esc(caminho.slice(1))}">📖 Ver o caminho</button><button data-ir="lobby">Início</button></div>`;
 }
 
 // ---------- Início ----------

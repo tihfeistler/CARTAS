@@ -8,7 +8,121 @@ const OBJETIVOS = [
     'vencer_ia' => 'Vencer o computador',
     'vencer_online' => 'Vencer no online',
     'abrir_pacote' => 'Abrir pacotes',
+    'vencer_dificil' => 'Vencer o computador no difícil',
+    'rodadas' => 'Vencer rodadas',
+    'usar_golpe' => 'Usar golpes',
+    'sinergia' => 'Vencer rodadas com bônus de sinergia',
+    'evoluir' => 'Evoluir cartas',
+    'album' => 'Completar álbuns',
+    'vencer_ranqueado' => 'Vencer no ranqueado',
+    'vencer_historia' => 'Vencer fases do Modo História',
+    // só em missões de evento temático (contam quando o deck tem 3+ cartas de um anime do evento)
+    'jogar_tema' => 'Jogar com 3+ cartas do anime do evento',
+    'vencer_tema' => 'Vencer com 3+ cartas do anime do evento',
 ];
+
+// As missões da semana ficam na tabela diarias com dia = segunda-feira da semana e idx de 10 em diante
+// (10 = baú da semana). As do dia usam idx 0 (baú) a 9.
+const SEM_IDX = 10;
+
+/** Segunda-feira da semana atual no fuso do jogo. */
+function semana_inicio(): string
+{
+    return (new DateTimeImmutable('now', new DateTimeZone((string)(config('fuso') ?: 'America/Sao_Paulo'))))->modify('monday this week')->format('Y-m-d');
+}
+
+/** Dia atual no fuso do jogo (as diárias viram à meia-noite). */
+function hoje(): string
+{
+    return (new DateTimeImmutable('now', new DateTimeZone((string)(config('fuso') ?: 'America/Sao_Paulo'))))->format('Y-m-d');
+}
+
+/** Cria as missões diárias de hoje do jogador, se ainda não existem. */
+function diarias_garantir(int $uid): void
+{
+    $dia = hoje();
+    $st = db()->prepare('SELECT COUNT(*) FROM diarias WHERE usuario_id = ? AND dia = ? AND idx < ' . SEM_IDX);
+    $st->execute([$uid, $dia]);
+    if ((int)$st->fetchColumn() > 0) {
+        return;
+    }
+    $pool = config('diarias') ?? [];
+    shuffle($pool);
+    $ins = db()->prepare('INSERT IGNORE INTO diarias (usuario_id, dia, idx, objetivo, texto, meta, premio) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $n = min((int)config('diarias_qtd'), count($pool));
+    foreach (array_slice($pool, 0, $n) as $i => [$obj, $meta, $premio, $texto]) {
+        $ins->execute([$uid, $dia, $i + 1, $obj, $texto, $meta, $premio]);
+    }
+    if ($n > 0) {
+        $ins->execute([$uid, $dia, 0, 'bau', 'Complete as ' . $n . ' missões do dia', $n, (int)config('diarias_bau')]);
+    }
+}
+
+function diarias_do_jogador(int $uid): array
+{
+    diarias_garantir($uid);
+    $st = db()->prepare('SELECT idx, objetivo, texto, meta, premio, progresso, resgatada FROM diarias WHERE usuario_id = ? AND dia = ? AND idx < ' . SEM_IDX . ' ORDER BY idx = 0, idx');
+    $st->execute([$uid, hoje()]);
+    return array_map(fn($d) => ['idx' => (int)$d['idx'], 'objetivo' => $d['objetivo'], 'texto' => $d['texto'], 'meta' => (int)$d['meta'],
+        'premio' => (int)$d['premio'], 'progresso' => min((int)$d['progresso'], (int)$d['meta']), 'resgatada' => (bool)$d['resgatada'],
+        'bau' => (int)$d['idx'] === 0], $st->fetchAll());
+}
+
+/** Cria as missões da semana do jogador, se ainda não existem. */
+function semanais_garantir(int $uid): void
+{
+    $dia = semana_inicio();
+    $st = db()->prepare('SELECT COUNT(*) FROM diarias WHERE usuario_id = ? AND dia = ? AND idx >= ' . SEM_IDX);
+    $st->execute([$uid, $dia]);
+    if ((int)$st->fetchColumn() > 0) {
+        return;
+    }
+    $pool = config('semanais') ?? [];
+    shuffle($pool);
+    $ins = db()->prepare('INSERT IGNORE INTO diarias (usuario_id, dia, idx, objetivo, texto, meta, premio) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $n = min((int)(config('semanais_qtd') ?? 4), count($pool));
+    foreach (array_slice($pool, 0, $n) as $i => [$obj, $meta, $premio, $texto]) {
+        $ins->execute([$uid, $dia, SEM_IDX + 1 + $i, $obj, $texto, $meta, $premio]);
+    }
+    if ($n > 0) {
+        $ins->execute([$uid, $dia, SEM_IDX, 'bau', 'Complete as ' . $n . ' missões da semana', $n, (int)(config('semanais_bau') ?? 300)]);
+    }
+}
+
+function semanais_do_jogador(int $uid): array
+{
+    semanais_garantir($uid);
+    $st = db()->prepare('SELECT idx, objetivo, texto, meta, premio, progresso, resgatada FROM diarias WHERE usuario_id = ? AND dia = ? AND idx >= ' . SEM_IDX . ' ORDER BY idx = ' . SEM_IDX . ', idx');
+    $st->execute([$uid, semana_inicio()]);
+    return array_map(fn($d) => ['idx' => (int)$d['idx'], 'objetivo' => $d['objetivo'], 'texto' => $d['texto'], 'meta' => (int)$d['meta'],
+        'premio' => (int)$d['premio'], 'progresso' => min((int)$d['progresso'], (int)$d['meta']), 'resgatada' => (bool)$d['resgatada'],
+        'bau' => (int)$d['idx'] === SEM_IDX], $st->fetchAll());
+}
+
+/** Resgata uma missão do dia (idx 0..9) ou da semana (idx 10..). */
+function diaria_resgatar(int $uid, int $idx): int
+{
+    return transacao(function ($pdo) use ($uid, $idx) {
+        $semana = $idx >= SEM_IDX;
+        $bauIdx = $semana ? SEM_IDX : 0;
+        $dia = $semana ? semana_inicio() : hoje();
+        $st = $pdo->prepare('SELECT meta, premio, progresso, resgatada FROM diarias WHERE usuario_id = ? AND dia = ? AND idx = ? FOR UPDATE');
+        $st->execute([$uid, $dia, $idx]);
+        $d = $st->fetch();
+        if (!$d || (int)$d['progresso'] < (int)$d['meta']) {
+            falhar('Missão do dia ainda não completa.');
+        }
+        if ((int)$d['resgatada'] === 1) {
+            falhar('Prêmio já resgatado.');
+        }
+        $pdo->prepare('UPDATE diarias SET resgatada = 1 WHERE usuario_id = ? AND dia = ? AND idx = ?')->execute([$uid, $dia, $idx]);
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([(int)$d['premio'], $uid]);
+        if ($idx !== $bauIdx) { // conta para o baú do dia / da semana
+            $pdo->prepare('UPDATE diarias SET progresso = progresso + 1 WHERE usuario_id = ? AND dia = ? AND idx = ?')->execute([$uid, $dia, $bauIdx]);
+        }
+        return (int)$d['premio'];
+    });
+}
 
 /** Eventos valendo agora. */
 function eventos_ativos(): array
@@ -27,6 +141,21 @@ function evento_bonus(string $tipo): int
 /** Soma progresso nas missões ativas daquele objetivo. */
 function missoes_registrar(int $uid, string $objetivo, int $qtd = 1): void
 {
+    if ($qtd <= 0) {
+        return;
+    }
+    diarias_garantir($uid);
+    semanais_garantir($uid);
+    db()->prepare('UPDATE diarias SET progresso = LEAST(meta, progresso + ?) WHERE usuario_id = ? AND objetivo = ?
+                   AND ((dia = ? AND idx > 0 AND idx < ' . SEM_IDX . ') OR (dia = ? AND idx > ' . SEM_IDX . '))')
+        ->execute([$qtd, $uid, $objetivo, hoje(), semana_inicio()]);
+    // missões de nível liberadas
+    nm_garantir($uid);
+    $ids = array_column(array_filter(config('missoes_nivel') ?? [], fn($m) => $m[2] === $objetivo), 0);
+    if ($ids) {
+        db()->prepare('UPDATE missoes_nivel SET progresso = progresso + ? WHERE usuario_id = ? AND resgatada = 0 AND missao IN (' . implode(',', array_fill(0, count($ids), '?')) . ')')
+            ->execute(array_merge([$qtd, $uid], $ids));
+    }
     db()->prepare('INSERT INTO missoes_progresso (usuario_id, missao_id, progresso)
         SELECT ?, id, ? FROM missoes WHERE ativa = 1 AND objetivo = ? AND inicio <= NOW() AND (fim IS NULL OR fim > NOW())
         ON DUPLICATE KEY UPDATE progresso = progresso + VALUES(progresso)')->execute([$uid, $qtd, $objetivo]);
@@ -51,7 +180,7 @@ function formatar_missao(array $m): array
     return ['id' => (int)$m['id'], 'titulo' => $m['titulo'], 'descricao' => $m['descricao'], 'objetivo' => $m['objetivo'],
         'objetivo_nome' => OBJETIVOS[$m['objetivo']] ?? $m['objetivo'], 'meta' => (int)$m['meta'],
         'premio_moedas' => (int)$m['premio_moedas'], 'premio_carta' => $m['premio_carta'], 'inicio' => $m['inicio'],
-        'fim' => $m['fim'], 'ativa' => (bool)$m['ativa']];
+        'fim' => $m['fim'], 'ativa' => (bool)$m['ativa'], 'evento_id' => isset($m['evento_id']) ? (int)$m['evento_id'] ?: null : null];
 }
 
 /** Resgata o prêmio de uma missão completa. */
@@ -163,5 +292,77 @@ function campeonato_encerrar(int $cid): array
             $pagos[] = ['posicao' => $i + 1, 'nome' => $j['nome']];
         }
         return $pagos;
+    });
+}
+
+// ---------- Missões de nível ----------
+/** Libera (cria a linha) das missões de nível que o jogador já alcançou. */
+function nm_garantir(int $uid): void
+{
+    require_once __DIR__ . '/nivel.php';
+    $nivel = xp_nivel((int)usuario($uid)['xp'])['nivel'];
+    $ins = db()->prepare('INSERT IGNORE INTO missoes_nivel (usuario_id, missao) VALUES (?, ?)');
+    foreach (config('missoes_nivel') ?? [] as [$id, $nv]) {
+        if ($nivel >= $nv) {
+            $ins->execute([$uid, $id]);
+        }
+    }
+}
+
+function nm_lista(int $uid): array
+{
+    nm_garantir($uid);
+    $st = db()->prepare('SELECT missao, progresso, resgatada FROM missoes_nivel WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    $meus = [];
+    foreach ($st as $r) {
+        $meus[$r['missao']] = $r;
+    }
+    $r = [];
+    foreach (config('missoes_nivel') ?? [] as [$id, $nv, $obj, $meta, $moedas, $rar, $texto]) {
+        $m = $meus[$id] ?? null;
+        $r[] = ['id' => $id, 'nivel' => $nv, 'objetivo' => $obj, 'meta' => $meta, 'premio' => $moedas, 'carta_raridade' => $rar, 'texto' => $texto,
+            'liberada' => $m !== null, 'progresso' => $m ? min((int)$m['progresso'], $meta) : 0, 'resgatada' => $m && (int)$m['resgatada'] === 1];
+    }
+    return $r;
+}
+
+/** Resgata uma missão de nível: moedas e, em algumas, uma carta da raridade (de preferência uma que o jogador não tem). */
+function nm_resgatar(int $uid, string $id): array
+{
+    $def = null;
+    foreach (config('missoes_nivel') ?? [] as $m) {
+        if ($m[0] === $id) {
+            $def = $m;
+        }
+    }
+    if (!$def) {
+        falhar('Missão desconhecida.');
+    }
+    [, , , $meta, $moedas, $rar] = $def;
+    return transacao(function ($pdo) use ($uid, $id, $meta, $moedas, $rar) {
+        $st = $pdo->prepare('SELECT progresso, resgatada FROM missoes_nivel WHERE usuario_id = ? AND missao = ? FOR UPDATE');
+        $st->execute([$uid, $id]);
+        $m = $st->fetch();
+        if (!$m || (int)$m['progresso'] < $meta) {
+            falhar('Missão ainda não completa.');
+        }
+        if ((int)$m['resgatada'] === 1) {
+            falhar('Prêmio já resgatado.');
+        }
+        $pdo->prepare('UPDATE missoes_nivel SET resgatada = 1 WHERE usuario_id = ? AND missao = ?')->execute([$uid, $id]);
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$moedas, $uid]);
+        $carta = null;
+        if ($rar) {
+            $col = colecao($uid);
+            $op = array_values(array_filter(catalogo(), fn($c) => $c['raridade'] === $rar && !$c['mestra']));
+            $novas = array_values(array_filter($op, fn($c) => empty($col[$c['id']])));
+            $lista = $novas ?: $op;
+            if ($lista) {
+                $carta = $lista[random_int(0, count($lista) - 1)]['id'];
+                dar_carta($uid, $carta);
+            }
+        }
+        return ['moedas' => $moedas, 'carta' => $carta];
     });
 }

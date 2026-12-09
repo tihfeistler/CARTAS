@@ -2,7 +2,7 @@
 // Elementos e habilidades vêm do servidor (catálogo) e são guardados aqui.
 const DADOS = { elementos: {}, efeitos: {} };
 const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString('pt-BR');
-const RARIDADE_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
+const RARIDADE_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', epica: 'Épica', lendaria: 'Lendária', mitica: 'Mítica', divina: 'Divina' };
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,9 +16,20 @@ function iniciais(nome) {
 /**
  * HTML de uma carta.
  * opcoes: { atributos, clicavel, destaque (id do atributo), efetivo (valor com bônus), resultado ('vitoria'|'derrota'|'empate'),
- *           qtd, pequena, nova, selo (texto no canto) }
+ *           qtd, pequena, nova, selo (texto no canto), estrelas (1 a 5) }
  */
-const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'POD', inteligencia: 'INT', resistencia: 'RES' };
+const CURTO = { forca: 'FOR', velocidade: 'VEL', poder: 'TEC', inteligencia: 'INT', resistencia: 'RES', espirito: 'AUR' };
+
+// Nome do atributo nesta carta: o 6º (espirito) é a energia do anime (Chakra, Ki, Haki...).
+function nomeAtr(c, a) {
+  const v = (c && c.visual) || {};
+  if (a.id === 'espirito' && v.sexto) {
+    return { nome: v.sexto, curto: v.sexto_curto || v.sexto.slice(0, 3).toUpperCase(),
+      dica: `${v.sexto}: a energia de ${c.titulo || 'este anime'}. Enfrenta a energia de qualquer anime (Chakra × Ki, Haki × Cosmo...).` };
+  }
+  const dica = a.id === 'espirito' ? 'Aura: a energia do personagem. Enfrenta a energia de qualquer anime.' : a.nome;
+  return { nome: a.nome, curto: CURTO[a.id] || a.nome.slice(0, 3).toUpperCase(), dica };
+}
 
 function cartaHTML(c, o = {}) {
   const v = c.visual || { cor1: '#334155', cor2: '#64748b', emblema: '★' };
@@ -26,9 +37,10 @@ function cartaHTML(c, o = {}) {
     const cls = ['attr'];
     if (o.destaque === a.id) cls.push('destaque', o.resultado || '');
     const tag = o.clicavel ? 'button' : 'div';
-    const curto = CURTO[a.id] || a.nome.slice(0, 3).toUpperCase();
-    return `<${tag} class="${cls.join(' ')}" data-atributo="${a.id}" title="${esc(a.nome)}">
-      <span class="n-longo">${esc(a.nome)}</span><span class="n-curto">${esc(curto)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
+    const n = nomeAtr(c, a);
+    if (a.id === 'espirito') cls.push('energia');
+    return `<${tag} class="${cls.join(' ')}" data-atributo="${a.id}" title="${esc(n.dica)}">
+      <span class="n-longo">${esc(n.nome)}</span><span class="n-curto">${esc(n.curto)}</span><b>${o.destaque === a.id && o.efetivo != null && o.efetivo != c.valores[a.id]
         ? `<s>${esc(c.valores[a.id])}</s> ${fmt(o.efetivo)}` : esc(c.valores[a.id])}${esc(a.unidade)}</b></${tag}>`;
   }).join('');
   const el = DADOS.elementos[c.elemento];
@@ -43,8 +55,9 @@ function cartaHTML(c, o = {}) {
       ${c.imagem ? `<img class="c-img" src="${esc(c.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
       <div class="c-topo"><span class="c-codigo">${esc(c.codigo)}</span><span class="c-rar">${RARIDADE_NOME[c.raridade]}</span></div>
       ${o.selo ? `<span class="c-selo">${esc(o.selo)}</span>` : ''}
-      ${c.mestra ? '<span class="c-mestra" title="Vence qualquer carta, menos as do grupo A">MESTRA</span>' : ''}
+      ${c.mestra ? '<span class="c-mestra" title="Mestre: vence qualquer carta, menos as do grupo A">★ MESTRE</span>' : ''}
       ${o.qtd > 1 ? `<span class="c-qtd">x${o.qtd}</span>` : ''}
+      ${o.estrelas > 1 ? `<span class="c-estrelas" title="${o.estrelas - 1} estrela(s) de fusão: +${(o.estrelas - 1) * (DADOS.bonus_estrela || 1)}% em todos os atributos">${'★'.repeat(o.estrelas - 1)}</span>` : ''}
       ${o.nova ? '<span class="c-nova">NOVA!</span>' : ''}
       ${o.grande ? '' : `<button class="c-zoom" data-ampliar="${esc(c.id)}" title="Ver carta grande">⤢</button>`}
       <div class="c-rodape">
@@ -53,7 +66,7 @@ function cartaHTML(c, o = {}) {
       </div>
     </div>
     ${linhas ? `<div class="c-attrs">${linhas}</div>` : ''}
-    ${hab && !o.semHab ? `<div class="c-hab${o.habUsada ? ' usada' : ''}" title="${esc(hab.descricao)}"><b>⚡${hab.custo} ${esc(hab.nome)}</b> <span>${esc(hab.descricao)}</span></div>` : ''}
+    ${hab && !o.semHab ? `<div class="c-hab${o.habUsada ? ' usada' : ''}" title="${esc(o.habUsada ? 'Golpe já usado nesta partida: cada carta usa o golpe só 1 vez por partida.' : hab.descricao + ' Uma vez por partida.')}">${o.habUsada ? '<em class="hab-usado">USADO</em>' : ''}<b>⚡${hab.custo} ${esc(hab.nome)}</b> <span>${esc(hab.descricao)}</span></div>` : ''}
   </div>`;
 }
 
@@ -78,8 +91,9 @@ function ampliarCarta(c, atributos, extra = '') {
     <div class="amp-info">
       <h2>${esc(c.nome)}${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}</h2>
       <p class="sub">${esc(c.titulo)} · carta ${esc(c.codigo)} · ${RARIDADE_NOME[c.raridade]}</p>
+      ${(c.tags || []).length ? `<p class="grupos-carta">🔗 ${c.tags.map((t) => `<span class="tag grupo-tag">${esc(t)}</span>`).join(' ')}</p>` : ''}
       <p>${esc(c.descricao)}</p>
-      ${c.mestra ? '<p><b>MESTRA:</b> vence qualquer carta, menos as do grupo A.</p>' : ''}
+      ${c.mestra ? '<p><b>MESTRE:</b> vence qualquer carta, menos as do grupo A (código terminado em A). Só cabe 1 por deck e cada anime tem só uma.</p>' : ''}
       ${el ? `<p><b>${esc(el.icone)} ${esc(el.nome)}</b>: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}${perde ? `; perde para ${esc(perde.nome)}` : ''}.</p>` : ''}
       ${hab ? `<p><b>⚡${hab.custo} ${esc(hab.nome)}</b>: ${esc(hab.descricao)} Custa ${hab.custo} de energia; uma vez por partida, na sua vez.</p>` : ''}
       ${versoesHTML(c)}
@@ -97,6 +111,21 @@ function fecharAmpliada() {
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharAmpliada(); });
 
-function versoHTML(texto = '') {
-  return `<div class="carta verso"><div class="verso-logo">DUELO<br>DE<br>CARTAS</div>${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
+// Item visual (arena ou verso) sem imagem e sem desenho pronto: desenho de reserva com as cores e o ícone do painel.
+const semDesenho = (v) => !!(v && !v.imagem && v.desenho === false);
+const corOk = (c, pad) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : pad);
+function fundoReserva(v, tipo) {
+  const c1 = corOk(v.cor1, '#7c3aed'), c2 = corOk(v.cor2, '#0f172a');
+  return tipo === 'arena'
+    ? `radial-gradient(ellipse at 50% 115%, ${c1} 0%, transparent 60%), linear-gradient(180deg, ${c2}, ${c1})`
+    : `radial-gradient(circle at 50% 50%, ${c1} 0 22%, transparent 23%), repeating-linear-gradient(45deg, ${c2} 0 10px, color-mix(in srgb, ${c2} 70%, ${c1}) 10px 20px)`;
+}
+
+// Costas da carta. verso = {id, imagem, desenho, cor1, cor2, icone} (item visual do jogador); sem verso, o Kame.
+function versoHTML(texto = '', verso = null) {
+  const id = verso && verso.id ? verso.id : 'kame';
+  let estilo = '', extra = '';
+  if (verso && verso.imagem) estilo = `background-image:url('${esc(verso.imagem)}')`;
+  else if (semDesenho(verso)) { estilo = `--vb:${fundoReserva(verso, 'verso')};--vc:${corOk(verso.cor1, '#7c3aed')}`; extra = `<span class="verso-emoji">${esc(verso.icone || '')}</span>`; }
+  return `<div class="carta verso v-${esc(id)}${verso && verso.imagem ? ' com-img' : ''}"${estilo ? ` style="${estilo}"` : ''}>${extra}${texto ? `<div class="verso-txt">${esc(texto)}</div>` : ''}</div>`;
 }

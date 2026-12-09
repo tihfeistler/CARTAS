@@ -33,15 +33,89 @@ try {
         }
     }
     $pdo->exec('ALTER TABLE cartas MODIFY codigo VARCHAR(5) NOT NULL, MODIFY busca VARCHAR(100) NULL');
+    $pdo->exec("ALTER TABLE cartas MODIFY raridade ENUM('comum','incomum','rara','epica','lendaria','mitica','divina') NOT NULL");
     $tipoHab = $pdo->query("SHOW COLUMNS FROM cartas LIKE 'habilidade'")->fetch(PDO::FETCH_ASSOC)['Type'] ?? '';
     if (stripos($tipoHab, 'text') === false) {
         $pdo->exec('ALTER TABLE cartas MODIFY habilidade TEXT NULL');
     }
-    if (!in_array('admin', $pdo->query('SHOW COLUMNS FROM usuarios')->fetchAll(PDO::FETCH_COLUMN), true)) {
+    $colsU = $pdo->query('SHOW COLUMNS FROM usuarios')->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('admin', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN admin TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    if (!in_array('arena', $colsU, true)) {
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria'");
+    }
+    if (!in_array('verso', $colsU, true)) {
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN verso VARCHAR(30) NOT NULL DEFAULT 'kame'");
+    }
+    if (!in_array('capita_ganha', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_ganha TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    if (!in_array('jogos_temporada', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN jogos_temporada INT NOT NULL DEFAULT 0');
+    }
+    if (!in_array('tutorial_feito', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN tutorial_feito TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    if (!in_array('capita_opcoes', $colsU, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_opcoes VARCHAR(255) NULL');
+    }
+    if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM historia_progresso')->fetchAll(PDO::FETCH_COLUMN), true)) { // estrelas por fase
+        $pdo->exec('ALTER TABLE historia_progresso ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER fase');
+    }
+    if (!in_array('visto_em', $colsU, true)) { // amigos: quem está online
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN visto_em DATETIME NULL');
+    }
+    if (!in_array('xp', $colsU, true)) { // nível do jogador
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN xp INT NOT NULL DEFAULT 0');
+    }
+    if (!in_array('tipo', $pdo->query('SHOW COLUMNS FROM fila')->fetchAll(PDO::FETCH_COLUMN), true)) { // ranqueado ou casual
+        $pdo->exec("ALTER TABLE fila ADD COLUMN tipo VARCHAR(10) NOT NULL DEFAULT 'ranqueado'");
+    }
+    if (!in_array('deck_ativo', $colsU, true)) { // vários decks: qual está em uso e quantos espaços comprados
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN deck_ativo TINYINT NOT NULL DEFAULT 1');
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN deck_extras TINYINT NOT NULL DEFAULT 0');
+    }
+    if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM colecao')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE colecao ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER quantidade');
     }
     if (!in_array('criada_admin', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE cartas ADD COLUMN criada_admin TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    if (!in_array('arco', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // arco da carta (etiqueta)
+        $pdo->exec('ALTER TABLE cartas ADD COLUMN arco VARCHAR(80) NULL');
+    }
+    if (!in_array('tags', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // grupos (organizações) da carta
+        $pdo->exec('ALTER TABLE cartas ADD COLUMN tags VARCHAR(500) NULL');
+    }
+    if (!in_array('evento_id', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // missões de evento temático
+        $pdo->exec('ALTER TABLE missoes ADD COLUMN evento_id INT NULL, ADD KEY (evento_id)');
+    }
+    if (!in_array('atualizacao_id', $pdo->query('SHOW COLUMNS FROM carta_ajustes')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE carta_ajustes ADD COLUMN atualizacao_id INT NULL');
+    }
+    // Arenas e versos do config.php entram no banco uma vez (edições feitas no painel são mantidas).
+    $stV = $pdo->prepare('INSERT IGNORE INTO itens_visuais (tipo, id, nome, anime, icone, preco, ordem) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    foreach (['arena' => 'arenas', 'verso' => 'versos'] as $tipoV => $chaveV) {
+        foreach ($c[$chaveV] ?? [] as $i => $it) {
+            $stV->execute([$tipoV, $it['id'], $it['nome'], $it['anime'] ?? null, $it['icone'] ?? '', (int)($it['preco'] ?? 0), $i]);
+        }
+    }
+    // Arenas/versos exclusivos do ranqueado (preço -1 = não vende na Loja; só como prêmio).
+    $stX = $pdo->prepare('INSERT IGNORE INTO itens_visuais (tipo, id, nome, icone, preco, cor1, cor2, ordem) VALUES (?, ?, ?, ?, -1, ?, ?, 900)');
+    foreach ($c['ranqueado']['exclusivos'] ?? [] as $it) {
+        $stX->execute([$it['tipo'], $it['id'], $it['nome'], $it['icone'], $it['cor1'], $it['cor2']]);
+    }
+    // (09/12) a divisão Mestre virou Grão-Mestre: o verso dela acompanha o nome (só se ninguém trocou no painel)
+    $pdo->exec("UPDATE itens_visuais SET nome = 'Coroa do Grão-Mestre' WHERE tipo = 'verso' AND id = 'coroa-mestre' AND nome = 'Coroa do Mestre'");
+    // Itens exclusivos do Passe da temporada (um tema por temporada, em rodízio).
+    foreach ($c['passe']['temas'] ?? [] as $temaP) {
+        foreach ($temaP['itens'] ?? [] as [$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]) {
+            $stX->execute([$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]);
+        }
+    }
+    if ($itT = $c['torneio']['item_campeao'] ?? null) { // verso exclusivo do campeão do torneio
+        $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
     echo "Tabelas prontas.\n";
     // Torna uma conta administradora: instalar.php?admin=NOME (ou: php instalar.php admin=NOME)
@@ -74,6 +148,86 @@ try {
         }
         $st->execute([$k['id'], $k['codigo'], $k['grupo'], $k['nome'], $k['titulo'] ?? '', $k['raridade'], !empty($k['mestra']) ? 1 : 0,
             $k['descricao'] ?? '', $k['elemento'] ?? null, isset($k['habilidade']) ? json_encode($k['habilidade'], JSON_UNESCAPED_UNICODE) : null, $k['busca'] ?? null, $k['wiki'] ?? null, $k['versao'] ?? null, $k['personagem'] ?? null, json_encode($k['visual'] ?? null, JSON_UNESCAPED_UNICODE), json_encode($k['valores'])]);
+    }
+    // Cartas criadas no painel antes de um atributo novo: recebem a média dos outros atributos.
+    foreach ($pdo->query('SELECT id, valores FROM cartas WHERE criada_admin = 1')->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $v = json_decode($r['valores'], true) ?: [];
+        $media = $v ? (int)round(array_sum($v) / count($v)) : 50;
+        $faltou = false;
+        foreach ($dados['atributos'] as $a) {
+            if (!isset($v[$a['id']])) {
+                $v[$a['id']] = $media;
+                $faltou = true;
+            }
+        }
+        if ($faltou) {
+            $pdo->prepare('UPDATE cartas SET valores = ? WHERE id = ?')->execute([json_encode($v), $r['id']]);
+        }
+    }
+    // Animes renomeados no painel (partes: "Naruto" virou "Naruto Shippuden"...) valem por cima do cartas.json.
+    $nRen = 0;
+    foreach ($pdo->query('SELECT antigo, novo FROM anime_renomes ORDER BY criado, antigo')->fetchAll(PDO::FETCH_ASSOC) as $rn) {
+        $stRn = $pdo->prepare('UPDATE cartas SET titulo = ? WHERE titulo = ? AND criada_admin = 0');
+        $stRn->execute([$rn['novo'], $rn['antigo']]);
+        $nRen += $stRn->rowCount();
+    }
+    // cartas movidas de parte no painel, uma a uma
+    if (!in_array('mestra', $pdo->query('SHOW COLUMNS FROM carta_partes')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE carta_partes ADD COLUMN mestra TINYINT(1) NULL');
+    }
+    $stMv = $pdo->prepare('UPDATE cartas SET titulo = ?, mestra = COALESCE(?, mestra) WHERE id = ? AND criada_admin = 0');
+    foreach ($pdo->query('SELECT carta_id, titulo, mestra FROM carta_partes')->fetchAll(PDO::FETCH_ASSOC) as $mv) {
+        $stMv->execute([$mv['titulo'], $mv['mestra'], $mv['carta_id']]);
+        $nRen += $stMv->rowCount();
+    }
+    if ($nRen) {
+        echo "Nomes de anime trocados no painel reaplicados em $nRen carta(s).\n";
+    }
+    // Grupos (organizações) para a sinergia e os álbuns: data/grupos.json por personagem, depois as trocas feitas no painel.
+    $porPers = [];
+    foreach (json_decode((string)@file_get_contents(__DIR__ . '/data/grupos.json'), true) ?: [] as $gNome => $gPers) {
+        foreach ($gPers as $gp) {
+            $porPers[$gp][] = $gNome;
+        }
+    }
+    $stTg = $pdo->prepare('UPDATE cartas SET tags = ? WHERE id = ?');
+    foreach ($pdo->query('SELECT id, COALESCE(personagem, id) p FROM cartas WHERE criada_admin = 0')->fetchAll(PDO::FETCH_ASSOC) as $cTg) {
+        $stTg->execute([json_encode($porPers[$cTg['p']] ?? [], JSON_UNESCAPED_UNICODE), $cTg['id']]);
+    }
+    $nTg = 0;
+    foreach ($pdo->query('SELECT carta_id, tags FROM carta_tags')->fetchAll(PDO::FETCH_ASSOC) as $tg) {
+        $stTg->execute([$tg['tags'], $tg['carta_id']]);
+        $nTg++;
+    }
+    echo 'Grupos das cartas: ' . count(array_unique(array_merge(...array_values($porPers ?: [[]])))) . " no grupos.json" . ($nTg ? ", $nTg carta(s) trocadas no painel" : '') . ".\n";
+    // Ajustes de balanceamento feitos no painel valem por cima do cartas.json.
+    // (mesma regra de aj_reaplicar em lib/ajustes.php: o último ajuste não desfeito de cada carta e campo)
+    $nAj = 0;
+    $aj = $pdo->query('SELECT a.carta_id, a.campo, a.depois FROM carta_ajustes a
+        JOIN (SELECT carta_id, campo, MAX(id) id FROM carta_ajustes WHERE desfeito = 0 GROUP BY carta_id, campo) u ON u.id = a.id')->fetchAll(PDO::FETCH_ASSOC);
+    $stAj = $pdo->prepare('SELECT valores, habilidade FROM cartas WHERE id = ?');
+    foreach ($aj as $a) {
+        $stAj->execute([$a['carta_id']]);
+        $cAj = $stAj->fetch(PDO::FETCH_ASSOC);
+        if (!$cAj) {
+            continue;
+        }
+        if ($a['campo'] === 'golpe_valor' || $a['campo'] === 'golpe_custo') {
+            $h = json_decode((string)$cAj['habilidade'], true);
+            if (!$h) {
+                continue;
+            }
+            $h[$a['campo'] === 'golpe_valor' ? 'valor' : 'custo'] = (int)$a['depois'];
+            $pdo->prepare('UPDATE cartas SET habilidade = ? WHERE id = ?')->execute([json_encode($h, JSON_UNESCAPED_UNICODE), $a['carta_id']]);
+        } else {
+            $v = json_decode($cAj['valores'], true) ?: [];
+            $v[$a['campo']] = (int)$a['depois'];
+            $pdo->prepare('UPDATE cartas SET valores = ? WHERE id = ?')->execute([json_encode($v), $a['carta_id']]);
+        }
+        $nAj++;
+    }
+    if ($nAj) {
+        echo "Ajustes de balanceamento do painel reaplicados: $nAj.\n";
     }
     $pdo->exec('DELETE FROM pacotes');
     $st = $pdo->prepare('INSERT INTO pacotes (id, nome, descricao, preco, qtd_cartas, chances, garantia, ordem) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');

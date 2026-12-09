@@ -6,7 +6,7 @@
 #           "Nome:espiar", "Nome:trocar", "Nome:foco", "Nome:escudo"
 #   elemento: f fogo, v vento, t terra, r raio, a água (vazio = sorteado pelo nome)
 #   força: 1-3 comum, 4-5 incomum, 6-7 rara, 8-9 épica, 10 lendária
-#   MESTRA no fim da linha = carta Mestra (vence tudo menos o grupo A)
+#   MESTRA no fim da linha = Capitã com atributos 99 (Saitama). Nos outros animes a Capitã é a carta mais forte fora do grupo A.
 
 ## Dragon Ball | 🐉 | #f97316 | #facc15 | dragonball | dragon ball
 Goku | 8 | L | Kamehameha | v | | | Son Goku
@@ -31,20 +31,27 @@ Androide 18 | 6 | V | Destructo Disc | r | | | Android 18
 Androide 17 | 7 | T | Barreira:escudo | r | | | Android 17
 Hit | 8 | V | Salto Temporal:espiar | a | | | Hit
 
-## Naruto | 🍥 | #ea580c | #1e3a8a | naruto | naruto
+## Naruto Clássico | 🍥 | #ea580c | #1e3a8a | naruto | naruto
 Naruto Uzumaki | 6 | L | Rasengan | v | Genin | | Naruto Uzumaki
 Sasuke Uchiha | 6 | V | Chidori | r | Sharingan | | Sasuke Uchiha
+Rock Lee | 5 | V | Oito Portões | f | | | Rock Lee
+Jiraiya | 8 | M | Rasengan Gigante | f | | | Jiraiya
+Orochimaru | 7 | E | Kusanagi | t | | | Orochimaru
+Hiruzen Sarutobi | 8 | E | Selamento do Ceifador:30:3 | f | | | Hiruzen Sarutobi | CAPITA
+Zabuza Momochi | 6 | V | Dragão de Água | a | | | Zabuza Momochi
+Haku | 5 | V | Espelhos de Gelo Demoníacos:escudo | a | | haku-naruto | Haku Naruto
+Kimimaro | 7 | T | Dança da Camélia | t | | | Kimimaro
+Kabuto Yakushi | 5 | E | Bisturi de Chakra:espiar | t | | | Kabuto Yakushi
+
+## Naruto Shippuden | 🍥 | #ea580c | #1e3a8a | naruto | naruto
 Sakura Haruno | 5 | L | Punho de Chakra | t | | | Sakura Haruno
 Kakashi Hatake | 7 | E | Sharingan:espiar | r | | | Kakashi Hatake
 Itachi Uchiha | 8 | E | Tsukuyomi:foco | f | | | Itachi Uchiha
 Madara Uchiha | 9 | M | Susanoo Perfeito | f | | | Madara Uchiha
 Hinata Hyuga | 4 | B | Byakugan:espiar | a | | | Hinata Hyuuga
 Neji Hyuga | 5 | B | Oito Trigramas | v | | | Neji Hyuuga
-Rock Lee | 5 | V | Oito Portões | f | | | Rock Lee
 Gaara | 7 | T | Caixão de Areia:escudo | t | | | Gaara
-Jiraiya | 8 | M | Rasengan Gigante | f | | | Jiraiya
 Tsunade | 8 | T | Cura Byakugou:escudo | t | | | Tsunade
-Orochimaru | 7 | E | Kusanagi | t | | | Orochimaru
 Shikamaru Nara | 4 | E | Imitação de Sombra:foco | t | | | Shikamaru Nara
 Minato Namikaze | 9 | V | Hiraishin:trocar | r | | | Minato Namikaze
 Pain | 9 | M | Shinra Tensei | v | | | Pain
@@ -53,8 +60,29 @@ Kisame Hoshigaki | 7 | T | Tubarão de Água | a | | | Kisame Hoshigaki
 Deidara | 6 | M | Arte Explosiva | t | | | Deidara
 Might Guy | 8 | L | Oitavo Portão: Noite | f | | | Might Guy
 Hashirama Senju | 10 | T | Mokuton: Mil Mãos | t | | | Hashirama Senju
+Sasori | 7 | E | Exército de Marionetes | r | | | Sasori
+Hidan | 6 | T | Ritual de Jashin:escudo | f | | | Hidan
+Kakuzu | 7 | T | Cinco Corações | v | | | Kakuzu
+Konan | 7 | M | Seiscentos Bilhões de Papéis | v | | | Konan
 
-## One Piece | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+## One Piece Marineford | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+Shanks | 10 | L | Haki do Rei:foco | v | | | Shanks
+Barba Branca | 10 | T | Gura Gura no Mi | t | | | Edward Newgate
+Portgas D. Ace | 8 | M | Hiken | f | | | Portgas D. Ace
+Boa Hancock | 7 | M | Mero Mero Mellow:foco | v | | | Boa Hancock
+Dracule Mihawk | 9 | L | Corte do Melhor Espadachim | v | | | Dracule Mihawk
+Crocodile | 6 | M | Desert Spada | t | | | Crocodile
+Akainu | 9 | M | Punho de Magma | f | | | Sakazuki
+
+## One Piece Wano | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+Jinbe | 7 | T | Karate dos Homens-Peixe | a | | | Jinbe
+Kaido | 10 | T | Boro Breath | f | | | Kaidou
+Eustass Kid | 7 | L | Punisher Magnético | r | | | Eustass Kid
+
+## One Piece Whole Cake | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+Big Mom | 9 | T | Pele de Aço:escudo | t | | | Charlotte Linlin
+
+## One Piece Dressrosa | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
 Monkey D. Luffy | 7 | L | Gomu Gomu no Pistol | t | | | Monkey D. Luffy
 Roronoa Zoro | 7 | L | Santoryu: Oni Giri | t | | | Roronoa Zoro
 Nami | 3 | E | Clima-Tact:foco | r | | | Nami
@@ -64,18 +92,14 @@ Tony Tony Chopper | 3 | T | Rumble Ball:escudo | t | | | Tony Tony Chopper
 Nico Robin | 5 | E | Mil Flores:espiar | t | | | Nico Robin
 Franky | 5 | T | Radical Beam | f | | | Franky
 Brook | 5 | V | Canção da Alma | a | | | Brook
-Jinbe | 7 | T | Karate dos Homens-Peixe | a | | | Jinbe
-Shanks | 10 | L | Haki do Rei:foco | v | | | Shanks
-Barba Branca | 10 | T | Gura Gura no Mi | t | | | Edward Newgate
-Portgas D. Ace | 8 | M | Hiken | f | | | Portgas D. Ace
-Trafalgar Law | 8 | E | Room:trocar | a | | | Trafalgar Law
-Boa Hancock | 7 | M | Mero Mero Mellow:foco | v | | | Boa Hancock
-Dracule Mihawk | 9 | L | Corte do Melhor Espadachim | v | | | Dracule Mihawk
-Kaido | 10 | T | Boro Breath | f | | | Kaidou
-Big Mom | 9 | T | Pele de Aço:escudo | t | | | Charlotte Linlin
-Crocodile | 6 | M | Desert Spada | t | | | Crocodile
-Eustass Kid | 7 | L | Punisher Magnético | r | | | Eustass Kid
-Akainu | 9 | M | Punho de Magma | f | | | Sakazuki
+Trafalgar Law | 8 | E | Room:trocar | a | | | Trafalgar Law | CAPITA
+Donquixote Doflamingo | 8 | E | Gaiola de Pássaro:30:3 | t | | | Donquixote Doflamingo
+Sabo | 8 | L | Punho de Fogo do Dragão | f | | | Sabo
+Fujitora | 8 | T | Meteoro Gravitacional | t | | | Issho Fujitora
+Bartolomeo | 5 | T | Barreira Total:escudo | t | | | Bartolomeo
+Cavendish | 6 | V | Cavalo Branco | v | | | Cavendish
+Rebecca | 4 | V | Estilo Sem Ferir | v | | | Rebecca One Piece
+Kyros | 6 | L | Espada Sem Braço | t | | | Kyros
 
 ## Bleach | ⚔️ | #111827 | #f97316 | bleach | bleach
 Ichigo Kurosaki | 7 | V | Getsuga Tensho | r | Shinigami Substituto | | Ichigo Kurosaki
@@ -755,16 +779,13 @@ Trunks | 8 | V | Espada do Futuro:30:3 | r | Super Saiyajin (Futuro) | trunks | 
 Freeza | 10 | M | Death Ball Dourada:40:4 | a | Golden Freeza | freeza | Golden Frieza
 Cell | 9 | M | Kamehameha Solar | t | Forma Perfeita | cell | Perfect Cell
 
-## Naruto
+## Naruto Shippuden
 Naruto Uzumaki | 7 | L | Rasengan Gigante | v | Shippuden | naruto-uzumaki | Naruto Shippuden
 Naruto Uzumaki | 8 | M | Rasenshuriken:30:3 | v | Modo Sábio | naruto-uzumaki | Naruto Sage Mode
 Naruto Uzumaki | 9 | M | Bijuu Dama:40:4 | f | Modo Kurama | naruto-uzumaki | Naruto Kurama Chakra Mode
 Naruto Uzumaki | 10 | M | Rasenshuriken dos Seis Caminhos:45:5 | v | Seis Caminhos | naruto-uzumaki | Naruto Six Paths Sage Mode
-Naruto Uzumaki | 10 | L | Modo Baryon:60:5 | f | Modo Baryon | naruto-uzumaki | Naruto Baryon Mode
-Sasuke Uchiha | 7 | V | Chidori Nagashi | r | Selo Amaldiçoado | sasuke-uchiha | Sasuke Curse Mark
 Sasuke Uchiha | 8 | M | Amaterasu:35:3 | f | Mangekyou Sharingan | sasuke-uchiha | Sasuke Mangekyou Sharingan
 Sasuke Uchiha | 9 | M | Susanoo:escudo | f | Mangekyou Eterno | sasuke-uchiha | Sasuke Eternal Mangekyou Sharingan
-Sasuke Uchiha | 10 | M | Indra's Arrow:45:5 | r | Rinnegan | sasuke-uchiha | Sasuke Rinnegan
 Kakashi Hatake | 8 | E | Kamui:trocar | r | Mangekyou Sharingan | kakashi-hatake | Kakashi Mangekyou Sharingan
 Kakashi Hatake | 9 | M | Susanoo Perfeito de Kakashi:40:4 | r | Dupla Mangekyou | kakashi-hatake | Kakashi Perfect Susanoo
 Kakashi Hatake | 3 | V | Lâmina Branca Mirim | r | Kid | kakashi-hatake | Kakashi Hatake Kid
@@ -772,13 +793,68 @@ Itachi Uchiha | 9 | M | Susanoo de Itachi:escudo | f | Susanoo | itachi-uchiha |
 Madara Uchiha | 10 | M | Limbo:45:5 | f | Seis Caminhos | madara-uchiha | Madara Six Paths
 Rock Lee | 7 | V | Portão da Visão:40:4 | f | Sexto Portão | rock-lee | Rock Lee Gates
 
-## One Piece
+## Naruto Clássico
+Sasuke Uchiha | 7 | V | Chidori Nagashi | r | Selo Amaldiçoado | sasuke-uchiha | Sasuke Curse Mark
+Kakashi Hatake | 6 | E | Raikiri | r | Clássico | kakashi-hatake | Kakashi Hatake Naruto
+Gaara | 6 | T | Funeral do Deserto | t | Exame Chunin | gaara | Gaara Chunin Exam
+Neji Hyuga | 5 | B | Sessenta e Quatro Palmas:espiar | v | Exame Chunin | neji-hyuga | Neji Hyuga Chunin Exam
+Sakura Haruno | 3 | E | Kunai Certeira | t | Genin | sakura-haruno | Sakura Haruno Genin
+
+## Boruto | 🍥 | #ea580c | #1e3a8a | naruto | naruto
+Naruto Uzumaki | 10 | L | Modo Baryon:60:5 | f | Modo Baryon | naruto-uzumaki | Naruto Baryon Mode
+Sasuke Uchiha | 10 | M | Indra's Arrow:45:5 | r | Rinnegan | sasuke-uchiha | Sasuke Rinnegan
+Boruto Uzumaki | 6 | V | Rasengan Invisível | r | | boruto-uzumaki | Boruto Uzumaki
+Boruto Uzumaki | 8 | M | Karma do Jougan:30:3 | r | Karma | boruto-uzumaki | Boruto Karma
+Sarada Uchiha | 6 | V | Chidori de Sarada | r | | | Sarada Uchiha
+Mitsuki | 6 | M | Modo Sábio de Mitsuki | v | | | Mitsuki
+Kawaki | 7 | L | Karma de Kawaki | t | | | Kawaki
+Isshiki Otsutsuki | 8 | M | Sukunahikona:30:3 | t | | | Isshiki Otsutsuki | CAPITA
+Momoshiki Otsutsuki | 8 | M | Rasengan Absorvido | f | | | Momoshiki Otsutsuki
+Code | 7 | V | Garras Brancas | v | | | Code Boruto
+Naruto Uzumaki | 8 | L | Rasengan do Hokage:30:3 | v | Hokage | naruto-uzumaki | Naruto Hokage
+Shikadai Nara | 4 | E | Sombra Estrangulante:foco | t | | | Shikadai Nara
+Konohamaru Sarutobi | 6 | L | Grande Rasengan | v | | | Konohamaru Sarutobi
+
+## One Piece Dressrosa
 Monkey D. Luffy | 7 | V | Jet Pistol | t | Gear 2 | monkey-d-luffy | Luffy Gear Second
 Monkey D. Luffy | 8 | L | Gomu Gomu no Elephant Gun:30:3 | t | Gear 3 | monkey-d-luffy | Luffy Gear Third
 Monkey D. Luffy | 9 | L | Kong Gun:40:4 | t | Gear 4 Boundman | monkey-d-luffy | Luffy Gear Fourth Boundman
+
+## One Piece Marineford
+Monkey D. Luffy | 6 | L | Gomu Gomu no Gatling | t | Marineford | monkey-d-luffy | Luffy Marineford
+Aokiji | 8 | T | Era do Gelo | a | | | Aokiji Kuzan
+Kizaru | 8 | V | Yasakani no Magatama | r | | | Kizaru Borsalino
+Sengoku | 8 | T | Buda Dourado:escudo | t | | | Sengoku
+Monkey D. Garp | 8 | L | Punho de Ferro | t | | | Monkey D. Garp
+Marco | 7 | T | Fênix Azul:escudo | f | | | Marco One Piece
+Barba Negra | 7 | M | Buraco Negro | t | | | Marshall D. Teach
+
+## One Piece Wano
 Monkey D. Luffy | 10 | M | Bajrang Gun:50:5 | v | Gear 5 | monkey-d-luffy | Luffy Gear 5
 Roronoa Zoro | 9 | L | Rei do Inferno:35:4 | f | Wano | roronoa-zoro | Zoro Wano
+Yamato | 8 | L | Trovão Ressoante:30:3 | r | | | Yamato One Piece | CAPITA
+Kozuki Oden | 9 | L | Togen Totsuka | f | | | Kozuki Oden
+King | 7 | T | Asa Flamejante | f | | king-one-piece | King One Piece
+Queen | 7 | M | Black Coffee | t | | queen-one-piece | Queen One Piece
+Trafalgar Law | 8 | E | K-Room:trocar | r | Wano | trafalgar-law | Law Wano
+Sanji | 7 | V | Diable Jambe | f | Wano | sanji | Sanji Wano
+Kin'emon | 5 | V | Estilo Fogo de Raposa | f | | kinemon | Kinemon
+Kurozumi Orochi | 3 | E | Ninjas Oniwabanshu:trocar | a | | | Kurozumi Orochi
+
+## One Piece Whole Cake
 Sanji | 8 | V | Ifrit Jambe:30:3 | f | Raid Suit | sanji | Sanji Raid Suit
+Charlotte Katakuri | 8 | E | Mochi Cortante:30:3 | t | | | Charlotte Katakuri | CAPITA
+Monkey D. Luffy | 9 | V | Python Culverin:40:4 | t | Gear 4 Snakeman | monkey-d-luffy | Luffy Gear Fourth Snakeman
+Charlotte Cracker | 6 | T | Muralha de Biscoito:escudo | t | | | Charlotte Cracker
+Charlotte Smoothie | 6 | V | Espremer | a | | | Charlotte Smoothie
+Charlotte Pudding | 3 | E | Memória Apagada:trocar | r | | | Charlotte Pudding
+Charlotte Oven | 6 | L | Calor Fervente | f | | | Charlotte Oven
+Brook | 5 | V | Melodia Gelada | a | Whole Cake | brook | Brook Whole Cake
+Nami | 4 | E | Raio de Zeus | r | Whole Cake | nami | Nami Whole Cake
+Tony Tony Chopper | 4 | T | Ponto Kung Fu | t | Whole Cake | tony-tony-chopper | Chopper Whole Cake
+Pedro | 5 | V | Lâmina do Jaguar | r | | pedro-one-piece | Pedro One Piece
+Pekoms | 4 | T | Casco do Leão:escudo | t | | | Pekoms
+Capone Bege | 5 | E | Fortaleza Viva:escudo | f | | | Capone Bege
 
 ## Bleach
 Ichigo Kurosaki | 8 | V | Getsuga Tensho Negro:30:3 | r | Bankai | ichigo-kurosaki | Ichigo Bankai
@@ -812,6 +888,9 @@ Tanjiro Kamado | 7 | L | Dança do Deus do Fogo | f | Hinokami Kagura | tanjiro-
 Tanjiro Kamado | 8 | L | Lâmina Vermelha:35:4 | f | Marca do Caçador | tanjiro-kamado | Tanjiro Demon Slayer Mark
 Nezuko Kamado | 7 | T | Sangue Explosivo:30:3 | f | Despertar | nezuko-kamado | Nezuko awakened
 Zenitsu Agatsuma | 6 | V | Deus do Trovão:40:4 | r | Sétima Forma | zenitsu-agatsuma | Zenitsu Flaming Thunder God
+Rui | 6 | E | Fios de Sangue | v | | | Rui
+Enmu | 6 | E | Sono Profundo:espiar | a | | | Enmu
+Kyogai | 4 | T | Tambor da Casa:trocar | t | | | Kyogai
 
 ## Fullmetal Alchemist
 Edward Elric | 8 | E | Pedra Filosofal:30:3 | t | Alquimista Federal | edward-elric | Edward Elric State Alchemist
@@ -878,3 +957,375 @@ Rimuru Tempest | 10 | M | Belzebu:45:5 | a | Lorde Demônio | rimuru-tempest | R
 
 ## Berserk
 Guts | 10 | L | Armadura Berserker:50:5 | f | Armadura Berserker | guts | Guts Berserker Armor
+
+# ===================== CARTAS EXTRAS (08/12) =====================
+# Pedido do usuário: todo anime com pelo menos 12 cartas, para os decks temáticos fecharem.
+
+## Death Note
+Touta Matsuda | 1 | B | Tiro de Advertência | r | | | Touta Matsuda
+Teru Mikami | 2 | E | Sakujo!:foco | t | | | Teru Mikami
+Watari | 2 | E | Rede de Informantes:espiar | a | | | Watari Death Note
+
+## Sword Art Online
+Silica | 2 | V | Pina, Cura:escudo | v | | | Silica SAO
+Lisbeth | 3 | T | Martelo de Ferreira | t | | | Lisbeth SAO
+Agil | 3 | T | Machado de Duas Mãos | t | | | Agil SAO
+
+## Yu-Gi-Oh!
+Tristan Taylor | 1 | T | Punho de Amigo | t | | | Tristan Taylor
+Ishizu Ishtar | 3 | E | Colar do Milênio:espiar | a | | | Ishizu Ishtar
+
+## Evangelion
+Ritsuko Akagi | 2 | E | Sistema MAGI:espiar | r | | | Ritsuko Akagi
+Kozo Fuyutsuki | 1 | E | Plano de Instrumentalidade:foco | a | | | Kozo Fuyutsuki
+Ryoji Kaji | 2 | V | Agente Duplo:trocar | v | | | Ryoji Kaji
+Toji Suzuhara | 2 | T | Pilotando o EVA-03 | t | | | Toji Suzuhara
+
+## Cowboy Bebop
+Ein | 2 | E | Faro de Dados:espiar | t | | | Ein Cowboy Bebop
+Julia | 3 | V | Tiro Certeiro | f | | | Julia Cowboy Bebop
+Gren | 4 | E | Saxofone Melancólico:foco | a | | | Gren Cowboy Bebop
+Andy von de Oniyate | 3 | V | Laço de Cowboy | v | | | Andy Cowboy Bebop
+Vincent Volaju | 5 | L | Borboletas Vermelhas | f | | | Vincent Volaju
+Punch e Judy | 1 | B | Big Shot:espiar | r | | | Punch Judy Big Shot
+Mad Pierrot | 5 | T | Balas Refletidas:escudo | r | | | Mad Pierrot Tongpu
+
+## Inuyasha
+Koga | 5 | V | Goraishi | v | | | Koga Inuyasha
+Kagura | 6 | M | Dança das Lâminas de Vento | v |  | kagura-inuyasha | Kagura Inuyasha
+Jaken | 1 | E | Bastão de Duas Cabeças | f | | | Jaken
+
+## Chainsaw Man
+Angel Devil | 4 | M | Toque que Rouba a Vida | v | | | Angel Devil
+Galgali | 4 | V | Lâmina Violenta | r | | | Violence Fiend Galgali
+
+## Spy x Family
+Sylvia Sherwood | 2 | E | Ordem do Handler:foco | t | | | Sylvia Sherwood
+Henry Henderson | 2 | E | Elegância!:escudo | t | | | Henry Henderson
+Fiona Frost | 5 | V | Ataque Silencioso | a | | | Fiona Frost
+Becky Blackbell | 1 | B | Mesada Bilionária | v | | | Becky Blackbell
+Donovan Desmond | 3 | E | Olhar Frio:espiar | a | | | Donovan Desmond
+
+## Tokyo Revengers
+Hajime Kokonoi | 2 | E | Cofre da Gangue:foco | a | | | Hajime Kokonoi
+Takashi Mitsuya | 4 | L | Agulha do Costureiro | v | | | Takashi Mitsuya
+Shuji Hanma | 5 | L | Shinigami de Shibuya | f | | | Shuji Hanma
+
+## Haikyuu!!
+Ryunosuke Tanaka | 3 | L | Cortada Cruzada | f | | | Ryunosuke Tanaka
+Tetsuro Kuroo | 4 | T | Bloqueio de Leitura:escudo | t | | | Tetsuro Kuroo
+
+## Kuroko no Basket
+Junpei Hyuga | 3 | E | Arremesso de Três | v | | | Junpei Hyuga
+Shun Izuki | 2 | E | Olho de Águia:espiar | v | | | Shun Izuki
+Teppei Kiyoshi | 4 | T | Mão Atrasada:escudo | t | | | Teppei Kiyoshi
+Kazunari Takao | 4 | V | Olho de Gavião:espiar | v | | | Kazunari Takao
+Shogo Haizaki | 5 | L | Roubar o Estilo:trocar | f | | | Shogo Haizaki
+
+## Yu Yu Hakusho
+Koenma | 2 | E | Mafukan:escudo | a | | | Koenma
+Yomi | 7 | E | Ouvido Absoluto:espiar | t | | | Yomi Yu Yu Hakusho
+
+## Code Geass
+Jeremiah Gottwald | 5 | T | Geass Canceller:escudo | r | | | Jeremiah Gottwald
+Rolo Lamperouge | 4 | V | Geass do Tempo:trocar | a | | | Rolo Lamperouge
+Nunnally vi Britannia | 1 | E | Chave Damocles | a | | | Nunnally Lamperouge
+Charles zi Britannia | 6 | M | Geass da Memória:foco | t | | | Charles zi Britannia
+Bismarck Waldstein | 7 | L | Excalibur do Cavaleiro Um | r | | | Bismarck Waldstein
+Euphemia li Britannia | 1 | B | Zona Especial Administrativa | v | | | Euphemia li Britannia
+
+## Tokyo Ghoul
+Hideyoshi Nagachika | 1 | E | Melhor Amigo:espiar | v | | | Hideyoshi Nagachika
+Ayato Kirishima | 6 | V | Chuva de Ukaku | r | | | Ayato Kirishima
+Eto Yoshimura | 8 | M | Kagune do Olho de Coruja | t | | | Eto Yoshimura
+Yamori | 6 | T | Jason: 1000 menos 7 | t | | | Yamori Jason
+
+## Mob Psycho 100
+Shou Suzuki | 6 | M | Esfera de Energia | f | | | Sho Suzuki
+Musashi Goda | 2 | T | Clube de Melhoria Corporal | t | | | Musashi Goda
+Tome Kurata | 1 | E | Clube de Telepatia:espiar | v | | | Tome Kurata
+Katsuya Serizawa | 6 | M | Guarda-chuva Psíquico:escudo | r | | | Katsuya Serizawa
+Mogami Keiji | 7 | M | Pesadelo Possessivo:trocar | t | | | Keiji Mogami
+Shimazaki | 6 | V | Teletransporte Cego:trocar | v | | | Shimazaki Mob Psycho
+
+## Frieren
+Lugner | 6 | M | Magia de Sangue | f | | | Lugner Frieren
+Linie | 5 | L | Imitação de Combate | v | | | Linie Frieren
+Sein | 5 | M | Magia de Cura:escudo | t | | | Sein Frieren
+
+## Solo Leveling
+Choi Jong-In | 6 | M | Chama do Inferno | f | | | Choi Jong-In
+Yoo Jinho | 2 | T | Escudo Dourado:escudo | t | | | Yoo Jinho
+Kang Taeshik | 5 | V | Corte Furtivo | a | | | Kang Taeshik
+
+## Tensura
+Gobta | 3 | V | Lobo Sombrio | v | | | Gobta
+Ranga | 6 | V | Tempestade Negra | r | | | Ranga
+Geld | 6 | T | Fome Devoradora:escudo | t | | | Geld
+
+## Seven Deadly Sins
+Hawk | 1 | T | Rolo de Presunto | t | | | Hawk Seven Deadly Sins
+Zeldris | 8 | M | Ira de Deus | f | | | Zeldris
+Gilthunder | 5 | L | Lança Relâmpago | r | | | Gilthunder
+
+## Dr. Stone
+Yuzuriha Ogawa | 1 | E | Remendo de Pedra:escudo | a | | | Yuzuriha Ogawa
+Ukyo Saionji | 3 | E | Ouvido Absoluto:espiar | v | | | Ukyo Saionji
+Hyoga | 6 | V | Lança Tubo | a | | | Hyoga Dr Stone
+Kaseki | 2 | T | Mãos de Artesão | t | | | Kaseki Dr Stone
+Ryusui Nanami | 2 | E | Navegação Mestre | a | | | Ryusui Nanami
+Suika | 1 | E | Disfarce de Melancia:espiar | t | | | Suika Dr Stone
+
+## Fire Force
+Tamaki Kotatsu | 3 | V | Gato Demoníaco | f | | | Tamaki Kotatsu
+Hinawa Takehisa | 4 | E | Bala Controlada:foco | f | | | Takehisa Hinawa
+Iris | 1 | B | Oração da Irmã:escudo | f | | | Iris Fire Force
+Sho Kusakabe | 7 | V | Tempo Parado:trocar | f | | | Sho Kusakabe
+Haumea | 7 | M | Controle Neural:foco | r | | | Haumea
+Leonard Burns | 8 | T | Olho Cíclope | f | | | Leonard Burns
+
+## Vinland Saga
+Leif Erikson | 2 | E | Rumo a Vinland | a | | | Leif Erikson
+Einar | 3 | T | Punhos de Escravo | t | | | Einar Vinland Saga
+Bjorn | 5 | L | Berserker | f | | | Bjorn Vinland Saga
+Floki | 4 | E | Ordem dos Jomsvikings | a | | | Floki Vinland Saga
+Ketil | 3 | B | Fazenda de Ketil | t | | | Ketil Vinland Saga
+Snake | 5 | V | Espada do Guarda | v | | | Snake Vinland Saga
+Garm | 6 | V | Lança Veloz | v | | | Garm Vinland Saga
+
+## Berserk
+Serpico | 5 | V | Espada de Sílfide | v | | | Serpico
+Farnese | 3 | M | Magia Branca:escudo | a | | | Farnese
+Isidro | 2 | V | Tiro de Pedra | v | | | Isidro Berserk
+Skull Knight | 9 | L | Espada do Behelit | t | | | Skull Knight
+Judeau | 4 | V | Facas Arremessadas | v | | | Judeau
+
+## Gintama
+Isao Kondo | 5 | T | Gorila da Shinsengumi | t | | | Isao Kondo
+Tae Shimura | 3 | L | Punho da Irmã | f | | | Tae Shimura
+Sadaharu | 4 | T | Mordida Gigante | t | | | Sadaharu
+Kamui | 8 | L | Yato Sanguinário | v | | | Kamui Gintama
+
+## Re:Zero
+Otto Suwen | 2 | E | Proteção Divina dos Espíritos:espiar | t | | | Otto Suwen
+Garfiel Tinsel | 6 | T | Escudo de Terra:escudo | t | | | Garfiel Tinsel
+Crusch Karsten | 6 | L | Corte de Vento | v | | | Crusch Karsten
+Petelgeuse | 5 | M | Mão Invisível | t | | | Petelgeuse Romanee-Conti
+
+## Overlord
+Narberal Gamma | 5 | M | Relâmpago Encadeado | r | | | Narberal Gamma
+Pandora's Actor | 7 | E | Doppelgänger:trocar | a | | | Pandora's Actor
+Victim | 3 | T | Sacrifício Angelical:escudo | a | | | Victim Overlord
+Clementine | 4 | V | Estocada Furtiva | v | | | Clementine Overlord
+
+## Blue Lock
+Ego Jinpachi | 1 | E | Ego Puro:foco | a | | | Jinpachi Ego
+Gin Gagamaru | 4 | T | Goleiro Elástico:escudo | t | | | Gin Gagamaru
+Reo Mikage | 5 | B | Cópia Perfeita:trocar | v | | | Reo Mikage
+Michael Kaiser | 7 | L | Kaiser Impact | r | | | Michael Kaiser
+
+## Promised Neverland
+Don | 2 | T | Força de Grandão | t | | | Don Promised Neverland
+Gilda | 1 | E | Olhos Atentos:espiar | a | | | Gilda Promised Neverland
+Phil | 1 | B | Promessa de Phil | v | | | Phil Promised Neverland
+Krone | 3 | T | Ambição de Mãe | t | | | Sister Krone
+Sonju | 6 | L | Lança do Caçador | t | | | Sonju
+Mujika | 4 | M | Sangue Especial:escudo | a | | | Mujika
+Leuvis | 7 | V | Caçada Sagrada | v | | | Leuvis
+Peter Ratri | 3 | E | Contrato Antigo:foco | f | | | Peter Ratri
+
+## Hajime no Ippo
+Masaru Aoki | 3 | L | Sapo Pulador | t | | | Masaru Aoki
+Tatsuya Kimura | 3 | V | Dragonfish Blow | a | | | Tatsuya Kimura
+Genji Kamogawa | 2 | E | Punho de Ferro do Velho:foco | t | | | Genji Kamogawa
+Volg Zangief | 6 | V | White Fang | a | | | Volg Zangief
+Ricardo Martinez | 8 | L | Jab Perfeito | r | | | Ricardo Martinez
+Kumi Mashiba | 1 | B | Torcida da Enfermeira:escudo | a | | | Kumi Mashiba
+
+## Bungo Stray Dogs
+Doppo Kunikida | 4 | E | Livro dos Ideais:foco | t | | | Doppo Kunikida
+Kyoka Izumi | 4 | V | Demônio Snow | a | | | Kyoka Izumi
+Akiko Yosano | 3 | M | Você Não Vai Morrer:escudo | f | | | Akiko Yosano
+Yukichi Fukuzawa | 6 | L | Tudo Somos Iguais | v | | | Yukichi Fukuzawa
+Ogai Mori | 6 | E | Vita Sexualis | r | | | Ogai Mori
+Fyodor Dostoevsky | 7 | E | Crime e Castigo:trocar | a | | | Fyodor Dostoevsky
+Francis Fitzgerald | 6 | T | O Grande Gatsby | f | | | Francis Scott Key Fitzgerald
+
+## Studio Ghibli
+Porco Rosso | 4 | V | Hidroavião Vermelho | f | | | Porco Rosso
+Sophie Hatter | 2 | E | Coração Jovem:escudo | v | | | Sophie Hatter
+
+## Akame ga Kill
+Lubbock | 4 | E | Fios de Cross Tail | v | | | Lubbock
+Sheele | 4 | T | Extase: Tesoura | t | | | Sheele
+Bulat | 6 | L | Armadura Incursio | t | | | Bulat
+Kurome | 6 | M | Yatsufusa | f | | | Kurome
+Wave | 5 | T | Grand Chariot | a | | | Wave Akame ga Kill
+Honest | 2 | E | Primeiro-Ministro Corrupto:foco | t | | | Prime Minister Honest
+
+## Soul Eater
+Tsubaki Nakatsukasa | 4 | V | Lâmina das Sombras | a | | | Tsubaki Nakatsukasa
+Crona | 6 | M | Sangue Negro | f | | | Crona Soul Eater
+Franken Stein | 7 | E | Onda da Alma | r | | | Franken Stein
+Spirit Albarn | 5 | M | Death Scythe | t | | | Spirit Albarn
+Liz e Patty | 4 | V | Pistolas Gêmeas | r | | | Liz Patty Thompson
+Asura | 8 | M | Loucura do Kishin | f | | | Asura Soul Eater
+
+## Noragami
+Kofuku | 3 | M | Abertura do Vazio | v | | | Kofuku Noragami
+Daikoku | 5 | T | Escudo do Shinki:escudo | t | | | Daikoku Noragami
+Kazuma | 4 | E | Visão Guia:espiar | v | | | Kazuma Noragami
+Tenjin | 6 | E | Deus da Sabedoria:foco | a | | | Tenjin Noragami
+Nora | 5 | M | Linha das Almas | a | | | Nora Noragami
+Rabo | 7 | L | Espada de Kugaha | t | | | Rabo Noragami
+Ebisu | 4 | E | Pincel Mágico | a | | | Ebisu Noragami
+Kugaha | 4 | E | Conspiração:trocar | v | | | Kugaha Noragami
+
+## Made in Abyss
+Prushka | 2 | M | Cartucho Branco:escudo | a | | | Prushka
+Mitty | 2 | T | Corpo Imortal | f | | | Mitty Made in Abyss
+Lyza | 7 | L | Aniquiladora | f | | | Lyza Made in Abyss
+Marulk | 1 | E | Apito Vermelho | a | | | Marulk
+Faputa | 8 | V | Princesa de Iruburu | t | | | Faputa
+Vueko | 2 | E | Desejo dos Aventureiros:foco | a | | | Vueko
+Wazukyan | 4 | E | Líder dos Ganja | t | | | Wazukyan
+
+## Mashle
+Rayne Ames | 7 | M | Espadas Sagradas | t | | | Rayne Ames
+Domina Blizzard | 6 | M | Magia do Gelo | a | | | Domina Blizzard
+Wahlberg Baigan | 8 | M | Diretor Supremo:escudo | r | | | Wahlberg Baigan
+Margarette Macaron | 5 | M | Sinfonia Mortal | v | | | Margarette Macaron
+Ryoh Grantz | 5 | E | Magia da Gravidade | t | | | Ryoh Grantz
+
+## Oshi no Ko
+Miyako Saitou | 1 | E | Gerente da Ichigo:foco | a | | | Miyako Saitou
+Mem-cho | 1 | B | Live das YouTubers | v | | | MEM-cho
+Ichigo Saitou | 1 | E | Contrato de Agência | t | | | Ichigo Saitou
+Hikaru Kamiki | 4 | E | Olhar Sombrio:espiar | f | | | Hikaru Kamiki
+Taiki Himekawa | 2 | L | Ator Principal | r | | | Taiki Himekawa
+Frill Shiranui | 2 | B | Estrela Perfeita | v | | | Frill Shiranui
+Kaburagi Masaya | 1 | E | Produtor Esperto:trocar | a | | | Masaya Kaburagi
+
+## Assassination Classroom
+Kaede Kayano | 4 | V | Tentáculos Ocultos | t | | | Kaede Kayano
+Ritsu | 2 | E | Inteligência Artificial:espiar | r | | | Autonomous Intelligence Fixed Artillery Ritsu
+Itona Horibe | 4 | M | Tentáculos de Shiro | t | | | Itona Horibe
+Shiro | 5 | E | Plano do Cientista:trocar | a | | | Shiro Assassination Classroom
+Akira Takaoka | 4 | T | Disciplina de Ferro | t | | | Akira Takaoka
+Lovro Brovski | 5 | E | Rede de Assassinos:foco | v | | | Lovro Brovski
+Ryoma Terasaka | 2 | T | Grupo do Terasaka | f | | | Ryoma Terasaka
+
+## Gurren Lagann
+Rossiu Adai | 2 | E | Governo de Kamina City:foco | t | | | Rossiu Adai
+Leeron Littner | 2 | E | Mecânico Genial:escudo | r | | | Leeron Littner
+Kittan Bachika | 4 | L | King Kittan | r | | | Kittan Bachika
+Lordgenome | 7 | T | Lazengann | t | | | Lordgenome
+Boota | 1 | V | Porco-Toupeira | t | | | Boota
+Anti-Spiral | 8 | M | Big Bang Espiral | a | | | Anti-Spiral
+Dayakka Littner | 2 | T | Dai-Gunzan | t | | | Dayakka Littner
+
+## Kaiju No. 8
+Isao Shinomiya | 7 | T | Arma Kaiju No. 2 | t | | | Isao Shinomiya
+Gen Narumi | 7 | V | Visão do Futuro:espiar | r | | | Gen Narumi
+Kaiju No. 9 | 7 | M | Copiar Habilidade:trocar | a | | | Kaiju No. 9
+Kaiju No. 10 | 6 | T | Força Bruta | f | | | Kaiju No. 10
+Iharu Furuhashi | 3 | V | Rifle de Assalto | r | | | Iharu Furuhashi
+Haruichi Izumo | 4 | E | Granada de Defesa:escudo | v | | | Haruichi Izumo
+Konomi Okonogi | 2 | E | Operadora de Campo:espiar | a | | | Konomi Okonogi
+
+## Magi
+Hakuryuu Ren | 6 | L | Zagan | t | | | Hakuryuu Ren
+Kouen Ren | 7 | M | Agares | f | | | Kouen Ren
+Ja'far | 5 | V | Fio Barg | r | | | Jafar Magi
+Masrur | 6 | T | Força Fanalis | t | | | Masrur
+Yamuraiha | 5 | M | Sinfonia de Água | a | | | Yamuraiha
+Hakuei Ren | 5 | M | Paimon | v | | | Hakuei Ren
+Kougyoku Ren | 5 | L | Vinea | a | | | Kougyoku Ren
+
+## Hokuto no Ken
+Yuria | 2 | E | Coração Puro:escudo | a | | | Yuria Hokuto
+Bat | 1 | V | Esperto da Estrada:espiar | v | | | Bat Hokuto no Ken
+Lin | 1 | B | Grito de Coragem | v | | | Lin Hokuto no Ken
+Souther | 8 | T | Imperador Santo | t | | | Souther
+Jagi | 4 | L | Escopeta Hokuto | f | | | Jagi
+Juza | 6 | L | Nuvem Livre | v | | | Juza
+Shew | 6 | V | Estrela Benevolente | v | | | Shu Hokuto
+
+## Rurouni Kenshin
+Yahiko Myojin | 2 | V | Kamiya Kasshin-ryu | v | | | Yahiko Myojin
+Megumi Takani | 1 | E | Medicina:escudo | a | | | Megumi Takani
+Misao Makimachi | 3 | V | Kunai Voadoras | v | | | Misao Makimachi
+Seta Sojiro | 7 | V | Shukuchi | v | | | Seta Sojiro
+Udo Jin-e | 6 | E | Shin no Ippo:foco | t | | | Udo Jine
+Enishi Yukishiro | 7 | L | Watoujutsu | a | | | Enishi Yukishiro
+
+## Mushoku Tensei
+Paul Greyrat | 6 | L | Três Estilos | v | | | Paul Greyrat
+Zenith Greyrat | 2 | M | Magia de Cura:escudo | a | | | Zenith Greyrat
+Ghislaine Dedoldia | 7 | V | Rei da Espada | v | | | Ghislaine Dedoldia
+Nanahoshi Shizuka | 2 | E | Teleporte Mágico:trocar | r | | | Nanahoshi Shizuka
+Badigadi | 6 | T | Corpo Imortal:escudo | t | | | Badigadi
+Hitogami | 7 | E | Conselho Divino:espiar | a | | | Hitogami
+
+## KonoSuba
+Chris | 3 | V | Steal:trocar | v | | | Chris KonoSuba
+Vanir | 7 | E | Previsão do Duque:espiar | t | | | Vanir KonoSuba
+Iris Belzerg | 5 | L | Exterion | r | | | Iris KonoSuba
+Sylvia | 6 | M | Absorção | f | | | Sylvia KonoSuba
+Luna | 1 | E | Recepcionista da Guilda | a | | | Luna KonoSuba
+Hans | 5 | T | Corpo de Slime Venenoso | a | | | Hans KonoSuba
+
+## Dandadan
+Kinta Sakata | 3 | E | Robô Gigante | r | | | Kinta Sakata
+Rin Sawaki | 4 | M | Psíquica Rin | v | | | Rin Sawaki
+Vamola | 5 | T | Tecnologia Alienígena | r | | | Vamola
+Acrobatic Silky | 6 | V | Cabelo Acrobático | v | | | Acrobatic Silky
+Serpo | 4 | E | Raio Serpoiano | r | | | Serpoian Dandadan
+Unji Zuma | 6 | M | Kundalini Psíquica | r | | | Unji Zuma Dandadan
+
+## Hellsing
+Pip Bernadotte | 3 | V | Gansos Selvagens | f | | | Pip Bernadotte
+O Major | 4 | E | Batalhão Millennium:foco | f | | | The Major Hellsing
+Rip Van Winkle | 5 | V | Bala Mágica | a | | | Rip Van Winkle
+Zorin Blitz | 6 | M | Ilusão Mental:trocar | t | | | Zorin Blitz
+Hans Gunsche | 6 | T | Lobisomem do Capitão:escudo | t | | | Captain Hans Gunsche
+Schrödinger | 2 | E | Estar em Todo Lugar:espiar | v | | | Schrodinger Hellsing
+Tubalcain Alhambra | 5 | V | Cartas Afiadas | v | | | Tubalcain Alhambra
+
+## Digimon
+Matt Ishida | 2 | B | Harmônica do Lobo | a | | | Matt Ishida
+Kari Kamiya | 2 | M | Brasão da Luz:escudo | v | | | Kari Kamiya
+
+## Steins;Gate
+Suzuha Amane | 4 | V | Máquina do Tempo:trocar | v | | | Suzuha Amane
+Ruka Urushibara | 1 | B | Treino de Espada | v | | | Ruka Urushibara
+Faris NyanNyan | 1 | E | Força de Vontade:espiar | f | | | Faris NyanNyan
+Moeka Kiryu | 2 | V | Mensagem do FB | r | | | Moeka Kiryu
+Yugo Tennouji | 3 | T | Senhor Braun | t | | | Mr Braun Yugo Tennouji
+Kagari Shiina | 1 | M | Melodia Esquecida | a | | | Kagari Shiina
+Maho Hiyajo | 2 | E | Amadeus:espiar | r | | | Maho Hiyajo
+Alexis Leskinen | 3 | E | Conspiração Científica:foco | r | | | Alexis Leskinen
+
+## Toradora
+Minori Kushieda | 3 | V | Arremesso de Softbol | f | | | Minori Kushieda
+Ami Kawashima | 2 | E | Máscara de Modelo:trocar | a | | | Ami Kawashima
+Yusaku Kitamura | 2 | B | Presidente do Conselho | v | | | Yusaku Kitamura
+Sumire Kano | 3 | E | Ordem do Conselho:foco | r | | | Sumire Kano
+Yasuko Takasu | 1 | B | Café da Manhã de Mãe:escudo | a | | | Yasuko Takasu
+Inko-chan | 1 | E | Grito do Periquito:espiar | v | | | Inko-chan Toradora
+Yuri Koigakubo | 1 | E | Lição da Professora | t | | | Yuri Koigakubo
+Kota Haruta | 1 | V | Distração Total | v | | | Kota Haruta
+Hisamitsu Noto | 1 | E | Fofoqueiro da Sala:espiar | t | | | Hisamitsu Noto
+Maya Kihara | 1 | B | Paixão Secreta | f | | | Maya Kihara
+
+## Kimi no Na wa
+Yotsuha Miyamizu | 1 | V | Ritual do Kuchikamizake | a | | | Yotsuha Miyamizu
+Hitoha Miyamizu | 2 | E | Kumihimo Sagrado:foco | t | | | Hitoha Miyamizu
+Katsuhiko Teshigawara | 1 | T | Explosão Planejada | t | | | Katsuhiko Teshigawara
+Sayaka Natori | 1 | E | Alerta pela Rádio:espiar | v | | | Sayaka Natori
+Miki Okudera | 1 | B | Saia Remendada | v | | | Miki Okudera
+Toshiki Miyamizu | 2 | E | Prefeito de Itomori:escudo | t | | | Toshiki Miyamizu
+Tsukasa Fujii | 1 | E | Amigo de Taki | v | | | Tsukasa Fujii
+Shinta Takagi | 1 | T | Força do Amigo | t | | | Shinta Takagi
+Futaba Miyamizu | 2 | M | Bênção da Sacerdotisa:escudo | a | | | Futaba Miyamizu
+Yukari Yukino | 1 | E | Poema Clássico:foco | a | | | Yukari Yukino

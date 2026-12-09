@@ -19,6 +19,54 @@ api(function (string $acao, array $in, string $metodo) {
             $id = partida_criar('ia', $uid, null, $meu, deck_ia($nivel), $nivel);
             return ['partida' => partida_atualizar($id, $uid)];
 
+        case 'nova_treino': // Treino: um deck seu contra o deck temático de um anime, sem nada em jogo
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $nivel = (string)($in['nivel'] ?? 'normal');
+            if (!in_array($nivel, ['facil', 'normal', 'dificil'], true)) {
+                falhar('Nível inválido.');
+            }
+            if (partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            [, $ativo] = dk_info($uid);
+            $meu = dk_cartas_para_jogar($uid, (int)($in['slot'] ?? $ativo));
+            $anime = (string)($in['anime'] ?? '');
+            $id = partida_criar('ia', $uid, null, $meu, treino_deck($anime), $nivel, ['treino' => ['anime' => $anime]]);
+            return ['partida' => partida_atualizar($id, $uid)];
+
+        case 'historia': // tela do modo história
+            return hist_tela($uid);
+
+        case 'nova_historia':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            if (partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            $meu = deck_para_jogar($uid);
+            $h = hist_preparar($uid, (string)($in['anime'] ?? ''), (int)($in['fase'] ?? 0));
+            $id = partida_criar('ia', $uid, null, $meu, $h['deck'], $h['nivel'], ['historia' => $h['historia']] + (isset($h['energia']) ? ['energia' => $h['energia']] : []));
+            return ['partida' => partida_atualizar($id, $uid)];
+
+        case 'nova_tutorial': // partida guiada (não precisa de deck pronto)
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            if (partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            [$eu, $ele] = tut_decks();
+            $id = partida_criar('ia', $uid, null, $eu, $ele, 'facil');
+            transacao(function () use ($id) {
+                $p = partida_carregar($id, true);
+                $p['estado'] = tut_ajustar($p['estado']);
+                partida_salvar($p);
+            });
+            return ['partida' => partida_atualizar($id, $uid)];
+
         case 'estado':
             return ['partida' => partida_atualizar($id, $uid)];
 
@@ -30,6 +78,24 @@ api(function (string $acao, array $in, string $metodo) {
                     falhar('A partida não está em andamento.');
                 }
                 partida_jogar($p, $lado, $atrib, false, $usar);
+            })];
+
+        case 'parimpar': // quem começa: par ou ímpar
+            $escolha = isset($in['escolha']) ? (string)$in['escolha'] : null;
+            $num = (int)($in['numero'] ?? -1);
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) use ($escolha, $num) {
+                if ($p['status'] !== 'andamento') {
+                    falhar('A partida não está em andamento.');
+                }
+                partida_parimpar($p, $lado, $escolha, $num);
+            })];
+
+        case 'trunfo': // Mestre: declara Mestre sem escolher atributo
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
+                if ($p['status'] !== 'andamento') {
+                    falhar('A partida não está em andamento.');
+                }
+                partida_trunfo($p, $lado);
             })];
 
         case 'habilidade':
@@ -52,7 +118,7 @@ api(function (string $acao, array $in, string $metodo) {
             })];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['estado', 'historia']);
 
 /** Deck do computador: sorteado do catálogo, mais forte conforme o nível. */
 function deck_ia(string $nivel): array
@@ -60,7 +126,7 @@ function deck_ia(string $nivel): array
     $todas = array_values(array_filter(catalogo(), fn($c) => !$c['mestra']));
     usort($todas, fn($a, $b) => poder_carta($a) <=> poder_carta($b));
     $n = count($todas);
-    // fácil: metade mais fraca; normal: todas; difícil: metade mais forte (+ Mestra).
+    // fácil: metade mais fraca; normal: todas (Mestre às vezes); difícil: metade mais forte + uma carta Mestre.
     $faixa = match ($nivel) {
         'facil' => array_slice($todas, 0, max(12, intdiv($n, 2))),
         'dificil' => array_slice($todas, -max(12, intdiv($n, 2))),
@@ -68,7 +134,7 @@ function deck_ia(string $nivel): array
     };
     shuffle($faixa);
     $deck = array_map(fn($c) => $c['id'], array_slice($faixa, 0, (int)config('tamanho_deck')));
-    if ($nivel === 'dificil') {
+    if ($nivel === 'dificil' || ($nivel === 'normal' && random_int(0, 1) === 1)) {
         $mestras = array_values(array_filter(catalogo(), fn($c) => $c['mestra']));
         if ($mestras) {
             $deck[0] = $mestras[array_rand($mestras)]['id'];

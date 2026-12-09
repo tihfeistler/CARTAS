@@ -3,6 +3,11 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
+require __DIR__ . '/../lib/visual.php';
+require_once __DIR__ . '/../lib/partida.php';
+require_once __DIR__ . '/../lib/eventos_tema.php';
+require_once __DIR__ . '/../lib/animes.php';
+require_once __DIR__ . '/../lib/grupos.php';
 
 function admin_slug(string $t): string
 {
@@ -48,7 +53,7 @@ function admin_carta(array $in): array
         $val[$a['id']] = $n;
     }
     $rar = (string)($in['raridade'] ?? '');
-    if (!in_array($rar, ['comum', 'incomum', 'rara', 'epica', 'lendaria'], true)) {
+    if (!in_array($rar, RARIDADES, true)) {
         falhar('Raridade inválida.');
     }
     $grupo = strtoupper((string)($in['grupo'] ?? ''));
@@ -66,16 +71,10 @@ function admin_carta(array $in): array
     }
     $hab = ['nome' => admin_texto($h['nome'] ?? '', 40, 'nome do golpe'), 'efeito' => $ef, 'custo' => max(1, min(5, (int)($h['custo'] ?? 1)))];
     if ($ef === 'bonus') {
-        $hab['valor'] = max(1, min(200, (int)($h['valor'] ?? 10)));
+        $hab['valor'] = max(1, min((int)(config('golpe_max') ?? 10), (int)($h['valor'] ?? 5)));
     }
     $titulo = admin_texto($in['titulo'] ?? '', 80, 'anime');
-    $vis = ['cor1' => '#7c3aed', 'cor2' => '#f59e0b', 'emblema' => '⭐'];
-    foreach (catalogo() as $c) { // usa as cores do anime, se ele já existir
-        if ($c['titulo'] === $titulo && $c['visual']) {
-            $vis = $c['visual'];
-            break;
-        }
-    }
+    $vis = an_visual($titulo); // cores, emblema e 6º atributo do anime (ou da parte criada no painel)
     return [
         'nome' => admin_texto($in['nome'] ?? '', 60, 'nome'),
         'versao' => admin_texto($in['versao'] ?? '', 60, 'versão', false) ?: null,
@@ -89,6 +88,19 @@ function admin_carta(array $in): array
         'visual' => json_encode($vis, JSON_UNESCAPED_UNICODE),
         'valores' => json_encode($val),
     ];
+}
+
+/** Cada anime tem só uma carta Mestre (ativa). */
+function admin_uma_capita(array $k, string $id): void
+{
+    if (!$k['mestra']) {
+        return;
+    }
+    $st = db()->prepare('SELECT nome FROM cartas WHERE titulo = ? AND mestra = 1 AND ativa = 1 AND id <> ? LIMIT 1');
+    $st->execute([$k['titulo'], $id]);
+    if ($outra = $st->fetchColumn()) {
+        falhar("{$k['titulo']} já tem uma carta Mestre ($outra). Cada anime só pode ter uma: desmarque a outra primeiro.");
+    }
 }
 
 /** Guarda (ou tira) o endereço da imagem da carta em img/imagens.json. */
@@ -145,18 +157,162 @@ api(function (string $acao, array $in, string $metodo) {
                 'partidas' => $q('SELECT COUNT(*) FROM partidas'),
                 'eventos_ativos' => count(eventos_ativos()),
                 'objetivos' => OBJETIVOS,
+                'animes' => array_column(an_lista(), 'nome'), // inclui partes ainda não lançadas
             ];
+
+        case 'animes': // animes e partes (arcos)
+            return ['animes' => an_lista(), 'tamanho_deck' => (int)config('tamanho_deck')];
+
+        case 'salvar_anime':
+            $post();
+            $nome = admin_texto($in['nome'] ?? '', 80, 'nome');
+            $cor = fn($k) => preg_match('/^#[0-9a-fA-F]{6}$/', (string)($in[$k] ?? '')) ? (string)$in[$k] : '';
+            $novo = !empty($in['novo']);
+            if ($novo && (db()->query('SELECT 1 FROM cartas WHERE titulo = ' . db()->quote($nome))->fetchColumn() || isset(an_dados()[$nome]))) {
+                falhar("Já existe um anime chamado $nome.");
+            }
+            if ($novo && ($virou = db()->query('SELECT novo FROM anime_renomes WHERE antigo = ' . db()->quote($nome))->fetchColumn())) {
+                falhar("O nome $nome já foi usado e hoje se chama $virou. Escolha outro nome (ou renomeie $virou de volta).");
+            }
+            an_salvar(['nome' => $nome, 'serie' => admin_texto($in['serie'] ?? '', 80, 'série', false), 'parte' => admin_texto($in['parte'] ?? '', 80, 'parte', false),
+                'emblema' => mb_substr(trim((string)($in['emblema'] ?? '')), 0, 4), 'cor1' => $cor('cor1'), 'cor2' => $cor('cor2'),
+                'sexto' => admin_texto($in['sexto'] ?? '', 30, '6º atributo', false), 'lancamento' => admin_data($in['lancamento'] ?? '', false)]);
+            return ['animes' => an_lista()];
+
+        case 'cartas_lote': // várias cartas de uma vez: definir arco ou mover para outra parte
+            $post();
+            $ids = array_values(array_filter(array_map('strval', (array)($in['ids'] ?? []))));
+            if (!$ids) {
+                falhar('Marque pelo menos uma carta.');
+            }
+            if (isset($in['grupo'])) { // grupo (organização): acrescentar ou tirar
+                $n = gr_definir($ids, [(string)$in['grupo']], ($in['modo'] ?? '') === 'tirar' ? 'tirar' : 'somar');
+            } elseif (isset($in['arco'])) {
+                $n = an_definir_arco($ids, (string)$in['arco']);
+            } else {
+                $n = an_mover_cartas($ids, admin_texto($in['parte'] ?? '', 80, 'parte'));
+            }
+            return ['alteradas' => $n, 'animes' => an_lista()];
+
+        case 'definir_capita': // marca ou tira a carta Mestre de uma carta (uma por anime)
+            $post();
+            an_definir_capita((string)($in['id'] ?? ''), !empty($in['capita']));
+            return ['animes' => an_lista()];
+
+        case 'renomear_anime':
+            $post();
+            an_renomear(admin_texto($in['antigo'] ?? '', 80, 'nome atual'), admin_texto($in['novo'] ?? '', 80, 'nome novo'));
+            return ['animes' => an_lista()];
+
+        case 'apagar_anime':
+            $post();
+            an_apagar((string)($in['nome'] ?? ''));
+            return ['animes' => an_lista()];
+
+        case 'estatisticas': // balanceamento: cartas, animes, atributos, Mestres, decks e golpes
+            $importadas = stat_importar_antigas();
+            $modo = (string)($_GET['modo'] ?? $in['modo'] ?? 'valendo');
+            $dias = max(0, min(3650, (int)($_GET['dias'] ?? $in['dias'] ?? 30)));
+            return stat_relatorio($modo, $dias, !empty($_GET['todos'] ?? $in['todos'] ?? '')) + ['importadas' => $importadas, 'modos' => STAT_MODOS];
+
+        case 'estatisticas_detalhe': // cruzamento de uma carta ou de um anime
+            $tipo = ($_GET['tipo'] ?? '') === 'anime' ? 'anime' : 'carta';
+            return stat_detalhe($tipo, (string)($_GET['id'] ?? ''), (string)($_GET['modo'] ?? 'valendo'),
+                max(0, min(3650, (int)($_GET['dias'] ?? 30))), !empty($_GET['todos']));
+
+        case 'ajustes': // histórico de ajustes de balanceamento (de uma carta ou de todas), com antes/depois
+            require_once __DIR__ . '/../lib/ajustes.php';
+            $c = (string)($_GET['carta'] ?? '');
+            return ['ajustes' => aj_historico($c === '' ? null : $c, max(1, min(90, (int)($_GET['dias'] ?? 14)))),
+                'atual' => $c === '' ? null : aj_atual($c),
+                'atualizacoes' => $c === '' ? null : (function () use ($c) {
+                    require_once __DIR__ . '/../lib/atualizacoes.php';
+                    return atu_da_carta($c);
+                })(),
+                'limites' => ['atributo' => aj_limites('x'), 'golpe_valor' => aj_limites('golpe_valor'), 'golpe_custo' => aj_limites('golpe_custo')]];
+
+        case 'ajustar': // muda atributos/golpe de uma carta pelas Estatísticas
+            $post();
+            require_once __DIR__ . '/../lib/ajustes.php';
+            $n = aj_salvar(usuario_id(), (string)($in['carta'] ?? ''), (array)($in['valores'] ?? []), (string)($in['motivo'] ?? ''));
+            return ['mudou' => $n, 'atual' => aj_atual((string)$in['carta'])];
+
+        case 'desfazer_ajuste':
+            $post();
+            require_once __DIR__ . '/../lib/ajustes.php';
+            aj_desfazer((int)($in['id'] ?? 0));
+            return [];
+
+        case 'atualizacoes': // atualizações de balanceamento (agendadas, com notas)
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            return ['atualizacoes' => atu_admin(), 'agora' => time()];
+
+        case 'atu_criar':
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            $id = atu_criar(usuario_id(), (string)($in['titulo'] ?? ''), (string)($in['notas'] ?? ''), (int)($in['vigor'] ?? 0));
+            return ['id' => $id, 'atualizacoes' => atu_admin()];
+
+        case 'atu_editar':
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            atu_editar((int)($in['id'] ?? 0), (string)($in['titulo'] ?? ''), (string)($in['notas'] ?? ''), (int)($in['vigor'] ?? 0));
+            return ['atualizacoes' => atu_admin()];
+
+        case 'atu_status': // publicar aviso (agendada), voltar para rascunho ou cancelar
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            atu_status((int)($in['id'] ?? 0), (string)($in['status'] ?? ''));
+            return ['atualizacoes' => atu_admin()];
+
+        case 'atu_planejar': // coloca as mudanças de uma carta numa atualização (valem só na data)
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            $n = atu_planejar((int)($in['id'] ?? 0), (string)($in['carta'] ?? ''), (array)($in['valores'] ?? []), (string)($in['motivo'] ?? ''));
+            return ['mudou' => $n];
+
+        case 'atu_tirar':
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            atu_tirar_item((int)($in['item'] ?? 0));
+            return ['atualizacoes' => atu_admin()];
+
+        case 'atu_aplicar': // aplica agora, sem esperar a data
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            $n = atu_aplicar((int)($in['id'] ?? 0), usuario_id());
+            return ['mudou' => $n, 'atualizacoes' => atu_admin()];
+
+        case 'compras': // compras com dinheiro (Mercado Pago) e liberações à mão
+            require_once __DIR__ . '/../lib/passe.php';
+            $t = rq_temporada();
+            return ['compras' => pg_lista(), 'configurado' => pg_configurado(), 'preco' => (float)pg_cfg()['preco_passe'],
+                'temporada' => $t['nome'], 'tema' => ps_tema($t['id'])['nome'],
+                'premium' => (int)db()->query('SELECT COUNT(*) FROM passe WHERE premium = 1 AND temporada_id = ' . (int)$t['id'])->fetchColumn()];
+
+        case 'liberar_premium': // dá (ou tira) o Passe premium da temporada atual de um jogador
+            $post();
+            require_once __DIR__ . '/../lib/passe.php';
+            return ps_liberar(usuario_id(), (string)($in['nome'] ?? ''), !isset($in['dar']) || !empty($in['dar']), (string)($in['obs'] ?? ''));
+
+        case 'verificar_compra': // pergunta de novo ao Mercado Pago por uma compra pendente
+            $post();
+            require_once __DIR__ . '/../lib/passe.php';
+            $c = pg_compra((int)($in['id'] ?? 0));
+            $v = ps_verificar((int)$c['usuario_id']);
+            return ['status' => $v['status']];
 
         case 'cartas': // todas, inclusive desativadas
             $r = [];
             foreach (db()->query('SELECT * FROM cartas ORDER BY ativa DESC, grupo, CAST(codigo AS UNSIGNED)') as $c) {
                 $r[] = formatar_carta($c) + ['ativa' => (bool)$c['ativa'], 'criada_admin' => (bool)$c['criada_admin']];
             }
-            return ['cartas' => $r];
+            return ['cartas' => $r, 'grupos' => gr_lista()];
 
         case 'criar_carta':
             $post();
             $k = admin_carta($in);
+            admin_uma_capita($k, '');
             $id = admin_slug($k['nome'] . ' ' . ($k['versao'] ?? ''));
             if ($id === '') {
                 falhar('Nome inválido.');
@@ -173,19 +329,24 @@ api(function (string $acao, array $in, string $metodo) {
                 busca, visual, valores, ativa, criada_admin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)')
                 ->execute([$id, $codigo, $k['grupo'], $k['nome'], $k['versao'], $pers, $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
                     $k['elemento'], $k['habilidade'], trim($k['nome'] . ' ' . ($k['versao'] ?? '')), $k['visual'], $k['valores']]);
+            an_definir_arco([$id], (string)($in['arco'] ?? ''));
+            if (isset($in['tags'])) {
+                gr_definir([$id], $in['tags']);
+            }
             admin_imagem($id, $in['imagem'] ?? null);
             return ['id' => $id, 'codigo' => $codigo];
 
         case 'editar_carta':
             $post();
             $id = (string)($in['id'] ?? '');
-            $st = db()->prepare('SELECT grupo, codigo FROM cartas WHERE id = ?');
+            $st = db()->prepare('SELECT grupo, codigo, titulo, mestra, criada_admin FROM cartas WHERE id = ?');
             $st->execute([$id]);
             $atual = $st->fetch();
             if (!$atual) {
                 falhar('Carta não encontrada.', 404);
             }
             $k = admin_carta($in);
+            admin_uma_capita($k, $id);
             $codigo = $atual['codigo'];
             if ($k['grupo'] !== $atual['grupo']) {
                 $st = db()->prepare('SELECT MAX(CAST(codigo AS UNSIGNED)) FROM cartas WHERE grupo = ?');
@@ -196,6 +357,16 @@ api(function (string $acao, array $in, string $metodo) {
                 elemento = ?, habilidade = ?, valores = ? WHERE id = ?')
                 ->execute([$codigo, $k['grupo'], $k['nome'], $k['versao'], $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
                     $k['elemento'], $k['habilidade'], $k['valores'], $id]);
+            an_definir_arco([$id], (string)($in['arco'] ?? ''));
+            if (isset($in['tags'])) {
+                gr_definir([$id], $in['tags']);
+            }
+            if (!(int)$atual['criada_admin'] && ($k['titulo'] !== $atual['titulo'] || $k['mestra'] !== (int)$atual['mestra'])) {
+                // mudou de parte ou de Mestre: vale também depois do instalar.php
+                db()->prepare('INSERT INTO carta_partes (carta_id, titulo, mestra) VALUES (?, ?, ?)
+                    ON DUPLICATE KEY UPDATE titulo = VALUES(titulo), mestra = IF(VALUES(mestra) IS NULL, mestra, VALUES(mestra))')
+                    ->execute([$id, $k['titulo'], $k['mestra'] !== (int)$atual['mestra'] ? $k['mestra'] : null]);
+            }
             admin_imagem($id, $in['imagem'] ?? null);
             return ['id' => $id, 'codigo' => $codigo, 'aviso' => 'Cartas do cartas.json voltam ao original se você rodar o instalar.php de novo.'];
 
@@ -203,6 +374,91 @@ api(function (string $acao, array $in, string $metodo) {
             $post();
             db()->prepare('UPDATE cartas SET ativa = ? WHERE id = ?')->execute([!empty($in['ativa']) ? 1 : 0, (string)($in['id'] ?? '')]);
             return [];
+
+        case 'visuais': // arenas e versos, inclusive desativados, com quantos jogadores compraram
+            $donos = [];
+            foreach (db()->query('SELECT tipo, item, COUNT(*) n FROM visuais GROUP BY tipo, item') as $r) {
+                $donos[$r['tipo']][$r['item']] = (int)$r['n'];
+            }
+            $r = [];
+            foreach (db()->query('SELECT * FROM itens_visuais ORDER BY tipo, ativo DESC, ordem, preco, nome') as $it) {
+                $r[] = visual_formatar($it) + ['donos' => $donos[$it['tipo']][$it['id']] ?? 0];
+            }
+            return ['itens' => $r];
+
+        case 'salvar_visual':
+            $post();
+            $tipo = (string)($in['tipo'] ?? '');
+            if (!isset(VISUAL_TIPOS[$tipo])) {
+                falhar('Tipo inválido.');
+            }
+            $nome = admin_texto($in['nome'] ?? '', 60, 'nome');
+            $anime = admin_texto($in['anime'] ?? '', 80, 'anime', false) ?: null;
+            $icone = mb_substr(trim((string)($in['icone'] ?? '')), 0, 8);
+            $preco = max(-1, min(1000000, (int)($in['preco'] ?? 0)));
+            $ordem = max(0, min(9999, (int)($in['ordem'] ?? 0)));
+            $cor = fn($v, $pad) => preg_match('/^#[0-9a-fA-F]{6}$/', (string)$v) ? strtolower((string)$v) : $pad;
+            $cor1 = $cor($in['cor1'] ?? '', '#7c3aed');
+            $cor2 = $cor($in['cor2'] ?? '', '#0f172a');
+            $id = (string)($in['id'] ?? '');
+            if ($id !== '') {
+                $st = db()->prepare('UPDATE itens_visuais SET nome = ?, anime = ?, icone = ?, preco = ?, ordem = ?, cor1 = ?, cor2 = ? WHERE tipo = ? AND id = ?');
+                $st->execute([$nome, $anime, $icone, $preco, $ordem, $cor1, $cor2, $tipo, $id]);
+                if (!db()->query('SELECT 1 FROM itens_visuais WHERE tipo = ' . db()->quote($tipo) . ' AND id = ' . db()->quote($id))->fetchColumn()) {
+                    falhar('Item não encontrado.', 404);
+                }
+            } else {
+                $base = substr(admin_slug($nome), 0, 26) ?: 'item';
+                $id = $base;
+                for ($i = 2; db()->query('SELECT 1 FROM itens_visuais WHERE tipo = ' . db()->quote($tipo) . ' AND id = ' . db()->quote($id))->fetchColumn() || $id === 'aleatoria' || $id === 'ia'; $i++) {
+                    $id = "$base-$i";
+                }
+                db()->prepare('INSERT INTO itens_visuais (tipo, id, nome, anime, icone, preco, ordem, cor1, cor2, criado_admin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)')
+                    ->execute([$tipo, $id, $nome, $anime, $icone, $preco, $ordem, $cor1, $cor2]);
+            }
+            if (!empty($in['remover_imagem'])) {
+                visual_guardar_imagem($tipo, $id, null);
+            } elseif (!empty($in['imagem']['dados'])) {
+                $bytes = base64_decode((string)$in['imagem']['dados'], true);
+                if ($bytes === false) {
+                    falhar('Imagem inválida.');
+                }
+                visual_guardar_imagem($tipo, $id, $bytes, (string)($in['imagem']['tipo'] ?? ''));
+            }
+            return ['id' => $id];
+
+        case 'ativar_visual':
+            $post();
+            db()->prepare('UPDATE itens_visuais SET ativo = ? WHERE tipo = ? AND id = ?')
+                ->execute([!empty($in['ativo']) ? 1 : 0, (string)($in['tipo'] ?? ''), (string)($in['id'] ?? '')]);
+            return [];
+
+        case 'dar_visual': // dá uma arena ou um verso para jogadores (sem cobrar)
+            $post();
+            $tipo = (string)($in['tipo'] ?? '');
+            $id = (string)($in['id'] ?? '');
+            $st = db()->prepare('SELECT nome FROM itens_visuais WHERE tipo = ? AND id = ?');
+            $st->execute([$tipo, $id]);
+            $nomeItem = $st->fetchColumn();
+            if ($nomeItem === false) {
+                falhar('Item não encontrado.');
+            }
+            $ids = !empty($in['todos'])
+                ? db()->query('SELECT id FROM usuarios')->fetchAll(PDO::FETCH_COLUMN)
+                : array_map('admin_jogador', array_filter(array_map('trim', explode(',', (string)($in['para'] ?? '')))));
+            if (!$ids) {
+                falhar('Diga para quem dar.');
+            }
+            $msg = admin_texto($in['mensagem'] ?? '', 200, 'mensagem', false)
+                ?: ($tipo === 'arena' ? "Você ganhou a arena $nomeItem! Escolha na Loja." : "Você ganhou o verso $nomeItem! Escolha na Loja.");
+            transacao(function () use ($ids, $tipo, $id, $msg) {
+                $ins = db()->prepare('INSERT IGNORE INTO visuais (usuario_id, tipo, item) VALUES (?, ?, ?)');
+                foreach (array_unique($ids) as $uid) {
+                    $ins->execute([(int)$uid, $tipo, $id]);
+                    presente_enviar((int)$uid, null, 0, 0, $msg);
+                }
+            });
+            return ['enviados' => count(array_unique($ids))];
 
         case 'jogadores':
             $r = db()->query('SELECT u.id, u.nome, u.email, u.moedas, u.pontos, u.vitorias, u.derrotas, u.admin, u.criado_em,
@@ -273,10 +529,77 @@ api(function (string $acao, array $in, string $metodo) {
             db()->prepare('DELETE FROM eventos WHERE id = ?')->execute([(int)($in['id'] ?? 0)]);
             return [];
 
+        case 'eventos_tema':
+            return ['eventos' => et_admin_lista(), 'objetivos' => OBJETIVOS];
+
+        case 'salvar_evento_tema':
+            $post();
+            $ini = admin_data($in['inicio'] ?? '');
+            $fim = admin_data($in['fim'] ?? '');
+            if ($fim <= $ini) {
+                falhar('O fim precisa ser depois do início.');
+            }
+            $todos = array_unique(array_column(catalogo(), 'titulo'));
+            $animes = array_values(array_unique(array_filter(array_map(fn($a) => trim((string)$a), (array)($in['animes'] ?? [])))));
+            foreach ($animes as $a) {
+                if (!in_array($a, $todos, true)) {
+                    falhar("Anime não encontrado: $a");
+                }
+            }
+            if (count($animes) > 6) {
+                falhar('No máximo 6 animes por evento.');
+            }
+            $existe = fn($c) => $c === null || db()->query('SELECT 1 FROM cartas WHERE id = ' . db()->quote($c))->fetchColumn();
+            $cartaFinal = trim((string)($in['final_carta'] ?? '')) ?: null;
+            if (!$existe($cartaFinal)) {
+                falhar('Carta do prêmio final não encontrada.');
+            }
+            $pacote = !empty($in['pacote']);
+            if ($pacote && !$animes) {
+                falhar('O pacote do evento precisa de pelo menos um anime.');
+            }
+            $garantia = (string)($in['pacote_garantia'] ?? 'rara');
+            if (!in_array($garantia, ['rara', 'epica', 'lendaria'], true)) {
+                falhar('Garantia do pacote inválida.');
+            }
+            $num = fn($k, $min, $max, $padrao = 0) => max($min, min($max, (int)($in[$k] ?? $padrao)));
+            $d = ['nome' => admin_texto($in['nome'] ?? '', 80, 'nome'), 'descricao' => admin_texto($in['descricao'] ?? '', 255, 'descrição', false),
+                'animes' => json_encode($animes, JSON_UNESCAPED_UNICODE), 'emblema' => mb_substr(trim((string)($in['emblema'] ?? '')), 0, 4) ?: '🎪',
+                'cor' => preg_match('/^#[0-9a-fA-F]{6}$/', (string)($in['cor'] ?? '')) ? $in['cor'] : '#8a5cff',
+                'inicio' => $ini, 'fim' => $fim, 'publicado' => !empty($in['publicado']) ? 1 : 0, 'aviso_dias' => $num('aviso_dias', 0, 14, 3),
+                'bonus_moedas' => $num('bonus_moedas', 0, ET_BONUS_MAX), 'chance_pacotes' => $animes ? $num('chance_pacotes', 0, ET_CHANCE_MAX) : 0,
+                'pacote' => $pacote ? 1 : 0, 'pacote_nome' => admin_texto($in['pacote_nome'] ?? '', 80, 'nome do pacote', false),
+                'pacote_preco' => $num('pacote_preco', 50, 10000, 400), 'pacote_qtd' => $num('pacote_qtd', 1, 10, 5),
+                'pacote_chance' => $num('pacote_chance', 10, 100, 70), 'pacote_garantia' => $garantia,
+                'final_moedas' => $num('final_moedas', 0, 100000), 'final_carta' => $cartaFinal];
+            $missoes = [];
+            foreach (array_slice((array)($in['missoes'] ?? []), 0, 12) as $m) {
+                $obj = (string)($m['objetivo'] ?? '');
+                if (!isset(OBJETIVOS[$obj])) {
+                    falhar('Objetivo de missão inválido.');
+                }
+                if (in_array($obj, ['jogar_tema', 'vencer_tema'], true) && !$animes) {
+                    falhar('Missões "com cartas do anime" precisam de um anime no evento.');
+                }
+                $carta = trim((string)($m['premio_carta'] ?? '')) ?: null;
+                if (!$existe($carta)) {
+                    falhar('Carta do prêmio de missão não encontrada.');
+                }
+                $missoes[] = ['id' => (int)($m['id'] ?? 0), 'titulo' => admin_texto($m['titulo'] ?? '', 80, 'título da missão'), 'objetivo' => $obj,
+                    'meta' => max(1, min(10000, (int)($m['meta'] ?? 1))), 'premio_moedas' => max(0, min(100000, (int)($m['premio_moedas'] ?? 0))), 'premio_carta' => $carta];
+            }
+            $id = et_salvar(!empty($in['id']) ? (int)$in['id'] : null, $d, $missoes);
+            return ['id' => $id, 'eventos' => et_admin_lista()];
+
+        case 'apagar_evento_tema':
+            $post();
+            et_apagar((int)($in['id'] ?? 0));
+            return ['eventos' => et_admin_lista()];
+
         case 'missoes':
             $r = [];
             foreach (db()->query('SELECT m.*, (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.progresso >= m.meta) AS completas,
-                (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.resgatada = 1) AS resgatadas FROM missoes m ORDER BY m.ativa DESC, m.id DESC') as $m) {
+                (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.resgatada = 1) AS resgatadas FROM missoes m WHERE m.evento_id IS NULL ORDER BY m.ativa DESC, m.id DESC') as $m) {
                 $r[] = formatar_missao($m) + ['completas' => (int)$m['completas'], 'resgatadas' => (int)$m['resgatadas']];
             }
             return ['missoes' => $r, 'objetivos' => OBJETIVOS];
@@ -284,7 +607,7 @@ api(function (string $acao, array $in, string $metodo) {
         case 'salvar_missao':
             $post();
             $obj = (string)($in['objetivo'] ?? '');
-            if (!isset(OBJETIVOS[$obj])) {
+            if (!isset(OBJETIVOS[$obj]) || in_array($obj, ['jogar_tema', 'vencer_tema'], true)) {
                 falhar('Objetivo inválido.');
             }
             $carta = trim((string)($in['premio_carta'] ?? '')) ?: null;
@@ -295,7 +618,7 @@ api(function (string $acao, array $in, string $metodo) {
                 max(1, min(10000, (int)($in['meta'] ?? 1))), max(0, min(1000000, (int)($in['premio_moedas'] ?? 0))), $carta,
                 admin_data($in['inicio'] ?? '', false) ?? date('Y-m-d H:i:s'), admin_data($in['fim'] ?? '', false), !isset($in['ativa']) || $in['ativa'] ? 1 : 0];
             if (!empty($in['id'])) {
-                db()->prepare('UPDATE missoes SET titulo = ?, descricao = ?, objetivo = ?, meta = ?, premio_moedas = ?, premio_carta = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ?')
+                db()->prepare('UPDATE missoes SET titulo = ?, descricao = ?, objetivo = ?, meta = ?, premio_moedas = ?, premio_carta = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ? AND evento_id IS NULL')
                     ->execute([...$dados, (int)$in['id']]);
             } else {
                 db()->prepare('INSERT INTO missoes (titulo, descricao, objetivo, meta, premio_moedas, premio_carta, inicio, fim, ativa) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
@@ -305,7 +628,7 @@ api(function (string $acao, array $in, string $metodo) {
 
         case 'apagar_missao':
             $post();
-            db()->prepare('DELETE FROM missoes WHERE id = ?')->execute([(int)($in['id'] ?? 0)]);
+            db()->prepare('DELETE FROM missoes WHERE id = ? AND evento_id IS NULL')->execute([(int)($in['id'] ?? 0)]);
             return [];
 
         case 'campeonatos':
@@ -335,6 +658,13 @@ api(function (string $acao, array $in, string $metodo) {
             }
             return [];
 
+        case 'encerrar_temporada': // vira a temporada agora (premia e reinicia os pontos)
+            $post();
+            require_once __DIR__ . '/../lib/ranqueado.php';
+            $t = rq_temporada();
+            $pr = rq_encerrar($t['id']);
+            return ['premiados' => $pr, 'nova' => rq_temporada()];
+
         case 'encerrar_campeonato':
             $post();
             return ['premiados' => campeonato_encerrar((int)($in['id'] ?? 0))];
@@ -345,4 +675,4 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);

@@ -1,6 +1,7 @@
 <?php
 // Testes das regras puras. Rode: php tests/regras_test.php
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/regras.php';
 
@@ -25,6 +26,8 @@ ok(regras_comparar($cat['a1'], $cat['b2'], $atr[0])['vencedor'] === 0, 'valores 
 ok(array_slice(regras_comparar($cat['m'], $cat['b1'], $atr[0]), 0, 2) === ['vencedor' => 1, 'motivo' => 'mestra'], 'Mestra vence carta fora do grupo A');
 ok(array_slice(regras_comparar($cat['b1'], $cat['m'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'mestra'], 'Mestra vence do lado 2 também');
 ok(array_slice(regras_comparar($cat['m'], $cat['a1'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'grupo_a'], 'grupo A vence a Mestra');
+$cat['m2'] = $c('m2', 'G', 5, 50, true);
+ok(array_slice(regras_comparar($cat['m'], $cat['m2'], $atr[0]), 0, 2) === ['vencedor' => 2, 'motivo' => 'atributo'], 'Capitã x Capitã: vence o maior atributo');
 
 // Partida controlada: monta o estado na mão.
 $e = regras_nova(['b1', 'a1'], ['b2', 'c1'], 50);
@@ -70,7 +73,10 @@ $d = [
     'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], 'trocar' => ['quando' => 'antes'],
         'foco' => ['quando' => 'jogada'], 'escudo' => ['quando' => 'jogada']],
     'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
+    'golpe_max' => 100, // os testes abaixo usam um golpe de +100%; o jogo usa o teto do config (10)
 ];
+ok(regras_hab_carta(['efeito' => 'bonus', 'valor' => 90, 'custo' => 3])['valor'] === 10, 'golpe tem teto de +10% por padrão');
+ok(regras_hab_carta(['efeito' => 'bonus', 'valor' => 6, 'custo' => 3])['valor'] === 6, 'golpe abaixo do teto fica igual');
 $golpes = [
     'furia' => ['nome' => 'Fúria', 'efeito' => 'bonus', 'valor' => 30, 'custo' => 2],
     'dobro' => ['nome' => 'Poder máximo', 'efeito' => 'bonus', 'valor' => 100, 'custo' => 4],
@@ -149,6 +155,84 @@ ok($e['ultima']['vencedor'] === 2 && $e['ultima']['escudo'] && in_array('vento50
 $v = regras_visao($e, 2, $cat, $d);
 ok($v['ultima']['hab_dele'] === ['Troca', 'Infinito'], 'o rival vê os golpes usados na rodada, pelo nome');
 ok(regras_hab_carta(['nome' => 'Meteoro de Pégaso', 'efeito' => 'bonus', 'valor' => 10, 'custo' => 3], $d)['descricao'] === '+10% no atributo escolhido.', 'golpe com porcentagem própria');
+
+
+// ----- Arena, sinergia e estrelas -----
+$atr2 = [['id' => 'f', 'maior_vence' => true], ['id' => 'p', 'maior_vence' => true]];
+$cat2 = [
+    'n1' => ['id' => 'n1', 'grupo' => 'B', 'mestra' => false, 'titulo' => 'Naruto', 'valores' => ['f' => 100, 'p' => 50]],
+    'n2' => ['id' => 'n2', 'grupo' => 'B', 'mestra' => false, 'titulo' => 'Naruto', 'valores' => ['f' => 10, 'p' => 10]],
+    'n3' => ['id' => 'n3', 'grupo' => 'B', 'mestra' => false, 'titulo' => 'Naruto', 'valores' => ['f' => 10, 'p' => 10]],
+    'd1' => ['id' => 'd1', 'grupo' => 'B', 'mestra' => false, 'titulo' => 'Dragon Ball', 'valores' => ['f' => 110, 'p' => 50]],
+    'd2' => ['id' => 'd2', 'grupo' => 'B', 'mestra' => false, 'titulo' => 'Bleach', 'valores' => ['f' => 10, 'p' => 10]],
+];
+$d2 = ['bonus_estrela' => 2];
+ok(regras_sinergia(['n1', 'n2', 'n3', 'd1', 'd2'], $cat2, [2 => 3, 3 => 6, 4 => 9, 5 => 12]) === ['Naruto' => 6], 'sinergia: 3 cartas de Naruto dão +6%, anime com 1 carta não dá');
+$e = regras_nova([], [], 50, 0, 0, $d2);
+ok(!isset($e['arena']), 'arena não entra nas regras (é só visual)');
+$e['montes'] = ['1' => ['n1', 'n2'], '2' => ['d1', 'd2']];
+$e['vez'] = 1;
+$e2 = regras_jogar($e, 1, 'f', $cat2, $atr2, 0, $d2);
+ok($e2['ultima']['vencedor'] === 2 && empty($e2['ultima']['extras']['1']), 'sem bônus de arena: 100 perde para 110');
+ok($e2['stats']['2']['rodadas'] === 1, 'conta rodada vencida');
+$e4 = $e;
+$e4['sinergia']['1'] = ['Naruto' => 6];
+$e4['estrelas']['1'] = ['n1' => 3];
+$e4 = regras_jogar($e4, 1, 'p', $cat2, $atr2, 0, $d2);
+ok($e4['ultima']['vencedor'] === 1 && $e4['ultima']['extras']['1'] === ['sinergia' => 6, 'estrelas' => 4], 'sinergia +6% e 3 estrelas +4% desempatam 50 x 50');
+ok($e4['stats']['1']['sinergia'] === 1, 'conta rodada vencida com sinergia');
+
+// ----- Energia: +1 a cada 2 rodadas; derrotas seguidas a partir da 2ª dão +1 extra -----
+$d3 = $d2 + ['energia' => ['inicial' => 1, 'maximo' => 5], 'energia_cada' => 2, 'energia_sequencia' => 2];
+$fortes = [];
+$fracas = [];
+for ($i = 0; $i < 8; $i++) {
+    $cat2["f$i"] = ['id' => "f$i", 'grupo' => 'B', 'mestra' => false, 'titulo' => "X$i", 'valores' => ['f' => 90, 'p' => 90]];
+    $cat2["w$i"] = ['id' => "w$i", 'grupo' => 'B', 'mestra' => false, 'titulo' => "Y$i", 'valores' => ['f' => 10, 'p' => 10]];
+    $fortes[] = "f$i";
+    $fracas[] = "w$i";
+}
+$e = regras_nova($fortes, $fracas, 50, 0, 0, ['energia' => ['inicial' => 1, 'maximo' => 5]]);
+$e['montes'] = ['1' => $fortes, '2' => $fracas];
+$e['vez'] = 1;
+$en = [];
+for ($i = 0; $i < 5; $i++) {
+    $e = regras_jogar($e, 1, 'f', $cat2, $atr2, 0, $d3);
+    $en[] = [$e['energia']['1'], $e['energia']['2']];
+}
+// rodada 1: ninguém ganha (1,1); rodada 2: +1 normal e o lado 2 perdeu 2 seguidas (+1) -> (2,3);
+// rodada 3: só a 3ª derrota seguida -> (2,4); rodada 4: normal + 4ª derrota -> (3,5 no teto); rodada 5: (3,5)
+ok($en === [[1, 1], [2, 3], [2, 4], [3, 5], [3, 5]], 'energia: +1 a cada 2 rodadas e +1 por derrota seguida a partir da 2ª (' . json_encode($en) . ')');
+$v = regras_visao($e, 2, $cat2, $d3);
+ok($v['seq_derrotas'] === 5 && $v['energia_extra'] === true, 'tela sabe da sequência de derrotas e da energia extra');
+$e['montes']['2'] = array_merge(['f7'], $e['montes']['2']);
+$e['montes']['1'] = array_values(array_diff($e['montes']['1'], ['f7']));
+$e['energia'] = ['1' => 0, '2' => 0];
+$e = regras_jogar($e, 1, 'f', $cat2, $atr2, 0, $d3); // lado 1 tira w? contra f7: 90 x 90 -> empate
+$e2 = $e;
+ok($e2['seq']['2'] === 5, 'empate não zera a sequência');
+
+// Trunfo (Capitã): contra carta comum decide na hora; contra outra Capitã revela e espera o atributo
+$catT = ['cap1' => ['id' => 'cap1', 'mestra' => true, 'grupo' => 'B'], 'cap2' => ['id' => 'cap2', 'mestra' => true, 'grupo' => 'C'],
+    'com' => ['id' => 'com', 'mestra' => false, 'grupo' => 'E']];
+$eT = ['fim' => null, 'vez' => 1, 'montes' => ['1' => ['cap1', 'com'], '2' => ['com']], 'espiada' => null];
+ok(regras_trunfo($eT, 1, $catT) === null, 'trunfo contra carta comum: a rodada se decide direto');
+$eT['montes']['2'] = ['cap2'];
+$t = regras_trunfo($eT, 1, $catT);
+ok($t && $t['trunfo'] === 1 && $t['espiada'] === 1, 'trunfo contra Capitã: revela a carta e espera o atributo');
+$erro = false;
+try { regras_trunfo(['montes' => ['1' => ['com'], '2' => ['cap2']]] + $eT, 1, $catT); } catch (ErroJogo $x) { $erro = true; }
+ok($erro, 'sem Capitã não declara Trunfo');
+
+// Sinergia de grupo (Akatsuki, Kage...): soma à do anime, com teto
+$catG = ['a1' => ['id' => 'a1', 'titulo' => 'N', 'tags' => ['Akatsuki', 'Renegados']], 'a2' => ['id' => 'a2', 'titulo' => 'N', 'tags' => ['Akatsuki', 'Renegados']],
+    'a3' => ['id' => 'a3', 'titulo' => 'N', 'tags' => ['Akatsuki']], 'x' => ['id' => 'x', 'titulo' => 'O', 'tags' => []]];
+$sg = regras_sinergia_grupos(['a1', 'a2', 'a3', 'x'], $catG, [2 => 1, 3 => 2]);
+ok($sg === ['Akatsuki' => 2, 'Renegados' => 1], 'sinergia de grupo: 3 da Akatsuki = +2%, 2 renegados = +1%');
+$eG = ['sinergia' => ['1' => ['N' => 4]], 'sinergia_grupos' => ['1' => $sg], 'estrelas' => ['1' => []], 'historia' => null];
+ok((regras_extras($eG, 1, 'a1', $catG, '', 0, ['sinergia_teto' => 6])['sinergia'] ?? 0) === 6, 'anime 4% + grupos 3% fica no teto de 6%');
+ok((regras_extras($eG, 1, 'a3', $catG, '', 0, ['sinergia_teto' => 6])['sinergia'] ?? 0) === 6, 'anime 4% + Akatsuki 2% = 6%');
+ok(!isset(regras_extras($eG, 1, 'x', $catG, '', 0, ['sinergia_teto' => 6])['sinergia']), 'carta sem grupo e de outro anime não ganha nada');
 
 echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
 exit($falhas ? 1 : 0);

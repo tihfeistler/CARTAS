@@ -1,0 +1,577 @@
+{
+ "Akatsuki": [
+  "itachi-uchiha",
+  "kisame-hoshigaki",
+  "deidara",
+  "sasori",
+  "hidan",
+  "kakuzu",
+  "konan",
+  "pain",
+  "obito-uchiha",
+  "madara-uchiha"
+ ],
+ "Kage": [
+  "hashirama-senju",
+  "hiruzen-sarutobi",
+  "minato-namikaze",
+  "tsunade",
+  "kakashi-hatake",
+  "gaara",
+  "naruto-uzumaki"
+ ],
+ "Vila da Folha": [
+  "naruto-uzumaki",
+  "sasuke-uchiha",
+  "sakura-haruno",
+  "kakashi-hatake",
+  "hinata-hyuga",
+  "neji-hyuga",
+  "rock-lee",
+  "jiraiya",
+  "tsunade",
+  "shikamaru-nara",
+  "minato-namikaze",
+  "might-guy",
+  "hashirama-senju",
+  "hiruzen-sarutobi",
+  "itachi-uchiha",
+  "boruto-uzumaki",
+  "sarada-uchiha",
+  "shikadai-nara",
+  "konohamaru-sarutobi"
+ ],
+ "Vila da Areia": [
+  "gaara",
+  "sasori"
+ ],
+ "Sannin": [
+  "jiraiya",
+  "tsunade",
+  "orochimaru"
+ ],
+ "Time 7": [
+  "naruto-uzumaki",
+  "sasuke-uchiha",
+  "sakura-haruno",
+  "kakashi-hatake"
+ ],
+ "Clã Uchiha": [
+  "sasuke-uchiha",
+  "itachi-uchiha",
+  "madara-uchiha",
+  "obito-uchiha",
+  "sarada-uchiha"
+ ],
+ "Ninjas Renegados": [
+  "zabuza-momochi",
+  "haku-naruto",
+  "orochimaru",
+  "kabuto-yakushi",
+  "kimimaro",
+  "itachi-uchiha",
+  "kisame-hoshigaki"
+ ],
+ "Otsutsuki": [
+  "isshiki-otsutsuki",
+  "momoshiki-otsutsuki"
+ ],
+ "Time 7 (nova geração)": [
+  "boruto-uzumaki",
+  "sarada-uchiha",
+  "mitsuki"
+ ],
+ "Kara": [
+  "isshiki-otsutsuki",
+  "kawaki",
+  "code"
+ ],
+ "Bando do Chapéu de Palha": [
+  "monkey-d-luffy",
+  "roronoa-zoro",
+  "nami",
+  "usopp",
+  "sanji",
+  "tony-tony-chopper",
+  "nico-robin",
+  "franky",
+  "brook",
+  "jinbe"
+ ],
+ "Marinha": [
+  "akainu",
+  "aokiji",
+  "kizaru",
+  "fujitora",
+  "sengoku",
+  "monkey-d-garp"
+ ],
+ "Almirantes": [
+  "akainu",
+  "aokiji",
+  "kizaru",
+  "fujitora"
+ ],
+ "Yonkou": [
+  "shanks",
+  "barba-branca",
+  "kaido",
+  "big-mom",
+  "barba-negra",
+  "monkey-d-luffy"
+ ],
+ "Shichibukai": [
+  "dracule-mihawk",
+  "boa-hancock",
+  "crocodile",
+  "donquixote-doflamingo",
+  "trafalgar-law",
+  "jinbe",
+  "barba-negra"
+ ],
+ "Piratas do Barba Branca": [
+  "barba-branca",
+  "portgas-d-ace",
+  "marco"
+ ],
+ "Família Charlotte": [
+  "big-mom",
+  "charlotte-katakuri",
+  "charlotte-cracker",
+  "charlotte-smoothie",
+  "charlotte-pudding",
+  "charlotte-oven"
+ ],
+ "Piratas das Feras": [
+  "kaido",
+  "king-one-piece",
+  "queen-one-piece"
+ ],
+ "Pior Geração": [
+  "monkey-d-luffy",
+  "roronoa-zoro",
+  "trafalgar-law",
+  "eustass-kid",
+  "capone-bege"
+ ],
+ "Wano": [
+  "kozuki-oden",
+  "yamato",
+  "kinemon",
+  "kurozumi-orochi"
+ ],
+ "Exército Revolucionário": [
+  "sabo"
+ ],
+ "Guerreiros Z": [
+  "goku",
+  "vegeta",
+  "gohan",
+  "piccolo",
+  "kuririn",
+  "tenshinhan",
+  "yamcha",
+  "trunks",
+  "goten",
+  "androide-18"
+ ],
+ "Saiyajins": [
+  "goku",
+  "vegeta",
+  "gohan",
+  "trunks",
+  "goten",
+  "broly"
+ ],
+ "Androides": [
+  "androide-17",
+  "androide-18",
+  "cell"
+ ],
+ "Deuses e Anjos": [
+  "bills",
+  "whis"
+ ],
+ "Gotei 13": [
+  "byakuya-kuchiki",
+  "genryusai-yamamoto",
+  "kenpachi-zaraki",
+  "toshiro-hitsugaya",
+  "renji-abarai",
+  "rukia-kuchiki",
+  "sosuke-aizen"
+ ],
+ "Capitães": [
+  "byakuya-kuchiki",
+  "genryusai-yamamoto",
+  "kenpachi-zaraki",
+  "toshiro-hitsugaya",
+  "sosuke-aizen",
+  "kisuke-urahara"
+ ],
+ "Espada": [
+  "grimmjow-jaegerjaquez",
+  "ulquiorra-cifer"
+ ],
+ "Feiticeiros de Tóquio": [
+  "yuji-itadori",
+  "megumi-fushiguro",
+  "nobara-kugisaki",
+  "gojo-satoru",
+  "maki-zenin",
+  "panda",
+  "toge-inumaki",
+  "yuta-okkotsu",
+  "kento-nanami"
+ ],
+ "Maldições": [
+  "sukuna",
+  "jogo",
+  "mahito"
+ ],
+ "Clã Zenin": [
+  "maki-zenin",
+  "megumi-fushiguro",
+  "toji-fushiguro"
+ ],
+ "Hashiras": [
+  "giyu-tomioka",
+  "gyomei-himejima",
+  "kyojuro-rengoku",
+  "mitsuri-kanroji",
+  "muichiro-tokito",
+  "shinobu-kocho",
+  "tengen-uzui"
+ ],
+ "Luas Superiores": [
+  "akaza",
+  "doma",
+  "kokushibo"
+ ],
+ "Onis": [
+  "muzan-kibutsuji",
+  "akaza",
+  "doma",
+  "kokushibo",
+  "nezuko-kamado",
+  "rui",
+  "enmu",
+  "kyogai"
+ ],
+ "Classe 1-A": [
+  "izuku-midoriya",
+  "katsuki-bakugo",
+  "shoto-todoroki",
+  "ochaco-uraraka",
+  "tenya-iida",
+  "eijiro-kirishima",
+  "momo-yaoyorozu",
+  "tsuyu-asui",
+  "fumikage-tokoyami"
+ ],
+ "Heróis Profissionais": [
+  "all-might",
+  "endeavor",
+  "hawks",
+  "shota-aizawa"
+ ],
+ "Liga dos Vilões": [
+  "tomura-shigaraki",
+  "dabi",
+  "himiko-toga",
+  "all-for-one"
+ ],
+ "Tropa de Exploração": [
+  "eren-yeager",
+  "mikasa-ackerman",
+  "armin-arlert",
+  "levi-ackerman",
+  "erwin-smith",
+  "hange-zoe",
+  "jean-kirstein",
+  "connie-springer",
+  "sasha-blouse",
+  "historia-reiss"
+ ],
+ "Guerreiros de Marley": [
+  "reiner-braun",
+  "bertholdt-hoover",
+  "annie-leonhart",
+  "zeke-yeager",
+  "porco-galliard"
+ ],
+ "Titãs": [
+  "eren-yeager",
+  "reiner-braun",
+  "bertholdt-hoover",
+  "annie-leonhart",
+  "zeke-yeager",
+  "porco-galliard",
+  "armin-arlert"
+ ],
+ "Trupe Fantasma": [
+  "chrollo-lucilfer",
+  "feitan",
+  "hisoka-morow"
+ ],
+ "Família Zoldyck": [
+  "killua-zoldyck",
+  "illumi-zoldyck"
+ ],
+ "Caçadores": [
+  "gon-freecss",
+  "killua-zoldyck",
+  "kurapika",
+  "leorio-paradinight",
+  "biscuit-krueger",
+  "netero"
+ ],
+ "Formigas Quimera": [
+  "meruem",
+  "neferpitou"
+ ],
+ "Cavaleiros de Bronze": [
+  "seiya-de-pegaso",
+  "shiryu-de-dragao",
+  "hyoga-de-cisne",
+  "shun-de-andromeda",
+  "ikki-de-fenix"
+ ],
+ "Cavaleiros de Ouro": [
+  "mu-de-aries",
+  "aldebaran-de-touro",
+  "saga-de-gemeos",
+  "mascara-da-morte-de-cancer",
+  "aiolia-de-leao",
+  "shaka-de-virgem",
+  "dohko-de-libra",
+  "milo-de-escorpiao",
+  "aiolos-de-sagitario",
+  "shura-de-capricornio",
+  "camus-de-aquario",
+  "afrodite-de-peixes"
+ ],
+ "Deuses": [
+  "hades",
+  "poseidon",
+  "saori-kido"
+ ],
+ "Fairy Tail (guilda)": [
+  "natsu-dragneel",
+  "lucy-heartfilia",
+  "gray-fullbuster",
+  "erza-scarlet",
+  "happy",
+  "wendy-marvell",
+  "gajeel-redfox",
+  "laxus-dreyar",
+  "makarov-dreyar",
+  "mirajane-strauss"
+ ],
+ "Dragon Slayers": [
+  "natsu-dragneel",
+  "wendy-marvell",
+  "gajeel-redfox",
+  "laxus-dreyar",
+  "acnologia"
+ ],
+ "Touros Negros": [
+  "asta",
+  "noelle-silva",
+  "yami-sukehiro",
+  "luck-voltia",
+  "magna-swing",
+  "vanessa-enoteca",
+  "charmy-pappitson"
+ ],
+ "Capitães Cavaleiros Mágicos": [
+  "yami-sukehiro",
+  "mereoleona-vermillion",
+  "julius-novachrono"
+ ],
+ "CCG": [
+  "amon-koutarou",
+  "juuzou-suzuya",
+  "kishou-arima"
+ ],
+ "Anteiku": [
+  "yoshimura",
+  "touka-kirishima",
+  "ken-kaneki"
+ ],
+ "Árvore Aogiri": [
+  "ayato-kirishima",
+  "eto-yoshimura",
+  "yamori"
+ ],
+ "Caçadores de Demônios Públicos": [
+  "denji",
+  "power",
+  "aki-hayakawa",
+  "himeno",
+  "kobeni-higashiyama",
+  "angel-devil",
+  "kishibe",
+  "makima"
+ ],
+ "Militares de Amestris": [
+  "roy-mustang",
+  "riza-hawkeye",
+  "alex-louis-armstrong",
+  "olivier-armstrong",
+  "king-bradley"
+ ],
+ "Homúnculos": [
+  "envy",
+  "greed",
+  "king-bradley",
+  "pai"
+ ],
+ "Família Joestar": [
+  "jonathan-joestar",
+  "joseph-joestar",
+  "jotaro-kujo",
+  "josuke-higashikata",
+  "giorno-giovanna",
+  "jolyne-cujoh"
+ ],
+ "Cruzados de Stardust": [
+  "jotaro-kujo",
+  "joseph-joestar",
+  "kakyoin",
+  "polnareff"
+ ],
+ "Detetives Espirituais": [
+  "yusuke-urameshi",
+  "kazuma-kuwabara",
+  "kurama",
+  "hiei"
+ ],
+ "Mundo Espiritual": [
+  "koenma",
+  "botan",
+  "genkai"
+ ],
+ "Sete Pecados Capitais": [
+  "meliodas",
+  "diane",
+  "ban",
+  "king-7ds",
+  "gowther",
+  "merlin",
+  "escanor"
+ ],
+ "Dez Mandamentos": [
+  "estarossa",
+  "zeldris"
+ ],
+ "Equipe Rocket": [
+  "jessie",
+  "james",
+  "meowth"
+ ],
+ "Sailors Internas": [
+  "usagi-tsukino",
+  "ami-mizuno",
+  "rei-hino",
+  "makoto-kino",
+  "minako-aino"
+ ],
+ "Sailors Externas": [
+  "haruka-tenoh",
+  "michiru-kaioh",
+  "setsuna-meioh",
+  "hotaru-tomoe"
+ ],
+ "Caçadores Rank S": [
+  "sung-jinwoo",
+  "cha-hae-in",
+  "choi-jong-in",
+  "go-gunhee",
+  "thomas-andre",
+  "baek-yoonho"
+ ],
+ "Exército das Sombras": [
+  "sung-jinwoo",
+  "igris",
+  "beru"
+ ],
+ "Toman": [
+  "manjiro-sano",
+  "ken-ryuguji",
+  "takemichi-hanagaki",
+  "chifuyu-matsuno",
+  "keisuke-baji",
+  "takashi-mitsuya",
+  "hakkai-shiba",
+  "kazutora-hanemiya"
+ ],
+ "Valhalla e Tenjiku": [
+  "shuji-hanma",
+  "izana-kurokawa",
+  "tetta-kisaki",
+  "kazutora-hanemiya",
+  "hajime-kokonoi"
+ ],
+ "Pilotos de EVA": [
+  "shinji-ikari",
+  "asuka-langley",
+  "rei-ayanami",
+  "mari-makinami",
+  "kaworu-nagisa",
+  "toji-suzuhara"
+ ],
+ "NERV": [
+  "gendo-ikari",
+  "misato-katsuragi",
+  "ritsuko-akagi",
+  "kozo-fuyutsuki",
+  "ryoji-kaji"
+ ],
+ "Caçadores de Onis": [
+  "tanjiro-kamado",
+  "zenitsu-agatsuma",
+  "inosuke-hashibira",
+  "kanao-tsuyuri",
+  "giyu-tomioka",
+  "gyomei-himejima",
+  "kyojuro-rengoku",
+  "mitsuri-kanroji",
+  "muichiro-tokito",
+  "shinobu-kocho",
+  "tengen-uzui"
+ ],
+ "Shinigamis": [
+  "ichigo-kurosaki",
+  "rukia-kuchiki",
+  "byakuya-kuchiki",
+  "genryusai-yamamoto",
+  "kenpachi-zaraki",
+  "toshiro-hitsugaya",
+  "renji-abarai",
+  "sosuke-aizen",
+  "kisuke-urahara",
+  "yoruichi-shihoin"
+ ],
+ "Alquimistas Federais": [
+  "edward-elric",
+  "roy-mustang",
+  "alex-louis-armstrong"
+ ],
+ "Jinchuuriki": [
+  "naruto-uzumaki",
+  "gaara"
+ ],
+ "Pokémons": [
+  "pikachu",
+  "charizard",
+  "lucario",
+  "mewtwo",
+  "meowth"
+ ],
+ "Luas Inferiores": [
+  "enmu",
+  "rui",
+  "kyogai"
+ ]
+}
