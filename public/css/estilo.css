@@ -1015,3 +1015,33 @@ body.em-partida #tela { max-width: none; padding: 0; }
 .ms-card.bloq .ms-nv-selo { background: #ffffff33; color: var(--texto); }
 .ms-bloq { color: var(--apagado); font-size: 12px; }
 @media (max-width: 1100px) { .ms-niveis { grid-template-columns: repeat(2, 1fr); } .ms-diarias.c4 { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Painel: estatísticas de balanceamento ---------- */
+.est-filtros { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin: 12px 0 8px; }
+.est-filtros label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--apagado); }
+.est-filtros .est-chk { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: inherit; }
+.est-totais { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.est-ajuda { font-size: 12px; margin: 8px 0; }
+.est-subs { margin: 10px 0; }
+.est-tab th { cursor: pointer; user-select: none; white-space: nowrap; text-align: left; }
+.est-tab th.ord { color: #fbbf24; }
+.est-tab td { vertical-align: middle !important; }
+.est-carta { display: inline-flex; gap: 8px; align-items: center; }
+.est-carta .adm-mini { width: 32px; height: 44px; font-size: 16px; }
+.est-taxa { position: relative; display: inline-block; width: 120px; height: 20px; background: rgba(255,255,255,.06); border-radius: 6px; overflow: hidden; vertical-align: middle; }
+.est-taxa i { position: absolute; inset: 0 auto 0 0; background: rgba(148,163,184,.35); }
+.est-taxa b { position: relative; padding-left: 6px; font-size: 12px; line-height: 20px; }
+.est-taxa.est-alta i { background: rgba(239,68,68,.55); }
+.est-taxa.est-baixa i { background: rgba(59,130,246,.55); }
+.est-taxa.est-pouco { opacity: .55; }
+span.est-alta, b.est-alta { color: #f87171; }
+span.est-baixa, b.est-baixa { color: #60a5fa; }
+.est-deck { background: none; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 4px 10px; color: inherit; cursor: pointer; text-align: left; }
+.est-deck:hover { border-color: #fbbf24; }
+.est-deck-cartas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+#est-busca { width: 280px; }
+.est-filtros select { background: rgba(255,255,255,.06); color: inherit; border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; min-width: 170px; }
+.est-filtros select option { background: #1b1530; }
+.est-filtros .est-chk { padding-bottom: 10px; }
+.est-filtros .est-chk input { width: auto; margin: 0; accent-color: #fbbf24; }
+.est-taxa b { color: #fff; }

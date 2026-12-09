@@ -4,6 +4,7 @@ require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
 require __DIR__ . '/../lib/visual.php';
+require_once __DIR__ . '/../lib/partida.php';
 
 function admin_slug(string $t): string
 {
@@ -160,6 +161,12 @@ api(function (string $acao, array $in, string $metodo) {
                 'eventos_ativos' => count(eventos_ativos()),
                 'objetivos' => OBJETIVOS,
             ];
+
+        case 'estatisticas': // balanceamento: cartas, animes, atributos, Capitãs, decks e golpes
+            $importadas = stat_importar_antigas();
+            $modo = (string)($_GET['modo'] ?? $in['modo'] ?? 'valendo');
+            $dias = max(0, min(3650, (int)($_GET['dias'] ?? $in['dias'] ?? 30)));
+            return stat_relatorio($modo, $dias, !empty($_GET['todos'] ?? $in['todos'] ?? '')) + ['importadas' => $importadas, 'modos' => STAT_MODOS];
 
         case 'cartas': // todas, inclusive desativadas
             $r = [];

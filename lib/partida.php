@@ -14,6 +14,7 @@ require_once __DIR__ . '/tutorial.php';
 require_once __DIR__ . '/bot.php';
 require_once __DIR__ . '/nivel.php';
 require_once __DIR__ . '/decks.php';
+require_once __DIR__ . '/estatisticas.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -260,6 +261,7 @@ function partida_premiar(array &$p): void
     if (!$fim || (int)$p['recompensa_paga'] === 1) {
         return;
     }
+    stat_registrar($p); // estatísticas de balanceamento do painel (todas as partidas, inclusive treino)
     if (!empty($p['estado']['treino'])) { // treino: não vale nada (nem moedas, XP, missões ou estatísticas)
         $p['estado']['premios'] = ['1' => ['moedas' => 0, 'pontos' => 0, 'treino' => true]];
         db()->prepare('UPDATE partidas SET recompensa_paga = 1 WHERE id = ?')->execute([$p['id']]);

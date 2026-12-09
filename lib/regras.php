@@ -261,6 +261,10 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         $mods[$j] = regras_mods_hab($h);
         $e['stats'][$j]['golpes'] = ($e['stats'][$j]['golpes'] ?? 0) + 1;
     }
+    $golpesRodada = array_map(fn($a) => [(int)$a[0], (string)($a[2] ?? ''), $a[1]], $e['acoes']);
+    if ($hab) {
+        $golpesRodada[] = [$jogador, $e['montes'][$j][0], $hab['nome']];
+    }
 
     $id1 = array_shift($e['montes']['1']);
     $id2 = array_shift($e['montes']['2']);
@@ -317,6 +321,8 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         'escudo' => $salva,
         'na_mesa' => count($mesa),
     ];
+    // Registro de todas as rodadas para as estatísticas do painel (carta x carta, atributo, quem venceu, golpes usados)
+    $e['log'][] = ['c' => [$id1, $id2], 'a' => $atribId, 'e' => $jogador, 'v' => $venc, 'g' => $golpesRodada];
     array_unshift($e['historico'], [$e['rodada'], $jogador, $atribId, $id1, $id2, $venc]);
     $e['historico'] = array_slice($e['historico'], 0, 10);
     $e['rodada']++;

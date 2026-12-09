@@ -253,11 +253,11 @@ async function telaCampeonatos() {
 }
 
 // ---------- Painel do administrador ----------
-const ADM = { aba: 'cartas' };
+const ADM = { aba: 'estatisticas' };
 async function telaAdmin(aba) {
   if (!S.usuario.admin) { tela.innerHTML = '<section><p class="vazio">Só o administrador pode ver esta tela.</p></section>'; return; }
   ADM.aba = aba || ADM.aba;
-  const abas = { cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', eventos: 'Eventos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores' };
+  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', eventos: 'Eventos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores' };
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}</div></div>
     <div id="adm"></div></section>
@@ -269,7 +269,7 @@ async function telaAdmin(aba) {
     $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) ativo(s)`;
   }).catch((e) => aviso(e.message));
   try {
-    await ({ cartas: admCartas, enviar: admEnviar, visual: admVisual, eventos: admEventos, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores }[ADM.aba] || admCartas)();
+    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, eventos: admEventos, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores }[ADM.aba] || admCartas)();
   } catch (e) { aviso(e.message); }
 }
 const form2obj = (f) => Object.fromEntries(new FormData(f));
@@ -574,6 +574,151 @@ async function admJogadores() {
   const j = await api('admin', 'jogadores', { _get: {} });
   $('#adm').innerHTML = `<table class="ranking adm-tab"><tr><th>Jogador</th><th>E-mail</th><th>Moedas</th><th>Cartas</th><th>Pontos</th><th>V/D</th><th>Desde</th></tr>
     ${j.jogadores.map((u) => `<tr><td><b>${esc(u.nome)}</b>${u.admin ? ' <small class="tag">admin</small>' : ''}</td><td>${esc(u.email)}</td><td>${u.moedas}</td><td>${u.cartas}</td><td>${u.pontos}</td><td>${u.vitorias}/${u.derrotas}</td><td>${dataBR(u.criado_em)}</td></tr>`).join('')}</table>`;
+}
+
+// ---------- Estatísticas de balanceamento ----------
+const EST = { modo: 'valendo', dias: 30, todos: false, sub: 'cartas', min: 10, busca: '', ord: {} };
+const EST_SUBS = { cartas: '🃏 Cartas', animes: '🎌 Animes', atributos: '🎯 Atributos e raridades', capitas: '👑 Capitãs', decks: '🗂️ Decks', golpes: '💥 Golpes' };
+const EFEITO_NOME = { bonus: 'Bônus no atributo', espiar: 'Espiar', trocar: 'Trocar carta', foco: 'Foco', escudo: 'Escudo', furia: 'Fúria', dobro: 'Dobro' };
+async function admEstatisticas() {
+  const caixa = $('#adm');
+  caixa.innerHTML = '<p class="sub">Carregando estatísticas…</p>';
+  const j = await api('admin', 'estatisticas', { _get: { modo: EST.modo, dias: EST.dias, todos: EST.todos ? 1 : '' } });
+  EST.dados = j;
+  const modos = { valendo: 'Tudo que vale (sem Treino e Tutorial)', todos: 'Todos os modos', ...j.modos };
+  const porModo = j.totais.por_modo.map((m) => `${esc(j.modos[m.modo] || m.modo)} ${m.n}`).join(' · ');
+  caixa.innerHTML = `<div class="est-filtros">
+      <label>Modo <select id="est-modo">${Object.entries(modos).map(([k, n]) => `<option value="${k}" ${k === EST.modo ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <label>Período <select id="est-dias">${[[1, 'Último dia'], [7, '7 dias'], [30, '30 dias'], [90, '90 dias'], [0, 'Desde o começo']].map(([d, n]) => `<option value="${d}" ${d === EST.dias ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label>Mínimo de jogos <input id="est-min" type="number" min="1" value="${EST.min}" style="width:70px"></label>
+      <label class="est-chk"><input type="checkbox" id="est-todos" ${EST.todos ? 'checked' : ''}> Contar também o lado do computador</label>
+    </div>
+    <div class="est-totais"><b>${j.totais.partidas}</b> partidas · <b>${j.totais.rodadas}</b> rodadas${porModo ? ` <small>(${porModo})</small>` : ''}
+      ${j.totais.vit_sem_golpe !== null ? ` · rodadas sem golpe vencidas: <b>${j.totais.vit_sem_golpe}%</b>` : ''}</div>
+    <p class="sub est-ajuda">Taxas perto de 50% = equilibrado. <span class="est-alta">Vermelho</span>: acima de 60% (forte demais?) · <span class="est-baixa">Azul</span>: abaixo de 40% (fraco?). Só pinta quando tem pelo menos o mínimo de jogos.
+      As rodadas contam a partir de hoje; partidas antigas entram só com o deck e o resultado.</p>
+    <div class="filtros est-subs">${Object.entries(EST_SUBS).map(([k, n]) => `<button data-est-sub="${k}" class="${k === EST.sub ? 'ativa' : ''}">${n}</button>`).join('')}</div>
+    <div id="est-corpo"></div>`;
+  $('#est-modo').onchange = (ev) => { EST.modo = ev.target.value; admEstatisticas(); };
+  $('#est-dias').onchange = (ev) => { EST.dias = +ev.target.value; admEstatisticas(); };
+  $('#est-todos').onchange = (ev) => { EST.todos = ev.target.checked; admEstatisticas(); };
+  $('#est-min').onchange = (ev) => { EST.min = Math.max(1, +ev.target.value || 1); estCorpo(); };
+  caixa.querySelectorAll('[data-est-sub]').forEach((b) => (b.onclick = () => {
+    EST.sub = b.dataset.estSub;
+    caixa.querySelectorAll('[data-est-sub]').forEach((x) => x.classList.toggle('ativa', x === b));
+    estCorpo();
+  }));
+  estCorpo();
+}
+// pinta a taxa: vermelha se alta, azul se baixa (com amostra suficiente)
+function estTaxa(t, n) {
+  if (t === null || t === undefined) return '<span class="sub">–</span>';
+  const cls = n >= EST.min ? (t > 60 ? 'est-alta' : t < 40 ? 'est-baixa' : '') : 'est-pouco';
+  return `<span class="est-taxa ${cls}"><i style="width:${Math.max(2, t)}%"></i><b>${t}%</b></span>`;
+}
+function estCartaCel(id) {
+  const c = S.cartas[id];
+  return `<span class="est-carta">${miniCarta(c)}<span><b>${esc(c ? c.nome : id)}</b>${c && c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br>
+    <small>${c ? `${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}${c.mestra ? ' · 👑 Capitã' : ''}` : ''}</small></span></span>`;
+}
+// tabela ordenável: cols = [[chave, título, render(l), numérico?]]
+function estTabela(nome, linhas, cols, padrao) {
+  const o = EST.ord[nome] || padrao;
+  const val = (l, k) => (l[k] === null || l[k] === undefined ? -1 : l[k]);
+  const ord = [...linhas].sort((a, b) => {
+    const x = val(a, o.k), y = val(b, o.k);
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (o.d ? -1 : 1);
+  }).slice(0, 300);
+  return `<table class="adm-tab est-tab" data-est-tab="${nome}"><thead><tr>${cols.map(([k, t]) => `<th data-k="${k}" class="${o.k === k ? 'ord' : ''}">${t}${o.k === k ? (o.d ? ' ▾' : ' ▴') : ''}</th>`).join('')}</tr></thead>
+    <tbody>${ord.map((l) => `<tr>${cols.map(([, , r]) => `<td>${r(l)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="sub">Ainda sem dados neste filtro.</td></tr>`}</tbody>
+    ${linhas.length > 300 ? `<caption class="sub">Mostrando 300 de ${linhas.length}</caption>` : ''}</table>`;
+}
+function estCorpo() {
+  const j = EST.dados, c = $('#est-corpo');
+  if (!j || !c) return;
+  const atrNome = (id) => nomeAtributo(id);
+  let h = '';
+  if (EST.sub === 'cartas') {
+    const q = EST.busca.toLowerCase();
+    const linhas = j.cartas.filter((l) => !q || `${(S.cartas[l.id] || {}).nome} ${(S.cartas[l.id] || {}).titulo}`.toLowerCase().includes(q))
+      .map((l) => ({ ...l, nome: (S.cartas[l.id] || {}).nome || l.id }));
+    h = `<p><input id="est-busca" placeholder="Buscar carta ou anime…" value="${esc(EST.busca)}"></p>
+      <p class="sub">Vitória na rodada = quantas rodadas a carta ganhou quando foi jogada. Vitória com ela no deck = partidas vencidas por quem levou a carta.</p>` +
+      estTabela('cartas', linhas, [
+        ['nome', 'Carta', (l) => estCartaCel(l.id)],
+        ['jogadas', 'Rodadas jogadas', (l) => l.jogadas],
+        ['vit_rodada', 'Vitória na rodada', (l) => estTaxa(l.vit_rodada, l.jogadas)],
+        ['partidas', 'Partidas no deck', (l) => l.partidas],
+        ['vit_partida', 'Vitória com ela no deck', (l) => estTaxa(l.vit_partida, l.partidas)],
+      ], { k: 'jogadas', d: true });
+  } else if (EST.sub === 'animes') {
+    h = `<p class="sub">Rodadas = cartas do anime jogadas. Deck do anime = partidas em que ele era o anime com mais cartas no deck (média de cartas dele no deck).</p>` +
+      estTabela('animes', j.animes, [
+        ['anime', 'Anime', (l) => `<b>${esc(l.anime)}</b>`],
+        ['jogadas', 'Rodadas', (l) => l.jogadas],
+        ['vit_rodada', 'Vitória na rodada', (l) => estTaxa(l.vit_rodada, l.jogadas)],
+        ['decks', 'Partidas como deck principal', (l) => `${l.decks}${l.media_cartas ? ` <small class="sub">(~${l.media_cartas} cartas)</small>` : ''}`],
+        ['vit_deck', 'Vitória do deck', (l) => estTaxa(l.vit_deck, l.decks)],
+      ], { k: 'jogadas', d: true });
+  } else if (EST.sub === 'atributos') {
+    h = `<h3>Atributo escolhido</h3><p class="sub">Quantas vezes cada atributo foi escolhido e quanto quem escolheu venceu a rodada.</p>` +
+      estTabela('atributos', j.atributos, [
+        ['atributo', 'Atributo', (l) => `<b>${esc(atrNome(l.atributo))}</b>`],
+        ['n', 'Escolhas', (l) => l.n],
+        ['taxa', 'Vitória de quem escolheu', (l) => estTaxa(l.taxa, l.n)],
+        ['empates', 'Empates', (l) => (l.empates ?? 0) + '%'],
+      ], { k: 'n', d: true }) +
+      `<h3>Raridade</h3>` + estTabela('raridades', j.raridades, [
+        ['raridade', 'Raridade', (l) => `<b>${esc(RARIDADE_NOME[l.raridade] || l.raridade)}</b>`],
+        ['n', 'Rodadas', (l) => l.n],
+        ['taxa', 'Vitória na rodada', (l) => estTaxa(l.taxa, l.n)],
+      ], { k: 'n', d: true });
+  } else if (EST.sub === 'capitas') {
+    h = `<p class="sub">Partidas com a Capitã no deck e quanto esses decks venceram.</p>` + estTabela('capitas', j.capitas.map((l) => ({ ...l, nome: (S.cartas[l.carta] || {}).nome || l.carta })), [
+      ['nome', 'Capitã', (l) => estCartaCel(l.carta)],
+      ['partidas', 'Partidas', (l) => l.partidas],
+      ['taxa', 'Vitória', (l) => estTaxa(l.taxa, l.partidas)],
+    ], { k: 'partidas', d: true });
+  } else if (EST.sub === 'decks') {
+    h = `<p class="sub">Decks iguais (as mesmas 12 cartas) são somados. Clique no deck para ver as cartas.</p>` + estTabela('decks', j.decks.map((l, i) => ({ ...l, i })), [
+      ['i', 'Deck', (l) => `<button class="est-deck" data-deck="${l.i}">${Object.entries(l.animes).map(([a, n]) => `${esc(a)} ×${n}`).join(' · ')}</button>`],
+      ['capita', 'Capitã', (l) => (l.capita ? esc(nomeCarta(l.capita)) : '<span class="sub">sem</span>')],
+      ['partidas', 'Partidas', (l) => l.partidas],
+      ['taxa', 'Vitória', (l) => estTaxa(l.taxa, l.partidas)],
+    ], { k: 'partidas', d: true });
+  } else if (EST.sub === 'golpes') {
+    h = `<h3>Por tipo de golpe</h3>` + estTabela('efeitos', j.efeitos, [
+      ['efeito', 'Tipo', (l) => `<b>${esc(EFEITO_NOME[l.efeito] || l.efeito)}</b>`],
+      ['usos', 'Usos', (l) => l.usos],
+      ['taxa', 'Vitória na rodada com golpe', (l) => estTaxa(l.taxa, l.usos)],
+    ], { k: 'usos', d: true }) +
+    `<h3>Por golpe</h3><p class="sub">Efeito = vitória com o golpe menos a vitória da mesma carta sem golpe (ou a média geral, se a carta tem poucas rodadas sem golpe).</p>` +
+    estTabela('golpes', j.golpes.map((l) => ({ ...l, cn: (S.cartas[l.carta] || {}).nome || l.carta })), [
+      ['cn', 'Carta', (l) => estCartaCel(l.carta)],
+      ['nome', 'Golpe', (l) => `<b>${esc(l.nome)}</b><br><small class="sub">${esc(EFEITO_NOME[l.efeito] || l.efeito)}${l.valor ? ` +${l.valor}%` : ''}</small>`],
+      ['usos', 'Usos', (l) => l.usos],
+      ['taxa', 'Vitória com golpe', (l) => estTaxa(l.taxa, l.usos)],
+      ['ganho', 'Efeito', (l) => (l.ganho === null ? '–' : `<b class="${l.ganho > 15 ? 'est-alta' : l.ganho < 0 ? 'est-baixa' : ''}">${l.ganho > 0 ? '+' : ''}${l.ganho} pts</b>`)],
+    ], { k: 'usos', d: true });
+  }
+  c.innerHTML = h;
+  c.querySelectorAll('.est-tab th').forEach((th) => (th.onclick = () => {
+    const nome = th.closest('table').dataset.estTab, k = th.dataset.k;
+    const at = EST.ord[nome];
+    EST.ord[nome] = { k, d: at && at.k === k ? !at.d : true };
+    estCorpo();
+  }));
+  const b = $('#est-busca');
+  if (b) b.oninput = () => { EST.busca = b.value; const pos = b.selectionStart; estCorpo(); const n = $('#est-busca'); n.focus(); n.setSelectionRange(pos, pos); };
+  c.querySelectorAll('[data-deck]').forEach((bt) => (bt.onclick = () => {
+    const d = j.decks[+bt.dataset.deck];
+    document.querySelectorAll('#ampliada').forEach((x) => x.remove());
+    const div = document.createElement('div');
+    div.id = 'ampliada';
+    div.onclick = (e) => { if (e.target === div || e.target.closest('.lb-fechar')) div.remove(); };
+    document.body.appendChild(div);
+    div.innerHTML = `<div class="amp-caixa lb-janela est-janela"><button class="lb-fechar" title="Fechar">✕</button><div class="lb-janela-corpo"><h3>Deck · ${d.partidas} partidas · ${d.taxa}% de vitória</h3><div class="est-deck-cartas">${d.cartas.map((id) => estCartaCel(id)).join('')}</div></div></div>`;
+  }));
 }
 
 // ---------- Arenas e versos (itens visuais) ----------

@@ -364,3 +364,36 @@ CREATE TABLE IF NOT EXISTS missoes_nivel (
   PRIMARY KEY (usuario_id, missao),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Estatísticas de balanceamento (painel do administrador): uma linha por partida e uma por rodada
+CREATE TABLE IF NOT EXISTS stat_partidas (
+  partida_id INT PRIMARY KEY,
+  criado DATETIME NOT NULL,
+  modo VARCHAR(12) NOT NULL,
+  nivel VARCHAR(10) NULL,
+  vencedor TINYINT NOT NULL,
+  motivo VARCHAR(12) NULL,
+  rodadas INT NOT NULL DEFAULT 0,
+  humano1 TINYINT(1) NOT NULL DEFAULT 1,
+  humano2 TINYINT(1) NOT NULL DEFAULT 0,
+  deck1 TEXT NULL,
+  deck2 TEXT NULL,
+  completa TINYINT(1) NOT NULL DEFAULT 1,
+  INDEX (criado), INDEX (modo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS stat_rodadas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  partida_id INT NOT NULL,
+  criado DATETIME NOT NULL,
+  modo VARCHAR(12) NOT NULL,
+  carta1 VARCHAR(40) NOT NULL,
+  carta2 VARCHAR(40) NOT NULL,
+  atributo VARCHAR(20) NOT NULL,
+  escolheu TINYINT NOT NULL,
+  vencedor TINYINT NOT NULL,
+  humano1 TINYINT(1) NOT NULL DEFAULT 1,
+  humano2 TINYINT(1) NOT NULL DEFAULT 0,
+  golpes TEXT NULL,
+  INDEX (criado), INDEX (modo), INDEX (partida_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
