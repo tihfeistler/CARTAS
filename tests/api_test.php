@@ -6,6 +6,11 @@ declare(strict_types=1);
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
 $falhas = 0;
+require_once __DIR__ . '/../lib/base.php';
+function fila_limpar_teste(): void
+{
+    db()->exec('DELETE FROM fila');
+}
 function ok(bool $c, string $msg): void
 {
     global $falhas;
@@ -92,6 +97,7 @@ $p = chamar($j['a'], 'partida', 'estado', null, ['id' => $id])['partida'];
 $usouAntes = [];
 $viuEspiada = false;
 $usouJogada = 0;
+$podiaJogada = 0; // partidas curtas podem acabar sem nenhum golpe de jogada disponível
 $habOk = true;
 for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
     if ($p['jogo']['minha_vez']) {
@@ -110,6 +116,7 @@ for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
         $vals = $p['jogo']['carta']['valores'];
         arsort($vals);
         $usar = $h && $h['pode'] && $h['quando'] === 'jogada';
+        $podiaJogada += (int)$usar;
         $r = chamar($j['a'], 'partida', 'jogar', ['id' => $id, 'atributo' => array_key_first($vals), 'habilidade' => $usar]);
         if (!$r['ok']) {
             ok(false, 'jogada recusada: ' . $r['erro']);
@@ -126,7 +133,7 @@ for ($i = 0; $i < 400 && !$p['jogo']['fim']; $i++) {
 }
 ok((bool)$p['jogo']['fim'], 'partida contra o computador termina (' . ($p['jogo']['fim']['resultado'] ?? '?') . ', rodada ' . $p['jogo']['rodada'] . ')');
 ok(isset($p['jogo']['fim']['premio']['moedas']), 'recebe prêmio no fim');
-ok($usouJogada > 0 && $habOk, "usou habilidades de jogada ($usouJogada vezes) e elas aparecem na rodada");
+ok($usouJogada === $podiaJogada && $habOk, "usou habilidades de jogada ($usouJogada vezes) e elas aparecem na rodada");
 ok(!isset($usouAntes['espiar']) || $viuEspiada, 'Espiar mostra a carta do rival' . (isset($usouAntes['espiar']) ? '' : ' (não saiu nesta partida)'));
 ok(count(array_filter($cat['cartas'], fn($c) => $c['elemento'] && !empty($c['habilidade']['nome']) && $c['habilidade']['custo'] >= 1)) === count($cat['cartas']), 'todas as cartas têm elemento e golpe próprio');
 $u1 = chamar($j['a'], 'conta', 'eu', null)['usuario'];
@@ -135,7 +142,8 @@ $u2 = chamar($j['a'], 'conta', 'eu', null)['usuario'];
 ok($u1['moedas'] === $u2['moedas'] && $u1['vitorias'] + $u1['derrotas'] + $u1['empates'] === 1, 'prêmio é pago uma vez só');
 ok(!chamar($j['b'], 'partida', 'estado', null, ['id' => $id])['ok'], 'outro jogador não vê a partida');
 
-// Online: os dois entram na fila e jogam
+// Online: os dois entram na fila e jogam (sem sobras de outros testes na fila, que podiam parear com outro jogador)
+fila_limpar_teste();
 chamar($j['a'], 'online', 'entrar_fila', []);
 $r = chamar($j['b'], 'online', 'entrar_fila', []);
 $ra = chamar($j['a'], 'online', 'status_fila', null);

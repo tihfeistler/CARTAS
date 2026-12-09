@@ -82,7 +82,25 @@ function fila_status(int $uid): array
             return ['na_fila' => false, 'partida' => null];
         }
     }
-    $pid = transacao(function ($pdo) use ($uid) {
+    // Um pareamento por vez (trava com nome no MySQL): dois jogadores procurando ao mesmo tempo travavam a linha
+    // um do outro em ordem trocada e o banco derrubava um deles com erro (deadlock). Sem a trava agora, tenta no próximo sinal.
+    if ((int)db()->query("SELECT GET_LOCK('cartas_fila', 3)")->fetchColumn() !== 1) {
+        return ['na_fila' => true, 'partida' => null, 'espera' => 0];
+    }
+    try {
+        $pid = fila_parear($uid);
+    } finally {
+        db()->query("SELECT RELEASE_LOCK('cartas_fila')");
+    }
+    $st = db()->prepare('SELECT TIMESTAMPDIFF(SECOND, entrou_em, NOW()) FROM fila WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    return ['na_fila' => $pid === null, 'partida' => $pid, 'espera' => (int)$st->fetchColumn()];
+}
+
+/** Procura rival na fila (ou o jogador automático) e cria a partida. Chamar com a trava 'cartas_fila'. */
+function fila_parear(int $uid): ?int
+{
+    return transacao(function ($pdo) use ($uid) {
         $pdo->prepare('DELETE FROM fila WHERE visto_em < NOW() - INTERVAL ' . FILA_TIMEOUT . ' SECOND')->execute();
         $st = $pdo->prepare('SELECT usuario_id, pontos, tipo, TIMESTAMPDIFF(SECOND, entrou_em, NOW()) AS espera FROM fila WHERE usuario_id = ? FOR UPDATE');
         $st->execute([$uid]);
@@ -112,7 +130,4 @@ function fila_status(int $uid): array
         // Quem esperava mais é o jogador 1 (só muda quem aparece primeiro; a vez inicial é sorteada).
         return partida_criar('online', $outro, $uid, deck_para_jogar($outro), deck_para_jogar($uid), null, $casual);
     });
-    $st = db()->prepare('SELECT TIMESTAMPDIFF(SECOND, entrou_em, NOW()) FROM fila WHERE usuario_id = ?');
-    $st->execute([$uid]);
-    return ['na_fila' => $pid === null, 'partida' => $pid, 'espera' => (int)$st->fetchColumn()];
 }

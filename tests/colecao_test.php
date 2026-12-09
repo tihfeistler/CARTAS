@@ -97,8 +97,8 @@ $d = chamar($jar, 'extras', 'missoes')['diarias'];
 ok(count($d) === 4 && count(array_filter($d, fn($x) => $x['bau'])) === 1, 'missões diárias: 3 do dia + baú');
 ok(count($d) === count(chamar($jar, 'extras', 'missoes')['diarias']), 'diárias não são sorteadas de novo no mesmo dia');
 // Força uma diária conhecida para testar o progresso.
-db()->prepare("UPDATE diarias SET objetivo = 'jogar', meta = 1 WHERE usuario_id = ? AND idx = 1")->execute([$uid]);
-db()->prepare("UPDATE diarias SET objetivo = 'rodadas', meta = 3 WHERE usuario_id = ? AND idx = 2")->execute([$uid]);
+db()->prepare("UPDATE diarias SET objetivo = 'jogar', meta = 1, progresso = 0, resgatada = 0 WHERE usuario_id = ? AND idx = 1")->execute([$uid]);
+db()->prepare("UPDATE diarias SET objetivo = 'rodadas', meta = 3, progresso = 0, resgatada = 0 WHERE usuario_id = ? AND idx = 2")->execute([$uid]);
 ok(!chamar($jar, 'extras', 'resgatar_diaria', ['idx' => 1])['ok'], 'diária incompleta não paga');
 
 // ----- Partida com arena, sinergia e estrelas -----
