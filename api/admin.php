@@ -5,6 +5,7 @@ require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
 require __DIR__ . '/../lib/visual.php';
 require_once __DIR__ . '/../lib/partida.php';
+require_once __DIR__ . '/../lib/eventos_tema.php';
 
 function admin_slug(string $t): string
 {
@@ -468,10 +469,77 @@ api(function (string $acao, array $in, string $metodo) {
             db()->prepare('DELETE FROM eventos WHERE id = ?')->execute([(int)($in['id'] ?? 0)]);
             return [];
 
+        case 'eventos_tema':
+            return ['eventos' => et_admin_lista(), 'objetivos' => OBJETIVOS];
+
+        case 'salvar_evento_tema':
+            $post();
+            $ini = admin_data($in['inicio'] ?? '');
+            $fim = admin_data($in['fim'] ?? '');
+            if ($fim <= $ini) {
+                falhar('O fim precisa ser depois do início.');
+            }
+            $todos = array_unique(array_column(catalogo(), 'titulo'));
+            $animes = array_values(array_unique(array_filter(array_map(fn($a) => trim((string)$a), (array)($in['animes'] ?? [])))));
+            foreach ($animes as $a) {
+                if (!in_array($a, $todos, true)) {
+                    falhar("Anime não encontrado: $a");
+                }
+            }
+            if (count($animes) > 6) {
+                falhar('No máximo 6 animes por evento.');
+            }
+            $existe = fn($c) => $c === null || db()->query('SELECT 1 FROM cartas WHERE id = ' . db()->quote($c))->fetchColumn();
+            $cartaFinal = trim((string)($in['final_carta'] ?? '')) ?: null;
+            if (!$existe($cartaFinal)) {
+                falhar('Carta do prêmio final não encontrada.');
+            }
+            $pacote = !empty($in['pacote']);
+            if ($pacote && !$animes) {
+                falhar('O pacote do evento precisa de pelo menos um anime.');
+            }
+            $garantia = (string)($in['pacote_garantia'] ?? 'rara');
+            if (!in_array($garantia, ['rara', 'epica', 'lendaria'], true)) {
+                falhar('Garantia do pacote inválida.');
+            }
+            $num = fn($k, $min, $max, $padrao = 0) => max($min, min($max, (int)($in[$k] ?? $padrao)));
+            $d = ['nome' => admin_texto($in['nome'] ?? '', 80, 'nome'), 'descricao' => admin_texto($in['descricao'] ?? '', 255, 'descrição', false),
+                'animes' => json_encode($animes, JSON_UNESCAPED_UNICODE), 'emblema' => mb_substr(trim((string)($in['emblema'] ?? '')), 0, 4) ?: '🎪',
+                'cor' => preg_match('/^#[0-9a-fA-F]{6}$/', (string)($in['cor'] ?? '')) ? $in['cor'] : '#8a5cff',
+                'inicio' => $ini, 'fim' => $fim, 'publicado' => !empty($in['publicado']) ? 1 : 0, 'aviso_dias' => $num('aviso_dias', 0, 14, 3),
+                'bonus_moedas' => $num('bonus_moedas', 0, ET_BONUS_MAX), 'chance_pacotes' => $animes ? $num('chance_pacotes', 0, ET_CHANCE_MAX) : 0,
+                'pacote' => $pacote ? 1 : 0, 'pacote_nome' => admin_texto($in['pacote_nome'] ?? '', 80, 'nome do pacote', false),
+                'pacote_preco' => $num('pacote_preco', 50, 10000, 400), 'pacote_qtd' => $num('pacote_qtd', 1, 10, 5),
+                'pacote_chance' => $num('pacote_chance', 10, 100, 70), 'pacote_garantia' => $garantia,
+                'final_moedas' => $num('final_moedas', 0, 100000), 'final_carta' => $cartaFinal];
+            $missoes = [];
+            foreach (array_slice((array)($in['missoes'] ?? []), 0, 12) as $m) {
+                $obj = (string)($m['objetivo'] ?? '');
+                if (!isset(OBJETIVOS[$obj])) {
+                    falhar('Objetivo de missão inválido.');
+                }
+                if (in_array($obj, ['jogar_tema', 'vencer_tema'], true) && !$animes) {
+                    falhar('Missões "com cartas do anime" precisam de um anime no evento.');
+                }
+                $carta = trim((string)($m['premio_carta'] ?? '')) ?: null;
+                if (!$existe($carta)) {
+                    falhar('Carta do prêmio de missão não encontrada.');
+                }
+                $missoes[] = ['id' => (int)($m['id'] ?? 0), 'titulo' => admin_texto($m['titulo'] ?? '', 80, 'título da missão'), 'objetivo' => $obj,
+                    'meta' => max(1, min(10000, (int)($m['meta'] ?? 1))), 'premio_moedas' => max(0, min(100000, (int)($m['premio_moedas'] ?? 0))), 'premio_carta' => $carta];
+            }
+            $id = et_salvar(!empty($in['id']) ? (int)$in['id'] : null, $d, $missoes);
+            return ['id' => $id, 'eventos' => et_admin_lista()];
+
+        case 'apagar_evento_tema':
+            $post();
+            et_apagar((int)($in['id'] ?? 0));
+            return ['eventos' => et_admin_lista()];
+
         case 'missoes':
             $r = [];
             foreach (db()->query('SELECT m.*, (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.progresso >= m.meta) AS completas,
-                (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.resgatada = 1) AS resgatadas FROM missoes m ORDER BY m.ativa DESC, m.id DESC') as $m) {
+                (SELECT COUNT(*) FROM missoes_progresso p WHERE p.missao_id = m.id AND p.resgatada = 1) AS resgatadas FROM missoes m WHERE m.evento_id IS NULL ORDER BY m.ativa DESC, m.id DESC') as $m) {
                 $r[] = formatar_missao($m) + ['completas' => (int)$m['completas'], 'resgatadas' => (int)$m['resgatadas']];
             }
             return ['missoes' => $r, 'objetivos' => OBJETIVOS];
@@ -479,7 +547,7 @@ api(function (string $acao, array $in, string $metodo) {
         case 'salvar_missao':
             $post();
             $obj = (string)($in['objetivo'] ?? '');
-            if (!isset(OBJETIVOS[$obj])) {
+            if (!isset(OBJETIVOS[$obj]) || in_array($obj, ['jogar_tema', 'vencer_tema'], true)) {
                 falhar('Objetivo inválido.');
             }
             $carta = trim((string)($in['premio_carta'] ?? '')) ?: null;
@@ -490,7 +558,7 @@ api(function (string $acao, array $in, string $metodo) {
                 max(1, min(10000, (int)($in['meta'] ?? 1))), max(0, min(1000000, (int)($in['premio_moedas'] ?? 0))), $carta,
                 admin_data($in['inicio'] ?? '', false) ?? date('Y-m-d H:i:s'), admin_data($in['fim'] ?? '', false), !isset($in['ativa']) || $in['ativa'] ? 1 : 0];
             if (!empty($in['id'])) {
-                db()->prepare('UPDATE missoes SET titulo = ?, descricao = ?, objetivo = ?, meta = ?, premio_moedas = ?, premio_carta = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ?')
+                db()->prepare('UPDATE missoes SET titulo = ?, descricao = ?, objetivo = ?, meta = ?, premio_moedas = ?, premio_carta = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ? AND evento_id IS NULL')
                     ->execute([...$dados, (int)$in['id']]);
             } else {
                 db()->prepare('INSERT INTO missoes (titulo, descricao, objetivo, meta, premio_moedas, premio_carta, inicio, fim, ativa) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
@@ -500,7 +568,7 @@ api(function (string $acao, array $in, string $metodo) {
 
         case 'apagar_missao':
             $post();
-            db()->prepare('DELETE FROM missoes WHERE id = ?')->execute([(int)($in['id'] ?? 0)]);
+            db()->prepare('DELETE FROM missoes WHERE id = ? AND evento_id IS NULL')->execute([(int)($in['id'] ?? 0)]);
             return [];
 
         case 'campeonatos':
@@ -547,4 +615,4 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'missoes', 'campeonatos']);
+}, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos']);

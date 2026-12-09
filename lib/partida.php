@@ -9,6 +9,7 @@ require_once __DIR__ . '/extras.php';
 require_once __DIR__ . '/visual.php';
 require_once __DIR__ . '/historia.php';
 require_once __DIR__ . '/destaque.php';
+require_once __DIR__ . '/eventos_tema.php';
 require_once __DIR__ . '/perfil.php';
 require_once __DIR__ . '/tutorial.php';
 require_once __DIR__ . '/bot.php';
@@ -301,7 +302,8 @@ function partida_premiar(array &$p): void
             $moedas = 0;
         }
         $dq = $res === 'vitorias' ? dq_bonus_partida($p['estado'], $lado) : 0; // anime da semana no deck
-        $bonus = evento_bonus('moedas') + $dq; // evento de moedas extras
+        $ev = $res === 'vitorias' && $p['modo'] !== 'sala' && empty($p['estado']['treino']) ? et_bonus_partida($p['estado'], $lado) : 0; // evento temático
+        $bonus = evento_bonus('moedas') + $dq + $ev; // evento de moedas extras
         if ($bonus > 0 && $moedas > 0) {
             $moedas = (int)round($moedas * (1 + $bonus / 100));
         }
@@ -310,6 +312,9 @@ function partida_premiar(array &$p): void
         missoes_registrar($uid, 'rodadas', (int)($stats['rodadas'] ?? 0));
         missoes_registrar($uid, 'usar_golpe', (int)($stats['golpes'] ?? 0));
         missoes_registrar($uid, 'sinergia', (int)($stats['sinergia'] ?? 0));
+        if (empty($p['estado']['tutorial']) && empty($p['estado']['treino'])) {
+            et_registrar_partida($uid, $p['estado'], $lado, $res === 'vitorias');
+        }
         if ($res === 'vitorias') {
             missoes_registrar($uid, 'vencer');
             if (in_array($p['modo'], ['ia', 'online'], true)) {
@@ -349,7 +354,7 @@ function partida_premiar(array &$p): void
         // Passe da temporada: toda partida conta, menos Sala, Tutorial e desistência/abandono.
         $passe = $p['modo'] === 'sala' || !empty($p['estado']['tutorial']) || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
             ? null : ps_ganhar($uid, $res);
-        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
+        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + ($ev ? ['evento_tema' => $ev] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
             + ($p['modo'] === 'online' && !$casual ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : [])
             + ($passe && $passe['pontos'] ? ['passe' => $passe] : [])
             + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];

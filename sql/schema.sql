@@ -159,6 +159,7 @@ CREATE TABLE IF NOT EXISTS missoes (
   inicio DATETIME NOT NULL,
   fim DATETIME NULL,
   ativa TINYINT(1) NOT NULL DEFAULT 1,
+  evento_id INT NULL,                  -- missão de um evento temático (eventos_tema)
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -561,4 +562,38 @@ CREATE TABLE IF NOT EXISTS login_diario (
   dia TINYINT NOT NULL DEFAULT 1,
   total INT NOT NULL DEFAULT 0,
   semanas INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===== Eventos temáticos programados pelo admin: datas, animes, pacote próprio, bônus e missões =====
+-- As missões do evento ficam na tabela missoes (coluna evento_id), com as datas do evento.
+CREATE TABLE IF NOT EXISTS eventos_tema (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(80) NOT NULL,
+  descricao VARCHAR(255) NOT NULL DEFAULT '',
+  animes TEXT NULL,                        -- lista JSON de animes (vazia = evento geral)
+  emblema VARCHAR(16) NOT NULL DEFAULT '',
+  cor VARCHAR(7) NOT NULL DEFAULT '#8a5cff',
+  inicio DATETIME NOT NULL,
+  fim DATETIME NOT NULL,
+  publicado TINYINT(1) NOT NULL DEFAULT 0, -- rascunho (0) ou programado (1)
+  aviso_dias INT NOT NULL DEFAULT 3,       -- quantos dias antes os jogadores veem o anúncio
+  bonus_moedas INT NOT NULL DEFAULT 0,     -- % de moedas ao vencer com 3+ cartas dos animes (ou em toda vitória, se geral)
+  chance_pacotes INT NOT NULL DEFAULT 0,   -- % de cada carta dos pacotes normais virar uma dos animes
+  pacote TINYINT(1) NOT NULL DEFAULT 0,
+  pacote_nome VARCHAR(80) NOT NULL DEFAULT '',
+  pacote_preco INT NOT NULL DEFAULT 400,
+  pacote_qtd INT NOT NULL DEFAULT 5,
+  pacote_chance INT NOT NULL DEFAULT 70,   -- % de cada carta do pacote ser dos animes
+  pacote_garantia VARCHAR(10) NOT NULL DEFAULT 'rara',
+  final_moedas INT NOT NULL DEFAULT 0,     -- prêmio por completar todas as missões do evento
+  final_carta VARCHAR(40) NULL,
+  criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY (inicio), KEY (fim)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS evento_final (
+  usuario_id INT NOT NULL,
+  evento_id INT NOT NULL,
+  criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, evento_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1387,3 +1387,51 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
   .ld-dias { grid-template-columns: repeat(4, 1fr); }
   .ld-dia.grande { grid-column: span 2; }
 }
+
+/* Eventos temáticos */
+.ev-card { --ev-cor: #8a5cff; border: 1px solid color-mix(in srgb, var(--ev-cor) 55%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--ev-cor) 22%, transparent), #ffffff05 60%); margin-bottom: 16px; }
+.ev-card.em-breve { opacity: .9; border-style: dashed; }
+.ev-topo { display: flex; gap: 14px; align-items: center; }
+.ev-topo > div { flex: 1; min-width: 0; }
+.ev-topo h3 { margin: 0; }
+.ev-emb { font-size: 34px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--ev-cor, #8a5cff) 35%, #0006); flex: none; }
+.ev-animes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ev-animes span, .ev-chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #ffffff14; border: 1px solid #ffffff22; }
+.ev-chip button { padding: 0 4px; margin-left: 2px; font-size: 12px; background: none; border: 0; color: inherit; cursor: pointer; }
+.ev-tempo { text-align: right; font-size: 13px; display: flex; flex-direction: column; }
+.ev-tempo small { color: var(--apagado); font-size: 11px; }
+.ev-efeitos { margin: 10px 0; padding-left: 4px; list-style: none; display: grid; gap: 4px; }
+.ev-missoes { display: grid; gap: 6px; }
+.ev-missao, .ev-final { display: grid; grid-template-columns: 1fr auto auto 90px; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #0003; border: 1px solid #ffffff12; }
+.ev-missao > div, .ev-final > div { display: flex; flex-direction: column; min-width: 0; }
+.ev-missao small, .ev-final small { color: var(--apagado); font-size: 12px; }
+.ev-missao.pronta, .ev-final.pronto { border-color: #4ade80aa; box-shadow: 0 0 10px #4ade8033; }
+.ev-missao.pega { opacity: .55; }
+.ev-barra { display: block; height: 5px; border-radius: 9px; background: #ffffff18; margin-top: 4px; overflow: hidden; }
+.ev-barra span { display: block; height: 100%; background: var(--ev-cor, #8a5cff); }
+.ev-prog { font-weight: 700; font-size: 13px; }
+.ev-premio { font-size: 13px; color: #f5c84b; white-space: nowrap; }
+.ev-final { grid-template-columns: auto 1fr auto 90px; margin-top: 12px; background: linear-gradient(90deg, #f5b04222, #0003); border-color: #f5b04255; }
+.ev-final .ev-emb { width: 40px; height: 40px; font-size: 24px; background: #f5b04233; }
+.lb-nov.ev-linha .lb-nov-ico { font-size: 26px; }
+.pacote.p-evento { border-color: #b98cff; box-shadow: 0 0 18px #8a5cff44; }
+.pac-selo.ev { background: #6b3fd4; }
+.ev-mini { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; }
+.ev-sit-ativo { background: #16a34a !important; } .ev-sit-programado { background: #2563eb !important; } .ev-sit-rascunho { background: #6b7280 !important; }
+.ev-form h4 { margin: 16px 0 6px; }
+.ev-animes-adm { margin: 10px 0; display: grid; gap: 6px; }
+.ev-animes-adm #et-animes { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-animes-adm select { max-width: 320px; }
+.et-missao { align-items: end; padding: 8px; border-radius: 10px; background: #ffffff06; margin-bottom: 6px; }
+.et-tirar { align-self: center; }
+.ev-pub { margin: 14px 0; display: block; }
+.ev-emb-in { width: 70px; font-size: 20px; }
+@media (max-width: 700px) {
+  .ev-topo { flex-wrap: wrap; }
+  .ev-tempo { text-align: left; width: 100%; }
+  .ev-missao, .ev-final { grid-template-columns: 1fr auto; }
+  .ev-missao .ev-premio, .ev-final .ev-premio { grid-column: 1; }
+}
+.ev-form .et-missao { display: grid; grid-template-columns: 2fr 2fr 90px 100px 2fr 44px; gap: 8px; }
+.ev-form .et-missao .et-tirar { width: 44px; padding: 8px 0; }
+@media (max-width: 900px) { .ev-form .et-missao { grid-template-columns: 1fr 1fr; } }

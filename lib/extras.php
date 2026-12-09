@@ -16,6 +16,9 @@ const OBJETIVOS = [
     'album' => 'Completar álbuns',
     'vencer_ranqueado' => 'Vencer no ranqueado',
     'vencer_historia' => 'Vencer fases do Modo História',
+    // só em missões de evento temático (contam quando o deck tem 3+ cartas de um anime do evento)
+    'jogar_tema' => 'Jogar com 3+ cartas do anime do evento',
+    'vencer_tema' => 'Vencer com 3+ cartas do anime do evento',
 ];
 
 // As missões da semana ficam na tabela diarias com dia = segunda-feira da semana e idx de 10 em diante
@@ -177,7 +180,7 @@ function formatar_missao(array $m): array
     return ['id' => (int)$m['id'], 'titulo' => $m['titulo'], 'descricao' => $m['descricao'], 'objetivo' => $m['objetivo'],
         'objetivo_nome' => OBJETIVOS[$m['objetivo']] ?? $m['objetivo'], 'meta' => (int)$m['meta'],
         'premio_moedas' => (int)$m['premio_moedas'], 'premio_carta' => $m['premio_carta'], 'inicio' => $m['inicio'],
-        'fim' => $m['fim'], 'ativa' => (bool)$m['ativa']];
+        'fim' => $m['fim'], 'ativa' => (bool)$m['ativa'], 'evento_id' => isset($m['evento_id']) ? (int)$m['evento_id'] ?: null : null];
 }
 
 /** Resgata o prêmio de uma missão completa. */

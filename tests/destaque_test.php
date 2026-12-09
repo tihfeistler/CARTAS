@@ -41,7 +41,8 @@ $d1 = dq_atual();
 ok($d1['anime'] !== '' && dq_atual()['anime'] === $d1['anime'] && $d1['segundos_restantes'] > 0, 'anime da semana: ' . $d1['anime'] . ' (fica o mesmo)');
 
 $l = chamar($jar['b'], 'loja', 'pacotes');
-ok($l['ok'] && $l['pacotes'][0]['id'] === 'destaque' && str_contains($l['pacotes'][0]['nome'], $l['destaque']['anime']), 'pacote temático primeiro na Loja: ' . ($l['pacotes'][0]['nome'] ?? '?'));
+$normais = array_values(array_filter($l['pacotes'] ?? [], fn($p) => empty($p['evento']))); // pacotes de evento temático vêm antes
+ok($l['ok'] && $normais[0]['id'] === 'destaque' && str_contains($normais[0]['nome'], $l['destaque']['anime']), 'pacote temático primeiro na Loja (depois dos de evento): ' . ($normais[0]['nome'] ?? '?'));
 
 // o admin troca para o anime com mais cartas
 $animes = dq_animes();
