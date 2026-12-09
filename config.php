@@ -201,6 +201,17 @@ $config = [
         'preco_max_vezes' => 20,   // preço máximo = 20x o valor de venda da raridade
         'moedas_troca_max' => 5000, // moedas extras que dá para pôr numa troca
     ],
+    // Amigos: lista, convite direto para a Sala, quem está online e chat rápido (só frases prontas, sem texto livre).
+    'amigos' => [
+        'max' => 100,          // amigos por conta
+        'online_seg' => 120,   // sem sinal há mais que isso = offline
+        'convite_min' => 5,    // convite para a Sala vale por 5 minutos
+        'chat_intervalo' => 2, // segundos entre mensagens do mesmo jogador
+    ],
+    'chat_rapido' => [
+        '👋 Oi! Boa sorte!', '👍 Boa jogada!', '😮 Uau!', '🔥 Essa foi forte!', '😅 Ops...',
+        '🤔 Hmm, deixa eu pensar...', '😎 Tá fácil!', '😭 Não acredito!', '⚡ Olha o golpe!', '🤝 Bom jogo!',
+    ],
 ];
 if (is_file(__DIR__ . '/config.local.php')) {
     $config = array_replace($config, require __DIR__ . '/config.local.php');

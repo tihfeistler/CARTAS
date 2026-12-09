@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   tutorial_feito TINYINT(1) NOT NULL DEFAULT 0, -- já terminou o tutorial (o prêmio é pago uma vez)  -- já escolheu a Capitã de boas-vindas
   capita_opcoes VARCHAR(255) NULL,  -- as 3 Capitãs sorteadas para escolher (JSON)
   jogos_temporada INT NOT NULL DEFAULT 0,  -- partidas ranqueadas (online) na temporada atual
+  visto_em DATETIME NULL,  -- último sinal (para os amigos verem quem está online)
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -397,4 +398,35 @@ CREATE TABLE IF NOT EXISTS stat_rodadas (
   humano2 TINYINT(1) NOT NULL DEFAULT 0,
   golpes TEXT NULL,
   INDEX (criado), INDEX (modo), INDEX (partida_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Amigos: pedido (pendente) e amizade (aceito). "de" pediu para "para".
+CREATE TABLE IF NOT EXISTS amigos (
+  de INT NOT NULL,
+  para INT NOT NULL,
+  status ENUM('pendente','aceito') NOT NULL DEFAULT 'pendente',
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (de, para),
+  INDEX (para, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Convite direto para uma Sala (vale alguns minutos e é apagado depois de 1 dia)
+CREATE TABLE IF NOT EXISTS convites (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  de INT NOT NULL,
+  para INT NOT NULL,
+  partida_id INT NOT NULL,
+  recusado TINYINT(1) NOT NULL DEFAULT 0,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (para), INDEX (partida_id), INDEX (criado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Chat rápido da partida (número da frase pronta). Apagado quando a partida acaba.
+CREATE TABLE IF NOT EXISTS chat (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  partida_id INT NOT NULL,
+  lado TINYINT NOT NULL,
+  msg TINYINT NOT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (partida_id, id), INDEX (criado_em)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

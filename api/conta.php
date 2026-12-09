@@ -83,7 +83,12 @@ api(function (string $acao, array $in, string $metodo) {
             if (!$id) {
                 falhar('Jogador não encontrado.');
             }
-            return ['perfil' => pf_perfil((int)$id, false)];
+            require_once __DIR__ . '/../lib/amigos.php';
+            $rel = am_relacao($eu, (int)$id);
+            $perfil = pf_perfil((int)$id, false);
+            $perfil['id'] = (int)$id;
+            $perfil['amizade'] = !$rel ? 'nenhuma' : ($rel['status'] === 'aceito' ? 'amigo' : ($rel['de'] === $eu ? 'enviado' : 'recebido'));
+            return ['perfil' => $perfil];
 
         case 'resgatar_conquista':
             if ($metodo !== 'POST') {

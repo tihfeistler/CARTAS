@@ -392,6 +392,14 @@ function partida_visao(array $p, int $uid): array
         $o = usuario((int)$oponente);
         $base['oponente'] = ['nome' => $o['nome'], 'pontos' => $o['pontos']];
     }
+    if (in_array($p['modo'], ['online', 'sala'], true)) { // amigos: convites da sala e chat rápido (lib/amigos.php)
+        require_once __DIR__ . '/amigos.php';
+        if ($p['status'] === 'aguardando') {
+            $base['convidados'] = am_convidados((int)$p['id']);
+        } else {
+            $base['chat'] = ['frases' => am_frases(), 'msgs' => chat_lista((int)$p['id'], $lado), 'pode' => chat_permitido($p)];
+        }
+    }
     if (!$p['estado'] || !isset($p['estado']['montes'])) {
         return $base;
     }
@@ -458,4 +466,49 @@ function deck_para_jogar(int $uid): array
         falhar('Seu deck não está pronto: ' . $erro);
     }
     return $d;
+}
+
+/** Cria uma Sala (amistoso com código) e devolve o id da partida. */
+function sala_criar(int $uid): int
+{
+    if (partida_em_andamento($uid)) {
+        falhar('Você já tem uma partida em andamento.', 409);
+    }
+    deck_para_jogar($uid);
+    do {
+        $codigo = '';
+        for ($i = 0; $i < 6; $i++) {
+            $codigo .= 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[random_int(0, 31)];
+        }
+        $st = db()->prepare('SELECT 1 FROM partidas WHERE codigo_sala = ?');
+        $st->execute([$codigo]);
+    } while ($st->fetchColumn());
+    db()->prepare("INSERT INTO partidas (modo, j1, codigo_sala, status) VALUES ('sala', ?, ?, 'aguardando')")
+        ->execute([$uid, $codigo]);
+    return (int)db()->lastInsertId();
+}
+
+/** Entra na Sala de outro jogador pelo código; começa a partida. Devolve o id. */
+function sala_entrar(int $uid, string $codigo): int
+{
+    $codigo = strtoupper(trim($codigo));
+    if (partida_em_andamento($uid)) {
+        falhar('Você já tem uma partida em andamento.', 409);
+    }
+    $meu = deck_para_jogar($uid);
+    return transacao(function ($pdo) use ($codigo, $uid, $meu) {
+        $st = $pdo->prepare("SELECT id, j1 FROM partidas WHERE codigo_sala = ? AND status = 'aguardando' FOR UPDATE");
+        $st->execute([$codigo]);
+        $s = $st->fetch();
+        if (!$s) {
+            falhar('Sala não encontrada ou já começou.');
+        }
+        if ((int)$s['j1'] === $uid) {
+            falhar('Esta sala é sua. Passe o código para um amigo.');
+        }
+        $dono = deck_para_jogar((int)$s['j1']);
+        $pdo->prepare("UPDATE partidas SET j2 = ?, status = 'andamento', estado = ? WHERE id = ?")
+            ->execute([$uid, json_encode(partida_estado_inicial('sala', $dono, $meu, (int)$s['j1'], $uid)), $s['id']]);
+        return (int)$s['id'];
+    });
 }

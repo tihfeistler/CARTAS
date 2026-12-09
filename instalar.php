@@ -63,6 +63,9 @@ try {
     if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM historia_progresso')->fetchAll(PDO::FETCH_COLUMN), true)) { // estrelas por fase
         $pdo->exec('ALTER TABLE historia_progresso ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER fase');
     }
+    if (!in_array('visto_em', $colsU, true)) { // amigos: quem está online
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN visto_em DATETIME NULL');
+    }
     if (!in_array('xp', $colsU, true)) { // nível do jogador
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN xp INT NOT NULL DEFAULT 0');
     }

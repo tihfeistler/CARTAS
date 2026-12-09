@@ -102,6 +102,7 @@ async function entrar() {
     location.hash = '#partida/' + j.partida_atual;
   }
   rotear();
+  pulsoAmigos();
   if (j.capita_escolha && j.capita_escolha.length && !j.partida_atual) escolherCapita(j.capita_escolha);
 }
 
@@ -121,7 +122,7 @@ function rotear() {
   window.scrollTo(0, 0);
   document.body.classList.toggle('em-partida', rota === 'partida');
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, missoes: telaMissoes, campeonatos: telaCampeonatos,
+  ({ lobby: telaLobby, colecao: telaColecao, deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, missoes: telaMissoes, campeonatos: telaCampeonatos,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -651,10 +652,12 @@ function mostrarPartida(p) {
   const sp = S.partida;
   S.travaPartida = p.status === 'fim' || (p.jogo && p.jogo.fim) ? null : p.id;
   $('#nome-op').textContent = p.oponente ? p.oponente.nome : 'Aguardando...';
+  chatPartida(p);
   if (p.status === 'aguardando') {
     $('#minha-carta').innerHTML = versoHTML();
     $('#carta-dele').innerHTML = versoHTML('?');
-    $('#msg').innerHTML = `<div class="codigo-sala">Código da sala<b>${esc(p.codigo_sala)}</b></div><p>Passe o código para o seu amigo entrar.</p>`;
+    if (!$('#sala-amigos')) $('#msg').innerHTML = `<div class="codigo-sala">Código da sala<b>${esc(p.codigo_sala)}</b></div><p>Passe o código para o seu amigo entrar, ou chame um amigo online.</p>`;
+    salaConvidados(p);
     $('#desistir').textContent = 'Cancelar sala';
     return agendarBusca(1500);
   }

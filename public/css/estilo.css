@@ -1091,3 +1091,54 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .hist-balao.fim .adm-mini { width: 36px; height: 50px; flex: none; }
 .chip.regra { background: rgba(251,191,36,.15); border-color: rgba(251,191,36,.5); }
 .atributo.bloqueado, [data-atributo].bloqueado { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+
+/* ---------- Amigos ---------- */
+.amigos-tela { max-width: 900px; margin: 0 auto; display: grid; gap: 14px; }
+.am-topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.am-topo h2 { margin: 0 0 4px; }
+.am-add { display: flex; gap: 8px; }
+.am-add input { width: 220px; }
+.am-linha { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-bottom: 1px solid var(--borda); }
+.am-linha:last-child { border-bottom: 0; }
+.am-avatar { position: relative; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, #6d28d9, #db2777); font-weight: 700; }
+.am-avatar i { position: absolute; right: -4px; bottom: -4px; font-style: normal; font-size: 13px; }
+.sit-offline .am-avatar { filter: grayscale(.8); opacity: .7; }
+.am-info { flex: 1; display: flex; flex-direction: column; }
+.am-info small { color: var(--apagado); }
+.sit-online .am-sit { color: var(--ok); } .sit-partida .am-sit { color: var(--destaque2); }
+.am-acoes { display: flex; gap: 6px; }
+.am-badge { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--destaque); color: #fff;
+  font-size: 11px; font-weight: 700; text-align: center; line-height: 18px; }
+.am-on { font-size: 11px; margin-left: 2px; }
+.am-convites { border-color: var(--destaque2); }
+.am-mini { padding: 4px 10px; font-size: 13px; margin: 4px 4px 0 0; }
+.lb-amigos { margin-top: 8px; }
+.lb-amigos small { display: block; color: var(--apagado); }
+.pf-amizade { display: block; margin-top: 8px; }
+#convite-pop { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 460px;
+  background: var(--painel); border: 2px solid var(--destaque2); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 40px #000a;
+  animation: cv-entra .35s ease-out; }
+#convite-pop .cv-ic { font-size: 28px; }
+#convite-pop .cv-txt { flex: 1; display: flex; flex-direction: column; } #convite-pop small { color: var(--apagado); }
+@keyframes cv-entra { from { transform: translateY(30px); opacity: 0; } }
+#sala-amigos { margin-top: 10px; }
+.sala-cv { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; font-size: 13px; }
+.sala-cv span { background: var(--painel2); border-radius: 12px; padding: 2px 10px; }
+.sala-cv .recusou { color: var(--ruim); }
+/* chat rápido */
+.chat-wrap { position: relative; display: inline-flex; gap: 4px; margin-right: 10px; }
+#chat-menu { position: absolute; bottom: 110%; left: 0; z-index: 30; display: grid; gap: 4px; min-width: 220px; padding: 8px;
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 12px; box-shadow: 0 8px 30px #000a; }
+#chat-menu button { text-align: left; padding: 6px 10px; }
+.placar .lado { position: relative; }
+.chat-balao { position: absolute; top: 50%; margin-top: -19px; z-index: 25; padding: 8px 14px; border-radius: 14px; font-weight: 600;
+  background: #fff; color: #1e1233; box-shadow: 0 6px 20px #0008; white-space: nowrap; animation: chat-pop 4s ease forwards; }
+.lado.eu .chat-balao { right: 12px; } .lado.ele .chat-balao { left: 12px; }
+.chat-balao::before { content: ''; position: absolute; top: 50%; margin-top: -8px; border: 8px solid transparent; }
+.lado.eu .chat-balao::before { left: -14px; border-right-color: #fff; } .lado.ele .chat-balao::before { right: -14px; border-left-color: #fff; }
+@keyframes chat-pop { 0% { transform: scale(.6); opacity: 0; } 8% { transform: scale(1.05); opacity: 1; } 12% { transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+#topo nav button { white-space: nowrap; padding: 8px 9px; }
+#topo .marca { white-space: nowrap; }
+#topo .perfil > span { white-space: nowrap; }
+@media (max-width: 1450px) { #topo nav { gap: 2px; } #topo nav button { padding: 6px 7px; font-size: 14px; } }

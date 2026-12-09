@@ -19,7 +19,10 @@ function desenharPerfil(p) {
     <div class="painel pf-topo">
       <div class="pf-avatar">${esc(iniciais(p.nome))}</div>
       <div class="pf-nome"><h2>${esc(p.nome)}</h2><small>Jogando desde ${dataBR(p.desde)}</small>
-        <span class="pf-div div-${d.id}">${d.icone} ${esc(d.rotulo || d.nome)} · ${n.pontos} pts</span></div>
+        <span class="pf-div div-${d.id}">${d.icone} ${esc(d.rotulo || d.nome)} · ${n.pontos} pts</span>
+        ${p.amizade ? `<span class="pf-amizade">${{ nenhuma: '<button class="principal" id="pf-amigo">➕ Adicionar amigo</button>',
+          amigo: '<span class="ok">🤝 Vocês são amigos</span>', enviado: '<span class="sub">⏳ Pedido de amizade enviado</span>',
+          recebido: '<button class="principal" id="pf-amigo">✅ Aceitar pedido de amizade</button>' }[p.amizade]}</span>` : ''}</div>
       <div class="lobby-stats pf-nums">
         <span><b>${n.jogos}</b>partidas</span><span><b>${n.vitorias}</b>vitórias</span><span><b>${n.derrotas}</b>derrotas</span>
         <span><b>${n.aproveitamento}%</b>aproveitamento</span><span><b>${n.melhor_sequencia}</b>melhor sequência</span>
@@ -63,6 +66,15 @@ function desenharPerfil(p) {
         <td>${h.rodadas} × ${h.rodadas_dele}</td><td>🪙 ${h.moedas}${h.pontos ? ` · ${h.pontos > 0 ? '+' : ''}${h.pontos} pts` : ''}</td></tr>`).join('')}</table>` : '<p class="sub">Nenhuma partida terminada ainda.</p>'}
     </div>` : ''}
   </section>`;
+  const ba = $('#pf-amigo');
+  if (ba) ba.onclick = async () => {
+    ba.disabled = true;
+    try {
+      const r = await api('amigos', 'pedir', { nome: p.nome });
+      aviso(r.aceito ? `Agora você e ${r.amigo} são amigos!` : `Pedido enviado para ${r.amigo}.`, 'ok');
+      telaPerfil(encodeURIComponent(p.nome));
+    } catch (e) { aviso(e.message); ba.disabled = false; }
+  };
   const b = $('#pf-resgatar');
   if (b) b.onclick = async () => {
     b.disabled = true;

@@ -25,44 +25,10 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
 
         case 'criar_sala':
-            if (partida_em_andamento($uid)) {
-                falhar('Você já tem uma partida em andamento.', 409);
-            }
-            deck_para_jogar($uid);
-            do {
-                $codigo = '';
-                for ($i = 0; $i < 6; $i++) {
-                    $codigo .= 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[random_int(0, 31)];
-                }
-                $st = db()->prepare('SELECT 1 FROM partidas WHERE codigo_sala = ?');
-                $st->execute([$codigo]);
-            } while ($st->fetchColumn());
-            db()->prepare("INSERT INTO partidas (modo, j1, codigo_sala, status) VALUES ('sala', ?, ?, 'aguardando')")
-                ->execute([$uid, $codigo]);
-            return ['partida' => partida_visao(partida_carregar((int)db()->lastInsertId()), $uid)];
+            return ['partida' => partida_visao(partida_carregar(sala_criar($uid)), $uid)];
 
         case 'entrar_sala':
-            $codigo = strtoupper(trim((string)($in['codigo'] ?? '')));
-            if (partida_em_andamento($uid)) {
-                falhar('Você já tem uma partida em andamento.', 409);
-            }
-            $meu = deck_para_jogar($uid);
-            $id = transacao(function ($pdo) use ($codigo, $uid, $meu) {
-                $st = $pdo->prepare("SELECT id, j1 FROM partidas WHERE codigo_sala = ? AND status = 'aguardando' FOR UPDATE");
-                $st->execute([$codigo]);
-                $s = $st->fetch();
-                if (!$s) {
-                    falhar('Sala não encontrada ou já começou.');
-                }
-                if ((int)$s['j1'] === $uid) {
-                    falhar('Esta sala é sua. Passe o código para um amigo.');
-                }
-                $dono = deck_para_jogar((int)$s['j1']);
-                $pdo->prepare("UPDATE partidas SET j2 = ?, status = 'andamento', estado = ? WHERE id = ?")
-                    ->execute([$uid, json_encode(partida_estado_inicial('sala', $dono, $meu, (int)$s['j1'], $uid)), $s['id']]);
-                return (int)$s['id'];
-            });
-            return ['partida' => partida_atualizar($id, $uid)];
+            return ['partida' => partida_atualizar(sala_entrar($uid, (string)($in['codigo'] ?? '')), $uid)];
     }
     falhar('Ação desconhecida.', 404);
 });

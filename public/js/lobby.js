@@ -170,7 +170,8 @@ function acaoLobby(modo) {
       <p class="lb-nivel-desc" id="lb-nivel-desc">${esc(NIVEIS_IA.find((n) => n.id === nivel)?.desc || '')}</p>`;
   } else if (modo === 'sala') {
     corpo = `<p class="lb-txt">Crie uma sala e mande o código para um amigo, ou entre na dele. Sem prêmio.</p>
-      <form id="f-sala" class="lb-sala"><input name="codigo" placeholder="CÓDIGO" maxlength="6" required><button>Entrar</button></form>`;
+      <form id="f-sala" class="lb-sala"><input name="codigo" placeholder="CÓDIGO" maxlength="6" required><button>Entrar</button></form>
+      <div id="lb-amigos" class="lb-amigos"></div>`;
   } else if (modo === 'historia') {
     corpo = '<p class="lb-txt">Um caminho por anime: 3 desafios e o chefe, a Capitã do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova.</p>';
   } else if (modo === 'tutorial') {
@@ -207,6 +208,7 @@ function acaoLobby(modo) {
       location.hash = '#partida/' + j.partida.id;
     } catch (e) { aviso(e.message); jogar.disabled = false; }
   };
+  if (modo === 'sala') lobbyAmigos();
   const fs = $('#f-sala');
   if (fs) fs.onsubmit = async (ev) => {
     ev.preventDefault();
@@ -336,4 +338,21 @@ async function abrirResgate(tipo) {
     if (tudo) tudo.onclick = () => coletar(itens, tudo);
   };
   try { await desenhar(); } catch (e) { corpo.innerHTML = `<p>${esc(e.message)}</p>`; }
+}
+
+// Modo Sala: amigos online com botão de convite direto.
+async function lobbyAmigos() {
+  const l = $('#lb-amigos');
+  if (!l) return;
+  try {
+    const j = await api('amigos', 'lista', { _get: {} });
+    if (!$('#lb-amigos')) return;
+    const on = j.amigos.filter((a) => a.situacao === 'online');
+    l.innerHTML = `<small>${on.length ? 'Amigos online, convite direto:' : j.amigos.length ? 'Nenhum amigo online agora.' : 'Adicione amigos na aba <a href="#amigos">Amigos</a> para convidar direto.'}</small>
+      ${on.map((a) => `<button class="am-mini" data-cv-amigo="${a.id}">🟢 ${esc(a.nome)}</button>`).join('')}`;
+    l.querySelectorAll('[data-cv-amigo]').forEach((b) => (b.onclick = async () => {
+      b.disabled = true;
+      try { await convidarAmigo(+b.dataset.cvAmigo); } catch (e) { aviso(e.message); b.disabled = false; }
+    }));
+  } catch (e) { /* sem amigos: fica vazio */ }
 }

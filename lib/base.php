@@ -86,6 +86,8 @@ function usuario_id(): int
     }
     // Libera a sessão para não travar requisições paralelas (polling).
     session_write_close();
+    // Último sinal (amigos veem quem está online). Só grava se passou meio minuto.
+    db()->prepare('UPDATE usuarios SET visto_em = NOW() WHERE id = ? AND (visto_em IS NULL OR visto_em < NOW() - INTERVAL 30 SECOND)')->execute([$id]);
     return $id;
 }
 
