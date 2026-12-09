@@ -22,7 +22,9 @@ function catalogo(): array
     static $c = null;
     if ($c === null) {
         $c = [];
-        foreach (db()->query('SELECT * FROM cartas WHERE ativa = 1 ORDER BY grupo, CAST(codigo AS UNSIGNED)') as $r) {
+        // partes (animes) com lançamento marcado para depois ficam de fora até a data
+        foreach (db()->query('SELECT * FROM cartas WHERE ativa = 1 AND titulo NOT IN (SELECT nome FROM animes WHERE lancamento IS NOT NULL AND lancamento > NOW())
+            ORDER BY grupo, CAST(codigo AS UNSIGNED)') as $r) {
             $c[$r['id']] = formatar_carta($r);
         }
     }

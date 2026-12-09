@@ -6,6 +6,7 @@ require __DIR__ . '/../lib/extras.php';
 require __DIR__ . '/../lib/visual.php';
 require_once __DIR__ . '/../lib/partida.php';
 require_once __DIR__ . '/../lib/eventos_tema.php';
+require_once __DIR__ . '/../lib/animes.php';
 
 function admin_slug(string $t): string
 {
@@ -72,13 +73,7 @@ function admin_carta(array $in): array
         $hab['valor'] = max(1, min((int)(config('golpe_max') ?? 10), (int)($h['valor'] ?? 5)));
     }
     $titulo = admin_texto($in['titulo'] ?? '', 80, 'anime');
-    $vis = ['cor1' => '#7c3aed', 'cor2' => '#f59e0b', 'emblema' => '⭐'];
-    foreach (catalogo() as $c) { // usa as cores do anime, se ele já existir
-        if ($c['titulo'] === $titulo && $c['visual']) {
-            $vis = $c['visual'];
-            break;
-        }
-    }
+    $vis = an_visual($titulo); // cores, emblema e 6º atributo do anime (ou da parte criada no painel)
     return [
         'nome' => admin_texto($in['nome'] ?? '', 60, 'nome'),
         'versao' => admin_texto($in['versao'] ?? '', 60, 'versão', false) ?: null,
@@ -161,7 +156,34 @@ api(function (string $acao, array $in, string $metodo) {
                 'partidas' => $q('SELECT COUNT(*) FROM partidas'),
                 'eventos_ativos' => count(eventos_ativos()),
                 'objetivos' => OBJETIVOS,
+                'animes' => array_column(an_lista(), 'nome'), // inclui partes ainda não lançadas
             ];
+
+        case 'animes': // animes e partes (arcos)
+            return ['animes' => an_lista(), 'tamanho_deck' => (int)config('tamanho_deck')];
+
+        case 'salvar_anime':
+            $post();
+            $nome = admin_texto($in['nome'] ?? '', 80, 'nome');
+            $cor = fn($k) => preg_match('/^#[0-9a-fA-F]{6}$/', (string)($in[$k] ?? '')) ? (string)$in[$k] : '';
+            $novo = !empty($in['novo']);
+            if ($novo && (db()->query('SELECT 1 FROM cartas WHERE titulo = ' . db()->quote($nome))->fetchColumn() || isset(an_dados()[$nome]))) {
+                falhar("Já existe um anime chamado $nome.");
+            }
+            an_salvar(['nome' => $nome, 'serie' => admin_texto($in['serie'] ?? '', 80, 'série', false), 'parte' => admin_texto($in['parte'] ?? '', 80, 'parte', false),
+                'emblema' => mb_substr(trim((string)($in['emblema'] ?? '')), 0, 4), 'cor1' => $cor('cor1'), 'cor2' => $cor('cor2'),
+                'sexto' => admin_texto($in['sexto'] ?? '', 30, '6º atributo', false), 'lancamento' => admin_data($in['lancamento'] ?? '', false)]);
+            return ['animes' => an_lista()];
+
+        case 'renomear_anime':
+            $post();
+            an_renomear(admin_texto($in['antigo'] ?? '', 80, 'nome atual'), admin_texto($in['novo'] ?? '', 80, 'nome novo'));
+            return ['animes' => an_lista()];
+
+        case 'apagar_anime':
+            $post();
+            an_apagar((string)($in['nome'] ?? ''));
+            return ['animes' => an_lista()];
 
         case 'estatisticas': // balanceamento: cartas, animes, atributos, Capitãs, decks e golpes
             $importadas = stat_importar_antigas();
@@ -615,4 +637,4 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos']);
+}, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);

@@ -10,6 +10,7 @@ require_once __DIR__ . '/../lib/decks.php';
 require_once __DIR__ . '/../lib/visual.php';
 require_once __DIR__ . '/../lib/login_diario.php';
 require_once __DIR__ . '/../lib/eventos_tema.php';
+require_once __DIR__ . '/../lib/animes.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
@@ -39,6 +40,7 @@ api(function (string $acao, array $in, string $metodo) {
                 })(),
                 'login' => ld_estado($uid),
                 'eventos_tema' => et_resumo($uid),
+                'partes' => an_novidades(), // partes (animes) lançadas há pouco ou chegando
                 'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
 
         case 'atualizacoes': // notas da atualização: as próximas (já avisadas) e as últimas aplicadas

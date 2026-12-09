@@ -61,6 +61,7 @@ async function novidadesLobby() {
     partes.push(linha(esc(d.emblema), `<small class="lb-semana-tag">⭐ Anime da semana · ${tempoRestante(d.segundos_restantes)}</small><b class="lb-semana-nome">${esc(d.anime)}</b>`,
       `Pacote temático na Loja · +${d.bonus_moedas}% moedas com ${d.cartas_bonus}+ cartas dele`, [['Ver', 'ir:loja']], 'lb-semana'));
   }
+  partes.push(...partesHoje(j.partes, linha));
   partes.push(...eventosHoje(j.eventos_tema, linha));
   j.eventos.forEach((e, i) => partes.push(linha('🎉', `<b>${esc(e.nome)}</b>`, `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`,
     [['Ver', e.tipo === 'moedas' ? 'evento:' + i : 'ir:loja']], 'evento')));
@@ -319,7 +320,7 @@ const ADM = { aba: 'estatisticas' };
 async function telaAdmin(aba) {
   if (!S.usuario.admin) { tela.innerHTML = '<section><p class="vazio">Só o administrador pode ver esta tela.</p></section>'; return; }
   ADM.aba = aba || ADM.aba;
-  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', eventos: '⚡ Eventos rápidos', temas: '🎪 Eventos temáticos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores', compras: '💳 Passe e compras' };
+  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', animes: '📚 Animes e partes', eventos: '⚡ Eventos rápidos', temas: '🎪 Eventos temáticos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores', compras: '💳 Passe e compras' };
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}
       <a class="adm-link" href="imagens.html" target="_blank" rel="noopener" title="Escolher e baixar as imagens dos personagens">🖼️ Imagens das cartas ↗</a>
@@ -330,10 +331,11 @@ async function telaAdmin(aba) {
   tela.querySelectorAll('[data-aba-adm]').forEach((b) => (b.onclick = () => (location.hash = '#admin/' + b.dataset.abaAdm)));
   api('admin', 'resumo', { _get: {} }).then((r) => {
     ADM.objetivos = r.objetivos;
+    if (r.animes) $('#dl-animes').innerHTML = r.animes.map((a) => `<option value="${esc(a)}">`).join(''); // com as partes ainda não lançadas
     $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) ativo(s)`;
   }).catch((e) => aviso(e.message));
   try {
-    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, eventos: admEventos, temas: admEventosTema, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores, compras: admCompras }[ADM.aba] || admCartas)();
+    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, animes: admAnimes, eventos: admEventos, temas: admEventosTema, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores, compras: admCompras }[ADM.aba] || admCartas)();
   } catch (e) { aviso(e.message); }
 }
 const form2obj = (f) => Object.fromEntries(new FormData(f));
@@ -429,9 +431,9 @@ async function admCartas() {
   desenhar();
 }
 
-function formCarta(c) {
-  const v = c || { nome: '', versao: '', titulo: '', raridade: 'rara', grupo: 'D', elemento: 'fogo', mestra: false, descricao: '',
-    valores: Object.fromEntries(S.atributos.map((a) => [a.id, 60])), habilidade: { nome: '', efeito: 'bonus', valor: 5, custo: 3 }, imagem: '' };
+function formCarta(c, pre = {}, depois = admCartas) {
+  const v = c || { ...{ nome: '', versao: '', titulo: '', raridade: 'rara', grupo: 'D', elemento: 'fogo', mestra: false, descricao: '',
+    valores: Object.fromEntries(S.atributos.map((a) => [a.id, 60])), habilidade: { nome: '', efeito: 'bonus', valor: 5, custo: 3 }, imagem: '' }, ...pre };
   const div = document.createElement('div');
   div.id = 'ampliada';
   div.innerHTML = `<div class="amp-caixa form-carta form-larga"><div id="fc-previa"></div>
@@ -492,7 +494,7 @@ function formCarta(c) {
       aviso(c ? 'Carta salva.' : `Carta criada: ${r.codigo}.`, 'ok');
       div.remove();
       await recarregarCatalogo();
-      admCartas();
+      depois();
     } catch (err) { aviso(err.message); }
   };
 }

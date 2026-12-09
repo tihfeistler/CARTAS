@@ -156,6 +156,16 @@ try {
             $pdo->prepare('UPDATE cartas SET valores = ? WHERE id = ?')->execute([json_encode($v), $r['id']]);
         }
     }
+    // Animes renomeados no painel (partes: "Naruto" virou "Naruto Shippuden"...) valem por cima do cartas.json.
+    $nRen = 0;
+    foreach ($pdo->query('SELECT antigo, novo FROM anime_renomes ORDER BY criado, antigo')->fetchAll(PDO::FETCH_ASSOC) as $rn) {
+        $stRn = $pdo->prepare('UPDATE cartas SET titulo = ? WHERE titulo = ? AND criada_admin = 0');
+        $stRn->execute([$rn['novo'], $rn['antigo']]);
+        $nRen += $stRn->rowCount();
+    }
+    if ($nRen) {
+        echo "Nomes de anime trocados no painel reaplicados em $nRen carta(s).\n";
+    }
     // Ajustes de balanceamento feitos no painel valem por cima do cartas.json.
     // (mesma regra de aj_reaplicar em lib/ajustes.php: o último ajuste não desfeito de cada carta e campo)
     $nAj = 0;

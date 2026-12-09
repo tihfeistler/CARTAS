@@ -27,7 +27,13 @@ function hist_dados(?string $anime = null): array
     if ($anime === null) {
         return $d;
     }
-    return $d[$anime] ?? ['regras' => [], 'intro' => '', 'derrota' => ''];
+    if (isset($d[$anime])) {
+        return $d[$anime];
+    }
+    require_once __DIR__ . '/animes.php'; // anime renomeado no painel (parte): usa os dados do nome original
+    $x = $d[an_original($anime)] ?? ['regras' => [], 'intro' => '', 'derrota' => ''];
+    $x['regras'] = array_map(fn($r) => ['texto' => hist_regra_texto($r, $anime)] + $r, $x['regras']);
+    return $x;
 }
 
 /** Nome do atributo no anime (o 6º muda de nome: Ki, Chakra, Haki...). */
@@ -130,6 +136,8 @@ function hist_animes(): array
         $a['chefe'] ??= $a['cartas'][count($a['cartas']) - 1] ?? null;
     }
     unset($a);
+    // parte nova ainda incompleta (sem Capitã ou sem cartas para um deck) fica fora da História até completar
+    $r = array_filter($r, fn($a) => $a['capita'] && count($a['cartas']) + 1 >= (int)config('tamanho_deck'));
     ksort($r, SORT_NATURAL | SORT_FLAG_CASE);
     return $r;
 }

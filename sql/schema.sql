@@ -597,3 +597,23 @@ CREATE TABLE IF NOT EXISTS evento_final (
   PRIMARY KEY (usuario_id, evento_id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===== Animes e partes (arcos): cada parte é um anime separado (Naruto Clássico, Naruto Shippuden...) =====
+-- Dados de um anime criado ou ajustado no painel: série, parte, visual das cartas novas e data de lançamento.
+CREATE TABLE IF NOT EXISTS animes (
+  nome VARCHAR(80) PRIMARY KEY,            -- igual ao campo titulo das cartas
+  serie VARCHAR(80) NOT NULL DEFAULT '',   -- agrupa as partes (ex.: Naruto)
+  parte VARCHAR(80) NOT NULL DEFAULT '',   -- ex.: Clássico, Shippuden, Dressrosa
+  emblema VARCHAR(16) NOT NULL DEFAULT '',
+  cor1 VARCHAR(7) NOT NULL DEFAULT '',
+  cor2 VARCHAR(7) NOT NULL DEFAULT '',
+  sexto VARCHAR(30) NOT NULL DEFAULT '',   -- nome do 6º atributo (Chakra, Haki...)
+  lancamento DATETIME NULL,                -- antes disso as cartas não aparecem para os jogadores
+  criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Animes renomeados no painel: o instalar.php aplica de novo por cima do cartas.json
+CREATE TABLE IF NOT EXISTS anime_renomes (
+  antigo VARCHAR(80) PRIMARY KEY,
+  novo VARCHAR(80) NOT NULL,
+  criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

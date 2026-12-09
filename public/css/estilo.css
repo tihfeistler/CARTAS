@@ -1435,3 +1435,16 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .ev-form .et-missao { display: grid; grid-template-columns: 2fr 2fr 90px 100px 2fr 44px; gap: 8px; }
 .ev-form .et-missao .et-tirar { width: 44px; padding: 8px 0; }
 @media (max-width: 900px) { .ev-form .et-missao { grid-template-columns: 1fr 1fr; } }
+
+/* Admin: animes e partes */
+.an-serie h3 { display: flex; align-items: center; gap: 10px; }
+.an-serie h3 button { margin-left: auto; }
+.an-tab td { vertical-align: middle; }
+.an-emb { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; font-size: 20px; }
+.an-futuro { background: #2563eb14; }
+.an-foco { outline: 2px solid #f5b042; }
+.an-falta { color: #f59e0b; }
+.an-bts { white-space: nowrap; text-align: right; }
+.an-ren { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.an-ren input { min-width: 220px; }
+.an-ren small { width: 100%; }

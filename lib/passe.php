@@ -19,7 +19,12 @@ function ps_cfg(): array
 function ps_tema(int $tid): array
 {
     $t = ps_cfg()['temas'];
-    return ($t ? $t[($tid - 1) % count($t)] : []) + ['nome' => 'Temporada', 'icone' => '🎟️', 'cor1' => '#a78bfa', 'cor2' => '#140a1f', 'animes' => [], 'itens' => []];
+    require_once __DIR__ . '/animes.php';
+    $tema = $t ? $t[($tid - 1) % count($t)] : [];
+    if (isset($tema['animes'])) {
+        $tema['animes'] = array_map('an_atual', $tema['animes']); // animes renomeados no painel (partes)
+    }
+    return $tema + ['nome' => 'Temporada', 'icone' => '🎟️', 'cor1' => '#a78bfa', 'cor2' => '#140a1f', 'animes' => [], 'itens' => []];
 }
 
 /** Itens exclusivos desta temporada. */
