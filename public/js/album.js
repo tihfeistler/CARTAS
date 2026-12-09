@@ -118,24 +118,66 @@ function fundoHTML(f) {
   return `<div class="alb-fundo-img provisorio" style="background:url(&quot;data:image/svg+xml,${encodeURIComponent(svg)}&quot;), radial-gradient(circle at 30% 20%, ${esc(f.cor2)}cc, transparent 60%), linear-gradient(135deg, ${esc(f.cor1)}, ${esc(f.cor2)} 120%)"></div>`;
 }
 
+// Folhas do livro. No álbum de um anime: primeiro todas as cartas, depois uma seção por grupo do anime
+// (Hashiras, Luas Superiores...). Cada seção começa numa folha nova e divide as cartas por igual entre as folhas.
+function folhasDoAlbum(a) {
+  const num = Object.fromEntries(a.cartas.map((id, i) => [id, i + 1]));
+  const secoes = [{ titulo: a.nome, ids: a.cartas }];
+  if (a.tipo === 'anime') {
+    const grupos = {};
+    a.cartas.forEach((id) => (S.cartas[id]?.tags || []).forEach((t) => (grupos[t] ||= []).push(id)));
+    Object.keys(grupos).sort((x, y) => x.localeCompare(y)).forEach((t) => {
+      if (grupos[t].length >= 2 && grupos[t].length < a.cartas.length) secoes.push({ titulo: t, ids: grupos[t], grupo: true });
+    });
+  }
+  const folhas = [];
+  secoes.forEach((sec, si) => {
+    const n = Math.ceil(sec.ids.length / ALB_POR_FOLHA);
+    const por = Math.ceil(sec.ids.length / n);
+    for (let f = 0; f < n; f++) folhas.push({ titulo: sec.titulo, grupo: sec.grupo, secao: si, parte: n > 1 ? `${f + 1}/${n}` : '', ids: sec.ids.slice(f * por, (f + 1) * por), num });
+  });
+  return folhas;
+}
+
+// Espaços espalhados pela folha conforme a quantidade (grade de 12 colunas; a última linha fica centralizada).
+function espacosClasse(n) {
+  return n <= 2 ? `poucos n${n}` : n === 3 || n === 4 ? `meio n${n}` : `n${n}`;
+}
+function espacoEstilo(n, i) {
+  const larg = n <= 4 ? 6 : 4; // colunas (de 12) por carta: 2 por linha até 4 cartas, senão 3
+  const porLinha = 12 / larg;
+  const resto = n % porLinha;
+  const ultimaLinha = resto && i >= n - resto;
+  if (!ultimaLinha || i !== n - resto) return '';
+  return `grid-column-start:${1 + (12 - resto * larg) / 2}`;
+}
+
 function livroHTML(a) {
-  const folhas = Math.ceil(a.cartas.length / ALB_POR_FOLHA);
+  const lista = folhasDoAlbum(a);
+  const folhas = lista.length;
   const porVez = window.innerWidth > 900 ? 2 : 1; // duas folhas abertas no PC
   const ini = Math.min(ALB.folha, Math.max(0, folhas - porVez));
   const folhaHTML = (f) => {
-    const ids = a.cartas.slice(f * ALB_POR_FOLHA, (f + 1) * ALB_POR_FOLHA);
+    const fo = lista[f];
+    const ids = fo.ids;
     const cheia = ids.every((id) => ALB.col[id]);
-    return `<div class="alb-folha ${cheia ? 'cheia' : ''}"><div class="alb-folha-topo"><span>${esc(a.nome)}</span><span>Folha ${f + 1}${cheia ? ' ✓' : ''}</span></div>
-      <div class="alb-espacos">${ids.map((id, i) => {
+    return `<div class="alb-folha ${cheia ? 'cheia' : ''} ${fo.grupo ? 'secao-grupo' : ''}"><div class="alb-folha-topo"><span>${fo.grupo ? '🔗 ' : ''}${esc(fo.titulo)}${fo.parte ? ` <small>${fo.parte}</small>` : ''}</span><span>Folha ${f + 1}${cheia ? ' ✓' : ''}</span></div>
+      <div class="alb-espacos ${espacosClasse(ids.length)}">${ids.map((id, i) => {
         const c = S.cartas[id];
-        const n = f * ALB_POR_FOLHA + i + 1;
+        const n = fo.num[id];
+        const st = espacoEstilo(ids.length, i);
         if (!c) return '';
         return ALB.col[id]
-          ? `<div class="alb-espaco colada" data-carta="${esc(id)}" title="${esc(c.nome)}">${cartaHTML(c, { pequena: true, semHab: true, estrelas: ALB.est[id] })}<i class="alb-num">${n}</i></div>`
-          : `<div class="alb-espaco vazio r-${c.raridade}" data-carta="${esc(id)}" title="Falta: ${esc(c.nome)}"><i class="alb-num">${n}</i>
+          ? `<div class="alb-espaco colada" style="${st}" data-carta="${esc(id)}" title="${esc(c.nome)}">${cartaHTML(c, { pequena: true, semHab: true, estrelas: ALB.est[id] })}<i class="alb-num">${n}</i></div>`
+          : `<div class="alb-espaco vazio r-${c.raridade}" style="${st}" data-carta="${esc(id)}" title="Falta: ${esc(c.nome)}"><i class="alb-num">${n}</i>
               <span class="alb-sil">${esc(c.visual?.emblema || '?')}</span><b>${esc(c.nome)}</b><small>${esc(c.versao || '')}</small><small class="alb-rar">${RARIDADE_NOME[c.raridade]}</small></div>`;
       }).join('')}</div></div>`;
   };
+  // atalhos para as seções (só quando o álbum tem grupos)
+  const inicios = [];
+  lista.forEach((fo, i) => { if (!inicios.some((x) => x.secao === fo.secao)) inicios.push({ secao: fo.secao, titulo: fo.titulo, folha: i, grupo: fo.grupo }); });
+  const atual = lista[ini]?.secao;
+  const atalhos = inicios.length > 1 ? `<div class="alb-secoes">${inicios.map((x) => `<button class="discreto ${x.secao === atual || lista[Math.min(folhas - 1, ini + porVez - 1)]?.secao === x.secao ? 'ativa' : ''}" data-folha="${x.folha}">${x.grupo ? '🔗 ' + esc(x.titulo) : '📖 Todas as cartas'}</button>`).join('')}</div>` : '';
   const abertas = [];
   for (let f = ini; f < Math.min(folhas, ini + porVez); f++) abertas.push(folhaHTML(f));
   return `<div class="alb-capa"><h3>${esc(a.emblema || '📖')} ${esc(a.nome)}</h3>
@@ -143,6 +185,7 @@ function livroHTML(a) {
       ${a.resgatado ? '<span class="ok">✓ Prêmio resgatado</span>'
         : a.completo ? `<button class="principal" id="alb-resgatar">🎁 Resgatar ${a.premio} moedas</button>`
         : `<span class="sub">Complete para ganhar 🪙 ${a.premio}</span>`}</div>
+    ${atalhos}
     <div class="alb-paginas ${a.fundo?.imagem ? 'com-imagem' : ''}" style="--por-vez:${porVez}">${fundoHTML(a.fundo)}${abertas.join('')}
       ${ini > 0 ? `<button class="alb-ponta ant" data-folha="${Math.max(0, ini - porVez)}" title="Folha anterior (←)"><span>‹</span></button>`
         : vizinho(a, -1) ? `<button class="alb-ponta ant outro" data-folha="9999" data-alb-ir="${esc(vizinho(a, -1).anime)}" title="Álbum anterior: ${esc(vizinho(a, -1).nome)} (←)"><span>‹</span><small>${esc(vizinho(a, -1).nome)}</small></button>` : ''}

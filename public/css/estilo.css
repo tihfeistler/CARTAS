@@ -1585,3 +1585,16 @@ button.bt-fundir { border-color: var(--destaque2); }
 .alb-ponta.ant.outro small { transform: rotate(180deg); }
 #alb-escolha option, #alb-escolha optgroup { background: #1d0c33; color: #f1eaff; }
 #alb-escolha optgroup { color: var(--destaque2); font-style: normal; }
+
+/* folhas com quantidade variável: as cartas se espalham pela página; seções dos grupos dentro do álbum do anime */
+.alb-folha { display: flex; flex-direction: column; }
+.alb-espacos { flex: 1; grid-template-columns: repeat(12, 1fr); align-content: space-evenly; }
+.alb-espacos .alb-espaco { grid-column-end: span 4; }
+.alb-espacos.poucos .alb-espaco, .alb-espacos.meio .alb-espaco { grid-column-end: span 6; }
+.alb-espacos.poucos { align-content: center; }
+.alb-espacos.n1 .alb-espaco { transform: rotate(-1deg) scale(.95); }
+.alb-folha-topo small { opacity: .7; font-weight: 600; }
+.alb-paginas .alb-folha.secao-grupo .alb-folha-topo { background: #fbe7a1ee; color: #5a3a14; }
+.alb-secoes { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; background: #3b2412; border-left: 2px solid #8a5a2b; border-right: 2px solid #8a5a2b; }
+.alb-secoes button { padding: 3px 10px; font-size: 12px; color: #e8c97a; border-color: transparent; background: transparent; }
+.alb-secoes button.ativa { color: #fbe7a1; border-color: #b8862f; background: #00000030; }
