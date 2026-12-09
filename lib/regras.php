@@ -237,6 +237,29 @@ function regras_habilidade_disponivel(array $e, int $jogador, array $cat, array 
 }
 
 /** Habilidades usadas antes de escolher o atributo: espiar e trocar. */
+/**
+ * Trunfo: o jogador da vez, com a Capitã no topo, declara o Trunfo sem escolher atributo.
+ * Devolve null se a rodada pode ser decidida direto (a carta do rival não é Capitã: a Capitã vence,
+ * ou perde para o grupo A). Se o rival também tem Capitã, a carta dele é revelada e o estado
+ * guarda 'trunfo' = jogador: quem declarou escolhe o atributo (e não pode mais trocar a carta).
+ */
+function regras_trunfo(array $e, int $jogador, array $cat): ?array
+{
+    if ($e['fim'] || $e['vez'] !== $jogador) {
+        throw new ErroJogo('Não é a sua vez.');
+    }
+    $minha = $cat[$e['montes'][(string)$jogador][0]];
+    if (!$minha['mestra'] || regras_hist_tem($e, 'sem_capita')) {
+        throw new ErroJogo('Só dá para declarar o Trunfo com a Capitã.');
+    }
+    if (!$cat[$e['montes'][(string)(3 - $jogador)][0]]['mestra']) {
+        return null;
+    }
+    $e['trunfo'] = $jogador;
+    $e['espiada'] = $jogador;
+    return $e;
+}
+
 function regras_usar_antes(array $e, int $jogador, array $cat, array $d): array
 {
     if ($e['fim'] || $e['vez'] !== $jogador) {
@@ -258,6 +281,9 @@ function regras_usar_antes(array $e, int $jogador, array $cat, array $d): array
     if ($h['efeito'] === 'espiar') {
         $e['espiada'] = $jogador;
     } elseif ($h['efeito'] === 'trocar') {
+        if (($e['trunfo'] ?? null) === $jogador) {
+            throw new ErroJogo('Você declarou o Trunfo: a Capitã não pode ser trocada agora.');
+        }
         if (count($e['montes'][$j]) < 2) {
             throw new ErroJogo('Você só tem esta carta.');
         }
@@ -382,6 +408,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     $e['rodada']++;
     $e['acoes'] = [];
     $e['espiada'] = null;
+    $e['trunfo'] = null;
     $e = regras_ganhar_energia($e, $venc, $d);
 
     $n1 = count($e['montes']['1']);
@@ -490,6 +517,8 @@ function regras_visao(array $e, int $jogador, array $cat, array $d = []): array
         'carta' => $carta,
         'habilidade' => $hab,
         'espiada' => $espiada,
+        'trunfo' => ($e['trunfo'] ?? null) === $jogador && !$e['fim'],         // declarei o Trunfo e o rival também tem Capitã: escolho o atributo
+        'trunfo_dele' => ($e['trunfo'] ?? null) === (3 - $jogador) && !$e['fim'],
         'energia' => (int)($e['energia'][$j] ?? 0),
         'energia_dele' => (int)($e['energia'][$op] ?? 0),
         'energia_max' => (int)($d['energia']['maximo'] ?? 5),

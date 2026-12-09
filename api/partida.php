@@ -90,6 +90,14 @@ api(function (string $acao, array $in, string $metodo) {
                 partida_parimpar($p, $lado, $escolha, $num);
             })];
 
+        case 'trunfo': // Capitã: declara o Trunfo sem escolher atributo
+            return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
+                if ($p['status'] !== 'andamento') {
+                    falhar('A partida não está em andamento.');
+                }
+                partida_trunfo($p, $lado);
+            })];
+
         case 'habilidade':
             return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
                 if ($p['status'] !== 'andamento') {

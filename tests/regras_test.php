@@ -212,5 +212,17 @@ $e = regras_jogar($e, 1, 'f', $cat2, $atr2, 0, $d3); // lado 1 tira w? contra f7
 $e2 = $e;
 ok($e2['seq']['2'] === 5, 'empate não zera a sequência');
 
+// Trunfo (Capitã): contra carta comum decide na hora; contra outra Capitã revela e espera o atributo
+$catT = ['cap1' => ['id' => 'cap1', 'mestra' => true, 'grupo' => 'B'], 'cap2' => ['id' => 'cap2', 'mestra' => true, 'grupo' => 'C'],
+    'com' => ['id' => 'com', 'mestra' => false, 'grupo' => 'E']];
+$eT = ['fim' => null, 'vez' => 1, 'montes' => ['1' => ['cap1', 'com'], '2' => ['com']], 'espiada' => null];
+ok(regras_trunfo($eT, 1, $catT) === null, 'trunfo contra carta comum: a rodada se decide direto');
+$eT['montes']['2'] = ['cap2'];
+$t = regras_trunfo($eT, 1, $catT);
+ok($t && $t['trunfo'] === 1 && $t['espiada'] === 1, 'trunfo contra Capitã: revela a carta e espera o atributo');
+$erro = false;
+try { regras_trunfo(['montes' => ['1' => ['com'], '2' => ['cap2']]] + $eT, 1, $catT); } catch (ErroJogo $x) { $erro = true; }
+ok($erro, 'sem Capitã não declara Trunfo');
+
 echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
 exit($falhas ? 1 : 0);

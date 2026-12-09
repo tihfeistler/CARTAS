@@ -727,7 +727,7 @@ function mostrarPartida(p) {
   if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
-  $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
+  $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: g.trunfo ? 'REVELADA' : 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
   const sp0 = S.partida || {};
   const ganhouEnergia = sp0.energiaAnt != null && g.energia > sp0.energiaAnt;
   sp0.energiaAnt = g.energia;
@@ -746,16 +746,14 @@ function mostrarPartida(p) {
   if (g.minha_vez) {
     $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${chipsHTML}`;
     $('#minha-carta').querySelectorAll('[data-atributo]:not(.bloqueado)').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
-    // Trunfo: com a Capitã na mão não precisa escolher atributo. O jogo usa o atributo mais alto dela,
-    // que só conta se o rival também tiver uma Capitã (e o grupo A continua derrubando a Capitã).
-    if (g.carta.mestra && !rgs.some((rg) => rg.tipo === 'sem_capita')) {
-      const ops = [...$('#minha-carta').querySelectorAll('[data-atributo]:not(.bloqueado):not(.invertido)')].map((b) => b.dataset.atributo);
-      const melhor = ops.sort((a, b) => (g.carta.valores[b] || 0) - (g.carta.valores[a] || 0))[0];
-      if (melhor) {
-        $('#msg').insertAdjacentHTML('beforeend', `<div class="trunfo-box"><button class="trunfo" id="b-trunfo">👑 Trunfo!</button>
-          <small>Sua Capitã vence qualquer carta, menos as do grupo A. Não precisa escolher atributo.</small></div>`);
-        $('#b-trunfo').onclick = () => jogar(p.id, melhor, sp.armada);
-      }
+    // Trunfo: com a Capitã na mão, declara sem escolher atributo. A carta do rival é revelada:
+    // comum perde, grupo A vence; se for outra Capitã, aí sim quem declarou escolhe o atributo.
+    if (g.trunfo) {
+      $('#msg').innerHTML = `<b class="sua-vez">👑 Trunfo!</b><br>A carta do rival também é <b>Capitã</b>.<br>Escolha o atributo para decidir.${chipsHTML}`;
+    } else if (g.carta.mestra && !rgs.some((rg) => rg.tipo === 'sem_capita')) {
+      $('#msg').insertAdjacentHTML('beforeend', `<div class="trunfo-box"><button class="trunfo" id="b-trunfo">👑 Trunfo!</button>
+        <small>Sua Capitã vence qualquer carta, menos as do grupo A. Se o rival também tiver Capitã, você escolhe o atributo.</small></div>`);
+      $('#b-trunfo').onclick = () => trunfo(p.id);
     }
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
@@ -763,7 +761,9 @@ function mostrarPartida(p) {
     coachTutorial(p, g, 'vez');
   } else {
     coachTutorial(p, g, 'espera');
-    $('#msg').innerHTML = `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
+    $('#msg').innerHTML = g.trunfo_dele
+      ? `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> declarou o 👑 Trunfo!<br>Sua carta também é Capitã: ele escolhe o atributo...${chipsHTML}`
+      : `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
     agendarBusca(1000);
   }
 }
@@ -980,6 +980,18 @@ function relogio(p, g) {
   };
   tic();
   relogio.i = setInterval(() => (r.isConnected ? tic() : clearInterval(relogio.i)), 250);
+}
+
+async function trunfo(id) {
+  if ($('#b-trunfo')) $('#b-trunfo').disabled = true;
+  $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.disabled = true));
+  pararTimer();
+  try {
+    mostrarPartida((await api('partida', 'trunfo', { id })).partida);
+  } catch (e) {
+    aviso(e.message);
+    buscarPartida();
+  }
 }
 
 async function jogar(id, atributo, habilidade = false) {

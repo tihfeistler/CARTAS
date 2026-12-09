@@ -255,13 +255,32 @@ function partida_turno_ia(array &$p): void
     }
     $p['estado'] = $e;
     $minha = $cat[$e['montes']['2'][0]];
-    $dele = $e['espiada'] === 2 ? $cat[$e['montes']['1'][0]] : null;
+    $outra = $cat[$e['montes']['1'][0]];
+    $trunfo = $minha['mestra'] && $outra['mestra'] && !regras_hist_tem($e, 'sem_capita'); // Trunfo contra Capitã: escolhe vendo a carta
+    $dele = $e['espiada'] === 2 || $trunfo ? $outra : null;
     // Bônus extras dos dois lados para um atributo (usado quando a IA espiou).
     $extras = function (string $a) use ($e, $cat, $d) {
         return ['1' => regras_extras($e, 1, $e['montes']['1'][0], $cat, $a, 2, $d), '2' => regras_extras($e, 2, $e['montes']['2'][0], $cat, $a, 2, $d)];
     };
     [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), partida_atributos($p), $nivel, 'percentil', $d, $extras);
     partida_jogar($p, 2, $atrib, false, $usar);
+}
+
+/**
+ * Trunfo (Capitã): se a carta do rival não é Capitã, a rodada se decide na hora (o atributo não conta:
+ * a Capitã vence ou perde para o grupo A). Se for Capitã, revela a carta e espera o atributo.
+ */
+function partida_trunfo(array &$p, int $lado): void
+{
+    $e = regras_trunfo($p['estado'], $lado, catalogo());
+    if ($e !== null) {
+        $p['estado'] = $e;
+        return;
+    }
+    $carta = catalogo()[$p['estado']['montes'][(string)$lado][0]];
+    $ops = array_filter(partida_atributos($p), fn($a) => empty($a['invertido']));
+    usort($ops, fn($a, $b) => $carta['valores'][$b['id']] <=> $carta['valores'][$a['id']]);
+    partida_jogar($p, $lado, ($ops[0] ?? atributos()[0])['id']);
 }
 
 /** Habilidade usada antes de escolher (Espiar, Trocar). */
