@@ -49,6 +49,7 @@ function regras_dados(): array
             'golpe_max' => (int)(config('golpe_max') ?? 10),
             'energia_cada' => (int)(config('energia_cada') ?? 1),
             'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
+            'sinergia_teto' => (int)(config('sinergia_teto') ?? 6),
         ];
     }
     return $d;
@@ -167,6 +168,7 @@ function formatar_carta(array $r): array
         'personagem' => $r['personagem'] ?? $r['id'],
         'titulo' => $r['titulo'],
         'arco' => ($r['arco'] ?? null) ?: null,
+        'tags' => json_decode((string)($r['tags'] ?? ''), true) ?: [], // grupos (organizações): sinergia de grupo e álbuns
         'raridade' => $r['raridade'],
         'mestra' => (bool)$r['mestra'],
         'descricao' => $r['descricao'],
@@ -235,32 +237,63 @@ function evoluir_carta(int $uid, string $cartaId): int
     });
 }
 
-/** Álbuns por anime: total de cartas, quantas o jogador tem, prêmio e se já resgatou. */
+/**
+ * Álbuns de figurinhas: um por anime (parte), um por grupo (Akatsuki, Kage...) e um por arco (etiqueta).
+ * Cada álbum traz as cartas na ordem das folhas (personagem e as versões dele juntas), quantas o jogador tem
+ * e o prêmio de completar. 'anime' = chave do resgate (nome do anime, "grupo:Nome" ou "arco:Nome").
+ */
 function albuns(int $uid): array
 {
+    require_once __DIR__ . '/animes.php';
     $col = colecao($uid);
     $st = db()->prepare('SELECT anime FROM albuns_resgatados WHERE usuario_id = ?');
     $st->execute([$uid]);
     $feitos = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
-    $r = [];
-    foreach (catalogo() as $c) {
-        $t = $c['titulo'];
-        $r[$t] ??= ['anime' => $t, 'emblema' => $c['visual']['emblema'] ?? '', 'total' => 0, 'tenho' => 0, 'faltam' => []];
-        $r[$t]['total']++;
-        if (($col[$c['id']] ?? 0) > 0) {
-            $r[$t]['tenho']++;
-        } else {
-            $r[$t]['faltam'][] = $c['id'];
+    $an = an_dados();
+    $cat = catalogo();
+    // ordem das folhas: o personagem na ordem em que aparece no catálogo, com as versões dele logo depois
+    $primeiro = [];
+    $i = 0;
+    foreach ($cat as $c) {
+        $primeiro[$c['personagem']] ??= $i;
+        $i++;
+    }
+    $pos = array_flip(array_keys($cat));
+    $min = (int)(config('album_min_cartas') ?? 3);
+    $listas = [];
+    foreach ($cat as $c) {
+        $listas['anime'][$c['titulo']][] = $c['id'];
+        foreach ($c['tags'] as $t) {
+            $listas['grupo'][$t][] = $c['id'];
+        }
+        if ($c['arco']) {
+            $listas['arco'][$c['arco']][] = $c['id'];
         }
     }
-    foreach ($r as &$a) {
-        $a['premio'] = $a['total'] * (int)config('premio_album_por_carta');
-        $a['completo'] = $a['tenho'] === $a['total'];
-        $a['resgatado'] = isset($feitos[$a['anime']]);
+    $r = [];
+    foreach ($listas as $tipo => $grupos) {
+        foreach ($grupos as $nome => $ids) {
+            if ($tipo !== 'anime' && count($ids) < $min) {
+                continue;
+            }
+            usort($ids, fn($x, $y) => [$primeiro[$cat[$x]['personagem']], $pos[$x]] <=> [$primeiro[$cat[$y]['personagem']], $pos[$y]]);
+            $chave = $tipo === 'anime' ? $nome : "$tipo:$nome";
+            $tenho = count(array_filter($ids, fn($id) => ($col[$id] ?? 0) > 0));
+            $primeira = $cat[$ids[0]];
+            $r[] = [
+                'tipo' => $tipo, 'anime' => $chave, 'nome' => $nome,
+                'emblema' => $tipo === 'grupo' ? '🔗' : ($tipo === 'arco' ? '📜' : ($primeira['visual']['emblema'] ?? '')),
+                'serie' => $tipo === 'anime' ? (($an[$nome]['serie'] ?? '') ?: $nome) : null,
+                'animes' => array_values(array_unique(array_map(fn($id) => $cat[$id]['titulo'], $ids))),
+                'cartas' => $ids, 'total' => count($ids), 'tenho' => $tenho,
+                'faltam' => array_values(array_filter($ids, fn($id) => !($col[$id] ?? 0))),
+                'premio' => count($ids) * (int)($tipo === 'anime' ? config('premio_album_por_carta') : (config('premio_album_grupo_por_carta') ?? 20)),
+                'completo' => $tenho === count($ids),
+                'resgatado' => isset($feitos[$chave]),
+            ];
+        }
     }
-    unset($a);
-    $r = array_values($r);
-    usort($r, fn($x, $y) => [$x['resgatado'], -($x['tenho'] / $x['total']), $x['anime']] <=> [$y['resgatado'], -($y['tenho'] / $y['total']), $y['anime']]);
+    usort($r, fn($x, $y) => [$x['resgatado'], -($x['tenho'] / $x['total']), $x['nome']] <=> [$y['resgatado'], -($y['tenho'] / $y['total']), $y['nome']]);
     return $r;
 }
 
@@ -275,7 +308,7 @@ function album_resgatar(int $uid, string $anime): int
             falhar('Ainda faltam ' . ($a['total'] - $a['tenho']) . ' carta(s) neste álbum.');
         }
         $st = $pdo->prepare('INSERT IGNORE INTO albuns_resgatados (usuario_id, anime) VALUES (?, ?)');
-        $st->execute([$uid, $anime]);
+        $st->execute([$uid, mb_substr($anime, 0, 80)]);
         if ($st->rowCount() === 0) {
             falhar('Prêmio deste álbum já resgatado.');
         }

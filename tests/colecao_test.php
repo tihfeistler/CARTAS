@@ -80,9 +80,14 @@ ok($r['ok'] && chamar($jar, 'colecao', 'minha')['estrelas'][$alvo] === 3, 'vende
 
 // ----- Álbum -----
 $al = chamar($jar, 'colecao', 'albuns')['albuns'];
-usort($al, fn($a, $b) => $a['total'] <=> $b['total']);
+$al = array_values(array_filter($al, fn($a) => $a["tipo"] === "anime"));
+usort($al, fn($a, $b) => $a["total"] <=> $b["total"]);
 $menor = $al[0];
 ok(count($al) >= 60 && !$menor['completo'] && $menor['premio'] === $menor['total'] * 60, "álbuns por anime ({$menor['anime']}: {$menor['total']} cartas, prêmio {$menor['premio']})");
+$todosAl = chamar($jar, 'colecao', 'albuns')['albuns'];
+$aka = array_values(array_filter($todosAl, fn($a) => $a['anime'] === 'grupo:Akatsuki'))[0] ?? null;
+ok($aka && $aka['tipo'] === 'grupo' && $aka['total'] >= 10 && $aka['premio'] === $aka['total'] * 20 && count($aka['animes']) >= 1, 'álbum do grupo Akatsuki: ' . ($aka['total'] ?? 0) . ' cartas, 20 moedas por carta');
+ok(!chamar($jar, 'colecao', 'resgatar_album', ['anime' => 'grupo:Akatsuki'])['ok'], 'álbum de grupo incompleto não paga');
 $r = chamar($jar, 'colecao', 'resgatar_album', ['anime' => $menor['anime']]);
 ok(!$r['ok'], 'álbum incompleto não paga');
 foreach ($menor['faltam'] as $id) {

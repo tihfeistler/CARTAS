@@ -407,8 +407,9 @@ async function admCartas() {
   const el = $('#adm');
   const sel = new Set();
   const animes = [...new Set(j.cartas.map((c) => c.titulo))].sort((a, b) => a.localeCompare(b));
-  const filtro = { busca: '', anime: ADM.cartasAnime || '', arco: '' };
+  const filtro = { busca: '', anime: ADM.cartasAnime || '', arco: '', grupo: '' };
   const lista = () => j.cartas.filter((c) => (!filtro.anime || c.titulo === filtro.anime) && (!filtro.arco || (filtro.arco === '-' ? !c.arco : c.arco === filtro.arco))
+    && (!filtro.grupo || (filtro.grupo === '-' ? !(c.tags || []).length : (c.tags || []).includes(filtro.grupo)))
     && (!filtro.busca || `${c.id} ${c.nome} ${c.versao || ''} ${c.titulo} ${c.arco || ''}`.toLowerCase().includes(filtro.busca)));
   const arcosDe = (an) => [...new Set(j.cartas.filter((c) => (!an || c.titulo === an) && c.arco).map((c) => c.arco))].sort((a, b) => a.localeCompare(b));
   const desenharFiltros = () => {
@@ -424,10 +425,11 @@ async function admCartas() {
       da.forEach((c) => (porArco[c.arco || 'sem arco'] = (porArco[c.arco || 'sem arco'] || 0) + 1));
       return `<p class="sub cl-resumo"><b>${esc(filtro.anime)}</b>: ${da.length} cartas ativas${da.some((c) => c.mestra) ? '' : ' · <span class="an-falta">sem Mestre</span>'} · ${Object.entries(porArco).map(([a, n]) => `${esc(a)} ${n}`).join(' · ')}</p>`;
     })() : '';
-    $('#adm-lista').innerHTML = `${resumo}<table class="ranking adm-tab"><tr><th><input type="checkbox" id="cl-todas" title="Marcar todas as da lista"></th><th></th><th>Cód.</th><th>Carta</th><th>Anime / parte</th><th>Arco</th><th>Raridade</th><th>Golpe</th><th></th></tr>
+    $('#adm-lista').innerHTML = `${resumo}<table class="ranking adm-tab"><tr><th><input type="checkbox" id="cl-todas" title="Marcar todas as da lista"></th><th></th><th>Cód.</th><th>Carta</th><th>Anime / parte</th><th>Arco</th><th>Grupos</th><th>Raridade</th><th>Golpe</th><th></th></tr>
       ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'} ${sel.has(c.id) ? 'cl-sel' : ''}"><td><input type="checkbox" data-sel="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''}></td>
         <td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.mestra ? ' <small class="tag capita-tag">Mestre</small>' : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
-        <td>${esc(c.titulo)}</td><td>${c.arco ? `<small class="tag">${esc(c.arco)}</small>` : '<small class="sub">—</small>'}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
+        <td>${esc(c.titulo)}</td><td>${c.arco ? `<small class="tag">${esc(c.arco)}</small>` : '<small class="sub">—</small>'}</td>
+        <td>${(c.tags || []).map((t) => `<small class="tag grupo-tag">${esc(t)}</small>`).join(' ') || '<small class="sub">—</small>'}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
         <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-capita="${esc(c.id)}" title="Uma carta Mestre por anime/parte">${c.mestra ? 'Tirar Mestre' : 'Mestre'}</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
       </table>${l.length > 300 ? `<p class="sub">Mostrando 300 de ${l.length}. Use a busca ou os filtros.</p>` : ''}`;
     $('#cl-todas').checked = l.length > 0 && l.slice(0, 300).every((c) => sel.has(c.id));
@@ -440,13 +442,16 @@ async function admCartas() {
   };
   el.innerHTML = `<div class="filtros busca"><input id="adm-busca" type="search" placeholder="Buscar carta (nome, versão, anime, arco, id)...">
       <select id="f-anime"><option value="">Todos os animes</option>${animes.map((a) => `<option ${a === filtro.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
-      <select id="f-arco"></select><button class="principal" id="nova-carta">+ Nova carta</button></div>
-    <datalist id="dl-arcos"></datalist>
+      <select id="f-arco"></select>
+      <select id="f-grupo"><option value="">Todos os grupos</option><option value="-">Sem grupo</option>${Object.entries(j.grupos || {}).map(([g, n]) => `<option value="${esc(g)}">${esc(g)} (${n})</option>`).join('')}</select>
+      <button class="principal" id="nova-carta">+ Nova carta</button></div>
+    <datalist id="dl-arcos"></datalist><datalist id="dl-grupos">${Object.keys(j.grupos || {}).map((g) => `<option value="${esc(g)}">`).join('')}</datalist>
     <div class="painel cl-lote" id="cl-lote" hidden><b id="cl-n"></b>
       <span class="cl-acao"><input id="cl-arco" list="dl-arcos" maxlength="80" placeholder="Arco (vazio = tirar)"><button id="cl-def-arco">Definir arco</button></span>
+      <span class="cl-acao"><input id="cl-grupo" list="dl-grupos" maxlength="40" placeholder="Grupo (ex.: Akatsuki)"><button id="cl-add-grupo">+ Pôr no grupo</button><button id="cl-tira-grupo">− Tirar do grupo</button></span>
       <span class="cl-acao"><select id="cl-parte">${animes.map((a) => `<option>${esc(a)}</option>`).join('')}</select><button id="cl-mover">Mover para esta parte</button></span>
       <button class="discreto" id="cl-limpar">Desmarcar</button><p class="sub cl-aviso" id="cl-aviso"></p></div>
-    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem. O <b>arco</b> é só uma etiqueta para organizar; a <b>parte</b> (anime) muda o jogo: sinergia, Mestre, álbum e História.</p><div id="adm-lista"></div>`;
+    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem. O <b>arco</b> é uma etiqueta para organizar e vira álbum; a <b>parte</b> (anime) muda o jogo: sinergia, Mestre, álbum e História. Os <b>grupos</b> (Akatsuki, Kage...) dão sinergia de grupo e têm álbum próprio.</p><div id="adm-lista"></div>`;
   // partes criadas no painel que ainda não têm cartas também podem receber cartas
   api('admin', 'animes', { _get: {} }).then((r) => {
     const todos = [...new Set([...animes, ...r.animes.map((a) => a.nome)])].sort((a, b) => a.localeCompare(b));
@@ -455,6 +460,7 @@ async function admCartas() {
   $('#adm-busca').oninput = (e) => { filtro.busca = e.target.value.toLowerCase(); desenhar(); };
   $('#f-anime').onchange = (e) => { filtro.anime = e.target.value; ADM.cartasAnime = filtro.anime; filtro.arco = ''; desenharFiltros(); desenhar(); };
   $('#f-arco').onchange = (e) => { filtro.arco = e.target.value; desenhar(); };
+  $('#f-grupo').onchange = (e) => { filtro.grupo = e.target.value; desenhar(); };
   $('#nova-carta').onclick = () => formCarta(null, filtro.anime ? { titulo: filtro.anime, arco: filtro.arco && filtro.arco !== '-' ? filtro.arco : '' } : {});
   $('#cl-limpar').onclick = () => { sel.clear(); desenhar(); };
   const aplicar = async (dados, msg) => {
@@ -467,6 +473,13 @@ async function admCartas() {
     } catch (err) { aviso(err.message); }
   };
   $('#cl-def-arco').onclick = () => aplicar({ arco: $('#cl-arco').value.trim() }, $('#cl-arco').value.trim() ? `Arco "${$('#cl-arco').value.trim()}" definido` : 'Arco tirado');
+  const grupoLote = (modo) => {
+    const g = $('#cl-grupo').value.trim();
+    if (!g) return aviso('Escreva o nome do grupo.');
+    aplicar({ grupo: g, modo }, modo === 'tirar' ? `Tiradas do grupo ${g}` : `Postas no grupo ${g}`);
+  };
+  $('#cl-add-grupo').onclick = () => grupoLote('somar');
+  $('#cl-tira-grupo').onclick = () => grupoLote('tirar');
   // mover de parte: avisa antes se alguma parte fica com menos cartas que um deck ou sem Mestre
   const btMover = $('#cl-mover');
   btMover.onclick = () => {
@@ -526,6 +539,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
         <label>Versão (opcional)<input name="versao" value="${esc(v.versao || '')}" maxlength="60" placeholder="ex.: Super Saiyajin 4"></label>
         <label>Anime / parte<input name="titulo" list="dl-animes" value="${esc(v.titulo)}" required maxlength="80"></label>
         <label>Arco (etiqueta, opcional)<input name="arco" list="dl-arcos" value="${esc(v.arco || '')}" maxlength="80" placeholder="ex.: Dressrosa"></label>
+        <label>Grupos (separe por vírgula)<input name="tags" value="${esc((v.tags || []).join(', '))}" maxlength="250" placeholder="ex.: Akatsuki, Vila da Folha"></label>
         ${c ? '<span></span>' : campoCarta('personagem', 'É versão de qual carta? (opcional)')}
         <label>Raridade<select name="raridade">${Object.keys(RARIDADE_NOME).map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
@@ -555,7 +569,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
   const montar = () => {
     const o = form2obj(f);
     return {
-      id: c ? c.id : undefined, nome: o.nome, versao: o.versao, titulo: o.titulo, arco: o.arco, personagem: o.personagem, raridade: o.raridade, grupo: o.grupo,
+      id: c ? c.id : undefined, nome: o.nome, versao: o.versao, titulo: o.titulo, arco: o.arco, tags: o.tags || '', personagem: o.personagem, raridade: o.raridade, grupo: o.grupo,
       elemento: o.elemento, mestra: !!o.mestra, descricao: o.descricao, imagem: o.imagem,
       valores: Object.fromEntries(S.atributos.map((a) => [a.id, +o['v_' + a.id]])),
       habilidade: { nome: o.h_nome, efeito: o.h_efeito, valor: +o.h_valor, custo: +o.h_custo },

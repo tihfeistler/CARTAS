@@ -39,11 +39,11 @@ foreach (['a', 'b', 'c'] as $k) {
 }
 exec('php ' . escapeshellarg(__DIR__ . '/../instalar.php') . ' ' . escapeshellarg("admin=Rqa$s"));
 
-ok(rq_divisao(1000)['rotulo'] === 'Bronze IV' && rq_divisao(1399)['rotulo'] === 'Bronze I' && rq_divisao(1400)['rotulo'] === 'Prata IV' && rq_divisao(1850)['rotulo'] === 'Ouro IV' && rq_divisao(3100)['rotulo'] === 'Mestre', 'divisões e níveis pelos pontos (400 por divisão)');
+ok(rq_divisao(1000)['rotulo'] === 'Bronze IV' && rq_divisao(1399)['rotulo'] === 'Bronze I' && rq_divisao(1400)['rotulo'] === 'Prata IV' && rq_divisao(1850)['rotulo'] === 'Ouro IV' && rq_divisao(3100)['rotulo'] === 'Grão-Mestre', 'divisões e níveis pelos pontos (400 por divisão)');
 ok(rq_pontos_partida(1000, 1000, 'vitorias') === 18 && rq_pontos_partida(1000, 1000, 'derrotas') === -12, 'rival do mesmo nível: +18 / −12');
 ok(rq_pontos_partida(1000, 1400, 'derrotas') === -8 && rq_pontos_partida(1000, 600, 'derrotas') === -16, 'perder para mais forte tira 8; para mais fraco, 16');
 ok(rq_pontos_partida(1000, 1400, 'vitorias') === 24 && rq_pontos_partida(1000, 600, 'vitorias') === 12 && rq_pontos_partida(1000, 900, 'empates') === 0, 'vencer mais forte dá 24; mais fraco, 12');
-ok(rq_divisao(980)['rotulo'] === 'Bronze IV' && rq_divisao(2999)['proxima']['nome'] === 'Mestre', 'abaixo de 1000 continua Bronze IV; Diamante I sobe para Mestre');
+ok(rq_divisao(980)['rotulo'] === 'Bronze IV' && rq_divisao(2999)['proxima']['nome'] === 'Grão-Mestre', 'abaixo de 1000 continua Bronze IV; Diamante I sobe para Grão-Mestre');
 $d = rq_divisao(1575);
 ok($d['rotulo'] === 'Prata III' && $d['proxima']['nome'] === 'Prata II' && $d['proxima']['faltam'] === 25 && $d['progresso'] === 75, 'progresso até o próximo nível (1575 = Prata III: faltam 25 para Prata II)');
 
@@ -76,7 +76,7 @@ ok((int)$ua['pontos'] === 1850 && (int)$ub['pontos'] === 1250 && (int)$uc['ponto
 $vis = chamar($jar['a'], 'loja', 'visuais');
 $tem = fn($lista, $id) => (array_values(array_filter($lista, fn($v) => $v['id'] === $id))[0]['tenho'] ?? false);
 ok($tem($vis['versos'], 'temporada-ouro') && $tem($vis['versos'], 'temporada-platina') && $tem($vis['arenas'], 'salao-campeoes') && !$tem($vis['versos'], 'coroa-mestre'),
-    'Diamante ganha os versos Ouro e Platina e a arena Salão dos Campeões (não a Coroa do Mestre)');
+    'Diamante ganha os versos Ouro e Platina e a arena Salão dos Campeões (não a Coroa do Grão-Mestre)');
 ok(chamar($jar['a'], 'loja', 'usar_visual', ['tipo' => 'verso', 'id' => 'temporada-ouro'])['ok'], 'usa o verso exclusivo ganho');
 $nov = chamar($jar['a'], 'extras', 'novidades');
 ok(str_contains($nov['presentes'][0]['mensagem'] ?? '', 'Diamante'), 'aviso do prêmio: ' . ($nov['presentes'][0]['mensagem'] ?? ''));

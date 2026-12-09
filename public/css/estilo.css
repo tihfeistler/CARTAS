@@ -1464,3 +1464,55 @@ button.trunfo { font-size: 20px; padding: 10px 26px; background: linear-gradient
 .trunfo-box small { opacity: .8; max-width: 260px; text-align: center; }
 @keyframes trunfo-pulsa { 50% { box-shadow: 0 0 30px #facc15cc; transform: scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { button.trunfo { animation: none; } }
+
+/* ---------- Álbum de figurinhas ---------- */
+a.botao { display: inline-block; text-decoration: none; color: var(--texto); background: var(--painel2); border: 1px solid var(--borda); padding: 8px 14px; border-radius: 8px; }
+a.botao:hover { border-color: var(--destaque); }
+.album-corpo { display: grid; grid-template-columns: 270px 1fr; gap: 16px; align-items: start; }
+.album-estante { display: flex; flex-direction: column; gap: 6px; max-height: 78vh; overflow-y: auto; padding-right: 4px; }
+.alb-serie { display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px dashed var(--borda); border-radius: 10px; }
+.alb-serie > small { color: var(--apagado); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; padding-left: 4px; }
+.alb-item { display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px 10px; }
+.alb-item.sel { border-color: var(--destaque2); background: #3a2458; }
+.alb-item.completo { border-color: var(--ok); box-shadow: 0 0 10px #34d39955; }
+.alb-item.feito { opacity: .75; }
+.alb-emb { font-size: 22px; }
+.alb-nome { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.alb-nome b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alb-nome small { color: var(--apagado); font-size: 12px; }
+.alb-nome .barra { height: 5px; }
+.album-livro { min-height: 400px; }
+.alb-capa { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 16px; border-radius: 12px 12px 0 0;
+  background: linear-gradient(135deg, #5b2a12, #3a1a0a); border: 2px solid #8a5a2b; color: #fde7c2; }
+.alb-capa h3 { margin: 0; font-size: 20px; }
+.alb-paginas { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 4px; padding: 10px; background: #6b3f1d; border: 2px solid #8a5a2b; border-top: 0; }
+.alb-folha { background: linear-gradient(180deg, #f8f1e3, #efe3c9); border-radius: 4px; padding: 10px; color: #3b2a14; box-shadow: inset 0 0 30px #c9b48a; position: relative; }
+.alb-folha:nth-child(2) { box-shadow: inset 12px 0 18px -10px #8a6d3b, inset 0 0 30px #c9b48a; }
+.alb-folha.cheia { box-shadow: inset 0 0 0 3px #d4a017, inset 0 0 30px #e8cf7a; }
+.alb-folha-topo { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #7a5b2e; margin-bottom: 8px; }
+.alb-espacos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.alb-espaco { position: relative; aspect-ratio: 3 / 4; border-radius: 8px; cursor: pointer; overflow: hidden; }
+.alb-espaco.colada .carta.pequena { width: 100%; height: 100%; padding: 3px; display: flex; flex-direction: column; }
+.alb-espaco.colada .carta.pequena .c-arte { height: auto; flex: 1; }
+.alb-espaco.colada .carta.pequena .c-iniciais { font-size: 34px; }
+.alb-espaco.colada .carta .c-atrs, .alb-espaco.colada .carta .c-golpe, .alb-espaco.colada .carta .c-hab { display: none; }
+.alb-espaco.colada { box-shadow: 2px 3px 6px #0005; transform: rotate(-.6deg); }
+.alb-espaco.colada:nth-child(even) { transform: rotate(.7deg); }
+.alb-espaco.vazio { border: 2px dashed #b59b6b; background: #e9dcc0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; padding: 6px; color: #6b5330; }
+.alb-espaco.vazio b { font-size: 12px; line-height: 1.15; }
+.alb-espaco.vazio small { font-size: 10px; color: #8a7450; }
+.alb-espaco.vazio .alb-sil { font-size: 30px; opacity: .35; filter: grayscale(1); }
+.alb-espaco.vazio .alb-rar { margin-top: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.alb-espaco.vazio.r-rara { border-color: #60a5fa; } .alb-espaco.vazio.r-epica { border-color: #c084fc; }
+.alb-espaco.vazio.r-lendaria { border-color: #f59e0b; } .alb-espaco.vazio.r-mitica { border-color: #f43f5e; } .alb-espaco.vazio.r-divina { border-color: #d4a017; background: #f3e7c4; }
+.alb-espaco:hover { outline: 2px solid var(--destaque2); }
+.alb-num { position: absolute; top: 3px; left: 5px; font-style: normal; font-weight: 800; font-size: 11px; color: #7a5b2e; background: #f8f1e3cc; border-radius: 6px; padding: 0 5px; z-index: 2; }
+.alb-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 4px; }
+@media (max-width: 900px) { .album-corpo { grid-template-columns: 1fr; } .album-estante { max-height: 240px; } }
+/* fusão na coleção */
+button.bt-fundir { border-color: var(--destaque2); }
+.dica-fusao { margin: 6px 0 0; }
+.chip.grupo { border-color: #60a5fa; }
+.tag.grupo-tag { background: #1e3a8a55; border: 1px solid #60a5fa88; }
+.grupos-carta { display: flex; flex-wrap: wrap; gap: 4px; }
+.sin-teto { width: 100%; }

@@ -224,5 +224,15 @@ $erro = false;
 try { regras_trunfo(['montes' => ['1' => ['com'], '2' => ['cap2']]] + $eT, 1, $catT); } catch (ErroJogo $x) { $erro = true; }
 ok($erro, 'sem Capitã não declara Trunfo');
 
+// Sinergia de grupo (Akatsuki, Kage...): soma à do anime, com teto
+$catG = ['a1' => ['id' => 'a1', 'titulo' => 'N', 'tags' => ['Akatsuki', 'Renegados']], 'a2' => ['id' => 'a2', 'titulo' => 'N', 'tags' => ['Akatsuki', 'Renegados']],
+    'a3' => ['id' => 'a3', 'titulo' => 'N', 'tags' => ['Akatsuki']], 'x' => ['id' => 'x', 'titulo' => 'O', 'tags' => []]];
+$sg = regras_sinergia_grupos(['a1', 'a2', 'a3', 'x'], $catG, [2 => 1, 3 => 2]);
+ok($sg === ['Akatsuki' => 2, 'Renegados' => 1], 'sinergia de grupo: 3 da Akatsuki = +2%, 2 renegados = +1%');
+$eG = ['sinergia' => ['1' => ['N' => 4]], 'sinergia_grupos' => ['1' => $sg], 'estrelas' => ['1' => []], 'historia' => null];
+ok((regras_extras($eG, 1, 'a1', $catG, '', 0, ['sinergia_teto' => 6])['sinergia'] ?? 0) === 6, 'anime 4% + grupos 3% fica no teto de 6%');
+ok((regras_extras($eG, 1, 'a3', $catG, '', 0, ['sinergia_teto' => 6])['sinergia'] ?? 0) === 6, 'anime 4% + Akatsuki 2% = 6%');
+ok(!isset(regras_extras($eG, 1, 'x', $catG, '', 0, ['sinergia_teto' => 6])['sinergia']), 'carta sem grupo e de outro anime não ganha nada');
+
 echo $falhas ? "\n$falhas teste(s) falharam.\n" : "\nTodos os testes passaram.\n";
 exit($falhas ? 1 : 0);

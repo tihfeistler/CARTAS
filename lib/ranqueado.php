@@ -30,7 +30,7 @@ function rq_divisao(int $pontos): array
             $prox = $divs[$i + 1] ?? null;
         }
     }
-    if (!$prox) { // Mestre: sem níveis
+    if (!$prox) { // Grão-Mestre: sem níveis
         return $atual + ['nivel' => null, 'rotulo' => $atual['nome'], 'proxima' => null, 'progresso' => 100];
     }
     $base = $prox['min'] - $n * $tam;                       // início do nível IV

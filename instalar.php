@@ -85,6 +85,9 @@ try {
     if (!in_array('arco', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // arco da carta (etiqueta)
         $pdo->exec('ALTER TABLE cartas ADD COLUMN arco VARCHAR(80) NULL');
     }
+    if (!in_array('tags', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // grupos (organizações) da carta
+        $pdo->exec('ALTER TABLE cartas ADD COLUMN tags VARCHAR(500) NULL');
+    }
     if (!in_array('evento_id', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // missões de evento temático
         $pdo->exec('ALTER TABLE missoes ADD COLUMN evento_id INT NULL, ADD KEY (evento_id)');
     }
@@ -103,6 +106,8 @@ try {
     foreach ($c['ranqueado']['exclusivos'] ?? [] as $it) {
         $stX->execute([$it['tipo'], $it['id'], $it['nome'], $it['icone'], $it['cor1'], $it['cor2']]);
     }
+    // (09/12) a divisão Mestre virou Grão-Mestre: o verso dela acompanha o nome (só se ninguém trocou no painel)
+    $pdo->exec("UPDATE itens_visuais SET nome = 'Coroa do Grão-Mestre' WHERE tipo = 'verso' AND id = 'coroa-mestre' AND nome = 'Coroa do Mestre'");
     // Itens exclusivos do Passe da temporada (um tema por temporada, em rodízio).
     foreach ($c['passe']['temas'] ?? [] as $temaP) {
         foreach ($temaP['itens'] ?? [] as [$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]) {
@@ -178,6 +183,23 @@ try {
     if ($nRen) {
         echo "Nomes de anime trocados no painel reaplicados em $nRen carta(s).\n";
     }
+    // Grupos (organizações) para a sinergia e os álbuns: data/grupos.json por personagem, depois as trocas feitas no painel.
+    $porPers = [];
+    foreach (json_decode((string)@file_get_contents(__DIR__ . '/data/grupos.json'), true) ?: [] as $gNome => $gPers) {
+        foreach ($gPers as $gp) {
+            $porPers[$gp][] = $gNome;
+        }
+    }
+    $stTg = $pdo->prepare('UPDATE cartas SET tags = ? WHERE id = ?');
+    foreach ($pdo->query('SELECT id, COALESCE(personagem, id) p FROM cartas WHERE criada_admin = 0')->fetchAll(PDO::FETCH_ASSOC) as $cTg) {
+        $stTg->execute([json_encode($porPers[$cTg['p']] ?? [], JSON_UNESCAPED_UNICODE), $cTg['id']]);
+    }
+    $nTg = 0;
+    foreach ($pdo->query('SELECT carta_id, tags FROM carta_tags')->fetchAll(PDO::FETCH_ASSOC) as $tg) {
+        $stTg->execute([$tg['tags'], $tg['carta_id']]);
+        $nTg++;
+    }
+    echo 'Grupos das cartas: ' . count(array_unique(array_merge(...array_values($porPers ?: [[]])))) . " no grupos.json" . ($nTg ? ", $nTg carta(s) trocadas no painel" : '') . ".\n";
     // Ajustes de balanceamento feitos no painel valem por cima do cartas.json.
     // (mesma regra de aj_reaplicar em lib/ajustes.php: o último ajuste não desfeito de cada carta e campo)
     $nAj = 0;

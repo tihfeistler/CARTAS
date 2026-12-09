@@ -91,6 +91,7 @@ function ampliarCarta(c, atributos, extra = '') {
     <div class="amp-info">
       <h2>${esc(c.nome)}${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}</h2>
       <p class="sub">${esc(c.titulo)} · carta ${esc(c.codigo)} · ${RARIDADE_NOME[c.raridade]}</p>
+      ${(c.tags || []).length ? `<p class="grupos-carta">🔗 ${c.tags.map((t) => `<span class="tag grupo-tag">${esc(t)}</span>`).join(' ')}</p>` : ''}
       <p>${esc(c.descricao)}</p>
       ${c.mestra ? '<p><b>MESTRE:</b> vence qualquer carta, menos as do grupo A (código terminado em A). Só cabe 1 por deck e cada anime tem só uma.</p>' : ''}
       ${el ? `<p><b>${esc(el.icone)} ${esc(el.nome)}</b>: +${DADOS.bonus || 10}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}${perde ? `; perde para ${esc(perde.nome)}` : ''}.</p>` : ''}

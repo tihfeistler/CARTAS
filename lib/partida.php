@@ -77,6 +77,7 @@ function partida_estado_inicial(string $modo, array $deck1, array $deck2, ?int $
     $tab = config('sinergia') ?? [];
     foreach (['1' => [$deck1, $j1], '2' => [$deck2, $j2]] as $l => [$deck, $uid]) {
         $e['sinergia'][$l] = regras_sinergia($deck, catalogo(), $tab);
+        $e['sinergia_grupos'][$l] = regras_sinergia_grupos($deck, catalogo(), config('sinergia_grupo') ?? []);
         if ($uid !== null) {
             $est = estrelas($uid);
             $e['estrelas'][$l] = array_filter(array_intersect_key($est, array_flip($deck)), fn($n) => $n > 1);

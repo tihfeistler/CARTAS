@@ -42,7 +42,7 @@ $config = [
         'escala' => 400,
         'reinicio' => 0.5,            // na nova temporada os pontos voltam metade do caminho até 1000
         // cada divisão (Bronze a Diamante) tem 4 níveis, IV → I, de 100 pontos: 400 por divisão (~20 vitórias a mais
-        // que derrotas). Mestre não tem níveis nem teto.
+        // que derrotas). Grão-Mestre não tem níveis nem teto.
         'niveis' => 4, 'pontos_nivel' => 100,
         // prêmio = da divisão em que terminou (só para quem jogou ao menos 1 partida ranqueada).
         // itens = [tipo, id] de arenas/versos EXCLUSIVOS (preço -1: não estão à venda na Loja)
@@ -52,14 +52,14 @@ $config = [
             ['id' => 'ouro', 'nome' => 'Ouro', 'icone' => '🥇', 'min' => 1800, 'premio' => ['moedas' => 600, 'itens' => [['verso', 'temporada-ouro']]]],
             ['id' => 'platina', 'nome' => 'Platina', 'icone' => '💠', 'min' => 2200, 'premio' => ['moedas' => 1000, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina']]]],
             ['id' => 'diamante', 'nome' => 'Diamante', 'icone' => '💎', 'min' => 2600, 'premio' => ['moedas' => 1600, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes']]]],
-            ['id' => 'mestre', 'nome' => 'Mestre', 'icone' => '👑', 'min' => 3000, 'premio' => ['moedas' => 2500, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['verso', 'coroa-mestre']]]],
+            ['id' => 'mestre', 'nome' => 'Grão-Mestre', 'icone' => '👑', 'min' => 3000, 'premio' => ['moedas' => 2500, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['verso', 'coroa-mestre']]]],
         ],
         // arenas/versos exclusivos (o instalar.php cria no banco; dá para trocar imagem e cores no painel)
         'exclusivos' => [
             ['tipo' => 'verso', 'id' => 'temporada-ouro', 'nome' => 'Ouro da Temporada', 'icone' => '🥇', 'cor1' => '#f59e0b', 'cor2' => '#451a03'],
             ['tipo' => 'verso', 'id' => 'temporada-platina', 'nome' => 'Platina da Temporada', 'icone' => '💠', 'cor1' => '#67e8f9', 'cor2' => '#0e2a47'],
             ['tipo' => 'arena', 'id' => 'salao-campeoes', 'nome' => 'Salão dos Campeões', 'icone' => '🏆', 'cor1' => '#fbbf24', 'cor2' => '#1e1033'],
-            ['tipo' => 'verso', 'id' => 'coroa-mestre', 'nome' => 'Coroa do Mestre', 'icone' => '👑', 'cor1' => '#e11d48', 'cor2' => '#1a0510'],
+            ['tipo' => 'verso', 'id' => 'coroa-mestre', 'nome' => 'Coroa do Grão-Mestre', 'icone' => '👑', 'cor1' => '#e11d48', 'cor2' => '#1a0510'],
         ],
     ],
     'recompensas' => [
@@ -99,6 +99,8 @@ $config = [
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     'sinergia' => [3 => 2, 4 => 3, 5 => 4],   // cartas do mesmo anime no deck => bônus % (5 ou mais = 4%)
+    'sinergia_grupo' => [2 => 1, 3 => 2],     // cartas do mesmo grupo (Akatsuki, Kage...) => bônus % para as cartas do grupo (3 ou mais = 2%)
+    'sinergia_teto' => 6,                     // soma de anime + grupos numa carta nunca passa disso (%)
     // ----- Fusão (estrelas): 3 cartas iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
     // No banco o nível vai de 1 (carta normal, sem estrela) a 6 (5★). Cópias totais: 1★ = 3, 2★ = 9, 3★ = 27, 4★ = 81, 5★ = 243.
     'bonus_estrela' => 1,  // % em todos os atributos por estrela (5★ = +5%)
@@ -109,6 +111,8 @@ $config = [
     'estrelas_ia' => ['facil' => 1, 'normal' => 1, 'dificil' => 3],
     // ----- Álbum: completar todas as cartas de um anime paga moedas (por carta do álbum).
     'premio_album_por_carta' => 60,
+    'premio_album_grupo_por_carta' => 20, // álbuns de grupo (Akatsuki...) e de arco: 20 moedas por carta
+    'album_min_cartas' => 3,              // grupo/arco só vira álbum com 3 cartas ou mais
     // ----- Missões diárias: 3 sorteadas por dia para cada jogador + baú por completar as 3.
     'diarias_qtd' => 3,
     'diarias_bau' => 150,

@@ -7,6 +7,7 @@ require __DIR__ . '/../lib/visual.php';
 require_once __DIR__ . '/../lib/partida.php';
 require_once __DIR__ . '/../lib/eventos_tema.php';
 require_once __DIR__ . '/../lib/animes.php';
+require_once __DIR__ . '/../lib/grupos.php';
 
 function admin_slug(string $t): string
 {
@@ -184,7 +185,9 @@ api(function (string $acao, array $in, string $metodo) {
             if (!$ids) {
                 falhar('Marque pelo menos uma carta.');
             }
-            if (isset($in['arco'])) {
+            if (isset($in['grupo'])) { // grupo (organização): acrescentar ou tirar
+                $n = gr_definir($ids, [(string)$in['grupo']], ($in['modo'] ?? '') === 'tirar' ? 'tirar' : 'somar');
+            } elseif (isset($in['arco'])) {
                 $n = an_definir_arco($ids, (string)$in['arco']);
             } else {
                 $n = an_mover_cartas($ids, admin_texto($in['parte'] ?? '', 80, 'parte'));
@@ -304,7 +307,7 @@ api(function (string $acao, array $in, string $metodo) {
             foreach (db()->query('SELECT * FROM cartas ORDER BY ativa DESC, grupo, CAST(codigo AS UNSIGNED)') as $c) {
                 $r[] = formatar_carta($c) + ['ativa' => (bool)$c['ativa'], 'criada_admin' => (bool)$c['criada_admin']];
             }
-            return ['cartas' => $r];
+            return ['cartas' => $r, 'grupos' => gr_lista()];
 
         case 'criar_carta':
             $post();
@@ -327,6 +330,9 @@ api(function (string $acao, array $in, string $metodo) {
                 ->execute([$id, $codigo, $k['grupo'], $k['nome'], $k['versao'], $pers, $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
                     $k['elemento'], $k['habilidade'], trim($k['nome'] . ' ' . ($k['versao'] ?? '')), $k['visual'], $k['valores']]);
             an_definir_arco([$id], (string)($in['arco'] ?? ''));
+            if (isset($in['tags'])) {
+                gr_definir([$id], $in['tags']);
+            }
             admin_imagem($id, $in['imagem'] ?? null);
             return ['id' => $id, 'codigo' => $codigo];
 
@@ -352,6 +358,9 @@ api(function (string $acao, array $in, string $metodo) {
                 ->execute([$codigo, $k['grupo'], $k['nome'], $k['versao'], $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
                     $k['elemento'], $k['habilidade'], $k['valores'], $id]);
             an_definir_arco([$id], (string)($in['arco'] ?? ''));
+            if (isset($in['tags'])) {
+                gr_definir([$id], $in['tags']);
+            }
             if (!(int)$atual['criada_admin'] && ($k['titulo'] !== $atual['titulo'] || $k['mestra'] !== (int)$atual['mestra'])) {
                 // mudou de parte ou de Mestre: vale também depois do instalar.php
                 db()->prepare('INSERT INTO carta_partes (carta_id, titulo, mestra) VALUES (?, ?, ?)

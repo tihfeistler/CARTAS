@@ -13,8 +13,8 @@ api(function (string $acao, array $in, string $metodo) {
             return ['atributos' => atributos(), 'cartas' => array_values(catalogo()),
                 'elementos' => array_values($d['elementos']), 'bonus_elemento' => $d['bonus_elemento'],
                 'efeitos' => array_values($d['efeitos']), 'energia' => $d['energia'], 'tamanho_deck' => (int)config('tamanho_deck'), 'deck_max_divinas' => (int)config('deck_max_divinas'),
-                'venda_repetida' => config('venda_repetida'), 'sinergia' => config('sinergia'), 'bonus_estrela' => $d['bonus_estrela'], 'golpe_max' => $d['golpe_max'],
-                'custo_estrela' => config('custo_estrela'), 'custo_estrela_2em2' => config('custo_estrela_2em2'), 'fusao_2em2' => config('fusao_2em2'), 'premio_album_por_carta' => (int)config('premio_album_por_carta'),
+                'venda_repetida' => config('venda_repetida'), 'sinergia' => config('sinergia'), 'sinergia_grupo' => config('sinergia_grupo'), 'sinergia_teto' => (int)config('sinergia_teto'), 'bonus_estrela' => $d['bonus_estrela'], 'golpe_max' => $d['golpe_max'],
+                'custo_estrela' => config('custo_estrela'), 'custo_estrela_2em2' => config('custo_estrela_2em2'), 'fusao_2em2' => config('fusao_2em2'), 'premio_album_por_carta' => (int)config('premio_album_por_carta'), 'premio_album_grupo_por_carta' => (int)config('premio_album_grupo_por_carta'),
                 'recompensas' => config('recompensas'), 'seg_por_jogada' => (int)config('seg_por_jogada'), 'max_rodadas' => (int)config('max_rodadas'), 'energia_cada' => (int)config('energia_cada'), 'energia_sequencia' => (int)config('energia_sequencia')];
 
         case 'minha':

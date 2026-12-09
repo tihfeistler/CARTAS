@@ -123,7 +123,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -185,11 +185,12 @@ async function telaColecao() {
   const tem = Object.keys(col).length;
   const repetidas = Object.values(col).reduce((s, n) => s + Math.max(0, n - 1), 0);
   let filtro = 'todas';
+  const fundiveis = new Set(S.catalogo.cartas.filter((c) => podeFundir(c.id, col[c.id] || 0, est[c.id] || 1)).map((c) => c.id));
   const desenhar = () => {
     const busca = buscaCartas();
-    const lista = S.catalogo.cartas.filter((c) => (filtro === 'todas' || (filtro === 'tenho' ? col[c.id] : filtro === 'faltam' ? !col[c.id] : filtro === c.raridade)) && busca(c));
+    const lista = S.catalogo.cartas.filter((c) => (filtro === 'todas' || (filtro === 'fundir' ? fundiveis.has(c.id) : filtro === 'tenho' ? col[c.id] : filtro === 'faltam' ? !col[c.id] : filtro === c.raridade)) && busca(c));
     $('#grade').innerHTML = lista.map((c) => col[c.id]
-      ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true, estrelas: est[c.id] })
+      ? cartaHTML(c, { atributos: S.atributos, qtd: col[c.id], pequena: true, estrelas: est[c.id], selo: fundiveis.has(c.id) ? '⭐ FUNDIR' : '' })
       : `<div class="carta pequena falta r-${c.raridade}"><div class="c-codigo">${esc(c.codigo)}</div><div class="falta-txt">?</div><div class="c-rar">${RARIDADE_NOME[c.raridade]}</div><div class="falta-anime">${esc(c.visual?.emblema || '')} ${esc(c.titulo)}</div></div>`).join('') || '<p class="vazio">Nenhuma carta com esse filtro.</p>';
   };
   tela.innerHTML = `
@@ -199,24 +200,20 @@ async function telaColecao() {
       <div class="barra"><span style="width:${(100 * tem / total).toFixed(1)}%"></span></div>
       <div class="filtros">
         ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
-        <button id="ver-albuns">📖 Álbuns por anime</button>
+        <button data-f="fundir" class="bt-fundir" title="Cartas com repetidas suficientes para ganhar estrela">⭐ Pode fundir (${fundiveis.size})</button>
+        <a class="botao" href="#album">📖 Álbum</a>
         <button id="vender" ${repetidas ? '' : 'disabled'} title="Repetidas também servem para fundir cartas (estrelas). Clique numa carta para fundir.">Vender ${repetidas} repetida(s)</button>
       </div>
       ${filtroBuscaHTML()}
+      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>.</p>
     </div>
     <div id="grade" class="grade"></div>
   </section>`;
   tela.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
     filtro = b.dataset.f;
     tela.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
-    $('#ver-albuns').classList.remove('ativa');
     desenhar();
   }));
-  $('#ver-albuns').onclick = () => {
-    tela.querySelectorAll('[data-f]').forEach((x) => x.classList.remove('ativa'));
-    $('#ver-albuns').classList.add('ativa');
-    mostrarAlbuns();
-  };
   $('#vender').onclick = async () => {
     try {
       const r = await api('colecao', 'vender_repetidas', {});
@@ -231,6 +228,16 @@ async function telaColecao() {
     if (c && S.cartas[c.dataset.id]) ampliarCarta(S.cartas[c.dataset.id], S.atributos, evoluirHTML(c.dataset.id, col[c.dataset.id], est[c.dataset.id] || 1));
   };
   desenhar();
+}
+
+// Dá para fundir agora? (mesma conta do painel de fusão abaixo)
+function podeFundir(id, qtd, estrelas) {
+  if (!qtd) return false;
+  const est = Math.max(0, (estrelas || 1) - 1);
+  const r = S.cartas[id] ? S.cartas[id].raridade : 'comum';
+  const dois = (S.catalogo.fusao_2em2 || []).includes(r);
+  const custo = ((dois ? S.catalogo.custo_estrela_2em2 : S.catalogo.custo_estrela) || {})[est + 2];
+  return custo != null && qtd - 1 >= custo;
 }
 
 // Painel de fusão na carta ampliada: 3 iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
@@ -260,50 +267,28 @@ document.addEventListener('click', async (e) => {
     aviso(`Fusão feita! ${nomeAtributoCarta(b.dataset.evoluir)} agora tem ${r.estrelas - 1}★.`, 'ok');
     fecharAmpliada();
     if (location.hash.startsWith('#colecao')) telaColecao();
+    if (location.hash.startsWith('#album')) telaAlbum();
   } catch (err) { aviso(err.message); b.disabled = false; }
 });
 const nomeAtributoCarta = (id) => (S.cartas[id] ? S.cartas[id].nome : id);
 const nomeAtributo = (id) => (S.atributos.find((a) => a.id === id) || { nome: id }).nome;
 
-// Álbuns: completar todas as cartas de um anime dá moedas.
-async function mostrarAlbuns() {
-  const g = $('#grade');
-  g.innerHTML = '<p class="vazio">Carregando...</p>';
-  const j = await api('colecao', 'albuns', { _get: {} });
-  g.innerHTML = `<div class="albuns">${j.albuns.map((a) => `<div class="painel album ${a.resgatado ? 'feito' : a.completo ? 'completo' : ''}">
-      <h3>${esc(a.emblema)} ${esc(a.anime)}</h3>
-      <div class="barra"><span style="width:${(100 * a.tenho / a.total).toFixed(0)}%"></span></div>
-      <small>${a.tenho} de ${a.total} cartas · prêmio ${a.premio} moedas</small>
-      ${a.resgatado ? '<span class="ok">Prêmio resgatado</span>'
-        : a.completo ? `<button class="principal" data-album="${esc(a.anime)}">Resgatar ${a.premio} moedas</button>`
-        : `<button data-ver-anime="${esc(a.anime)}">Ver o que falta (${a.total - a.tenho})</button>`}
-    </div>`).join('')}</div>`;
-  g.querySelectorAll('[data-album]').forEach((b) => (b.onclick = async (ev) => {
-    ev.stopPropagation();
-    b.disabled = true;
-    try {
-      const r = await api('colecao', 'resgatar_album', { anime: b.dataset.album });
-      aviso(`Álbum completo! +${r.moedas} moedas.`, 'ok');
-      mostrarAlbuns();
-    } catch (e) { aviso(e.message); b.disabled = false; }
-  }));
-  g.querySelectorAll('[data-ver-anime]').forEach((b) => (b.onclick = (ev) => {
-    ev.stopPropagation();
-    $('#busca-anime').value = b.dataset.verAnime;
-    tela.querySelector('[data-f="todas"]').click();
-  }));
-}
-
-// Bônus de sinergia de uma lista de cartas: [{anime, qtd, pct}].
+// Bônus de sinergia de uma lista de cartas: [{anime, qtd, pct, grupo}] (anime e grupos: Akatsuki, Kage...).
 function sinergiaDeck(ids) {
-  const tab = S.catalogo.sinergia || {};
-  const n = {};
-  ids.forEach((id) => { const t = S.cartas[id]?.titulo; if (t) n[t] = (n[t] || 0) + 1; });
-  return Object.entries(n).map(([anime, qtd]) => {
+  const conta = (tab, n, grupo) => Object.entries(n).map(([anime, qtd]) => {
     let pct = 0;
-    Object.entries(tab).forEach(([min, p]) => { if (qtd >= +min) pct = p; });
-    return { anime, qtd, pct };
-  }).filter((x) => x.pct > 0).sort((a, b) => b.pct - a.pct);
+    Object.entries(tab || {}).forEach(([min, p]) => { if (qtd >= +min) pct = p; });
+    return { anime, qtd, pct, grupo };
+  }).filter((x) => x.pct > 0).sort((a, b) => b.pct - a.pct || b.qtd - a.qtd);
+  const n = {};
+  const g = {};
+  [...new Set(ids)].forEach((id) => {
+    const c = S.cartas[id];
+    if (!c) return;
+    n[c.titulo] = (n[c.titulo] || 0) + 1;
+    (c.tags || []).forEach((t) => (g[t] = (g[t] || 0) + 1));
+  });
+  return [...conta(S.catalogo.sinergia, n, false), ...conta(S.catalogo.sinergia_grupo, g, true)];
 }
 
 // ---------- Deck ----------
@@ -336,8 +321,9 @@ async function telaDeck(arg) {
     $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
     const sin = sinergiaDeck(deck);
     $('#sinergia').innerHTML = sin.length
-      ? sin.map((x) => `<span class="chip">${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
-      : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime para ganhar bônus.</span>`;
+      ? sin.map((x) => `<span class="chip ${x.grupo ? 'grupo' : ''}">${x.grupo ? '🔗' : '🎌'} ${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
+        + `<span class="sub sin-teto">Anime e grupos somam, até +${S.catalogo.sinergia_teto || 6}% por carta.</span>`
+      : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime, ou 2 do mesmo grupo (Akatsuki, Kage...), para ganhar bônus.</span>`;
     const busca = buscaCartas();
     $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
     $('#salvar-deck').disabled = deck.length !== tam;
@@ -535,7 +521,7 @@ async function telaRanking() {
       <div><h2>🏆 Ranqueado · ${esc(t.nome)}</h2>
         <p>Termina em <b>${dias} dia${dias === 1 ? '' : 's'} e ${horas}h</b>. Partidas <b>Online</b> valem pontos, conforme o rival: contra alguém do seu nível, +${j.regras.vitoria} na vitória e −${j.regras.derrota} na derrota.
           Vencer alguém mais forte dá até +${j.regras.vitoria_max}; perder para alguém mais fraco tira até −${j.regras.derrota_max} (e perder para um mais forte, só −${j.regras.derrota_min}).
-        Cada divisão tem ${j.regras.niveis} níveis (IV → I) de ${j.regras.pontos_nivel} pontos; Mestre não tem teto. No fim, cada um ganha o prêmio da divisão em que terminou, e os pontos voltam metade do caminho até ${j.regras.inicial}.</p></div>
+        Cada divisão tem ${j.regras.niveis} níveis (IV → I) de ${j.regras.pontos_nivel} pontos; Grão-Mestre não tem teto. No fim, cada um ganha o prêmio da divisão em que terminou, e os pontos voltam metade do caminho até ${j.regras.inicial}.</p></div>
       ${S.usuario.admin ? '<button id="rq-encerrar">Encerrar temporada agora (admin)</button>' : ''}
     </div>
     <div class="rq-meio">
@@ -724,7 +710,7 @@ function mostrarPartida(p) {
   rgs.forEach((rg) => chips.push(`<span class="chip regra" title="${esc(rg.texto || '')}">📜 ${esc(rg.nome)}: ${esc(rg.texto || '')}</span>`));
   if (ex.casa) chips.push(`<span class="chip">🏠 ${esc(g.carta.titulo)} +${ex.casa}%</span>`);
   if (p.torneio) chips.push(`<span class="chip torneio">🏆 Torneio · ${esc(p.torneio.fase)}</span>`);
-  if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
+  if (ex.sinergia) chips.push(`<span class="chip">🔗 Sinergia +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
   $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: g.trunfo ? 'REVELADA' : 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
@@ -1029,8 +1015,8 @@ function revelar(g, p) {
   if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
   const xm = u.extras_meu || {};
   const xd = u.extras_dele || {};
-  if (xm.sinergia) ef.push(`Sinergia ${esc(u.minha.titulo)}: +${xm.sinergia}% para você`);
-  if (xd.sinergia) ef.push(`Sinergia ${esc(u.dele.titulo)}: +${xd.sinergia}% para ${nomeOp}`);
+  if (xm.sinergia) ef.push(`Sinergia: +${xm.sinergia}% para você`);
+  if (xd.sinergia) ef.push(`Sinergia: +${xd.sinergia}% para ${nomeOp}`);
   if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
   if (xd.estrelas) ef.push(`Estrelas: +${xd.estrelas}% para ${nomeOp}`);
   const rgNome = (tipo) => { const r = p.historia && (p.historia.regras || [p.historia.regra]).find((x) => x && x.tipo === tipo); return esc(r ? r.nome : 'da fase'); };

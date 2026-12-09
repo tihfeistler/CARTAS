@@ -625,3 +625,10 @@ CREATE TABLE IF NOT EXISTS carta_partes (
   mestra TINYINT(1) NULL,                -- Capitã marcada ou tirada no painel (vazio = a do cartas.json)
   criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Grupos (organizações) das cartas trocados no painel: valem por cima do data/grupos.json, também depois do instalar.php
+CREATE TABLE IF NOT EXISTS carta_tags (
+  carta_id VARCHAR(60) PRIMARY KEY,
+  tags VARCHAR(500) NOT NULL,            -- JSON: lista de grupos, por exemplo Akatsuki e Vila da Folha
+  criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

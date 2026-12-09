@@ -78,6 +78,31 @@ function regras_sinergia(array $deck, array $cat, array $tabela): array
     return $r;
 }
 
+/** Sinergia de grupo (Akatsuki, Kage...): {grupo: %} para grupos com cartas suficientes no deck. $tabela = [2 => 1, 3 => 2]. */
+function regras_sinergia_grupos(array $deck, array $cat, array $tabela): array
+{
+    $n = [];
+    foreach (array_unique($deck) as $id) {
+        foreach ($cat[$id]['tags'] ?? [] as $t) {
+            $n[$t] = ($n[$t] ?? 0) + 1;
+        }
+    }
+    ksort($tabela);
+    $r = [];
+    foreach ($n as $g => $q) {
+        $b = 0;
+        foreach ($tabela as $min => $pct) {
+            if ($q >= $min) {
+                $b = (int)$pct;
+            }
+        }
+        if ($b > 0) {
+            $r[$g] = $b;
+        }
+    }
+    return $r;
+}
+
 /**
  * Bônus extras (em %) da carta de um lado nesta rodada: sinergia do anime e estrelas da carta.
  * (A arena é só visual: não dá bônus.)
@@ -87,6 +112,14 @@ function regras_extras(array $e, int $lado, string $cartaId, array $cat, string 
     $l = (string)$lado;
     $x = [];
     $s = (int)($e['sinergia'][$l][$cat[$cartaId]['titulo'] ?? ''] ?? 0);
+    // grupos da carta (Akatsuki, Kage...) somam à sinergia do anime, até o teto
+    $gs = (array)($e['sinergia_grupos'][$l] ?? []);
+    foreach ($cat[$cartaId]['tags'] ?? [] as $t) {
+        $s += (int)($gs[$t] ?? 0);
+    }
+    if ($gs) {
+        $s = min($s, (int)($d['sinergia_teto'] ?? 6));
+    }
     if ($s > 0) {
         $x['sinergia'] = $s;
     }
@@ -145,6 +178,7 @@ function regras_nova(array $deck1, array $deck2, int $maxRodadas, int $agora = 0
     $en = (int)($d['energia']['inicial'] ?? 1);
     return [
         'sinergia' => ['1' => [], '2' => []],
+        'sinergia_grupos' => ['1' => [], '2' => []], // grupo => % (Akatsuki, Kage...)
         'estrelas' => ['1' => [], '2' => []],
         'stats' => ['1' => ['rodadas' => 0, 'golpes' => 0, 'sinergia' => 0], '2' => ['rodadas' => 0, 'golpes' => 0, 'sinergia' => 0]],
         'rodada' => 1,
