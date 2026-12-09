@@ -758,7 +758,8 @@ function mostrarPartida(p) {
 }
 
 // ---------- Par ou ímpar (quem começa) ----------
-const MAOS = ['✊', '☝️', '✌️', '🤟', '🖖', '🖐️'];
+// 4: não existe emoji de 4 dedos com o polegar dobrado (🖖 mostra os 5), então é um desenho próprio
+const MAOS = ['✊', '☝️', '✌️', '🤟', '<svg class="pi-svg" viewBox="0 0 36 36" width="1em" height="1em" aria-label="4 dedos" role="img"><g fill="#ffc83d" stroke="#c98a00" stroke-width="1.3" stroke-linejoin="round"><rect x="6.6" y="4.5" width="5.4" height="18" rx="2.7"/><rect x="12.2" y="1" width="5.4" height="21" rx="2.7"/><rect x="17.8" y="1.8" width="5.4" height="20" rx="2.7"/><rect x="23.4" y="5.5" width="5.2" height="17" rx="2.6"/><rect x="6" y="14" width="23.2" height="21" rx="8"/><rect x="4.4" y="19.5" width="17.5" height="6.6" rx="3.3" transform="rotate(-10 13 22.8)"/></g></svg>', '🖐️'];
 const PI_NOME = { par: 'PAR', impar: 'ÍMPAR' };
 
 function caixaParImpar() {
@@ -830,8 +831,8 @@ function resultadoParImpar(pi, p, depois) {
   const rapido = semAnimacao();
   setTimeout(() => {
     d.querySelectorAll('.balanca').forEach((m) => m.classList.remove('balanca'));
-    $('#pi-m1').textContent = MAOS[pi.meu_num]; $('#pi-n1').textContent = pi.meu_num;
-    $('#pi-m2').textContent = MAOS[pi.dele_num]; $('#pi-n2').textContent = pi.dele_num;
+    $('#pi-m1').innerHTML = MAOS[pi.meu_num]; $('#pi-n1').textContent = pi.meu_num;
+    $('#pi-m2').innerHTML = MAOS[pi.dele_num]; $('#pi-n2').textContent = pi.dele_num;
     d.querySelectorAll('.pi-mao').forEach((m) => m.classList.add('abre'));
   }, rapido ? 0 : 1100);
   setTimeout(() => { $('#pi-soma').innerHTML = `${pi.meu_num} + ${pi.dele_num} = <b>${pi.soma}</b> → deu <b>${PI_NOME[pi.deu]}</b>`; }, rapido ? 0 : 1700);
