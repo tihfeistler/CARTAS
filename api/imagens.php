@@ -116,4 +116,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['arquivo' => imagem_carta($id), 'feitas' => count($ia)];
     }
     falhar('Ação desconhecida.', 404);
-}, ['listar', 'pendentes']);
+}, ['listar', 'pendentes', 'prompts']);
