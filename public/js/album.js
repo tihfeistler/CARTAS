@@ -144,6 +144,7 @@ function espacosClasse(n) {
   return n <= 2 ? `poucos n${n}` : n === 3 || n === 4 ? `meio n${n}` : `n${n}`;
 }
 function espacoEstilo(n, i) {
+  if (n === 1) return 'grid-column:1 / -1';
   const larg = n <= 4 ? 6 : 4; // colunas (de 12) por carta: 2 por linha até 4 cartas, senão 3
   const porLinha = 12 / larg;
   const resto = n % porLinha;

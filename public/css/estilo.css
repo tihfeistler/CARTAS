@@ -1606,3 +1606,19 @@ button.bt-fundir { border-color: var(--destaque2); }
 .alb-espacos .alb-espaco { justify-self: center; width: 100%; }
 .alb-espacos.poucos .alb-espaco, .alb-espacos.meio .alb-espaco { width: 92%; }
 .alb-folha.em-branco .alb-fim { aspect-ratio: 3 / 4.12; flex: 0 0 auto; }
+
+/* os espaços preenchem a folha inteira (linhas iguais); a carta colada fica centralizada no tamanho máximo que cabe */
+.alb-espacos { align-content: stretch; }
+.alb-espacos.n1, .alb-espacos.n2 { grid-template-rows: 1fr; }
+.alb-espacos.n3, .alb-espacos.n4, .alb-espacos.n5, .alb-espacos.n6 { grid-template-rows: 1fr 1fr; }
+.alb-espacos.n7, .alb-espacos.n8, .alb-espacos.n9 { grid-template-rows: 1fr 1fr 1fr; }
+.alb-espacos .alb-espaco, .alb-espacos.poucos .alb-espaco, .alb-espacos.meio .alb-espaco { aspect-ratio: auto; width: 100%; height: 100%; min-height: 0; }
+.alb-espacos.n1 .alb-espaco { transform: none; }
+.alb-espaco.colada { container-type: size; display: flex; align-items: center; justify-content: center; overflow: visible;
+  background: #fff8ea1f; border: 2px solid #ffffff55; box-shadow: inset 0 0 18px #0003; transform: none !important; }
+.alb-espaco.colada:nth-child(even) { transform: none; }
+.alb-espaco.colada .carta.pequena { width: min(100cqw - 10px, (100cqh - 10px) * .75); height: auto; aspect-ratio: 3 / 4; flex: 0 0 auto; box-shadow: 2px 4px 10px #0007; transform: rotate(-.8deg); }
+.alb-espaco.colada:nth-child(even) .carta.pequena { transform: rotate(.8deg); }
+.alb-espaco.vazio .alb-sil { font-size: clamp(30px, 12cqmin, 64px); }
+.alb-espaco.vazio { container-type: size; }
+.alb-espaco.vazio b { font-size: clamp(12px, 6cqmin, 18px); }
