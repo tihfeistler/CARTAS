@@ -31,12 +31,12 @@ function desenharAlbum() {
       <p class="sub">Cole as cartas da sua coleção nas folhas. Cada anime, grupo (Akatsuki, Kage, Bando do Chapéu de Palha...) e arco tem o seu álbum.
       Completar dá moedas: ${S.catalogo.premio_album_por_carta || 60} por carta nos animes e ${S.catalogo.premio_album_grupo_por_carta || 20} nos grupos e arcos.
       ${prontos ? `<b class="ok">${prontos} álbum(ns) completo(s) esperando o prêmio!</b>` : ''}</p>
-      <div class="filtros">${Object.entries(ALB_TIPOS).map(([t, [ic, nome]]) => `<button data-alb-tipo="${t}" class="${ALB.tipo === t ? 'ativa' : ''}">${ic} ${nome} (${todos.filter((a) => a.tipo === t).length})</button>`).join('')}
-        <a class="botao" href="#colecao">← Coleção</a></div>
+      <div class="alb-abas">${Object.entries(ALB_TIPOS).map(([t, [ic, nome]]) => `<button data-alb-tipo="${t}" class="discreto ${ALB.tipo === t ? 'ativa' : ''}">${ic} ${nome} <small>${todos.filter((a) => a.tipo === t).length}</small></button>`).join('')}
+        <a class="alb-link" href="#colecao">← Coleção</a></div>
     </div>
     <div class="album-corpo">
       <aside class="album-estante">${estanteHTML(lista)}</aside>
-      <div class="album-livro">${aberto ? livroHTML(aberto) : `<p class="vazio">Escolha um álbum ao lado para abrir.</p>`}</div>
+      <div class="album-livro">${aberto ? livroHTML(aberto) : capaHTML(lista)}</div>
     </div></section>`;
   tela.querySelectorAll('[data-alb-tipo]').forEach((b) => (b.onclick = () => { ALB.tipo = b.dataset.albTipo; ALB.aberto = null; ALB.folha = 0; desenharAlbum(); }));
   tela.querySelectorAll('[data-alb]').forEach((b) => (b.onclick = () => { ALB.aberto = b.dataset.alb; ALB.folha = 0; desenharAlbum(); }));
@@ -63,12 +63,39 @@ function desenharAlbum() {
   };
 }
 
+// Capa do álbum (nada aberto): título, progresso do tipo escolhido, algumas cartas suas e o álbum mais perto de completar.
+function capaHTML(lista) {
+  const coladas = lista.reduce((s, a) => s + a.tenho, 0);
+  const total = lista.reduce((s, a) => s + a.total, 0);
+  const completos = lista.filter((a) => a.completo).length;
+  const ordem = ['divina', 'mitica', 'lendaria', 'epica', 'rara', 'incomum', 'comum'];
+  const minhas = Object.keys(ALB.col).map((id) => S.cartas[id]).filter(Boolean)
+    .sort((x, y) => ordem.indexOf(x.raridade) - ordem.indexOf(y.raridade) || (y.imagem ? 1 : 0) - (x.imagem ? 1 : 0)).slice(0, 5);
+  const perto = lista.filter((a) => !a.completo && a.tenho > 0).sort((x, y) => (y.tenho / y.total) - (x.tenho / x.total))[0];
+  const pronto = lista.find((a) => a.completo && !a.resgatado);
+  const [ic, nome] = ALB_TIPOS[ALB.tipo];
+  return `<div class="alb-capa-livro">
+    <div class="alb-capa-canto c1"></div><div class="alb-capa-canto c2"></div><div class="alb-capa-canto c3"></div><div class="alb-capa-canto c4"></div>
+    <div class="alb-capa-selo">✦ COLEÇÃO OFICIAL ✦</div>
+    <h2>Álbum de Cartas</h2>
+    <p class="alb-capa-sub">${ic} ${nome}</p>
+    <div class="alb-capa-leque">${minhas.map((c, i) => `<div class="alb-leque-carta" style="--i:${i - (minhas.length - 1) / 2}">${cartaHTML(c, { pequena: true, semHab: true })}</div>`).join('') || '<span class="alb-capa-vazio">📖</span>'}</div>
+    <div class="alb-capa-prog"><span><b>${coladas}</b> de ${total} cartas coladas · <b>${completos}</b> de ${lista.length} álbuns completos</span>
+      <span class="barra"><span style="width:${total ? (100 * coladas / total).toFixed(1) : 0}%"></span></span></div>
+    <div class="alb-capa-acoes">
+      ${pronto ? `<button class="principal" data-alb="${esc(pronto.anime)}">🎁 ${esc(pronto.nome)}: prêmio esperando</button>` : ''}
+      ${perto ? `<button data-alb="${esc(perto.anime)}">📖 Continuar: ${esc(perto.nome)} (${perto.tenho}/${perto.total})</button>` : ''}
+    </div>
+    <p class="alb-capa-dica">Escolha um álbum na lista para abrir</p>
+  </div>`;
+}
+
 function estanteHTML(lista) {
   if (!lista.length) return `<p class="vazio">Nenhum álbum aqui ainda.${ALB.tipo === 'arco' ? ' Os arcos aparecem quando as cartas têm arco marcado no painel.' : ''}</p>`;
-  const item = (a) => `<button class="alb-item ${a.anime === ALB.aberto ? 'sel' : ''} ${a.resgatado ? 'feito' : a.completo ? 'completo' : ''}" data-alb="${esc(a.anime)}">
-      <span class="alb-emb">${esc(a.emblema || '📖')}</span><span class="alb-nome"><b>${esc(a.nome)}</b>
-      <small>${a.tenho}/${a.total}${a.resgatado ? ' · ✓ prêmio pego' : a.completo ? ' · 🎁 prêmio!' : ''}${a.tipo !== 'anime' && a.animes.length > 1 ? ` · ${a.animes.length} partes` : ''}</small>
-      <span class="barra"><span style="width:${(100 * a.tenho / a.total).toFixed(0)}%"></span></span></span></button>`;
+  const item = (a) => `<button class="alb-item ${a.anime === ALB.aberto ? 'sel' : ''} ${a.resgatado ? 'feito' : a.completo ? 'completo' : ''}" data-alb="${esc(a.anime)}" title="${esc(a.nome)}: ${a.tenho} de ${a.total}">
+      <span class="alb-emb">${esc(a.emblema || '📖')}</span><span class="alb-nome">${esc(a.nome)}</span>
+      <small>${a.completo ? (a.resgatado ? '✓' : '🎁') : `${a.tenho}/${a.total}`}</small>
+      <i class="alb-mini" style="--p:${(100 * a.tenho / a.total).toFixed(0)}%"></i></button>`;
   if (ALB.tipo !== 'anime') return [...lista].sort((x, y) => x.nome.localeCompare(y.nome)).map(item).join('');
   // animes: juntos por série (Naruto: Clássico, Shippuden, Boruto...)
   const series = {};
