@@ -223,23 +223,51 @@ $config = [
         '👋 Oi! Boa sorte!', '👍 Boa jogada!', '😮 Uau!', '🔥 Essa foi forte!', '😅 Ops...',
         '🤔 Hmm, deixa eu pensar...', '😎 Tá fácil!', '😭 Não acredito!', '⚡ Olha o golpe!', '🤝 Bom jogo!',
     ],
-    // Passe da temporada: acompanha a temporada do ranqueado. Pontos do passe vêm das partidas (menos Sala, Treino e
-    // Tutorial). Trilha grátis para todos; a premium é comprada com moedas (não há dinheiro real no jogo).
-    // Prêmio: ['moedas', n] | ['carta', raridade] (de preferência uma que o jogador não tem) | ['item', i] (item exclusivo i da coleção da temporada).
-    // Nível sem prêmio especial = moedas_gratis / moedas_premium. Prêmio não resgatado se perde quando a temporada acaba.
+    // Passe da temporada: 100 níveis, trilha grátis e premium. Cada temporada tem um TEMA (rodízio da lista 'temas'):
+    // nome, cores, animes em destaque (as cartas do passe saem deles) e 3 itens exclusivos [verso grátis, verso premium,
+    // arena premium]. O premium é pago em dinheiro (Mercado Pago, ver 'pagamento') ou liberado pelo admin.
+    // Prêmios: 'gratis'/'premium' = níveis com prêmio especial; os outros níveis dão as moedas da trilha.
     'passe' => [
-        'niveis' => 30, 'pontos_nivel' => 100, 'preco' => 1200,
+        'niveis' => 100, 'pontos_nivel' => 50,
         'ganho' => ['vitorias' => 30, 'empates' => 20, 'derrotas' => 15],
-        'moedas_gratis' => 30, 'moedas_premium' => 60,
-        'gratis' => [5 => ['carta', 'rara'], 10 => ['carta', 'epica'], 15 => ['carta', 'rara'], 20 => ['carta', 'epica'], 25 => ['carta', 'rara'], 30 => ['item', 0]],
-        'premium' => [1 => ['moedas', 150], 4 => ['carta', 'epica'], 8 => ['carta', 'epica'], 10 => ['item', 1], 12 => ['carta', 'epica'], 16 => ['carta', 'epica'],
-            20 => ['carta', 'lendaria'], 24 => ['carta', 'epica'], 28 => ['carta', 'epica'], 29 => ['carta', 'lendaria'], 30 => ['item', 2]],
-        // uma coleção por temporada, em rodízio (temporada 1 = 1ª, 2 = 2ª...): verso grátis, verso premium e arena premium
-        'colecoes' => [
-            [['verso', 'passe-sakura', 'Pétalas de Sakura', '🌸', '#f9a8d4', '#4a0d2e'], ['verso', 'passe-raio', 'Raio Dourado', '⚡', '#facc15', '#1c1917'], ['arena', 'passe-lua', 'Lua Vermelha', '🌕', '#ef4444', '#140a1f']],
-            [['verso', 'passe-onda', 'Grande Onda', '🌊', '#38bdf8', '#082f49'], ['verso', 'passe-dragao', 'Dragão Celeste', '🐉', '#34d399', '#052e1f'], ['arena', 'passe-vulcao', 'Vulcão Ardente', '🌋', '#f97316', '#1f0a05']],
-            [['verso', 'passe-neve', 'Floco de Neve', '❄️', '#bae6fd', '#0c1a33'], ['verso', 'passe-fenix', 'Fênix', '🔥', '#fb923c', '#2a0a0a'], ['arena', 'passe-ceu', 'Céu Flutuante', '☁️', '#a5b4fc', '#111633']],
+        'moedas_gratis' => 20, 'moedas_premium' => 40,
+        'gratis' => [10 => ['carta', 'rara'], 20 => ['carta', 'rara'], 30 => ['carta', 'epica'], 40 => ['carta', 'rara'], 50 => ['item', 0],
+            60 => ['carta', 'rara'], 70 => ['carta', 'epica'], 80 => ['carta', 'rara'], 90 => ['carta', 'epica'], 100 => ['carta', 'lendaria']],
+        'premium' => [1 => ['moedas', 200], 5 => ['carta', 'epica'], 10 => ['carta', 'epica'], 15 => ['carta', 'rara'], 20 => ['carta', 'epica'],
+            25 => ['carta', 'lendaria'], 30 => ['item', 1], 35 => ['carta', 'epica'], 40 => ['carta', 'epica'], 45 => ['carta', 'rara'],
+            50 => ['carta', 'lendaria'], 55 => ['carta', 'epica'], 60 => ['carta', 'epica'], 65 => ['carta', 'rara'], 70 => ['carta', 'epica'],
+            75 => ['carta', 'lendaria'], 80 => ['carta', 'epica'], 85 => ['carta', 'epica'], 90 => ['carta', 'lendaria'], 95 => ['carta', 'epica'],
+            100 => ['item', 2], 99 => ['carta', 'mitica']],
+        'temas' => [
+            ['nome' => 'Caminho Ninja', 'icone' => '🍥', 'cor1' => '#f97316', 'cor2' => '#1c0a00',
+                'animes' => ['Naruto', 'Demon Slayer', 'Rurouni Kenshin', 'Jujutsu Kaisen'],
+                'itens' => [['verso', 'passe-sakura', 'Pétalas de Sakura', '🌸', '#f9a8d4', '#4a0d2e'], ['verso', 'passe-raio', 'Raio Dourado', '⚡', '#facc15', '#1c1917'], ['arena', 'passe-lua', 'Lua Vermelha', '🌕', '#ef4444', '#140a1f']]],
+            ['nome' => 'Mares e Piratas', 'icone' => '🏴‍☠️', 'cor1' => '#38bdf8', 'cor2' => '#082f49',
+                'animes' => ['One Piece', 'Fairy Tail', 'Black Clover', 'Magi'],
+                'itens' => [['verso', 'passe-onda', 'Grande Onda', '🌊', '#38bdf8', '#082f49'], ['verso', 'passe-ancora', 'Âncora Dourada', '⚓', '#fbbf24', '#0c1a33'], ['arena', 'passe-navio', 'Convés do Navio', '🚢', '#0ea5e9', '#0a1626']]],
+            ['nome' => 'Guerreiros Lendários', 'icone' => '🐉', 'cor1' => '#facc15', 'cor2' => '#1c1917',
+                'animes' => ['Dragon Ball', 'One Punch Man', 'Hokuto no Ken', 'Yu Yu Hakusho', 'Saint Seiya'],
+                'itens' => [['verso', 'passe-dragao', 'Dragão Celeste', '🐉', '#34d399', '#052e1f'], ['verso', 'passe-punho', 'Punho Lendário', '👊', '#f87171', '#1f0a0a'], ['arena', 'passe-vulcao', 'Vulcão Ardente', '🌋', '#f97316', '#1f0a05']]],
+            ['nome' => 'Mundos Sombrios', 'icone' => '🌑', 'cor1' => '#a78bfa', 'cor2' => '#140a1f',
+                'animes' => ['Bleach', 'Tokyo Ghoul', 'Hellsing', 'Berserk', 'Chainsaw Man'],
+                'itens' => [['verso', 'passe-caveira', 'Caveira Sombria', '💀', '#a78bfa', '#0f0a1a'], ['verso', 'passe-fenix', 'Fênix', '🔥', '#fb923c', '#2a0a0a'], ['arena', 'passe-cemiterio', 'Cemitério da Lua', '🪦', '#7c3aed', '#0a0612']]],
+            ['nome' => 'Outro Mundo', 'icone' => '🌀', 'cor1' => '#34d399', 'cor2' => '#052e1f',
+                'animes' => ['Re:Zero', 'Tensura', 'Overlord', 'Mushoku Tensei', 'Sword Art Online', 'KonoSuba'],
+                'itens' => [['verso', 'passe-portal', 'Portal Arcano', '🌀', '#34d399', '#06201a'], ['verso', 'passe-neve', 'Floco de Neve', '❄️', '#bae6fd', '#0c1a33'], ['arena', 'passe-ceu', 'Céu Flutuante', '☁️', '#a5b4fc', '#111633']]],
+            ['nome' => 'Heróis e Campeões', 'icone' => '🦸', 'cor1' => '#f472b6', 'cor2' => '#3b0a2a',
+                'animes' => ['My Hero Academia', 'Haikyuu!!', 'Blue Lock', 'Kuroko no Basket', 'Assassination Classroom'],
+                'itens' => [['verso', 'passe-estrela', 'Estrela do Herói', '⭐', '#fde047', '#3b0a2a'], ['verso', 'passe-trofeu', 'Troféu de Ouro', '🏅', '#fbbf24', '#1a1205'], ['arena', 'passe-estadio', 'Estádio Lotado', '🏟️', '#f472b6', '#1a0a14']]],
         ],
+    ],
+    // Pagamento em dinheiro (Passe premium) pelo Mercado Pago: Pix e cartão no Checkout do Mercado Pago. O jogo consulta
+    // o pagamento pela API (não precisa de site público). O access_token fica no config.local.php, nunca no git:
+    //   'pagamento' => ['access_token' => 'APP_USR-...'] + o resto daqui.
+    'pagamento' => [
+        'access_token' => '',
+        'api' => 'https://api.mercadopago.com',
+        'preco_passe' => 9.90,           // em reais
+        'moeda' => 'BRL',
+        'validade_min' => 60,            // minutos que um pedido de pagamento fica aberto
     ],
     // Torneio automático de fim de semana: chave de 8 (mata-mata). Inscrição a semana toda até sábado 15h (Brasília).
     // Vagas que sobram são completadas por rivais automáticos. Cada fase tem prazo (horas contadas a partir de sábado 0h):

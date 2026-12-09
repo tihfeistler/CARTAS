@@ -1315,3 +1315,19 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 [data-atributo].invertido::after { content: '⬇ menor vence'; position: absolute; top: -8px; right: 4px; font-size: 9px; line-height: 1; padding: 2px 5px; border-radius: 6px; background: #0c4a6e; color: #7dd3fc; font-weight: 700; pointer-events: none; }
 .amp-caixa.hist-caminho { align-items: stretch; width: min(1180px, 96vw); max-width: none; max-height: 94vh; overflow-y: auto; }
 @media (max-width: 900px) { .hist-mapa { grid-template-columns: 1fr; } }
+
+/* Passe: tema da temporada e pagamento */
+.ps-tema { background: linear-gradient(120deg, color-mix(in srgb, var(--tema1) 22%, transparent), color-mix(in srgb, var(--tema2) 70%, transparent) 60%), rgba(255,255,255,.03); border-color: color-mix(in srgb, var(--tema1) 55%, transparent); }
+.ps-tema-nome { color: var(--tema1); font-size: 13px; letter-spacing: .3px; }
+.ps-animes { margin: 4px 0 8px; font-size: 13px; color: var(--apagado); }
+.ps-animes b { color: #fff; }
+.ps-pagar { max-width: 560px; }
+.ps-pagar .amp-info { max-width: none; display: flex; flex-direction: column; gap: 6px; }
+.ps-preco { font-size: 38px; font-weight: 800; color: #fbbf24; margin: 4px 0; }
+.ps-aviso { background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.4); border-radius: 10px; padding: 10px 12px; }
+.adm-pg { margin: 10px 0; border-color: rgba(251,191,36,.5); line-height: 1.6; }
+.adm-pg.ok { border-color: rgba(74,222,128,.5); }
+.adm-pg code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+.adm-lib { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.adm-lib input { flex: 1; min-width: 200px; width: auto; text-transform: none; }
+.adm-lib input::placeholder { text-transform: none; }

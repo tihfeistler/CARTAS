@@ -494,3 +494,23 @@ CREATE TABLE IF NOT EXISTS carta_ajustes (
   desfeito TINYINT(1) NOT NULL DEFAULT 0,
   INDEX (carta_id, campo), INDEX (criado)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Compras com dinheiro (Passe premium) pelo Mercado Pago. status: pendente, aprovado, recusado, expirado.
+-- liberado_por = admin que liberou à mão (sem pagamento pelo jogo).
+CREATE TABLE IF NOT EXISTS compras (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  produto VARCHAR(20) NOT NULL,
+  temporada_id INT NOT NULL,
+  valor DECIMAL(10,2) NOT NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'pendente',
+  referencia VARCHAR(60) NOT NULL UNIQUE,
+  mp_preferencia VARCHAR(80) NULL,
+  mp_link VARCHAR(300) NULL,
+  mp_pagamento VARCHAR(40) NULL,
+  liberado_por INT NULL,
+  obs VARCHAR(200) NULL,
+  criado INT NOT NULL,
+  atualizado INT NOT NULL,
+  INDEX (usuario_id), INDEX (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -272,7 +272,7 @@ const ADM = { aba: 'estatisticas' };
 async function telaAdmin(aba) {
   if (!S.usuario.admin) { tela.innerHTML = '<section><p class="vazio">Só o administrador pode ver esta tela.</p></section>'; return; }
   ADM.aba = aba || ADM.aba;
-  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', eventos: 'Eventos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores' };
+  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', eventos: 'Eventos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores', compras: '💳 Passe e compras' };
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}</div></div>
     <div id="adm"></div></section>
@@ -284,7 +284,7 @@ async function telaAdmin(aba) {
     $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) ativo(s)`;
   }).catch((e) => aviso(e.message));
   try {
-    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, eventos: admEventos, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores }[ADM.aba] || admCartas)();
+    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, eventos: admEventos, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores, compras: admCompras }[ADM.aba] || admCartas)();
   } catch (e) { aviso(e.message); }
 }
 const form2obj = (f) => Object.fromEntries(new FormData(f));
@@ -589,6 +589,44 @@ async function admJogadores() {
   const j = await api('admin', 'jogadores', { _get: {} });
   $('#adm').innerHTML = `<table class="ranking adm-tab"><tr><th>Jogador</th><th>E-mail</th><th>Moedas</th><th>Cartas</th><th>Pontos</th><th>V/D</th><th>Desde</th></tr>
     ${j.jogadores.map((u) => `<tr><td><b>${esc(u.nome)}</b>${u.admin ? ' <small class="tag">admin</small>' : ''}</td><td>${esc(u.email)}</td><td>${u.moedas}</td><td>${u.cartas}</td><td>${u.pontos}</td><td>${u.vitorias}/${u.derrotas}</td><td>${dataBR(u.criado_em)}</td></tr>`).join('')}</table>`;
+}
+
+// ---------- Passe premium: compras pelo Mercado Pago e liberação à mão ----------
+const COMPRA_STATUS = { pendente: '⏳ Esperando pagamento', aprovado: '✅ Pago', recusado: '❌ Recusado', expirado: '⌛ Expirou', liberado: '🎁 Liberado pelo admin', retirado: '↩️ Retirado pelo admin' };
+async function admCompras() {
+  const j = await api('admin', 'compras', { _get: {} });
+  const real = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const pagos = j.compras.filter((c) => c.status === 'aprovado');
+  $('#adm').innerHTML = `<div class="est-totais">${esc(j.temporada)} · tema <b>${esc(j.tema)}</b> · <b>${j.premium}</b> jogador(es) com premium ·
+      ${pagos.length} pagamento(s), ${real(pagos.reduce((a, c) => a + c.valor, 0))} no total · preço atual ${real(j.preco)}</div>
+    <div class="painel adm-pg ${j.configurado ? 'ok' : ''}">${j.configurado
+      ? '<b>✅ Mercado Pago ligado.</b> O jogador paga com Pix ou cartão na página do Mercado Pago e o jogo libera sozinho quando o pagamento é aprovado.'
+      : `<b>⚠️ Mercado Pago ainda não ligado.</b> Os jogadores veem o botão, mas o pagamento não abre. Para ligar, crie as credenciais na sua conta do Mercado Pago
+        (Suas integrações → Criar aplicação → Credenciais de produção) e coloque o <i>Access Token</i> no arquivo <code>config.local.php</code>:
+        <code>'pagamento' => ['access_token' => 'APP_USR-...', 'preco_passe' => 9.90]</code>. Enquanto isso, libere à mão aqui embaixo.`}</div>
+    <form id="adm-lib" class="painel linha adm-lib"><b>Liberar Passe premium à mão</b>
+      <input name="nome" list="dl-jog-pg" placeholder="Nome do jogador" required><input name="obs" placeholder="Observação (ex.: pagou por Pix direto)" maxlength="200">
+      <button class="principal" name="dar" value="1">👑 Dar premium</button><button name="dar" value="0">Tirar</button></form>
+    <datalist id="dl-jog-pg"></datalist>
+    <h3>Histórico</h3>
+    <table class="ranking adm-tab"><tr><th>Quando</th><th>Jogador</th><th>Valor</th><th>Situação</th><th>Detalhe</th><th></th></tr>
+    ${j.compras.map((c) => `<tr><td>${new Date(c.criado * 1000).toLocaleString('pt-BR')}</td><td><b>${esc(c.jogador)}</b></td><td>${c.valor ? real(c.valor) : '-'}</td>
+      <td>${COMPRA_STATUS[c.status] || esc(c.status)}</td><td><small>${c.pagamento ? `Pagamento MP ${esc(c.pagamento)}` : ''}${c.admin ? `por ${esc(c.admin)}` : ''}${c.obs ? ` · ${esc(c.obs)}` : ''}</small></td>
+      <td>${c.status === 'pendente' ? `<button data-pg-ver="${c.id}">Conferir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="sub">Nenhuma compra ainda.</td></tr>'}</table>`;
+  api('admin', 'jogadores', { _get: {} }).then((r) => { $('#dl-jog-pg').innerHTML = r.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join(''); }).catch(() => {});
+  const f = $('#adm-lib');
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const dar = e.submitter ? e.submitter.value === '1' : true;
+    try {
+      const r = await api('admin', 'liberar_premium', { nome: f.nome.value, obs: f.obs.value, dar });
+      aviso(`${r.jogador}: premium ${r.premium ? 'liberado' : 'retirado'}.`, 'ok');
+      admCompras();
+    } catch (err) { aviso(err.message); }
+  };
+  $('#adm').querySelectorAll('[data-pg-ver]').forEach((b) => (b.onclick = async () => {
+    try { const r = await api('admin', 'verificar_compra', { id: +b.dataset.pgVer }); aviso('Situação: ' + (COMPRA_STATUS[r.status] || r.status), 'ok'); admCompras(); } catch (err) { aviso(err.message); }
+  }));
 }
 
 // ---------- Estatísticas de balanceamento ----------

@@ -192,6 +192,25 @@ api(function (string $acao, array $in, string $metodo) {
             aj_desfazer((int)($in['id'] ?? 0));
             return [];
 
+        case 'compras': // compras com dinheiro (Mercado Pago) e liberações à mão
+            require_once __DIR__ . '/../lib/passe.php';
+            $t = rq_temporada();
+            return ['compras' => pg_lista(), 'configurado' => pg_configurado(), 'preco' => (float)pg_cfg()['preco_passe'],
+                'temporada' => $t['nome'], 'tema' => ps_tema($t['id'])['nome'],
+                'premium' => (int)db()->query('SELECT COUNT(*) FROM passe WHERE premium = 1 AND temporada_id = ' . (int)$t['id'])->fetchColumn()];
+
+        case 'liberar_premium': // dá (ou tira) o Passe premium da temporada atual de um jogador
+            $post();
+            require_once __DIR__ . '/../lib/passe.php';
+            return ps_liberar(usuario_id(), (string)($in['nome'] ?? ''), !isset($in['dar']) || !empty($in['dar']), (string)($in['obs'] ?? ''));
+
+        case 'verificar_compra': // pergunta de novo ao Mercado Pago por uma compra pendente
+            $post();
+            require_once __DIR__ . '/../lib/passe.php';
+            $c = pg_compra((int)($in['id'] ?? 0));
+            $v = ps_verificar((int)$c['usuario_id']);
+            return ['status' => $v['status']];
+
         case 'cartas': // todas, inclusive desativadas
             $r = [];
             foreach (db()->query('SELECT * FROM cartas ORDER BY ativa DESC, grupo, CAST(codigo AS UNSIGNED)') as $c) {

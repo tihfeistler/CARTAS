@@ -50,8 +50,9 @@ $c = ps_cfg();
 $tid = rq_temporada()['id'];
 
 $t = chamar($jar, 'passe', 'tela', null)['passe'];
-ok($t['nivel'] === 0 && !$t['premium'] && $t['prontos'] === 0 && count($t['niveis']) === $c['niveis'], 'passe novo: nível 0, sem premium, 30 níveis');
-ok($t['niveis'][$c['niveis'] - 1]['p']['tipo'] === 'item' && $t['niveis'][4]['g']['tipo'] === 'carta', 'nível 30 premium dá item exclusivo; nível 5 grátis dá carta');
+ok($t['nivel'] === 0 && !$t['premium'] && $t['prontos'] === 0 && count($t['niveis']) === $c['niveis'], 'passe novo: nível 0, sem premium');
+ok($c['niveis'] === 100 && $t['niveis'][99]['p']['tipo'] === 'item' && $t['niveis'][9]['g']['tipo'] === 'carta' && $t['niveis'][4]['g']['tipo'] === 'moedas', '100 níveis: nível 100 premium dá item exclusivo; nível 10 grátis dá carta');
+ok($t['tema']['nome'] !== '' && count($t['tema']['animes']) >= 3 && !$t['pagamento'] && $t['preco'] > 0, 'tema da temporada: ' . $t['tema']['nome']);
 
 // Partida contra o computador vale pontos do passe; desistir não vale
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'facil']);
@@ -82,14 +83,45 @@ ok(!chamar($jar, 'passe', 'resgatar', ['nivel' => 1, 'trilha' => 'g'])['ok'], 'n
 ok(!chamar($jar, 'passe', 'resgatar', ['nivel' => 1, 'trilha' => 'p'])['ok'], 'prêmio premium sem o premium: recusado');
 ok(!chamar($jar, 'passe', 'resgatar', ['nivel' => 5, 'trilha' => 'g'])['ok'], 'nível ainda não alcançado: recusado');
 
-// Compra do premium
-db()->prepare('UPDATE usuarios SET moedas = ? WHERE id = ?')->execute([$c['preco'] - 1, $uid]);
-ok(!chamar($jar, 'passe', 'comprar', [])['ok'], 'sem moedas suficientes não compra');
-db()->prepare('UPDATE usuarios SET moedas = ? WHERE id = ?')->execute([$c['preco'] + 500, $uid]);
-$r = chamar($jar, 'passe', 'comprar', []);
-ok($r['ok'] && $r['passe']['premium'] && moedas($uid) === 500, 'compra o premium por ' . $c['preco'] . ' moedas');
-ok(!chamar($jar, 'passe', 'comprar', [])['ok'], 'não compra duas vezes');
-ok($r['passe']['prontos'] === 1 && $r['passe']['niveis'][0]['p']['pronto'], 'com o premium, o nível 1 premium fica pronto');
+// Compra do premium com dinheiro (Mercado Pago falso em tests/mp_falso.php)
+ok(!chamar($jar, 'passe', 'comprar', [])['ok'], 'não existe mais compra com moedas');
+ok(!chamar($jar, 'passe', 'pagar', [])['ok'], 'sem access_token o pagamento não abre');
+$porta = 8097;
+$mpDir = sys_get_temp_dir() . '/mp_falso_' . getmypid();
+@mkdir($mpDir);
+$srv = proc_open(['php', '-S', "127.0.0.1:$porta", __DIR__ . '/mp_falso.php'], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pp, null, ['MP_FALSO_DIR' => $mpDir] + getenv());
+usleep(400000);
+$GLOBALS['pagamento_teste'] = ['access_token' => 'TESTE-123', 'api' => "http://127.0.0.1:$porta", 'preco_passe' => 9.9];
+$m0 = moedas($uid);
+$p1 = ps_pagar($uid);
+ok(str_contains($p1['link'], '/checkout/') && ps_pagar($uid)['id'] === $p1['id'], 'pagar: cria o pedido com link do Mercado Pago (e reaproveita o aberto)');
+$cp = pg_compra($p1['id']);
+$pedido = json_decode((string)@file_get_contents("$mpDir/preferencia.json"), true);
+ok(($pedido['items'][0]['unit_price'] ?? 0) == 9.9 && ($pedido['external_reference'] ?? '') === $cp['referencia'] && ($pedido['auth'] ?? '') === 'Bearer TESTE-123', 'pedido com preço, referência e token certos');
+ok(ps_verificar($uid)['status'] === 'pendente' && !ps_linha($uid)['premium'], 'sem pagamento: continua pendente');
+file_put_contents("$mpDir/pagamentos.json", json_encode([['id' => 111, 'status' => 'approved', 'transaction_amount' => 1.0, 'external_reference' => $cp['referencia']]]));
+ok(ps_verificar($uid)['status'] === 'pendente' && !ps_linha($uid)['premium'], 'pagamento com valor menor não libera');
+file_put_contents("$mpDir/pagamentos.json", json_encode([['id' => 222, 'status' => 'approved', 'transaction_amount' => 9.9, 'external_reference' => 'outra-ref']]));
+ok(!ps_verificar($uid)['premium'], 'pagamento de outra compra não libera');
+file_put_contents("$mpDir/pagamentos.json", json_encode([['id' => 333, 'status' => 'approved', 'transaction_amount' => 9.9, 'external_reference' => $cp['referencia']]]));
+$v = ps_verificar($uid);
+ok($v['status'] === 'aprovado' && $v['aprovou'] && $v['premium'] && moedas($uid) === $m0, 'pagamento aprovado: libera o premium (sem gastar moedas)');
+ok(!ps_verificar($uid)['aprovou'] && pg_compra($p1['id'])['mp_pagamento'] === '333', 'conferir de novo não aprova duas vezes; guarda o id do pagamento');
+try { ps_pagar($uid); ok(false, 'com premium não paga de novo'); } catch (Throwable $e) { ok(str_contains($e->getMessage(), 'já tem'), 'com premium não paga de novo'); }
+proc_terminate($srv);
+unset($GLOBALS['pagamento_teste']);
+$t = chamar($jar, 'passe', 'tela', null)['passe'];
+ok($t['premium'] && $t['prontos'] === 1 && $t['niveis'][0]['p']['pronto'], 'com o premium, o nível 1 premium fica pronto');
+// liberação pelo admin (outra conta)
+$jar2 = tempnam(sys_get_temp_dir(), 'jar');
+$u2 = chamar($jar2, 'conta', 'cadastro', ['nome' => "Pb$s", 'email' => "pb$s@teste.com", 'senha' => 'segredo1'])['usuario']['id'];
+$lib = ps_liberar($uid, "Pb$s", true, 'pagou por Pix direto');
+ok($lib['premium'] && ps_linha($u2)['premium'], 'admin libera o premium à mão');
+try { ps_liberar($uid, "Pb$s", true); ok(false, 'não libera duas vezes'); } catch (Throwable $e) { ok(true, 'não libera duas vezes'); }
+ps_liberar($uid, "Pb$s", false, 'teste');
+ok(!ps_linha($u2)['premium'], 'admin tira o premium');
+$hist = array_values(array_filter(pg_lista(), fn($x) => $x['jogador'] === "Pb$s"));
+ok(count($hist) === 2 && $hist[1]['status'] === 'liberado' && $hist[1]['obs'] === 'pagou por Pix direto' && $hist[0]['status'] === 'retirado', 'histórico guarda as liberações com observação');
 
 // Passe completo e "resgatar tudo"
 db()->prepare('UPDATE passe SET pontos = ? WHERE usuario_id = ? AND temporada_id = ?')->execute([$c['niveis'] * $c['pontos_nivel'] + 50, $uid, $tid]);
@@ -116,7 +148,10 @@ $st->execute([$uid, 'passe-%']);
 ok((int)$st->fetchColumn() === 3, 'os 3 itens exclusivos da temporada estão no Visual');
 ok(chamar($jar, 'passe', 'tela', null)['passe']['prontos'] === 0, 'nada mais para resgatar');
 ok(ps_ganhar($uid, 'vitorias')['pontos'] === 0, 'passe completo não acumula mais pontos');
-ok(ps_colecao(1)[0][1] !== ps_colecao(2)[0][1] && ps_colecao(1) === ps_colecao(1 + count($c['colecoes'])), 'cada temporada tem itens próprios (em rodízio)');
+ok(ps_colecao(1)[0][1] !== ps_colecao(2)[0][1] && ps_colecao(1) === ps_colecao(1 + count($c['temas'])) && ps_tema(1)['nome'] !== ps_tema(2)['nome'], 'cada temporada tem tema e itens próprios (em rodízio)');
+$temaAn = ps_tema($tid)['animes'];
+$doTema = array_filter($gs['cartas'], fn($id) => in_array(catalogo()[$id]['titulo'], $temaAn, true));
+ok(count($doTema) >= count($gs['cartas']) * 0.7, 'as cartas do passe saem dos animes do tema (' . count($doTema) . ' de ' . count($gs['cartas']) . ')');
 $nv = chamar($jar, 'extras', 'novidades', null);
 ok(($nv['passe']['nivel'] ?? -1) === $c['niveis'] && $nv['passe']['premium'] === true, 'o Início mostra o passe');
 

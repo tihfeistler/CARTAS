@@ -1,22 +1,31 @@
 <?php
-// Passe da temporada: 30 níveis com trilha grátis e premium (comprada com moedas). Acompanha a temporada do ranqueado.
+// Passe da temporada: 100 níveis com trilha grátis e premium, com um tema por temporada (animes em destaque e itens
+// exclusivos). O premium é pago em dinheiro pelo Mercado Pago (lib/pagamento.php) ou liberado pelo admin.
+// Acompanha a temporada do ranqueado.
 declare(strict_types=1);
 
 require_once __DIR__ . '/cartas.php';
 require_once __DIR__ . '/ranqueado.php';
 require_once __DIR__ . '/visual.php';
+require_once __DIR__ . '/pagamento.php';
 
 function ps_cfg(): array
 {
-    return (config('passe') ?? []) + ['niveis' => 30, 'pontos_nivel' => 100, 'preco' => 1200, 'ganho' => [],
-        'moedas_gratis' => 30, 'moedas_premium' => 60, 'gratis' => [], 'premium' => [], 'colecoes' => []];
+    return (config('passe') ?? []) + ['niveis' => 100, 'pontos_nivel' => 50, 'ganho' => [],
+        'moedas_gratis' => 20, 'moedas_premium' => 40, 'gratis' => [], 'premium' => [], 'temas' => []];
 }
 
-/** Itens exclusivos desta temporada (rodízio das coleções do config). */
+/** Tema da temporada (rodízio da lista do config): nome, ícone, cores, animes em destaque e itens exclusivos. */
+function ps_tema(int $tid): array
+{
+    $t = ps_cfg()['temas'];
+    return ($t ? $t[($tid - 1) % count($t)] : []) + ['nome' => 'Temporada', 'icone' => '🎟️', 'cor1' => '#a78bfa', 'cor2' => '#140a1f', 'animes' => [], 'itens' => []];
+}
+
+/** Itens exclusivos desta temporada. */
 function ps_colecao(int $tid): array
 {
-    $cols = ps_cfg()['colecoes'];
-    return $cols ? $cols[($tid - 1) % count($cols)] : [];
+    return ps_tema($tid)['itens'];
 }
 
 /** Prêmio de um nível numa trilha ('g' grátis, 'p' premium), já com nome e ícone para a tela. */
@@ -98,27 +107,64 @@ function ps_tela(int $uid): array
         $niveis[] = $linha;
     }
     $pn = (int)$c['pontos_nivel'];
+    $tema = ps_tema($t['id']);
+    $aberta = $l['premium'] ? null : pg_compra_aberta($uid, 'passe', $t['id']);
     return ['temporada' => $t, 'pontos' => $l['pontos'], 'nivel' => $nivel, 'max' => (int)$c['niveis'], 'pontos_nivel' => $pn,
-        'no_nivel' => $nivel >= (int)$c['niveis'] ? $pn : $l['pontos'] % $pn, 'premium' => $l['premium'], 'preco' => (int)$c['preco'],
+        'no_nivel' => $nivel >= (int)$c['niveis'] ? $pn : $l['pontos'] % $pn, 'premium' => $l['premium'],
+        'preco' => (float)pg_cfg()['preco_passe'], 'pagamento' => pg_configurado(), 'compra' => $aberta ? ['id' => (int)$aberta['id'], 'link' => $aberta['mp_link']] : null,
+        'tema' => ['nome' => $tema['nome'], 'icone' => $tema['icone'], 'cor1' => $tema['cor1'], 'cor2' => $tema['cor2'], 'animes' => $tema['animes']],
         'ganho' => $c['ganho'], 'prontos' => $prontos, 'niveis' => $niveis];
 }
 
-/** Compra a trilha premium da temporada atual com moedas. */
-function ps_comprar(int $uid): void
+/** Começa a compra do Passe premium: devolve o link do Mercado Pago (Pix ou cartão). */
+function ps_pagar(int $uid): array
 {
-    $preco = (int)ps_cfg()['preco'];
+    $t = rq_temporada();
+    if (ps_linha($uid, $t['id'])['premium']) {
+        falhar('Você já tem o Passe premium desta temporada.');
+    }
+    $tema = ps_tema($t['id']);
+    $c = pg_criar($uid, 'passe', $t['id'], 'Passe premium - ' . $t['nome'] . ' (' . $tema['nome'] . ')', (float)pg_cfg()['preco_passe']);
+    return ['id' => (int)$c['id'], 'link' => $c['mp_link']];
+}
+
+/** Confere no Mercado Pago a compra aberta do jogador; se foi aprovada, libera o premium. */
+function ps_verificar(int $uid): array
+{
+    $t = rq_temporada();
+    $st = db()->prepare("SELECT * FROM compras WHERE usuario_id = ? AND produto = 'passe' AND temporada_id = ? ORDER BY id DESC LIMIT 1");
+    $st->execute([$uid, $t['id']]);
+    $c = $st->fetch();
+    if (!$c) {
+        return ['status' => 'sem_compra', 'premium' => ps_linha($uid, $t['id'])['premium']];
+    }
+    $c = pg_verificar($c, $aprovou);
+    if ($c['status'] === 'aprovado') {
+        db()->prepare('INSERT IGNORE INTO passe (usuario_id, temporada_id) VALUES (?, ?)')->execute([$uid, (int)$c['temporada_id']]);
+        db()->prepare('UPDATE passe SET premium = 1 WHERE usuario_id = ? AND temporada_id = ?')->execute([$uid, (int)$c['temporada_id']]);
+    }
+    return ['status' => $c['status'], 'aprovou' => $aprovou, 'premium' => ps_linha($uid, $t['id'])['premium']];
+}
+
+/** Admin: libera (ou tira) o Passe premium de um jogador na temporada atual, sem pagamento pelo jogo. Fica registrado. */
+function ps_liberar(int $admin, string $nome, bool $dar, string $obs = ''): array
+{
+    $st = db()->prepare('SELECT id, nome FROM usuarios WHERE nome = ? OR email = ?');
+    $st->execute([$nome, $nome]);
+    $u = $st->fetch() ?: falhar('Jogador não encontrado.');
     $tid = rq_temporada()['id'];
-    transacao(function ($pdo) use ($uid, $preco, $tid) {
-        $l = ps_linha($uid, $tid, true);
-        if ($l['premium']) {
-            falhar('Você já tem o Passe premium desta temporada.');
+    return transacao(function ($pdo) use ($admin, $u, $tid, $dar, $obs) {
+        $l = ps_linha((int)$u['id'], $tid, true);
+        if ($l['premium'] === $dar) {
+            falhar($dar ? 'Esse jogador já tem o premium.' : 'Esse jogador não tem o premium.');
         }
-        $st = $pdo->prepare('UPDATE usuarios SET moedas = moedas - ? WHERE id = ? AND moedas >= ?');
-        $st->execute([$preco, $uid, $preco]);
-        if ($st->rowCount() === 0) {
-            falhar("Moedas insuficientes: o Passe premium custa $preco.");
-        }
-        $pdo->prepare('UPDATE passe SET premium = 1 WHERE usuario_id = ? AND temporada_id = ?')->execute([$uid, $tid]);
+        $pdo->prepare('UPDATE passe SET premium = ? WHERE usuario_id = ? AND temporada_id = ?')->execute([$dar ? 1 : 0, $u['id'], $tid]);
+        $agora = time();
+        $pdo->prepare("INSERT INTO compras (usuario_id, produto, temporada_id, valor, status, referencia, liberado_por, obs, criado, atualizado)
+            VALUES (?, 'passe', ?, 0, ?, ?, ?, ?, ?, ?)")
+            ->execute([$u['id'], $tid, $dar ? 'liberado' : 'retirado', 'admin-' . $tid . '-' . $u['id'] . '-' . bin2hex(random_bytes(4)), $admin,
+                mb_substr(trim($obs), 0, 200), $agora, $agora]);
+        return ['jogador' => $u['nome'], 'premium' => $dar];
     });
 }
 
@@ -157,7 +203,9 @@ function ps_resgatar(int $uid, ?int $nivel = null, ?string $trilha = null): arra
             if ($pr['tipo'] === 'moedas') {
                 $ganhos['moedas'] += $pr['moedas'];
             } elseif ($pr['tipo'] === 'carta') {
-                $op = array_values(array_filter(catalogo(), fn($c) => $c['raridade'] === $pr['raridade'] && !$c['mestra']));
+                $animes = ps_tema($tid)['animes'];
+                $todas = array_values(array_filter(catalogo(), fn($c) => $c['raridade'] === $pr['raridade'] && !$c['mestra']));
+                $op = array_values(array_filter($todas, fn($c) => in_array($c['titulo'], $animes, true))) ?: $todas; // do tema, se houver
                 $novas = array_values(array_filter($op, fn($c) => empty($col[$c['id']])));
                 $lista = $novas ?: $op;
                 if ($lista) {

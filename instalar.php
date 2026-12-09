@@ -94,9 +94,9 @@ try {
     foreach ($c['ranqueado']['exclusivos'] ?? [] as $it) {
         $stX->execute([$it['tipo'], $it['id'], $it['nome'], $it['icone'], $it['cor1'], $it['cor2']]);
     }
-    // Itens exclusivos do Passe da temporada (uma coleção por temporada, em rodízio).
-    foreach ($c['passe']['colecoes'] ?? [] as $col) {
-        foreach ($col as [$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]) {
+    // Itens exclusivos do Passe da temporada (um tema por temporada, em rodízio).
+    foreach ($c['passe']['temas'] ?? [] as $temaP) {
+        foreach ($temaP['itens'] ?? [] as [$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]) {
             $stX->execute([$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]);
         }
     }
