@@ -712,14 +712,17 @@ function mostrarPartida(p) {
   const h = g.habilidade;
   if (sp.armada && !(h && h.pode && h.quando === 'jogada' && g.minha_vez)) sp.armada = false;
   $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada, estrelas: g.estrelas });
-  const rg = p.historia && p.historia.regra;
-  if (rg && rg.tipo === 'bloqueio') {
-    const bt = $('#minha-carta').querySelector(`[data-atributo="${rg.atributo}"]`);
-    if (bt) { bt.disabled = true; bt.classList.add('bloqueado'); bt.title = `Bloqueado pela regra ${rg.nome}`; }
-  }
+  const rgs = p.historia ? (p.historia.regras || (p.historia.regra ? [p.historia.regra] : [])) : [];
+  rgs.forEach((rg) => {
+    const bt = rg.atributo && $('#minha-carta').querySelector(`[data-atributo="${rg.atributo}"]`);
+    if (!bt) return;
+    if (rg.tipo === 'bloqueio') { bt.disabled = true; bt.classList.add('bloqueado'); bt.title = `Bloqueado pela regra ${rg.nome}`; }
+    if (rg.tipo === 'invertido') { bt.classList.add('invertido'); bt.title = `Regra ${rg.nome}: aqui vence o MENOR valor`; }
+  });
   const ex = g.extras_carta || {};
   const chips = [];
-  if (rg) chips.push(`<span class="chip regra" title="${esc(rg.texto)}">📜 ${esc(rg.nome)}</span>`);
+  rgs.forEach((rg) => chips.push(`<span class="chip regra" title="${esc(rg.texto || '')}">📜 ${esc(rg.nome)}: ${esc(rg.texto || '')}</span>`));
+  if (ex.casa) chips.push(`<span class="chip">🏠 ${esc(g.carta.titulo)} +${ex.casa}%</span>`);
   if (p.torneio) chips.push(`<span class="chip torneio">🏆 Torneio · ${esc(p.torneio.fase)}</span>`);
   if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
@@ -1003,7 +1006,10 @@ function revelar(g, p) {
   if (xd.sinergia) ef.push(`Sinergia ${esc(u.dele.titulo)}: +${xd.sinergia}% para ${nomeOp}`);
   if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
   if (xd.estrelas) ef.push(`Estrelas: +${xd.estrelas}% para ${nomeOp}`);
-  if (xd.regra) ef.push(`📜 Regra ${esc((p.historia && p.historia.regra && p.historia.regra.nome) || 'da fase')}: +${xd.regra}% para ${nomeOp}`);
+  const rgNome = (tipo) => { const r = p.historia && (p.historia.regras || [p.historia.regra]).find((x) => x && x.tipo === tipo); return esc(r ? r.nome : 'da fase'); };
+  if (xd.regra) ef.push(`📜 Regra ${rgNome('bonus')}: +${xd.regra}% para ${nomeOp}`);
+  if (xm.casa) ef.push(`🏠 Regra ${rgNome('casa')}: +${xm.casa}% para você`);
+  if (p.historia && (p.historia.regras || []).some((r) => r.tipo === 'invertido' && r.atributo === u.atributo)) ef.push(`🔃 Regra ${rgNome('invertido')}: o menor valor venceu`);
   u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
   u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
   if (u.escudo) ef.push('O Escudo salvou a carta!');
@@ -1120,8 +1126,8 @@ function historiaFim(p, g, pr) {
     if (ph.moedas_estrelas) txt += `<p class="hist-ganhou">⭐ Estrela nova: 🪙 +${ph.moedas_estrelas}</p>`;
     if (ph.bau_anime) txt += `<p class="hist-ganhou">🎁 Todas as estrelas de ${esc(h.anime)}! Baú do anime: 🪙 +${ph.bau_anime}</p>`;
   }
-  if (ph && ph.primeira) txt += `<p class="hist-ganhou">${h.chefe ? '👑 Chefe derrotado!' : `Fase ${h.fase} vencida!`} Prêmio da fase: 🪙 +${ph.moedas}</p>`;
-  if (c) txt += `<p>🎁 Carta nova de ${esc(h.anime)}:</p><div class="hist-premio">${cartaHTML(c, { atributos: S.atributos, pequena: true, nova: true })}</div>`;
+  if (ph && ph.primeira) txt += `<p class="hist-ganhou">${h.chefe ? '👑 Chefe derrotado! Você completou ' + esc(h.anime) + '!' : `Duelo ${h.fase} de ${h.total - 1} vencido!`} Prêmio da fase: 🪙 +${ph.moedas}</p>`;
+  if (c) txt += `<p>🎁 A carta do chefe agora é sua:</p><div class="hist-premio">${cartaHTML(c, { atributos: S.atributos, pequena: true, nova: true })}</div>`;
   const proxima = venceu && !h.chefe ? `<button class="principal" data-hist-prox="${h.fase + 1}">▶ Próxima fase</button>` : '';
   setTimeout(() => {
     const b = document.querySelector('[data-hist-prox]');

@@ -161,11 +161,14 @@ function partida_bot(array $p): bool
 /** Atributos que podem ser escolhidos nesta partida (a regra de um anime do modo História pode bloquear um). */
 function partida_atributos(array $p): array
 {
-    $r = $p['estado']['historia']['regra'] ?? null;
-    if (($r['tipo'] ?? '') !== 'bloqueio') {
-        return atributos();
+    $fora = [];
+    foreach (regras_hist($p['estado']) as $r) {
+        if ($r['tipo'] === 'bloqueio') {
+            $fora[] = $r['atributo'];
+        }
     }
-    return array_values(array_filter(atributos(), fn($a) => $a['id'] !== $r['atributo']));
+    return array_values(array_map(fn($a) => regras_atributo_hist($p['estado'], $a),
+        array_filter(atributos(), fn($a) => !in_array($a['id'], $fora, true))));
 }
 
 /** Faz a jogada de um lado e marca a hora do lance. */

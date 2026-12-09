@@ -1284,3 +1284,34 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .aj-desfeito { opacity: .5; }
 .aj-sobe { color: #6fdc8c; }
 .aj-desce { color: #ff8080; }
+
+/* Modo História: 11 duelos + chefe */
+.hist-mapa { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.hist-duelos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.hist-duelo { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); min-width: 0; }
+.hist-duelo .adm-mini { width: 44px; height: 60px; flex: none; }
+.hist-duelo.vencida { border-color: rgba(74,222,128,.6); }
+.hist-duelo.atual { border-color: #f472b6; box-shadow: 0 0 0 1px #f472b6, 0 0 16px rgba(244,114,182,.25); }
+.hist-duelo.bloqueada { opacity: .5; }
+.hist-duelo.bloqueada .adm-mini { filter: grayscale(1); }
+.hist-duelo button { margin-left: auto; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+.hist-duelo .hist-estado { margin-left: auto; }
+.hist-num { width: 24px; height: 24px; flex: none; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.hist-duelo-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
+.hist-duelo-txt b, .hist-duelo-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-duelo-txt small { color: var(--apagado); font-size: 11px; }
+.hist-duelo .hist-est { margin-left: 0; font-size: 12px; }
+.hist-lado { display: flex; flex-direction: column; gap: 8px; }
+.hist-lado .hist-fase { flex: none; }
+.hist-lado .hist-regra { margin: 0; }
+.hist-regras-tit { margin: 6px 0 0; }
+.hist-premio-final { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.35); border-radius: 12px; padding: 8px 12px; }
+.hist-premio-final > small { color: #fbbf24; font-weight: 700; }
+.hist-premio-linha { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 14px; }
+.hist-premio-linha .adm-mini { width: 40px; height: 54px; flex: none; }
+.hist-premio-linha small { color: var(--apagado); }
+.atributo.invertido, [data-atributo].invertido { outline: 2px dashed #38bdf8; outline-offset: -2px; }
+[data-atributo].invertido { position: relative; }
+[data-atributo].invertido::after { content: '⬇ menor vence'; position: absolute; top: -8px; right: 4px; font-size: 9px; line-height: 1; padding: 2px 5px; border-radius: 6px; background: #0c4a6e; color: #7dd3fc; font-weight: 700; pointer-events: none; }
+.amp-caixa.hist-caminho { align-items: stretch; width: min(1180px, 96vw); max-width: none; max-height: 94vh; overflow-y: auto; }
+@media (max-width: 900px) { .hist-mapa { grid-template-columns: 1fr; } }

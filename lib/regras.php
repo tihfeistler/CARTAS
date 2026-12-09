@@ -94,11 +94,48 @@ function regras_extras(array $e, int $lado, string $cartaId, array $cat, string 
     if ($st > 1) {
         $x['estrelas'] = ($st - 1) * (int)($d['bonus_estrela'] ?? 2);
     }
-    $rg = $e['historia']['regra'] ?? null; // modo História: regra do anime (bônus do inimigo num atributo)
-    if ($lado === 2 && ($rg['tipo'] ?? '') === 'bonus' && $atribId !== '' && $rg['atributo'] === $atribId) {
-        $x['regra'] = (int)$rg['valor'];
+    foreach (regras_hist($e) as $rg) { // modo História: regras do anime
+        if ($lado === 2 && $rg['tipo'] === 'bonus' && $atribId !== '' && $rg['atributo'] === $atribId) {
+            $x['regra'] = (int)$rg['valor']; // bônus do inimigo num atributo
+        }
+        if ($lado === 1 && $rg['tipo'] === 'casa' && ($cat[$cartaId]['titulo'] ?? '') === ($e['historia']['anime'] ?? '')) {
+            $x['casa'] = (int)$rg['valor']; // suas cartas do próprio anime ganham força
+        }
     }
     return $x;
+}
+
+/** Regras do anime no modo História (lista; partidas antigas tinham uma só, em 'regra'). */
+function regras_hist(array $e): array
+{
+    $h = $e['historia'] ?? null;
+    if (!$h) {
+        return [];
+    }
+    $l = $h['regras'] ?? (isset($h['regra']) ? [$h['regra']] : []);
+    return array_values(array_filter($l, fn($r) => is_array($r) && isset($r['tipo'])));
+}
+
+function regras_hist_tem(array $e, string $tipo): ?array
+{
+    foreach (regras_hist($e) as $r) {
+        if ($r['tipo'] === $tipo) {
+            return $r;
+        }
+    }
+    return null;
+}
+
+/** Atributo com as regras do anime aplicadas: "invertido" faz o menor valor vencer. */
+function regras_atributo_hist(array $e, array $atrib): array
+{
+    foreach (regras_hist($e) as $r) {
+        if ($r['tipo'] === 'invertido' && $r['atributo'] === $atrib['id']) {
+            $atrib['maior_vence'] = !$atrib['maior_vence'];
+            $atrib['invertido'] = true;
+        }
+    }
+    return $atrib;
 }
 
 function regras_nova(array $deck1, array $deck2, int $maxRodadas, int $agora = 0, int $segJogada = 0, array $d = []): array
@@ -186,7 +223,7 @@ function regras_comparar(array $c1, array $c2, array $atrib, array $d = [], arra
 function regras_habilidade_disponivel(array $e, int $jogador, array $cat, array $d): ?array
 {
     $topo = $e['montes'][(string)$jogador][0] ?? null;
-    if ($topo === null || $e['fim'] || $e['vez'] !== $jogador) {
+    if ($topo === null || $e['fim'] || $e['vez'] !== $jogador || regras_hist_tem($e, 'sem_golpe')) {
         return null;
     }
     $h = $cat[$topo]['habilidade'] ?? null;
@@ -251,9 +288,14 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     if (!$atrib) {
         throw new ErroJogo('Atributo inválido.');
     }
-    $rg = $e['historia']['regra'] ?? null;
-    if (($rg['tipo'] ?? '') === 'bloqueio' && $rg['atributo'] === $atribId) {
-        throw new ErroJogo('Regra desta fase (' . $rg['nome'] . '): ' . $atrib['nome'] . ' não pode ser escolhido.');
+    foreach (regras_hist($e) as $rg) {
+        if ($rg['tipo'] === 'bloqueio' && $rg['atributo'] === $atribId) {
+            throw new ErroJogo('Regra desta fase (' . $rg['nome'] . '): ' . $atrib['nome'] . ' não pode ser escolhido.');
+        }
+    }
+    $atrib = regras_atributo_hist($e, $atrib);
+    if ($rgEl = regras_hist_tem($e, 'elemento')) {
+        $d['bonus_elemento'] = (int)$rgEl['valor']; // vantagem de elemento mais forte neste anime
     }
     $j = (string)$jogador;
     $mods = ['1' => [], '2' => []];
@@ -282,7 +324,11 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
             $mods[$l]['extras'] = $x;
         }
     }
-    $r = regras_comparar($cat[$id1], $cat[$id2], $atrib, $d, $mods);
+    [$c1, $c2] = [$cat[$id1], $cat[$id2]];
+    if (regras_hist_tem($e, 'sem_capita')) { // a Capitã vira carta comum neste anime
+        $c1['mestra'] = $c2['mestra'] = false;
+    }
+    $r = regras_comparar($c1, $c2, $atrib, $d, $mods);
     $venc = $r['vencedor'];
     if ($venc !== 0) {
         $v = (string)$venc;

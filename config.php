@@ -166,16 +166,27 @@ $config = [
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],
-    // Modo história: fases por anime, em ordem; a 1ª vitória em cada fase paga as moedas; o chefe (a Capitã
-    // do anime) dá também uma carta do anime que o jogador não tem (até a raridade carta_max).
+    // Modo história: 12 combates por anime, em ordem: 11 duelos contra personagens do anime (sorteados para cada
+    // jogador quando o anime tem mais cartas) e o chefe (a Capitã, na versão mais forte que existir). A 1ª vitória
+    // em cada fase paga as moedas; vencer o chefe dá a carta básica dele. Estrelas: 'moedas_estrela' por estrela nova
+    // além da 1ª; todas as estrelas do anime abrem o baú ('bau_anime').
     'historia' => [
         'fases' => [
-            ['nome' => 'Desafio 1', 'nivel' => 'facil', 'moedas' => 60],
-            ['nome' => 'Desafio 2', 'nivel' => 'normal', 'moedas' => 90],
-            ['nome' => 'Desafio 3', 'nivel' => 'normal', 'moedas' => 120],
-            ['nome' => 'Chefe', 'nivel' => 'dificil', 'moedas' => 200],
+            ['nome' => 'Duelo 1', 'nivel' => 'facil', 'moedas' => 20],
+            ['nome' => 'Duelo 2', 'nivel' => 'facil', 'moedas' => 20],
+            ['nome' => 'Duelo 3', 'nivel' => 'facil', 'moedas' => 25],
+            ['nome' => 'Duelo 4', 'nivel' => 'normal', 'moedas' => 25],
+            ['nome' => 'Duelo 5', 'nivel' => 'normal', 'moedas' => 30],
+            ['nome' => 'Duelo 6', 'nivel' => 'normal', 'moedas' => 30],
+            ['nome' => 'Duelo 7', 'nivel' => 'normal', 'moedas' => 35],
+            ['nome' => 'Duelo 8', 'nivel' => 'normal', 'moedas' => 35],
+            ['nome' => 'Duelo 9', 'nivel' => 'normal', 'moedas' => 40],
+            ['nome' => 'Duelo 10', 'nivel' => 'dificil', 'moedas' => 45],
+            ['nome' => 'Duelo 11', 'nivel' => 'dificil', 'moedas' => 50],
+            ['nome' => 'Chefe', 'nivel' => 'dificil', 'moedas' => 150],
         ],
-        'carta_max' => 'epica',
+        'moedas_estrela' => 10,
+        'bau_anime' => 200,
     ],
     // Tutorial: partida guiada curta contra o computador, com cartas escolhidas para ensinar.
     'tutorial' => ['rodadas' => 8, 'cartas' => 5, 'premio' => 200],

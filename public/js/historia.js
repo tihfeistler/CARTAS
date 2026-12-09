@@ -1,17 +1,16 @@
-// Modo história: um caminho por anime (3 desafios + chefe). A 1ª vitória em cada fase paga moedas;
-// o chefe dá uma carta do anime que você ainda não tem.
+// Modo história: um caminho por anime (11 duelos + chefe). A 1ª vitória em cada fase paga moedas;
+// vencer o chefe dá a carta básica dele. Cada anime tem 2 regras próprias.
 const NIVEL_NOME = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
 let HIST_FILTRO = 'todos';
 
 async function telaHistoria(animeAberto) {
   const j = await api('partida', 'historia', { _get: {} });
-  const rar = RARIDADE_NOME[j.carta_max] || j.carta_max;
   j.animes.sort((x, y) => (y.anime === j.destaque) - (x.anime === j.destaque));
   tela.innerHTML = `<section class="historia">
     <div class="cabecalho"><h2>📖 Modo História <small>${j.concluidos} de ${j.animes.length} animes concluídos</small></h2>
       <div class="barra"><span style="width:${(100 * j.concluidos / j.animes.length).toFixed(1)}%"></span></div>
-      <p class="sub">Escolha um anime e enfrente 3 desafios e o chefe (a Capitã do anime), um de cada vez. A 1ª vitória em cada fase paga moedas extras,
-        e vencer o chefe dá uma carta desse anime que você ainda não tem (até ${rar}). Cada anime tem uma <b>regra especial</b> 📜.</p>
+      <p class="sub">Escolha um anime e enfrente <b>11 duelos</b> contra personagens dele e depois o <b>chefe</b>, um de cada vez. A 1ª vitória em cada fase paga moedas extras,
+        e vencer o chefe dá a <b>carta do chefe</b>. Cada anime tem <b>2 regras próprias</b> 📜 que mudam a estratégia: atributo proibido, menor valor vence, sem golpes...</p>
       <p class="sub hist-est-ajuda">⭐ Estrelas por fase: ★ vencer · ★★ vencer 60% das rodadas · ★★★ vencer 75%. Cada estrela nova vale 🪙 ${j.moedas_estrela};
         todas as estrelas de um anime abrem o baú dele (🪙 ${j.bau_anime}). Você tem <b>${j.estrelas} de ${j.estrelas_max} ★</b>.</p>
       ${filtroBuscaHTML()}
@@ -32,7 +31,7 @@ async function telaHistoria(animeAberto) {
         <span class="hist-txt"><b>${esc(a.emblema)} ${esc(a.anime)}</b>
           <span class="hist-pips">${a.fases.map((f) => `<i class="${f.vencida ? 'ok' : ''} ${f.chefe ? 'chefe' : ''}">${f.chefe ? '👑' : ''}</i>`).join('')}</span>
           <small>${feito ? '✅ Concluído' : a.vencidas ? `Fase ${a.vencidas + 1} de ${a.total}` : 'Não começado'}${chefe ? ` · Chefe: ${esc(chefe.nome)}` : ''}</small>
-          <small class="hist-mini-est">★ ${a.estrelas}/${a.estrelas_max}${a.regra ? ` · 📜 ${esc(a.regra.nome)}` : ''}</small></span></button>`;
+          <small class="hist-mini-est">★ ${a.estrelas}/${a.estrelas_max}${a.regras.length ? ` · 📜 ${a.regras.map((r) => esc(r.nome)).join(' · ')}` : ''}</small></span></button>`;
     }).join('') || '<p class="vazio">Nenhum anime com esse filtro.</p>';
   };
   tela.querySelectorAll('[data-hf]').forEach((b) => {
@@ -42,36 +41,51 @@ async function telaHistoria(animeAberto) {
   ligarBusca(desenhar);
   $('#hist-grade').onclick = (e) => {
     const b = e.target.closest('[data-anime]');
-    if (b) abrirCaminho(j.animes.find((a) => a.anime === b.dataset.anime), rar);
+    if (b) abrirCaminho(j.animes.find((a) => a.anime === b.dataset.anime));
   };
   desenhar();
   if (animeAberto) {
     const a = j.animes.find((x) => x.anime === decodeURIComponent(animeAberto));
-    if (a) abrirCaminho(a, rar);
+    if (a) abrirCaminho(a);
   }
 }
 
-// Janela com o caminho do anime: as 4 fases lado a lado
-function abrirCaminho(a, rar) {
+const REGRA_ICONE = { bonus: '💪', bloqueio: '🚫', energia: '⚡', invertido: '🔃', casa: '🏠', elemento: '🔥', sem_capita: '👑', sem_golpe: '💥' };
+const regrasHTML = (regras) => (regras || []).map((r) => `<div class="hist-regra"><b>${REGRA_ICONE[r.tipo] || '📜'} ${esc(r.nome)}</b><span>${esc(r.texto)}</span></div>`).join('');
+
+// Janela com o caminho do anime: os 11 duelos em grade e o chefe ao lado, com as regras e o prêmio final
+function abrirCaminho(a) {
   fecharAmpliada();
   const div = document.createElement('div');
   div.id = 'ampliada';
+  const duelos = a.fases.filter((f) => !f.chefe);
+  const chefe = a.fases[a.fases.length - 1];
+  const cc = S.cartas[chefe.lider];
+  const premio = S.cartas[a.premio];
+  const botao = (f) => (f.liberada ? `<button class="${f.vencida ? '' : 'principal'}" data-fase="${f.fase}">${f.vencida ? '↻ De novo' : '▶ Jogar'}</button>` : '<span class="hist-estado">🔒</span>');
+  const estrelas = (f) => `<span class="hist-est">${[1, 2, 3].map((i) => `<i class="${i <= f.estrelas ? 'on' : ''}">★</i>`).join('')}</span>`;
   div.innerHTML = `<div class="amp-caixa hist-caminho">
     <h2>${esc(a.emblema)} ${esc(a.anime)} <small>${a.vencidas} de ${a.total} fases vencidas · ★ ${a.estrelas}/${a.estrelas_max}</small></h2>
-    ${a.regra ? `<div class="hist-regra"><b>📜 Regra do anime: ${esc(a.regra.nome)}</b><span>${esc(a.regra.texto)}</span></div>` : ''}
-    <div class="hist-fases">${a.fases.map((f) => {
-      const c = S.cartas[f.lider];
-      const estado = f.vencida ? '<span class="hist-estado ok">✅ Vencida</span>' : f.liberada ? '' : '<span class="hist-estado">🔒 Vença a fase anterior</span>';
-      return `<div class="hist-fase ${f.chefe ? 'chefe' : ''} ${f.liberada ? '' : 'bloqueada'} ${f.vencida ? 'vencida' : ''}">
-        <div class="hist-fase-topo">${f.chefe ? '👑 Chefe' : esc(f.nome)}<span class="hist-est">${[1, 2, 3].map((i) => `<i class="${i <= f.estrelas ? 'on' : ''}">★</i>`).join('')}</span></div>
-        ${c ? cartaHTML(c, { atributos: S.atributos, pequena: true }) : ''}
-        <div class="hist-fase-info"><small>Nível ${NIVEL_NOME[f.nivel] || f.nivel}</small>
-          <small>${f.vencida ? 'Prêmio já recebido' : `1ª vitória: 🪙 +${f.moedas}${f.chefe ? ` + 🎁 carta nova (até ${rar})` : ''}`}</small>
-          ${estado}
-          ${f.liberada ? `<button class="principal" data-fase="${f.fase}">${f.vencida ? '↻ Jogar de novo' : '▶ Jogar'}</button>` : ''}</div>
-      </div>`;
-    }).join('<span class="hist-seta">➜</span>')}</div>
-    ${a.premio_faltam ? '' : '<p class="sub">Você já tem todas as cartas deste anime que o chefe pode dar: ele dá uma repetida.</p>'}
+    <div class="hist-mapa">
+      <div class="hist-duelos">${duelos.map((f) => {
+        const c = S.cartas[f.lider];
+        return `<div class="hist-duelo ${f.liberada ? '' : 'bloqueada'} ${f.vencida ? 'vencida' : ''} ${f.liberada && !f.vencida ? 'atual' : ''}">
+          <span class="hist-num">${f.fase}</span>${c ? miniCarta(c) : ''}
+          <span class="hist-duelo-txt"><b>${esc(c ? c.nome : '?')}</b>${c && c.versao ? `<small>${esc(c.versao)}</small>` : ''}
+            <small>${NIVEL_NOME[f.nivel] || f.nivel} · ${f.vencida ? '✅' : `🪙 ${f.moedas}`}</small>${estrelas(f)}</span>${botao(f)}</div>`;
+      }).join('')}</div>
+      <div class="hist-lado">
+        <div class="hist-fase chefe ${chefe.liberada ? '' : 'bloqueada'} ${chefe.vencida ? 'vencida' : ''}">
+          <div class="hist-fase-topo">👑 Chefe ${estrelas(chefe)}</div>
+          ${cc ? cartaHTML(cc, { atributos: S.atributos, pequena: true }) : ''}
+          <div class="hist-fase-info"><small>Nível ${NIVEL_NOME[chefe.nivel] || chefe.nivel} · ${chefe.vencida ? 'Prêmio já recebido' : `1ª vitória: 🪙 +${chefe.moedas}`}</small>
+            ${chefe.liberada ? botao(chefe) : '<span class="hist-estado">🔒 Vença os 11 duelos</span>'}</div>
+        </div>
+        ${premio ? `<div class="hist-premio-final"><small>🎁 Prêmio por vencer o chefe</small><div class="hist-premio-linha">${miniCarta(premio)}<span><b>${esc(premio.nome)}</b>${premio.versao ? ` <small>${esc(premio.versao)}</small>` : ''}<br>
+          <small>${RARIDADE_NOME[premio.raridade]}${premio.mestra ? ' · 👑 Capitã' : ''}${a.premio_tem ? ' · você já tem (vem repetida)' : ''}</small></span></div></div>` : ''}
+        <h4 class="hist-regras-tit">📜 Regras de ${esc(a.anime)}</h4>${regrasHTML(a.regras)}
+      </div>
+    </div>
     <button data-fechar>Fechar</button></div>`;
   document.body.appendChild(div);
   div.onclick = async (e) => {
@@ -90,9 +104,9 @@ function falaAntes(div, a, f, voltar) {
   const antes = caixa.innerHTML;
   caixa.innerHTML = `<div class="hist-dialogo ${f.chefe ? 'chefe' : ''}">
     <div class="hist-dlg-carta">${c ? cartaHTML(c, { atributos: S.atributos, pequena: true }) : ''}</div>
-    <div class="hist-dlg-txt"><small>${f.chefe ? '👑 Chefe' : esc(f.nome)} · ${esc(a.anime)}</small><h3>${esc(c ? c.nome : '?')}</h3>
+    <div class="hist-dlg-txt"><small>${f.chefe ? '👑 Chefe' : `${esc(f.nome)} de ${a.total - 1}`} · ${esc(a.anime)}</small><h3>${esc(c ? c.nome : '?')}</h3>
       <div class="hist-balao"><p>“${esc(f.fala)}”</p></div>
-      ${a.regra ? `<div class="hist-regra"><b>📜 ${esc(a.regra.nome)}</b><span>${esc(a.regra.texto)}</span></div>` : ''}
+      ${regrasHTML(a.regras)}
       <div class="linha"><button class="principal" data-lutar>⚔️ Lutar!</button><button data-voltar>Voltar</button></div></div></div>`;
   caixa.querySelector('[data-voltar]').onclick = (e) => { e.stopPropagation(); caixa.innerHTML = antes; voltar(); };
   caixa.querySelector('[data-lutar]').onclick = async (e) => {

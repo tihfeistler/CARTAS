@@ -26,7 +26,8 @@ function ia_notas(array $carta, array $atributos, callable $percentil): array
     $notas = [];
     foreach ($atributos as $a) {
         $v = (float)$carta['valores'][$a['id']];
-        $notas[$a['id']] = $percentil($a['id'], $v);
+        $pc = $percentil($a['id'], $v);
+        $notas[$a['id']] = empty($a['invertido']) ? $pc : 1 - $pc; // regra do modo História: o menor vence
     }
     arsort($notas);
     return $notas;
