@@ -57,6 +57,7 @@ function api(callable $acoes): void
             $entrada = json_decode(file_get_contents('php://input') ?: '{}', true) ?: [];
         }
         $acao = (string)($_GET['acao'] ?? $entrada['acao'] ?? '');
+        atualizacoes_vencidas();
         $res = $acoes($acao, $entrada, $metodo);
         responder(['ok' => true] + ($res ?? []));
     } catch (ErroJogo $e) {
@@ -66,6 +67,27 @@ function api(callable $acoes): void
         error_log('[cartas] ' . $e->getMessage());
         responder(['ok' => false, 'erro' => 'Erro no banco de dados. Rodou o instalar.php?'], 500);
     }
+}
+
+/** Atualizações de balanceamento agendadas cuja hora chegou entram em vigor (lib/atualizacoes.php). Consulta leve. */
+function atualizacoes_vencidas(): void
+{
+    static $feito = false;
+    if ($feito) {
+        return;
+    }
+    $feito = true;
+    try {
+        $st = db()->prepare("SELECT 1 FROM atualizacoes WHERE status = 'agendada' AND vigor <= ? LIMIT 1");
+        $st->execute([time()]);
+        if (!$st->fetchColumn()) {
+            return;
+        }
+    } catch (PDOException $e) {
+        return; // instalação antiga, sem a tabela (rodar o instalar.php)
+    }
+    require_once __DIR__ . '/atualizacoes.php';
+    atu_aplicar_vencidas();
 }
 
 function iniciar_sessao(): void

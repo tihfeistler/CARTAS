@@ -123,7 +123,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos,
+  ({ lobby: telaLobby, colecao: telaColecao, deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);

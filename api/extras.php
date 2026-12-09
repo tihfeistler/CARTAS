@@ -31,7 +31,15 @@ api(function (string $acao, array $in, string $metodo) {
                     require_once __DIR__ . '/../lib/torneio.php';
                     return tn_resumo($uid);
                 })(),
+                'atualizacao' => (function () {
+                    require_once __DIR__ . '/../lib/atualizacoes.php';
+                    return atu_resumo();
+                })(),
                 'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
+
+        case 'atualizacoes': // notas da atualização: as próximas (já avisadas) e as últimas aplicadas
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            return atu_publicas();
 
         case 'presentes_vistos':
             db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);

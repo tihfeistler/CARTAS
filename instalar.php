@@ -82,6 +82,9 @@ try {
     if (!in_array('criada_admin', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE cartas ADD COLUMN criada_admin TINYINT(1) NOT NULL DEFAULT 0');
     }
+    if (!in_array('atualizacao_id', $pdo->query('SHOW COLUMNS FROM carta_ajustes')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE carta_ajustes ADD COLUMN atualizacao_id INT NULL');
+    }
     // Arenas e versos do config.php entram no banco uma vez (edições feitas no painel são mantidas).
     $stV = $pdo->prepare('INSERT IGNORE INTO itens_visuais (tipo, id, nome, anime, icone, preco, ordem) VALUES (?, ?, ?, ?, ?, ?, ?)');
     foreach (['arena' => 'arenas', 'verso' => 'versos'] as $tipoV => $chaveV) {

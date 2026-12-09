@@ -178,6 +178,10 @@ api(function (string $acao, array $in, string $metodo) {
             $c = (string)($_GET['carta'] ?? '');
             return ['ajustes' => aj_historico($c === '' ? null : $c, max(1, min(90, (int)($_GET['dias'] ?? 14)))),
                 'atual' => $c === '' ? null : aj_atual($c),
+                'atualizacoes' => $c === '' ? null : (function () use ($c) {
+                    require_once __DIR__ . '/../lib/atualizacoes.php';
+                    return atu_da_carta($c);
+                })(),
                 'limites' => ['atributo' => aj_limites('x'), 'golpe_valor' => aj_limites('golpe_valor'), 'golpe_custo' => aj_limites('golpe_custo')]];
 
         case 'ajustar': // muda atributos/golpe de uma carta pelas Estatísticas
@@ -191,6 +195,46 @@ api(function (string $acao, array $in, string $metodo) {
             require_once __DIR__ . '/../lib/ajustes.php';
             aj_desfazer((int)($in['id'] ?? 0));
             return [];
+
+        case 'atualizacoes': // atualizações de balanceamento (agendadas, com notas)
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            return ['atualizacoes' => atu_admin(), 'agora' => time()];
+
+        case 'atu_criar':
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            $id = atu_criar(usuario_id(), (string)($in['titulo'] ?? ''), (string)($in['notas'] ?? ''), (int)($in['vigor'] ?? 0));
+            return ['id' => $id, 'atualizacoes' => atu_admin()];
+
+        case 'atu_editar':
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            atu_editar((int)($in['id'] ?? 0), (string)($in['titulo'] ?? ''), (string)($in['notas'] ?? ''), (int)($in['vigor'] ?? 0));
+            return ['atualizacoes' => atu_admin()];
+
+        case 'atu_status': // publicar aviso (agendada), voltar para rascunho ou cancelar
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            atu_status((int)($in['id'] ?? 0), (string)($in['status'] ?? ''));
+            return ['atualizacoes' => atu_admin()];
+
+        case 'atu_planejar': // coloca as mudanças de uma carta numa atualização (valem só na data)
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            $n = atu_planejar((int)($in['id'] ?? 0), (string)($in['carta'] ?? ''), (array)($in['valores'] ?? []), (string)($in['motivo'] ?? ''));
+            return ['mudou' => $n];
+
+        case 'atu_tirar':
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            atu_tirar_item((int)($in['item'] ?? 0));
+            return ['atualizacoes' => atu_admin()];
+
+        case 'atu_aplicar': // aplica agora, sem esperar a data
+            $post();
+            require_once __DIR__ . '/../lib/atualizacoes.php';
+            $n = atu_aplicar((int)($in['id'] ?? 0), usuario_id());
+            return ['mudou' => $n, 'atualizacoes' => atu_admin()];
 
         case 'compras': // compras com dinheiro (Mercado Pago) e liberações à mão
             require_once __DIR__ . '/../lib/passe.php';

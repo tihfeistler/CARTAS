@@ -492,6 +492,7 @@ CREATE TABLE IF NOT EXISTS carta_ajustes (
   admin_id INT NULL,
   criado DATETIME NOT NULL,
   desfeito TINYINT(1) NOT NULL DEFAULT 0,
+  atualizacao_id INT NULL,
   INDEX (carta_id, campo), INDEX (criado)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -513,4 +514,31 @@ CREATE TABLE IF NOT EXISTS compras (
   criado INT NOT NULL,
   atualizado INT NOT NULL,
   INDEX (usuario_id), INDEX (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Atualizações (notas de balanceamento): o admin planeja ajustes de cartas com data para entrar em vigor.
+-- status: rascunho (só o admin vê), agendada (jogadores já veem o aviso e as notas), aplicada, cancelada.
+-- vigor = momento (Unix) em que os ajustes passam a valer.
+CREATE TABLE IF NOT EXISTS atualizacoes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(80) NOT NULL,
+  notas TEXT NOT NULL,
+  vigor INT NOT NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'rascunho',
+  admin_id INT NULL,
+  criado DATETIME NOT NULL,
+  aplicada DATETIME NULL,
+  INDEX (status, vigor)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Mudanças planejadas de cada atualização (antes = valor quando foi planejada, e na aplicação vira o valor daquele momento).
+CREATE TABLE IF NOT EXISTS atualizacao_itens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  atualizacao_id INT NOT NULL,
+  carta_id VARCHAR(40) NOT NULL,
+  campo VARCHAR(20) NOT NULL,
+  antes INT NOT NULL,
+  depois INT NOT NULL,
+  motivo VARCHAR(200) NOT NULL DEFAULT '',
+  UNIQUE (atualizacao_id, carta_id, campo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

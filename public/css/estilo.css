@@ -1337,3 +1337,33 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .adm-lib { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .adm-lib input { flex: 1; min-width: 200px; width: auto; text-transform: none; }
 .adm-lib input::placeholder { text-transform: none; }
+
+/* ---------- Notas da atualização ---------- */
+.atu { margin-bottom: 16px; }
+.atu.futura { border-color: #fbbf2466; background: linear-gradient(160deg, #2a2245, var(--painel) 60%); }
+.atu-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.atu-topo h2 { margin: 0; }
+.atu-quando { text-align: right; font-size: 14px; } .atu-quando small { display: block; color: var(--apagado); }
+.atu-notas { margin: 12px 0; padding: 12px 14px; border-left: 3px solid #fbbf24; background: #0002; border-radius: 0 8px 8px 0; line-height: 1.5; }
+.atu-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.atu-carta { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--borda); border-radius: 10px; background: #0002; }
+.atu-carta .adm-mini { width: 54px; height: 64px; flex: none; }
+.atu-carta-info { flex: 1; min-width: 0; }
+.atu-carta ul { margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.atu-carta li { padding: 2px 0; } .atu-carta li > span { color: var(--apagado); }
+.atu-tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--painel2); border: 1px solid var(--borda); white-space: nowrap; }
+.atu-tag.sobe { color: var(--ok); border-color: #34d39966; } .atu-tag.desce { color: var(--ruim); border-color: #f8717166; }
+.atu-tirar { padding: 0 6px; font-size: 12px; }
+.atu-adm { margin-bottom: 10px; } .atu-adm summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.atu-adm.cancelada, .atu-adm.aplicada { opacity: .8; }
+.atu-st { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--painel2); }
+.atu-adm.agendada .atu-st { color: #fbbf24; } .atu-adm.aplicada .atu-st { color: var(--ok); }
+.atu-nova { margin-bottom: 12px; } .atu-nova summary { cursor: pointer; }
+.atu-form { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin: 10px 0; }
+.atu-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--apagado); }
+.atu-form-notas { grid-column: 1 / -1; } .atu-form textarea { resize: vertical; font: inherit; }
+.aj-quando { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.aj-planejado { list-style: none; padding: 0; margin: 4px 0 10px; font-size: 14px; } .aj-planejado li { padding: 3px 0; }
+.atu-form textarea, .aj-quando select { background: #0005; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 8px 10px; font: inherit; }
+.aj-quando select option { background: #1a1030; }
+.aj-acoes a.discreto { color: var(--apagado); font-size: 13px; }
