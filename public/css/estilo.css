@@ -1598,3 +1598,6 @@ button.bt-fundir { border-color: var(--destaque2); }
 .alb-secoes { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; background: #3b2412; border-left: 2px solid #8a5a2b; border-right: 2px solid #8a5a2b; }
 .alb-secoes button { padding: 3px 10px; font-size: 12px; color: #e8c97a; border-color: transparent; background: transparent; }
 .alb-secoes button.ativa { color: #fbe7a1; border-color: #b8862f; background: #00000030; }
+.alb-folha.em-branco { justify-content: center; }
+.alb-folha.em-branco .alb-folha-topo { visibility: hidden; }
+.alb-fim { flex: 1; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; letter-spacing: .3em; font-size: 13px; color: #fbe7a1; text-shadow: 0 1px 3px #000; opacity: .8; }

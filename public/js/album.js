@@ -156,7 +156,9 @@ function livroHTML(a) {
   const lista = folhasDoAlbum(a);
   const folhas = lista.length;
   const porVez = window.innerWidth > 900 ? 2 : 1; // duas folhas abertas no PC
-  const ini = Math.min(ALB.folha, Math.max(0, folhas - porVez));
+  // o par aberto sempre começa num múltiplo de porVez: nunca repete uma folha já mostrada
+  const ini = Math.floor(Math.min(ALB.folha, folhas - 1) / porVez) * porVez;
+  ALB.folha = ini;
   const folhaHTML = (f) => {
     const fo = lista[f];
     const ids = fo.ids;
@@ -179,7 +181,7 @@ function livroHTML(a) {
   const atual = lista[ini]?.secao;
   const atalhos = inicios.length > 1 ? `<div class="alb-secoes">${inicios.map((x) => `<button class="discreto ${x.secao === atual || lista[Math.min(folhas - 1, ini + porVez - 1)]?.secao === x.secao ? 'ativa' : ''}" data-folha="${x.folha}">${x.grupo ? '🔗 ' + esc(x.titulo) : '📖 Todas as cartas'}</button>`).join('')}</div>` : '';
   const abertas = [];
-  for (let f = ini; f < Math.min(folhas, ini + porVez); f++) abertas.push(folhaHTML(f));
+  for (let f = ini; f < ini + porVez; f++) abertas.push(f < folhas ? folhaHTML(f) : '<div class="alb-folha em-branco"><div class="alb-folha-topo"><span>&nbsp;</span><span></span></div><div class="alb-fim">✦ fim do álbum ✦</div></div>');
   return `<div class="alb-capa"><h3>${esc(a.emblema || '📖')} ${esc(a.nome)}</h3>
       <span>${a.tenho} de ${a.total} cartas coladas${a.tipo !== 'anime' ? ` · ${a.animes.map(esc).join(', ')}` : ''}</span>
       ${a.resgatado ? '<span class="ok">✓ Prêmio resgatado</span>'
@@ -209,6 +211,8 @@ function clicarSeta(b) {
 // ---------- Virar a folha: animação de página (a folha gira no meio do livro) + som ----------
 let ALB_VIRANDO = false;
 function virarFolha(nova, outroAlbum = null, paraFrente = null) {
+  const pv = window.innerWidth > 900 ? 2 : 1;
+  if (!outroAlbum) nova = Math.floor(nova / pv) * pv;
   if (ALB_VIRANDO || (nova === ALB.folha && !outroAlbum)) return;
   const pag = tela.querySelector('.alb-paginas');
   const velhas = pag ? [...pag.querySelectorAll('.alb-folha')] : [];
@@ -243,7 +247,7 @@ function virarFolha(nova, outroAlbum = null, paraFrente = null) {
   const fim = () => { camada.remove(); ALB_VIRANDO = false; };
   const folha = camada.querySelector('.alb-folha-virando');
   folha.addEventListener('animationend', (ev) => ev.target === folha && fim());
-  setTimeout(() => camada.isConnected && fim(), 1200);
+  setTimeout(() => camada.isConnected && fim(), 900);
 }
 
 // setas do teclado viram a folha quando um álbum está aberto
