@@ -27,6 +27,10 @@ api(function (string $acao, array $in, string $metodo) {
                     return ['nivel' => $ps['nivel'], 'max' => $ps['max'], 'prontos' => $ps['prontos'], 'premium' => $ps['premium'],
                         'progresso' => (int)round(100 * $ps['no_nivel'] / max(1, $ps['pontos_nivel']))];
                 })(),
+                'torneio' => (function () use ($uid) {
+                    require_once __DIR__ . '/../lib/torneio.php';
+                    return tn_resumo($uid);
+                })(),
                 'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
 
         case 'presentes_vistos':

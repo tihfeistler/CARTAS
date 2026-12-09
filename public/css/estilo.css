@@ -1232,3 +1232,35 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .brilho-lendaria > .carta, .brilho-mitica > .carta, .brilho-divina > .carta { animation: brilho-forte 1.6s ease-in-out infinite; }
 .brilho-lendaria > .carta { --b: #fbbf24; } .brilho-mitica > .carta { --b: #f43f5e; } .brilho-divina > .carta { --b: #fff3b0; }
 @keyframes brilho-forte { 0%, 100% { box-shadow: 0 0 18px var(--b); } 50% { box-shadow: 0 0 40px var(--b), 0 0 80px color-mix(in srgb, var(--b) 50%, transparent); } }
+
+/* ---------- Torneio de fim de semana ---------- */
+.torneio { margin-bottom: 18px; border-color: #fbbf2466; background: linear-gradient(160deg, #2a1745, var(--painel) 60%); }
+.tn-topo { display: block; }
+.tn-topo h2 { margin: 0 0 4px; } .tn-topo h2 small { font-size: 14px; color: var(--apagado); font-weight: 500; }
+.tn-premios { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; margin: 4px 0 6px; }
+.tn-premios span { background: var(--painel2); border: 1px solid var(--borda); border-radius: 999px; padding: 4px 12px; }
+.tn-status { font-size: 15px; }
+.tn-campeao b { color: #fde047; }
+.tn-bt { font-size: 16px; padding: 10px 22px; }
+.tn-espera { margin-top: 8px; color: var(--destaque2); }
+.tn-admin { margin-top: 8px; font-size: 12px; opacity: .8; }
+.tn-chave { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 16px; }
+.tn-fase h4 { margin: 0 0 8px; text-align: center; font-size: 14px; } .tn-fase h4 small { display: block; color: var(--apagado); font-weight: 500; font-size: 11px; }
+.tn-fase.atual h4 { color: #fde047; }
+.tn-jogos { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; height: calc(100% - 44px); min-height: 280px; }
+.tn-jogo { position: relative; border: 1px solid var(--borda); border-radius: 10px; overflow: hidden; background: #0003; }
+.tn-fase.atual .tn-jogo:not(.vazio) { border-color: #fde04788; }
+.tn-jogo.jogando { box-shadow: 0 0 12px #34d39966; border-color: var(--ok); }
+.tn-nome { padding: 6px 10px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn-nome + .tn-nome { border-top: 1px solid var(--borda); }
+.tn-nome.eu { color: #fde047; font-weight: 700; }
+.tn-nome.venceu { background: #34d39922; font-weight: 700; } .tn-nome.venceu::after { content: ' ✔'; color: var(--ok); }
+.tn-nome.perdeu { opacity: .45; text-decoration: line-through; }
+.tn-nome small { color: var(--apagado); font-weight: 500; }
+.tn-jogo.vazio { opacity: .35; }
+.tn-ao-vivo { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 10px; color: var(--ok); }
+.tn-trofeu { margin: auto 0; text-align: center; padding: 18px 8px; border-radius: 12px; font-weight: 800; font-size: 16px;
+  background: radial-gradient(circle, #fde04733, transparent 70%); border: 1px dashed #fde04788; }
+.tn-trofeu::before { content: '🏆'; display: block; font-size: 40px; }
+.chip.torneio { background: #fde04722; border-color: #fde04788; color: #fde047; }
+.tn-fim { color: #fde047; font-weight: 600; }

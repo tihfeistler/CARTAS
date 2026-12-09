@@ -230,6 +230,16 @@ $config = [
             [['verso', 'passe-neve', 'Floco de Neve', '❄️', '#bae6fd', '#0c1a33'], ['verso', 'passe-fenix', 'Fênix', '🔥', '#fb923c', '#2a0a0a'], ['arena', 'passe-ceu', 'Céu Flutuante', '☁️', '#a5b4fc', '#111633']],
         ],
     ],
+    // Torneio automático de fim de semana: chave de 8 (mata-mata). Inscrição a semana toda até sábado 15h (Brasília).
+    // Vagas que sobram são completadas por rivais automáticos. Cada fase tem prazo (horas contadas a partir de sábado 0h):
+    // quem não jogar até o prazo perde por W.O. As partidas são Online casual (não mexem nos pontos do ranqueado).
+    'torneio' => [
+        'vagas' => 8, 'inscricao' => 200, 'inicio_hora' => 15,
+        'rodadas_ate' => [22, 36, 46],   // quartas até sáb 22h, semifinal até dom 12h, final até dom 22h
+        'premios' => [1 => 1500, 2 => 700, 3 => 300],  // campeão, vice, semifinalistas
+        'item_campeao' => ['verso', 'taca-torneio', 'Taça do Torneio', '🏆', '#fde047', '#3b0764'],
+        'pronto_seg' => 25,               // contra outra pessoa: os dois precisam estar prontos ao mesmo tempo
+    ],
 ];
 if (is_file(__DIR__ . '/config.local.php')) {
     $config = array_replace($config, require __DIR__ . '/config.local.php');

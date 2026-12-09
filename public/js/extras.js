@@ -63,9 +63,17 @@ async function novidadesLobby() {
   }
   j.eventos.forEach((e, i) => partes.push(linha('🎉', `<b>${esc(e.nome)}</b>`, `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`,
     [['Ver', e.tipo === 'moedas' ? 'evento:' + i : 'ir:loja']], 'evento')));
+  if (j.torneio && j.torneio.status !== 'cancelado') {
+    const tn = j.torneio;
+    const txt = tn.status === 'inscricoes' ? (tn.inscrito ? `Você está inscrito · começa ${quandoTn(tn.inicio)}` : `Inscrições abertas · ${tn.inscritos}/${tn.vagas} · 🪙 ${tn.inscricao}`)
+      : tn.status === 'andamento' ? (tn.situacao === 'jogar' ? `Sua partida: ${esc(tn.meu_jogo.fase)} contra ${esc(tn.meu_jogo.rival)}!` : tn.situacao === 'classificado' ? 'Você passou de fase!' : `${esc(tn.fase)} em andamento`)
+      : `Campeão: ${esc(tn.campeao || '?')}`;
+    const pronto = tn.status === 'andamento' && tn.situacao === 'jogar';
+    partes.push(linha('🏆', '<b>Torneio do fim de semana</b>', txt, [[pronto ? 'Jogar' : tn.status === 'inscricoes' && !tn.inscrito ? 'Inscrever' : 'Ver', 'ir:campeonatos', pronto]], pronto ? 'pronta' : ''));
+  }
   if (j.passe) {
     const ps = j.passe;
-    partes.push(linha('🎟️', `<b>Passe · nível ${ps.nivel}/${ps.max}</b>${ps.premium ? ' <span class="ps-tag mini">👑</span>' : ''}`,
+    partes.push(linha('🎟️', `<b>Passe · nível ${ps.nivel}/${ps.max}</b>${ps.premium ? ' 👑' : ''}`,
       `${ps.prontos ? `${ps.prontos} prêmio(s) para resgatar!` : ps.nivel >= ps.max ? 'Passe completo!' : `${ps.progresso}% para o próximo nível`}<i class="lb-ps-barra"><span style="width:${ps.nivel >= ps.max ? 100 : ps.progresso}%"></span></i>`,
       [[ps.prontos ? 'Resgatar' : 'Ver', 'ir:passe', !!ps.prontos]], ps.prontos ? 'pronta' : ''));
   }
@@ -246,13 +254,14 @@ function premiosCamp(c) {
 }
 async function telaCampeonatos() {
   const j = await api('extras', 'campeonatos', { _get: {} });
-  tela.innerHTML = `<section><div class="cabecalho"><h2>Campeonatos</h2>
+  tela.innerHTML = `<section><div id="torneio-caixa"><p class="sub">Carregando o torneio...</p></div><div class="cabecalho"><h2>Campeonatos</h2>
     <p class="sub">Inscreva-se e jogue partidas <b>online ou em sala</b> contra outros inscritos durante o campeonato. Vitória vale 3 pontos e empate 1. No fim, os primeiros colocados ganham os prêmios.</p></div>
     ${j.campeonatos.map((c) => `<div class="painel camp">
       <h3>${esc(c.nome)} ${c.status === 'encerrado' ? '<small class="tag">encerrado</small>' : ''}</h3>
       <p>${esc(c.descricao)}</p><p class="sub">${dataBR(c.inicio)} até ${dataBR(c.fim)}${c.premios.length ? ' · Prêmios: ' + premiosCamp(c) : ''}</p>
       ${c.status === 'aberto' ? (c.inscrito ? '<p class="ok">Você está inscrito.</p>' : `<button class="principal" data-inscrever="${c.id}">Inscrever-me</button>`) : ''}
       ${tabelaCamp(c)}</div>`).join('') || '<p class="vazio">Nenhum campeonato por enquanto.</p>'}</section>`;
+  painelTorneio($('#torneio-caixa'));
   tela.querySelectorAll('[data-inscrever]').forEach((b) => (b.onclick = async () => {
     try { await api('extras', 'inscrever', { id: +b.dataset.inscrever }); aviso('Inscrição feita!', 'ok'); telaCampeonatos(); } catch (e) { aviso(e.message); }
   }));

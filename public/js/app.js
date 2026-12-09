@@ -720,6 +720,7 @@ function mostrarPartida(p) {
   const ex = g.extras_carta || {};
   const chips = [];
   if (rg) chips.push(`<span class="chip regra" title="${esc(rg.texto)}">📜 ${esc(rg.nome)}</span>`);
+  if (p.torneio) chips.push(`<span class="chip torneio">🏆 Torneio · ${esc(p.torneio.fase)}</span>`);
   if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
@@ -1092,6 +1093,8 @@ function fimDePartida(p, g) {
     ${pr && p.modo === 'online' && !p.casual ? `<p class="rq-delta ${pr.pontos >= 0 ? 'sobe' : 'desce'}">🏆 ${pr.pontos > 0 ? '+' : pr.pontos < 0 ? '−' : ''}${Math.abs(pr.pontos)} pontos no ranqueado
       <small>${pr.dif_rival > 50 ? 'rival mais forte que você' : pr.dif_rival < -50 ? 'rival mais fraco que você' : 'rival do seu nível'}</small></p>` : ''}
     ${pr && pr.destaque ? `<p class="dq-bonus">⭐ +${pr.destaque}% pelo anime da semana no deck</p>` : ''}
+    ${p.torneio ? `<p class="tn-fim">🏆 Torneio · ${esc(p.torneio.fase)}: ${g.fim.resultado === 'vitoria' ? 'você passou!' : g.fim.resultado === 'derrota' ? 'você foi eliminado.' : 'empate: passa quem venceu mais rodadas.'}</p>
+      <button class="principal" data-ir="campeonatos">Ver a chave do torneio</button>` : ''}
     ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}`;
   coachTutorial(p, g, 'fim');
   if (p.tutorial) S.tutorialFeito = S.tutorialFeito || g.fim.resultado === 'vitoria';

@@ -16,6 +16,7 @@ require_once __DIR__ . '/nivel.php';
 require_once __DIR__ . '/decks.php';
 require_once __DIR__ . '/estatisticas.php';
 require_once __DIR__ . '/passe.php';
+require_once __DIR__ . '/torneio.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -353,6 +354,9 @@ function partida_premiar(array &$p): void
     if ($p['j2'] !== null) {
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
     }
+    if (isset($p['estado']['torneio'])) { // partida da chave do torneio de fim de semana
+        tn_resultado($p['estado'], (int)$fim['vencedor']);
+    }
     db()->prepare('UPDATE partidas SET recompensa_paga = 1 WHERE id = ?')->execute([$p['id']]);
     $p['recompensa_paga'] = 1;
 }
@@ -375,6 +379,9 @@ function partida_visao(array $p, int $uid): array
     }
     if (!empty($p['estado']['treino'])) {
         $base['treino'] = $p['estado']['treino'];
+    }
+    if (!empty($p['estado']['torneio'])) { // partida da chave do torneio
+        $base['torneio'] = ['fase' => $p['estado']['torneio']['fase'], 'id' => $p['estado']['torneio']['id']];
     }
     $oponente = $lado === 1 ? $p['j2'] : $p['j1'];
     if ($oponente === null) {

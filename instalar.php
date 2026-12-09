@@ -100,6 +100,9 @@ try {
             $stX->execute([$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]);
         }
     }
+    if ($itT = $c['torneio']['item_campeao'] ?? null) { // verso exclusivo do campeão do torneio
+        $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
+    }
     echo "Tabelas prontas.\n";
     // Torna uma conta administradora: instalar.php?admin=NOME (ou: php instalar.php admin=NOME)
     $novoAdmin = $cli ? (preg_match('/^admin=(.+)$/', $argv[1] ?? '', $m) ? $m[1] : '') : (string)($_GET['admin'] ?? '');
