@@ -1622,3 +1622,8 @@ button.bt-fundir { border-color: var(--destaque2); }
 .alb-espaco.vazio .alb-sil { font-size: clamp(30px, 12cqmin, 64px); }
 .alb-espaco.vazio { container-type: size; }
 .alb-espaco.vazio b { font-size: clamp(12px, 6cqmin, 18px); }
+
+/* espaços de tamanho fixo (1/3 da folha), distribuídos e centralizados; a folha não muda de tamanho */
+.alb-espacos { display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px; }
+.alb-linha { display: flex; justify-content: space-evenly; }
+.alb-espacos .alb-espaco, .alb-espacos.poucos .alb-espaco, .alb-espacos.meio .alb-espaco { width: calc((100% - 16px) / 3); height: auto; aspect-ratio: 3 / 4; flex: 0 0 auto; }

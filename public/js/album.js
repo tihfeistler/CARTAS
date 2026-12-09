@@ -139,18 +139,14 @@ function folhasDoAlbum(a) {
   return folhas;
 }
 
-// Espaços espalhados pela folha conforme a quantidade (grade de 12 colunas; a última linha fica centralizada).
-function espacosClasse(n) {
-  return n <= 2 ? `poucos n${n}` : n === 3 || n === 4 ? `meio n${n}` : `n${n}`;
-}
-function espacoEstilo(n, i) {
-  if (n === 1) return 'grid-column:1 / -1';
-  const larg = n <= 4 ? 6 : 4; // colunas (de 12) por carta: 2 por linha até 4 cartas, senão 3
-  const porLinha = 12 / larg;
-  const resto = n % porLinha;
-  const ultimaLinha = resto && i >= n - resto;
-  if (!ultimaLinha || i !== n - resto) return '';
-  return `grid-column-start:${1 + (12 - resto * larg) / 2}`;
+// Espaços sempre do mesmo tamanho (o de uma folha de 3x3), distribuídos pela folha em linhas centralizadas:
+// 1-2 cartas numa linha, 3-4 em duas linhas de 2, 5-6 em duas linhas de 3, 7-9 em três linhas de 3.
+function linhasDaFolha(espacos) {
+  const n = espacos.length;
+  const porLinha = n <= 2 ? n : n <= 4 ? 2 : 3;
+  const linhas = [];
+  for (let i = 0; i < n; i += porLinha) linhas.push(espacos.slice(i, i + porLinha));
+  return linhas.map((l) => `<div class="alb-linha">${l.join('')}</div>`).join('');
 }
 
 function livroHTML(a) {
@@ -165,16 +161,15 @@ function livroHTML(a) {
     const ids = fo.ids;
     const cheia = ids.every((id) => ALB.col[id]);
     return `<div class="alb-folha ${cheia ? 'cheia' : ''} ${fo.grupo ? 'secao-grupo' : ''}"><div class="alb-folha-topo"><span>${fo.grupo ? '🔗 ' : ''}${esc(fo.titulo)}${fo.parte ? ` <small>${fo.parte}</small>` : ''}</span><span>Folha ${f + 1}${cheia ? ' ✓' : ''}</span></div>
-      <div class="alb-espacos ${espacosClasse(ids.length)}">${ids.map((id, i) => {
+      <div class="alb-espacos">${linhasDaFolha(ids.filter((id) => S.cartas[id]).map((id) => {
         const c = S.cartas[id];
         const n = fo.num[id];
-        const st = espacoEstilo(ids.length, i);
-        if (!c) return '';
+        const st = '';
         return ALB.col[id]
           ? `<div class="alb-espaco colada" style="${st}" data-carta="${esc(id)}" title="${esc(c.nome)}">${cartaHTML(c, { pequena: true, semHab: true, estrelas: ALB.est[id] })}<i class="alb-num">${n}</i></div>`
           : `<div class="alb-espaco vazio r-${c.raridade}" style="${st}" data-carta="${esc(id)}" title="Falta: ${esc(c.nome)}"><i class="alb-num">${n}</i>
               <span class="alb-sil">${esc(c.visual?.emblema || '?')}</span><b>${esc(c.nome)}</b><small>${esc(c.versao || '')}</small><small class="alb-rar">${RARIDADE_NOME[c.raridade]}</small></div>`;
-      }).join('')}</div></div>`;
+      }))}</div></div>`;
   };
   // atalhos para as seções (só quando o álbum tem grupos)
   const inicios = [];
