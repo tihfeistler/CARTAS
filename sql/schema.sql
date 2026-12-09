@@ -553,3 +553,12 @@ CREATE TABLE IF NOT EXISTS tentativas (
   criado INT NOT NULL,
   INDEX (tipo, ip, criado), INDEX (tipo, login, criado)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Prêmio de login diário: sequência de 7 dias (lib/login_diario.php). dia = posição na sequência (1..7) do último resgate.
+CREATE TABLE IF NOT EXISTS login_diario (
+  usuario_id INT PRIMARY KEY,
+  ultimo DATE NOT NULL,
+  dia TINYINT NOT NULL DEFAULT 1,
+  total INT NOT NULL DEFAULT 0,
+  semanas INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

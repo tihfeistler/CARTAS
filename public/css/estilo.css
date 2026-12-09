@@ -1369,3 +1369,21 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .aj-acoes a.discreto { color: var(--apagado); font-size: 13px; }
 .adm-link { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 10px; border: 1px dashed var(--borda); color: var(--destaque2); text-decoration: none; font-size: 14px; }
 .adm-link:hover { border-color: var(--destaque2); background: #ffb5471a; }
+
+/* Prêmio de login diário */
+.ld-janela { max-width: 640px; }
+.ld-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 14px 0; }
+.ld-dia { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; background: #ffffff0a; border: 1px solid #ffffff18; text-align: center; }
+.ld-dia small { color: var(--apagado); font-size: 11px; }
+.ld-dia .ld-ico { font-size: 24px; }
+.ld-dia b { font-size: 15px; }
+.ld-dia i { font-style: normal; font-size: 11px; color: #c9a0ff; font-weight: 700; }
+.ld-dia.grande { background: linear-gradient(160deg, #6b3fd433, #f5b04222); border-color: #f5b04277; }
+.ld-dia.hoje { border: 2px solid #f5b042; box-shadow: 0 0 16px #f5b04266; transform: scale(1.05); }
+.ld-dia.pego { opacity: .55; }
+.ld-ganho { text-align: center; }
+.ld-ganho .grade { justify-content: center; }
+@media (max-width: 700px) {
+  .ld-dias { grid-template-columns: repeat(4, 1fr); }
+  .ld-dia.grande { grid-column: span 2; }
+}

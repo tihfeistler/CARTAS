@@ -8,6 +8,7 @@ require __DIR__ . '/../lib/perfil.php';
 require_once __DIR__ . '/../lib/ranqueado.php';
 require_once __DIR__ . '/../lib/decks.php';
 require_once __DIR__ . '/../lib/visual.php';
+require_once __DIR__ . '/../lib/login_diario.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
@@ -35,11 +36,18 @@ api(function (string $acao, array $in, string $metodo) {
                     require_once __DIR__ . '/../lib/atualizacoes.php';
                     return atu_resumo();
                 })(),
+                'login' => ld_estado($uid),
                 'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
 
         case 'atualizacoes': // notas da atualização: as próximas (já avisadas) e as últimas aplicadas
             require_once __DIR__ . '/../lib/atualizacoes.php';
             return atu_publicas();
+
+        case 'login_diario': // sequência de 7 dias do prêmio de login
+            return ld_estado($uid);
+
+        case 'login_resgatar':
+            return ld_resgatar($uid) + ['usuario' => usuario($uid), 'login' => ld_estado($uid)];
 
         case 'presentes_vistos':
             db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);
@@ -87,4 +95,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['campeonatos' => campeonatos_lista($uid)];
     }
     falhar('Ação desconhecida.', 404);
-}, ['novidades', 'atualizacoes', 'missoes', 'campeonatos']);
+}, ['novidades', 'atualizacoes', 'missoes', 'campeonatos', 'login_diario']);

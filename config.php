@@ -165,6 +165,9 @@ $config = [
     'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
     // Proteção das contas (lib/seguranca.php): senha errada demais bloqueia por alguns minutos; contas novas por endereço.
     'seguranca' => ['falhas_conta' => 5, 'falhas_ip' => 20, 'janela_min' => 15, 'cadastros_ip_hora' => 3],
+    // Prêmio de login diário (lib/login_diario.php): um por dia, em sequência de 7. Perdeu um dia, volta ao dia 1.
+    'login_diario' => [1 => ['moedas' => 40], 2 => ['moedas' => 50], 3 => ['moedas' => 60], 4 => ['moedas' => 80],
+        5 => ['moedas' => 100], 6 => ['moedas' => 120], 7 => ['moedas' => 200, 'carta' => 'epica']],
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],

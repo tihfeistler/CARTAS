@@ -98,7 +98,15 @@ async function novidadesLobby() {
     else if (tipo === 'resgatar') abrirResgate(alvo);
     else if (tipo === 'evento') verEvento(j.eventos[+alvo]);
   }));
-  if (!j.presentes.length && j.atualizacao) avisoAtualizacao(j.atualizacao);
+  if (j.login && j.login.pode) {
+    partes.unshift(linha('📆', `<b>Prêmio do dia ${j.login.dia}/7</b>`, `${loginPremioTxt(j.login.premios[j.login.dia - 1])} · pegue antes da meia-noite`, [['Pegar', 'login:', true]], 'pronta lb-login-linha'));
+    caixa.innerHTML = partes.join('');
+    caixa.querySelector('[data-nov="login:"]').onclick = (ev) => { ev.stopPropagation(); janelaLogin(j.login); };
+  }
+  if (!j.presentes.length && j.login && j.login.pode && localStorage.getItem('login_visto') !== j.login.hoje && !document.querySelector('#ampliada')) {
+    localStorage.setItem('login_visto', j.login.hoje);
+    janelaLogin(j.login);
+  } else if (!j.presentes.length && j.atualizacao) avisoAtualizacao(j.atualizacao);
   if (j.presentes.length) {
     const div = document.createElement('div');
     div.id = 'ampliada';
@@ -114,6 +122,38 @@ async function novidadesLobby() {
     api('conta', 'eu', { _get: {} }).catch(() => {});
   }
   return j;
+}
+
+// ---------- Prêmio de login diário: 7 dias seguidos, o 7º é o maior ----------
+const LOGIN_RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
+const loginPremioTxt = (p) => (p ? `🪙 ${p.moedas}${p.carta ? ` + carta ${LOGIN_RAR[p.carta] || p.carta}` : ''}` : '');
+
+function janelaLogin(l) {
+  const caixas = l.premios.map((p) => {
+    const est = p.dia < l.dia || (p.dia === l.dia && l.pegou_hoje) ? 'pego' : p.dia === l.dia ? 'hoje' : 'depois';
+    return `<div class="ld-dia ${est} ${p.carta ? 'grande' : ''}"><small>Dia ${p.dia}</small>
+      <span class="ld-ico">${est === 'pego' ? '✅' : p.carta ? '🎁' : '🪙'}</span><b>${p.moedas}</b>${p.carta ? `<i>+ ${LOGIN_RAR[p.carta] || p.carta}</i>` : ''}</div>`;
+  }).join('');
+  const div = janelaLobby(`<h2>📆 Prêmio de login</h2>
+    <p class="sub">${l.perdeu ? 'Você perdeu um dia e a sequência recomeçou. ' : ''}Entre todo dia para seguir a sequência. No 7º dia o prêmio é maior. Se faltar um dia, volta para o dia 1.</p>
+    <div class="ld-dias">${caixas}</div>
+    <div class="ld-ganho" id="ld-ganho"></div>
+    <div class="lb-janela-bts">${l.pode ? `<button class="principal" id="ld-pegar">Pegar prêmio do dia ${l.dia}</button>` : '<button class="principal" data-fechar>Volte amanhã!</button>'}</div>`, 'ld-janela');
+  const bt = div.querySelector('#ld-pegar');
+  if (!bt) return;
+  bt.onclick = async () => {
+    bt.disabled = true;
+    try {
+      const r = await api('extras', 'login_resgatar', {});
+      if (r.usuario) atualizarPerfil(r.usuario);
+      if (typeof Som !== 'undefined') Som.tocar('premio');
+      const dia = div.querySelector('.ld-dia.hoje');
+      if (dia) { dia.className = dia.className.replace('hoje', 'pego'); dia.querySelector('.ld-ico').textContent = '✅'; }
+      div.querySelector('#ld-ganho').innerHTML = `<p class="lb-ev-valor">+🪙 ${r.moedas}</p>${r.carta && S.cartas[r.carta]
+        ? `<p>E uma carta nova:</p><div class="grade">${cartaHTML(S.cartas[r.carta], { atributos: S.atributos, pequena: true, nova: true })}</div>` : ''}`;
+      bt.outerHTML = '<button class="principal" data-fechar>Legal!</button>';
+    } catch (e) { aviso(e.message); bt.disabled = false; }
+  };
 }
 
 // Faixa do anime da semana (início e Loja)
