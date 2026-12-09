@@ -213,13 +213,6 @@
   "grimmjow-jaegerjaquez",
   "ulquiorra-cifer"
  ],
- "Amigos de Ichigo": [
-  "ichigo-kurosaki",
-  "orihime-inoue",
-  "uryu-ishida",
-  "yasutora-sado",
-  "rukia-kuchiki"
- ],
  "Feiticeiros de Tóquio": [
   "yuji-itadori",
   "megumi-fushiguro",
@@ -261,13 +254,6 @@
   "doma",
   "kokushibo",
   "nezuko-kamado"
- ],
- "Turma do Tanjiro": [
-  "tanjiro-kamado",
-  "nezuko-kamado",
-  "zenitsu-agatsuma",
-  "inosuke-hashibira",
-  "kanao-tsuyuri"
  ],
  "Classe 1-A": [
   "izuku-midoriya",
@@ -438,10 +424,6 @@
   "king-bradley",
   "pai"
  ],
- "Irmãos Elric": [
-  "edward-elric",
-  "alphonse-elric"
- ],
  "Família Joestar": [
   "jonathan-joestar",
   "joseph-joestar",
@@ -484,12 +466,6 @@
   "jessie",
   "james",
   "meowth"
- ],
- "Treinadores": [
-  "ash-ketchum",
-  "misty",
-  "brock",
-  "gary-oak"
  ],
  "Sailors Internas": [
   "usagi-tsukino",
@@ -548,5 +524,46 @@
   "ritsuko-akagi",
   "kozo-fuyutsuki",
   "ryoji-kaji"
+ ],
+ "Caçadores de Onis": [
+  "tanjiro-kamado",
+  "zenitsu-agatsuma",
+  "inosuke-hashibira",
+  "kanao-tsuyuri",
+  "giyu-tomioka",
+  "gyomei-himejima",
+  "kyojuro-rengoku",
+  "mitsuri-kanroji",
+  "muichiro-tokito",
+  "shinobu-kocho",
+  "tengen-uzui"
+ ],
+ "Shinigamis": [
+  "ichigo-kurosaki",
+  "rukia-kuchiki",
+  "byakuya-kuchiki",
+  "genryusai-yamamoto",
+  "kenpachi-zaraki",
+  "toshiro-hitsugaya",
+  "renji-abarai",
+  "sosuke-aizen",
+  "kisuke-urahara",
+  "yoruichi-shihoin"
+ ],
+ "Alquimistas Federais": [
+  "edward-elric",
+  "roy-mustang",
+  "alex-louis-armstrong"
+ ],
+ "Jinchuuriki": [
+  "naruto-uzumaki",
+  "gaara"
+ ],
+ "Pokémons": [
+  "pikachu",
+  "charizard",
+  "lucario",
+  "mewtwo",
+  "meowth"
  ]
 }
