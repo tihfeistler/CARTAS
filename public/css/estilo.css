@@ -1194,3 +1194,41 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .ps-fim { color: #fde047; }
 .lb-ps-barra { display: block; height: 5px; border-radius: 3px; background: #ffffff1a; margin-top: 4px; overflow: hidden; }
 .lb-ps-barra span { display: block; height: 100%; background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+
+/* ---------- Som (botões do topo) ---------- */
+.som-bt { padding: 6px 8px; font-size: 16px; } .som-bt.off { opacity: .4; filter: grayscale(1); }
+
+/* ---------- Pacote: revelação da carta Épica ou melhor ---------- */
+#pacote-fx { --c: var(--epica); position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #1a0d2e 0%, #05020acc 70%); animation: pfx-entra .3s ease-out; cursor: pointer; }
+#pacote-fx.r-lendaria { --c: var(--lendaria); } #pacote-fx.r-mitica { --c: var(--mitica); } #pacote-fx.r-divina { --c: #fff3b0; }
+#pacote-fx.saindo { animation: pfx-sai .3s ease-in forwards; }
+@keyframes pfx-entra { from { opacity: 0; } } @keyframes pfx-sai { to { opacity: 0; } }
+.pfx-raios { position: absolute; width: 180vmax; height: 180vmax; opacity: 0; transition: opacity .4s;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c) 45%, transparent) 0deg 8deg, transparent 8deg 22deg);
+  mask: radial-gradient(circle, #000 0%, transparent 60%); -webkit-mask: radial-gradient(circle, #000 0%, transparent 60%); animation: pfx-gira 14s linear infinite; }
+@keyframes pfx-gira { to { transform: rotate(360deg); } }
+.pfx-palco { position: relative; width: 260px; display: grid; place-items: center; }
+.pfx-verso { width: 230px; animation: pfx-treme .12s linear infinite; filter: drop-shadow(0 0 25px var(--c)); }
+.pfx-verso > * { width: 100%; }
+@keyframes pfx-treme { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-3px, 1px) rotate(-1.5deg); } 50% { transform: translate(2px, -2px) rotate(1deg); } 75% { transform: translate(3px, 2px) rotate(-.5deg); } }
+.pfx-carta { position: absolute; opacity: 0; transform: scale(.3) rotateY(180deg); }
+.pfx-titulo { position: absolute; bottom: 9vh; font-size: 54px; font-weight: 900; letter-spacing: 6px; color: var(--c); opacity: 0;
+  text-shadow: 0 0 30px var(--c), 0 4px 0 #0008; }
+.pfx-dica { position: absolute; bottom: 4vh; color: var(--apagado); opacity: 0; transition: opacity .4s 1s; }
+#pacote-fx.estoura .pfx-raios { opacity: 1; }
+#pacote-fx.estoura .pfx-verso { animation: pfx-some .35s ease-in forwards; }
+@keyframes pfx-some { to { transform: scale(1.5); opacity: 0; filter: brightness(4) drop-shadow(0 0 60px var(--c)); } }
+#pacote-fx.estoura .pfx-carta { animation: pfx-surge .7s cubic-bezier(.2, 1.4, .4, 1) .25s forwards; }
+@keyframes pfx-surge { to { opacity: 1; transform: scale(1.15) rotateY(0); filter: drop-shadow(0 0 40px var(--c)); } }
+#pacote-fx.estoura .pfx-titulo { animation: pfx-titulo .6s ease-out .6s forwards; }
+@keyframes pfx-titulo { from { opacity: 0; transform: scale(2.5); } to { opacity: 1; transform: scale(1); } }
+#pacote-fx.estoura .pfx-dica { opacity: 1; }
+#pacote-fx.estoura::after { content: ''; position: absolute; inset: 0; background: var(--c); animation: pfx-flash .5s ease-out forwards; pointer-events: none; }
+@keyframes pfx-flash { from { opacity: .85; } to { opacity: 0; } }
+/* brilho das cartas boas na grade do pacote */
+.brilho-rara > .carta { box-shadow: 0 0 18px #60a5fa99; }
+.brilho-epica > .carta { box-shadow: 0 0 24px #c084fccc; }
+.brilho-lendaria > .carta, .brilho-mitica > .carta, .brilho-divina > .carta { animation: brilho-forte 1.6s ease-in-out infinite; }
+.brilho-lendaria > .carta { --b: #fbbf24; } .brilho-mitica > .carta { --b: #f43f5e; } .brilho-divina > .carta { --b: #fff3b0; }
+@keyframes brilho-forte { 0%, 100% { box-shadow: 0 0 18px var(--b); } 50% { box-shadow: 0 0 40px var(--b), 0 0 80px color-mix(in srgb, var(--b) 50%, transparent); } }

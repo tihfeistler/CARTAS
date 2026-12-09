@@ -121,6 +121,7 @@ function rotear() {
   }
   window.scrollTo(0, 0);
   document.body.classList.toggle('em-partida', rota === 'partida');
+  if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
   ({ lobby: telaLobby, colecao: telaColecao, deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos,
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
@@ -450,9 +451,13 @@ async function telaLoja() {
     b.disabled = true;
     try {
       const r = await api('loja', 'abrir', { pacote: b.dataset.pacote });
-      const ab = $('#abertura');
-      ab.innerHTML = `<h3>Você tirou:</h3><div class="grade revelar">${r.cartas.map((id, i) => `<div class="virar" style="animation-delay:${i * 0.35}s">${cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true, nova: r.novas[i] })}</div>`).join('')}</div>`;
-      ab.scrollIntoView({ behavior: 'smooth' });
+      revelarPacote(r.cartas, r.novas, () => {
+        const ab = $('#abertura');
+        if (!ab) return;
+        ab.innerHTML = `<h3>Você tirou:</h3><div class="grade revelar">${r.cartas.map((id, i) => `<div class="virar brilho-${esc(S.cartas[id].raridade)}" style="animation-delay:${i * 0.35}s">${cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true, nova: r.novas[i] })}</div>`).join('')}</div>`;
+        r.cartas.forEach((id, i) => { Som.tocar('virar', i * 350); if (S.cartas[id].raridade === 'rara') Som.tocar('rara', i * 350 + 250); });
+        ab.scrollIntoView({ behavior: 'smooth' });
+      });
     } catch (e) { aviso(e.message); }
     b.disabled = false;
   }));
@@ -723,6 +728,7 @@ function mostrarPartida(p) {
   const ganhouEnergia = sp0.energiaAnt != null && g.energia > sp0.energiaAnt;
   sp0.energiaAnt = g.energia;
   $('#e-minha').innerHTML = pips(g.energia, g.energia_max);
+  if (ganhouEnergia) Som.tocar('energia');
   if (ganhouEnergia && !semAnimacao()) { const e = $('#e-minha'); e.classList.remove('ganhou'); void e.offsetWidth; e.classList.add('ganhou'); }
   $('#e-dele').innerHTML = pips(g.energia_dele, g.energia_max);
   $('#et-minha').textContent = `${g.energia}/${g.energia_max}`;
@@ -1010,6 +1016,10 @@ function revelar(g, p) {
   $('#msg').innerHTML = `${quem} <b>${nomeEsc}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);
+  Som.tocar('virar');
+  if (u.hab_minhas.length || u.hab_dele.length) Som.tocar('golpe', 450);
+  Som.tocar(u.resultado, 800);
+  Som.tocar('voar', 1850);
   animarRodada(u);
 }
 
@@ -1068,6 +1078,8 @@ function fimDePartida(p, g) {
   $('#relogio').textContent = '';
   const t = { vitoria: 'Vitória!', derrota: 'Derrota', empate: 'Empate' }[g.fim.resultado];
   const pr = g.fim.premio;
+  if (!S.partida.somFim) { S.partida.somFim = true; Som.tocar({ vitoria: 'fim_vitoria', derrota: 'fim_derrota' }[g.fim.resultado] || 'empate'); }
+  if (pr && (pr.nivel_subiu || (pr.passe && pr.passe.subiu))) Som.tocar('premio', 1500);
   $('#minha-carta').innerHTML = versoHTML('', g.visual && g.visual.verso_meu);
   $('#carta-dele').innerHTML = versoHTML('', g.visual && g.visual.verso_dele);
   $('#golpe').innerHTML = '';

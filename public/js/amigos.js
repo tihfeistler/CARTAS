@@ -100,6 +100,7 @@ function mostrarConvite(c) {
   d.innerHTML = `<div class="cv-ic">⚔</div><div class="cv-txt"><b>${esc(c.de)}</b> te chamou para uma Sala!<small>Amistoso, sem prêmio.</small></div>
     <button class="principal" data-cv="sim">Jogar</button><button class="discreto" data-cv="nao">Agora não</button>`;
   document.body.appendChild(d);
+  Som.tocar('ding');
   d.querySelector('[data-cv="sim"]').onclick = () => aceitarConvite(c.id).catch((e) => aviso(e.message));
   d.querySelector('[data-cv="nao"]').onclick = () => { d.remove(); api('amigos', 'recusar_convite', { id: c.id }).catch(() => {}); };
   setTimeout(() => d.isConnected && d.remove(), 60000);
@@ -188,6 +189,7 @@ function mostrarChat(c) {
     b.className = 'chat-balao';
     b.textContent = c.frases[m.msg] || '';
     lado.appendChild(b);
+    Som.tocar('pop');
     setTimeout(() => b.remove(), 4000);
   });
 }

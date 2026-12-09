@@ -48,6 +48,7 @@ function desenharPasse(ps) {
     if (gs.cartas.length) partes.push(gs.cartas.map((id) => nomeCarta(id)).join(', '));
     if (gs.itens.length) partes.push(gs.itens.join(', '));
     aviso('Você ganhou: ' + partes.join(' · '), 'ok');
+    Som.tocar('premio');
     if (gs.cartas.length) {
       const div = document.createElement('div');
       div.id = 'ampliada';
