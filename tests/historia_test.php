@@ -207,7 +207,7 @@ foreach (catalogo() as $c) {
     }
 }
 $eN = $e4;
-$eN['historia'] = ['anime' => 'Naruto', 'regras' => hist_dados('Naruto')['regras']];
+$eN['historia'] = ['anime' => 'Naruto Shippuden', 'regras' => hist_dados('Naruto Shippuden')['regras']];
 $eN['montes']['1'][0] = $capFraca;
 $eN['montes']['2'][0] = $rival;
 $e6 = $eN;

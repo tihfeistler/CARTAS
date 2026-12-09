@@ -17,7 +17,8 @@ NOVO_ATR = {'id': 'espirito', 'nome': 'Aura', 'unidade': '', 'maior_vence': True
 NOMES_ATR = {'poder': 'Técnica', 'espirito': 'Aura'}
 SEXTO_PADRAO = ('Aura', 'AUR')
 SEXTO = {
-    'Dragon Ball': ('Ki', 'KI'), 'Naruto': ('Chakra', 'CHK'), 'One Piece': ('Haki', 'HAK'), 'Bleach': ('Reiatsu', 'REI'),
+    'Dragon Ball': ('Ki', 'KI'), 'Naruto Shippuden': ('Chakra', 'CHK'), 'Naruto Clássico': ('Chakra', 'CHK'), 'Boruto': ('Chakra', 'CHK'),
+    'One Piece Dressrosa': ('Haki', 'HAK'), 'One Piece Marineford': ('Haki', 'HAK'), 'One Piece Wano': ('Haki', 'HAK'), 'One Piece Whole Cake': ('Haki', 'HAK'), 'Bleach': ('Reiatsu', 'REI'),
     'Jujutsu Kaisen': ('Energia Amaldiçoada', 'AMA'), 'My Hero Academia': ('Individualidade', 'IND'),
     'Attack on Titan': ('Poder Titã', 'TIT'), 'Demon Slayer': ('Respiração', 'RSP'), 'Fullmetal Alchemist': ('Alquimia', 'ALQ'),
     'Hunter x Hunter': ('Nen', 'NEN'), 'Saint Seiya': ('Cosmo', 'COS'), 'Fairy Tail': ('Magia', 'MAG'),
@@ -125,7 +126,8 @@ def ler():
             sys.exit(f'linha {n}: carta fora de anime ou com colunas faltando: {linha}')
         cartas.append({'linha': n, 'anime': anime, 'nome': c[0], 'forca': int(c[1]), 'perfil': c[2], 'golpe': c[3],
                        'elemento': c[4], 'versao': c[5], 'base': c[6], 'busca': c[7],
-                       'mestra': len(c) > 8 and c[8].upper() == 'MESTRA'})
+                       'mestra': len(c) > 8 and c[8].upper() == 'MESTRA',
+                       'capita': len(c) > 8 and c[8].upper() == 'CAPITA'})
     return animes, cartas
 
 
@@ -201,7 +203,17 @@ def main():
             prox[g] += 1
     # Carta Capitã: uma por anime. Se o anime tem uma linha marcada MESTRA, é ela (Saitama);
     # se o anime já tinha Capitã, continua a mesma; senão, a carta mais forte do anime que não é do grupo A.
+    # (09/12) CAPITA na 9ª coluna escolhe a Capitã da parte sem mudar os atributos (não pode ser do grupo A).
     capitas = {k['titulo']: k for k in saida if k['mestra']}
+    for k, f in zip(saida, fonte):
+        if f['capita']:
+            assert k['titulo'] not in capitas, f"duas Capitãs em {k['titulo']}"
+            assert k['grupo'] != 'A', f"Capitã {k['id']} é do grupo A"
+            capitas[k['titulo']] = k
+            k['mestra'] = True
+    for k in saida:
+        if k['titulo'] in capitas and capitas[k['titulo']] is not k:
+            k['mestra'] = False
     for k in saida:
         if k['titulo'] not in capitas and velhas.get(k['id'], {}).get('mestra'):
             capitas[k['titulo']] = k

@@ -120,7 +120,7 @@
    "sexto": "Ki"
   },
   {
-   "nome": "Naruto",
+   "nome": "Naruto Clássico",
    "wiki": "naruto",
    "chave": [
     "naruto"
@@ -129,7 +129,43 @@
    "sexto": "Chakra"
   },
   {
-   "nome": "One Piece",
+   "nome": "Naruto Shippuden",
+   "wiki": "naruto",
+   "chave": [
+    "naruto"
+   ],
+   "emblema": "🍥",
+   "sexto": "Chakra"
+  },
+  {
+   "nome": "One Piece Marineford",
+   "wiki": "onepiece",
+   "chave": [
+    "one piece"
+   ],
+   "emblema": "🏴‍☠️",
+   "sexto": "Haki"
+  },
+  {
+   "nome": "One Piece Wano",
+   "wiki": "onepiece",
+   "chave": [
+    "one piece"
+   ],
+   "emblema": "🏴‍☠️",
+   "sexto": "Haki"
+  },
+  {
+   "nome": "One Piece Whole Cake",
+   "wiki": "onepiece",
+   "chave": [
+    "one piece"
+   ],
+   "emblema": "🏴‍☠️",
+   "sexto": "Haki"
+  },
+  {
+   "nome": "One Piece Dressrosa",
    "wiki": "onepiece",
    "chave": [
     "one piece"
@@ -755,6 +791,15 @@
    ],
    "emblema": "⭐",
    "sexto": "Aura"
+  },
+  {
+   "nome": "Boruto",
+   "wiki": "naruto",
+   "chave": [
+    "naruto"
+   ],
+   "emblema": "🍥",
+   "sexto": "Chakra"
   }
  ],
  "cartas": [
@@ -1514,7 +1559,7 @@
    "nome": "Naruto Uzumaki",
    "versao": "Genin",
    "personagem": "naruto-uzumaki",
-   "titulo": "Naruto",
+   "titulo": "Naruto Clássico",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Ninja de Konoha que nunca volta atrás na palavra.",
@@ -1550,7 +1595,7 @@
    "nome": "Sasuke Uchiha",
    "versao": "Sharingan",
    "personagem": "sasuke-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Clássico",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Último Uchiha em busca de poder.",
@@ -1580,13 +1625,299 @@
    "wiki": "naruto"
   },
   {
+   "id": "rock-lee",
+   "codigo": "75F",
+   "grupo": "F",
+   "nome": "Rock Lee",
+   "versao": null,
+   "personagem": "rock-lee",
+   "titulo": "Naruto Clássico",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Ninja que vence só com taijutsu.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 56,
+    "velocidade": 64,
+    "poder": 57,
+    "inteligencia": 54,
+    "resistencia": 47,
+    "espirito": 56
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Oito Portões",
+    "efeito": "bonus",
+    "valor": 4,
+    "custo": 2
+   },
+   "busca": "Rock Lee",
+   "wiki": "naruto"
+  },
+  {
+   "id": "jiraiya",
+   "codigo": "13C",
+   "grupo": "C",
+   "nome": "Jiraiya",
+   "versao": null,
+   "personagem": "jiraiya",
+   "titulo": "Naruto Clássico",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Especialista em técnicas de Naruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 69,
+    "velocidade": 81,
+    "poder": 95,
+    "inteligencia": 76,
+    "resistencia": 73,
+    "espirito": 78
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Rasengan Gigante",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Jiraiya",
+   "wiki": "naruto"
+  },
+  {
+   "id": "orochimaru",
+   "codigo": "5D",
+   "grupo": "D",
+   "nome": "Orochimaru",
+   "versao": null,
+   "personagem": "orochimaru",
+   "titulo": "Naruto Clássico",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de Naruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 67,
+    "velocidade": 72,
+    "poder": 72,
+    "inteligencia": 91,
+    "resistencia": 66,
+    "espirito": 75
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Kusanagi",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Orochimaru",
+   "wiki": "naruto"
+  },
+  {
+   "id": "hiruzen-sarutobi",
+   "codigo": "101C",
+   "grupo": "C",
+   "nome": "Hiruzen Sarutobi",
+   "versao": null,
+   "personagem": "hiruzen-sarutobi",
+   "titulo": "Naruto Clássico",
+   "raridade": "epica",
+   "mestra": true,
+   "descricao": "Estrategista que vence pela cabeça de Naruto Clássico.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 67,
+    "velocidade": 73,
+    "poder": 79,
+    "inteligencia": 92,
+    "resistencia": 75,
+    "espirito": 83
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Selamento do Ceifador",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 3
+   },
+   "busca": "Hiruzen Sarutobi",
+   "wiki": "naruto"
+  },
+  {
+   "id": "zabuza-momochi",
+   "codigo": "122E",
+   "grupo": "E",
+   "nome": "Zabuza Momochi",
+   "versao": null,
+   "personagem": "zabuza-momochi",
+   "titulo": "Naruto Clássico",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de Naruto Clássico.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 60,
+    "velocidade": 81,
+    "poder": 58,
+    "inteligencia": 66,
+    "resistencia": 62,
+    "espirito": 59
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Dragão de Água",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Zabuza Momochi",
+   "wiki": "naruto"
+  },
+  {
+   "id": "haku-naruto",
+   "codigo": "124F",
+   "grupo": "F",
+   "nome": "Haku",
+   "versao": null,
+   "personagem": "haku-naruto",
+   "titulo": "Naruto Clássico",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de Naruto Clássico.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 59,
+    "velocidade": 68,
+    "poder": 57,
+    "inteligencia": 57,
+    "resistencia": 44,
+    "espirito": 57
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Espelhos de Gelo Demoníacos",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Haku Naruto",
+   "wiki": "naruto"
+  },
+  {
+   "id": "kimimaro",
+   "codigo": "109D",
+   "grupo": "D",
+   "nome": "Kimimaro",
+   "versao": null,
+   "personagem": "kimimaro",
+   "titulo": "Naruto Clássico",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de Naruto Clássico.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 74,
+    "velocidade": 59,
+    "poder": 65,
+    "inteligencia": 68,
+    "resistencia": 86,
+    "espirito": 76
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Dança da Camélia",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Kimimaro",
+   "wiki": "naruto"
+  },
+  {
+   "id": "kabuto-yakushi",
+   "codigo": "123F",
+   "grupo": "F",
+   "nome": "Kabuto Yakushi",
+   "versao": null,
+   "personagem": "kabuto-yakushi",
+   "titulo": "Naruto Clássico",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de Naruto Clássico.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 44,
+    "velocidade": 51,
+    "poder": 50,
+    "inteligencia": 90,
+    "resistencia": 52,
+    "espirito": 61
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Bisturi de Chakra",
+    "efeito": "espiar",
+    "custo": 1
+   },
+   "busca": "Kabuto Yakushi",
+   "wiki": "naruto"
+  },
+  {
    "id": "sakura-haruno",
    "codigo": "34F",
    "grupo": "F",
    "nome": "Sakura Haruno",
    "versao": null,
    "personagem": "sakura-haruno",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "incomum",
    "mestra": false,
    "descricao": "Lutador de linha de frente de Naruto.",
@@ -1622,7 +1953,7 @@
    "nome": "Kakashi Hatake",
    "versao": null,
    "personagem": "kakashi-hatake",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
    "descricao": "O Ninja Copiador.",
@@ -1657,7 +1988,7 @@
    "nome": "Itachi Uchiha",
    "versao": null,
    "personagem": "itachi-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Gênio do Sharingan que carregou tudo sozinho.",
@@ -1692,7 +2023,7 @@
    "nome": "Madara Uchiha",
    "versao": null,
    "personagem": "madara-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": true,
    "descricao": "Lenda do clã Uchiha e rival eterno do Primeiro Hokage.",
@@ -1728,7 +2059,7 @@
    "nome": "Hinata Hyuga",
    "versao": null,
    "personagem": "hinata-hyuga",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "incomum",
    "mestra": false,
    "descricao": "Equilibrado em tudo de Naruto.",
@@ -1763,7 +2094,7 @@
    "nome": "Neji Hyuga",
    "versao": null,
    "personagem": "neji-hyuga",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "incomum",
    "mestra": false,
    "descricao": "Equilibrado em tudo de Naruto.",
@@ -1793,49 +2124,13 @@
    "wiki": "naruto"
   },
   {
-   "id": "rock-lee",
-   "codigo": "75F",
-   "grupo": "F",
-   "nome": "Rock Lee",
-   "versao": null,
-   "personagem": "rock-lee",
-   "titulo": "Naruto",
-   "raridade": "incomum",
-   "mestra": false,
-   "descricao": "Ninja que vence só com taijutsu.",
-   "visual": {
-    "cor1": "#ea580c",
-    "cor2": "#1e3a8a",
-    "emblema": "🍥",
-    "sexto": "Chakra",
-    "sexto_curto": "CHK"
-   },
-   "valores": {
-    "forca": 56,
-    "velocidade": 64,
-    "poder": 57,
-    "inteligencia": 54,
-    "resistencia": 47,
-    "espirito": 56
-   },
-   "elemento": "fogo",
-   "habilidade": {
-    "nome": "Oito Portões",
-    "efeito": "bonus",
-    "valor": 4,
-    "custo": 2
-   },
-   "busca": "Rock Lee",
-   "wiki": "naruto"
-  },
-  {
    "id": "gaara",
    "codigo": "79C",
    "grupo": "C",
    "nome": "Gaara",
    "versao": null,
    "personagem": "gaara",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Aguenta qualquer pancada de Naruto.",
@@ -1864,49 +2159,13 @@
    "wiki": "naruto"
   },
   {
-   "id": "jiraiya",
-   "codigo": "13C",
-   "grupo": "C",
-   "nome": "Jiraiya",
-   "versao": null,
-   "personagem": "jiraiya",
-   "titulo": "Naruto",
-   "raridade": "epica",
-   "mestra": false,
-   "descricao": "Especialista em técnicas de Naruto.",
-   "visual": {
-    "cor1": "#ea580c",
-    "cor2": "#1e3a8a",
-    "emblema": "🍥",
-    "sexto": "Chakra",
-    "sexto_curto": "CHK"
-   },
-   "valores": {
-    "forca": 69,
-    "velocidade": 81,
-    "poder": 95,
-    "inteligencia": 76,
-    "resistencia": 73,
-    "espirito": 78
-   },
-   "elemento": "fogo",
-   "habilidade": {
-    "nome": "Rasengan Gigante",
-    "efeito": "bonus",
-    "valor": 6,
-    "custo": 3
-   },
-   "busca": "Jiraiya",
-   "wiki": "naruto"
-  },
-  {
    "id": "tsunade",
    "codigo": "45C",
    "grupo": "C",
    "nome": "Tsunade",
    "versao": null,
    "personagem": "tsunade",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Aguenta qualquer pancada de Naruto.",
@@ -1935,49 +2194,13 @@
    "wiki": "naruto"
   },
   {
-   "id": "orochimaru",
-   "codigo": "5D",
-   "grupo": "D",
-   "nome": "Orochimaru",
-   "versao": null,
-   "personagem": "orochimaru",
-   "titulo": "Naruto",
-   "raridade": "rara",
-   "mestra": false,
-   "descricao": "Estrategista que vence pela cabeça de Naruto.",
-   "visual": {
-    "cor1": "#ea580c",
-    "cor2": "#1e3a8a",
-    "emblema": "🍥",
-    "sexto": "Chakra",
-    "sexto_curto": "CHK"
-   },
-   "valores": {
-    "forca": 67,
-    "velocidade": 72,
-    "poder": 72,
-    "inteligencia": 91,
-    "resistencia": 66,
-    "espirito": 75
-   },
-   "elemento": "terra",
-   "habilidade": {
-    "nome": "Kusanagi",
-    "efeito": "bonus",
-    "valor": 5,
-    "custo": 2
-   },
-   "busca": "Orochimaru",
-   "wiki": "naruto"
-  },
-  {
    "id": "shikamaru-nara",
    "codigo": "22G",
    "grupo": "G",
    "nome": "Shikamaru Nara",
    "versao": null,
    "personagem": "shikamaru-nara",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "incomum",
    "mestra": false,
    "descricao": "Estrategista que vence pela cabeça de Naruto.",
@@ -2012,7 +2235,7 @@
    "nome": "Minato Namikaze",
    "versao": null,
    "personagem": "minato-namikaze",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Rápido e difícil de acertar de Naruto.",
@@ -2047,7 +2270,7 @@
    "nome": "Pain",
    "versao": null,
    "personagem": "pain",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Especialista em técnicas de Naruto.",
@@ -2083,7 +2306,7 @@
    "nome": "Obito Uchiha",
    "versao": null,
    "personagem": "obito-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Especialista em técnicas de Naruto.",
@@ -2118,7 +2341,7 @@
    "nome": "Kisame Hoshigaki",
    "versao": null,
    "personagem": "kisame-hoshigaki",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Aguenta qualquer pancada de Naruto.",
@@ -2154,7 +2377,7 @@
    "nome": "Deidara",
    "versao": null,
    "personagem": "deidara",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Especialista em técnicas de Naruto.",
@@ -2190,7 +2413,7 @@
    "nome": "Might Guy",
    "versao": null,
    "personagem": "might-guy",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Lutador de linha de frente de Naruto.",
@@ -2226,7 +2449,7 @@
    "nome": "Hashirama Senju",
    "versao": null,
    "personagem": "hashirama-senju",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "lendaria",
    "mestra": false,
    "descricao": "Aguenta qualquer pancada de Naruto.",
@@ -2256,360 +2479,147 @@
    "wiki": "naruto"
   },
   {
-   "id": "monkey-d-luffy",
-   "codigo": "34D",
+   "id": "sasori",
+   "codigo": "112D",
    "grupo": "D",
-   "nome": "Monkey D. Luffy",
+   "nome": "Sasori",
    "versao": null,
-   "personagem": "monkey-d-luffy",
-   "titulo": "One Piece",
+   "personagem": "sasori",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Capitão do bando do Chapéu de Palha.",
+   "descricao": "Estrategista que vence pela cabeça de Naruto Shippuden.",
    "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
-    "forca": 79,
-    "velocidade": 71,
-    "poder": 71,
-    "inteligencia": 67,
-    "resistencia": 73,
-    "espirito": 70
-   },
-   "elemento": "terra",
-   "habilidade": {
-    "nome": "Gomu Gomu no Pistol",
-    "efeito": "bonus",
-    "valor": 5,
-    "custo": 2
-   },
-   "busca": "Monkey D. Luffy",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "roronoa-zoro",
-   "codigo": "74D",
-   "grupo": "D",
-   "nome": "Roronoa Zoro",
-   "versao": null,
-   "personagem": "roronoa-zoro",
-   "titulo": "One Piece",
-   "raridade": "rara",
-   "mestra": false,
-   "descricao": "Espadachim de três espadas que sempre se perde.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 74,
-    "velocidade": 73,
-    "poder": 76,
-    "inteligencia": 56,
-    "resistencia": 73,
-    "espirito": 73
-   },
-   "elemento": "terra",
-   "habilidade": {
-    "nome": "Santoryu:Oni Giri",
-    "efeito": "bonus",
-    "valor": 5,
-    "custo": 2
-   },
-   "busca": "Roronoa Zoro",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "nami",
-   "codigo": "70G",
-   "grupo": "G",
-   "nome": "Nami",
-   "versao": null,
-   "personagem": "nami",
-   "titulo": "One Piece",
-   "raridade": "comum",
-   "mestra": false,
-   "descricao": "Estrategista que vence pela cabeça de One Piece.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 26,
-    "velocidade": 40,
-    "poder": 40,
-    "inteligencia": 80,
-    "resistencia": 37,
-    "espirito": 48
+    "forca": 57,
+    "velocidade": 68,
+    "poder": 64,
+    "inteligencia": 89,
+    "resistencia": 64,
+    "espirito": 77
    },
    "elemento": "raio",
    "habilidade": {
-    "nome": "Clima-Tact",
-    "efeito": "foco",
-    "custo": 2
-   },
-   "busca": "Nami",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "usopp",
-   "codigo": "28H",
-   "grupo": "H",
-   "nome": "Usopp",
-   "versao": null,
-   "personagem": "usopp",
-   "titulo": "One Piece",
-   "raridade": "comum",
-   "mestra": false,
-   "descricao": "Atirador e contador de histórias.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 20,
-    "velocidade": 37,
-    "poder": 31,
-    "inteligencia": 79,
-    "resistencia": 26,
-    "espirito": 29
-   },
-   "elemento": "terra",
-   "habilidade": {
-    "nome": "Fuga Estratégica",
-    "efeito": "trocar",
-    "custo": 1
-   },
-   "busca": "Usopp",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "sanji",
-   "codigo": "79D",
-   "grupo": "D",
-   "nome": "Sanji",
-   "versao": null,
-   "personagem": "sanji",
-   "titulo": "One Piece",
-   "raridade": "rara",
-   "mestra": false,
-   "descricao": "Cozinheiro que só luta com as pernas.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 71,
-    "velocidade": 78,
-    "poder": 65,
-    "inteligencia": 74,
-    "resistencia": 61,
-    "espirito": 72
-   },
-   "elemento": "fogo",
-   "habilidade": {
-    "nome": "Diable Jambe",
+    "nome": "Exército de Marionetes",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
    },
-   "busca": "Sanji",
-   "wiki": "onepiece"
+   "busca": "Sasori",
+   "wiki": "naruto"
   },
   {
-   "id": "tony-tony-chopper",
-   "codigo": "7H",
-   "grupo": "H",
-   "nome": "Tony Tony Chopper",
+   "id": "hidan",
+   "codigo": "126E",
+   "grupo": "E",
+   "nome": "Hidan",
    "versao": null,
-   "personagem": "tony-tony-chopper",
-   "titulo": "One Piece",
-   "raridade": "comum",
+   "personagem": "hidan",
+   "titulo": "Naruto Shippuden",
+   "raridade": "rara",
    "mestra": false,
-   "descricao": "Aguenta qualquer pancada de One Piece.",
+   "descricao": "Aguenta qualquer pancada de Naruto Shippuden.",
    "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
-    "forca": 50,
-    "velocidade": 27,
-    "poder": 33,
-    "inteligencia": 39,
-    "resistencia": 53,
-    "espirito": 47
+    "forca": 73,
+    "velocidade": 51,
+    "poder": 63,
+    "inteligencia": 63,
+    "resistencia": 71,
+    "espirito": 65
    },
-   "elemento": "terra",
+   "elemento": "fogo",
    "habilidade": {
-    "nome": "Rumble Ball",
+    "nome": "Ritual de Jashin",
     "efeito": "escudo",
     "custo": 2
    },
-   "busca": "Tony Tony Chopper",
-   "wiki": "onepiece"
+   "busca": "Hidan",
+   "wiki": "naruto"
   },
   {
-   "id": "nico-robin",
-   "codigo": "30F",
-   "grupo": "F",
-   "nome": "Nico Robin",
-   "versao": null,
-   "personagem": "nico-robin",
-   "titulo": "One Piece",
-   "raridade": "incomum",
-   "mestra": false,
-   "descricao": "Estrategista que vence pela cabeça de One Piece.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 39,
-    "velocidade": 60,
-    "poder": 52,
-    "inteligencia": 90,
-    "resistencia": 51,
-    "espirito": 56
-   },
-   "elemento": "terra",
-   "habilidade": {
-    "nome": "Mil Flores",
-    "efeito": "espiar",
-    "custo": 1
-   },
-   "busca": "Nico Robin",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "franky",
-   "codigo": "67F",
-   "grupo": "F",
-   "nome": "Franky",
-   "versao": null,
-   "personagem": "franky",
-   "titulo": "One Piece",
-   "raridade": "incomum",
-   "mestra": false,
-   "descricao": "Aguenta qualquer pancada de One Piece.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 54,
-    "velocidade": 54,
-    "poder": 54,
-    "inteligencia": 52,
-    "resistencia": 64,
-    "espirito": 58
-   },
-   "elemento": "fogo",
-   "habilidade": {
-    "nome": "Radical Beam",
-    "efeito": "bonus",
-    "valor": 4,
-    "custo": 2
-   },
-   "busca": "Franky",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "brook",
-   "codigo": "28F",
-   "grupo": "F",
-   "nome": "Brook",
-   "versao": null,
-   "personagem": "brook",
-   "titulo": "One Piece",
-   "raridade": "incomum",
-   "mestra": false,
-   "descricao": "Rápido e difícil de acertar de One Piece.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 54,
-    "velocidade": 74,
-    "poder": 49,
-    "inteligencia": 60,
-    "resistencia": 56,
-    "espirito": 53
-   },
-   "elemento": "agua",
-   "habilidade": {
-    "nome": "Canção da Alma",
-    "efeito": "bonus",
-    "valor": 4,
-    "custo": 2
-   },
-   "busca": "Brook",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "jinbe",
-   "codigo": "9D",
+   "id": "kakuzu",
+   "codigo": "104D",
    "grupo": "D",
-   "nome": "Jinbe",
+   "nome": "Kakuzu",
    "versao": null,
-   "personagem": "jinbe",
-   "titulo": "One Piece",
+   "personagem": "kakuzu",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
-   "descricao": "Aguenta qualquer pancada de One Piece.",
+   "descricao": "Aguenta qualquer pancada de Naruto Shippuden.",
    "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
    },
    "valores": {
-    "forca": 81,
-    "velocidade": 68,
-    "poder": 71,
-    "inteligencia": 69,
-    "resistencia": 78,
+    "forca": 82,
+    "velocidade": 66,
+    "poder": 74,
+    "inteligencia": 62,
+    "resistencia": 80,
     "espirito": 74
    },
-   "elemento": "agua",
+   "elemento": "vento",
    "habilidade": {
-    "nome": "Karate dos Homens-Peixe",
+    "nome": "Cinco Corações",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
    },
-   "busca": "Jinbe",
-   "wiki": "onepiece"
+   "busca": "Kakuzu",
+   "wiki": "naruto"
+  },
+  {
+   "id": "konan",
+   "codigo": "106C",
+   "grupo": "C",
+   "nome": "Konan",
+   "versao": null,
+   "personagem": "konan",
+   "titulo": "Naruto Shippuden",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Especialista em técnicas de Naruto Shippuden.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 72,
+    "velocidade": 73,
+    "poder": 86,
+    "inteligencia": 72,
+    "resistencia": 66,
+    "espirito": 70
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Seiscentos Bilhões de Papéis",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Konan",
+   "wiki": "naruto"
   },
   {
    "id": "shanks",
@@ -2618,7 +2628,7 @@
    "nome": "Shanks",
    "versao": null,
    "personagem": "shanks",
-   "titulo": "One Piece",
+   "titulo": "One Piece Marineford",
    "raridade": "lendaria",
    "mestra": false,
    "descricao": "Lutador de linha de frente de One Piece.",
@@ -2653,7 +2663,7 @@
    "nome": "Barba Branca",
    "versao": null,
    "personagem": "barba-branca",
-   "titulo": "One Piece",
+   "titulo": "One Piece Marineford",
    "raridade": "lendaria",
    "mestra": false,
    "descricao": "Aguenta qualquer pancada de One Piece.",
@@ -2689,7 +2699,7 @@
    "nome": "Portgas D. Ace",
    "versao": null,
    "personagem": "portgas-d-ace",
-   "titulo": "One Piece",
+   "titulo": "One Piece Marineford",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Especialista em técnicas de One Piece.",
@@ -2719,48 +2729,13 @@
    "wiki": "onepiece"
   },
   {
-   "id": "trafalgar-law",
-   "codigo": "58C",
-   "grupo": "C",
-   "nome": "Trafalgar Law",
-   "versao": null,
-   "personagem": "trafalgar-law",
-   "titulo": "One Piece",
-   "raridade": "epica",
-   "mestra": false,
-   "descricao": "Estrategista que vence pela cabeça de One Piece.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 64,
-    "velocidade": 78,
-    "poder": 77,
-    "inteligencia": 91,
-    "resistencia": 70,
-    "espirito": 76
-   },
-   "elemento": "agua",
-   "habilidade": {
-    "nome": "Room",
-    "efeito": "trocar",
-    "custo": 1
-   },
-   "busca": "Trafalgar Law",
-   "wiki": "onepiece"
-  },
-  {
    "id": "boa-hancock",
    "codigo": "39D",
    "grupo": "D",
    "nome": "Boa Hancock",
    "versao": null,
    "personagem": "boa-hancock",
-   "titulo": "One Piece",
+   "titulo": "One Piece Marineford",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Especialista em técnicas de One Piece.",
@@ -2795,7 +2770,7 @@
    "nome": "Dracule Mihawk",
    "versao": null,
    "personagem": "dracule-mihawk",
-   "titulo": "One Piece",
+   "titulo": "One Piece Marineford",
    "raridade": "epica",
    "mestra": true,
    "descricao": "Lutador de linha de frente de One Piece.",
@@ -2825,84 +2800,13 @@
    "wiki": "onepiece"
   },
   {
-   "id": "kaido",
-   "codigo": "13A",
-   "grupo": "A",
-   "nome": "Kaido",
-   "versao": null,
-   "personagem": "kaido",
-   "titulo": "One Piece",
-   "raridade": "lendaria",
-   "mestra": false,
-   "descricao": "Aguenta qualquer pancada de One Piece.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 99,
-    "velocidade": 93,
-    "poder": 95,
-    "inteligencia": 88,
-    "resistencia": 99,
-    "espirito": 96
-   },
-   "elemento": "fogo",
-   "habilidade": {
-    "nome": "Boro Breath",
-    "efeito": "bonus",
-    "valor": 8,
-    "custo": 4
-   },
-   "busca": "Kaidou",
-   "wiki": "onepiece"
-  },
-  {
-   "id": "big-mom",
-   "codigo": "12B",
-   "grupo": "B",
-   "nome": "Big Mom",
-   "versao": null,
-   "personagem": "big-mom",
-   "titulo": "One Piece",
-   "raridade": "epica",
-   "mestra": false,
-   "descricao": "Aguenta qualquer pancada de One Piece.",
-   "visual": {
-    "cor1": "#dc2626",
-    "cor2": "#f59e0b",
-    "emblema": "🏴‍☠️",
-    "sexto": "Haki",
-    "sexto_curto": "HAK"
-   },
-   "valores": {
-    "forca": 93,
-    "velocidade": 76,
-    "poder": 87,
-    "inteligencia": 84,
-    "resistencia": 93,
-    "espirito": 91
-   },
-   "elemento": "terra",
-   "habilidade": {
-    "nome": "Pele de Aço",
-    "efeito": "escudo",
-    "custo": 2
-   },
-   "busca": "Charlotte Linlin",
-   "wiki": "onepiece"
-  },
-  {
    "id": "crocodile",
    "codigo": "26E",
    "grupo": "E",
    "nome": "Crocodile",
    "versao": null,
    "personagem": "crocodile",
-   "titulo": "One Piece",
+   "titulo": "One Piece Marineford",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Especialista em técnicas de One Piece.",
@@ -2932,13 +2836,121 @@
    "wiki": "onepiece"
   },
   {
+   "id": "akainu",
+   "codigo": "26B",
+   "grupo": "B",
+   "nome": "Akainu",
+   "versao": null,
+   "personagem": "akainu",
+   "titulo": "One Piece Marineford",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Especialista em técnicas de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 85,
+    "velocidade": 90,
+    "poder": 93,
+    "inteligencia": 82,
+    "resistencia": 79,
+    "espirito": 86
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Punho de Magma",
+    "efeito": "bonus",
+    "valor": 7,
+    "custo": 3
+   },
+   "busca": "Sakazuki",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "jinbe",
+   "codigo": "9D",
+   "grupo": "D",
+   "nome": "Jinbe",
+   "versao": null,
+   "personagem": "jinbe",
+   "titulo": "One Piece Wano",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 81,
+    "velocidade": 68,
+    "poder": 71,
+    "inteligencia": 69,
+    "resistencia": 78,
+    "espirito": 74
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Karate dos Homens-Peixe",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Jinbe",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "kaido",
+   "codigo": "13A",
+   "grupo": "A",
+   "nome": "Kaido",
+   "versao": null,
+   "personagem": "kaido",
+   "titulo": "One Piece Wano",
+   "raridade": "lendaria",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 99,
+    "velocidade": 93,
+    "poder": 95,
+    "inteligencia": 88,
+    "resistencia": 99,
+    "espirito": 96
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Boro Breath",
+    "efeito": "bonus",
+    "valor": 8,
+    "custo": 4
+   },
+   "busca": "Kaidou",
+   "wiki": "onepiece"
+  },
+  {
    "id": "eustass-kid",
    "codigo": "41D",
    "grupo": "D",
    "nome": "Eustass Kid",
    "versao": null,
    "personagem": "eustass-kid",
-   "titulo": "One Piece",
+   "titulo": "One Piece Wano",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Lutador de linha de frente de One Piece.",
@@ -2968,16 +2980,16 @@
    "wiki": "onepiece"
   },
   {
-   "id": "akainu",
-   "codigo": "26B",
+   "id": "big-mom",
+   "codigo": "12B",
    "grupo": "B",
-   "nome": "Akainu",
+   "nome": "Big Mom",
    "versao": null,
-   "personagem": "akainu",
-   "titulo": "One Piece",
+   "personagem": "big-mom",
+   "titulo": "One Piece Whole Cake",
    "raridade": "epica",
    "mestra": false,
-   "descricao": "Especialista em técnicas de One Piece.",
+   "descricao": "Aguenta qualquer pancada de One Piece.",
    "visual": {
     "cor1": "#dc2626",
     "cor2": "#f59e0b",
@@ -2986,21 +2998,626 @@
     "sexto_curto": "HAK"
    },
    "valores": {
-    "forca": 85,
-    "velocidade": 90,
-    "poder": 93,
-    "inteligencia": 82,
-    "resistencia": 79,
-    "espirito": 86
+    "forca": 93,
+    "velocidade": 76,
+    "poder": 87,
+    "inteligencia": 84,
+    "resistencia": 93,
+    "espirito": 91
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Pele de Aço",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Charlotte Linlin",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "monkey-d-luffy",
+   "codigo": "34D",
+   "grupo": "D",
+   "nome": "Monkey D. Luffy",
+   "versao": null,
+   "personagem": "monkey-d-luffy",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Capitão do bando do Chapéu de Palha.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 79,
+    "velocidade": 71,
+    "poder": 71,
+    "inteligencia": 67,
+    "resistencia": 73,
+    "espirito": 70
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Gomu Gomu no Pistol",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Monkey D. Luffy",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "roronoa-zoro",
+   "codigo": "74D",
+   "grupo": "D",
+   "nome": "Roronoa Zoro",
+   "versao": null,
+   "personagem": "roronoa-zoro",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Espadachim de três espadas que sempre se perde.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 74,
+    "velocidade": 73,
+    "poder": 76,
+    "inteligencia": 56,
+    "resistencia": 73,
+    "espirito": 73
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Santoryu:Oni Giri",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Roronoa Zoro",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "nami",
+   "codigo": "70G",
+   "grupo": "G",
+   "nome": "Nami",
+   "versao": null,
+   "personagem": "nami",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 26,
+    "velocidade": 40,
+    "poder": 40,
+    "inteligencia": 80,
+    "resistencia": 37,
+    "espirito": 48
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Clima-Tact",
+    "efeito": "foco",
+    "custo": 2
+   },
+   "busca": "Nami",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "usopp",
+   "codigo": "28H",
+   "grupo": "H",
+   "nome": "Usopp",
+   "versao": null,
+   "personagem": "usopp",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Atirador e contador de histórias.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 20,
+    "velocidade": 37,
+    "poder": 31,
+    "inteligencia": 79,
+    "resistencia": 26,
+    "espirito": 29
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Fuga Estratégica",
+    "efeito": "trocar",
+    "custo": 1
+   },
+   "busca": "Usopp",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "sanji",
+   "codigo": "79D",
+   "grupo": "D",
+   "nome": "Sanji",
+   "versao": null,
+   "personagem": "sanji",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Cozinheiro que só luta com as pernas.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 71,
+    "velocidade": 78,
+    "poder": 65,
+    "inteligencia": 74,
+    "resistencia": 61,
+    "espirito": 72
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Punho de Magma",
+    "nome": "Diable Jambe",
     "efeito": "bonus",
-    "valor": 7,
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Sanji",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "tony-tony-chopper",
+   "codigo": "7H",
+   "grupo": "H",
+   "nome": "Tony Tony Chopper",
+   "versao": null,
+   "personagem": "tony-tony-chopper",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 50,
+    "velocidade": 27,
+    "poder": 33,
+    "inteligencia": 39,
+    "resistencia": 53,
+    "espirito": 47
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Rumble Ball",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Tony Tony Chopper",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "nico-robin",
+   "codigo": "30F",
+   "grupo": "F",
+   "nome": "Nico Robin",
+   "versao": null,
+   "personagem": "nico-robin",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 39,
+    "velocidade": 60,
+    "poder": 52,
+    "inteligencia": 90,
+    "resistencia": 51,
+    "espirito": 56
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Mil Flores",
+    "efeito": "espiar",
+    "custo": 1
+   },
+   "busca": "Nico Robin",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "franky",
+   "codigo": "67F",
+   "grupo": "F",
+   "nome": "Franky",
+   "versao": null,
+   "personagem": "franky",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 54,
+    "velocidade": 54,
+    "poder": 54,
+    "inteligencia": 52,
+    "resistencia": 64,
+    "espirito": 58
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Radical Beam",
+    "efeito": "bonus",
+    "valor": 4,
+    "custo": 2
+   },
+   "busca": "Franky",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "brook",
+   "codigo": "28F",
+   "grupo": "F",
+   "nome": "Brook",
+   "versao": null,
+   "personagem": "brook",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 54,
+    "velocidade": 74,
+    "poder": 49,
+    "inteligencia": 60,
+    "resistencia": 56,
+    "espirito": 53
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Canção da Alma",
+    "efeito": "bonus",
+    "valor": 4,
+    "custo": 2
+   },
+   "busca": "Brook",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "trafalgar-law",
+   "codigo": "58C",
+   "grupo": "C",
+   "nome": "Trafalgar Law",
+   "versao": null,
+   "personagem": "trafalgar-law",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "epica",
+   "mestra": true,
+   "descricao": "Estrategista que vence pela cabeça de One Piece.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 64,
+    "velocidade": 78,
+    "poder": 77,
+    "inteligencia": 91,
+    "resistencia": 70,
+    "espirito": 76
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Room",
+    "efeito": "trocar",
+    "custo": 1
+   },
+   "busca": "Trafalgar Law",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "donquixote-doflamingo",
+   "codigo": "98C",
+   "grupo": "C",
+   "nome": "Donquixote Doflamingo",
+   "versao": null,
+   "personagem": "donquixote-doflamingo",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de One Piece Dressrosa.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 71,
+    "velocidade": 75,
+    "poder": 74,
+    "inteligencia": 94,
+    "resistencia": 80,
+    "espirito": 87
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Gaiola de Pássaro",
+    "efeito": "bonus",
+    "valor": 5,
     "custo": 3
    },
-   "busca": "Sakazuki",
+   "busca": "Donquixote Doflamingo",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "sabo",
+   "codigo": "95B",
+   "grupo": "B",
+   "nome": "Sabo",
+   "versao": null,
+   "personagem": "sabo",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Lutador de linha de frente de One Piece Dressrosa.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 86,
+    "velocidade": 79,
+    "poder": 78,
+    "inteligencia": 72,
+    "resistencia": 84,
+    "espirito": 82
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Punho de Fogo do Dragão",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Sabo",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "fujitora",
+   "codigo": "100C",
+   "grupo": "C",
+   "nome": "Fujitora",
+   "versao": null,
+   "personagem": "fujitora",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Dressrosa.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 82,
+    "velocidade": 67,
+    "poder": 73,
+    "inteligencia": 76,
+    "resistencia": 88,
+    "espirito": 79
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Meteoro Gravitacional",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Issho Fujitora",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "bartolomeo",
+   "codigo": "127F",
+   "grupo": "F",
+   "nome": "Bartolomeo",
+   "versao": null,
+   "personagem": "bartolomeo",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Dressrosa.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 62,
+    "velocidade": 45,
+    "poder": 49,
+    "inteligencia": 49,
+    "resistencia": 69,
+    "espirito": 55
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Barreira Total",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Bartolomeo",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "cavendish",
+   "codigo": "117E",
+   "grupo": "E",
+   "nome": "Cavendish",
+   "versao": null,
+   "personagem": "cavendish",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de One Piece Dressrosa.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 67,
+    "velocidade": 79,
+    "poder": 67,
+    "inteligencia": 65,
+    "resistencia": 62,
+    "espirito": 59
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Cavalo Branco",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Cavendish",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "rebecca",
+   "codigo": "146G",
+   "grupo": "G",
+   "nome": "Rebecca",
+   "versao": null,
+   "personagem": "rebecca",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de One Piece Dressrosa.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 40,
+    "velocidade": 57,
+    "poder": 42,
+    "inteligencia": 41,
+    "resistencia": 39,
+    "espirito": 46
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Estilo Sem Ferir",
+    "efeito": "bonus",
+    "valor": 3,
+    "custo": 2
+   },
+   "busca": "Rebecca One Piece",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "kyros",
+   "codigo": "121E",
+   "grupo": "E",
+   "nome": "Kyros",
+   "versao": null,
+   "personagem": "kyros",
+   "titulo": "One Piece Dressrosa",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Lutador de linha de frente de One Piece Dressrosa.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 71,
+    "velocidade": 68,
+    "poder": 63,
+    "inteligencia": 53,
+    "resistencia": 74,
+    "espirito": 74
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Espada Sem Braço",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Kyros",
    "wiki": "onepiece"
   },
   {
@@ -22342,7 +22959,7 @@
    "nome": "Naruto Uzumaki",
    "versao": "Shippuden",
    "personagem": "naruto-uzumaki",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Naruto Uzumaki na fase Shippuden. Lutador de linha de frente.",
@@ -22378,7 +22995,7 @@
    "nome": "Naruto Uzumaki",
    "versao": "Modo Sábio",
    "personagem": "naruto-uzumaki",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Naruto Uzumaki na fase Modo Sábio. Especialista em técnicas.",
@@ -22414,7 +23031,7 @@
    "nome": "Naruto Uzumaki",
    "versao": "Modo Kurama",
    "personagem": "naruto-uzumaki",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Naruto Uzumaki na fase Modo Kurama. Especialista em técnicas.",
@@ -22450,7 +23067,7 @@
    "nome": "Naruto Uzumaki",
    "versao": "Seis Caminhos",
    "personagem": "naruto-uzumaki",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "divina",
    "mestra": false,
    "descricao": "Naruto Uzumaki na fase Seis Caminhos. Especialista em técnicas.",
@@ -22480,85 +23097,13 @@
    "wiki": "naruto"
   },
   {
-   "id": "naruto-uzumaki-modo-baryon",
-   "codigo": "38A",
-   "grupo": "A",
-   "nome": "Naruto Uzumaki",
-   "versao": "Modo Baryon",
-   "personagem": "naruto-uzumaki",
-   "titulo": "Naruto",
-   "raridade": "lendaria",
-   "mestra": false,
-   "descricao": "Naruto Uzumaki na fase Modo Baryon. Lutador de linha de frente.",
-   "visual": {
-    "cor1": "#ea580c",
-    "cor2": "#1e3a8a",
-    "emblema": "🍥",
-    "sexto": "Chakra",
-    "sexto_curto": "CHK"
-   },
-   "valores": {
-    "forca": 99,
-    "velocidade": 91,
-    "poder": 90,
-    "inteligencia": 85,
-    "resistencia": 99,
-    "espirito": 99
-   },
-   "elemento": "fogo",
-   "habilidade": {
-    "nome": "Modo Baryon",
-    "efeito": "bonus",
-    "valor": 10,
-    "custo": 5
-   },
-   "busca": "Naruto Baryon Mode",
-   "wiki": "naruto"
-  },
-  {
-   "id": "sasuke-uchiha-selo-amaldicoado",
-   "codigo": "15D",
-   "grupo": "D",
-   "nome": "Sasuke Uchiha",
-   "versao": "Selo Amaldiçoado",
-   "personagem": "sasuke-uchiha",
-   "titulo": "Naruto",
-   "raridade": "rara",
-   "mestra": false,
-   "descricao": "Sasuke Uchiha na fase Selo Amaldiçoado. Rápido e difícil de acertar.",
-   "visual": {
-    "cor1": "#ea580c",
-    "cor2": "#1e3a8a",
-    "emblema": "🍥",
-    "sexto": "Chakra",
-    "sexto_curto": "CHK"
-   },
-   "valores": {
-    "forca": 75,
-    "velocidade": 83,
-    "poder": 67,
-    "inteligencia": 70,
-    "resistencia": 71,
-    "espirito": 68
-   },
-   "elemento": "raio",
-   "habilidade": {
-    "nome": "Chidori Nagashi",
-    "efeito": "bonus",
-    "valor": 5,
-    "custo": 2
-   },
-   "busca": "Sasuke Curse Mark",
-   "wiki": "naruto"
-  },
-  {
    "id": "sasuke-uchiha-mangekyou-sharingan",
    "codigo": "7C",
    "grupo": "C",
    "nome": "Sasuke Uchiha",
    "versao": "Mangekyou Sharingan",
    "personagem": "sasuke-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Sasuke Uchiha na fase Mangekyou Sharingan. Especialista em técnicas.",
@@ -22594,7 +23139,7 @@
    "nome": "Sasuke Uchiha",
    "versao": "Mangekyou Eterno",
    "personagem": "sasuke-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Sasuke Uchiha na fase Mangekyou Eterno. Especialista em técnicas.",
@@ -22623,49 +23168,13 @@
    "wiki": "naruto"
   },
   {
-   "id": "sasuke-uchiha-rinnegan",
-   "codigo": "36A",
-   "grupo": "A",
-   "nome": "Sasuke Uchiha",
-   "versao": "Rinnegan",
-   "personagem": "sasuke-uchiha",
-   "titulo": "Naruto",
-   "raridade": "mitica",
-   "mestra": false,
-   "descricao": "Sasuke Uchiha na fase Rinnegan. Especialista em técnicas.",
-   "visual": {
-    "cor1": "#ea580c",
-    "cor2": "#1e3a8a",
-    "emblema": "🍥",
-    "sexto": "Chakra",
-    "sexto_curto": "CHK"
-   },
-   "valores": {
-    "forca": 89,
-    "velocidade": 91,
-    "poder": 99,
-    "inteligencia": 99,
-    "resistencia": 87,
-    "espirito": 93
-   },
-   "elemento": "raio",
-   "habilidade": {
-    "nome": "Indra's Arrow",
-    "efeito": "bonus",
-    "valor": 8,
-    "custo": 5
-   },
-   "busca": "Sasuke Rinnegan",
-   "wiki": "naruto"
-  },
-  {
    "id": "kakashi-hatake-mangekyou-sharingan",
    "codigo": "43C",
    "grupo": "C",
    "nome": "Kakashi Hatake",
    "versao": "Mangekyou Sharingan",
    "personagem": "kakashi-hatake",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Kakashi Hatake na fase Mangekyou Sharingan. Estrategista que vence pela cabeça.",
@@ -22700,7 +23209,7 @@
    "nome": "Kakashi Hatake",
    "versao": "Dupla Mangekyou",
    "personagem": "kakashi-hatake",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Kakashi Hatake na fase Dupla Mangekyou. Especialista em técnicas.",
@@ -22736,7 +23245,7 @@
    "nome": "Kakashi Hatake",
    "versao": "Kid",
    "personagem": "kakashi-hatake",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "comum",
    "mestra": false,
    "descricao": "Kakashi Hatake na fase Kid. Rápido e difícil de acertar.",
@@ -22772,7 +23281,7 @@
    "nome": "Itachi Uchiha",
    "versao": "Susanoo",
    "personagem": "itachi-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Itachi Uchiha na fase Susanoo. Especialista em técnicas.",
@@ -22807,7 +23316,7 @@
    "nome": "Madara Uchiha",
    "versao": "Seis Caminhos",
    "personagem": "madara-uchiha",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "mitica",
    "mestra": false,
    "descricao": "Madara Uchiha na fase Seis Caminhos. Especialista em técnicas.",
@@ -22843,7 +23352,7 @@
    "nome": "Rock Lee",
    "versao": "Sexto Portão",
    "personagem": "rock-lee",
-   "titulo": "Naruto",
+   "titulo": "Naruto Shippuden",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Rock Lee na fase Sexto Portão. Rápido e difícil de acertar.",
@@ -22873,13 +23382,659 @@
    "wiki": "naruto"
   },
   {
+   "id": "sasuke-uchiha-selo-amaldicoado",
+   "codigo": "15D",
+   "grupo": "D",
+   "nome": "Sasuke Uchiha",
+   "versao": "Selo Amaldiçoado",
+   "personagem": "sasuke-uchiha",
+   "titulo": "Naruto Clássico",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Sasuke Uchiha na fase Selo Amaldiçoado. Rápido e difícil de acertar.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 75,
+    "velocidade": 83,
+    "poder": 67,
+    "inteligencia": 70,
+    "resistencia": 71,
+    "espirito": 68
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Chidori Nagashi",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Sasuke Curse Mark",
+   "wiki": "naruto"
+  },
+  {
+   "id": "kakashi-hatake-classico",
+   "codigo": "125E",
+   "grupo": "E",
+   "nome": "Kakashi Hatake",
+   "versao": "Clássico",
+   "personagem": "kakashi-hatake",
+   "titulo": "Naruto Clássico",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Kakashi Hatake na fase Clássico. Estrategista que vence pela cabeça.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 52,
+    "velocidade": 62,
+    "poder": 56,
+    "inteligencia": 87,
+    "resistencia": 65,
+    "espirito": 63
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Raikiri",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Kakashi Hatake Naruto",
+   "wiki": "naruto"
+  },
+  {
+   "id": "gaara-exame-chunin",
+   "codigo": "123E",
+   "grupo": "E",
+   "nome": "Gaara",
+   "versao": "Exame Chunin",
+   "personagem": "gaara",
+   "titulo": "Naruto Clássico",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Gaara na fase Exame Chunin. Aguenta qualquer pancada.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 67,
+    "velocidade": 62,
+    "poder": 64,
+    "inteligencia": 59,
+    "resistencia": 73,
+    "espirito": 67
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Funeral do Deserto",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Gaara Chunin Exam",
+   "wiki": "naruto"
+  },
+  {
+   "id": "neji-hyuga-exame-chunin",
+   "codigo": "126F",
+   "grupo": "F",
+   "nome": "Neji Hyuga",
+   "versao": "Exame Chunin",
+   "personagem": "neji-hyuga",
+   "titulo": "Naruto Clássico",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Neji Hyuga na fase Exame Chunin. Equilibrado em tudo.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 52,
+    "velocidade": 51,
+    "poder": 53,
+    "inteligencia": 59,
+    "resistencia": 61,
+    "espirito": 54
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Sessenta e Quatro Palmas",
+    "efeito": "espiar",
+    "custo": 1
+   },
+   "busca": "Neji Hyuga Chunin Exam",
+   "wiki": "naruto"
+  },
+  {
+   "id": "sakura-haruno-genin",
+   "codigo": "148G",
+   "grupo": "G",
+   "nome": "Sakura Haruno",
+   "versao": "Genin",
+   "personagem": "sakura-haruno",
+   "titulo": "Naruto Clássico",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Sakura Haruno na fase Genin. Estrategista que vence pela cabeça.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 30,
+    "velocidade": 42,
+    "poder": 38,
+    "inteligencia": 77,
+    "resistencia": 37,
+    "espirito": 47
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Kunai Certeira",
+    "efeito": "bonus",
+    "valor": 3,
+    "custo": 2
+   },
+   "busca": "Sakura Haruno Genin",
+   "wiki": "naruto"
+  },
+  {
+   "id": "naruto-uzumaki-modo-baryon",
+   "codigo": "38A",
+   "grupo": "A",
+   "nome": "Naruto Uzumaki",
+   "versao": "Modo Baryon",
+   "personagem": "naruto-uzumaki",
+   "titulo": "Boruto",
+   "raridade": "lendaria",
+   "mestra": false,
+   "descricao": "Naruto Uzumaki na fase Modo Baryon. Lutador de linha de frente.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 99,
+    "velocidade": 91,
+    "poder": 90,
+    "inteligencia": 85,
+    "resistencia": 99,
+    "espirito": 99
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Modo Baryon",
+    "efeito": "bonus",
+    "valor": 10,
+    "custo": 5
+   },
+   "busca": "Naruto Baryon Mode",
+   "wiki": "naruto"
+  },
+  {
+   "id": "sasuke-uchiha-rinnegan",
+   "codigo": "36A",
+   "grupo": "A",
+   "nome": "Sasuke Uchiha",
+   "versao": "Rinnegan",
+   "personagem": "sasuke-uchiha",
+   "titulo": "Boruto",
+   "raridade": "mitica",
+   "mestra": false,
+   "descricao": "Sasuke Uchiha na fase Rinnegan. Especialista em técnicas.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 89,
+    "velocidade": 91,
+    "poder": 99,
+    "inteligencia": 99,
+    "resistencia": 87,
+    "espirito": 93
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Indra's Arrow",
+    "efeito": "bonus",
+    "valor": 8,
+    "custo": 5
+   },
+   "busca": "Sasuke Rinnegan",
+   "wiki": "naruto"
+  },
+  {
+   "id": "boruto-uzumaki",
+   "codigo": "128E",
+   "grupo": "E",
+   "nome": "Boruto Uzumaki",
+   "versao": null,
+   "personagem": "boruto-uzumaki",
+   "titulo": "Boruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 65,
+    "velocidade": 75,
+    "poder": 57,
+    "inteligencia": 64,
+    "resistencia": 56,
+    "espirito": 56
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Rasengan Invisível",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Boruto Uzumaki",
+   "wiki": "naruto"
+  },
+  {
+   "id": "boruto-uzumaki-karma",
+   "codigo": "94B",
+   "grupo": "B",
+   "nome": "Boruto Uzumaki",
+   "versao": "Karma",
+   "personagem": "boruto-uzumaki",
+   "titulo": "Boruto",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Boruto Uzumaki na fase Karma. Especialista em técnicas.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 67,
+    "velocidade": 76,
+    "poder": 95,
+    "inteligencia": 83,
+    "resistencia": 79,
+    "espirito": 88
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Karma do Jougan",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Boruto Karma",
+   "wiki": "naruto"
+  },
+  {
+   "id": "sarada-uchiha",
+   "codigo": "119E",
+   "grupo": "E",
+   "nome": "Sarada Uchiha",
+   "versao": null,
+   "personagem": "sarada-uchiha",
+   "titulo": "Boruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 67,
+    "velocidade": 77,
+    "poder": 59,
+    "inteligencia": 69,
+    "resistencia": 61,
+    "espirito": 62
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Chidori de Sarada",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Sarada Uchiha",
+   "wiki": "naruto"
+  },
+  {
+   "id": "mitsuki",
+   "codigo": "118E",
+   "grupo": "E",
+   "nome": "Mitsuki",
+   "versao": null,
+   "personagem": "mitsuki",
+   "titulo": "Boruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Especialista em técnicas de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 62,
+    "velocidade": 64,
+    "poder": 80,
+    "inteligencia": 64,
+    "resistencia": 64,
+    "espirito": 70
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Modo Sábio de Mitsuki",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Mitsuki",
+   "wiki": "naruto"
+  },
+  {
+   "id": "kawaki",
+   "codigo": "107D",
+   "grupo": "D",
+   "nome": "Kawaki",
+   "versao": null,
+   "personagem": "kawaki",
+   "titulo": "Boruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Lutador de linha de frente de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 77,
+    "velocidade": 76,
+    "poder": 69,
+    "inteligencia": 60,
+    "resistencia": 77,
+    "espirito": 70
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Karma de Kawaki",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Kawaki",
+   "wiki": "naruto"
+  },
+  {
+   "id": "isshiki-otsutsuki",
+   "codigo": "97B",
+   "grupo": "B",
+   "nome": "Isshiki Otsutsuki",
+   "versao": null,
+   "personagem": "isshiki-otsutsuki",
+   "titulo": "Boruto",
+   "raridade": "epica",
+   "mestra": true,
+   "descricao": "Especialista em técnicas de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 74,
+    "velocidade": 84,
+    "poder": 87,
+    "inteligencia": 75,
+    "resistencia": 76,
+    "espirito": 82
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Sukunahikona",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 3
+   },
+   "busca": "Isshiki Otsutsuki",
+   "wiki": "naruto"
+  },
+  {
+   "id": "momoshiki-otsutsuki",
+   "codigo": "93B",
+   "grupo": "B",
+   "nome": "Momoshiki Otsutsuki",
+   "versao": null,
+   "personagem": "momoshiki-otsutsuki",
+   "titulo": "Boruto",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Especialista em técnicas de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 73,
+    "velocidade": 79,
+    "poder": 97,
+    "inteligencia": 76,
+    "resistencia": 78,
+    "espirito": 78
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Rasengan Absorvido",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Momoshiki Otsutsuki",
+   "wiki": "naruto"
+  },
+  {
+   "id": "code",
+   "codigo": "108D",
+   "grupo": "D",
+   "nome": "Code",
+   "versao": null,
+   "personagem": "code",
+   "titulo": "Boruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 69,
+    "velocidade": 84,
+    "poder": 64,
+    "inteligencia": 75,
+    "resistencia": 64,
+    "espirito": 69
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Garras Brancas",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Code Boruto",
+   "wiki": "naruto"
+  },
+  {
+   "id": "naruto-uzumaki-hokage",
+   "codigo": "98B",
+   "grupo": "B",
+   "nome": "Naruto Uzumaki",
+   "versao": "Hokage",
+   "personagem": "naruto-uzumaki",
+   "titulo": "Boruto",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Naruto Uzumaki na fase Hokage. Lutador de linha de frente.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 93,
+    "velocidade": 82,
+    "poder": 74,
+    "inteligencia": 63,
+    "resistencia": 84,
+    "espirito": 88
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Rasengan do Hokage",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Naruto Hokage",
+   "wiki": "naruto"
+  },
+  {
+   "id": "shikadai-nara",
+   "codigo": "143G",
+   "grupo": "G",
+   "nome": "Shikadai Nara",
+   "versao": null,
+   "personagem": "shikadai-nara",
+   "titulo": "Boruto",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 40,
+    "velocidade": 41,
+    "poder": 42,
+    "inteligencia": 82,
+    "resistencia": 43,
+    "espirito": 48
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Sombra Estrangulante",
+    "efeito": "foco",
+    "custo": 2
+   },
+   "busca": "Shikadai Nara",
+   "wiki": "naruto"
+  },
+  {
+   "id": "konohamaru-sarutobi",
+   "codigo": "124E",
+   "grupo": "E",
+   "nome": "Konohamaru Sarutobi",
+   "versao": null,
+   "personagem": "konohamaru-sarutobi",
+   "titulo": "Boruto",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Lutador de linha de frente de Boruto.",
+   "visual": {
+    "cor1": "#ea580c",
+    "cor2": "#1e3a8a",
+    "emblema": "🍥",
+    "sexto": "Chakra",
+    "sexto_curto": "CHK"
+   },
+   "valores": {
+    "forca": 72,
+    "velocidade": 65,
+    "poder": 64,
+    "inteligencia": 56,
+    "resistencia": 67,
+    "espirito": 65
+   },
+   "elemento": "vento",
+   "habilidade": {
+    "nome": "Grande Rasengan",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Konohamaru Sarutobi",
+   "wiki": "naruto"
+  },
+  {
    "id": "monkey-d-luffy-gear-2",
    "codigo": "56D",
    "grupo": "D",
    "nome": "Monkey D. Luffy",
    "versao": "Gear 2",
    "personagem": "monkey-d-luffy",
-   "titulo": "One Piece",
+   "titulo": "One Piece Dressrosa",
    "raridade": "rara",
    "mestra": false,
    "descricao": "Monkey D. Luffy na fase Gear 2. Rápido e difícil de acertar.",
@@ -22915,7 +24070,7 @@
    "nome": "Monkey D. Luffy",
    "versao": "Gear 3",
    "personagem": "monkey-d-luffy",
-   "titulo": "One Piece",
+   "titulo": "One Piece Dressrosa",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Monkey D. Luffy na fase Gear 3. Lutador de linha de frente.",
@@ -22951,7 +24106,7 @@
    "nome": "Monkey D. Luffy",
    "versao": "Gear 4 Boundman",
    "personagem": "monkey-d-luffy",
-   "titulo": "One Piece",
+   "titulo": "One Piece Dressrosa",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Monkey D. Luffy na fase Gear 4 Boundman. Lutador de linha de frente.",
@@ -22981,13 +24136,263 @@
    "wiki": "onepiece"
   },
   {
+   "id": "monkey-d-luffy-marineford",
+   "codigo": "127E",
+   "grupo": "E",
+   "nome": "Monkey D. Luffy",
+   "versao": "Marineford",
+   "personagem": "monkey-d-luffy",
+   "titulo": "One Piece Marineford",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Monkey D. Luffy na fase Marineford. Lutador de linha de frente.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 66,
+    "velocidade": 70,
+    "poder": 58,
+    "inteligencia": 59,
+    "resistencia": 65,
+    "espirito": 62
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Gomu Gomu no Gatling",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Luffy Marineford",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "aokiji",
+   "codigo": "96B",
+   "grupo": "B",
+   "nome": "Aokiji",
+   "versao": null,
+   "personagem": "aokiji",
+   "titulo": "One Piece Marineford",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Marineford.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 89,
+    "velocidade": 70,
+    "poder": 77,
+    "inteligencia": 75,
+    "resistencia": 86,
+    "espirito": 77
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Era do Gelo",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Aokiji Kuzan",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "kizaru",
+   "codigo": "104C",
+   "grupo": "C",
+   "nome": "Kizaru",
+   "versao": null,
+   "personagem": "kizaru",
+   "titulo": "One Piece Marineford",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de One Piece Marineford.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 78,
+    "velocidade": 85,
+    "poder": 70,
+    "inteligencia": 77,
+    "resistencia": 74,
+    "espirito": 80
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Yasakani no Magatama",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Kizaru Borsalino",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "sengoku",
+   "codigo": "99C",
+   "grupo": "C",
+   "nome": "Sengoku",
+   "versao": null,
+   "personagem": "sengoku",
+   "titulo": "One Piece Marineford",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Marineford.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 86,
+    "velocidade": 66,
+    "poder": 74,
+    "inteligencia": 70,
+    "resistencia": 96,
+    "espirito": 82
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Buda Dourado",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Sengoku",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "monkey-d-garp",
+   "codigo": "102C",
+   "grupo": "C",
+   "nome": "Monkey D. Garp",
+   "versao": null,
+   "personagem": "monkey-d-garp",
+   "titulo": "One Piece Marineford",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Lutador de linha de frente de One Piece Marineford.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 91,
+    "velocidade": 75,
+    "poder": 75,
+    "inteligencia": 63,
+    "resistencia": 82,
+    "espirito": 85
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Punho de Ferro",
+    "efeito": "bonus",
+    "valor": 6,
+    "custo": 3
+   },
+   "busca": "Monkey D. Garp",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "marco",
+   "codigo": "105D",
+   "grupo": "D",
+   "nome": "Marco",
+   "versao": null,
+   "personagem": "marco",
+   "titulo": "One Piece Marineford",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Marineford.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 75,
+    "velocidade": 58,
+    "poder": 76,
+    "inteligencia": 66,
+    "resistencia": 88,
+    "espirito": 67
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Fênix Azul",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Marco One Piece",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "barba-negra",
+   "codigo": "110D",
+   "grupo": "D",
+   "nome": "Barba Negra",
+   "versao": null,
+   "personagem": "barba-negra",
+   "titulo": "One Piece Marineford",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Especialista em técnicas de One Piece Marineford.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 64,
+    "velocidade": 71,
+    "poder": 81,
+    "inteligencia": 74,
+    "resistencia": 61,
+    "espirito": 75
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Buraco Negro",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Marshall D. Teach",
+   "wiki": "onepiece"
+  },
+  {
    "id": "monkey-d-luffy-gear-5",
    "codigo": "19A",
    "grupo": "A",
    "nome": "Monkey D. Luffy",
    "versao": "Gear 5",
    "personagem": "monkey-d-luffy",
-   "titulo": "One Piece",
+   "titulo": "One Piece Wano",
    "raridade": "divina",
    "mestra": false,
    "descricao": "Monkey D. Luffy na fase Gear 5. Especialista em técnicas.",
@@ -23023,7 +24428,7 @@
    "nome": "Roronoa Zoro",
    "versao": "Wano",
    "personagem": "roronoa-zoro",
-   "titulo": "One Piece",
+   "titulo": "One Piece Wano",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Roronoa Zoro na fase Wano. Lutador de linha de frente.",
@@ -23053,13 +24458,299 @@
    "wiki": "onepiece"
   },
   {
+   "id": "yamato",
+   "codigo": "92B",
+   "grupo": "B",
+   "nome": "Yamato",
+   "versao": null,
+   "personagem": "yamato",
+   "titulo": "One Piece Wano",
+   "raridade": "epica",
+   "mestra": true,
+   "descricao": "Lutador de linha de frente de One Piece Wano.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 85,
+    "velocidade": 85,
+    "poder": 78,
+    "inteligencia": 71,
+    "resistencia": 86,
+    "espirito": 81
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Trovão Ressoante",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 3
+   },
+   "busca": "Yamato One Piece",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "kozuki-oden",
+   "codigo": "90B",
+   "grupo": "B",
+   "nome": "Kozuki Oden",
+   "versao": null,
+   "personagem": "kozuki-oden",
+   "titulo": "One Piece Wano",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Lutador de linha de frente de One Piece Wano.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 94,
+    "velocidade": 84,
+    "poder": 87,
+    "inteligencia": 81,
+    "resistencia": 90,
+    "espirito": 89
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Togen Totsuka",
+    "efeito": "bonus",
+    "valor": 7,
+    "custo": 3
+   },
+   "busca": "Kozuki Oden",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "king-one-piece",
+   "codigo": "105C",
+   "grupo": "C",
+   "nome": "King",
+   "versao": null,
+   "personagem": "king-one-piece",
+   "titulo": "One Piece Wano",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Wano.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 80,
+    "velocidade": 67,
+    "poder": 74,
+    "inteligencia": 67,
+    "resistencia": 84,
+    "espirito": 70
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Asa Flamejante",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "King One Piece",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "queen-one-piece",
+   "codigo": "106D",
+   "grupo": "D",
+   "nome": "Queen",
+   "versao": null,
+   "personagem": "queen-one-piece",
+   "titulo": "One Piece Wano",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Especialista em técnicas de One Piece Wano.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 66,
+    "velocidade": 75,
+    "poder": 85,
+    "inteligencia": 73,
+    "resistencia": 61,
+    "espirito": 80
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Black Coffee",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Queen One Piece",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "trafalgar-law-wano",
+   "codigo": "103C",
+   "grupo": "C",
+   "nome": "Trafalgar Law",
+   "versao": "Wano",
+   "personagem": "trafalgar-law",
+   "titulo": "One Piece Wano",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Trafalgar Law na fase Wano. Estrategista que vence pela cabeça.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 66,
+    "velocidade": 75,
+    "poder": 79,
+    "inteligencia": 96,
+    "resistencia": 70,
+    "espirito": 78
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "K-Room",
+    "efeito": "trocar",
+    "custo": 1
+   },
+   "busca": "Law Wano",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "sanji-wano",
+   "codigo": "111D",
+   "grupo": "D",
+   "nome": "Sanji",
+   "versao": "Wano",
+   "personagem": "sanji",
+   "titulo": "One Piece Wano",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Sanji na fase Wano. Rápido e difícil de acertar.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 66,
+    "velocidade": 80,
+    "poder": 68,
+    "inteligencia": 69,
+    "resistencia": 64,
+    "espirito": 64
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Diable Jambe",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Sanji Wano",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "kinemon",
+   "codigo": "125F",
+   "grupo": "F",
+   "nome": "Kin'emon",
+   "versao": null,
+   "personagem": "kinemon",
+   "titulo": "One Piece Wano",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de One Piece Wano.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 50,
+    "velocidade": 68,
+    "poder": 57,
+    "inteligencia": 52,
+    "resistencia": 52,
+    "espirito": 59
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Estilo Fogo de Raposa",
+    "efeito": "bonus",
+    "valor": 4,
+    "custo": 2
+   },
+   "busca": "Kinemon",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "kurozumi-orochi",
+   "codigo": "149G",
+   "grupo": "G",
+   "nome": "Kurozumi Orochi",
+   "versao": null,
+   "personagem": "kurozumi-orochi",
+   "titulo": "One Piece Wano",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de One Piece Wano.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 32,
+    "velocidade": 34,
+    "poder": 36,
+    "inteligencia": 78,
+    "resistencia": 40,
+    "espirito": 36
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Ninjas Oniwabanshu",
+    "efeito": "trocar",
+    "custo": 1
+   },
+   "busca": "Kurozumi Orochi",
+   "wiki": "onepiece"
+  },
+  {
    "id": "sanji-raid-suit",
    "codigo": "84B",
    "grupo": "B",
    "nome": "Sanji",
    "versao": "Raid Suit",
    "personagem": "sanji",
-   "titulo": "One Piece",
+   "titulo": "One Piece Whole Cake",
    "raridade": "epica",
    "mestra": false,
    "descricao": "Sanji na fase Raid Suit. Rápido e difícil de acertar.",
@@ -23086,6 +24777,434 @@
     "custo": 3
    },
    "busca": "Sanji Raid Suit",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "charlotte-katakuri",
+   "codigo": "99B",
+   "grupo": "B",
+   "nome": "Charlotte Katakuri",
+   "versao": null,
+   "personagem": "charlotte-katakuri",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "epica",
+   "mestra": true,
+   "descricao": "Estrategista que vence pela cabeça de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 66,
+    "velocidade": 81,
+    "poder": 72,
+    "inteligencia": 97,
+    "resistencia": 79,
+    "espirito": 76
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Mochi Cortante",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 3
+   },
+   "busca": "Charlotte Katakuri",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "monkey-d-luffy-gear-4-snakeman",
+   "codigo": "91B",
+   "grupo": "B",
+   "nome": "Monkey D. Luffy",
+   "versao": "Gear 4 Snakeman",
+   "personagem": "monkey-d-luffy",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "epica",
+   "mestra": false,
+   "descricao": "Monkey D. Luffy na fase Gear 4 Snakeman. Rápido e difícil de acertar.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 84,
+    "velocidade": 99,
+    "poder": 88,
+    "inteligencia": 80,
+    "resistencia": 84,
+    "espirito": 88
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Python Culverin",
+    "efeito": "bonus",
+    "valor": 7,
+    "custo": 4
+   },
+   "busca": "Luffy Gear Fourth Snakeman",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "charlotte-cracker",
+   "codigo": "129E",
+   "grupo": "E",
+   "nome": "Charlotte Cracker",
+   "versao": null,
+   "personagem": "charlotte-cracker",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 70,
+    "velocidade": 55,
+    "poder": 64,
+    "inteligencia": 55,
+    "resistencia": 73,
+    "espirito": 64
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Muralha de Biscoito",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Charlotte Cracker",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "charlotte-smoothie",
+   "codigo": "121F",
+   "grupo": "F",
+   "nome": "Charlotte Smoothie",
+   "versao": null,
+   "personagem": "charlotte-smoothie",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 55,
+    "velocidade": 72,
+    "poder": 62,
+    "inteligencia": 65,
+    "resistencia": 52,
+    "espirito": 55
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Espremer",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Charlotte Smoothie",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "charlotte-pudding",
+   "codigo": "147G",
+   "grupo": "G",
+   "nome": "Charlotte Pudding",
+   "versao": null,
+   "personagem": "charlotte-pudding",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "comum",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 33,
+    "velocidade": 41,
+    "poder": 36,
+    "inteligencia": 82,
+    "resistencia": 32,
+    "espirito": 38
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Memória Apagada",
+    "efeito": "trocar",
+    "custo": 1
+   },
+   "busca": "Charlotte Pudding",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "charlotte-oven",
+   "codigo": "120E",
+   "grupo": "E",
+   "nome": "Charlotte Oven",
+   "versao": null,
+   "personagem": "charlotte-oven",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "rara",
+   "mestra": false,
+   "descricao": "Lutador de linha de frente de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 68,
+    "velocidade": 67,
+    "poder": 69,
+    "inteligencia": 53,
+    "resistencia": 72,
+    "espirito": 62
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Calor Fervente",
+    "efeito": "bonus",
+    "valor": 5,
+    "custo": 2
+   },
+   "busca": "Charlotte Oven",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "brook-whole-cake",
+   "codigo": "141G",
+   "grupo": "G",
+   "nome": "Brook",
+   "versao": "Whole Cake",
+   "personagem": "brook",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Brook na fase Whole Cake. Rápido e difícil de acertar.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 49,
+    "velocidade": 62,
+    "poder": 54,
+    "inteligencia": 59,
+    "resistencia": 46,
+    "espirito": 58
+   },
+   "elemento": "agua",
+   "habilidade": {
+    "nome": "Melodia Gelada",
+    "efeito": "bonus",
+    "valor": 4,
+    "custo": 2
+   },
+   "busca": "Brook Whole Cake",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "nami-whole-cake",
+   "codigo": "144G",
+   "grupo": "G",
+   "nome": "Nami",
+   "versao": "Whole Cake",
+   "personagem": "nami",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Nami na fase Whole Cake. Estrategista que vence pela cabeça.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 35,
+    "velocidade": 41,
+    "poder": 43,
+    "inteligencia": 81,
+    "resistencia": 41,
+    "espirito": 48
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Raio de Zeus",
+    "efeito": "bonus",
+    "valor": 3,
+    "custo": 2
+   },
+   "busca": "Nami Whole Cake",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "tony-tony-chopper-whole-cake",
+   "codigo": "142G",
+   "grupo": "G",
+   "nome": "Tony Tony Chopper",
+   "versao": "Whole Cake",
+   "personagem": "tony-tony-chopper",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Tony Tony Chopper na fase Whole Cake. Aguenta qualquer pancada.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 58,
+    "velocidade": 43,
+    "poder": 51,
+    "inteligencia": 43,
+    "resistencia": 64,
+    "espirito": 53
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Ponto Kung Fu",
+    "efeito": "bonus",
+    "valor": 3,
+    "custo": 2
+   },
+   "busca": "Chopper Whole Cake",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "pedro-one-piece",
+   "codigo": "140G",
+   "grupo": "G",
+   "nome": "Pedro",
+   "versao": null,
+   "personagem": "pedro-one-piece",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Rápido e difícil de acertar de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 50,
+    "velocidade": 70,
+    "poder": 51,
+    "inteligencia": 56,
+    "resistencia": 44,
+    "espirito": 51
+   },
+   "elemento": "raio",
+   "habilidade": {
+    "nome": "Lâmina do Jaguar",
+    "efeito": "bonus",
+    "valor": 4,
+    "custo": 2
+   },
+   "busca": "Pedro One Piece",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "pekoms",
+   "codigo": "145G",
+   "grupo": "G",
+   "nome": "Pekoms",
+   "versao": null,
+   "personagem": "pekoms",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Aguenta qualquer pancada de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 55,
+    "velocidade": 35,
+    "poder": 47,
+    "inteligencia": 38,
+    "resistencia": 57,
+    "espirito": 55
+   },
+   "elemento": "terra",
+   "habilidade": {
+    "nome": "Casco do Leão",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Pekoms",
+   "wiki": "onepiece"
+  },
+  {
+   "id": "capone-bege",
+   "codigo": "122F",
+   "grupo": "F",
+   "nome": "Capone Bege",
+   "versao": null,
+   "personagem": "capone-bege",
+   "titulo": "One Piece Whole Cake",
+   "raridade": "incomum",
+   "mestra": false,
+   "descricao": "Estrategista que vence pela cabeça de One Piece Whole Cake.",
+   "visual": {
+    "cor1": "#dc2626",
+    "cor2": "#f59e0b",
+    "emblema": "🏴‍☠️",
+    "sexto": "Haki",
+    "sexto_curto": "HAK"
+   },
+   "valores": {
+    "forca": 50,
+    "velocidade": 60,
+    "poder": 50,
+    "inteligencia": 87,
+    "resistencia": 47,
+    "espirito": 59
+   },
+   "elemento": "fogo",
+   "habilidade": {
+    "nome": "Fortaleza Viva",
+    "efeito": "escudo",
+    "custo": 2
+   },
+   "busca": "Capone Bege",
    "wiki": "onepiece"
   },
   {

@@ -36,7 +36,7 @@ function tut_decks(): array
     }
     $c2 ??= $normais[1];
     $capitas = array_values(array_filter($cat, fn($c) => $c['mestra']));
-    usort($capitas, fn($x, $y) => [$x['titulo'] !== 'Naruto', $x['id']] <=> [$y['titulo'] !== 'Naruto', $y['id']]);
+    usort($capitas, fn($x, $y) => [$x['titulo'] !== 'Naruto Shippuden', $x['id']] <=> [$y['titulo'] !== 'Naruto Shippuden', $y['id']]);
     $eu = [$c1['id'], $c2['id'], $capitas[0]['id']];
     foreach ($normais as $c) {
         if (count($eu) >= $n) {

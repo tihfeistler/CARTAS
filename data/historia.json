@@ -17,7 +17,7 @@
   "intro": "Vocês, insetos, ainda acham que podem me vencer? Vou mostrar minha forma final.",
   "derrota": "Impossível... derrotado por um ser tão inferior?!"
  },
- "Naruto": {
+ "Naruto Shippuden": {
   "regras": [
    {
     "tipo": "bonus",
@@ -35,7 +35,61 @@
   "intro": "O sonho de um mundo perfeito começa quando você cair.",
   "derrota": "Então ainda existe alguém capaz de dançar comigo... interessante."
  },
- "One Piece": {
+ "Naruto Clássico": {
+  "regras": [
+   {
+    "tipo": "bonus",
+    "atributo": "inteligencia",
+    "valor": 8,
+    "nome": "Vontade do Fogo"
+   },
+   {
+    "tipo": "casa",
+    "atributo": null,
+    "valor": 6,
+    "nome": "Time 7"
+   }
+  ],
+  "intro": "Um Hokage protege a vila com tudo o que tem. Mostre que a nova geração está pronta.",
+  "derrota": "Hmph... a Vontade do Fogo arde forte em você. A vila está em boas mãos."
+ },
+ "Boruto": {
+  "regras": [
+   {
+    "tipo": "bonus",
+    "atributo": "poder",
+    "valor": 8,
+    "nome": "Poder do Karma"
+   },
+   {
+    "tipo": "sem_golpe",
+    "atributo": null,
+    "valor": 0,
+    "nome": "Jutsus Absorvidos"
+   }
+  ],
+  "intro": "Vocês, seres inferiores, existem apenas para servir de alimento à Árvore Divina.",
+  "derrota": "Impossível... um mero humano ferindo um Otsutsuki?"
+ },
+ "One Piece Dressrosa": {
+  "regras": [
+   {
+    "tipo": "bonus",
+    "atributo": "inteligencia",
+    "valor": 8,
+    "nome": "Cirurgião da Morte"
+   },
+   {
+    "tipo": "casa",
+    "atributo": null,
+    "valor": 6,
+    "nome": "Aliança Pirata"
+   }
+  ],
+  "intro": "Room. Neste duelo, quem decide onde cada peça fica sou eu.",
+  "derrota": "Tch... você bagunçou todos os meus planos. Fica com essa."
+ },
+ "One Piece Marineford": {
   "regras": [
    {
     "tipo": "bonus",
@@ -44,14 +98,50 @@
     "nome": "Haki do Rei"
    },
    {
-    "tipo": "casa",
-    "atributo": null,
-    "valor": 6,
-    "nome": "Bando do Chapéu de Palha"
+    "tipo": "bloqueio",
+    "atributo": "velocidade",
+    "valor": 0,
+    "nome": "Cerco da Marinha"
    }
   ],
   "intro": "Mostre-me se a sua lâmina tem peso suficiente.",
   "derrota": "Belo golpe. Volte quando for ainda mais forte."
+ },
+ "One Piece Wano": {
+  "regras": [
+   {
+    "tipo": "bonus",
+    "atributo": "forca",
+    "valor": 8,
+    "nome": "Clava do Oni"
+   },
+   {
+    "tipo": "energia",
+    "atributo": null,
+    "valor": 0,
+    "nome": "Festival do Fogo"
+   }
+  ],
+  "intro": "Eu sou o Oden de Wano! Vou abrir as fronteiras desta terra, passando por cima de você!",
+  "derrota": "Haha! Que golpe! Wano vai precisar de guerreiros como você."
+ },
+ "One Piece Whole Cake": {
+  "regras": [
+   {
+    "tipo": "bonus",
+    "atributo": "espirito",
+    "valor": 8,
+    "nome": "Haki do Futuro"
+   },
+   {
+    "tipo": "invertido",
+    "atributo": "velocidade",
+    "valor": 0,
+    "nome": "Mundo dos Espelhos"
+   }
+  ],
+  "intro": "Eu já vi o seu próximo movimento. E o seguinte também.",
+  "derrota": "Você enxergou além do futuro... Eu me curvo diante de você."
  },
  "Jujutsu Kaisen": {
   "regras": [

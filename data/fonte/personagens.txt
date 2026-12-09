@@ -31,20 +31,27 @@ Androide 18 | 6 | V | Destructo Disc | r | | | Android 18
 Androide 17 | 7 | T | Barreira:escudo | r | | | Android 17
 Hit | 8 | V | Salto Temporal:espiar | a | | | Hit
 
-## Naruto | 🍥 | #ea580c | #1e3a8a | naruto | naruto
+## Naruto Clássico | 🍥 | #ea580c | #1e3a8a | naruto | naruto
 Naruto Uzumaki | 6 | L | Rasengan | v | Genin | | Naruto Uzumaki
 Sasuke Uchiha | 6 | V | Chidori | r | Sharingan | | Sasuke Uchiha
+Rock Lee | 5 | V | Oito Portões | f | | | Rock Lee
+Jiraiya | 8 | M | Rasengan Gigante | f | | | Jiraiya
+Orochimaru | 7 | E | Kusanagi | t | | | Orochimaru
+Hiruzen Sarutobi | 8 | E | Selamento do Ceifador:30:3 | f | | | Hiruzen Sarutobi | CAPITA
+Zabuza Momochi | 6 | V | Dragão de Água | a | | | Zabuza Momochi
+Haku | 5 | V | Espelhos de Gelo Demoníacos:escudo | a | | haku-naruto | Haku Naruto
+Kimimaro | 7 | T | Dança da Camélia | t | | | Kimimaro
+Kabuto Yakushi | 5 | E | Bisturi de Chakra:espiar | t | | | Kabuto Yakushi
+
+## Naruto Shippuden | 🍥 | #ea580c | #1e3a8a | naruto | naruto
 Sakura Haruno | 5 | L | Punho de Chakra | t | | | Sakura Haruno
 Kakashi Hatake | 7 | E | Sharingan:espiar | r | | | Kakashi Hatake
 Itachi Uchiha | 8 | E | Tsukuyomi:foco | f | | | Itachi Uchiha
 Madara Uchiha | 9 | M | Susanoo Perfeito | f | | | Madara Uchiha
 Hinata Hyuga | 4 | B | Byakugan:espiar | a | | | Hinata Hyuuga
 Neji Hyuga | 5 | B | Oito Trigramas | v | | | Neji Hyuuga
-Rock Lee | 5 | V | Oito Portões | f | | | Rock Lee
 Gaara | 7 | T | Caixão de Areia:escudo | t | | | Gaara
-Jiraiya | 8 | M | Rasengan Gigante | f | | | Jiraiya
 Tsunade | 8 | T | Cura Byakugou:escudo | t | | | Tsunade
-Orochimaru | 7 | E | Kusanagi | t | | | Orochimaru
 Shikamaru Nara | 4 | E | Imitação de Sombra:foco | t | | | Shikamaru Nara
 Minato Namikaze | 9 | V | Hiraishin:trocar | r | | | Minato Namikaze
 Pain | 9 | M | Shinra Tensei | v | | | Pain
@@ -53,8 +60,29 @@ Kisame Hoshigaki | 7 | T | Tubarão de Água | a | | | Kisame Hoshigaki
 Deidara | 6 | M | Arte Explosiva | t | | | Deidara
 Might Guy | 8 | L | Oitavo Portão: Noite | f | | | Might Guy
 Hashirama Senju | 10 | T | Mokuton: Mil Mãos | t | | | Hashirama Senju
+Sasori | 7 | E | Exército de Marionetes | r | | | Sasori
+Hidan | 6 | T | Ritual de Jashin:escudo | f | | | Hidan
+Kakuzu | 7 | T | Cinco Corações | v | | | Kakuzu
+Konan | 7 | M | Seiscentos Bilhões de Papéis | v | | | Konan
 
-## One Piece | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+## One Piece Marineford | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+Shanks | 10 | L | Haki do Rei:foco | v | | | Shanks
+Barba Branca | 10 | T | Gura Gura no Mi | t | | | Edward Newgate
+Portgas D. Ace | 8 | M | Hiken | f | | | Portgas D. Ace
+Boa Hancock | 7 | M | Mero Mero Mellow:foco | v | | | Boa Hancock
+Dracule Mihawk | 9 | L | Corte do Melhor Espadachim | v | | | Dracule Mihawk
+Crocodile | 6 | M | Desert Spada | t | | | Crocodile
+Akainu | 9 | M | Punho de Magma | f | | | Sakazuki
+
+## One Piece Wano | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+Jinbe | 7 | T | Karate dos Homens-Peixe | a | | | Jinbe
+Kaido | 10 | T | Boro Breath | f | | | Kaidou
+Eustass Kid | 7 | L | Punisher Magnético | r | | | Eustass Kid
+
+## One Piece Whole Cake | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
+Big Mom | 9 | T | Pele de Aço:escudo | t | | | Charlotte Linlin
+
+## One Piece Dressrosa | 🏴‍☠️ | #dc2626 | #f59e0b | onepiece | one piece
 Monkey D. Luffy | 7 | L | Gomu Gomu no Pistol | t | | | Monkey D. Luffy
 Roronoa Zoro | 7 | L | Santoryu: Oni Giri | t | | | Roronoa Zoro
 Nami | 3 | E | Clima-Tact:foco | r | | | Nami
@@ -64,18 +92,14 @@ Tony Tony Chopper | 3 | T | Rumble Ball:escudo | t | | | Tony Tony Chopper
 Nico Robin | 5 | E | Mil Flores:espiar | t | | | Nico Robin
 Franky | 5 | T | Radical Beam | f | | | Franky
 Brook | 5 | V | Canção da Alma | a | | | Brook
-Jinbe | 7 | T | Karate dos Homens-Peixe | a | | | Jinbe
-Shanks | 10 | L | Haki do Rei:foco | v | | | Shanks
-Barba Branca | 10 | T | Gura Gura no Mi | t | | | Edward Newgate
-Portgas D. Ace | 8 | M | Hiken | f | | | Portgas D. Ace
-Trafalgar Law | 8 | E | Room:trocar | a | | | Trafalgar Law
-Boa Hancock | 7 | M | Mero Mero Mellow:foco | v | | | Boa Hancock
-Dracule Mihawk | 9 | L | Corte do Melhor Espadachim | v | | | Dracule Mihawk
-Kaido | 10 | T | Boro Breath | f | | | Kaidou
-Big Mom | 9 | T | Pele de Aço:escudo | t | | | Charlotte Linlin
-Crocodile | 6 | M | Desert Spada | t | | | Crocodile
-Eustass Kid | 7 | L | Punisher Magnético | r | | | Eustass Kid
-Akainu | 9 | M | Punho de Magma | f | | | Sakazuki
+Trafalgar Law | 8 | E | Room:trocar | a | | | Trafalgar Law | CAPITA
+Donquixote Doflamingo | 8 | E | Gaiola de Pássaro:30:3 | t | | | Donquixote Doflamingo
+Sabo | 8 | L | Punho de Fogo do Dragão | f | | | Sabo
+Fujitora | 8 | T | Meteoro Gravitacional | t | | | Issho Fujitora
+Bartolomeo | 5 | T | Barreira Total:escudo | t | | | Bartolomeo
+Cavendish | 6 | V | Cavalo Branco | v | | | Cavendish
+Rebecca | 4 | V | Estilo Sem Ferir | v | | | Rebecca One Piece
+Kyros | 6 | L | Espada Sem Braço | t | | | Kyros
 
 ## Bleach | ⚔️ | #111827 | #f97316 | bleach | bleach
 Ichigo Kurosaki | 7 | V | Getsuga Tensho | r | Shinigami Substituto | | Ichigo Kurosaki
@@ -755,16 +779,13 @@ Trunks | 8 | V | Espada do Futuro:30:3 | r | Super Saiyajin (Futuro) | trunks | 
 Freeza | 10 | M | Death Ball Dourada:40:4 | a | Golden Freeza | freeza | Golden Frieza
 Cell | 9 | M | Kamehameha Solar | t | Forma Perfeita | cell | Perfect Cell
 
-## Naruto
+## Naruto Shippuden
 Naruto Uzumaki | 7 | L | Rasengan Gigante | v | Shippuden | naruto-uzumaki | Naruto Shippuden
 Naruto Uzumaki | 8 | M | Rasenshuriken:30:3 | v | Modo Sábio | naruto-uzumaki | Naruto Sage Mode
 Naruto Uzumaki | 9 | M | Bijuu Dama:40:4 | f | Modo Kurama | naruto-uzumaki | Naruto Kurama Chakra Mode
 Naruto Uzumaki | 10 | M | Rasenshuriken dos Seis Caminhos:45:5 | v | Seis Caminhos | naruto-uzumaki | Naruto Six Paths Sage Mode
-Naruto Uzumaki | 10 | L | Modo Baryon:60:5 | f | Modo Baryon | naruto-uzumaki | Naruto Baryon Mode
-Sasuke Uchiha | 7 | V | Chidori Nagashi | r | Selo Amaldiçoado | sasuke-uchiha | Sasuke Curse Mark
 Sasuke Uchiha | 8 | M | Amaterasu:35:3 | f | Mangekyou Sharingan | sasuke-uchiha | Sasuke Mangekyou Sharingan
 Sasuke Uchiha | 9 | M | Susanoo:escudo | f | Mangekyou Eterno | sasuke-uchiha | Sasuke Eternal Mangekyou Sharingan
-Sasuke Uchiha | 10 | M | Indra's Arrow:45:5 | r | Rinnegan | sasuke-uchiha | Sasuke Rinnegan
 Kakashi Hatake | 8 | E | Kamui:trocar | r | Mangekyou Sharingan | kakashi-hatake | Kakashi Mangekyou Sharingan
 Kakashi Hatake | 9 | M | Susanoo Perfeito de Kakashi:40:4 | r | Dupla Mangekyou | kakashi-hatake | Kakashi Perfect Susanoo
 Kakashi Hatake | 3 | V | Lâmina Branca Mirim | r | Kid | kakashi-hatake | Kakashi Hatake Kid
@@ -772,13 +793,68 @@ Itachi Uchiha | 9 | M | Susanoo de Itachi:escudo | f | Susanoo | itachi-uchiha |
 Madara Uchiha | 10 | M | Limbo:45:5 | f | Seis Caminhos | madara-uchiha | Madara Six Paths
 Rock Lee | 7 | V | Portão da Visão:40:4 | f | Sexto Portão | rock-lee | Rock Lee Gates
 
-## One Piece
+## Naruto Clássico
+Sasuke Uchiha | 7 | V | Chidori Nagashi | r | Selo Amaldiçoado | sasuke-uchiha | Sasuke Curse Mark
+Kakashi Hatake | 6 | E | Raikiri | r | Clássico | kakashi-hatake | Kakashi Hatake Naruto
+Gaara | 6 | T | Funeral do Deserto | t | Exame Chunin | gaara | Gaara Chunin Exam
+Neji Hyuga | 5 | B | Sessenta e Quatro Palmas:espiar | v | Exame Chunin | neji-hyuga | Neji Hyuga Chunin Exam
+Sakura Haruno | 3 | E | Kunai Certeira | t | Genin | sakura-haruno | Sakura Haruno Genin
+
+## Boruto | 🍥 | #ea580c | #1e3a8a | naruto | naruto
+Naruto Uzumaki | 10 | L | Modo Baryon:60:5 | f | Modo Baryon | naruto-uzumaki | Naruto Baryon Mode
+Sasuke Uchiha | 10 | M | Indra's Arrow:45:5 | r | Rinnegan | sasuke-uchiha | Sasuke Rinnegan
+Boruto Uzumaki | 6 | V | Rasengan Invisível | r | | boruto-uzumaki | Boruto Uzumaki
+Boruto Uzumaki | 8 | M | Karma do Jougan:30:3 | r | Karma | boruto-uzumaki | Boruto Karma
+Sarada Uchiha | 6 | V | Chidori de Sarada | r | | | Sarada Uchiha
+Mitsuki | 6 | M | Modo Sábio de Mitsuki | v | | | Mitsuki
+Kawaki | 7 | L | Karma de Kawaki | t | | | Kawaki
+Isshiki Otsutsuki | 8 | M | Sukunahikona:30:3 | t | | | Isshiki Otsutsuki | CAPITA
+Momoshiki Otsutsuki | 8 | M | Rasengan Absorvido | f | | | Momoshiki Otsutsuki
+Code | 7 | V | Garras Brancas | v | | | Code Boruto
+Naruto Uzumaki | 8 | L | Rasengan do Hokage:30:3 | v | Hokage | naruto-uzumaki | Naruto Hokage
+Shikadai Nara | 4 | E | Sombra Estrangulante:foco | t | | | Shikadai Nara
+Konohamaru Sarutobi | 6 | L | Grande Rasengan | v | | | Konohamaru Sarutobi
+
+## One Piece Dressrosa
 Monkey D. Luffy | 7 | V | Jet Pistol | t | Gear 2 | monkey-d-luffy | Luffy Gear Second
 Monkey D. Luffy | 8 | L | Gomu Gomu no Elephant Gun:30:3 | t | Gear 3 | monkey-d-luffy | Luffy Gear Third
 Monkey D. Luffy | 9 | L | Kong Gun:40:4 | t | Gear 4 Boundman | monkey-d-luffy | Luffy Gear Fourth Boundman
+
+## One Piece Marineford
+Monkey D. Luffy | 6 | L | Gomu Gomu no Gatling | t | Marineford | monkey-d-luffy | Luffy Marineford
+Aokiji | 8 | T | Era do Gelo | a | | | Aokiji Kuzan
+Kizaru | 8 | V | Yasakani no Magatama | r | | | Kizaru Borsalino
+Sengoku | 8 | T | Buda Dourado:escudo | t | | | Sengoku
+Monkey D. Garp | 8 | L | Punho de Ferro | t | | | Monkey D. Garp
+Marco | 7 | T | Fênix Azul:escudo | f | | | Marco One Piece
+Barba Negra | 7 | M | Buraco Negro | t | | | Marshall D. Teach
+
+## One Piece Wano
 Monkey D. Luffy | 10 | M | Bajrang Gun:50:5 | v | Gear 5 | monkey-d-luffy | Luffy Gear 5
 Roronoa Zoro | 9 | L | Rei do Inferno:35:4 | f | Wano | roronoa-zoro | Zoro Wano
+Yamato | 8 | L | Trovão Ressoante:30:3 | r | | | Yamato One Piece | CAPITA
+Kozuki Oden | 9 | L | Togen Totsuka | f | | | Kozuki Oden
+King | 7 | T | Asa Flamejante | f | | king-one-piece | King One Piece
+Queen | 7 | M | Black Coffee | t | | queen-one-piece | Queen One Piece
+Trafalgar Law | 8 | E | K-Room:trocar | r | Wano | trafalgar-law | Law Wano
+Sanji | 7 | V | Diable Jambe | f | Wano | sanji | Sanji Wano
+Kin'emon | 5 | V | Estilo Fogo de Raposa | f | | kinemon | Kinemon
+Kurozumi Orochi | 3 | E | Ninjas Oniwabanshu:trocar | a | | | Kurozumi Orochi
+
+## One Piece Whole Cake
 Sanji | 8 | V | Ifrit Jambe:30:3 | f | Raid Suit | sanji | Sanji Raid Suit
+Charlotte Katakuri | 8 | E | Mochi Cortante:30:3 | t | | | Charlotte Katakuri | CAPITA
+Monkey D. Luffy | 9 | V | Python Culverin:40:4 | t | Gear 4 Snakeman | monkey-d-luffy | Luffy Gear Fourth Snakeman
+Charlotte Cracker | 6 | T | Muralha de Biscoito:escudo | t | | | Charlotte Cracker
+Charlotte Smoothie | 6 | V | Espremer | a | | | Charlotte Smoothie
+Charlotte Pudding | 3 | E | Memória Apagada:trocar | r | | | Charlotte Pudding
+Charlotte Oven | 6 | L | Calor Fervente | f | | | Charlotte Oven
+Brook | 5 | V | Melodia Gelada | a | Whole Cake | brook | Brook Whole Cake
+Nami | 4 | E | Raio de Zeus | r | Whole Cake | nami | Nami Whole Cake
+Tony Tony Chopper | 4 | T | Ponto Kung Fu | t | Whole Cake | tony-tony-chopper | Chopper Whole Cake
+Pedro | 5 | V | Lâmina do Jaguar | r | | pedro-one-piece | Pedro One Piece
+Pekoms | 4 | T | Casco do Leão:escudo | t | | | Pekoms
+Capone Bege | 5 | E | Fortaleza Viva:escudo | f | | | Capone Bege
 
 ## Bleach
 Ichigo Kurosaki | 8 | V | Getsuga Tensho Negro:30:3 | r | Bankai | ichigo-kurosaki | Ichigo Bankai
