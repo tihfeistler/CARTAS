@@ -1,6 +1,6 @@
 <?php
 // Regras da partida (puras, sem banco): quem escolhe o atributo, comparação,
-// elementos, habilidades, energia, carta Capitã, empates e fim de jogo.
+// elementos, habilidades, energia, carta Mestre, empates e fim de jogo.
 // Testadas em tests/regras_test.php.
 //
 // $d (dados das regras) = [
@@ -32,7 +32,7 @@ function regras_hab_carta(?array $h, array $d = []): ?array
         'bonus' => "+{$h['valor']}% no atributo escolhido.",
         'espiar' => 'Mostra a carta do rival antes de você escolher.',
         'trocar' => 'Manda esta carta para o fim do monte e puxa a próxima.',
-        'foco' => 'Ignora a vantagem de elemento e o poder de Capitã do rival.',
+        'foco' => 'Ignora a vantagem de elemento e o poder de Mestre do rival.',
         'escudo' => 'Se perder a rodada, esta carta volta para o seu monte.',
         default => '',
     };
@@ -174,7 +174,7 @@ function regras_vence_elemento(?string $a, ?string $b, array $d): bool
  * $mods: ['1' => ['mult' => 1.3, 'foco' => true, 'extras' => ['sinergia' => 6, 'estrelas' => 4]], '2' => [...]]
  * (habilidades e bônus extras da rodada).
  * Devolve ['vencedor' => 0|1|2, 'motivo' => ..., 'valores' => [v1, v2], 'bonus' => ['1' => [...], '2' => [...]], 'extras' => [...]].
- * Carta Capitã vence qualquer carta, menos as do grupo A. Foco do rival anula a Capitã. Capitã x Capitã compara o atributo.
+ * Carta Mestre vence qualquer carta, menos as do grupo A. Foco do rival anula a carta Mestre. Mestre x Mestre compara o atributo.
  */
 function regras_comparar(array $c1, array $c2, array $atrib, array $d = [], array $mods = []): array
 {
@@ -238,9 +238,9 @@ function regras_habilidade_disponivel(array $e, int $jogador, array $cat, array 
 
 /** Habilidades usadas antes de escolher o atributo: espiar e trocar. */
 /**
- * Trunfo: o jogador da vez, com a Capitã no topo, declara o Trunfo sem escolher atributo.
- * Devolve null se a rodada pode ser decidida direto (a carta do rival não é Capitã: a Capitã vence,
- * ou perde para o grupo A). Se o rival também tem Capitã, a carta dele é revelada e o estado
+ * Mestre: o jogador da vez, com a carta Mestre no topo, declara Mestre sem escolher atributo.
+ * Devolve null se a rodada pode ser decidida direto (a carta do rival não é Mestre: a carta Mestre vence,
+ * ou perde para o grupo A). Se o rival também tem Mestre, a carta dele é revelada e o estado
  * guarda 'trunfo' = jogador: quem declarou escolhe o atributo (e não pode mais trocar a carta).
  */
 function regras_trunfo(array $e, int $jogador, array $cat): ?array
@@ -250,7 +250,7 @@ function regras_trunfo(array $e, int $jogador, array $cat): ?array
     }
     $minha = $cat[$e['montes'][(string)$jogador][0]];
     if (!$minha['mestra'] || regras_hist_tem($e, 'sem_capita')) {
-        throw new ErroJogo('Só dá para declarar o Trunfo com a Capitã.');
+        throw new ErroJogo('Só dá para declarar Mestre com a carta Mestre.');
     }
     if (!$cat[$e['montes'][(string)(3 - $jogador)][0]]['mestra']) {
         return null;
@@ -282,7 +282,7 @@ function regras_usar_antes(array $e, int $jogador, array $cat, array $d): array
         $e['espiada'] = $jogador;
     } elseif ($h['efeito'] === 'trocar') {
         if (($e['trunfo'] ?? null) === $jogador) {
-            throw new ErroJogo('Você declarou o Trunfo: a Capitã não pode ser trocada agora.');
+            throw new ErroJogo('Você declarou Mestre: a carta Mestre não pode ser trocada agora.');
         }
         if (count($e['montes'][$j]) < 2) {
             throw new ErroJogo('Você só tem esta carta.');
@@ -351,7 +351,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         }
     }
     [$c1, $c2] = [$cat[$id1], $cat[$id2]];
-    if (regras_hist_tem($e, 'sem_capita')) { // a Capitã vira carta comum neste anime
+    if (regras_hist_tem($e, 'sem_capita')) { // a carta Mestre vira carta comum neste anime
         $c1['mestra'] = $c2['mestra'] = false;
     }
     $r = regras_comparar($c1, $c2, $atrib, $d, $mods);
@@ -517,7 +517,7 @@ function regras_visao(array $e, int $jogador, array $cat, array $d = []): array
         'carta' => $carta,
         'habilidade' => $hab,
         'espiada' => $espiada,
-        'trunfo' => ($e['trunfo'] ?? null) === $jogador && !$e['fim'],         // declarei o Trunfo e o rival também tem Capitã: escolho o atributo
+        'trunfo' => ($e['trunfo'] ?? null) === $jogador && !$e['fim'],         // declarei o Mestre e o rival também tem Mestre: escolho o atributo
         'trunfo_dele' => ($e['trunfo'] ?? null) === (3 - $jogador) && !$e['fim'],
         'energia' => (int)($e['energia'][$j] ?? 0),
         'energia_dele' => (int)($e['energia'][$op] ?? 0),

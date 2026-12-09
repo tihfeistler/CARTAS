@@ -60,7 +60,7 @@ function bot_nome(): string
     return 'Jogador' . random_int(1000, 9999);
 }
 
-/** Deck da mesma força: para cada carta do jogador, uma carta de poder parecido (Capitã por Capitã). */
+/** Deck da mesma força: para cada carta do jogador, uma carta de poder parecido (Mestre por Mestre). */
 function bot_deck(array $deckJogador): array
 {
     $cat = catalogo();

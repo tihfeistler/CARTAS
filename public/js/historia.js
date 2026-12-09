@@ -82,7 +82,7 @@ function abrirCaminho(a) {
             ${chefe.liberada ? botao(chefe) : '<span class="hist-estado">🔒 Vença os 11 duelos</span>'}</div>
         </div>
         ${premio ? `<div class="hist-premio-final"><small>🎁 Prêmio por vencer o chefe</small><div class="hist-premio-linha">${miniCarta(premio)}<span><b>${esc(premio.nome)}</b>${premio.versao ? ` <small>${esc(premio.versao)}</small>` : ''}<br>
-          <small>${RARIDADE_NOME[premio.raridade]}${premio.mestra ? ' · 👑 Capitã' : ''}${a.premio_tem ? ' · você já tem (vem repetida)' : ''}</small></span></div></div>` : ''}
+          <small>${RARIDADE_NOME[premio.raridade]}${premio.mestra ? ' · 👑 Mestre' : ''}${a.premio_tem ? ' · você já tem (vem repetida)' : ''}</small></span></div></div>` : ''}
         <h4 class="hist-regras-tit">📜 Regras de ${esc(a.anime)}</h4>${regrasHTML(a.regras)}
       </div>
     </div>

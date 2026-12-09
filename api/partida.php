@@ -90,7 +90,7 @@ api(function (string $acao, array $in, string $metodo) {
                 partida_parimpar($p, $lado, $escolha, $num);
             })];
 
-        case 'trunfo': // Capitã: declara o Trunfo sem escolher atributo
+        case 'trunfo': // Mestre: declara Mestre sem escolher atributo
             return ['partida' => partida_atualizar($id, $uid, function (array &$p, int $lado) {
                 if ($p['status'] !== 'andamento') {
                     falhar('A partida não está em andamento.');
@@ -126,7 +126,7 @@ function deck_ia(string $nivel): array
     $todas = array_values(array_filter(catalogo(), fn($c) => !$c['mestra']));
     usort($todas, fn($a, $b) => poder_carta($a) <=> poder_carta($b));
     $n = count($todas);
-    // fácil: metade mais fraca; normal: todas (Capitã às vezes); difícil: metade mais forte + uma Capitã.
+    // fácil: metade mais fraca; normal: todas (Mestre às vezes); difícil: metade mais forte + uma carta Mestre.
     $faixa = match ($nivel) {
         'facil' => array_slice($todas, 0, max(12, intdiv($n, 2))),
         'dificil' => array_slice($todas, -max(12, intdiv($n, 2))),

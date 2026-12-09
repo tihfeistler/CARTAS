@@ -1,6 +1,6 @@
 <?php
 // Tutorial: partida guiada e curta contra o computador. As cartas e a ordem são escolhidas para ensinar,
-// rodada a rodada: o atributo mais alto (1ª), o golpe com energia cheia (2ª) e a Capitã (3ª). O par ou ímpar
+// rodada a rodada: o atributo mais alto (1ª), o golpe com energia cheia (2ª) e a carta Mestre (3ª). O par ou ímpar
 // sempre dá para o jogador, e terminar a primeira vez paga um prêmio.
 declare(strict_types=1);
 
@@ -46,7 +46,7 @@ function tut_decks(): array
             $eu[] = $c['id'];
         }
     }
-    // computador: as comuns mais fracas, fora do grupo A (a Capitã vence todas)
+    // computador: as comuns mais fracas, fora do grupo A (a carta Mestre vence todas)
     $fracas = array_values(array_filter($cat, fn($c) => !$c['mestra'] && $c['raridade'] === 'comum' && !str_ends_with($c['codigo'], 'A')));
     usort($fracas, fn($x, $y) => $soma($x) <=> $soma($y));
     $ele = array_map(fn($c) => $c['id'], array_slice($fracas, 0, $n));

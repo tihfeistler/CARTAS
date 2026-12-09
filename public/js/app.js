@@ -150,8 +150,8 @@ $('#sair').onclick = async () => {
 // ---------- Lobby ----------
 const NIVEIS_IA = [
   { id: 'facil', nome: 'Fácil', desc: 'Cartas mais fracas, joga no chute' },
-  { id: 'normal', nome: 'Normal', desc: 'Cartas de todo nível, às vezes com Capitã' },
-  { id: 'dificil', nome: 'Difícil', desc: 'Cartas fortes, sempre com Capitã' },
+  { id: 'normal', nome: 'Normal', desc: 'Cartas de todo nível, às vezes com Mestre' },
+  { id: 'dificil', nome: 'Difícil', desc: 'Cartas fortes, sempre com Mestre' },
 ];
 
 // telaLobby, fila e regras: public/js/lobby.js
@@ -349,7 +349,7 @@ async function telaDeck(arg) {
   <section>
     <div class="cabecalho">
       <h2>Meus decks <small id="deck-cont"></small></h2>
-      <p class="sub">Você tem ${info.espacos} espaços de deck (até ${info.max}; compre mais aqui ou na Loja). Cada deck tem ${tam} cartas diferentes, no máximo 1 Capitã e 1 Divina. O deck <b>em uso</b> é o que vai para as partidas.</p>
+      <p class="sub">Você tem ${info.espacos} espaços de deck (até ${info.max}; compre mais aqui ou na Loja). Cada deck tem ${tam} cartas diferentes, no máximo 1 Mestre e 1 Divina. O deck <b>em uso</b> é o que vai para as partidas.</p>
       <div id="dk-espacos" class="dk-espacos"></div>
       <div class="dk-barra">
         <input id="dk-nome" class="dk-nome" maxlength="24" placeholder="Nome do deck">
@@ -384,7 +384,7 @@ async function telaDeck(arg) {
     const id = c.dataset.id;
     if (deck.includes(id)) deck = deck.filter((x) => x !== id);
     else if (deck.length >= tam) return aviso(`O deck já tem ${tam} cartas.`);
-    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Capitã no deck.');
+    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Mestre no deck.');
     else if (S.cartas[id].raridade === 'divina' && deck.some((x) => S.cartas[x].raridade === 'divina')) return aviso('Só cabe 1 carta Divina no deck.');
     else deck.push(id);
     mudou = true;
@@ -395,7 +395,7 @@ async function telaDeck(arg) {
     deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck;
     mudou = true;
     desenhar();
-    if (deck.length < tam) aviso(`Sua coleção só tem ${deck.length} cartas que cabem juntas no deck (no máximo 1 Capitã e 1 Divina). Abra pacotes na Loja para completar as ${tam}.`);
+    if (deck.length < tam) aviso(`Sua coleção só tem ${deck.length} cartas que cabem juntas no deck (no máximo 1 Mestre e 1 Divina). Abra pacotes na Loja para completar as ${tam}.`);
   };
   $('#salvar-deck').onclick = async () => {
     try {
@@ -746,13 +746,13 @@ function mostrarPartida(p) {
   if (g.minha_vez) {
     $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${chipsHTML}`;
     $('#minha-carta').querySelectorAll('[data-atributo]:not(.bloqueado)').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
-    // Trunfo: com a Capitã na mão, declara sem escolher atributo. A carta do rival é revelada:
-    // comum perde, grupo A vence; se for outra Capitã, aí sim quem declarou escolhe o atributo.
+    // Mestre: com a carta Mestre na mão, declara sem escolher atributo. A carta do rival é revelada:
+    // comum perde, grupo A vence; se for outra carta Mestre, aí sim quem declarou escolhe o atributo.
     if (g.trunfo) {
-      $('#msg').innerHTML = `<b class="sua-vez">👑 Trunfo!</b><br>A carta do rival também é <b>Capitã</b>.<br>Escolha o atributo para decidir.${chipsHTML}`;
+      $('#msg').innerHTML = `<b class="sua-vez">👑 Mestre!</b><br>A carta do rival também é <b>Mestre</b>.<br>Escolha o atributo para decidir.${chipsHTML}`;
     } else if (g.carta.mestra && !rgs.some((rg) => rg.tipo === 'sem_capita')) {
-      $('#msg').insertAdjacentHTML('beforeend', `<div class="trunfo-box"><button class="trunfo" id="b-trunfo">👑 Trunfo!</button>
-        <small>Sua Capitã vence qualquer carta, menos as do grupo A. Se o rival também tiver Capitã, você escolhe o atributo.</small></div>`);
+      $('#msg').insertAdjacentHTML('beforeend', `<div class="trunfo-box"><button class="trunfo" id="b-trunfo">👑 Mestre!</button>
+        <small>Sua carta Mestre vence qualquer carta, menos as do grupo A. Se o rival também tiver Mestre, você escolhe o atributo.</small></div>`);
       $('#b-trunfo').onclick = () => trunfo(p.id);
     }
     const bh = $('#usar-hab');
@@ -762,7 +762,7 @@ function mostrarPartida(p) {
   } else {
     coachTutorial(p, g, 'espera');
     $('#msg').innerHTML = g.trunfo_dele
-      ? `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> declarou o 👑 Trunfo!<br>Sua carta também é Capitã: ele escolhe o atributo...${chipsHTML}`
+      ? `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> declarou 👑 Mestre!<br>Sua carta também é Mestre: ele escolhe o atributo...${chipsHTML}`
       : `<b>${esc(p.oponente ? p.oponente.nome : 'Oponente')}</b> está escolhendo...${chipsHTML}`;
     agendarBusca(1000);
   }
@@ -1017,12 +1017,12 @@ function revelar(g, p) {
   $('#minha-carta').innerHTML = cartaHTML(u.minha, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_meu, resultado: u.resultado });
   $('#carta-dele').innerHTML = `<div class="virar">${cartaHTML(u.dele, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_dele, resultado: inv[u.resultado] })}</div>`;
   const trunfo = (u.motivo === 'mestra' || u.motivo === 'grupo_a') && (u.escolheu === 'eu' ? u.minha : u.dele).mestra;
-  const quem = trunfo ? (u.escolheu === 'eu' ? '👑 Você jogou o Trunfo' : `👑 ${nomeOp} jogou o Trunfo`)
+  const quem = trunfo ? (u.escolheu === 'eu' ? '👑 Você jogou a carta Mestre' : `👑 ${nomeOp} jogou a carta Mestre`)
     : u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
   const texto = { vitoria: 'Você venceu a rodada!', derrota: 'Você perdeu a rodada.', empate: 'Empate! As cartas ficam na mesa.' }[u.resultado];
   const ef = [];
-  if (u.motivo === 'mestra') ef.push('A Capitã vence!');
-  if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a Capitã!');
+  if (u.motivo === 'mestra') ef.push('A carta Mestre vence!');
+  if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a carta Mestre!');
   const elNome = (c) => (DADOS.elementos[c.elemento] || {}).nome;
   if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${DADOS.bonus}% para você`);
   if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${DADOS.bonus}% para ${nomeOp}`);

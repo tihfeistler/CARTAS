@@ -1,6 +1,6 @@
 <?php
 // Modo história (PvE): cada anime tem 12 combates em ordem: 11 duelos contra personagens dele (sorteados para cada
-// jogador quando o anime tem mais cartas), do mais fraco ao mais forte, e o chefe (a Capitã, na versão mais forte que
+// jogador quando o anime tem mais cartas), do mais fraco ao mais forte, e o chefe (a carta Mestre, na versão mais forte que
 // existir). Cada anime tem 2 regras próprias (data/historia.json). A 1ª vitória em cada fase paga moedas; vencer o
 // chefe dá a carta básica dele. Fases liberam em ordem.
 declare(strict_types=1);
@@ -65,7 +65,7 @@ function hist_regra_texto(array $r, string $anime): string
         'invertido' => "Em $a, vence o MENOR valor.",
         'casa' => "Suas cartas de $anime ganham +$v%.",
         'elemento' => "A vantagem de elemento vale +$v% (o normal é +" . (int)(regras_dados()['bonus_elemento'] ?? 10) . '%).',
-        'sem_capita' => 'A Capitã não tem poder: vale só pelos atributos (dos dois lados).',
+        'sem_capita' => 'A carta Mestre não tem poder: vale só pelos atributos (dos dois lados).',
         'sem_golpe' => 'Ninguém pode usar golpes.',
         default => '',
     };
@@ -96,8 +96,8 @@ function hist_estrelas(array $estado, int $lado = 1): int
 }
 
 /**
- * Cartas de cada anime (sem a Capitã), da mais fraca para a mais forte; a Capitã (carta básica do chefe) e o chefe
- * (a versão mais forte do mesmo personagem da Capitã, ou ela mesma).
+ * Cartas de cada anime (sem a carta Mestre), da mais fraca para a mais forte; a carta Mestre (carta básica do chefe) e o chefe
+ * (a versão mais forte do mesmo personagem da carta Mestre, ou ela mesma).
  */
 function hist_animes(): array
 {
@@ -122,8 +122,8 @@ function hist_animes(): array
         $pers = null;
         if ($a['capita']) {
             $pers = $cat[$a['capita']]['personagem'] ?? $a['capita'];
-            $melhor = poder_carta($cat[$a['capita']]) - 2; // sem o bônus de Capitã do poder_carta
-            foreach ($a['cartas'] as $c) { // a versão do chefe mais forte que a Capitã, se existir
+            $melhor = poder_carta($cat[$a['capita']]) - 2; // sem o bônus de Mestre do poder_carta
+            foreach ($a['cartas'] as $c) { // a versão do chefe mais forte que a carta Mestre, se existir
                 if (($c['personagem'] ?? '') === $pers && poder_carta($c) > $melhor) {
                     $a['chefe'] = $c['id'];
                     $melhor = poder_carta($c);
@@ -136,7 +136,7 @@ function hist_animes(): array
         $a['chefe'] ??= $a['cartas'][count($a['cartas']) - 1] ?? null;
     }
     unset($a);
-    // parte nova ainda incompleta (sem Capitã ou sem cartas para um deck) fica fora da História até completar
+    // parte nova ainda incompleta (sem Mestre ou sem cartas para um deck) fica fora da História até completar
     $r = array_filter($r, fn($a) => $a['capita'] && count($a['cartas']) + 1 >= (int)config('tamanho_deck'));
     ksort($r, SORT_NATURAL | SORT_FLAG_CASE);
     return $r;
@@ -346,7 +346,7 @@ function hist_vitoria(int $uid, array $h, int $estrelas = 1): array
     $bau = $totalAntes < $max && $totalAntes + $novas >= $max ? (int)$c['bau_anime'] : 0;
     $f = hist_fases($anime, $uid)[$fase - 1];
     $carta = null;
-    if ($primeira && $f['chefe']) { // venceu o caminho todo: a carta básica do chefe (a Capitã do anime)
+    if ($primeira && $f['chefe']) { // venceu o caminho todo: a carta básica do chefe (a carta Mestre do anime)
         $carta = hist_animes()[$anime]['premio'] ?? $f['lider'];
         if ($carta) {
             dar_carta($uid, $carta);

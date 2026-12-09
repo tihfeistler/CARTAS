@@ -33,7 +33,7 @@ function coachTutorial(p, g, momento) {
   } else if (momento === 'revelar') {
     const u = g.ultima || {};
     txt = u.resultado === 'vitoria'
-      ? `<b>Você venceu a rodada!</b> ${u.motivo === 'mestra' ? 'A Capitã ganhou sem nem comparar os números. ' : 'Seu valor foi maior. '}As duas cartas vão para o fim do seu monte. Quem vence escolhe o próximo atributo.`
+      ? `<b>Você venceu a rodada!</b> ${u.motivo === 'mestra' ? 'A carta Mestre ganhou sem nem comparar os números. ' : 'Seu valor foi maior. '}As duas cartas vão para o fim do seu monte. Quem vence escolhe o próximo atributo.`
       : u.resultado === 'derrota' ? '<b>Você perdeu esta.</b> As duas cartas foram para o rival, e agora ele escolhe o atributo. Sem problema, faz parte!'
         : '<b>Empate!</b> As cartas ficam na mesa e vão para quem vencer a próxima rodada.';
   } else if (momento === 'espera') {
@@ -65,7 +65,7 @@ function coachTutorial(p, g, momento) {
     }
   } else if (rod === 3 && g.carta.mestra) {
     passo = 'Passo 4 de 5';
-    txt = `Esta é uma <b>Capitã</b> ★: ela vence qualquer carta, menos as do <b>grupo A</b> (código terminado em A). Duas Capitãs comparam o atributo.
+    txt = `Esta é uma carta <b>Mestre</b> ★: ela vence qualquer carta, menos as do <b>grupo A</b> (código terminado em A). Duas cartas Mestre comparam o atributo.
       No deck você pode ter só 1. Escolha qualquer atributo.`;
     alvo('#minha-carta .carta');
   } else {

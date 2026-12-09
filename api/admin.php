@@ -89,7 +89,7 @@ function admin_carta(array $in): array
     ];
 }
 
-/** Cada anime tem só uma carta Capitã (ativa). */
+/** Cada anime tem só uma carta Mestre (ativa). */
 function admin_uma_capita(array $k, string $id): void
 {
     if (!$k['mestra']) {
@@ -98,7 +98,7 @@ function admin_uma_capita(array $k, string $id): void
     $st = db()->prepare('SELECT nome FROM cartas WHERE titulo = ? AND mestra = 1 AND ativa = 1 AND id <> ? LIMIT 1');
     $st->execute([$k['titulo'], $id]);
     if ($outra = $st->fetchColumn()) {
-        falhar("{$k['titulo']} já tem uma Capitã ($outra). Cada anime só pode ter uma: desmarque a outra primeiro.");
+        falhar("{$k['titulo']} já tem uma carta Mestre ($outra). Cada anime só pode ter uma: desmarque a outra primeiro.");
     }
 }
 
@@ -191,7 +191,7 @@ api(function (string $acao, array $in, string $metodo) {
             }
             return ['alteradas' => $n, 'animes' => an_lista()];
 
-        case 'definir_capita': // marca ou tira a Capitã de uma carta (uma por anime)
+        case 'definir_capita': // marca ou tira a carta Mestre de uma carta (uma por anime)
             $post();
             an_definir_capita((string)($in['id'] ?? ''), !empty($in['capita']));
             return ['animes' => an_lista()];
@@ -206,7 +206,7 @@ api(function (string $acao, array $in, string $metodo) {
             an_apagar((string)($in['nome'] ?? ''));
             return ['animes' => an_lista()];
 
-        case 'estatisticas': // balanceamento: cartas, animes, atributos, Capitãs, decks e golpes
+        case 'estatisticas': // balanceamento: cartas, animes, atributos, Mestres, decks e golpes
             $importadas = stat_importar_antigas();
             $modo = (string)($_GET['modo'] ?? $in['modo'] ?? 'valendo');
             $dias = max(0, min(3650, (int)($_GET['dias'] ?? $in['dias'] ?? 30)));
@@ -353,7 +353,7 @@ api(function (string $acao, array $in, string $metodo) {
                     $k['elemento'], $k['habilidade'], $k['valores'], $id]);
             an_definir_arco([$id], (string)($in['arco'] ?? ''));
             if (!(int)$atual['criada_admin'] && ($k['titulo'] !== $atual['titulo'] || $k['mestra'] !== (int)$atual['mestra'])) {
-                // mudou de parte ou de Capitã: vale também depois do instalar.php
+                // mudou de parte ou de Mestre: vale também depois do instalar.php
                 db()->prepare('INSERT INTO carta_partes (carta_id, titulo, mestra) VALUES (?, ?, ?)
                     ON DUPLICATE KEY UPDATE titulo = VALUES(titulo), mestra = IF(VALUES(mestra) IS NULL, mestra, VALUES(mestra))')
                     ->execute([$id, $k['titulo'], $k['mestra'] !== (int)$atual['mestra'] ? $k['mestra'] : null]);

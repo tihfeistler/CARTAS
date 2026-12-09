@@ -125,7 +125,7 @@ foreach ($caps as $id) {
     dar_carta($uid, $id);
 }
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => array_merge($caps, array_slice($novo, 2))]);
-ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'Capitã'), 'deck com 2 Capitãs é recusado: ' . ($r['erro'] ?? ''));
+ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'Mestre'), 'deck com 2 Capitãs é recusado: ' . ($r['erro'] ?? ''));
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
 ok($r['ok'], 'salva deck com 4 cartas de ' . $anime . ' ' . ($r['erro'] ?? ''));
 // Sem limite de pontos: 12 épicas cabem no deck.

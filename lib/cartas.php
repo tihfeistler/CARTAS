@@ -322,7 +322,7 @@ function validar_deck(array $ids, array $colecao): ?string
         $mestras += $cat[$id]['mestra'] ? 1 : 0;
     }
     if ($mestras > (int)config('max_mestras_deck')) {
-        return 'Só cabe ' . config('max_mestras_deck') . ' carta Capitã por deck.';
+        return 'Só cabe ' . config('max_mestras_deck') . ' carta Mestre por deck.';
     }
     $divinas = count(array_filter(array_keys($usadas), fn($id) => $cat[$id]['raridade'] === 'divina'));
     if ($divinas > (int)(config('deck_max_divinas') ?? 1)) {
@@ -464,7 +464,7 @@ function sortear_pacote(array $pacote): array
 }
 
 /**
- * Capitã de boas-vindas: sorteia 3 Capitãs diferentes (raridade pelos pesos de config 'capita_inicial')
+ * Mestre de boas-vindas: sorteia 3 cartas Mestre diferentes (raridade pelos pesos de config 'capita_inicial')
  * e o jogador escolhe 1. As opções ficam guardadas (recarregar a página não sorteia de novo).
  * Devolve [] se a conta já escolheu.
  */
@@ -508,11 +508,11 @@ function capita_opcoes(int $uid): array
     return $ops;
 }
 
-/** O jogador escolhe 1 das 3 Capitãs sorteadas; ela entra na coleção. */
+/** O jogador escolhe 1 das 3 cartas Mestre sorteadas; ela entra na coleção. */
 function escolher_capita(int $uid, string $id): void
 {
     if (!in_array($id, capita_opcoes($uid), true)) {
-        falhar('Escolha uma das 3 Capitãs sorteadas.');
+        falhar('Escolha uma das 3 cartas Mestre sorteadas.');
     }
     $st = db()->prepare('UPDATE usuarios SET capita_ganha = 1, capita_opcoes = NULL WHERE id = ? AND capita_ganha = 0');
     $st->execute([$uid]);

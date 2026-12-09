@@ -10,8 +10,8 @@ function desenharAdmAnimes(j, foco) {
   const grupos = series.map((s) => [s, j.animes.filter((a) => a.serie === s)]);
   const agora = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   $('#adm').innerHTML = `<form class="painel form-adm an-form" id="f-an"><h3 id="an-titulo">Nova parte (ou anime novo)</h3><input type="hidden" name="novo" value="1">
-    <p class="sub">Cada parte é um <b>anime separado</b> no jogo: tem a sua sinergia, a sua Capitã, o seu álbum e a sua História. A série só junta as partes aqui no painel.
-      Para ir para a História e ter deck temático, a parte precisa de <b>${j.tamanho_deck} cartas e uma Capitã</b>.</p>
+    <p class="sub">Cada parte é um <b>anime separado</b> no jogo: tem a sua sinergia, a sua carta Mestre, o seu álbum e a sua História. A série só junta as partes aqui no painel.
+      Para ir para a História e ter deck temático, a parte precisa de <b>${j.tamanho_deck} cartas e uma carta Mestre</b>.</p>
     <div class="campos">
       <label>Série<input name="serie" list="an-series" maxlength="80" placeholder="ex.: Naruto" required></label>
       <label>Parte / arco<input name="parte" maxlength="80" placeholder="ex.: Clássico"></label>
@@ -31,7 +31,7 @@ function desenharAdmAnimes(j, foco) {
       <table class="ranking adm-tab an-tab">${l.map((a) => `<tr class="${a.lancado ? '' : 'an-futuro'}" data-an="${esc(a.nome)}">
         <td><span class="an-emb" style="background:linear-gradient(140deg,${esc(a.cor1 || '#444')},${esc(a.cor2 || '#222')})">${esc(a.emblema || '?')}</span></td>
         <td><b>${esc(a.nome)}</b>${a.parte ? ` <small class="tag">${esc(a.parte)}</small>` : ''}${a.nome_original ? `<br><small class="sub">antes: ${esc(a.nome_original)}</small>` : ''}</td>
-        <td>${a.cartas} carta${a.cartas === 1 ? '' : 's'}${a.capita ? `<br><small>Capitã: ${esc(a.capita)}</small>` : ''}</td>
+        <td>${a.cartas} carta${a.cartas === 1 ? '' : 's'}${a.capita ? `<br><small>Mestre: ${esc(a.capita)}</small>` : ''}</td>
         <td>${a.lancado ? (a.pronto ? '<small class="tag ok">no jogo</small>' : '<small class="tag">no jogo, incompleta</small>') : `<small class="tag ev-sit-programado">sai ${dataBR(a.lancamento)}</small>`}
           ${a.falta.length ? `<br><small class="an-falta">${esc(a.falta.join(' · '))}</small>` : ''}</td>
         <td class="an-bts"><button data-an-carta="${esc(a.nome)}">+ Carta</button> <button data-an-ed="${esc(a.nome)}">Editar</button> <button data-an-ren="${esc(a.nome)}">Renomear</button>

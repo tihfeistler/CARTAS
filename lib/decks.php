@@ -64,7 +64,7 @@ function dk_lista(int $uid): array
             if (isset($cat[$id])) {
                 $poder += poder_carta($cat[$id]);
                 if (!$capa || $cat[$id]['mestra'] || (!$cat[$capa]['mestra'] && poder_carta($cat[$id]) > poder_carta($cat[$capa]))) {
-                    $capa = $id; // carta da capa: a Capitã, senão a mais forte
+                    $capa = $id; // carta da capa: a carta Mestre, senão a mais forte
                 }
             }
         }
@@ -184,7 +184,7 @@ function dk_cartas_para_jogar(int $uid, int $slot): array
 }
 
 /**
- * Deck temático do Treino: as cartas mais fortes do anime (com a Capitã dele, no máximo 1 Divina).
+ * Deck temático do Treino: as cartas mais fortes do anime (com a carta Mestre dele, no máximo 1 Divina).
  * Animes com menos de 12 cartas completam com cartas de outros animes de força parecida.
  */
 function treino_deck(string $anime): array

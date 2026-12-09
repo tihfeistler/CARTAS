@@ -256,7 +256,7 @@ function partida_turno_ia(array &$p): void
     $p['estado'] = $e;
     $minha = $cat[$e['montes']['2'][0]];
     $outra = $cat[$e['montes']['1'][0]];
-    $trunfo = $minha['mestra'] && $outra['mestra'] && !regras_hist_tem($e, 'sem_capita'); // Trunfo contra Capitã: escolhe vendo a carta
+    $trunfo = $minha['mestra'] && $outra['mestra'] && !regras_hist_tem($e, 'sem_capita'); // Mestre contra Mestre: escolhe vendo a carta
     $dele = $e['espiada'] === 2 || $trunfo ? $outra : null;
     // Bônus extras dos dois lados para um atributo (usado quando a IA espiou).
     $extras = function (string $a) use ($e, $cat, $d) {
@@ -267,8 +267,8 @@ function partida_turno_ia(array &$p): void
 }
 
 /**
- * Trunfo (Capitã): se a carta do rival não é Capitã, a rodada se decide na hora (o atributo não conta:
- * a Capitã vence ou perde para o grupo A). Se for Capitã, revela a carta e espera o atributo.
+ * Mestre (Mestre): se a carta do rival não é Mestre, a rodada se decide na hora (o atributo não conta:
+ * a carta Mestre vence ou perde para o grupo A). Se for Mestre, revela a carta e espera o atributo.
  */
 function partida_trunfo(array &$p, int $lado): void
 {

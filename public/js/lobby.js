@@ -20,7 +20,7 @@ function capaCarta(c, cls = '') {
   const fundo = c.imagem ? `background-image:url('${esc(c.imagem)}')` : `background:linear-gradient(160deg,${esc(v.cor1 || '#333')},${esc(v.cor2 || '#555')})`;
   return `<div class="lb-carta r-${esc(c.raridade)} ${c.mestra ? 'capita' : ''} ${cls}" style="${fundo}" data-ampliar="${esc(c.id)}">
     ${c.imagem ? '' : `<span class="lb-emb">${esc(v.emblema || '★')}</span>`}
-    ${c.mestra ? '<i class="lb-selo">CAPITÃ</i>' : ''}<b>${esc(c.nome)}</b></div>`;
+    ${c.mestra ? '<i class="lb-selo">MESTRE</i>' : ''}<b>${esc(c.nome)}</b></div>`;
 }
 
 function telaLobby() {
@@ -68,7 +68,7 @@ function telaLobby() {
         <li>Cada jogador usa o próprio deck de ${S.catalogo.tamanho_deck} cartas, embaralhado.</li>
         <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
         <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
-        <li>A carta <b>CAPITÃ</b> (uma por anime) vence qualquer carta, menos as do grupo A (código terminado em A). Duas Capitãs se enfrentam pelo atributo.</li>
+        <li>A carta <b>MESTRE</b> (uma por anime) vence qualquer carta, menos as do grupo A (código terminado em A). Duas cartas Mestre se enfrentam pelo atributo.</li>
         <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
         <li><b>Energia:</b> começa com 1 e todos ganham +1 a cada ${S.catalogo.energia_cada || 1} rodadas (máximo 5). Quem está apanhando recebe ajuda: perdeu ${S.catalogo.energia_sequencia || 2} rodadas seguidas, ganha +1 extra, e cada nova derrota seguida dá mais +1. Ao vencer uma rodada, volta ao normal.</li>
         <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
@@ -174,9 +174,9 @@ function acaoLobby(modo) {
       <form id="f-sala" class="lb-sala"><input name="codigo" placeholder="CÓDIGO" maxlength="6" required><button>Entrar</button></form>
       <div id="lb-amigos" class="lb-amigos"></div>`;
   } else if (modo === 'historia') {
-    corpo = '<p class="lb-txt">Um caminho por anime: 3 desafios e o chefe, a Capitã do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova.</p>';
+    corpo = '<p class="lb-txt">Um caminho por anime: 3 desafios e o chefe, a carta Mestre do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova.</p>';
   } else if (modo === 'tutorial') {
-    corpo = `<p class="lb-txt">Uma partida curta com o treinador: atributos, golpes, a Capitã e o par ou ímpar.${S.tutorialFeito ? '' : ' Na primeira vitória, <b>🪙 200 moedas</b>.'}</p>`;
+    corpo = `<p class="lb-txt">Uma partida curta com o treinador: atributos, golpes, a carta Mestre e o par ou ímpar.${S.tutorialFeito ? '' : ' Na primeira vitória, <b>🪙 200 moedas</b>.'}</p>`;
   }
   const rotulo = { online: '⚔ JOGAR', ia: '▶ JOGAR', treino: '▶ TREINAR', sala: '＋ CRIAR SALA', historia: '▶ VER', tutorial: '▶ COMEÇAR' }[modo];
   caixa.innerHTML = `<div class="lb-modo-tit"><span>${m.icone}</span><div><small>Modo</small><h3>${m.nome}</h3></div></div>

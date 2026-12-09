@@ -11,13 +11,13 @@ async function recarregarCatalogo() {
   c.cartas.forEach((k) => (S.cartas[k.id] = k));
 }
 
-// ---------- Capitã de boas-vindas: escolher 1 de 3 sorteadas ----------
+// ---------- Mestre de boas-vindas: escolher 1 de 3 sorteadas ----------
 function escolherCapita(ids) {
   const div = document.createElement('div');
   div.id = 'ampliada';
   div.innerHTML = `<div class="amp-caixa presentes escolha-capita"><div class="amp-info">
-    <h2>★ Escolha sua Capitã</h2>
-    <p>Sorteamos 3 Capitãs para você. A Capitã vence qualquer carta, menos as do grupo A (código terminado em A). Só cabe 1 por deck. Clique na que você quer e confirme:</p>
+    <h2>★ Escolha sua carta Mestre</h2>
+    <p>Sorteamos 3 cartas Mestre para você. A carta Mestre vence qualquer carta, menos as do grupo A (código terminado em A). Só cabe 1 por deck. Clique na que você quer e confirme:</p>
     <div class="grade">${ids.filter((id) => S.cartas[id]).map((id) => cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true })).join('')}</div>
     <button class="principal" id="capita-ok" disabled>Clique numa carta</button>
   </div></div>`;
@@ -29,7 +29,7 @@ function escolherCapita(ids) {
       try {
         await api('conta', 'escolher_capita', { id: escolhida });
         div.remove();
-        aviso(`${S.cartas[escolhida].nome} é sua Capitã! Ela já está na sua coleção.`, 'ok');
+        aviso(`${S.cartas[escolhida].nome} é sua carta Mestre! Ela já está na sua coleção.`, 'ok');
         rotear();
       } catch (err) { aviso(err.message); }
       return;
@@ -422,13 +422,13 @@ async function admCartas() {
       const da = j.cartas.filter((c) => c.ativa && c.titulo === filtro.anime);
       const porArco = {};
       da.forEach((c) => (porArco[c.arco || 'sem arco'] = (porArco[c.arco || 'sem arco'] || 0) + 1));
-      return `<p class="sub cl-resumo"><b>${esc(filtro.anime)}</b>: ${da.length} cartas ativas${da.some((c) => c.mestra) ? '' : ' · <span class="an-falta">sem Capitã</span>'} · ${Object.entries(porArco).map(([a, n]) => `${esc(a)} ${n}`).join(' · ')}</p>`;
+      return `<p class="sub cl-resumo"><b>${esc(filtro.anime)}</b>: ${da.length} cartas ativas${da.some((c) => c.mestra) ? '' : ' · <span class="an-falta">sem Mestre</span>'} · ${Object.entries(porArco).map(([a, n]) => `${esc(a)} ${n}`).join(' · ')}</p>`;
     })() : '';
     $('#adm-lista').innerHTML = `${resumo}<table class="ranking adm-tab"><tr><th><input type="checkbox" id="cl-todas" title="Marcar todas as da lista"></th><th></th><th>Cód.</th><th>Carta</th><th>Anime / parte</th><th>Arco</th><th>Raridade</th><th>Golpe</th><th></th></tr>
       ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'} ${sel.has(c.id) ? 'cl-sel' : ''}"><td><input type="checkbox" data-sel="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''}></td>
-        <td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.mestra ? ' <small class="tag capita-tag">Capitã</small>' : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
+        <td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.mestra ? ' <small class="tag capita-tag">Mestre</small>' : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
         <td>${esc(c.titulo)}</td><td>${c.arco ? `<small class="tag">${esc(c.arco)}</small>` : '<small class="sub">—</small>'}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
-        <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-capita="${esc(c.id)}" title="Uma Capitã por anime/parte">${c.mestra ? 'Tirar Capitã' : 'Capitã'}</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
+        <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-capita="${esc(c.id)}" title="Uma carta Mestre por anime/parte">${c.mestra ? 'Tirar Mestre' : 'Mestre'}</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
       </table>${l.length > 300 ? `<p class="sub">Mostrando 300 de ${l.length}. Use a busca ou os filtros.</p>` : ''}`;
     $('#cl-todas').checked = l.length > 0 && l.slice(0, 300).every((c) => sel.has(c.id));
     desenharLote();
@@ -446,7 +446,7 @@ async function admCartas() {
       <span class="cl-acao"><input id="cl-arco" list="dl-arcos" maxlength="80" placeholder="Arco (vazio = tirar)"><button id="cl-def-arco">Definir arco</button></span>
       <span class="cl-acao"><select id="cl-parte">${animes.map((a) => `<option>${esc(a)}</option>`).join('')}</select><button id="cl-mover">Mover para esta parte</button></span>
       <button class="discreto" id="cl-limpar">Desmarcar</button><p class="sub cl-aviso" id="cl-aviso"></p></div>
-    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem. O <b>arco</b> é só uma etiqueta para organizar; a <b>parte</b> (anime) muda o jogo: sinergia, Capitã, álbum e História.</p><div id="adm-lista"></div>`;
+    <p class="sub">${j.cartas.length} cartas no banco. Desativar tira a carta dos pacotes e da coleção visível, sem apagar de quem já tem. O <b>arco</b> é só uma etiqueta para organizar; a <b>parte</b> (anime) muda o jogo: sinergia, Mestre, álbum e História.</p><div id="adm-lista"></div>`;
   // partes criadas no painel que ainda não têm cartas também podem receber cartas
   api('admin', 'animes', { _get: {} }).then((r) => {
     const todos = [...new Set([...animes, ...r.animes.map((a) => a.nome)])].sort((a, b) => a.localeCompare(b));
@@ -467,7 +467,7 @@ async function admCartas() {
     } catch (err) { aviso(err.message); }
   };
   $('#cl-def-arco').onclick = () => aplicar({ arco: $('#cl-arco').value.trim() }, $('#cl-arco').value.trim() ? `Arco "${$('#cl-arco').value.trim()}" definido` : 'Arco tirado');
-  // mover de parte: avisa antes se alguma parte fica com menos cartas que um deck ou sem Capitã
+  // mover de parte: avisa antes se alguma parte fica com menos cartas que um deck ou sem Mestre
   const btMover = $('#cl-mover');
   btMover.onclick = () => {
     const destino = $('#cl-parte').value;
@@ -479,11 +479,11 @@ async function admCartas() {
     origens.forEach((o) => {
       const fica = j.cartas.filter((c) => c.ativa && c.titulo === o && !sel.has(c.id));
       if (fica.length && fica.length < tam) avisos.push(`${o} fica com ${fica.length} carta(s): sai da História e do deck temático até ter ${tam}.`);
-      if (fica.length && !fica.some((c) => c.mestra)) avisos.push(`${o} fica sem Capitã.`);
+      if (fica.length && !fica.some((c) => c.mestra)) avisos.push(`${o} fica sem Mestre.`);
     });
     const dest = j.cartas.filter((c) => c.ativa && (c.titulo === destino || (sel.has(c.id) && c.titulo !== destino)));
     if (dest.length < tam) avisos.push(`${destino} fica com ${dest.length} carta(s): ainda faltam ${tam - dest.length} para a História e o deck temático.`);
-    if (!dest.some((c) => c.mestra)) avisos.push(`${destino} ainda não tem Capitã.`);
+    if (!dest.some((c) => c.mestra)) avisos.push(`${destino} ainda não tem Mestre.`);
     if (avisos.length && btMover.dataset.certeza !== destino) {
       $('#cl-aviso').innerHTML = `⚠️ ${avisos.map(esc).join('<br>⚠️ ')}<br>Clique de novo em "Mover" para confirmar.`;
       btMover.dataset.certeza = destino;
@@ -503,7 +503,7 @@ async function admCartas() {
     if (b.dataset.ver && c) ampliarCarta(c, S.atributos);
     if (b.dataset.editar && c) formCarta(c);
     if (b.dataset.capita && c) {
-      try { await api('admin', 'definir_capita', { id: c.id, capita: !c.mestra }); c.mestra = !c.mestra; aviso(c.mestra ? `${c.nome} agora é a Capitã de ${c.titulo}.` : 'Capitã tirada.', 'ok'); desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
+      try { await api('admin', 'definir_capita', { id: c.id, capita: !c.mestra }); c.mestra = !c.mestra; aviso(c.mestra ? `${c.nome} agora é a carta Mestre de ${c.titulo}.` : 'Carta Mestre tirada.', 'ok'); desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
     }
     if (b.dataset.ativar && c) {
       try { await api('admin', 'ativar_carta', { id: c.id, ativa: !c.ativa }); c.ativa = !c.ativa; desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
@@ -530,7 +530,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
         <label>Raridade<select name="raridade">${Object.keys(RARIDADE_NOME).map((r) => `<option value="${r}" ${v.raridade === r ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select></label>
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
         <label>Elemento<select name="elemento">${DADOS.lista_elementos.map((e) => `<option value="${e.id}" ${v.elemento === e.id ? 'selected' : ''}>${e.icone} ${esc(e.nome)}</option>`).join('')}</select></label>
-        <label class="check"><input type="checkbox" name="mestra" ${v.mestra ? 'checked' : ''}> Carta Capitã (1 por anime)</label>
+        <label class="check"><input type="checkbox" name="mestra" ${v.mestra ? 'checked' : ''}> Carta Mestre (1 por anime)</label>
       </div>
       <h3>Atributos (1 a 100)</h3>
       <div class="campos c6">${S.atributos.map((a) => `<label>${esc(a.id === 'espirito' ? 'Energia (Chakra, Ki...)' : a.nome)}<input type="number" min="1" max="100" name="v_${a.id}" value="${v.valores[a.id]}" required></label>`).join('')}</div>
@@ -765,7 +765,7 @@ async function admCompras() {
 
 // ---------- Estatísticas de balanceamento ----------
 const EST = { modo: 'valendo', dias: 30, todos: false, sub: 'cartas', min: 10, busca: '', ord: {} };
-const EST_SUBS = { cartas: '🃏 Cartas', animes: '🎌 Animes', atributos: '🎯 Atributos e raridades', capitas: '👑 Capitãs', decks: '🗂️ Decks', golpes: '💥 Golpes', ajustes: '📝 Ajustes', atualizacoes: '📅 Atualizações' };
+const EST_SUBS = { cartas: '🃏 Cartas', animes: '🎌 Animes', atributos: '🎯 Atributos e raridades', capitas: '👑 Mestres', decks: '🗂️ Decks', golpes: '💥 Golpes', ajustes: '📝 Ajustes', atualizacoes: '📅 Atualizações' };
 const EFEITO_NOME = { bonus: 'Bônus no atributo', espiar: 'Espiar', trocar: 'Trocar carta', foco: 'Foco', escudo: 'Escudo', furia: 'Fúria', dobro: 'Dobro' };
 async function admEstatisticas() {
   const caixa = $('#adm');
@@ -806,7 +806,7 @@ function estTaxa(t, n) {
 function estCartaCel(id) {
   const c = S.cartas[id];
   return `<span class="est-carta" data-det-carta="${esc(id)}" title="Ver o cruzamento desta carta">${miniCarta(c)}<span><b>${esc(c ? c.nome : id)}</b>${c && c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br>
-    <small>${c ? `${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}${c.mestra ? ' · 👑 Capitã' : ''}` : ''}</small></span></span>`;
+    <small>${c ? `${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}${c.mestra ? ' · 👑 Mestre' : ''}` : ''}</small></span></span>`;
 }
 // tabela ordenável: cols = [[chave, título, render(l), numérico?]]
 function estTabela(nome, linhas, cols, padrao) {
@@ -861,15 +861,15 @@ function estCorpo() {
         ['taxa', 'Vitória na rodada', (l) => estTaxa(l.taxa, l.n)],
       ], { k: 'n', d: true });
   } else if (EST.sub === 'capitas') {
-    h = `<p class="sub">Partidas com a Capitã no deck e quanto esses decks venceram.</p>` + estTabela('capitas', j.capitas.map((l) => ({ ...l, nome: (S.cartas[l.carta] || {}).nome || l.carta })), [
-      ['nome', 'Capitã', (l) => estCartaCel(l.carta)],
+    h = `<p class="sub">Partidas com a carta Mestre no deck e quanto esses decks venceram.</p>` + estTabela('capitas', j.capitas.map((l) => ({ ...l, nome: (S.cartas[l.carta] || {}).nome || l.carta })), [
+      ['nome', 'Mestre', (l) => estCartaCel(l.carta)],
       ['partidas', 'Partidas', (l) => l.partidas],
       ['taxa', 'Vitória', (l) => estTaxa(l.taxa, l.partidas)],
     ], { k: 'partidas', d: true });
   } else if (EST.sub === 'decks') {
     h = `<p class="sub">Decks iguais (as mesmas 12 cartas) são somados. Clique no deck para ver as cartas.</p>` + estTabela('decks', j.decks.map((l, i) => ({ ...l, i })), [
       ['i', 'Deck', (l) => `<button class="est-deck" data-deck="${l.i}">${Object.entries(l.animes).map(([a, n]) => `${esc(a)} ×${n}`).join(' · ')}</button>`],
-      ['capita', 'Capitã', (l) => (l.capita ? esc(nomeCarta(l.capita)) : '<span class="sub">sem</span>')],
+      ['capita', 'Mestre', (l) => (l.capita ? esc(nomeCarta(l.capita)) : '<span class="sub">sem</span>')],
       ['partidas', 'Partidas', (l) => l.partidas],
       ['taxa', 'Vitória', (l) => estTaxa(l.taxa, l.partidas)],
     ], { k: 'partidas', d: true });
@@ -890,7 +890,7 @@ function estCorpo() {
   }
   if (EST.sub === 'ajustes') { estAjustesAba(c); return; }
   if (EST.sub === 'atualizacoes') { estAtualizacoesAba(c); return; }
-  c.innerHTML = `<p class="sub est-dica">🔎 Clique numa carta, Capitã ou anime para cruzar: atributos, golpe, rivais e parceiras de deck.</p>` + h;
+  c.innerHTML = `<p class="sub est-dica">🔎 Clique numa carta, Mestre ou anime para cruzar: atributos, golpe, rivais e parceiras de deck.</p>` + h;
   ligarDetalhe(c);
   c.querySelectorAll('.est-tab th').forEach((th) => (th.onclick = () => {
     const nome = th.closest('table').dataset.estTab, k = th.dataset.k;

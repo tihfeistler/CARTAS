@@ -2,7 +2,7 @@
 // Estatísticas de balanceamento para o painel do administrador.
 // No fim de cada partida grava 1 linha em stat_partidas (decks, vencedor) e 1 por rodada em stat_rodadas
 // (carta x carta, atributo escolhido, quem venceu, golpes usados). O relatório junta tudo por carta, anime,
-// atributo, raridade, Capitã, deck e golpe, com filtro de modo e período.
+// atributo, raridade, Mestre, deck e golpe, com filtro de modo e período.
 declare(strict_types=1);
 
 const STAT_MODOS = ['ranqueado' => 'Ranqueado', 'casual' => 'Casual', 'batalha' => 'Batalha', 'historia' => 'História',
@@ -164,7 +164,7 @@ function stat_relatorio(string $modo, int $dias, bool $todos = false): array
     }
     $semGolpeGeral = $taxa(array_sum(array_column($cartas, 'vit_sem_golpe')), array_sum(array_column($cartas, 'sem_golpe')));
 
-    // ---- partidas: presença em decks, Capitãs, decks e "anime principal" do deck ----
+    // ---- partidas: presença em decks, Mestres, decks e "anime principal" do deck ----
     $nPart = 0;
     $presenca = $capitas = $decks = $arquetipos = [];
     $st = db()->prepare("SELECT vencedor, humano1, humano2, deck1, deck2 FROM stat_partidas$w ORDER BY partida_id DESC LIMIT 100000");

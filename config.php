@@ -8,12 +8,12 @@ $config = [
     'db_usuario' => 'root',
     'db_senha' => '',
     'moedas_iniciais' => 500,
-    // Capitã de boas-vindas: o jogo sorteia 3 Capitãs (chance de cada raridade em %) e o jogador escolhe 1.
+    // Mestre de boas-vindas: o jogo sorteia 3 cartas Mestre (chance de cada raridade em %) e o jogador escolhe 1.
     // A Divina (Saitama) fica fora do sorteio; só sai em pacote.
     'capita_inicial' => ['comum' => 40, 'incomum' => 30, 'rara' => 20, 'epica' => 10],
     'cartas_iniciais' => 15,        // cartas comuns/incomuns ganhas no cadastro
     'tamanho_deck' => 12,
-    'max_mestras_deck' => 1, // carta Capitã (vence tudo menos o grupo A): 1 por deck, 1 por anime
+    'max_mestras_deck' => 1, // carta Mestre (vence tudo menos o grupo A): 1 por deck, 1 por anime
     // Pontos do deck: cada carta custa pela raridade; o deck inteiro não pode passar do limite.
     'deck_max_divinas' => 1,
     'golpe_max' => 10,  // teto do bônus % de um golpe (golpes acima disso são cortados)
@@ -172,7 +172,7 @@ $config = [
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],
     // Modo história: 12 combates por anime, em ordem: 11 duelos contra personagens do anime (sorteados para cada
-    // jogador quando o anime tem mais cartas) e o chefe (a Capitã, na versão mais forte que existir). A 1ª vitória
+    // jogador quando o anime tem mais cartas) e o chefe (a carta Mestre, na versão mais forte que existir). A 1ª vitória
     // em cada fase paga as moedas; vencer o chefe dá a carta básica dele. Estrelas: 'moedas_estrela' por estrela nova
     // além da 1ª; todas as estrelas do anime abrem o baú ('bau_anime').
     'historia' => [

@@ -1,5 +1,5 @@
 <?php
-// Animes e partes (arcos). Cada parte é um anime separado no jogo (sinergia, Capitã, História, álbum...),
+// Animes e partes (arcos). Cada parte é um anime separado no jogo (sinergia, Mestre, História, álbum...),
 // e a série só agrupa as partes no painel e na coleção (ex.: série Naruto = Naruto Clássico + Naruto Shippuden).
 // O nome do anime é o campo titulo das cartas. Renomear no painel troca o nome em todo lugar e fica guardado em
 // anime_renomes, para o instalar.php aplicar de novo por cima do cartas.json. Uma parte com data de lançamento
@@ -110,7 +110,7 @@ function an_lista(): array
         $x['nome_original'] = an_original($nome) !== $nome ? an_original($nome) : null;
         $x['pronto'] = $x['cartas'] >= $tamDeck && $x['capitas'] === 1; // deck temático e História completos
         $x['falta'] = array_values(array_filter([$x['cartas'] < $tamDeck ? 'faltam ' . ($tamDeck - $x['cartas']) . " carta(s) para $tamDeck" : '',
-            $x['capitas'] === 0 ? 'sem Capitã' : '']));
+            $x['capitas'] === 0 ? 'sem Mestre' : '']));
     }
     unset($x);
     uasort($r, fn($p, $q) => [mb_strtolower($p['serie']), $p['lancamento'] ?? '', mb_strtolower($p['nome'])] <=> [mb_strtolower($q['serie']), $q['lancamento'] ?? '', mb_strtolower($q['nome'])]);
@@ -232,7 +232,7 @@ function an_mover_cartas(array $ids, string $titulo): int
                 continue;
             }
             if ((int)$c['mestra'] && ++$capitas > 1) {
-                falhar("$titulo já tem uma Capitã. {$c['nome']} também é Capitã: tire a Capitã de uma delas antes de mover.");
+                falhar("$titulo já tem uma carta Mestre. {$c['nome']} também é Mestre: tire a carta Mestre de uma delas antes de mover.");
             }
             $pdo->prepare('UPDATE cartas SET titulo = ? WHERE id = ?')->execute([$titulo, $c['id']]);
             if (!(int)$c['criada_admin']) {
@@ -257,7 +257,7 @@ function an_definir_arco(array $ids, string $arco): int
     return $n;
 }
 
-/** Marca ou tira a Capitã de uma carta (uma por anime) e guarda para o instalar.php. */
+/** Marca ou tira a carta Mestre de uma carta (uma por anime) e guarda para o instalar.php. */
 function an_definir_capita(string $id, bool $capita): void
 {
     transacao(function ($pdo) use ($id, $capita) {
@@ -271,7 +271,7 @@ function an_definir_capita(string $id, bool $capita): void
             $o = $pdo->prepare('SELECT nome FROM cartas WHERE titulo = ? AND mestra = 1 AND ativa = 1 AND id <> ? LIMIT 1');
             $o->execute([$c['titulo'], $id]);
             if ($outra = $o->fetchColumn()) {
-                falhar("{$c['titulo']} já tem uma Capitã ($outra). Tire a Capitã dela primeiro.");
+                falhar("{$c['titulo']} já tem uma carta Mestre ($outra). Tire a carta Mestre dela primeiro.");
             }
         }
         $pdo->prepare('UPDATE cartas SET mestra = ? WHERE id = ?')->execute([$capita ? 1 : 0, $id]);
