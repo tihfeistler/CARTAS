@@ -1627,3 +1627,6 @@ button.bt-fundir { border-color: var(--destaque2); }
 .alb-espacos { display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px; }
 .alb-linha { display: flex; justify-content: space-evenly; }
 .alb-espacos .alb-espaco, .alb-espacos.poucos .alb-espaco, .alb-espacos.meio .alb-espaco { width: calc((100% - 16px) / 3); height: auto; aspect-ratio: 3 / 4; flex: 0 0 auto; }
+/* a seta fica sempre no meio da folha; só o nome do álbum vizinho desce abaixo dela */
+.alb-ponta.outro { flex-direction: row; }
+.alb-ponta.outro small { position: absolute; top: calc(50% + 40px); left: 50%; translate: -50% 0; }
