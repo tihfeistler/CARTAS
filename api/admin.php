@@ -173,6 +173,25 @@ api(function (string $acao, array $in, string $metodo) {
             return stat_detalhe($tipo, (string)($_GET['id'] ?? ''), (string)($_GET['modo'] ?? 'valendo'),
                 max(0, min(3650, (int)($_GET['dias'] ?? 30))), !empty($_GET['todos']));
 
+        case 'ajustes': // histórico de ajustes de balanceamento (de uma carta ou de todas), com antes/depois
+            require_once __DIR__ . '/../lib/ajustes.php';
+            $c = (string)($_GET['carta'] ?? '');
+            return ['ajustes' => aj_historico($c === '' ? null : $c, max(1, min(90, (int)($_GET['dias'] ?? 14)))),
+                'atual' => $c === '' ? null : aj_atual($c),
+                'limites' => ['atributo' => aj_limites('x'), 'golpe_valor' => aj_limites('golpe_valor'), 'golpe_custo' => aj_limites('golpe_custo')]];
+
+        case 'ajustar': // muda atributos/golpe de uma carta pelas Estatísticas
+            $post();
+            require_once __DIR__ . '/../lib/ajustes.php';
+            $n = aj_salvar(usuario_id(), (string)($in['carta'] ?? ''), (array)($in['valores'] ?? []), (string)($in['motivo'] ?? ''));
+            return ['mudou' => $n, 'atual' => aj_atual((string)$in['carta'])];
+
+        case 'desfazer_ajuste':
+            $post();
+            require_once __DIR__ . '/../lib/ajustes.php';
+            aj_desfazer((int)($in['id'] ?? 0));
+            return [];
+
         case 'cartas': // todas, inclusive desativadas
             $r = [];
             foreach (db()->query('SELECT * FROM cartas ORDER BY ativa DESC, grupo, CAST(codigo AS UNSIGNED)') as $c) {

@@ -479,3 +479,18 @@ CREATE TABLE IF NOT EXISTS torneio_jogos (
   wo TINYINT(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (torneio_id, rodada, jogo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Ajustes de balanceamento feitos no painel (atributos e golpe de uma carta). O último ajuste não desfeito de cada
+-- carta e campo vale por cima do cartas.json (o instalar.php reaplica). "criado" usa o mesmo relógio das estatísticas.
+CREATE TABLE IF NOT EXISTS carta_ajustes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  carta_id VARCHAR(40) NOT NULL,
+  campo VARCHAR(20) NOT NULL,
+  antes INT NOT NULL,
+  depois INT NOT NULL,
+  motivo VARCHAR(200) NOT NULL DEFAULT '',
+  admin_id INT NULL,
+  criado DATETIME NOT NULL,
+  desfeito TINYINT(1) NOT NULL DEFAULT 0,
+  INDEX (carta_id, campo), INDEX (criado)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

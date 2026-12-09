@@ -593,7 +593,7 @@ async function admJogadores() {
 
 // ---------- Estatísticas de balanceamento ----------
 const EST = { modo: 'valendo', dias: 30, todos: false, sub: 'cartas', min: 10, busca: '', ord: {} };
-const EST_SUBS = { cartas: '🃏 Cartas', animes: '🎌 Animes', atributos: '🎯 Atributos e raridades', capitas: '👑 Capitãs', decks: '🗂️ Decks', golpes: '💥 Golpes' };
+const EST_SUBS = { cartas: '🃏 Cartas', animes: '🎌 Animes', atributos: '🎯 Atributos e raridades', capitas: '👑 Capitãs', decks: '🗂️ Decks', golpes: '💥 Golpes', ajustes: '📝 Ajustes' };
 const EFEITO_NOME = { bonus: 'Bônus no atributo', espiar: 'Espiar', trocar: 'Trocar carta', foco: 'Foco', escudo: 'Escudo', furia: 'Fúria', dobro: 'Dobro' };
 async function admEstatisticas() {
   const caixa = $('#adm');
@@ -716,6 +716,7 @@ function estCorpo() {
       ['ganho', 'Efeito', (l) => (l.ganho === null ? '–' : `<b class="${l.ganho > 15 ? 'est-alta' : l.ganho < 0 ? 'est-baixa' : ''}">${l.ganho > 0 ? '+' : ''}${l.ganho} pts</b>`)],
     ], { k: 'usos', d: true });
   }
+  if (EST.sub === 'ajustes') { estAjustesAba(c); return; }
   c.innerHTML = `<p class="sub est-dica">🔎 Clique numa carta, Capitã ou anime para cruzar: atributos, golpe, rivais e parceiras de deck.</p>` + h;
   ligarDetalhe(c);
   c.querySelectorAll('.est-tab th').forEach((th) => (th.onclick = () => {
@@ -782,8 +783,113 @@ async function estDetalhe(tipo, id) {
       ${tipo === 'anime' ? estMini('🃏 Cartas do anime', j.cartas.slice(0, 15), (l) => cartaMini(l.carta)) : ''}
       ${estMini('🤝 No deck junto com (cartas)', j.junto_cartas.slice(0, 10), (l) => cartaMini(l.carta), 'Partidas')}
       ${estMini('🤝 No deck junto com (animes)', j.junto_animes.slice(0, 10), (l) => animeLink(l.anime), 'Partidas')}
-    </div></div>`;
+    </div>${tipo === 'carta' ? '<div id="aj-painel" class="aj-painel"><p class="sub">Carregando o ajuste…</p></div>' : ''}</div>`;
   ligarDetalhe(div);
+  if (tipo === 'carta') ajPainel(div.querySelector('#aj-painel'), id, j);
+}
+
+// ---------- Ajustes de balanceamento (atributos e golpe) ----------
+const AJ_CAMPO = (k) => (k === 'golpe_valor' ? 'Golpe: força' : k === 'golpe_custo' ? 'Golpe: custo' : nomeAtributo(k));
+const ajFmt = (k, v) => (k === 'golpe_valor' ? `${v}%` : k === 'golpe_custo' ? `${v} ⚡` : v);
+function ajStats(s) {
+  const um = (x) => (x.taxa === null ? '<span class="sub">sem jogos</span>' : `${estTaxa(x.taxa, x.n)} <small class="sub">${x.n} rod.</small>`);
+  return `<div class="aj-stat">${um(s.geral)}${s.atributo ? `<small class="sub">no atributo:</small> ${um(s.atributo)}` : ''}</div>`;
+}
+function ajLinhas(lista, comCarta) {
+  if (!lista.length) return '<p class="sub">Nenhum ajuste ainda.</p>';
+  return `<table class="adm-tab est-tab aj-hist"><thead><tr>${comCarta ? '<th>Carta</th>' : ''}<th>Mudança</th><th>Motivo</th><th>Quando</th><th>Antes do ajuste</th><th>Depois do ajuste</th><th></th></tr></thead><tbody>
+    ${lista.map((a) => `<tr class="${a.desfeito ? 'aj-desfeito' : ''}">${comCarta ? `<td>${estCartaCel(a.carta)}</td>` : ''}
+      <td><b>${esc(AJ_CAMPO(a.campo))}</b><br>${ajFmt(a.campo, a.antes)} → <b class="${(a.depois > a.antes) !== (a.campo === 'golpe_custo') ? 'aj-sobe' : 'aj-desce'}" title="Verde = carta mais forte · vermelho = mais fraca">${ajFmt(a.campo, a.depois)}</b></td>
+      <td>${esc(a.motivo || '')}${a.desfeito ? '<br><small class="tag">desfeito</small>' : ''}</td>
+      <td><small>${esc(dataBR(a.criado))}<br>${esc(a.admin || '')}</small></td>
+      <td>${ajStats(a.antes_stats)}</td><td>${ajStats(a.depois_stats)}</td>
+      <td>${a.desfeito ? '' : `<button data-aj-desfazer="${a.id}">Desfazer</button>`}</td></tr>`).join('')}</tbody></table>`;
+}
+function ajLigarDesfazer(raiz, depois) {
+  raiz.querySelectorAll('[data-aj-desfazer]').forEach((b) => (b.onclick = async () => {
+    try { await api('admin', 'desfazer_ajuste', { id: +b.dataset.ajDesfazer }); aviso('Ajuste desfeito.', 'ok'); depois(); } catch (e) { aviso(e.message); }
+  }));
+}
+// atualiza a carta na memória da página depois de um ajuste
+function ajAplicarLocal(id, atual) {
+  const c = S.cartas[id];
+  if (!c) return;
+  for (const [k, v] of Object.entries(atual)) {
+    if (k === 'golpe_valor' && c.habilidade) c.habilidade.valor = v;
+    else if (k === 'golpe_custo' && c.habilidade) c.habilidade.custo = v;
+    else if (c.valores) c.valores[k] = v;
+  }
+}
+async function ajPainel(el, id, det) {
+  if (!el) return;
+  let j;
+  try { j = await api('admin', 'ajustes', { _get: { carta: id, dias: 14 } }); } catch (e) { el.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  const min = EST.min;
+  const ata = Object.fromEntries((det.ataque || []).map((l) => [l.atributo, l]));
+  const def = Object.fromEntries((det.defesa || []).map((l) => [l.atributo, l]));
+  const g = Object.fromEntries((det.golpe || []).map((l) => [l.uso, l]));
+  const dica = (l, rot) => `<small class="aj-dica"><span>${rot}</span>${l ? `${estTaxa(l.taxa, l.n)}<span>${l.n}×</span>` : '<span class="sub">–</span><span></span>'}</small>`;
+  const campos = Object.keys(j.atual);
+  const hab = (S.cartas[id] || {}).habilidade;
+  const lim = (k) => (k === 'golpe_valor' || k === 'golpe_custo' ? j.limites[k] : j.limites.atributo);
+  const cel = (k) => `<label class="aj-campo" data-k="${k}"><span><b>${esc(AJ_CAMPO(k))}</b></span>
+      <input type="number" data-aj="${k}" min="${lim(k)[0]}" max="${lim(k)[1]}" value="${j.atual[k]}">
+      ${k === 'golpe_valor' || k === 'golpe_custo' ? '' : dica(ata[k], 'escolhendo') + dica(def[k], 'rival escolhe')}</label>`;
+  el.innerHTML = `<h3>⚖️ Ajustar esta carta</h3>
+    <p class="sub">Mude os números e salve: vale na hora para todo mundo e fica no histórico (dá para desfazer). Atributos de ${j.limites.atributo[0]} a ${j.limites.atributo[1]}.
+      "Sugerir" mexe só onde há pelo menos ${min} jogos: tira pontos do atributo que vence demais e dá ao que perde demais.</p>
+    <div class="aj-grade">${campos.filter((k) => k !== 'golpe_valor' && k !== 'golpe_custo').map(cel).join('')}</div>
+    ${hab ? `<div class="aj-grade aj-golpe"><div class="aj-golpe-nome">💥 <b>${esc(hab.nome || 'Golpe')}</b><br><small class="sub">${esc(EFEITO_NOME[hab.efeito] || hab.efeito || '')}</small><br>
+      ${dica(g.com, 'com golpe')}${dica(g.sem, 'sem golpe')}</div>${campos.filter((k) => k === 'golpe_valor' || k === 'golpe_custo').map(cel).join('')}</div>` : ''}
+    <div class="aj-acoes"><button id="aj-sugerir">💡 Sugerir pelos números</button><button id="aj-voltar">↺ Voltar aos atuais</button>
+      <input id="aj-motivo" maxlength="200" placeholder="Motivo (ex.: vence 70% com Força)"><button class="principal" id="aj-salvar">Salvar ajuste</button></div>
+    <h4>Histórico desta carta</h4><div id="aj-hist">${ajLinhas(j.ajustes, false)}</div>`;
+  const inputs = () => [...el.querySelectorAll('[data-aj]')];
+  const marcar = () => inputs().forEach((i) => i.closest('.aj-campo').classList.toggle('aj-mudou', +i.value !== j.atual[i.dataset.aj]));
+  inputs().forEach((i) => (i.oninput = marcar));
+  el.querySelector('#aj-voltar').onclick = () => { inputs().forEach((i) => (i.value = j.atual[i.dataset.aj])); marcar(); };
+  el.querySelector('#aj-sugerir').onclick = () => {
+    const motivos = [];
+    for (const i of inputs()) {
+      const k = i.dataset.aj, [lo, hi] = lim(k);
+      let d = 0;
+      if (k === 'golpe_valor' || (k === 'golpe_custo' && !('golpe_valor' in j.atual))) {
+        // golpe forte demais: menos força (ou, se o golpe não tem força, mais caro); fraco: o contrário
+        if (g.com && g.sem && g.com.n >= min && g.sem.n >= min) {
+          const ganho = g.com.taxa - g.sem.taxa;
+          d = ganho > 15 ? -1 : ganho < 0 ? 1 : 0;
+          if (k === 'golpe_custo') d = -d;
+          if (d) motivos.push(`golpe ${ganho > 0 ? '+' : ''}${Math.round(ganho)} pts`);
+        }
+      } else if (k !== 'golpe_custo' && ata[k] && ata[k].n >= min && (ata[k].taxa > 60 || ata[k].taxa < 40)) {
+        d = Math.max(-5, Math.min(5, Math.round((50 - ata[k].taxa) / 4)));
+        motivos.push(`${nomeAtributo(k)} ${ata[k].taxa}%`);
+      }
+      i.value = Math.max(lo, Math.min(hi, j.atual[k] + d));
+    }
+    marcar();
+    if (motivos.length) el.querySelector('#aj-motivo').value = 'Vitória: ' + motivos.join(', ');
+    else aviso(`Nada a sugerir: nenhum atributo fora de 40–60% com ${min}+ jogos.`, 'ok');
+  };
+  el.querySelector('#aj-salvar').onclick = async () => {
+    const valores = Object.fromEntries(inputs().map((i) => [i.dataset.aj, +i.value]));
+    try {
+      const r = await api('admin', 'ajustar', { carta: id, valores, motivo: el.querySelector('#aj-motivo').value });
+      ajAplicarLocal(id, r.atual);
+      aviso(`Ajuste salvo (${r.mudou} mudança${r.mudou > 1 ? 's' : ''}).`, 'ok');
+      ajPainel(el, id, det);
+    } catch (e) { aviso(e.message); }
+  };
+  ajLigarDesfazer(el, async () => { const r = await api('admin', 'ajustes', { _get: { carta: id } }); ajAplicarLocal(id, r.atual); ajPainel(el, id, det); });
+}
+async function estAjustesAba(c) {
+  c.innerHTML = '<p class="sub">Carregando os ajustes…</p>';
+  let j;
+  try { j = await api('admin', 'ajustes', { _get: { dias: 14 } }); } catch (e) { c.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  c.innerHTML = `<p class="sub est-dica">📝 Todo ajuste feito pelo painel. "Antes" = vitória da carta nos 14 dias antes do ajuste · "Depois" = desde o ajuste até agora (sem Treino e Tutorial).
+    Para ajustar, clique numa carta nas outras abas. Desfazer só vale para o ajuste mais novo de cada carta e atributo.</p>${ajLinhas(j.ajustes, true)}`;
+  ligarDetalhe(c);
+  ajLigarDesfazer(c, () => estAjustesAba(c));
 }
 
 // ---------- Arenas e versos (itens visuais) ----------

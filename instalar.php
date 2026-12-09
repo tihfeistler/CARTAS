@@ -150,6 +150,35 @@ try {
             $pdo->prepare('UPDATE cartas SET valores = ? WHERE id = ?')->execute([json_encode($v), $r['id']]);
         }
     }
+    // Ajustes de balanceamento feitos no painel valem por cima do cartas.json.
+    // (mesma regra de aj_reaplicar em lib/ajustes.php: o último ajuste não desfeito de cada carta e campo)
+    $nAj = 0;
+    $aj = $pdo->query('SELECT a.carta_id, a.campo, a.depois FROM carta_ajustes a
+        JOIN (SELECT carta_id, campo, MAX(id) id FROM carta_ajustes WHERE desfeito = 0 GROUP BY carta_id, campo) u ON u.id = a.id')->fetchAll(PDO::FETCH_ASSOC);
+    $stAj = $pdo->prepare('SELECT valores, habilidade FROM cartas WHERE id = ?');
+    foreach ($aj as $a) {
+        $stAj->execute([$a['carta_id']]);
+        $cAj = $stAj->fetch(PDO::FETCH_ASSOC);
+        if (!$cAj) {
+            continue;
+        }
+        if ($a['campo'] === 'golpe_valor' || $a['campo'] === 'golpe_custo') {
+            $h = json_decode((string)$cAj['habilidade'], true);
+            if (!$h) {
+                continue;
+            }
+            $h[$a['campo'] === 'golpe_valor' ? 'valor' : 'custo'] = (int)$a['depois'];
+            $pdo->prepare('UPDATE cartas SET habilidade = ? WHERE id = ?')->execute([json_encode($h, JSON_UNESCAPED_UNICODE), $a['carta_id']]);
+        } else {
+            $v = json_decode($cAj['valores'], true) ?: [];
+            $v[$a['campo']] = (int)$a['depois'];
+            $pdo->prepare('UPDATE cartas SET valores = ? WHERE id = ?')->execute([json_encode($v), $a['carta_id']]);
+        }
+        $nAj++;
+    }
+    if ($nAj) {
+        echo "Ajustes de balanceamento do painel reaplicados: $nAj.\n";
+    }
     $pdo->exec('DELETE FROM pacotes');
     $st = $pdo->prepare('INSERT INTO pacotes (id, nome, descricao, preco, qtd_cartas, chances, garantia, ordem) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     foreach ($dados['pacotes'] as $i => $p) {
