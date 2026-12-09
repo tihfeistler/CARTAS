@@ -74,6 +74,19 @@ ok($sem['totais']['rodadas'] === $j['totais']['rodadas'] && array_sum(array_colu
 ok(chamar($jar, 'admin', 'estatisticas', null, ['modo' => 'ranqueado', 'dias' => 1])['ok'], 'filtro por modo funciona');
 $r = stat_relatorio('treino', 1);
 ok(!in_array($pid, [], true) && $r['totais']['partidas'] >= 0, 'filtro de treino não quebra');
+// cruzamento: detalhe de uma carta e de um anime
+$cid = $c[0]['id'];
+$d = chamar($jar, 'admin', 'estatisticas_detalhe', null, ['tipo' => 'carta', 'id' => $cid, 'modo' => 'batalha', 'dias' => 1]);
+$jog = (int)db()->query("SELECT COUNT(*) FROM stat_rodadas WHERE partida_id = $pid AND carta1 = " . db()->quote($cid))->fetchColumn();
+ok($d['ok'] && $d['rodadas'] >= $jog && $d['partidas'] >= 1, "detalhe da carta: $d[rodadas] rodadas, $d[partidas] partidas");
+$somaAtr = array_sum(array_column($d['ataque'], 'n')) + array_sum(array_column($d['defesa'], 'n'));
+ok($somaAtr === $d['rodadas'] && array_sum(array_column($d['golpe'], 'n')) === $d['rodadas'] && array_sum(array_column($d['rival_raridade'], 'n')) === $d['rodadas'],
+    'atributos (ela escolhe + rival escolhe), golpe e raridade do rival somam as rodadas');
+ok(count($d['junto_cartas']) > 0 && !in_array($cid, array_column($d['junto_cartas'], 'carta'), true), 'parceiras de deck sem a própria carta');
+$an = catalogo()[$cid]['titulo'];
+$da = chamar($jar, 'admin', 'estatisticas_detalhe', null, ['tipo' => 'anime', 'id' => $an, 'modo' => 'batalha', 'dias' => 1]);
+ok($da['ok'] && $da['rodadas'] >= $d['rodadas'] && in_array($cid, array_column($da['cartas'], 'carta'), true), "detalhe do anime $an inclui a carta");
+ok(!chamar($jar, 'admin', 'estatisticas_detalhe', null, ['tipo' => 'carta', 'id' => 'nao-existe'])['ok'], 'carta inexistente dá erro');
 db()->prepare('UPDATE usuarios SET admin = 0 WHERE id = ?')->execute([$uid]);
 
 echo $falhas ? "\n$falhas FALHA(S)\n" : "\nTudo certo.\n";

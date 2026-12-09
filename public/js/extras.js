@@ -618,7 +618,7 @@ function estTaxa(t, n) {
 }
 function estCartaCel(id) {
   const c = S.cartas[id];
-  return `<span class="est-carta">${miniCarta(c)}<span><b>${esc(c ? c.nome : id)}</b>${c && c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br>
+  return `<span class="est-carta" data-det-carta="${esc(id)}" title="Ver o cruzamento desta carta">${miniCarta(c)}<span><b>${esc(c ? c.nome : id)}</b>${c && c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br>
     <small>${c ? `${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}${c.mestra ? ' · 👑 Capitã' : ''}` : ''}</small></span></span>`;
 }
 // tabela ordenável: cols = [[chave, título, render(l), numérico?]]
@@ -654,7 +654,7 @@ function estCorpo() {
   } else if (EST.sub === 'animes') {
     h = `<p class="sub">Rodadas = cartas do anime jogadas. Deck do anime = partidas em que ele era o anime com mais cartas no deck (média de cartas dele no deck).</p>` +
       estTabela('animes', j.animes, [
-        ['anime', 'Anime', (l) => `<b>${esc(l.anime)}</b>`],
+        ['anime', 'Anime', (l) => `<b class="est-link" data-det-anime="${esc(l.anime)}" title="Ver o cruzamento deste anime">${esc(l.anime)} 🔎</b>`],
         ['jogadas', 'Rodadas', (l) => l.jogadas],
         ['vit_rodada', 'Vitória na rodada', (l) => estTaxa(l.vit_rodada, l.jogadas)],
         ['decks', 'Partidas como deck principal', (l) => `${l.decks}${l.media_cartas ? ` <small class="sub">(~${l.media_cartas} cartas)</small>` : ''}`],
@@ -701,7 +701,8 @@ function estCorpo() {
       ['ganho', 'Efeito', (l) => (l.ganho === null ? '–' : `<b class="${l.ganho > 15 ? 'est-alta' : l.ganho < 0 ? 'est-baixa' : ''}">${l.ganho > 0 ? '+' : ''}${l.ganho} pts</b>`)],
     ], { k: 'usos', d: true });
   }
-  c.innerHTML = h;
+  c.innerHTML = `<p class="sub est-dica">🔎 Clique numa carta, Capitã ou anime para cruzar: atributos, golpe, rivais e parceiras de deck.</p>` + h;
+  ligarDetalhe(c);
   c.querySelectorAll('.est-tab th').forEach((th) => (th.onclick = () => {
     const nome = th.closest('table').dataset.estTab, k = th.dataset.k;
     const at = EST.ord[nome];
@@ -718,7 +719,56 @@ function estCorpo() {
     div.onclick = (e) => { if (e.target === div || e.target.closest('.lb-fechar')) div.remove(); };
     document.body.appendChild(div);
     div.innerHTML = `<div class="amp-caixa lb-janela est-janela"><button class="lb-fechar" title="Fechar">✕</button><div class="lb-janela-corpo"><h3>Deck · ${d.partidas} partidas · ${d.taxa}% de vitória</h3><div class="est-deck-cartas">${d.cartas.map((id) => estCartaCel(id)).join('')}</div></div></div>`;
+    ligarDetalhe(div);
   }));
+}
+
+function ligarDetalhe(raiz) {
+  raiz.querySelectorAll('[data-det-carta]').forEach((el) => (el.onclick = (ev) => { ev.stopPropagation(); estDetalhe('carta', el.dataset.detCarta); }));
+  raiz.querySelectorAll('[data-det-anime]').forEach((el) => (el.onclick = (ev) => { ev.stopPropagation(); estDetalhe('anime', el.dataset.detAnime); }));
+}
+// tabelinha do detalhe: linhas [{chave, n, taxa}], nome(l) = célula do nome
+function estMini(titulo, linhas, nome, rotN = 'Rodadas', vazio = 'Sem dados ainda.') {
+  return `<div class="est-bloco"><h4>${titulo}</h4>${linhas.length ? `<table class="adm-tab est-tab est-mini"><thead><tr><th></th><th>${rotN}</th><th>Vitória</th></tr></thead><tbody>
+    ${linhas.map((l) => `<tr><td>${nome(l)}</td><td>${l.n}</td><td>${estTaxa(l.taxa, l.n)}</td></tr>`).join('')}</tbody></table>` : `<p class="sub">${vazio}</p>`}</div>`;
+}
+async function estDetalhe(tipo, id) {
+  document.querySelectorAll('#ampliada').forEach((x) => x.remove());
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.onclick = (e) => { if (e.target === div || e.target.closest('.lb-fechar')) div.remove(); };
+  div.innerHTML = '<div class="amp-caixa lb-janela est-janela est-det"><div class="lb-janela-corpo"><p class="sub">Cruzando os dados…</p></div></div>';
+  document.body.appendChild(div);
+  let j;
+  try { j = await api('admin', 'estatisticas_detalhe', { _get: { tipo, id, modo: EST.modo, dias: EST.dias, todos: EST.todos ? 1 : '' } }); }
+  catch (e) { div.remove(); aviso(e.message); return; }
+  const min = Math.min(EST.min, 3);
+  const cartaMini = (cid) => { const c = S.cartas[cid]; return `<span class="est-carta est-carta-p" data-det-carta="${esc(cid)}">${miniCarta(c)}<span><b>${esc(c ? c.nome : cid)}</b>${c && c.versao ? ` <small>${esc(c.versao)}</small>` : ''}<br><small>${c ? `${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}` : ''}</small></span></span>`; };
+  const animeLink = (a) => `<b class="est-link" data-det-anime="${esc(a)}">${esc(a)}</b>`;
+  const com = j.rivais.filter((l) => l.n >= min);
+  const perde = [...com].sort((a, b) => a.taxa - b.taxa).slice(0, 8);
+  const vence = [...com].sort((a, b) => b.taxa - a.taxa).slice(0, 8);
+  const filtro = `${({ valendo: 'Tudo que vale', todos: 'Todos os modos', ...(EST.dados ? EST.dados.modos : {}) })[EST.modo] || EST.modo} · ${EST.dias ? `${EST.dias} dia(s)` : 'desde o começo'}`;
+  const cab = tipo === 'carta' ? estCartaCel(id) : `<span class="est-anime-cab">${esc((S.cartas[Object.keys(S.cartas).find((k) => S.cartas[k].titulo === id)] || { visual: {} }).visual.emblema || '🎌')} <b>${esc(id)}</b></span>`;
+  div.querySelector('.est-det').innerHTML = `<button class="lb-fechar" title="Fechar">✕</button><div class="lb-janela-corpo">
+    <div class="est-det-cab">${cab}<small class="sub">${esc(filtro)}</small></div>
+    <div class="est-chips">
+      <span><small>Rodadas</small><b>${j.rodadas}</b></span><span><small>Vitória na rodada</small>${estTaxa(j.vit_rodada, j.rodadas)}</span>
+      <span><small>Partidas no deck</small><b>${j.partidas}</b></span><span><small>Vitória no deck</small>${estTaxa(j.vit_partida, j.partidas)}</span>
+    </div>
+    <div class="est-det-grade">
+      ${estMini('🎯 Atributo quando ' + (tipo === 'carta' ? 'ela escolhe' : 'o anime escolhe'), j.ataque, (l) => esc(nomeAtributo(l.atributo)), 'Vezes')}
+      ${estMini('🛡️ Atributo quando o rival escolhe', j.defesa, (l) => esc(nomeAtributo(l.atributo)), 'Vezes')}
+      ${estMini('💥 Golpe', j.golpe, (l) => (l.uso === 'com' ? 'Com golpe' : 'Sem golpe'), 'Rodadas')}
+      ${estMini('💎 Raridade do rival', j.rival_raridade, (l) => esc(RARIDADE_NOME[l.raridade] || l.raridade))}
+      ${estMini(`😵 Mais perde para <small>(${min}+ rodadas)</small>`, perde, (l) => cartaMini(l.carta), 'Rodadas', 'Poucos dados: nenhum rival enfrentado ' + min + '+ vezes.')}
+      ${estMini(`😎 Mais vence de <small>(${min}+ rodadas)</small>`, vence, (l) => cartaMini(l.carta), 'Rodadas', 'Poucos dados: nenhum rival enfrentado ' + min + '+ vezes.')}
+      ${estMini('⚔️ Contra qual anime', j.rival_anime.slice(0, 10), (l) => animeLink(l.anime))}
+      ${tipo === 'anime' ? estMini('🃏 Cartas do anime', j.cartas.slice(0, 15), (l) => cartaMini(l.carta)) : ''}
+      ${estMini('🤝 No deck junto com (cartas)', j.junto_cartas.slice(0, 10), (l) => cartaMini(l.carta), 'Partidas')}
+      ${estMini('🤝 No deck junto com (animes)', j.junto_animes.slice(0, 10), (l) => animeLink(l.anime), 'Partidas')}
+    </div></div>`;
+  ligarDetalhe(div);
 }
 
 // ---------- Arenas e versos (itens visuais) ----------

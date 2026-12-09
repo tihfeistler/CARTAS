@@ -168,6 +168,11 @@ api(function (string $acao, array $in, string $metodo) {
             $dias = max(0, min(3650, (int)($_GET['dias'] ?? $in['dias'] ?? 30)));
             return stat_relatorio($modo, $dias, !empty($_GET['todos'] ?? $in['todos'] ?? '')) + ['importadas' => $importadas, 'modos' => STAT_MODOS];
 
+        case 'estatisticas_detalhe': // cruzamento de uma carta ou de um anime
+            $tipo = ($_GET['tipo'] ?? '') === 'anime' ? 'anime' : 'carta';
+            return stat_detalhe($tipo, (string)($_GET['id'] ?? ''), (string)($_GET['modo'] ?? 'valendo'),
+                max(0, min(3650, (int)($_GET['dias'] ?? 30))), !empty($_GET['todos']));
+
         case 'cartas': // todas, inclusive desativadas
             $r = [];
             foreach (db()->query('SELECT * FROM cartas ORDER BY ativa DESC, grupo, CAST(codigo AS UNSIGNED)') as $c) {

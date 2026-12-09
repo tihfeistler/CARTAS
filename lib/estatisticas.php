@@ -73,6 +73,24 @@ function stat_importar_antigas(): int
     return $n;
 }
 
+/** WHERE do filtro de modo e período (vale para stat_partidas e stat_rodadas). */
+function stat_filtro(string $modo, int $dias): array
+{
+    $where = [];
+    $args = [];
+    if ($dias > 0) {
+        $where[] = 'criado >= ?';
+        $args[] = date('Y-m-d H:i:s', time() - $dias * 86400);
+    }
+    if ($modo === 'valendo') {
+        $where[] = "modo NOT IN ('treino','tutorial')";
+    } elseif (isset(STAT_MODOS[$modo])) {
+        $where[] = 'modo = ?';
+        $args[] = $modo;
+    }
+    return [$where ? ' WHERE ' . implode(' AND ', $where) : '', $args];
+}
+
 function stat_somar(array &$tab, string $k, int $ganhou, int $emp, bool $comGolpe): void
 {
     $tab[$k] ??= ['jogadas' => 0, 'vitorias' => 0, 'empates' => 0, 'sem_golpe' => 0, 'vit_sem_golpe' => 0];
@@ -92,19 +110,7 @@ function stat_somar(array &$tab, string $k, int $ganhou, int $emp, bool $comGolp
 function stat_relatorio(string $modo, int $dias, bool $todos = false): array
 {
     $cat = catalogo();
-    $where = [];
-    $args = [];
-    if ($dias > 0) {
-        $where[] = 'criado >= ?';
-        $args[] = date('Y-m-d H:i:s', time() - $dias * 86400);
-    }
-    if ($modo === 'valendo') {
-        $where[] = "modo NOT IN ('treino','tutorial')";
-    } elseif (isset(STAT_MODOS[$modo])) {
-        $where[] = 'modo = ?';
-        $args[] = $modo;
-    }
-    $w = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+    [$w, $args] = stat_filtro($modo, $dias);
     $conta = fn(int $humano) => $todos || $humano === 1;
     $taxa = fn(int $v, int $n) => $n ? round(100 * $v / $n, 1) : null;
 
@@ -268,5 +274,113 @@ function stat_relatorio(string $modo, int $dias, bool $todos = false): array
         'decks' => array_slice($listaDecks, 0, 200),
         'golpes' => array_slice($listaGolpes, 0, 400),
         'efeitos' => $listaEfeitos,
+    ];
+}
+
+/**
+ * Cruzamento: detalhe de uma carta ou de um anime ($tipo 'carta' ou 'anime').
+ * Atributos (quando o lado dela escolheu e quando o rival escolheu), com e sem golpe, rivais (cartas, raridades e animes),
+ * e o que mais aparece junto no deck. Para anime: também as cartas dele, da melhor para a pior.
+ */
+function stat_detalhe(string $tipo, string $id, string $modo, int $dias, bool $todos = false): array
+{
+    $cat = catalogo();
+    $alvo = $tipo === 'anime'
+        ? fn(string $cid) => ($cat[$cid]['titulo'] ?? '') === $id
+        : fn(string $cid) => $cid === $id;
+    if ($tipo === 'carta' && !isset($cat[$id])) {
+        falhar('Carta não encontrada.');
+    }
+    [$w, $args] = stat_filtro($modo, $dias);
+    $taxa = fn(int $v, int $n) => $n ? round(100 * $v / $n, 1) : null;
+    $somar = function (array &$t, string $k, int $ganhou, int $emp): void {
+        $t[$k] ??= ['n' => 0, 'v' => 0, 'e' => 0];
+        $t[$k]['n']++;
+        $t[$k]['v'] += $ganhou;
+        $t[$k]['e'] += $emp;
+    };
+    $geral = $ataque = $defesa = $golpe = $rivais = $rivRar = $rivAnime = $minhas = [];
+    $st = db()->prepare("SELECT carta1, carta2, atributo, escolheu, vencedor, humano2, golpes FROM stat_rodadas$w ORDER BY id DESC LIMIT 300000");
+    $st->execute($args);
+    while ($r = $st->fetch()) {
+        foreach ([1, 2] as $s) {
+            $cid = $r['carta' . $s];
+            if (!$alvo($cid) || (!$todos && $s === 2 && !(int)$r['humano2'])) {
+                continue;
+            }
+            $o = 3 - $s;
+            $rival = $r['carta' . $o];
+            $v = (int)$r['vencedor'];
+            $ganhou = (int)($v === $s);
+            $emp = (int)($v === 0);
+            $usou = false;
+            foreach ($r['golpes'] ? json_decode($r['golpes'], true) : [] as $g) {
+                $usou = $usou || (int)$g[0] === $s;
+            }
+            $somar($geral, 'total', $ganhou, $emp);
+            if ((int)$r['escolheu'] === $s) {
+                $somar($ataque, $r['atributo'], $ganhou, $emp);
+            } else {
+                $somar($defesa, $r['atributo'], $ganhou, $emp);
+            }
+            $somar($golpe, $usou ? 'com' : 'sem', $ganhou, $emp);
+            $somar($rivais, $rival, $ganhou, $emp);
+            $somar($rivRar, $cat[$rival]['raridade'] ?? '?', $ganhou, $emp);
+            $somar($rivAnime, $cat[$rival]['titulo'] ?? '?', $ganhou, $emp);
+            if ($tipo === 'anime') {
+                $somar($minhas, $cid, $ganhou, $emp);
+            }
+        }
+    }
+    // deck: o que aparece junto
+    $partidas = $vit = 0;
+    $juntoC = $juntoA = [];
+    $st = db()->prepare("SELECT vencedor, humano2, deck1, deck2 FROM stat_partidas$w ORDER BY partida_id DESC LIMIT 100000");
+    $st->execute($args);
+    while ($p = $st->fetch()) {
+        foreach ([1, 2] as $s) {
+            if (!$todos && $s === 2 && !(int)$p['humano2']) {
+                continue;
+            }
+            $deck = array_values(array_unique(json_decode((string)$p['deck' . $s], true) ?: []));
+            $meus = array_filter($deck, $alvo);
+            if (!$meus) {
+                continue;
+            }
+            $ganhou = (int)((int)$p['vencedor'] === $s);
+            $partidas++;
+            $vit += $ganhou;
+            $animesVistos = [];
+            foreach ($deck as $c) {
+                if ($alvo($c)) {
+                    continue;
+                }
+                $somar($juntoC, $c, $ganhou, 0);
+                $a = $cat[$c]['titulo'] ?? '?';
+                if ($a !== ($tipo === 'anime' ? $id : ($cat[$id]['titulo'] ?? '')) && !isset($animesVistos[$a])) {
+                    $animesVistos[$a] = true;
+                    $somar($juntoA, $a, $ganhou, 0);
+                }
+            }
+        }
+    }
+    $lista = function (array $t, string $chave, int $max = 40) use ($taxa) {
+        $o = [];
+        foreach ($t as $k => $x) {
+            $o[] = [$chave => (string)$k, 'n' => $x['n'], 'taxa' => $taxa($x['v'], $x['n']), 'empates' => $taxa($x['e'], $x['n'])];
+        }
+        usort($o, fn($a, $b) => $b['n'] <=> $a['n'] ?: ($b['taxa'] ?? 0) <=> ($a['taxa'] ?? 0));
+        return array_slice($o, 0, $max);
+    };
+    $g = $geral['total'] ?? ['n' => 0, 'v' => 0, 'e' => 0];
+    return [
+        'tipo' => $tipo, 'id' => $id,
+        'rodadas' => $g['n'], 'vit_rodada' => $taxa($g['v'], $g['n']), 'empates' => $taxa($g['e'], $g['n']),
+        'partidas' => $partidas, 'vit_partida' => $taxa($vit, $partidas),
+        'ataque' => $lista($ataque, 'atributo'), 'defesa' => $lista($defesa, 'atributo'),
+        'golpe' => $lista($golpe, 'uso'),
+        'rivais' => $lista($rivais, 'carta', 60), 'rival_raridade' => $lista($rivRar, 'raridade'), 'rival_anime' => $lista($rivAnime, 'anime', 70),
+        'junto_cartas' => $lista($juntoC, 'carta', 20), 'junto_animes' => $lista($juntoA, 'anime', 15),
+        'cartas' => $tipo === 'anime' ? $lista($minhas, 'carta', 200) : [],
     ];
 }

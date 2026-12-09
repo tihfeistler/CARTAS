@@ -1045,3 +1045,26 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .est-filtros .est-chk { padding-bottom: 10px; }
 .est-filtros .est-chk input { width: auto; margin: 0; accent-color: #fbbf24; }
 .est-taxa b { color: #fff; }
+
+/* detalhe (cruzamento) */
+.est-carta[data-det-carta], .est-link { cursor: pointer; }
+.est-carta[data-det-carta]:hover b, .est-link:hover { color: #fbbf24; }
+.est-dica { font-size: 12px; margin: 0 0 6px; }
+.est-janela.est-det { width: min(1180px, 96vw); max-height: 92vh; overflow: auto; }
+.est-det-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-right: 40px; }
+.est-det-cab .est-carta .adm-mini { width: 46px; height: 64px; }
+.est-anime-cab { font-size: 22px; }
+.est-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.est-chips > span { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; min-width: 150px; }
+.est-chips small { color: var(--apagado); font-size: 11px; }
+.est-chips > span > b { font-size: 20px; }
+.est-det-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
+.est-bloco h4 { margin: 4px 0 4px; font-size: 14px; }
+.est-bloco h4 small { color: var(--apagado); font-weight: 400; }
+.est-mini { margin-top: 2px !important; }
+.est-mini th { cursor: default; font-size: 11px; color: var(--apagado); }
+.est-mini td { padding: 3px 6px; }
+.est-mini .est-taxa { width: 100px; height: 18px; }
+.est-mini .est-taxa b { line-height: 18px; }
+.est-carta-p .adm-mini { width: 26px; height: 36px; font-size: 13px; }
+.est-carta-p small { font-size: 11px; }
