@@ -1068,3 +1068,26 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 .est-mini .est-taxa b { line-height: 18px; }
 .est-carta-p .adm-mini { width: 26px; height: 36px; font-size: 13px; }
 .est-carta-p small { font-size: 11px; }
+
+/* ---------- História: regra, falas e estrelas ---------- */
+.hist-regra { display: flex; flex-direction: column; gap: 2px; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.35); border-radius: 10px; padding: 8px 12px; margin: 8px 0 12px; font-size: 13px; }
+.hist-regra span { color: var(--apagado); }
+.hist-est { margin-left: 8px; letter-spacing: 1px; }
+.hist-est i, .hist-estrelas-fim i { font-style: normal; color: rgba(255,255,255,.18); }
+.hist-est i.on, .hist-estrelas-fim i.on { color: #fbbf24; text-shadow: 0 0 8px rgba(251,191,36,.6); }
+.hist-estrelas-fim { font-size: 34px; letter-spacing: 6px; margin: 6px 0 0; }
+.hist-mini-est { color: #fbbf24 !important; }
+.hist-est-ajuda { font-size: 13px; }
+.hist-dialogo { display: flex; gap: 22px; align-items: center; padding: 8px; min-width: min(720px, 90vw); }
+.hist-dialogo.chefe .hist-dlg-carta { filter: drop-shadow(0 0 18px rgba(239,68,68,.55)); }
+.hist-dlg-txt { flex: 1; }
+.hist-dlg-txt h3 { margin: 2px 0 10px; font-size: 24px; }
+.hist-dlg-txt small { color: var(--apagado); }
+.hist-balao { position: relative; background: #fff; color: #1b1530; border-radius: 14px; padding: 12px 16px; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+.hist-balao p { margin: 0; }
+.hist-balao::before { content: ''; position: absolute; left: -10px; top: 18px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
+.hist-balao.fim { display: flex; gap: 10px; align-items: center; margin: 8px auto; max-width: 520px; text-align: left; }
+.hist-balao.fim::before { display: none; }
+.hist-balao.fim .adm-mini { width: 36px; height: 50px; flex: none; }
+.chip.regra { background: rgba(251,191,36,.15); border-color: rgba(251,191,36,.5); }
+.atributo.bloqueado, [data-atributo].bloqueado { opacity: .35; text-decoration: line-through; cursor: not-allowed; }

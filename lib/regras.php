@@ -94,6 +94,10 @@ function regras_extras(array $e, int $lado, string $cartaId, array $cat, string 
     if ($st > 1) {
         $x['estrelas'] = ($st - 1) * (int)($d['bonus_estrela'] ?? 2);
     }
+    $rg = $e['historia']['regra'] ?? null; // modo História: regra do anime (bônus do inimigo num atributo)
+    if ($lado === 2 && ($rg['tipo'] ?? '') === 'bonus' && $atribId !== '' && $rg['atributo'] === $atribId) {
+        $x['regra'] = (int)$rg['valor'];
+    }
     return $x;
 }
 
@@ -246,6 +250,10 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     }
     if (!$atrib) {
         throw new ErroJogo('Atributo inválido.');
+    }
+    $rg = $e['historia']['regra'] ?? null;
+    if (($rg['tipo'] ?? '') === 'bloqueio' && $rg['atributo'] === $atribId) {
+        throw new ErroJogo('Regra desta fase (' . $rg['nome'] . '): ' . $atrib['nome'] . ' não pode ser escolhido.');
     }
     $j = (string)$jogador;
     $mods = ['1' => [], '2' => []];

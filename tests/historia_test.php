@@ -103,5 +103,57 @@ $h = chamar($jar, 'partida', 'historia', null);
 ok($h['concluidos'] === 1, 'anime concluído');
 ok(!chamar($jar, 'partida', 'nova_historia', ['anime' => 'Não existe', 'fase' => 1])['ok'], 'anime inválido');
 
+// ----- Estrelas, regra especial e falas -----
+$anime2 = 'Dragon Ball'; // regra: bônus de Força para o inimigo
+db()->prepare('DELETE FROM historia_progresso WHERE usuario_id = ? AND anime = ?')->execute([$uid, $anime2]);
+$r = chamar($jar, 'partida', 'nova_historia', ['anime' => $anime2, 'fase' => 1]);
+$h2 = $r['partida']['historia'];
+ok($h2['regra']['tipo'] === 'bonus' && $h2['regra']['atributo'] === 'forca' && $h2['fala'] !== '', 'fase traz a regra do anime e a fala do líder');
+$id2 = (int)$r['partida']['id'];
+$m0 = moedas($uid);
+$v = transacao(function () use ($id2, $uid) {
+    $p = partida_carregar($id2, true);
+    $p['estado']['stats']['1']['rodadas'] = 8; // 8 x 2 = 80% das rodadas: 3 estrelas
+    $p['estado']['stats']['2']['rodadas'] = 2;
+    $p['estado']['fim'] = ['vencedor' => 1, 'motivo' => 'cartas'];
+    partida_premiar($p);
+    $p['status'] = 'fim';
+    partida_salvar($p);
+    return partida_visao($p, $uid);
+});
+$ph = $v['jogo']['fim']['premio']['historia'];
+ok($ph['estrelas'] === 3 && $ph['moedas_estrelas'] === 40 && moedas($uid) - $m0 === 20 + 60 + 40, '3 estrelas na 1ª vitória: fase + 2 estrelas extras (40)');
+ok(hist_estrelas(['stats' => ['1' => ['rodadas' => 6], '2' => ['rodadas' => 4]]]) === 2 && hist_estrelas(['stats' => ['1' => ['rodadas' => 5], '2' => ['rodadas' => 5]]]) === 1, '60% = 2★, 50% = 1★');
+$x = regras_extras(['historia' => ['regra' => $h2['regra']], 'sinergia' => [], 'estrelas' => []], 2, 'goku', catalogo(), 'forca', 1, regras_dados());
+$y = regras_extras(['historia' => ['regra' => $h2['regra']], 'sinergia' => [], 'estrelas' => []], 1, 'goku', catalogo(), 'forca', 1, regras_dados());
+ok(($x['regra'] ?? 0) === 8 && !isset($y['regra']), 'regra de bônus vale só para o inimigo no atributo dela');
+// bloqueio: Death Note bloqueia Força
+$r = chamar($jar, 'partida', 'nova_historia', ['anime' => 'Death Note', 'fase' => 1]);
+$id3 = (int)$r['partida']['id'];
+db()->query("UPDATE partidas SET estado = JSON_SET(estado, '$.vez', 1, '$.parimpar.resultado', JSON_OBJECT('vencedor', 1)) WHERE id = $id3");
+$j3 = chamar($jar, 'partida', 'jogar', ['id' => $id3, 'atributo' => 'forca']);
+ok(!$j3['ok'] && str_contains($j3['erro'], 'não pode ser escolhido'), 'regra de bloqueio recusa o atributo: ' . ($j3['erro'] ?? ''));
+$p3 = partida_carregar($id3);
+ok(!in_array('forca', array_column(partida_atributos($p3), 'id'), true) && count(partida_atributos($p3)) === 5, 'o computador também não escolhe o atributo bloqueado');
+chamar($jar, 'partida', 'desistir', ['id' => $id3]);
+// energia: Jujutsu Kaisen, inimigo começa com energia cheia
+$r = chamar($jar, 'partida', 'nova_historia', ['anime' => 'Jujutsu Kaisen', 'fase' => 1]);
+$p4 = partida_carregar((int)$r['partida']['id']);
+ok($p4['estado']['energia']['2'] === 5 && $p4['estado']['energia']['1'] < 5, 'regra de energia: o inimigo começa com a energia cheia');
+chamar($jar, 'partida', 'desistir', ['id' => (int)$r['partida']['id']]);
+$h = chamar($jar, 'partida', 'historia', null);
+$a2 = array_values(array_filter($h['animes'], fn($x) => $x['anime'] === $anime2))[0];
+ok($a2['estrelas'] === 3 && $a2['fases'][0]['estrelas'] === 3 && $a2['estrelas_max'] === 12 && $a2['regra']['nome'] !== '' && $a2['fases'][3]['fala'] !== '', 'tela mostra estrelas, regra e falas');
+// baú do anime: todas as estrelas
+foreach ([2, 3, 4] as $f) {
+    db()->prepare('INSERT INTO historia_progresso (usuario_id, anime, fase, estrelas) VALUES (?, ?, ?, 3) ON DUPLICATE KEY UPDATE estrelas = 3')->execute([$uid, $anime2, $f]);
+}
+db()->prepare('UPDATE historia_progresso SET estrelas = 2 WHERE usuario_id = ? AND anime = ? AND fase = 4')->execute([$uid, $anime2]);
+$m0 = moedas($uid);
+$b = transacao(fn() => hist_vitoria($uid, ['anime' => $anime2, 'fase' => 4], 3));
+ok($b['bau_anime'] === 150 && $b['moedas_estrelas'] === 20 && moedas($uid) - $m0 === 170, 'completar as 12 estrelas abre o baú do anime (+150)');
+$b = transacao(fn() => hist_vitoria($uid, ['anime' => $anime2, 'fase' => 4], 3));
+ok($b['bau_anime'] === 0 && $b['moedas_estrelas'] === 0, 'baú e estrelas não pagam duas vezes');
+
 echo $falhas ? "\n$falhas FALHA(S)\n" : "\nTudo certo.\n";
 exit($falhas ? 1 : 0);

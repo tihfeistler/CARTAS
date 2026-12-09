@@ -48,7 +48,7 @@ api(function (string $acao, array $in, string $metodo) {
             }
             $meu = deck_para_jogar($uid);
             $h = hist_preparar($uid, (string)($in['anime'] ?? ''), (int)($in['fase'] ?? 0));
-            $id = partida_criar('ia', $uid, null, $meu, $h['deck'], $h['nivel'], ['historia' => $h['historia']]);
+            $id = partida_criar('ia', $uid, null, $meu, $h['deck'], $h['nivel'], ['historia' => $h['historia']] + (isset($h['energia']) ? ['energia' => $h['energia']] : []));
             return ['partida' => partida_atualizar($id, $uid)];
 
         case 'nova_tutorial': // partida guiada (não precisa de deck pronto)

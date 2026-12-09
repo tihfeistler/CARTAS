@@ -60,6 +60,9 @@ try {
     if (!in_array('capita_opcoes', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_opcoes VARCHAR(255) NULL');
     }
+    if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM historia_progresso')->fetchAll(PDO::FETCH_COLUMN), true)) { // estrelas por fase
+        $pdo->exec('ALTER TABLE historia_progresso ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER fase');
+    }
     if (!in_array('xp', $colsU, true)) { // nível do jogador
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN xp INT NOT NULL DEFAULT 0');
     }

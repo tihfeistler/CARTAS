@@ -9,7 +9,34 @@ require_once __DIR__ . '/destaque.php';
 
 function hist_cfg(): array
 {
-    return config('historia') ?? ['fases' => [], 'carta_max' => 'epica'];
+    return (config('historia') ?? []) + ['fases' => [], 'carta_max' => 'epica', 'moedas_estrela' => 20, 'bau_anime' => 150];
+}
+
+/** Regra especial e falas do chefe de cada anime (data/historia.json). */
+function hist_dados(?string $anime = null): array
+{
+    static $d = null;
+    $d ??= json_decode((string)@file_get_contents(__DIR__ . '/../data/historia.json'), true) ?: [];
+    return $anime === null ? $d : ($d[$anime] ?? ['regra' => null, 'intro' => '', 'derrota' => '']);
+}
+
+/** Fala do líder de uma fase antes da partida (o chefe tem fala própria; os outros, frases por fase). */
+function hist_fala(string $anime, int $fase, bool $chefe, string $lider): string
+{
+    if ($chefe) {
+        return hist_dados($anime)['intro'] ?: 'Então você chegou até aqui. Vamos ver do que é capaz.';
+    }
+    return [1 => 'Quer passar? Primeiro mostre que sabe jogar.', 2 => 'Não vou pegar leve desta vez.',
+        3 => 'O chefe está logo ali. Para chegar nele, você precisa passar por mim.'][$fase] ?? 'Prepare-se!';
+}
+
+/** Estrelas da vitória: 1 = venceu; 2 = venceu 60%+ das rodadas decididas; 3 = venceu 75%+. */
+function hist_estrelas(array $estado, int $lado = 1): int
+{
+    $eu = (int)($estado['stats'][(string)$lado]['rodadas'] ?? 0);
+    $ele = (int)($estado['stats'][(string)(3 - $lado)]['rodadas'] ?? 0);
+    $pct = $eu + $ele ? $eu / ($eu + $ele) : 0;
+    return $pct >= 0.75 ? 3 : ($pct >= 0.6 ? 2 : 1);
 }
 
 /** Cartas de cada anime (sem a Capitã), da mais fraca para a mais forte, e a Capitã à parte. */
@@ -76,10 +103,23 @@ function hist_progresso(int $uid): array
     return $r;
 }
 
+/** Estrelas de cada fase: anime => [fase => estrelas]. */
+function hist_estrelas_jogador(int $uid): array
+{
+    $st = db()->prepare('SELECT anime, fase, estrelas FROM historia_progresso WHERE usuario_id = ?');
+    $st->execute([$uid]);
+    $r = [];
+    foreach ($st as $l) {
+        $r[$l['anime']][(int)$l['fase']] = (int)$l['estrelas'];
+    }
+    return $r;
+}
+
 /** Tela do modo história: todos os animes com as fases e o progresso. */
 function hist_tela(int $uid): array
 {
     $prog = hist_progresso($uid);
+    $est = hist_estrelas_jogador($uid);
     $col = colecao($uid);
     $lista = [];
     foreach (hist_animes() as $t => $a) {
@@ -88,14 +128,21 @@ function hist_tela(int $uid): array
         foreach ($fases as &$f) {
             $f['vencida'] = $f['fase'] <= $feitas;
             $f['liberada'] = $f['fase'] <= $feitas + 1;
+            $f['estrelas'] = $est[$t][$f['fase']] ?? 0;
+            $f['fala'] = hist_fala($t, $f['fase'], $f['chefe'], (string)$f['lider']);
         }
         unset($f);
         $faltam = count(hist_cartas_premio($t, $col));
+        $dd = hist_dados($t);
         $lista[] = ['anime' => $t, 'emblema' => $a['emblema'], 'vencidas' => $feitas, 'total' => count($fases), 'fases' => $fases,
-            'cartas' => count($a['cartas']) + ($a['capita'] ? 1 : 0), 'premio_faltam' => $faltam];
+            'cartas' => count($a['cartas']) + ($a['capita'] ? 1 : 0), 'premio_faltam' => $faltam,
+            'estrelas' => array_sum($est[$t] ?? []), 'estrelas_max' => 3 * count($fases), 'regra' => $dd['regra']];
     }
     $concl = count(array_filter($lista, fn($x) => $x['vencidas'] >= $x['total']));
-    return ['animes' => $lista, 'concluidos' => $concl, 'carta_max' => hist_cfg()['carta_max'], 'destaque' => dq_atual()['anime']];
+    $c = hist_cfg();
+    return ['animes' => $lista, 'concluidos' => $concl, 'carta_max' => $c['carta_max'], 'destaque' => dq_atual()['anime'],
+        'moedas_estrela' => (int)$c['moedas_estrela'], 'bau_anime' => (int)$c['bau_anime'],
+        'estrelas' => array_sum(array_column($lista, 'estrelas')), 'estrelas_max' => array_sum(array_column($lista, 'estrelas_max'))];
 }
 
 /** Cartas que o chefe pode dar: do anime, até a raridade máxima, que o jogador ainda não tem. */
@@ -166,28 +213,57 @@ function hist_preparar(int $uid, string $anime, int $fase): array
     }
     $f = $fases[$fase - 1];
     $lider = catalogo()[$f['lider']]['nome'] ?? '?';
-    return ['deck' => hist_deck($anime, $fase), 'nivel' => $f['nivel'],
+    $dd = hist_dados($anime);
+    $r = ['deck' => hist_deck($anime, $fase), 'nivel' => $f['nivel'],
         'historia' => ['anime' => $anime, 'fase' => $fase, 'total' => count($fases), 'chefe' => $f['chefe'], 'lider' => $f['lider'],
-            'nome' => ($f['chefe'] ? '👑 Chefe: ' : $f['nome'] . ': ') . $lider]];
+            'nome' => ($f['chefe'] ? '👑 Chefe: ' : $f['nome'] . ': ') . $lider, 'regra' => $dd['regra'],
+            'fala' => hist_fala($anime, $fase, $f['chefe'], (string)$f['lider']), 'fala_derrota' => $f['chefe'] ? $dd['derrota'] : '']];
+    if (($dd['regra']['tipo'] ?? '') === 'energia') { // regra do anime: o inimigo começa com a energia cheia
+        $en = regras_dados()['energia'] ?? [];
+        $r['energia'] = ['1' => (int)($en['inicial'] ?? 1), '2' => (int)($en['maximo'] ?? 5)];
+    }
+    return $r;
 }
 
-/** Vitória numa fase: na 1ª vez paga as moedas da fase e, no chefe, uma carta do anime. */
-function hist_vitoria(int $uid, array $h): array
+/**
+ * Vitória numa fase. 1ª vez: moedas da fase (e, no chefe, uma carta do anime). Estrelas (1 a 3) guardam o melhor
+ * resultado; cada estrela nova além da 1ª paga 'moedas_estrela', e fechar todas as estrelas do anime abre o baú do anime.
+ */
+function hist_vitoria(int $uid, array $h, int $estrelas = 1): array
 {
-    $st = db()->prepare('INSERT IGNORE INTO historia_progresso (usuario_id, anime, fase) VALUES (?, ?, ?)');
-    $st->execute([$uid, $h['anime'], (int)$h['fase']]);
-    if ($st->rowCount() === 0) {
-        return ['primeira' => false, 'moedas' => 0, 'carta' => null];
+    $estrelas = max(1, min(3, $estrelas));
+    $anime = $h['anime'];
+    $fase = (int)$h['fase'];
+    $st = db()->prepare('SELECT estrelas FROM historia_progresso WHERE usuario_id = ? AND anime = ? AND fase = ? FOR UPDATE');
+    $st->execute([$uid, $anime, $fase]);
+    $antes = $st->fetchColumn();
+    $primeira = $antes === false;
+    $antes = $primeira ? 0 : (int)$antes;
+    $totalAntes = array_sum(hist_estrelas_jogador($uid)[$anime] ?? []);
+    if ($primeira) {
+        db()->prepare('INSERT INTO historia_progresso (usuario_id, anime, fase, estrelas) VALUES (?, ?, ?, ?)')->execute([$uid, $anime, $fase, $estrelas]);
+    } elseif ($estrelas > $antes) {
+        db()->prepare('UPDATE historia_progresso SET estrelas = ? WHERE usuario_id = ? AND anime = ? AND fase = ?')->execute([$estrelas, $uid, $anime, $fase]);
     }
-    $f = hist_fases($h['anime'])[(int)$h['fase'] - 1];
+    $c = hist_cfg();
+    $novas = max(0, $estrelas - $antes);
+    $pagas = max(0, $estrelas - max(1, $antes)); // a 1ª estrela já vem com o prêmio da fase
+    $moedasEst = $pagas * (int)$c['moedas_estrela'];
+    $max = 3 * count($c['fases']);
+    $bau = $totalAntes < $max && $totalAntes + $novas >= $max ? (int)$c['bau_anime'] : 0;
+    $f = hist_fases($anime)[$fase - 1];
     $carta = null;
-    if ($f['chefe']) {
+    if ($primeira && $f['chefe']) {
         $col = colecao($uid);
-        $op = hist_cartas_premio($h['anime'], $col) ?: hist_cartas_premio($h['anime'], $col, false);
+        $op = hist_cartas_premio($anime, $col) ?: hist_cartas_premio($anime, $col, false);
         if ($op) {
             $carta = $op[array_rand($op)];
             dar_carta($uid, $carta);
         }
     }
-    return ['primeira' => true, 'moedas' => $f['moedas'], 'carta' => $carta];
+    if ($moedasEst + $bau > 0) {
+        db()->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$moedasEst + $bau, $uid]);
+    }
+    return ['primeira' => $primeira, 'moedas' => $primeira ? $f['moedas'] : 0, 'carta' => $carta, 'estrelas' => $estrelas,
+        'melhor' => max($antes, $estrelas), 'estrelas_novas' => $novas, 'moedas_estrelas' => $moedasEst, 'bau_anime' => $bau];
 }

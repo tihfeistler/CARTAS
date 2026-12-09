@@ -156,6 +156,16 @@ function partida_bot(array $p): bool
     return $p['modo'] === 'online' && !empty($p['estado']['bot']);
 }
 
+/** Atributos que podem ser escolhidos nesta partida (a regra de um anime do modo História pode bloquear um). */
+function partida_atributos(array $p): array
+{
+    $r = $p['estado']['historia']['regra'] ?? null;
+    if (($r['tipo'] ?? '') !== 'bloqueio') {
+        return atributos();
+    }
+    return array_values(array_filter(atributos(), fn($a) => $a['id'] !== $r['atributo']));
+}
+
 /** Faz a jogada de um lado e marca a hora do lance. */
 function partida_jogar(array &$p, int $lado, string $atrib, bool $porTempo = false, bool $usarHab = false): void
 {
@@ -219,7 +229,7 @@ function partida_avancar(array &$p): bool
     if ($p['modo'] !== 'ia' && $e['prazo'] > 0 && time() > $e['prazo']) {
         $lado = $e['vez'];
         $carta = catalogo()[$e['montes'][(string)$lado][0]];
-        partida_jogar($p, $lado, ia_escolher($carta, atributos(), 'facil', 'percentil'), true);
+        partida_jogar($p, $lado, ia_escolher($carta, partida_atributos($p), 'facil', 'percentil'), true);
         return true;
     }
     return false;
@@ -244,7 +254,7 @@ function partida_turno_ia(array &$p): void
     $extras = function (string $a) use ($e, $cat, $d) {
         return ['1' => regras_extras($e, 1, $e['montes']['1'][0], $cat, $a, 2, $d), '2' => regras_extras($e, 2, $e['montes']['2'][0], $cat, $a, 2, $d)];
     };
-    [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), atributos(), $nivel, 'percentil', $d, $extras);
+    [$atrib, $usar] = ia_decidir($minha, $dele, regras_habilidade_disponivel($e, 2, $cat, $d), partida_atributos($p), $nivel, 'percentil', $d, $extras);
     partida_jogar($p, 2, $atrib, false, $usar);
 }
 
@@ -323,7 +333,7 @@ function partida_premiar(array &$p): void
         }
         $hist = null;
         if (isset($p['estado']['historia']) && $lado === 1 && $res === 'vitorias') { // modo história: 1ª vitória na fase
-            $hist = hist_vitoria($uid, $p['estado']['historia']);
+            $hist = hist_vitoria($uid, $p['estado']['historia'], hist_estrelas($p['estado'], 1));
             $moedas += $hist['moedas'];
         }
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")

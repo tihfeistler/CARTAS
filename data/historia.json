@@ -1,0 +1,750 @@
+{
+ "Dragon Ball": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Ki explosivo",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "Vocês, insetos, ainda acham que podem me vencer? Vou mostrar minha forma final.",
+  "derrota": "Impossível... derrotado por um ser tão inferior?!"
+ },
+ "Naruto": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Olhos do Sharingan",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "O sonho de um mundo perfeito começa quando você cair.",
+  "derrota": "Então ainda existe alguém capaz de dançar comigo... interessante."
+ },
+ "One Piece": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "poder",
+   "valor": 8,
+   "nome": "Haki do Rei",
+   "texto": "O inimigo tem +8% em Técnica em todas as fases deste anime."
+  },
+  "intro": "Mostre-me se a sua lâmina tem peso suficiente.",
+  "derrota": "Belo golpe. Volte quando for ainda mais forte."
+ },
+ "Jujutsu Kaisen": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Energia Amaldiçoada transbordando",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Eu prometi proteger todo mundo. Não vou perder aqui.",
+  "derrota": "Você é forte de verdade... preciso treinar mais."
+ },
+ "My Hero Academia": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "resistencia",
+   "valor": 0,
+   "nome": "Decadência",
+   "texto": "Ninguém pode escolher Resistência nas fases deste anime."
+  },
+  "intro": "Tudo o que eu toco vira pó. Seus heróis também.",
+  "derrota": "Isso não acaba aqui... eu sempre volto."
+ },
+ "Demon Slayer": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Respiração da Lua",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Quatrocentos anos de treino me esperam do outro lado da sua lâmina.",
+  "derrota": "Até o fim... eu só queria ser como ele."
+ },
+ "Fullmetal Alchemist": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "inteligencia",
+   "valor": 8,
+   "nome": "Troca Equivalente",
+   "texto": "O inimigo tem +8% em Inteligência em todas as fases deste anime."
+  },
+  "intro": "Toda vitória cobra um preço. Está pronto para pagar?",
+  "derrota": "Vocês, jovens, me lembram por que vale a pena viver."
+ },
+ "Death Note": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "forca",
+   "valor": 0,
+   "nome": "Jogo de mentes",
+   "texto": "Ninguém pode escolher Força nas fases deste anime."
+  },
+  "intro": "Os humanos são tão divertidos quando estão com medo.",
+  "derrota": "Hm. Então foi você quem escreveu o fim desta história."
+ },
+ "Saint Seiya": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Cosmo elevado",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Abra os olhos e veja o tamanho do seu cosmo diante do meu.",
+  "derrota": "O seu cosmo brilhou mais do que o meu... aceito a derrota."
+ },
+ "One Punch Man": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Treino diário",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Ah, você veio lutar? Espera, hoje é dia de promoção no mercado.",
+  "derrota": "Uau... você me fez suar. Que tal outra rodada?"
+ },
+ "Fairy Tail": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "poder",
+   "valor": 8,
+   "nome": "Dragão do Trovão",
+   "texto": "O inimigo tem +8% em Técnica em todas as fases deste anime."
+  },
+  "intro": "A guilda precisa de força. Mostre se você tem alguma.",
+  "derrota": "Tsc... você é mais forte do que parece."
+ },
+ "Pokémon": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Chama da Evolução",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "GRRAAAWR! (As chamas da cauda de Charizard sobem.)",
+  "derrota": "(Charizard abaixa a cabeça, respeitando o seu time.)"
+ },
+ "Cowboy Bebop": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Duelo ao entardecer",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Não existe lugar para sonhadores nesta cidade.",
+  "derrota": "Hmph... a chuva vai lavar o resto."
+ },
+ "Inuyasha": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Youki do Grande Youkai",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Humanos e meio-youkais não merecem a minha espada.",
+  "derrota": "Você... mereceu a minha atenção."
+ },
+ "Chainsaw Man": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Ruído da motosserra",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Vrum vrum! (Pochita rosna, pronta para o pacto.)",
+  "derrota": "(Pochita se enrola e abana o rabinho.)"
+ },
+ "Spy x Family": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "inteligencia",
+   "valor": 0,
+   "nome": "Missão secreta",
+   "texto": "Ninguém pode escolher Inteligência nas fases deste anime."
+  },
+  "intro": "Desculpe, mas preciso terminar este trabalho antes do jantar.",
+  "derrota": "Você é muito forte! Prometo não contar para a Anya."
+ },
+ "Tokyo Revengers": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Chute invencível",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "Quem mexe com a Toman mexe comigo.",
+  "derrota": "Você tem coragem... gostei de você."
+ },
+ "JoJo's Bizarre Adventure": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "poder",
+   "valor": 8,
+   "nome": "Gold Experience Réquiem",
+   "texto": "O inimigo tem +8% em Técnica em todas as fases deste anime."
+  },
+  "intro": "Eu tenho um sonho, e você não vai ficar no caminho dele.",
+  "derrota": "Mesmo o destino pode mudar... desta vez foi você."
+ },
+ "Black Clover": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Magia do Tempo",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Adoro conhecer magias novas! Mostre tudo o que você tem.",
+  "derrota": "Que magia maravilhosa! Isso me deixa animado."
+ },
+ "Haikyuu!!": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Cortada de canhota",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "Força pura vence qualquer estratégia.",
+  "derrota": "Você subiu mais alto do que o meu bloqueio."
+ },
+ "Kuroko no Basket": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "A Zona",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "O único que pode me vencer sou eu mesmo.",
+  "derrota": "Heh... finalmente uma partida que vale a pena."
+ },
+ "Code Geass": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "espirito",
+   "valor": 0,
+   "nome": "Ordem absoluta",
+   "texto": "Ninguém pode escolher atributo de energia do anime nas fases deste anime."
+  },
+  "intro": "Vou mudar este mundo pelo caminho certo.",
+  "derrota": "Talvez o seu caminho também esteja certo."
+ },
+ "Tokyo Ghoul": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Ceifador do CCG",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Você é só mais um nome no meu relatório.",
+  "derrota": "Hm. Você seria um bom sucessor."
+ },
+ "Mob Psycho 100": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "100%",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Eu não gosto de brigar... mas não vou fugir.",
+  "derrota": "Obrigado. Acho que aprendi alguma coisa hoje."
+ },
+ "Frieren": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "poder",
+   "valor": 8,
+   "nome": "Espada do Herói",
+   "texto": "O inimigo tem +8% em Técnica em todas as fases deste anime."
+  },
+  "intro": "Um herói não desiste, mesmo quando ninguém lembra dele.",
+  "derrota": "Fico feliz que ainda existam heróis por aí."
+ },
+ "Solo Leveling": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Exército das Sombras",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "(Beru curva-se ao seu Monarca e avança.)",
+  "derrota": "(Beru recua, reconhecendo um caçador digno.)"
+ },
+ "Dr. Stone": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "inteligencia",
+   "valor": 0,
+   "nome": "Reino da força",
+   "texto": "Ninguém pode escolher Inteligência nas fases deste anime."
+  },
+  "intro": "Um mundo novo não precisa de ciência. Precisa de força.",
+  "derrota": "Talvez a ciência seja mesmo uma força."
+ },
+ "Fire Force": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Pegada do Diabo",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Vou ser um herói, nem que precise queimar as asas.",
+  "derrota": "Você é rápido! Vou me esforçar mais."
+ },
+ "Vinland Saga": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Gigante da guerra",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "Hahaha! Finalmente um guerreiro de verdade!",
+  "derrota": "Que luta! Vamos de novo, vamos de novo!"
+ },
+ "Berserk": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Fúria do Espadachim Negro",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Saia do meu caminho ou vire mais um na pilha.",
+  "derrota": "...Você não é fraco. Siga em frente."
+ },
+ "Gintama": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "inteligencia",
+   "valor": 0,
+   "nome": "Preguiça samurai",
+   "texto": "Ninguém pode escolher Inteligência nas fases deste anime."
+  },
+  "intro": "Olha, eu prefiro ler meu mangá, mas vamos acabar logo com isso.",
+  "derrota": "Tá bom, tá bom, você venceu. Me paga um doce agora."
+ },
+ "Re:Zero": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Mana sem fim",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Que espetáculo! Vamos ver se você sobrevive ao ato final.",
+  "derrota": "Fascinante... o roteiro mudou."
+ },
+ "KonoSuba": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Loja da Lich",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Ah, um cliente! Quer dizer... um desafiante? Vamos lá.",
+  "derrota": "Você é muito forte! Quer comprar alguma poção?"
+ },
+ "Overlord": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Supremo Ser",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Ajoelhe-se diante do governante de Nazarick.",
+  "derrota": "Interessante... registrarei o seu nome."
+ },
+ "Tensura": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Grande Sábio",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Prefiro resolver tudo conversando, mas se é luta que você quer...",
+  "derrota": "Que tal comemorarmos com um banquete em Tempest?"
+ },
+ "Hellsing": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "resistencia",
+   "valor": 8,
+   "nome": "Regeneração",
+   "texto": "O inimigo tem +8% em Resistência em todas as fases deste anime."
+  },
+  "intro": "Amém. Que Deus tenha piedade, porque eu não terei.",
+  "derrota": "Hm... hoje você foi abençoado."
+ },
+ "Digimon": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Digievolução Mega",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "(MetalGarurumon uiva e o ar congela.)",
+  "derrota": "(MetalGarurumon brilha e volta à forma de Gabumon.)"
+ },
+ "Dandadan": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Poder psíquico",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Não vou deixar nenhum fantasma ou alienígena estragar meu dia!",
+  "derrota": "Ok, ok, você é bom. Mas ainda acho que eu era melhor."
+ },
+ "Blue Lock": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "inteligencia",
+   "valor": 8,
+   "nome": "Ego absoluto",
+   "texto": "O inimigo tem +8% em Inteligência em todas as fases deste anime."
+  },
+  "intro": "Você é só um degrau para eu me tornar o melhor do mundo.",
+  "derrota": "Tsc. Da próxima vez, eu acabo com você."
+ },
+ "Assassination Classroom": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 10,
+   "nome": "Mach 20",
+   "texto": "O inimigo tem +10% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Nurufufu! Bem-vindo à aula. Tente me acertar se puder!",
+  "derrota": "Excelente! Nota máxima para você!"
+ },
+ "Steins;Gate": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "forca",
+   "valor": 0,
+   "nome": "Linha do mundo",
+   "texto": "Ninguém pode escolher Força nas fases deste anime."
+  },
+  "intro": "Vamos fazer isso de forma científica, certo?",
+  "derrota": "Hipótese confirmada: você é melhor do que eu pensava."
+ },
+ "Gurren Lagann": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Espiral até o céu",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Quem diabos você pensa que eu sou?!",
+  "derrota": "Heh... acredite em você que acredita em si mesmo!"
+ },
+ "Kaiju No. 8": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Canhão da Capitã",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "Força Terrestre de Defesa, posição de combate!",
+  "derrota": "Bom trabalho. Você tem lugar na nossa divisão."
+ },
+ "Magi": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "poder",
+   "valor": 8,
+   "nome": "Equipamento de Djinn",
+   "texto": "O inimigo tem +8% em Técnica em todas as fases deste anime."
+  },
+  "intro": "Um rei precisa provar sua força. Prove a sua.",
+  "derrota": "Você daria um ótimo aliado para Sindria."
+ },
+ "Rurouni Kenshin": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Hiten Mitsurugi",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Não quero lutar, mas vou proteger quem precisa.",
+  "derrota": "Sua espada é honesta. Isso basta."
+ },
+ "Hokuto no Ken": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Punho da Estrela da Água",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Meus golpes cortam como lâminas. Ainda quer continuar?",
+  "derrota": "Então ainda existem homens de verdade nesta terra."
+ },
+ "Mushoku Tensei": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Terceiro olho",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Protejo as crianças. Mostre que não é uma ameaça.",
+  "derrota": "Você é um bom guerreiro. Siga em paz."
+ },
+ "Seven Deadly Sins": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 10,
+   "nome": "Sol do meio-dia",
+   "texto": "O inimigo tem +10% em Força em todas as fases deste anime."
+  },
+  "intro": "Quem decidiu que você pode me desafiar? Eu.",
+  "derrota": "Admirável. Até o sol se curva para você hoje."
+ },
+ "Promised Neverland": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "forca",
+   "valor": 0,
+   "nome": "Regras da casa",
+   "texto": "Ninguém pode escolher Força nas fases deste anime."
+  },
+  "intro": "Meus filhos queridos não vão a lugar nenhum.",
+  "derrota": "Vocês cresceram tanto... vão, então."
+ },
+ "Hajime no Ippo": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Campeão dos pesos",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "Venha, vou te mostrar a diferença entre a gente.",
+  "derrota": "Hah! Você tem um soco de campeão."
+ },
+ "Bungo Stray Dogs": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "resistencia",
+   "valor": 8,
+   "nome": "Gravidade",
+   "texto": "O inimigo tem +8% em Resistência em todas as fases deste anime."
+  },
+  "intro": "Eu controlo a gravidade. Você só cai.",
+  "derrota": "Tsc... nada mal. Não conte isso para aquele idiota."
+ },
+ "Toradora": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 8,
+   "nome": "Tigre de bolso",
+   "texto": "O inimigo tem +8% em Força em todas as fases deste anime."
+  },
+  "intro": "O que foi? Acha que eu sou pequena?!",
+  "derrota": "Hmph! Desta vez eu deixo passar."
+ },
+ "Kimi no Na wa": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Fio vermelho",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Eu sinto que já te conheço... mas não vou perder.",
+  "derrota": "Seu nome... eu vou lembrar dele."
+ },
+ "Studio Ghibli": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Castelo animado",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Prefiro fugir de brigas, mas você bateu na porta certa.",
+  "derrota": "Que coragem! O castelo está aberto para você."
+ },
+ "Akame ga Kill": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "velocidade",
+   "valor": 0,
+   "nome": "Era do Gelo",
+   "texto": "Ninguém pode escolher Velocidade nas fases deste anime."
+  },
+  "intro": "Os fracos existem para serem esmagados. Qual dos dois é você?",
+  "derrota": "Hmm... você me deixou animada."
+ },
+ "Soul Eater": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "inteligencia",
+   "valor": 8,
+   "nome": "Simetria perfeita",
+   "texto": "O inimigo tem +8% em Inteligência em todas as fases deste anime."
+  },
+  "intro": "Seu deck está desalinhado. Isso me incomoda.",
+  "derrota": "A sua vitória foi... perfeitamente simétrica."
+ },
+ "Noragami": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "poder",
+   "valor": 8,
+   "nome": "Deusa da guerra",
+   "texto": "O inimigo tem +8% em Técnica em todas as fases deste anime."
+  },
+  "intro": "Eu protejo os meus. Nenhum deus vira-lata vai me vencer.",
+  "derrota": "Você luta com honra. Eu reconheço."
+ },
+ "Made in Abyss": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Maldição do Abismo",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Hmm, que olhos cheios de esperança. Vou testar quanto aguentam.",
+  "derrota": "Ha! Você vai longe no Abismo, pequeno."
+ },
+ "Mashle": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "forca",
+   "valor": 10,
+   "nome": "Músculos acima da magia",
+   "texto": "O inimigo tem +10% em Força em todas as fases deste anime."
+  },
+  "intro": "Desculpe, eu só sei resolver as coisas com os músculos.",
+  "derrota": "Que tal dividir um profiterole?"
+ },
+ "Oshi no Ko": {
+  "regra": {
+   "tipo": "bloqueio",
+   "atributo": "resistencia",
+   "valor": 0,
+   "nome": "Mentira bonita",
+   "texto": "Ninguém pode escolher Resistência nas fases deste anime."
+  },
+  "intro": "No palco, ninguém percebe o que eu sinto. Vamos?",
+  "derrota": "Eu amo vocês! Essa não é uma mentira."
+ },
+ "Bleach": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Reiatsu sem controle",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "(A máscara de Hollow cobre o rosto. Só um grito ecoa.)",
+  "derrota": "(A máscara racha e Ichigo volta a si.)"
+ },
+ "Attack on Titan": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "resistencia",
+   "valor": 8,
+   "nome": "Titã Colossal",
+   "texto": "O inimigo tem +8% em Resistência em todas as fases deste anime."
+  },
+  "intro": "Eu queria ser só um estrategista, mas vou lutar com tudo.",
+  "derrota": "Você pensou um passo à frente. Bom trabalho."
+ },
+ "Hunter x Hunter": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 10,
+   "nome": "Velocidade divina",
+   "texto": "O inimigo tem +10% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Você não vai nem ver de onde veio o raio.",
+  "derrota": "Heh. Foi divertido. Quer jogar videogame depois?"
+ },
+ "Yu-Gi-Oh!": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "inteligencia",
+   "valor": 8,
+   "nome": "Coração das Cartas",
+   "texto": "O inimigo tem +8% em Inteligência em todas as fases deste anime."
+  },
+  "intro": "É hora do duelo! Acredite no coração das cartas.",
+  "derrota": "Seu coração das cartas é forte. Foi um grande duelo."
+ },
+ "Sword Art Online": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "velocidade",
+   "valor": 8,
+   "nome": "Duas espadas",
+   "texto": "O inimigo tem +8% em Velocidade em todas as fases deste anime."
+  },
+  "intro": "Neste mundo, um jogo também é uma luta de verdade.",
+  "derrota": "GG. Vamos fazer uma revanche no próximo andar."
+ },
+ "Sailor Moon": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Cristal de Prata",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Em nome da Lua, eu vou te castigar!",
+  "derrota": "Você tem um coração puro. Vamos ser amigos!"
+ },
+ "Evangelion": {
+  "regra": {
+   "tipo": "energia",
+   "atributo": null,
+   "valor": 0,
+   "nome": "Modo berserker",
+   "texto": "O inimigo começa cada fase com a energia cheia (golpe pronto)."
+  },
+  "intro": "Eu não posso fugir. Eu não posso fugir...",
+  "derrota": "...Obrigado. Acho que posso continuar."
+ },
+ "Yu Yu Hakusho": {
+  "regra": {
+   "tipo": "bonus",
+   "atributo": "espirito",
+   "valor": 8,
+   "nome": "Leigan Mazoku",
+   "texto": "O inimigo tem +8% em atributo de energia do anime em todas as fases deste anime."
+  },
+  "intro": "Detetive espiritual em serviço! Vamos resolver isso no soco.",
+  "derrota": "Hehe, você é forte. Vamos de novo amanhã!"
+ }
+}

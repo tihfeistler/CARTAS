@@ -301,6 +301,7 @@ CREATE TABLE IF NOT EXISTS historia_progresso (
   usuario_id INT NOT NULL,
   anime VARCHAR(100) NOT NULL,
   fase TINYINT NOT NULL,
+  estrelas TINYINT NOT NULL DEFAULT 1,
   vencida_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (usuario_id, anime, fase),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE

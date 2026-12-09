@@ -704,8 +704,14 @@ function mostrarPartida(p) {
   const h = g.habilidade;
   if (sp.armada && !(h && h.pode && h.quando === 'jogada' && g.minha_vez)) sp.armada = false;
   $('#minha-carta').innerHTML = cartaHTML(g.carta, { atributos: S.atributos, clicavel: g.minha_vez, habUsada: h && h.usada, estrelas: g.estrelas });
+  const rg = p.historia && p.historia.regra;
+  if (rg && rg.tipo === 'bloqueio') {
+    const bt = $('#minha-carta').querySelector(`[data-atributo="${rg.atributo}"]`);
+    if (bt) { bt.disabled = true; bt.classList.add('bloqueado'); bt.title = `Bloqueado pela regra ${rg.nome}`; }
+  }
   const ex = g.extras_carta || {};
   const chips = [];
+  if (rg) chips.push(`<span class="chip regra" title="${esc(rg.texto)}">📜 ${esc(rg.nome)}</span>`);
   if (ex.sinergia) chips.push(`<span class="chip">Sinergia ${esc(g.carta.titulo)} +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
@@ -726,7 +732,7 @@ function mostrarPartida(p) {
   relogio(p, g);
   if (g.minha_vez) {
     $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${chipsHTML}`;
-    $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
+    $('#minha-carta').querySelectorAll('[data-atributo]:not(.bloqueado)').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
     if (p.modo !== 'ia') agendarBusca(2000); // confere o tempo e desistências
@@ -987,6 +993,7 @@ function revelar(g, p) {
   if (xd.sinergia) ef.push(`Sinergia ${esc(u.dele.titulo)}: +${xd.sinergia}% para ${nomeOp}`);
   if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
   if (xd.estrelas) ef.push(`Estrelas: +${xd.estrelas}% para ${nomeOp}`);
+  if (xd.regra) ef.push(`📜 Regra ${esc((p.historia && p.historia.regra && p.historia.regra.nome) || 'da fase')}: +${xd.regra}% para ${nomeOp}`);
   u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
   u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
   if (u.escudo) ef.push('O Escudo salvou a carta!');
@@ -1085,6 +1092,15 @@ function historiaFim(p, g, pr) {
   const venceu = g.fim.resultado === 'vitoria';
   const caminho = '#historia/' + encodeURIComponent(h.anime);
   let txt = '';
+  const fala = venceu ? (h.fala_derrota || '') : 'Volte quando estiver mais forte.';
+  if (h.chefe && fala) txt += `<div class="hist-balao fim">${S.cartas[h.lider] ? miniCarta(S.cartas[h.lider]) : ''}<p>“${esc(fala)}”</p></div>`;
+  if (ph && ph.estrelas) {
+    txt += `<p class="hist-estrelas-fim">${[1, 2, 3].map((i) => `<i class="${i <= ph.estrelas ? 'on' : ''}">★</i>`).join('')}</p>
+      <p class="sub">${ph.estrelas < 3 ? `Para ${ph.estrelas + 1}★: vença ${ph.estrelas === 1 ? '60%' : '75%'} ou mais das rodadas.` : 'Fase perfeita!'}
+      ${ph.melhor > ph.estrelas ? ` Seu recorde nesta fase: ${ph.melhor}★.` : ''}</p>`;
+    if (ph.moedas_estrelas) txt += `<p class="hist-ganhou">⭐ Estrela nova: 🪙 +${ph.moedas_estrelas}</p>`;
+    if (ph.bau_anime) txt += `<p class="hist-ganhou">🎁 Todas as estrelas de ${esc(h.anime)}! Baú do anime: 🪙 +${ph.bau_anime}</p>`;
+  }
   if (ph && ph.primeira) txt += `<p class="hist-ganhou">${h.chefe ? '👑 Chefe derrotado!' : `Fase ${h.fase} vencida!`} Prêmio da fase: 🪙 +${ph.moedas}</p>`;
   if (c) txt += `<p>🎁 Carta nova de ${esc(h.anime)}:</p><div class="hist-premio">${cartaHTML(c, { atributos: S.atributos, pequena: true, nova: true })}</div>`;
   const proxima = venceu && !h.chefe ? `<button class="principal" data-hist-prox="${h.fase + 1}">▶ Próxima fase</button>` : '';
