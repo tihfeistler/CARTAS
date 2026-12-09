@@ -15,6 +15,7 @@ require_once __DIR__ . '/bot.php';
 require_once __DIR__ . '/nivel.php';
 require_once __DIR__ . '/decks.php';
 require_once __DIR__ . '/estatisticas.php';
+require_once __DIR__ . '/passe.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -341,8 +342,12 @@ function partida_premiar(array &$p): void
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
         [$xp, $subiu, $moedasNivel] = $p['modo'] === 'sala' || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
             ? [0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador
+        // Passe da temporada: toda partida conta, menos Sala, Tutorial e desistência/abandono.
+        $passe = $p['modo'] === 'sala' || !empty($p['estado']['tutorial']) || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
+            ? null : ps_ganhar($uid, $res);
         $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
             + ($p['modo'] === 'online' && !$casual ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : [])
+            + ($passe && $passe['pontos'] ? ['passe' => $passe] : [])
             + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];
     }
     if ($p['j2'] !== null) {

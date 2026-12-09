@@ -94,6 +94,12 @@ try {
     foreach ($c['ranqueado']['exclusivos'] ?? [] as $it) {
         $stX->execute([$it['tipo'], $it['id'], $it['nome'], $it['icone'], $it['cor1'], $it['cor2']]);
     }
+    // Itens exclusivos do Passe da temporada (uma coleção por temporada, em rodízio).
+    foreach ($c['passe']['colecoes'] ?? [] as $col) {
+        foreach ($col as [$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]) {
+            $stX->execute([$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]);
+        }
+    }
     echo "Tabelas prontas.\n";
     // Torna uma conta administradora: instalar.php?admin=NOME (ou: php instalar.php admin=NOME)
     $novoAdmin = $cli ? (preg_match('/^admin=(.+)$/', $argv[1] ?? '', $m) ? $m[1] : '') : (string)($_GET['admin'] ?? '');

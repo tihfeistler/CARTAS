@@ -121,6 +121,9 @@ function exigir_admin(): int
 function transacao(callable $f)
 {
     $pdo = db();
+    if ($pdo->inTransaction()) { // já dentro de outra: faz parte dela
+        return $f($pdo);
+    }
     $pdo->beginTransaction();
     try {
         $r = $f($pdo);

@@ -63,6 +63,12 @@ async function novidadesLobby() {
   }
   j.eventos.forEach((e, i) => partes.push(linha('🎉', `<b>${esc(e.nome)}</b>`, `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`,
     [['Ver', e.tipo === 'moedas' ? 'evento:' + i : 'ir:loja']], 'evento')));
+  if (j.passe) {
+    const ps = j.passe;
+    partes.push(linha('🎟️', `<b>Passe · nível ${ps.nivel}/${ps.max}</b>${ps.premium ? ' <span class="ps-tag mini">👑</span>' : ''}`,
+      `${ps.prontos ? `${ps.prontos} prêmio(s) para resgatar!` : ps.nivel >= ps.max ? 'Passe completo!' : `${ps.progresso}% para o próximo nível`}<i class="lb-ps-barra"><span style="width:${ps.nivel >= ps.max ? 100 : ps.progresso}%"></span></i>`,
+      [[ps.prontos ? 'Resgatar' : 'Ver', 'ir:passe', !!ps.prontos]], ps.prontos ? 'pronta' : ''));
+  }
   if (j.diarias) {
     const pr = j.missoes_prontas;
     partes.push(linha('🎯', `<b>Missões do dia ${j.diarias.feitas}/${j.diarias.total}</b>`, pr ? `${pr} prêmio(s) para resgatar!` : 'Complete as 3 para abrir o baú',

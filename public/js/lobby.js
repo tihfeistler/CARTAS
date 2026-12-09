@@ -59,6 +59,7 @@ function telaLobby() {
       <div class="lb-atalhos">
         <button data-ir="colecao"><span>📚</span>Coleção</button><button data-ir="loja"><span>🛒</span>Loja</button>
         <button data-ir="mercado"><span>⚖️</span>Mercado</button><button data-ir="ranking"><span>🏆</span>Ranking</button>
+        <button data-ir="passe"><span>🎟️</span>Passe</button><button data-ir="amigos"><span>🤝</span>Amigos</button>
       </div>
     </aside>
     <details class="painel regras lb-regras"><summary>Como se joga</summary>

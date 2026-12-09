@@ -21,6 +21,12 @@ api(function (string $acao, array $in, string $metodo) {
                 // para o lobby: divisão, decks, arena do fundo e missões do dia
                 'divisao' => rq_divisao((int)usuario($uid)['pontos']), 'decks' => dk_resposta($uid),
                 'arena' => visual_arena_partida($uid, (int)date('Ymd'), 0),
+                'passe' => (function () use ($uid) {
+                    require_once __DIR__ . '/../lib/passe.php';
+                    $ps = ps_tela($uid);
+                    return ['nivel' => $ps['nivel'], 'max' => $ps['max'], 'prontos' => $ps['prontos'], 'premium' => $ps['premium'],
+                        'progresso' => (int)round(100 * $ps['no_nivel'] / max(1, $ps['pontos_nivel']))];
+                })(),
                 'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
 
         case 'presentes_vistos':

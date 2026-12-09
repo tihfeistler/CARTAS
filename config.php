@@ -212,6 +212,24 @@ $config = [
         '👋 Oi! Boa sorte!', '👍 Boa jogada!', '😮 Uau!', '🔥 Essa foi forte!', '😅 Ops...',
         '🤔 Hmm, deixa eu pensar...', '😎 Tá fácil!', '😭 Não acredito!', '⚡ Olha o golpe!', '🤝 Bom jogo!',
     ],
+    // Passe da temporada: acompanha a temporada do ranqueado. Pontos do passe vêm das partidas (menos Sala, Treino e
+    // Tutorial). Trilha grátis para todos; a premium é comprada com moedas (não há dinheiro real no jogo).
+    // Prêmio: ['moedas', n] | ['carta', raridade] (de preferência uma que o jogador não tem) | ['item', i] (item exclusivo i da coleção da temporada).
+    // Nível sem prêmio especial = moedas_gratis / moedas_premium. Prêmio não resgatado se perde quando a temporada acaba.
+    'passe' => [
+        'niveis' => 30, 'pontos_nivel' => 100, 'preco' => 1200,
+        'ganho' => ['vitorias' => 30, 'empates' => 20, 'derrotas' => 15],
+        'moedas_gratis' => 30, 'moedas_premium' => 60,
+        'gratis' => [5 => ['carta', 'rara'], 10 => ['carta', 'epica'], 15 => ['carta', 'rara'], 20 => ['carta', 'epica'], 25 => ['carta', 'rara'], 30 => ['item', 0]],
+        'premium' => [1 => ['moedas', 150], 4 => ['carta', 'epica'], 8 => ['carta', 'epica'], 10 => ['item', 1], 12 => ['carta', 'epica'], 16 => ['carta', 'epica'],
+            20 => ['carta', 'lendaria'], 24 => ['carta', 'epica'], 28 => ['carta', 'epica'], 29 => ['carta', 'lendaria'], 30 => ['item', 2]],
+        // uma coleção por temporada, em rodízio (temporada 1 = 1ª, 2 = 2ª...): verso grátis, verso premium e arena premium
+        'colecoes' => [
+            [['verso', 'passe-sakura', 'Pétalas de Sakura', '🌸', '#f9a8d4', '#4a0d2e'], ['verso', 'passe-raio', 'Raio Dourado', '⚡', '#facc15', '#1c1917'], ['arena', 'passe-lua', 'Lua Vermelha', '🌕', '#ef4444', '#140a1f']],
+            [['verso', 'passe-onda', 'Grande Onda', '🌊', '#38bdf8', '#082f49'], ['verso', 'passe-dragao', 'Dragão Celeste', '🐉', '#34d399', '#052e1f'], ['arena', 'passe-vulcao', 'Vulcão Ardente', '🌋', '#f97316', '#1f0a05']],
+            [['verso', 'passe-neve', 'Floco de Neve', '❄️', '#bae6fd', '#0c1a33'], ['verso', 'passe-fenix', 'Fênix', '🔥', '#fb923c', '#2a0a0a'], ['arena', 'passe-ceu', 'Céu Flutuante', '☁️', '#a5b4fc', '#111633']],
+        ],
+    ],
 ];
 if (is_file(__DIR__ . '/config.local.php')) {
     $config = array_replace($config, require __DIR__ . '/config.local.php');

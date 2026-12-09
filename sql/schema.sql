@@ -430,3 +430,13 @@ CREATE TABLE IF NOT EXISTS chat (
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX (partida_id, id), INDEX (criado_em)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Passe da temporada: pontos, se comprou a trilha premium e os prêmios já resgatados (lista JSON como "g5", "p10")
+CREATE TABLE IF NOT EXISTS passe (
+  usuario_id INT NOT NULL,
+  temporada_id INT NOT NULL,
+  pontos INT NOT NULL DEFAULT 0,
+  premium TINYINT(1) NOT NULL DEFAULT 0,
+  resgatados TEXT NULL,
+  PRIMARY KEY (usuario_id, temporada_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
