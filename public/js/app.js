@@ -670,7 +670,7 @@ function mostrarPartida(p) {
   if (!g) return;
   // Par ou ímpar: decide quem começa.
   const pi = g.parimpar;
-  if (pi && pi.pendente) {
+  if (pi && pi.pendente && !g.fim) { // (partida que acabou no par ou ímpar, por desistência ou tempo, vai direto para o fim)
     atualizarPlacar(g);
     telaParImpar(p, g);
     coachTutorial(p, g, 'parimpar');

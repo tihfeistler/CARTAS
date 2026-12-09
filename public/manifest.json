@@ -1,9 +1,17 @@
 {
   "name": "Duelo de Cartas",
   "short_name": "Duelo",
-  "start_url": "../index.html",
+  "description": "Jogo de cartas de anime: escolha o atributo, vença a rodada e colecione.",
+  "start_url": "../index.html#lobby",
+  "scope": "../",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#12091f",
   "theme_color": "#12091f",
-  "lang": "pt-BR"
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
