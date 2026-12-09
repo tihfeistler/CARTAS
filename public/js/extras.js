@@ -324,7 +324,8 @@ async function telaAdmin(aba) {
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}
       <a class="adm-link" href="imagens.html" target="_blank" rel="noopener" title="Escolher e baixar as imagens dos personagens">🖼️ Imagens das cartas ↗</a>
-      <a class="adm-link" href="prompts.html" target="_blank" rel="noopener" title="Prompts para gerar as imagens no Gemini e importar">🎨 Imagens por IA (prompts) ↗</a></div></div>
+      <a class="adm-link" href="prompts.html" target="_blank" rel="noopener" title="Prompts para gerar as imagens no Gemini e importar">🎨 Imagens por IA (prompts) ↗</a>
+      <a class="adm-link" href="fundos.html" target="_blank" rel="noopener" title="Imagem de fundo das folhas de cada álbum (prompts para o Gemini)">📖 Fundos do álbum ↗</a></div></div>
     <div id="adm"></div></section>
     <datalist id="dl-cartas">${S.catalogo.cartas.map((c) => `<option value="${esc(c.id)}">${esc(nomeCarta(c.id))} · ${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}</option>`).join('')}</datalist>
     <datalist id="dl-animes">${[...new Set(S.catalogo.cartas.map((c) => c.titulo))].sort().map((a) => `<option value="${esc(a)}">`).join('')}</datalist>`;

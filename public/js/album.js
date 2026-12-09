@@ -32,13 +32,12 @@ function desenharAlbum() {
       Completar dá moedas: ${S.catalogo.premio_album_por_carta || 60} por carta nos animes e ${S.catalogo.premio_album_grupo_por_carta || 20} nos grupos e arcos.
       ${prontos ? `<b class="ok">${prontos} álbum(ns) completo(s) esperando o prêmio!</b>` : ''}</p>
       <div class="alb-abas">${Object.entries(ALB_TIPOS).map(([t, [ic, nome]]) => `<button data-alb-tipo="${t}" class="discreto ${ALB.tipo === t ? 'ativa' : ''}">${ic} ${nome} <small>${todos.filter((a) => a.tipo === t).length}</small></button>`).join('')}
+        <select id="alb-escolha" title="Escolha o álbum">${escolhaHTML(lista)}</select>
         <a class="alb-link" href="#colecao">← Coleção</a></div>
     </div>
-    <div class="album-corpo">
-      <aside class="album-estante">${estanteHTML(lista)}</aside>
-      <div class="album-livro">${aberto ? livroHTML(aberto) : capaHTML(lista)}</div>
-    </div></section>`;
+    <div class="album-livro">${aberto ? livroHTML(aberto) : capaHTML(lista)}</div></section>`;
   tela.querySelectorAll('[data-alb-tipo]').forEach((b) => (b.onclick = () => { ALB.tipo = b.dataset.albTipo; ALB.aberto = null; ALB.folha = 0; desenharAlbum(); }));
+  $('#alb-escolha').onchange = (ev) => { ALB.aberto = ev.target.value || null; ALB.folha = 0; desenharAlbum(); };
   tela.querySelectorAll('[data-alb]').forEach((b) => (b.onclick = () => { ALB.aberto = b.dataset.alb; ALB.folha = 0; desenharAlbum(); }));
   tela.querySelectorAll('[data-folha]').forEach((b) => (b.onclick = () => { ALB.folha = +b.dataset.folha; desenharAlbum(); }));
   const r = $('#alb-resgatar');
@@ -86,23 +85,30 @@ function capaHTML(lista) {
       ${pronto ? `<button class="principal" data-alb="${esc(pronto.anime)}">🎁 ${esc(pronto.nome)}: prêmio esperando</button>` : ''}
       ${perto ? `<button data-alb="${esc(perto.anime)}">📖 Continuar: ${esc(perto.nome)} (${perto.tenho}/${perto.total})</button>` : ''}
     </div>
-    <p class="alb-capa-dica">Escolha um álbum na lista para abrir</p>
+    <p class="alb-capa-dica">Escolha um álbum no seletor acima para abrir</p>
   </div>`;
 }
 
-function estanteHTML(lista) {
-  if (!lista.length) return `<p class="vazio">Nenhum álbum aqui ainda.${ALB.tipo === 'arco' ? ' Os arcos aparecem quando as cartas têm arco marcado no painel.' : ''}</p>`;
-  const item = (a) => `<button class="alb-item ${a.anime === ALB.aberto ? 'sel' : ''} ${a.resgatado ? 'feito' : a.completo ? 'completo' : ''}" data-alb="${esc(a.anime)}" title="${esc(a.nome)}: ${a.tenho} de ${a.total}">
-      <span class="alb-emb">${esc(a.emblema || '📖')}</span><span class="alb-nome">${esc(a.nome)}</span>
-      <small>${a.completo ? (a.resgatado ? '✓' : '🎁') : `${a.tenho}/${a.total}`}</small>
-      <i class="alb-mini" style="--p:${(100 * a.tenho / a.total).toFixed(0)}%"></i></button>`;
-  if (ALB.tipo !== 'anime') return [...lista].sort((x, y) => x.nome.localeCompare(y.nome)).map(item).join('');
-  // animes: juntos por série (Naruto: Clássico, Shippuden, Boruto...)
+// Escolha do álbum: um select no topo (a página fica toda para o álbum). Animes juntos por série.
+function escolhaHTML(lista) {
+  if (!lista.length) return `<option value="">${ALB.tipo === 'arco' ? 'Nenhum arco ainda (marque o arco das cartas no painel)' : 'Nenhum álbum aqui ainda'}</option>`;
+  const opt = (a) => `<option value="${esc(a.anime)}" ${a.anime === ALB.aberto ? 'selected' : ''}>${esc(a.emblema || '📖')} ${esc(a.nome)} · ${a.completo ? (a.resgatado ? '✓ completo' : '🎁 prêmio esperando') : `${a.tenho}/${a.total}`}</option>`;
+  const capa = `<option value="" ${ALB.aberto ? '' : 'selected'}>📖 Capa · escolha um álbum (${lista.length})</option>`;
+  if (ALB.tipo !== 'anime') return capa + [...lista].sort((x, y) => x.nome.localeCompare(y.nome)).map(opt).join('');
   const series = {};
   lista.forEach((a) => (series[a.serie || a.nome] ||= []).push(a));
-  return Object.keys(series).sort((x, y) => x.localeCompare(y)).map((s) => series[s].length > 1
-    ? `<div class="alb-serie"><small>${esc(s)}</small>${series[s].sort((x, y) => x.nome.localeCompare(y.nome)).map(item).join('')}</div>`
-    : item(series[s][0])).join('');
+  return capa + Object.keys(series).sort((x, y) => x.localeCompare(y)).map((k) => series[k].length > 1
+    ? `<optgroup label="${esc(k)}">${series[k].sort((x, y) => x.nome.localeCompare(y.nome)).map(opt).join('')}</optgroup>`
+    : opt(series[k][0])).join('');
+}
+
+// Fundo temático das folhas: imagem do álbum (img/albuns), senão a arena do anime, senão cores e emblema do anime.
+function fundoHTML(f) {
+  if (!f) return '';
+  if (f.imagem || f.arena?.imagem) return `<div class="alb-fundo-img" style="background-image:url('${esc(f.imagem || f.arena.imagem)}')"></div>`;
+  if (f.arena) return `<div class="alb-fundo-img partida-mini" data-arena="${esc(f.arena.id)}"></div>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><text x='30' y='45' font-size='34' text-anchor='middle' opacity='.22'>${f.emblema || '📖'}</text><text x='90' y='105' font-size='34' text-anchor='middle' opacity='.22'>${f.emblema || '📖'}</text></svg>`;
+  return `<div class="alb-fundo-img provisorio" style="background:url(&quot;data:image/svg+xml,${encodeURIComponent(svg)}&quot;), radial-gradient(circle at 30% 20%, ${esc(f.cor2)}cc, transparent 60%), linear-gradient(135deg, ${esc(f.cor1)}, ${esc(f.cor2)} 120%)"></div>`;
 }
 
 function livroHTML(a) {
@@ -130,7 +136,7 @@ function livroHTML(a) {
       ${a.resgatado ? '<span class="ok">✓ Prêmio resgatado</span>'
         : a.completo ? `<button class="principal" id="alb-resgatar">🎁 Resgatar ${a.premio} moedas</button>`
         : `<span class="sub">Complete para ganhar 🪙 ${a.premio}</span>`}</div>
-    <div class="alb-paginas">${abertas.join('')}</div>
+    <div class="alb-paginas ${a.fundo?.imagem ? 'com-imagem' : ''}">${fundoHTML(a.fundo)}${abertas.join('')}</div>
     <div class="alb-nav"><button data-folha="${Math.max(0, ini - porVez)}" ${ini === 0 ? 'disabled' : ''}>‹ Folhas anteriores</button>
       <span>${folhas > 1 ? `Folha${porVez > 1 && ini + 1 < folhas ? `s ${ini + 1}–${Math.min(folhas, ini + porVez)}` : ` ${ini + 1}`} de ${folhas}` : 'Folha única'}</span>
       <button data-folha="${ini + porVez}" ${ini + porVez >= folhas ? 'disabled' : ''}>Próximas folhas ›</button></div>`;

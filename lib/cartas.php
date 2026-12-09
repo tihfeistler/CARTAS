@@ -245,6 +245,7 @@ function evoluir_carta(int $uid, string $cartaId): int
 function albuns(int $uid): array
 {
     require_once __DIR__ . '/animes.php';
+    require_once __DIR__ . '/album_fundos.php';
     $col = colecao($uid);
     $st = db()->prepare('SELECT anime FROM albuns_resgatados WHERE usuario_id = ?');
     $st->execute([$uid]);
@@ -280,6 +281,10 @@ function albuns(int $uid): array
             $chave = $tipo === 'anime' ? $nome : "$tipo:$nome";
             $tenho = count(array_filter($ids, fn($id) => ($col[$id] ?? 0) > 0));
             $primeira = $cat[$ids[0]];
+            $freq = array_count_values(array_map(fn($id) => $cat[$id]['titulo'], $ids));
+            arsort($freq);
+            $principal = (string)array_key_first($freq);
+            $base = $primeira['titulo'] === $principal ? $primeira : $cat[array_values(array_filter($ids, fn($id) => $cat[$id]['titulo'] === $principal))[0]];
             $r[] = [
                 'tipo' => $tipo, 'anime' => $chave, 'nome' => $nome,
                 'emblema' => $tipo === 'grupo' ? '🔗' : ($tipo === 'arco' ? '📜' : ($primeira['visual']['emblema'] ?? '')),
@@ -290,6 +295,8 @@ function albuns(int $uid): array
                 'premio' => count($ids) * (int)($tipo === 'anime' ? config('premio_album_por_carta') : (config('premio_album_grupo_por_carta') ?? 20)),
                 'completo' => $tenho === count($ids),
                 'resgatado' => isset($feitos[$chave]),
+                'principal' => $principal,
+                'fundo' => alb_fundo($chave, $principal, $base['visual'] ?? []),
             ];
         }
     }

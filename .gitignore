@@ -6,3 +6,5 @@ img/imagens.json
 __pycache__/
 img/versos/*
 !img/versos/LEIA-ME.txt
+img/albuns/*
+!img/albuns/LEIA-ME.txt
