@@ -746,6 +746,17 @@ function mostrarPartida(p) {
   if (g.minha_vez) {
     $('#msg').innerHTML = `<b class="sua-vez">Sua vez!</b><br>Clique num atributo da sua carta.${sp.armada ? `<br><b class="ok">Golpe ${esc(h.nome)} ativado!</b>` : ''}${chipsHTML}`;
     $('#minha-carta').querySelectorAll('[data-atributo]:not(.bloqueado)').forEach((b) => (b.onclick = () => jogar(p.id, b.dataset.atributo, sp.armada)));
+    // Trunfo: com a Capitã na mão não precisa escolher atributo. O jogo usa o atributo mais alto dela,
+    // que só conta se o rival também tiver uma Capitã (e o grupo A continua derrubando a Capitã).
+    if (g.carta.mestra && !rgs.some((rg) => rg.tipo === 'sem_capita')) {
+      const ops = [...$('#minha-carta').querySelectorAll('[data-atributo]:not(.bloqueado):not(.invertido)')].map((b) => b.dataset.atributo);
+      const melhor = ops.sort((a, b) => (g.carta.valores[b] || 0) - (g.carta.valores[a] || 0))[0];
+      if (melhor) {
+        $('#msg').insertAdjacentHTML('beforeend', `<div class="trunfo-box"><button class="trunfo" id="b-trunfo">👑 Trunfo!</button>
+          <small>Sua Capitã vence qualquer carta, menos as do grupo A. Não precisa escolher atributo.</small></div>`);
+        $('#b-trunfo').onclick = () => jogar(p.id, melhor, sp.armada);
+      }
+    }
     const bh = $('#usar-hab');
     if (bh) bh.onclick = () => (h.quando === 'antes' ? usarAntes(p.id) : (sp.armada = !sp.armada, mostrarPartida(p)));
     if (p.modo !== 'ia') agendarBusca(2000); // confere o tempo e desistências
@@ -973,6 +984,7 @@ function relogio(p, g) {
 
 async function jogar(id, atributo, habilidade = false) {
   $('#minha-carta').querySelectorAll('[data-atributo]').forEach((b) => (b.disabled = true));
+  if ($('#b-trunfo')) $('#b-trunfo').disabled = true;
   pararTimer();
   if (S.partida) S.partida.armada = false;
   try {
@@ -992,7 +1004,9 @@ function revelar(g, p) {
   $('#golpe').innerHTML = '';
   $('#minha-carta').innerHTML = cartaHTML(u.minha, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_meu, resultado: u.resultado });
   $('#carta-dele').innerHTML = `<div class="virar">${cartaHTML(u.dele, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_dele, resultado: inv[u.resultado] })}</div>`;
-  const quem = u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
+  const trunfo = (u.motivo === 'mestra' || u.motivo === 'grupo_a') && (u.escolheu === 'eu' ? u.minha : u.dele).mestra;
+  const quem = trunfo ? (u.escolheu === 'eu' ? '👑 Você jogou o Trunfo' : `👑 ${nomeOp} jogou o Trunfo`)
+    : u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
   const texto = { vitoria: 'Você venceu a rodada!', derrota: 'Você perdeu a rodada.', empate: 'Empate! As cartas ficam na mesa.' }[u.resultado];
   const ef = [];
   if (u.motivo === 'mestra') ef.push('A Capitã vence!');
@@ -1021,7 +1035,7 @@ function revelar(g, p) {
     nomeEsc = nm === nd ? esc(nm) : `energia: ${esc(nm)} × ${esc(nd)}`;
     ef.unshift(`${esc(nm)} ${fmt(u.valor_meu)} × ${esc(nd)} ${fmt(u.valor_dele)}`);
   }
-  $('#msg').innerHTML = `${quem} <b>${nomeEsc}</b><div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
+  $('#msg').innerHTML = `${quem}${trunfo ? "!" : ` <b>${nomeEsc}</b>`}<div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);
   Som.tocar('virar');

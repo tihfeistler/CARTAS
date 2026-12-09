@@ -1457,3 +1457,10 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
 tr.cl-sel { background: #f5b04218; }
 .capita-tag { background: #b45309 !important; }
 .cl-resumo { margin: 6px 0 10px; }
+
+/* botão Trunfo! (carta Capitã na vez do jogador) */
+.trunfo-box { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+button.trunfo { font-size: 20px; padding: 10px 26px; background: linear-gradient(135deg, #facc15, #f59e0b); color: #1c1003; border: 0; font-weight: 800; box-shadow: 0 0 18px #facc1588; animation: trunfo-pulsa 1.4s ease-in-out infinite; }
+.trunfo-box small { opacity: .8; max-width: 260px; text-align: center; }
+@keyframes trunfo-pulsa { 50% { box-shadow: 0 0 30px #facc15cc; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { button.trunfo { animation: none; } }
