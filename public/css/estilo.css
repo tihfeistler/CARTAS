@@ -1601,3 +1601,8 @@ button.bt-fundir { border-color: var(--destaque2); }
 .alb-folha.em-branco { justify-content: center; }
 .alb-folha.em-branco .alb-folha-topo { visibility: hidden; }
 .alb-fim { flex: 1; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; letter-spacing: .3em; font-size: 13px; color: #fbe7a1; text-shadow: 0 1px 3px #000; opacity: .8; }
+/* todas as folhas com o mesmo tamanho (o de 3 linhas de 3 cartas), não importa quantas cartas têm */
+.alb-espacos { flex: 0 0 auto; aspect-ratio: 3 / 4.12; align-content: space-evenly; overflow: hidden; }
+.alb-espacos .alb-espaco { justify-self: center; width: 100%; }
+.alb-espacos.poucos .alb-espaco, .alb-espacos.meio .alb-espaco { width: 92%; }
+.alb-folha.em-branco .alb-fim { aspect-ratio: 3 / 4.12; flex: 0 0 auto; }
