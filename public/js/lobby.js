@@ -31,7 +31,7 @@ function telaLobby() {
   <section class="lobby2">
     <div class="lb-hero partida-mini" id="lb-hero">
       <div class="lb-jogador">
-        <button class="lb-avatar" data-ir="perfil" title="Ver perfil"><span>${esc(iniciais(u.nome))}</span><i id="lb-div-ico">🥉</i></button>
+        <button class="lb-avatar" data-ir="perfil" title="Ver perfil">${avatarHTML(u.avatar, u.nome, 'av-fill')}<i id="lb-div-ico">🥉</i></button>
         <div class="lb-nome"><h2>${esc(u.nome)}</h2><span class="lb-nivel" title="${u.nivel ? (u.nivel.max ? 'Nível máximo' : `${u.nivel.no_nivel}/${u.nivel.precisa} XP para o próximo nível`) : ''}">Nível ${u.nivel ? u.nivel.nivel : 1}${u.nivel && u.nivel.max ? ' <b class="lb-max">MÁX</b>' : ''}
           <i class="lb-xp"><span style="width:${u.nivel ? u.nivel.progresso : 0}%"></span></i></span><span class="lb-div" id="lb-div">…</span></div>
         <div class="lb-barra" title="Progresso até o próximo nível"><span id="lb-prog" style="width:0"></span></div>
@@ -299,7 +299,7 @@ async function abrirResgate(tipo) {
         .map((d) => ({ ico: d.bau ? '🎁' : d.idx >= 10 ? '🗓️' : '📅', nome: d.texto, sub: d.bau ? (d.idx >= 10 ? 'Baú da semana' : 'Baú do dia') : d.idx >= 10 ? 'Missão da semana' : 'Missão do dia',
           moedas: d.premio, chave: { tipo: 'd', id: d.idx } }))
         .concat((j.nivel || []).filter((m) => m.liberada && pr(m))
-          .map((m) => ({ ico: '⭐', nome: m.texto, sub: `Missão de nível ${m.nivel}${m.carta_raridade ? ` · + carta ${RAR[m.carta_raridade]}` : ''}`, moedas: m.premio, chave: { tipo: 'n', id: m.id } })))
+          .map((m) => ({ ico: '⭐', nome: m.texto, sub: `Missão de nível ${m.nivel}${m.carta_raridade ? ` · + carta ${RAR[m.carta_raridade]}` : ''}${m.avatar ? ` · + avatar ${m.avatar.nome}` : ''}`, moedas: m.premio, chave: { tipo: 'n', id: m.id } })))
         .concat((j.missoes || []).filter(pr)
           .map((m) => ({ ico: '✨', nome: m.titulo, sub: m.premio_carta ? `+ ${nomeCarta(m.premio_carta)}` : 'Missão especial', moedas: m.premio_moedas, chave: { tipo: 'm', id: m.id } })));
       itens.forEach((i) => (i.acao = async () => { const r = await coletarMissoes([i.chave]); return { moedas: r.moedas }; }));

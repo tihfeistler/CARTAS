@@ -131,6 +131,15 @@ function am_lista(int $uid): array
         $amigos[] = $base + ['situacao' => $sit, 'visto_em' => $r['visto_em'], 'pontos' => (int)$r['pontos'],
             'nivel' => xp_nivel((int)$r['xp'])['nivel'], 'divisao' => rq_divisao((int)$r['pontos'])];
     }
+    require_once __DIR__ . '/visual.php';
+    $avs = visual_avatares(array_column([...$amigos, ...$recebidos, ...$enviados], 'id'));
+    foreach ([&$amigos, &$recebidos, &$enviados] as &$lista) {
+        foreach ($lista as &$x) {
+            $x['avatar'] = $avs[$x['id']] ?? ['tipo' => 'inicial'];
+        }
+        unset($x);
+    }
+    unset($lista);
     $ordem = ['online' => 0, 'partida' => 1, 'offline' => 2];
     usort($amigos, fn ($a, $b) => [$ordem[$a['situacao']], $a['nome']] <=> [$ordem[$b['situacao']], $b['nome']]);
     return ['amigos' => $amigos, 'recebidos' => $recebidos, 'enviados' => $enviados, 'max' => (int)am_cfg()['max'],

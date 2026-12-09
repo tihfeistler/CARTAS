@@ -12,7 +12,7 @@ function tn_cfg(): array
 {
     return (config('torneio') ?? []) + ['vagas' => 16, 'inscricao' => 200, 'inicio_hora' => 14, 'rodadas_ate' => [16, 18, 20, 22],
         'dias' => ['sab' => 'Sábado', 'dom' => 'Domingo'], 'premio_pct' => 90, 'garantia' => 400,
-        'divisao' => [1 => 50, 2 => 25, 3 => 12.5], 'item_campeao' => null, 'pronto_seg' => 25];
+        'divisao' => [1 => 50, 2 => 25, 3 => 12.5], 'item_campeao' => null, 'avatar_campeao' => null, 'pronto_seg' => 25];
 }
 
 function tn_fuso(): DateTimeZone
@@ -298,6 +298,10 @@ function tn_premiar(array $t, array $final): void
                 $pdo->prepare('INSERT IGNORE INTO visuais (usuario_id, tipo, item) VALUES (?, ?, ?)')->execute([$l['uid'], $it[0], $it[1]]);
                 $txt .= ' Prêmio exclusivo: verso ' . $it[2] . '.';
             }
+            if ($p === 1 && ($it = $cfg['avatar_campeao'])) {
+                $pdo->prepare('INSERT IGNORE INTO visuais (usuario_id, tipo, item) VALUES (?, ?, ?)')->execute([$l['uid'], $it[0], $it[1]]);
+                $txt .= ' E o avatar ' . $it[2] . '.';
+            }
             if ($moedas) {
                 $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$moedas, $l['uid']]);
             }
@@ -513,6 +517,7 @@ function tn_tela(int $uid, string $qual = ''): array
         'vagas' => (int)$cfg['vagas'], 'inscritos' => $inscritos, 'inscrito' => $inscrito, 'inscricao' => (int)$cfg['inscricao'],
         'premios' => $premios['pos'], 'premio_total' => $premios['total'], 'premio_pct' => (int)$cfg['premio_pct'], 'garantia' => (int)$cfg['garantia'],
         'item_campeao' => $cfg['item_campeao'] ? $cfg['item_campeao'][2] : null,
+        'avatar_campeao' => $cfg['avatar_campeao'] ? $cfg['avatar_campeao'][2] : null,
         'fases' => $fases, 'meu_jogo' => $meu ? ['rival' => $meu['rival']['nome'], 'fase' => tn_nome_fase($t['rodada']),
             'jogando' => (bool)$meu['partida_id'], 'pronto' => (bool)$meu['pronto_' . $meu['meu']]] : null,
         'situacao' => $situacao];

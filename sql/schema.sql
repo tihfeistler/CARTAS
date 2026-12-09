@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   admin TINYINT(1) NOT NULL DEFAULT 0,  -- conta de administrador (painel)
   arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria', -- fundo da partida escolhido (visual)
   verso VARCHAR(30) NOT NULL DEFAULT 'kame',  -- costas das cartas escolhidas (visual)
+  avatar VARCHAR(50) NOT NULL DEFAULT 'inicial',  -- bolinha do perfil: inicial, item da Loja ou carta:<id>
   capita_ganha TINYINT(1) NOT NULL DEFAULT 0,
   tutorial_feito TINYINT(1) NOT NULL DEFAULT 0, -- já terminou o tutorial (o prêmio é pago uma vez)  -- já escolheu a Capitã de boas-vindas
   capita_opcoes VARCHAR(255) NULL,  -- as 3 Capitãs sorteadas para escolher (JSON)
@@ -222,17 +223,17 @@ CREATE TABLE IF NOT EXISTS diarias (
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Itens visuais comprados na Loja (arenas e versos). Os gratuitos não precisam de linha aqui.
+-- Itens visuais comprados na Loja (arenas, versos e avatares). Os gratuitos não precisam de linha aqui.
 CREATE TABLE IF NOT EXISTS visuais (
   usuario_id INT NOT NULL,
-  tipo VARCHAR(10) NOT NULL,           -- arena ou verso
+  tipo VARCHAR(10) NOT NULL,           -- arena, verso ou avatar
   item VARCHAR(30) NOT NULL,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (usuario_id, tipo, item),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Arenas e versos (itens visuais). O instalar.php cria os do config.php, e o painel admin cria, edita e desativa.
+-- Arenas, versos e avatares (itens visuais). O instalar.php cria os do config.php, e o painel admin cria, edita e desativa.
 CREATE TABLE IF NOT EXISTS itens_visuais (
   tipo VARCHAR(10) NOT NULL,            -- arena ou verso
   id VARCHAR(30) NOT NULL,
@@ -588,6 +589,7 @@ CREATE TABLE IF NOT EXISTS eventos_tema (
   pacote_garantia VARCHAR(10) NOT NULL DEFAULT 'rara',
   final_moedas INT NOT NULL DEFAULT 0,     -- prêmio por completar todas as missões do evento
   final_carta VARCHAR(40) NULL,
+  final_item VARCHAR(45) NULL,             -- item visual do prêmio final (tipo:id), ex.: avatar:an-naruto
   criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY (inicio), KEY (fim)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -3,7 +3,7 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
-require __DIR__ . '/../lib/visual.php';
+require_once __DIR__ . '/../lib/visual.php';
 require_once __DIR__ . '/../lib/partida.php';
 require_once __DIR__ . '/../lib/eventos_tema.php';
 require_once __DIR__ . '/../lib/animes.php';
@@ -299,6 +299,11 @@ api(function (string $acao, array $in, string $metodo) {
             $post();
             require_once __DIR__ . '/../lib/passe.php';
             $c = pg_compra((int)($in['id'] ?? 0));
+            if (str_starts_with((string)$c['produto'], 'moedas-')) { // pacote de moedas
+                require_once __DIR__ . '/../lib/moedas_pagas.php';
+                mp_verificar((int)$c['usuario_id']);
+                return ['status' => pg_compra((int)$c['id'])['status']];
+            }
             $v = ps_verificar((int)$c['usuario_id']);
             return ['status' => $v['status']];
 
@@ -375,7 +380,8 @@ api(function (string $acao, array $in, string $metodo) {
             db()->prepare('UPDATE cartas SET ativa = ? WHERE id = ?')->execute([!empty($in['ativa']) ? 1 : 0, (string)($in['id'] ?? '')]);
             return [];
 
-        case 'visuais': // arenas e versos, inclusive desativados, com quantos jogadores compraram
+        case 'visuais': // arenas, versos e avatares, inclusive desativados, com quantos jogadores compraram
+            visual_avatares_animes(); // anime novo criado no painel ganha o avatar temático
             $donos = [];
             foreach (db()->query('SELECT tipo, item, COUNT(*) n FROM visuais GROUP BY tipo, item') as $r) {
                 $donos[$r['tipo']][$r['item']] = (int)$r['n'];
@@ -410,7 +416,7 @@ api(function (string $acao, array $in, string $metodo) {
             } else {
                 $base = substr(admin_slug($nome), 0, 26) ?: 'item';
                 $id = $base;
-                for ($i = 2; db()->query('SELECT 1 FROM itens_visuais WHERE tipo = ' . db()->quote($tipo) . ' AND id = ' . db()->quote($id))->fetchColumn() || $id === 'aleatoria' || $id === 'ia'; $i++) {
+                for ($i = 2; db()->query('SELECT 1 FROM itens_visuais WHERE tipo = ' . db()->quote($tipo) . ' AND id = ' . db()->quote($id))->fetchColumn() || in_array($id, ['aleatoria', 'ia', 'inicial'], true); $i++) {
                     $id = "$base-$i";
                 }
                 db()->prepare('INSERT INTO itens_visuais (tipo, id, nome, anime, icone, preco, ordem, cor1, cor2, criado_admin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)')
@@ -450,7 +456,7 @@ api(function (string $acao, array $in, string $metodo) {
                 falhar('Diga para quem dar.');
             }
             $msg = admin_texto($in['mensagem'] ?? '', 200, 'mensagem', false)
-                ?: ($tipo === 'arena' ? "Você ganhou a arena $nomeItem! Escolha na Loja." : "Você ganhou o verso $nomeItem! Escolha na Loja.");
+                ?: (['arena' => "Você ganhou a arena $nomeItem!", 'avatar' => "Você ganhou o avatar $nomeItem!"][$tipo] ?? "Você ganhou o verso $nomeItem!") . ' Escolha na Loja.';
             transacao(function () use ($ids, $tipo, $id, $msg) {
                 $ins = db()->prepare('INSERT IGNORE INTO visuais (usuario_id, tipo, item) VALUES (?, ?, ?)');
                 foreach (array_unique($ids) as $uid) {
@@ -554,6 +560,10 @@ api(function (string $acao, array $in, string $metodo) {
             if (!$existe($cartaFinal)) {
                 falhar('Carta do prêmio final não encontrada.');
             }
+            $itemFinal = trim((string)($in['final_item'] ?? '')) ?: null; // "tipo:id" de arena, verso ou avatar
+            if ($itemFinal !== null && !et_item($itemFinal)) {
+                falhar('Item do prêmio final não encontrado.');
+            }
             $pacote = !empty($in['pacote']);
             if ($pacote && !$animes) {
                 falhar('O pacote do evento precisa de pelo menos um anime.');
@@ -571,7 +581,7 @@ api(function (string $acao, array $in, string $metodo) {
                 'pacote' => $pacote ? 1 : 0, 'pacote_nome' => admin_texto($in['pacote_nome'] ?? '', 80, 'nome do pacote', false),
                 'pacote_preco' => $num('pacote_preco', 50, 10000, 400), 'pacote_qtd' => $num('pacote_qtd', 1, 10, 5),
                 'pacote_chance' => $num('pacote_chance', 10, 100, 70), 'pacote_garantia' => $garantia,
-                'final_moedas' => $num('final_moedas', 0, 100000), 'final_carta' => $cartaFinal];
+                'final_moedas' => $num('final_moedas', 0, 100000), 'final_carta' => $cartaFinal, 'final_item' => $itemFinal];
             $missoes = [];
             foreach (array_slice((array)($in['missoes'] ?? []), 0, 12) as $m) {
                 $obj = (string)($m['objetivo'] ?? '');

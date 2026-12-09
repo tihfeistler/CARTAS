@@ -113,8 +113,13 @@ function bot_criar(int $pontosJogador): array
     $v = (int)$c['bot_variacao_pontos'];
     $pontos = max(0, $pontosJogador + random_int(-$v, $v));
     $versos = array_keys(array_filter(visual_itens('verso'), fn($i) => (int)($i['preco'] ?? 0) >= 0));
+    // avatar como o de uma pessoa: às vezes as iniciais, às vezes um avatar de anime ou a arte de uma carta
+    $avs = array_keys(array_filter(visual_itens('avatar'), fn($i) => $i['preco'] >= 0));
+    $sorte = random_int(1, 10);
+    $cartas = array_keys(array_filter(catalogo(), fn($c) => in_array($c['raridade'], ['rara', 'epica', 'lendaria'], true)));
+    $avatar = $sorte <= 3 || !$avs ? 'inicial' : ($sorte <= 6 && $cartas ? 'carta:' . $cartas[array_rand($cartas)] : $avs[array_rand($avs)]);
     return ['nome' => bot_nome(), 'pontos' => $pontos, 'nivel' => $pontos < 1400 ? 'normal' : 'dificil',
-        'verso' => $versos ? $versos[array_rand($versos)] : 'kame'];
+        'verso' => $versos ? $versos[array_rand($versos)] : 'kame', 'avatar' => $avatar];
 }
 
 /** Segundos que o "jogador" pensa antes de jogar (varia por rodada, como uma pessoa). */

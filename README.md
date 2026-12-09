@@ -32,13 +32,13 @@ Qualquer chave de `config.php` pode ser trocada ali (prêmios, tamanho do deck, 
 
 ## Imagens dos personagens
 
-As imagens ficam só no seu computador (não vão para o GitHub). Duas formas:
+As imagens ficam só no seu computador (não vão para o GitHub). A antiga busca na wiki (imagens.html) saiu em 09/12;
+as imagens que ela já baixou continuam valendo.
 
-- Abra `http://localhost/cartas/imagens.html` e clique em **Buscar imagens**: o jogo procura cada carta na wiki do anime (fandom), com o nome da versão, e usa o AniList como reserva. Escolha, clique em **Salvar** e pronto (guarda os endereços em `img/imagens.json`).
-- Ou ponha arquivos em `img/cartas/<id da carta>.png` (ou .jpg/.webp). Arquivo tem prioridade sobre o endereço.
+- Ponha arquivos em `img/cartas/<id da carta>.png` (ou .jpg/.webp). Arquivo tem prioridade sobre o endereço.
 - **Imagens por IA**: abra `http://localhost/cartas/prompts.html`. Cada carta tem um prompt pronto (inglês) para colar no Gemini,
   com enquadramento, pose, cenário e luz variados. Copie a imagem gerada e aperte Ctrl+V na página: ela é recortada em 680x800,
-  salva em `img/cartas/<id>.webp` e marcada em `img/cartas/ia.json` (a busca do imagens.html não troca mais essas).
+  salva em `img/cartas/<id>.webp` e marcada em `img/cartas/ia.json` .
   Os prompts vêm de `data/fonte/prompts.txt` (descrição de cada carta com série/arco, idade e roupa; cenários por anime e por arco; cartas a pular):
   depois de mudar, rode `python3 scripts/gerar_prompts.py` para gerar `data/prompts.json`.
 
@@ -70,7 +70,6 @@ lib/partida.php          partidas no banco, tempo esgotado, prêmios
 lib/cartas.php           catálogo, coleção, deck, sorteio de pacotes
 sql/schema.sql           tabelas
 data/cartas.json         tema, atributos, elementos, habilidades, energia, cartas e pacotes
-imagens.html             ferramenta para buscar imagens dos personagens (só localhost)
 prompts.html             prompts de imagem por IA + importação das imagens geradas (só localhost)
 img/cartas/              imagens locais (fora do git)
 docs/PLANO.md            plano do jogo e próximos passos

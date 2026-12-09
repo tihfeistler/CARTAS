@@ -9,6 +9,7 @@ async function recarregarCatalogo() {
   S.catalogo = c;
   S.cartas = {};
   c.cartas.forEach((k) => (S.cartas[k.id] = k));
+  if (S.usuario) atualizarPerfil(S.usuario); // o avatar de carta precisa do catálogo
 }
 
 // ---------- Mestre de boas-vindas: escolher 1 de 3 sorteadas ----------
@@ -245,7 +246,7 @@ async function telaMissoes() {
         <span class="ms-ico">${m.liberada ? ICONE_OBJ[m.objetivo] || '⭐' : '🔒'}</span>
         <b class="ms-nome">${esc(m.texto)}</b>
         ${m.liberada ? `<div class="ms-barra"><span style="width:${pct(m)}%"></span><i>${m.progresso} / ${m.meta}</i></div>` : `<small class="ms-bloq">Libera no nível ${m.nivel}</small>`}
-        <div class="ms-pe"><span class="ms-premio">🪙 ${m.premio}${m.carta_raridade ? ` <i class="r-${m.carta_raridade}">+ carta ${RAR[m.carta_raridade] || ''}</i>` : ''}</span>
+        <div class="ms-pe"><span class="ms-premio">🪙 ${m.premio}${m.carta_raridade ? ` <i class="r-${m.carta_raridade}">+ carta ${RAR[m.carta_raridade] || ''}</i>` : ''}${m.avatar ? ` <i title="Avatar exclusivo">+ ${avatarHTML(m.avatar, '', 'av-xs')} avatar ${esc(m.avatar.nome)}</i>` : ''}</span>
           ${m.liberada ? botao(m, `data-nivel-m="${m.id}"`) : ''}</div>
       </div>`).join('')}</div>
     <h3 class="ms-tit">Missões especiais <small>criadas pelo administrador · o progresso conta a partir do início de cada uma</small></h3>
@@ -286,6 +287,7 @@ async function coletarMissoes(lista) {
       const r = x.tipo === 'n' ? await api('extras', 'resgatar_nivel', { id: x.id }) : await api('extras', 'resgatar', { id: x.id });
       moedas += r.premio.moedas || 0;
       if (r.premio.carta) cartas.push(nomeCarta(r.premio.carta));
+      if (r.premio.avatar) cartas.push('avatar ' + r.premio.avatar);
     }
   }
   return { moedas, cartas };
@@ -320,11 +322,10 @@ const ADM = { aba: 'estatisticas' };
 async function telaAdmin(aba) {
   if (!S.usuario.admin) { tela.innerHTML = '<section><p class="vazio">Só o administrador pode ver esta tela.</p></section>'; return; }
   ADM.aba = aba || ADM.aba;
-  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: 'Arenas e versos', animes: '📚 Animes e partes', eventos: '⚡ Eventos rápidos', temas: '🎪 Eventos temáticos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores', compras: '💳 Passe e compras' };
+  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: '🎨 Arenas, versos e avatares', animes: '📚 Animes e partes', eventos: '⚡ Eventos rápidos', temas: '🎪 Eventos temáticos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores', compras: '💳 Passe e compras' };
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}
-      <a class="adm-link" href="imagens.html" target="_blank" rel="noopener" title="Escolher e baixar as imagens dos personagens">🖼️ Imagens das cartas ↗</a>
-      <a class="adm-link" href="prompts.html" target="_blank" rel="noopener" title="Prompts para gerar as imagens no Gemini e importar">🎨 Imagens por IA (prompts) ↗</a>
+      <a class="adm-link" href="prompts.html" target="_blank" rel="noopener" title="Todas as cartas, com o prompt para gerar a imagem no Gemini e colar">🖼️ Imagens das cartas (prompts) ↗</a>
       <a class="adm-link" href="fundos.html" target="_blank" rel="noopener" title="Imagem de fundo das folhas de cada álbum (prompts para o Gemini)">📖 Fundos do álbum ↗</a></div></div>
     <div id="adm"></div></section>
     <datalist id="dl-cartas">${S.catalogo.cartas.map((c) => `<option value="${esc(c.id)}">${esc(nomeCarta(c.id))} · ${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}</option>`).join('')}</datalist>
@@ -759,7 +760,7 @@ async function admCompras() {
     <datalist id="dl-jog-pg"></datalist>
     <h3>Histórico</h3>
     <table class="ranking adm-tab"><tr><th>Quando</th><th>Jogador</th><th>Valor</th><th>Situação</th><th>Detalhe</th><th></th></tr>
-    ${j.compras.map((c) => `<tr><td>${new Date(c.criado * 1000).toLocaleString('pt-BR')}</td><td><b>${esc(c.jogador)}</b></td><td>${c.valor ? real(c.valor) : '-'}</td>
+    ${j.compras.map((c) => `<tr><td>${new Date(c.criado * 1000).toLocaleString('pt-BR')}</td><td><b>${esc(c.jogador)}</b><br><small>${String(c.produto).startsWith('moedas-') ? '🪙 Pacote de moedas' : '👑 Passe premium'}</small></td><td>${c.valor ? real(c.valor) : '-'}</td>
       <td>${COMPRA_STATUS[c.status] || esc(c.status)}</td><td><small>${c.pagamento ? `Pagamento MP ${esc(c.pagamento)}` : ''}${c.admin ? `por ${esc(c.admin)}` : ''}${c.obs ? ` · ${esc(c.obs)}` : ''}</small></td>
       <td>${c.status === 'pendente' ? `<button data-pg-ver="${c.id}">Conferir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="sub">Nenhuma compra ainda.</td></tr>'}</table>`;
   api('admin', 'jogadores', { _get: {} }).then((r) => { $('#dl-jog-pg').innerHTML = r.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join(''); }).catch(() => {});
@@ -1101,9 +1102,10 @@ async function estAjustesAba(c) {
   ajLigarDesfazer(c, () => estAjustesAba(c));
 }
 
-// ---------- Arenas e versos (itens visuais) ----------
-const TIPO_VIS = { arena: 'Arena', verso: 'Verso' };
+// ---------- Arenas, versos e avatares (itens visuais), cada um na sua aba ----------
+const TIPO_VIS = { arena: 'Arena', verso: 'Verso', avatar: 'Avatar' };
 function previaVisual(it) {
+  if (it.tipo === 'avatar') return avatarHTML({ tipo: 'item', ...it }, it.nome, 'av-lg');
   return it.tipo === 'arena'
     ? `<div class="vis-arena partida-mini${semDesenho(it) ? ' sem-desenho' : ''}" data-arena="${esc(it.id || '')}" style="${it.imagem ? `background-image:url('${esc(it.imagem)}')` : semDesenho(it) ? `background:${fundoReserva(it, 'arena')}` : ''}"><span>${esc(it.icone || '')}</span></div>`
     : versoHTML('', it);
@@ -1113,20 +1115,40 @@ async function admVisual() {
   const j = await api('admin', 'visuais', { _get: {} });
   const jog = await api('admin', 'jogadores', { _get: {} });
   const el = $('#adm');
+  let aba = localStorage.getItem('adm_aba_visual');
+  if (!TIPO_VIS[aba]) aba = 'arena';
+  const filtro = localStorage.getItem('adm_filtro_avatar') || 'todos';
   const linha = (it) => `<tr class="${it.ativo ? '' : 'off'}"><td class="adm-vis-previa">${previaVisual(it)}</td>
     <td><b>${esc(it.icone)} ${esc(it.nome)}</b>${it.criado_admin ? ' <small class="tag">criado aqui</small>' : ''}<br><small>${esc(it.id)}</small></td>
-    <td>${esc(it.anime || '-')}</td><td>${it.preco ? it.preco + ' 🪙' : 'Grátis'}</td>
-    <td>${it.imagem ? 'Imagem' : it.desenho ? 'Desenho pronto' : 'Cores + ícone'}</td><td>${it.preco ? it.donos : 'todos'}</td>
+    <td>${esc(it.anime || '-')}</td><td>${it.preco > 0 ? it.preco + ' 🪙' : it.preco < 0 ? 'Só prêmio' : 'Grátis'}</td>
+    <td>${it.imagem ? 'Imagem' : it.desenho ? 'Desenho pronto' : '<span class="sub">Cores + ícone</span>'}</td><td>${it.preco ? it.donos : 'todos'}</td>
     <td><button data-ed="${it.tipo}:${esc(it.id)}">Editar</button> <button data-dar="${it.tipo}:${esc(it.id)}">Dar</button>
       <button data-at="${it.tipo}:${esc(it.id)}">${it.ativo ? 'Desativar' : 'Ativar'}</button></td></tr>`;
-  const tabela = (tipo) => `<table class="ranking adm-tab adm-vis"><tr><th></th><th>${TIPO_VIS[tipo]}</th><th>Anime</th><th>Preço</th><th>Visual</th><th>Donos</th><th></th></tr>
-    ${j.itens.filter((i) => i.tipo === tipo).map(linha).join('')}</table>`;
-  el.innerHTML = `<div class="filtros"><button class="principal" data-novo="arena">+ Nova arena</button><button class="principal" data-novo="verso">+ Novo verso</button></div>
-    <p class="sub">Arenas são o fundo da partida e versos são as costas das cartas. Só visual, não mudam o jogo. Preço 0 = todo mundo já tem.
+  const doTipo = (t) => j.itens.filter((i) => i.tipo === t);
+  let lista = doTipo(aba);
+  if (aba === 'avatar') {
+    lista = lista.filter((i) => filtro === 'todos' || (filtro === 'sem' ? !i.imagem : filtro === 'com' ? !!i.imagem : filtro === 'animes' ? i.id.startsWith('an-') : !i.id.startsWith('an-')));
+  }
+  const textos = {
+    arena: 'Arenas são o fundo da partida (imagem deitada 16:9).',
+    verso: 'Versos são as costas das cartas (imagem em pé 5:7, sem texto).',
+    avatar: `Avatares são a bolinha do perfil (imagem quadrada, recortada em 512x512). Cada anime ganha um avatar sozinho (id "an-..."), vendido na Loja e dado de graça a quem vence o chefe dele na História.
+      Sem imagem, o jogo usa o ícone e as cores. Em Editar há um prompt pronto para gerar a imagem no Gemini.`,
+  };
+  el.innerHTML = `<div class="abas-visual">${Object.entries(TIPO_VIS).map(([k, n]) => `<button data-aba-av="${k}" class="${k === aba ? 'ativa' : ''}">${{ arena: '🏟️ Arenas', verso: '🎴 Versos', avatar: '🙂 Avatares' }[k]} <small>${doTipo(k).length}</small></button>`).join('')}</div>
+    <div class="filtros"><button class="principal" data-novo="${aba}">+ ${aba === 'arena' ? 'Nova arena' : aba === 'verso' ? 'Novo verso' : 'Novo avatar'}</button>
+      ${aba === 'avatar' ? `<label>Mostrar <select id="adm-av-filtro">${Object.entries({ todos: 'Todos', sem: 'Sem imagem (para fazer)', com: 'Com imagem', animes: 'Dos animes', outros: 'Gerais e prêmios' })
+        .map(([k, n]) => `<option value="${k}" ${k === filtro ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        <small class="sub">${doTipo('avatar').filter((i) => i.imagem).length} de ${doTipo('avatar').length} com imagem</small>` : ''}</div>
+    <p class="sub">${textos[aba]} Só visual, não muda o jogo. Preço 0 = todo mundo já tem; -1 = só como prêmio.
       Desativar tira da Loja e de quem usa (volta para o padrão), sem apagar.</p>
-    <h3>Arenas</h3>${tabela('arena')}<h3>Versos</h3>${tabela('verso')}
+    <table class="ranking adm-tab adm-vis"><tr><th></th><th>${TIPO_VIS[aba]}</th><th>Anime</th><th>Preço</th><th>Visual</th><th>Donos</th><th></th></tr>
+      ${lista.map(linha).join('') || '<tr><td colspan="7">Nada aqui.</td></tr>'}</table>
     <datalist id="dl-jog">${jog.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join('')}</datalist>`;
-  const achar = (k) => { const [t, id] = k.split(':'); return j.itens.find((i) => i.tipo === t && i.id === id); };
+  el.querySelectorAll('[data-aba-av]').forEach((b) => (b.onclick = () => { localStorage.setItem('adm_aba_visual', b.dataset.abaAv); admVisual(); }));
+  const fil = $('#adm-av-filtro');
+  if (fil) fil.onchange = () => { localStorage.setItem('adm_filtro_avatar', fil.value); admVisual(); };
+  const achar = (k) => { const t = k.slice(0, k.indexOf(':')), id = k.slice(k.indexOf(':') + 1); return j.itens.find((i) => i.tipo === t && i.id === id); };
   el.onclick = async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -1138,6 +1160,35 @@ async function admVisual() {
       try { await api('admin', 'ativar_visual', { tipo: it.tipo, id: it.id, ativo: !it.ativo }); admVisual(); } catch (err) { aviso(err.message); }
     }
   };
+}
+
+// Prompt pronto (em inglês, que a IA entende melhor) para gerar a imagem de um avatar no app gratuito do Gemini.
+function promptAvatar(v) {
+  const tema = v.anime && v.anime !== v.nome ? `"${v.nome}" from the anime "${v.anime}"` : v.anime ? `the anime "${v.anime}"` : `"${v.nome}"`;
+  return `Square 1:1 image: a round profile avatar badge for an anime card game, themed on ${tema}. `
+    + `One bold, iconic symbol or emblem of this theme${v.icone ? ` (idea: ${v.icone})` : ''}, centered and big, easy to recognize even when shown very small (64 pixels). `
+    + (v.anime ? `Use the real symbols, colors and colorful official art style of ${v.anime}. ` : 'Colorful anime game art style. ')
+    + `Main color ${v.cor1 || '#7c3aed'}, background color ${v.cor2 || '#0f172a'}, soft glow and light texture behind the symbol. `
+    + 'The whole design must fit inside a circle (it will be cropped round). No text, no letters, no numbers, no watermark, no outer frame.';
+}
+
+// Recorta no centro e reduz para um quadrado (avatares): menos peso e sempre redondo certinho.
+function quadradoImagem(img, lado = 512) {
+  return new Promise((ok) => {
+    const im = new Image();
+    im.onload = () => {
+      const t = Math.min(im.width, im.height);
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = Math.min(lado, t);
+      cv.getContext('2d').drawImage(im, (im.width - t) / 2, (im.height - t) / 2, t, t, 0, 0, cv.width, cv.height);
+      const url = cv.toDataURL('image/webp', 0.9);
+      const webp = url.startsWith('data:image/webp');
+      const final = webp ? url : cv.toDataURL('image/png');
+      ok({ url: final, tipo: webp ? 'image/webp' : 'image/png', dados: final.split(',')[1] });
+    };
+    im.onerror = () => ok(img);
+    im.src = img.url;
+  });
 }
 
 function lerImagem(arquivo) {
@@ -1152,24 +1203,28 @@ function lerImagem(arquivo) {
 
 function formVisual(it) {
   const novo = !it.id;
-  const v = { nome: '', anime: '', icone: it.tipo === 'arena' ? '🏟️' : '🎴', preco: 0, ordem: 50, cor1: '#7c3aed', cor2: '#0f172a', ...it };
+  const v = { nome: '', anime: '', icone: { arena: '🏟️', verso: '🎴', avatar: '⭐' }[it.tipo], preco: 0, ordem: 50, cor1: '#7c3aed', cor2: '#0f172a', ...it };
+  const av = v.tipo === 'avatar';
+  const titulo = { arena: ['Nova arena', 'Editar arena'], verso: ['Novo verso', 'Editar verso'], avatar: ['Novo avatar', 'Editar avatar'] }[v.tipo][novo ? 0 : 1];
   let imagemNova = null;
   let remover = false;
   const div = document.createElement('div');
   div.id = 'ampliada';
-  div.innerHTML = `<div class="amp-caixa form-carta form-visual form-larga"><div id="fv-previa" class="fv-previa ${v.tipo}"></div>
+  div.innerHTML = `<div class="amp-caixa form-carta form-visual form-larga"><div id="fv-previa" class="fv-previa ${v.tipo}${av ? ' avatar-prev' : ''}"></div>
     <form class="amp-info" id="fv">
-      <h2>${v.tipo === 'arena' ? (novo ? 'Nova arena' : 'Editar arena') : (novo ? 'Novo verso' : 'Editar verso')}</h2>
+      <h2>${titulo}</h2>
       <div class="campos c3">
-        <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60" placeholder="${v.tipo === 'arena' ? 'ex.: Floresta da Morte' : 'ex.: Akatsuki'}"></label>
+        <label>Nome<input name="nome" value="${esc(v.nome)}" required maxlength="60" placeholder="${{ arena: 'ex.: Floresta da Morte', verso: 'ex.: Akatsuki', avatar: 'ex.: Máscara Hollow' }[v.tipo]}"></label>
         <label>Anime (opcional)<input name="anime" list="dl-animes" value="${esc(v.anime || '')}" maxlength="80"></label>
         <label>Ícone (emoji)<input name="icone" value="${esc(v.icone)}" maxlength="8"></label>
-        <label>Preço em moedas (0 = grátis, -1 = exclusivo de temporada)<input type="number" name="preco" min="-1" value="${v.preco}"></label>
+        <label>Preço em moedas (0 = grátis, -1 = só como prêmio)<input type="number" name="preco" min="-1" value="${v.preco}"></label>
         <label>Ordem na Loja<input type="number" name="ordem" min="0" max="9999" value="${v.ordem}"></label>
       </div>
       <h3>Imagem</h3>
       <div class="fv-imagem" tabindex="0" id="fv-colar"><span>Clique aqui e cole (Ctrl+V) uma imagem, ou <label class="link">escolha um arquivo<input type="file" id="fv-arquivo" accept="image/png,image/jpeg,image/webp" hidden></label></span>
-        <small>${v.tipo === 'arena' ? 'Deitada 16:9 (ex.: 1920x1080).' : 'Em pé 5:7 (ex.: 500x700), sem texto escrito.'}</small></div>
+        <small>${{ arena: 'Deitada 16:9 (ex.: 1920x1080).', verso: 'Em pé 5:7 (ex.: 500x700), sem texto escrito.', avatar: 'Quadrada: o jogo recorta o centro em 512x512 e mostra em círculo.' }[v.tipo]}</small></div>
+      ${av ? `<h3>Prompt para o Gemini</h3><p class="sub fv-nota">Copie, cole no app gratuito do Gemini, copie a imagem pronta e cole aqui em cima (Ctrl+V). Pode ajustar o texto antes.</p>
+        <textarea class="fv-prompt" id="fv-prompt"></textarea><div class="filtros"><button type="button" id="fv-copiar">📋 Copiar prompt</button><button type="button" id="fv-refazer" title="Gera de novo com o nome, anime, ícone e cores atuais">↻ Refazer pelo formulário</button></div>` : ''}
       ${!novo && v.imagem ? '<label class="check"><input type="checkbox" id="fv-remover"> Tirar a imagem atual</label>' : ''}
       <h3>Desenho de reserva</h3>
       <p class="sub fv-nota">${v.desenho ? 'Este item tem desenho pronto do jogo, usado quando não há imagem.' : 'Sem imagem, o jogo desenha com estas cores e o ícone.'}</p>
@@ -1188,7 +1243,7 @@ function formVisual(it) {
     $('#fv-previa').innerHTML = previaVisual(p);
   };
   const usar = async (arquivo) => {
-    try { imagemNova = await lerImagem(arquivo); remover = false; $('#fv-colar').classList.add('ok'); previa(); } catch (err) { aviso(err.message); }
+    try { imagemNova = await lerImagem(arquivo); if (av) imagemNova = await quadradoImagem(imagemNova); remover = false; $('#fv-colar').classList.add('ok'); previa(); } catch (err) { aviso(err.message); }
   };
   f.oninput = previa;
   $('#fv-arquivo').onchange = (e) => usar(e.target.files[0]);
@@ -1198,6 +1253,15 @@ function formVisual(it) {
   });
   if ($('#fv-remover')) $('#fv-remover').onchange = (e) => { remover = e.target.checked; if (remover) imagemNova = null; previa(); };
   $('#fv-cancelar').onclick = () => div.remove();
+  if (av) {
+    const refazer = () => { $('#fv-prompt').value = promptAvatar({ ...v, ...form2obj(f) }); };
+    refazer();
+    $('#fv-refazer').onclick = refazer;
+    $('#fv-copiar').onclick = async () => {
+      try { await navigator.clipboard.writeText($('#fv-prompt').value); aviso('Prompt copiado! Cole no Gemini.', 'ok'); }
+      catch (e) { $('#fv-prompt').select(); document.execCommand('copy'); aviso('Prompt copiado!', 'ok'); }
+    };
+  }
   previa();
   f.onsubmit = async (e) => {
     e.preventDefault();
@@ -1215,12 +1279,12 @@ function formVisual(it) {
 function formDarVisual(it, total) {
   const div = document.createElement('div');
   div.id = 'ampliada';
-  div.innerHTML = `<div class="amp-caixa form-carta form-visual"><div class="fv-previa ${it.tipo}">${previaVisual(it)}</div>
+  div.innerHTML = `<div class="amp-caixa form-carta form-visual"><div class="fv-previa ${it.tipo}${it.tipo === 'avatar' ? ' avatar-prev' : ''}">${previaVisual(it)}</div>
     <form class="amp-info form-adm" id="fd">
-      <h2>Dar ${it.tipo === 'arena' ? 'a arena' : 'o verso'} ${esc(it.nome)}</h2>
+      <h2>Dar ${{ arena: 'a arena', verso: 'o verso', avatar: 'o avatar' }[it.tipo]} ${esc(it.nome)}</h2>
       <label>Para (nomes separados por vírgula)<input name="para" list="dl-jog" placeholder="ex.: protego, amigo"></label>
       <label class="check"><input type="checkbox" name="todos"> Dar para todos os ${total} jogadores</label>
-      <label>Mensagem (opcional)<input name="mensagem" maxlength="200" placeholder="Você ganhou ${it.tipo === 'arena' ? 'a arena' : 'o verso'} ${esc(it.nome)}!"></label>
+      <label>Mensagem (opcional)<input name="mensagem" maxlength="200" placeholder="Você ganhou ${{ arena: 'a arena', verso: 'o verso', avatar: 'o avatar' }[it.tipo]} ${esc(it.nome)}!"></label>
       ${it.preco ? '' : '<p class="sub">Este item é grátis: todo mundo já tem. Dar só manda o aviso.</p>'}
       <div class="filtros"><button class="principal">Dar</button><button type="button" id="fd-cancelar">Cancelar</button></div>
     </form></div>`;

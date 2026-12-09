@@ -57,7 +57,7 @@ function desenharTorneio(caixa, j) {
     ${abas}
     <div class="tn-topo"><div><h2>🏆 Torneio de ${esc(t.dia_nome).toLowerCase()} <small>${data}</small></h2>
       <p class="sub">Mata-mata com ${j.vagas} jogadores em ${j.fases.length} fases, partidas Online (não mexem nos seus pontos do ranqueado). Tudo acontece no mesmo dia, da tarde até a noite.</p></div>
-      <div class="tn-premios"><b>Prêmio total 🪙 ${j.premio_total}</b><span>🥇 🪙 ${pr[1]}${j.item_campeao ? ` + verso ${esc(j.item_campeao)}` : ''}</span><span>🥈 🪙 ${pr[2]}</span><span>🥉 🪙 ${pr[3]} (cada semifinalista)</span>
+      <div class="tn-premios"><b>Prêmio total 🪙 ${j.premio_total}</b><span>🥇 🪙 ${pr[1]}${j.item_campeao ? ` + verso ${esc(j.item_campeao)}` : ''}${j.avatar_campeao ? ` + avatar ${esc(j.avatar_campeao)}` : ''}</span><span>🥈 🪙 ${pr[2]}</span><span>🥉 🪙 ${pr[3]} (cada semifinalista)</span>
         <small class="tn-regra-premio">O prêmio é ${j.premio_pct}% das inscrições de jogadores de verdade (os rivais automáticos não pagam), com mínimo garantido de 🪙 ${j.garantia}. Quanto mais gente se inscreve, maior fica.</small></div></div>
     ${estado}
     ${S.usuario.admin && ['inscricoes', 'andamento'].includes(t.status) ? `<button class="discreto tn-admin" id="tn-adiantar">⏩ Admin: ${t.status === 'inscricoes' ? 'fechar inscrições agora' : 'encerrar esta fase agora'}</button>` : ''}

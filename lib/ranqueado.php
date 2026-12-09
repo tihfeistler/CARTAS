@@ -132,14 +132,15 @@ function rq_tela(int $uid): array
     $st = db()->prepare('SELECT jogos_temporada FROM usuarios WHERE id = ?');
     $st->execute([$uid]);
     $jogos = (int)$st->fetchColumn();
-    $rank = db()->query('SELECT nome, pontos, vitorias, derrotas, jogos_temporada FROM usuarios WHERE jogos_temporada > 0 ORDER BY pontos DESC, vitorias DESC LIMIT 100')->fetchAll();
-    $rank = array_map(fn($r) => ['nome' => $r['nome'], 'pontos' => (int)$r['pontos'], 'vitorias' => (int)$r['vitorias'], 'derrotas' => (int)$r['derrotas'],
+    $rank = db()->query('SELECT id, nome, pontos, vitorias, derrotas, jogos_temporada FROM usuarios WHERE jogos_temporada > 0 ORDER BY pontos DESC, vitorias DESC LIMIT 100')->fetchAll();
+    $avs = visual_avatares(array_column($rank, 'id'));
+    $rank = array_map(fn($r) => ['nome' => $r['nome'], 'avatar' => $avs[(int)$r['id']] ?? ['tipo' => 'inicial'], 'pontos' => (int)$r['pontos'], 'vitorias' => (int)$r['vitorias'], 'derrotas' => (int)$r['derrotas'],
         'divisao' => rq_divisao((int)$r['pontos'])['id'], 'rotulo' => rq_divisao((int)$r['pontos'])['rotulo']], $rank);
     $hist = db()->prepare('SELECT t.nome, r.pontos, r.divisao, r.posicao FROM temporada_resultados r JOIN temporadas t ON t.id = r.temporada_id
         WHERE r.usuario_id = ? ORDER BY r.temporada_id DESC LIMIT 10');
     $hist->execute([$uid]);
     $itens = [];
-    foreach (['arena', 'verso'] as $tipo) {
+    foreach (array_keys(VISUAL_TIPOS) as $tipo) {
         foreach (visual_itens($tipo, true) as $id => $i) {
             $itens["$tipo:$id"] = $i + ['tipo' => $tipo];
         }

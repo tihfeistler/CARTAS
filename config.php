@@ -49,10 +49,10 @@ $config = [
         'divisoes' => [
             ['id' => 'bronze', 'nome' => 'Bronze', 'icone' => '🥉', 'min' => 0, 'premio' => ['moedas' => 100]],
             ['id' => 'prata', 'nome' => 'Prata', 'icone' => '🥈', 'min' => 1400, 'premio' => ['moedas' => 300]],
-            ['id' => 'ouro', 'nome' => 'Ouro', 'icone' => '🥇', 'min' => 1800, 'premio' => ['moedas' => 600, 'itens' => [['verso', 'temporada-ouro']]]],
-            ['id' => 'platina', 'nome' => 'Platina', 'icone' => '💠', 'min' => 2200, 'premio' => ['moedas' => 1000, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina']]]],
-            ['id' => 'diamante', 'nome' => 'Diamante', 'icone' => '💎', 'min' => 2600, 'premio' => ['moedas' => 1600, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes']]]],
-            ['id' => 'mestre', 'nome' => 'Grão-Mestre', 'icone' => '👑', 'min' => 3000, 'premio' => ['moedas' => 2500, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['verso', 'coroa-mestre']]]],
+            ['id' => 'ouro', 'nome' => 'Ouro', 'icone' => '🥇', 'min' => 1800, 'premio' => ['moedas' => 600, 'itens' => [['verso', 'temporada-ouro'], ['avatar', 'av-temporada-ouro']]]],
+            ['id' => 'platina', 'nome' => 'Platina', 'icone' => '💠', 'min' => 2200, 'premio' => ['moedas' => 1000, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['avatar', 'av-temporada-ouro']]]],
+            ['id' => 'diamante', 'nome' => 'Diamante', 'icone' => '💎', 'min' => 2600, 'premio' => ['moedas' => 1600, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['avatar', 'av-temporada-ouro'], ['avatar', 'av-diamante']]]],
+            ['id' => 'mestre', 'nome' => 'Grão-Mestre', 'icone' => '👑', 'min' => 3000, 'premio' => ['moedas' => 2500, 'itens' => [['verso', 'temporada-ouro'], ['verso', 'temporada-platina'], ['arena', 'salao-campeoes'], ['verso', 'coroa-mestre'], ['avatar', 'av-temporada-ouro'], ['avatar', 'av-diamante'], ['avatar', 'av-grao-mestre']]]],
         ],
         // arenas/versos exclusivos (o instalar.php cria no banco; dá para trocar imagem e cores no painel)
         'exclusivos' => [
@@ -60,6 +60,13 @@ $config = [
             ['tipo' => 'verso', 'id' => 'temporada-platina', 'nome' => 'Platina da Temporada', 'icone' => '💠', 'cor1' => '#67e8f9', 'cor2' => '#0e2a47'],
             ['tipo' => 'arena', 'id' => 'salao-campeoes', 'nome' => 'Salão dos Campeões', 'icone' => '🏆', 'cor1' => '#fbbf24', 'cor2' => '#1e1033'],
             ['tipo' => 'verso', 'id' => 'coroa-mestre', 'nome' => 'Coroa do Grão-Mestre', 'icone' => '👑', 'cor1' => '#e11d48', 'cor2' => '#1a0510'],
+            ['tipo' => 'avatar', 'id' => 'av-temporada-ouro', 'nome' => 'Medalha de Ouro', 'icone' => '🥇', 'cor1' => '#f59e0b', 'cor2' => '#451a03'],
+            ['tipo' => 'avatar', 'id' => 'av-diamante', 'nome' => 'Diamante', 'icone' => '💎', 'cor1' => '#67e8f9', 'cor2' => '#0e2a47'],
+            ['tipo' => 'avatar', 'id' => 'av-grao-mestre', 'nome' => 'Grão-Mestre', 'icone' => '👑', 'cor1' => '#e11d48', 'cor2' => '#1a0510'],
+            // avatares das missões por nível (missoes_nivel)
+            ['tipo' => 'avatar', 'id' => 'av-veterano', 'nome' => 'Veterano', 'icone' => '🎖️', 'cor1' => '#94a3b8', 'cor2' => '#0f172a'],
+            ['tipo' => 'avatar', 'id' => 'av-lenda', 'nome' => 'Lenda', 'icone' => '🌟', 'cor1' => '#c084fc', 'cor2' => '#1e0b33'],
+            ['tipo' => 'avatar', 'id' => 'av-nivel-max', 'nome' => 'Nível Máximo', 'icone' => '🐉', 'cor1' => '#fbbf24', 'cor2' => '#3b0764'],
         ],
     ],
     'recompensas' => [
@@ -96,6 +103,32 @@ $config = [
         ['id' => 'shinigami', 'anime' => 'Bleach', 'nome' => 'Shinigami', 'icone' => '⚔️', 'preco' => 300],
         ['id' => 'sharingan', 'anime' => 'Naruto Shippuden', 'nome' => 'Sharingan', 'icone' => '👁️', 'preco' => 400],
         ['id' => 'esferas', 'anime' => 'Dragon Ball', 'nome' => 'Esferas do Dragão', 'icone' => '🐉', 'preco' => 500],
+    ],
+    // Avatares (a bolinha do perfil): o instalar.php copia estes para o banco uma vez; depois edite no painel admin
+    // (aba Avatares), onde também se envia a imagem (quadrada, ex.: 512x512). Sem imagem, o jogo desenha ícone + cores.
+    // Além destes, cada anime ganha sozinho um avatar temático (emblema + cores do anime) por 'avatar_anime_preco';
+    // vencer o chefe do anime na História dá esse avatar de graça. O jogador também pode usar a arte de uma carta dele.
+    'avatares' => [
+        ['id' => 'av-estrela', 'nome' => 'Estrela', 'icone' => '⭐', 'preco' => 0, 'cor1' => '#facc15', 'cor2' => '#1e1033'],
+        ['id' => 'av-chama', 'nome' => 'Chama', 'icone' => '🔥', 'preco' => 0, 'cor1' => '#f97316', 'cor2' => '#1f0a05'],
+        ['id' => 'av-lua', 'nome' => 'Lua', 'icone' => '🌙', 'preco' => 0, 'cor1' => '#a5b4fc', 'cor2' => '#0c1a33'],
+        ['id' => 'av-esfera-4', 'anime' => 'Dragon Ball', 'nome' => 'Esfera de 4 Estrelas', 'icone' => '🟠', 'preco' => 500, 'cor1' => '#fb923c', 'cor2' => '#431407'],
+        ['id' => 'av-sharingan', 'anime' => 'Naruto Shippuden', 'nome' => 'Olho Sharingan', 'icone' => '👁️', 'preco' => 500, 'cor1' => '#dc2626', 'cor2' => '#0a0a0a'],
+        ['id' => 'av-nuvem-akatsuki', 'anime' => 'Naruto Shippuden', 'nome' => 'Nuvem da Akatsuki', 'icone' => '☁️', 'preco' => 500, 'cor1' => '#ef4444', 'cor2' => '#111827'],
+        ['id' => 'av-chapeu-palha', 'anime' => 'One Piece Dressrosa', 'nome' => 'Chapéu de Palha', 'icone' => '👒', 'preco' => 500, 'cor1' => '#fde047', 'cor2' => '#7f1d1d'],
+        ['id' => 'av-mascara-hollow', 'anime' => 'Bleach', 'nome' => 'Máscara Hollow', 'icone' => '💀', 'preco' => 500, 'cor1' => '#f8fafc', 'cor2' => '#18181b'],
+        ['id' => 'av-asas-liberdade', 'anime' => 'Attack on Titan', 'nome' => 'Asas da Liberdade', 'icone' => '🪽', 'preco' => 500, 'cor1' => '#60a5fa', 'cor2' => '#1c1917'],
+        ['id' => 'av-death-note', 'anime' => 'Death Note', 'nome' => 'Caderno da Morte', 'icone' => '📓', 'preco' => 500, 'cor1' => '#e5e7eb', 'cor2' => '#09090b'],
+        ['id' => 'av-pokebola', 'anime' => 'Pokémon', 'nome' => 'Pokébola', 'icone' => '🔴', 'preco' => 300, 'cor1' => '#ef4444', 'cor2' => '#f8fafc'],
+        ['id' => 'av-pilar', 'anime' => 'Demon Slayer', 'nome' => 'Insígnia dos Hashira', 'icone' => '🗡️', 'preco' => 500, 'cor1' => '#22c55e', 'cor2' => '#0a0a0a'],
+    ],
+    'avatar_anime_preco' => 250,
+    // Pacotes de moedas em dinheiro (Loja › Moedas), pelo Mercado Pago como o Passe premium. bonus = moedas a mais.
+    'pacotes_moedas' => [
+        ['id' => 'p1', 'nome' => 'Saquinho', 'icone' => '🪙', 'moedas' => 1000, 'bonus' => 0, 'preco' => 4.90],
+        ['id' => 'p2', 'nome' => 'Bolsa', 'icone' => '💰', 'moedas' => 2500, 'bonus' => 250, 'preco' => 9.90, 'destaque' => true],
+        ['id' => 'p3', 'nome' => 'Baú', 'icone' => '🧰', 'moedas' => 6000, 'bonus' => 1000, 'preco' => 19.90],
+        ['id' => 'p4', 'nome' => 'Tesouro', 'icone' => '👑', 'moedas' => 13000, 'bonus' => 3000, 'preco' => 39.90],
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     'sinergia' => [3 => 2, 4 => 3, 5 => 4],   // cartas do mesmo anime no deck => bônus % (5 ou mais = 4%)
@@ -157,14 +190,14 @@ $config = [
         ['n5', 5, 'evoluir', 1, 250, null, 'Faça sua 1ª fusão de cartas'],
         ['n6', 6, 'sinergia', 20, 250, null, 'Vença 20 rodadas com bônus de sinergia'],
         ['n8', 8, 'vencer_ranqueado', 5, 400, 'epica', 'Vença 5 partidas ranqueadas'],
-        ['n10', 10, 'vencer_dificil', 5, 500, 'epica', 'Vença 5 Batalhas no difícil'],
+        ['n10', 10, 'vencer_dificil', 5, 500, 'epica', 'Vença 5 Batalhas no difícil', 'av-veterano'],
         ['n12', 12, 'rodadas', 300, 600, null, 'Vença 300 rodadas'],
         ['n15', 15, 'vencer', 50, 800, 'lendaria', 'Vença 50 partidas'],
         ['n20', 20, 'vencer_ranqueado', 25, 1500, 'lendaria', 'Vença 25 partidas ranqueadas'],
-        ['n25', 25, 'vencer', 150, 1800, null, 'Vença 150 partidas'],
+        ['n25', 25, 'vencer', 150, 1800, null, 'Vença 150 partidas', 'av-lenda'],
         ['n30', 30, 'vencer_historia', 40, 2000, 'lendaria', 'Vença 40 fases do Modo História'],
         ['n35', 35, 'rodadas', 2000, 2500, null, 'Vença 2.000 rodadas'],
-        ['n40', 40, 'vencer_ranqueado', 100, 3000, 'mitica', 'Vença 100 partidas ranqueadas'],
+        ['n40', 40, 'vencer_ranqueado', 100, 3000, 'mitica', 'Vença 100 partidas ranqueadas', 'av-nivel-max'],
     ],
     'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
     // Proteção das contas (lib/seguranca.php): senha errada demais bloqueia por alguns minutos; contas novas por endereço.
@@ -240,7 +273,7 @@ $config = [
         'niveis' => 100, 'pontos_nivel' => 50,
         'ganho' => ['vitorias' => 30, 'empates' => 20, 'derrotas' => 15],
         'moedas_gratis' => 20, 'moedas_premium' => 40,
-        'gratis' => [10 => ['carta', 'rara'], 20 => ['carta', 'rara'], 30 => ['carta', 'epica'], 40 => ['carta', 'rara'], 50 => ['item', 0],
+        'gratis' => [10 => ['carta', 'rara'], 20 => ['carta', 'rara'], 25 => ['item', 3], 30 => ['carta', 'epica'], 40 => ['carta', 'rara'], 50 => ['item', 0],
             60 => ['carta', 'rara'], 70 => ['carta', 'epica'], 80 => ['carta', 'rara'], 90 => ['carta', 'epica'], 100 => ['carta', 'lendaria']],
         'premium' => [1 => ['moedas', 200], 5 => ['carta', 'epica'], 10 => ['carta', 'epica'], 15 => ['carta', 'rara'], 20 => ['carta', 'epica'],
             25 => ['carta', 'lendaria'], 30 => ['item', 1], 35 => ['carta', 'epica'], 40 => ['carta', 'epica'], 45 => ['carta', 'rara'],
@@ -250,22 +283,22 @@ $config = [
         'temas' => [
             ['nome' => 'Caminho Ninja', 'icone' => '🍥', 'cor1' => '#f97316', 'cor2' => '#1c0a00',
                 'animes' => ['Naruto Shippuden', 'Demon Slayer', 'Rurouni Kenshin', 'Jujutsu Kaisen'],
-                'itens' => [['verso', 'passe-sakura', 'Pétalas de Sakura', '🌸', '#f9a8d4', '#4a0d2e'], ['verso', 'passe-raio', 'Raio Dourado', '⚡', '#facc15', '#1c1917'], ['arena', 'passe-lua', 'Lua Vermelha', '🌕', '#ef4444', '#140a1f']]],
+                'itens' => [['verso', 'passe-sakura', 'Pétalas de Sakura', '🌸', '#f9a8d4', '#4a0d2e'], ['verso', 'passe-raio', 'Raio Dourado', '⚡', '#facc15', '#1c1917'], ['arena', 'passe-lua', 'Lua Vermelha', '🌕', '#ef4444', '#140a1f'], ['avatar', 'av-passe-ninja', 'Bandana Ninja', '🍥', '#f97316', '#1c0a00']]],
             ['nome' => 'Mares e Piratas', 'icone' => '🏴‍☠️', 'cor1' => '#38bdf8', 'cor2' => '#082f49',
                 'animes' => ['One Piece Dressrosa', 'Fairy Tail', 'Black Clover', 'Magi'],
-                'itens' => [['verso', 'passe-onda', 'Grande Onda', '🌊', '#38bdf8', '#082f49'], ['verso', 'passe-ancora', 'Âncora Dourada', '⚓', '#fbbf24', '#0c1a33'], ['arena', 'passe-navio', 'Convés do Navio', '🚢', '#0ea5e9', '#0a1626']]],
+                'itens' => [['verso', 'passe-onda', 'Grande Onda', '🌊', '#38bdf8', '#082f49'], ['verso', 'passe-ancora', 'Âncora Dourada', '⚓', '#fbbf24', '#0c1a33'], ['arena', 'passe-navio', 'Convés do Navio', '🚢', '#0ea5e9', '#0a1626'], ['avatar', 'av-passe-pirata', 'Bandeira Pirata', '🏴‍☠️', '#38bdf8', '#082f49']]],
             ['nome' => 'Guerreiros Lendários', 'icone' => '🐉', 'cor1' => '#facc15', 'cor2' => '#1c1917',
                 'animes' => ['Dragon Ball', 'One Punch Man', 'Hokuto no Ken', 'Yu Yu Hakusho', 'Saint Seiya'],
-                'itens' => [['verso', 'passe-dragao', 'Dragão Celeste', '🐉', '#34d399', '#052e1f'], ['verso', 'passe-punho', 'Punho Lendário', '👊', '#f87171', '#1f0a0a'], ['arena', 'passe-vulcao', 'Vulcão Ardente', '🌋', '#f97316', '#1f0a05']]],
+                'itens' => [['verso', 'passe-dragao', 'Dragão Celeste', '🐉', '#34d399', '#052e1f'], ['verso', 'passe-punho', 'Punho Lendário', '👊', '#f87171', '#1f0a0a'], ['arena', 'passe-vulcao', 'Vulcão Ardente', '🌋', '#f97316', '#1f0a05'], ['avatar', 'av-passe-guerreiro', 'Aura de Guerreiro', '💥', '#facc15', '#1c1917']]],
             ['nome' => 'Mundos Sombrios', 'icone' => '🌑', 'cor1' => '#a78bfa', 'cor2' => '#140a1f',
                 'animes' => ['Bleach', 'Tokyo Ghoul', 'Hellsing', 'Berserk', 'Chainsaw Man'],
-                'itens' => [['verso', 'passe-caveira', 'Caveira Sombria', '💀', '#a78bfa', '#0f0a1a'], ['verso', 'passe-fenix', 'Fênix', '🔥', '#fb923c', '#2a0a0a'], ['arena', 'passe-cemiterio', 'Cemitério da Lua', '🪦', '#7c3aed', '#0a0612']]],
+                'itens' => [['verso', 'passe-caveira', 'Caveira Sombria', '💀', '#a78bfa', '#0f0a1a'], ['verso', 'passe-fenix', 'Fênix', '🔥', '#fb923c', '#2a0a0a'], ['arena', 'passe-cemiterio', 'Cemitério da Lua', '🪦', '#7c3aed', '#0a0612'], ['avatar', 'av-passe-sombra', 'Olhar Sombrio', '🌑', '#a78bfa', '#140a1f']]],
             ['nome' => 'Outro Mundo', 'icone' => '🌀', 'cor1' => '#34d399', 'cor2' => '#052e1f',
                 'animes' => ['Re:Zero', 'Tensura', 'Overlord', 'Mushoku Tensei', 'Sword Art Online', 'KonoSuba'],
-                'itens' => [['verso', 'passe-portal', 'Portal Arcano', '🌀', '#34d399', '#06201a'], ['verso', 'passe-neve', 'Floco de Neve', '❄️', '#bae6fd', '#0c1a33'], ['arena', 'passe-ceu', 'Céu Flutuante', '☁️', '#a5b4fc', '#111633']]],
+                'itens' => [['verso', 'passe-portal', 'Portal Arcano', '🌀', '#34d399', '#06201a'], ['verso', 'passe-neve', 'Floco de Neve', '❄️', '#bae6fd', '#0c1a33'], ['arena', 'passe-ceu', 'Céu Flutuante', '☁️', '#a5b4fc', '#111633'], ['avatar', 'av-passe-portal', 'Círculo Mágico', '🔮', '#34d399', '#052e1f']]],
             ['nome' => 'Heróis e Campeões', 'icone' => '🦸', 'cor1' => '#f472b6', 'cor2' => '#3b0a2a',
                 'animes' => ['My Hero Academia', 'Haikyuu!!', 'Blue Lock', 'Kuroko no Basket', 'Assassination Classroom'],
-                'itens' => [['verso', 'passe-estrela', 'Estrela do Herói', '⭐', '#fde047', '#3b0a2a'], ['verso', 'passe-trofeu', 'Troféu de Ouro', '🏅', '#fbbf24', '#1a1205'], ['arena', 'passe-estadio', 'Estádio Lotado', '🏟️', '#f472b6', '#1a0a14']]],
+                'itens' => [['verso', 'passe-estrela', 'Estrela do Herói', '⭐', '#fde047', '#3b0a2a'], ['verso', 'passe-trofeu', 'Troféu de Ouro', '🏅', '#fbbf24', '#1a1205'], ['arena', 'passe-estadio', 'Estádio Lotado', '🏟️', '#f472b6', '#1a0a14'], ['avatar', 'av-passe-heroi', 'Emblema de Herói', '🦸', '#f472b6', '#3b0a2a']]],
         ],
     ],
     // Pagamento em dinheiro (Passe premium) pelo Mercado Pago: Pix e cartão no Checkout do Mercado Pago. O jogo consulta
@@ -290,6 +323,7 @@ $config = [
         'premio_pct' => 90, 'garantia' => 400,
         'divisao' => [1 => 50, 2 => 25, 3 => 12.5],  // campeão, vice, cada semifinalista
         'item_campeao' => ['verso', 'taca-torneio', 'Taça do Torneio', '🏆', '#fde047', '#3b0764'],
+        'avatar_campeao' => ['avatar', 'av-campeao-torneio', 'Campeão do Torneio', '🏆', '#fde047', '#3b0764'],
         'pronto_seg' => 25,               // contra outra pessoa: os dois precisam estar prontos ao mesmo tempo
     ],
 ];

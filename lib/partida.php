@@ -451,7 +451,8 @@ function partida_visao(array $p, int $uid): array
     $v['visual'] = ['arena' => $v['minha_vez'] || !$dele ? $minha : $dele, 'arena_dono' => $v['minha_vez'] || !$dele ? 'eu' : 'ele',
         'arena_minha' => $minha, 'arena_dele' => $dele,
         'verso_meu' => visual_verso($uid), 'verso_dele' => partida_bot($p)
-            ? (visual_itens('verso')[$p['estado']['bot']['verso']] ?? visual_verso(null)) : visual_verso($oponente === null ? null : (int)$oponente)];
+            ? (visual_itens('verso')[$p['estado']['bot']['verso']] ?? visual_verso(null)) : visual_verso($oponente === null ? null : (int)$oponente),
+        'avatar_meu' => visual_avatar($uid), 'avatar_dele' => partida_avatar_rival($p, $oponente === null ? null : (int)$oponente)];
     if (isset($p['estado']['parimpar'])) {
         $pi = $p['estado']['parimpar'];
         $l = (string)$lado;
@@ -552,3 +553,29 @@ function sala_entrar(int $uid, string $codigo): int
         return (int)$s['id'];
     });
 }
+
+/** Avatar de quem está do outro lado: pessoa (o dela), rival automático (sorteado na fila), chefe/duelo da História (a carta) ou o computador. */
+function partida_avatar_rival(array $p, ?int $oponente): array
+{
+    if ($oponente !== null) {
+        return visual_avatar($oponente);
+    }
+    $e = $p['estado'] ?? [];
+    if (!empty($e['bot'])) {
+        $av = $e['bot']['avatar'] ?? null;
+        if ($av === null) { // partidas de antes dos avatares: um grátis, fixo pelo nome
+            $gratis = array_keys(array_filter(visual_itens('avatar'), fn($i) => $i['preco'] === 0));
+            $av = $gratis ? $gratis[crc32((string)($e['bot']['nome'] ?? '')) % count($gratis)] : 'inicial';
+        }
+        if (str_starts_with((string)$av, 'carta:')) {
+            return ['tipo' => 'carta', 'carta' => substr($av, 6)];
+        }
+        $it = visual_itens('avatar')[$av] ?? null;
+        return $it ? ['tipo' => 'item'] + $it : ['tipo' => 'inicial'];
+    }
+    if (!empty($e['historia']['lider'])) {
+        return ['tipo' => 'carta', 'carta' => (string)$e['historia']['lider']];
+    }
+    return visual_avatar(null);
+}
+

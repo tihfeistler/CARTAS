@@ -34,7 +34,7 @@ function aviso(msg, tipo = 'erro') {
 
 function atualizarPerfil(u) {
   S.usuario = u;
-  $('#p-nome').textContent = u.nome;
+  $('#p-nome').innerHTML = avatarHTML(u.avatar, u.nome, 'av-sm') + `<span>${esc(u.nome)}</span>`;
   $('#p-moedas').textContent = u.moedas.toLocaleString('pt-BR');
   $('#p-pontos').textContent = u.pontos;
   $('#nav-admin').hidden = !u.admin;
@@ -123,7 +123,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: telaLoja, mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -401,11 +401,15 @@ async function telaDeck(arg) {
 }
 
 // ---------- Loja ----------
-async function telaLoja() {
+async function telaLoja(abaVisual) {
   const j = await api('loja', 'pacotes', { _get: {} });
+  const aba = LOJA_ABAS[abaVisual] ? abaVisual : 'cartas'; // Cartas é a guia principal
   tela.innerHTML = `
-  <section>
-    <div class="cabecalho"><h2>Loja</h2><p class="sub">Use as moedas ganhas nas partidas para abrir pacotes.</p></div>
+  <section class="loja-tela">
+    <div class="cabecalho"><h2>Loja</h2></div>
+    <div class="abas-visual abas-loja">${Object.entries(LOJA_ABAS).map(([k, n]) => `<button data-aba-loja="${k}" class="${k === aba ? 'ativa' : ''}">${n} <small id="qt-${k}"></small></button>`).join('')}</div>
+    <div id="loja-cartas" ${aba === 'cartas' ? '' : 'hidden'}>
+    <p class="sub">Use as moedas ganhas nas partidas para abrir pacotes.</p>
     ${destaqueHTML(j.destaque, true)}
     ${S.usuario.admin ? `<div class="filtros dq-admin"><label>Trocar o anime da semana (admin): <select id="dq-anime">${j.animes.map((a) => `<option ${a === j.destaque.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>` : ''}
     <div class="pacotes">${j.pacotes.map((p) => `
@@ -420,11 +424,30 @@ async function telaLoja() {
     </div>
     <div id="abertura"></div>
     <div id="dk-loja"></div>
-    <div class="cabecalho visual-cab"><h2>Visual</h2><p class="sub">Só aparência, não muda o jogo. A <b>arena</b> é o fundo da sua partida e o <b>verso</b> são as costas das suas cartas, que o rival também vê.</p></div>
-    <div id="visuais"></div>
+    </div>
+    <div id="loja-moedas" hidden></div>
+    <div id="loja-vip" hidden></div>
+    <div id="loja-visual" ${VIS_ABAS[aba] ? '' : 'hidden'}>
+      <p class="sub">Só aparência, não muda o jogo. A <b>arena</b> é o fundo da sua partida, o <b>verso</b> são as costas das suas cartas e o <b>avatar</b> é a bolinha do seu perfil. O rival vê os três.</p>
+      <div id="visuais"></div></div>
   </section>`;
+  if (VIS_ABAS[aba]) localStorage.setItem('aba_visual', aba);
   desenharVisuais();
   lojaEspacos();
+  // Guias: trocar só mostra outra parte da mesma página (sem recarregar)
+  const mostrarAba = (k) => {
+    tela.querySelectorAll('[data-aba-loja]').forEach((x) => x.classList.toggle('ativa', x.dataset.abaLoja === k));
+    $('#loja-cartas').hidden = k !== 'cartas';
+    $('#loja-visual').hidden = !VIS_ABAS[k];
+    $('#loja-moedas').hidden = k !== 'moedas';
+    $('#loja-vip').hidden = k !== 'vip';
+    if (VIS_ABAS[k]) { localStorage.setItem('aba_visual', k); desenharVisuais(LOJA_VIS); }
+    if (k === 'moedas') lojaMoedas();
+    if (k === 'vip') lojaVip();
+    history.replaceState(null, '', k === 'cartas' ? '#loja' : '#loja/' + k);
+  };
+  tela.querySelectorAll('[data-aba-loja]').forEach((b) => (b.onclick = () => mostrarAba(b.dataset.abaLoja)));
+  if (aba === 'moedas' || aba === 'vip') mostrarAba(aba);
   const dqSel = $('#dq-anime');
   if (dqSel) dqSel.onchange = async () => {
     try {
@@ -470,40 +493,176 @@ async function lojaEspacos() {
   };
 }
 
-// Arenas e versos: comprar e escolher.
+// Arenas, versos e avatares: comprar e escolher, cada um na sua aba.
+const VIS_ABAS = { arena: '🏟️ Arenas', verso: '🎴 Versos', avatar: '🙂 Avatares' };
+const LOJA_ABAS = { cartas: '🃏 Cartas', ...VIS_ABAS, moedas: '💰 Moedas', vip: '👑 Passe VIP' };
+const realBR = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+// Loja › Moedas: pacotes de moedas em dinheiro (Mercado Pago, Pix ou cartão). Ao abrir, confere pagamentos que caíram.
+async function lojaMoedas(apos) {
+  const caixa = $('#loja-moedas');
+  if (!caixa) return;
+  let j;
+  try { j = await api('loja', 'moedas', { _get: {} }); } catch (e) { caixa.innerHTML = `<p class="vazio">${esc(e.message)}</p>`; return; }
+  if (j.creditadas) { Som.tocar('premio'); aviso(`Pagamento aprovado! +${j.creditadas.toLocaleString('pt-BR')} moedas 🪙`, 'ok'); }
+  caixa.innerHTML = `<p class="sub">Moedas compram pacotes de cartas, arenas, versos, avatares e espaços de deck. Também se ganham jogando: partidas, missões, História, conquistas e login diário.</p>
+    ${j.pagamento ? '' : '<p class="ps-aviso">O pagamento ainda não foi ligado neste jogo (falta o token do Mercado Pago no config.local.php).</p>'}
+    <div class="moedas-grade">${j.pacotes.map((p) => `<div class="moeda-pac ${p.destaque ? 'destaque' : ''}">
+      ${p.destaque ? '<span class="pac-selo">⭐ Mais vendido</span>' : ''}
+      <span class="moeda-ico">${esc(p.icone)}</span><h3>${esc(p.nome)}</h3>
+      <p class="moeda-qtd">🪙 ${p.moedas.toLocaleString('pt-BR')}${p.bonus ? `<small>+ ${p.bonus.toLocaleString('pt-BR')} de bônus</small>` : ''}</p>
+      <button class="principal" data-moedas="${esc(p.id)}" ${j.pagamento ? '' : 'disabled'}>${realBR(p.preco)}</button></div>`).join('')}</div>
+    <p class="sub">Pagamento na página do <b>Mercado Pago</b> (Pix ou cartão). Depois de pagar, volte aqui: as moedas entram sozinhas${j.pendentes ? ` · ⏳ ${j.pendentes} pagamento(s) esperando confirmação <button class="discreto" id="mo-conferir">Conferir agora</button>` : ''}.</p>`;
+  const cf = $('#mo-conferir');
+  if (cf) cf.onclick = () => lojaMoedas();
+  caixa.querySelectorAll('[data-moedas]').forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    const aba = window.open('', '_blank'); // já no clique, para o navegador não bloquear
+    try {
+      const r = await api('loja', 'pagar_moedas', { id: b.dataset.moedas });
+      if (aba) aba.location = r.compra.link; else location.href = r.compra.link;
+      aviso('Pague na aba do Mercado Pago. As moedas entram aqui assim que o pagamento cair.', 'ok');
+      clearInterval(lojaMoedas.t);
+      let vezes = 0;
+      lojaMoedas.t = setInterval(async () => {
+        if (!$('#loja-moedas') || $('#loja-moedas').hidden || ++vezes > 120) { clearInterval(lojaMoedas.t); return; }
+        const v = await api('loja', 'moedas', { _get: {} }).catch(() => null);
+        if (v && v.creditadas) { clearInterval(lojaMoedas.t); Som.tocar('premio'); aviso(`Pagamento aprovado! +${v.creditadas.toLocaleString('pt-BR')} moedas 🪙`, 'ok'); lojaMoedas(); }
+      }, 5000);
+    } catch (e) { if (aba) aba.close(); aviso(e.message); }
+    b.disabled = false;
+  }));
+}
+
+// Loja › Passe VIP: o Passe premium da temporada (mesma compra da tela do Passe).
+async function lojaVip() {
+  const caixa = $('#loja-vip');
+  if (!caixa) return;
+  let ps;
+  try { ps = (await api('passe', 'tela', { _get: {} })).passe; } catch (e) { caixa.innerHTML = `<p class="vazio">${esc(e.message)}</p>`; return; }
+  const t = ps.tema || {};
+  caixa.innerHTML = `<div class="painel vip-card ${ps.premium ? 'premium' : ''}" style="--c1:${esc(t.cor1 || '#a78bfa')};--c2:${esc(t.cor2 || '#140a1f')}">
+    <span class="vip-ico">👑</span>
+    <div class="vip-txt"><h3>Passe VIP · ${esc(t.icone || '')} ${esc(t.nome || '')}</h3><small>${esc(ps.temporada.nome)} · você está no nível ${ps.nivel}</small>
+      <ul><li>Trilha premium do Passe até o fim da temporada: mais moedas a cada nível</li><li>Cartas Épicas, Lendárias e uma Mítica</li>
+        <li>Itens exclusivos do tema (versos e arena)</li><li>Os prêmios dos níveis que você já passou ficam prontos na hora</li></ul></div>
+    <div class="vip-acao">${ps.premium ? '<span class="ok">✅ Você já é VIP nesta temporada</span>' : `<p class="ps-preco">${realBR(ps.preco)}</p><button class="principal" id="vip-comprar">👑 Quero o Passe VIP</button>`}
+      <button data-ir="passe">Ver o Passe ›</button></div></div>`;
+  const b = $('#vip-comprar');
+  if (b) b.onclick = () => janelaPagamento(ps, () => lojaVip());
+}
+
+let LOJA_VIS = null; // últimos dados do visual (trocar de guia não busca de novo)
 async function desenharVisuais(dados) {
   const caixa = $('#visuais');
   if (!caixa) return;
   const j = dados || await api('loja', 'visuais', { _get: {} });
+  LOJA_VIS = j;
+  let aba = localStorage.getItem('aba_visual');
+  if (!VIS_ABAS[aba]) aba = 'arena';
   const botao = (tipo, i) => i.usando ? '<span class="ok">✓ Em uso</span>'
     : i.tenho ? `<button data-usar="${tipo}:${esc(i.id)}">Usar</button>`
-    : i.preco < 0 ? '<span class="exclusivo">🏆 Prêmio de temporada</span>'
+    : i.preco < 0 ? `<span class="exclusivo">🏆 Só como prêmio</span>`
     : `<button class="principal" data-comprar="${tipo}:${esc(i.id)}">Comprar por ${i.preco} 🪙</button>`;
+  Object.keys(VIS_ABAS).forEach((k) => { const l = j[{ arena: 'arenas', verso: 'versos', avatar: 'avatares' }[k]] || []; const q = $('#qt-' + k); if (q) q.textContent = `${l.filter((i) => i.tenho).length}/${l.length}`; });
   const aleat = j.escolha.arena === 'aleatoria';
-  caixa.innerHTML = `
-    <h3>Arenas</h3>
-    <div class="visuais-grade">
+  let corpo = '';
+  if (aba === 'arena') {
+    corpo = `<div class="visuais-grade">
       <div class="vis-item ${aleat ? 'usando' : ''}"><div class="vis-arena aleatoria"><span>🎲</span></div><b>Aleatória</b><small>Uma das suas arenas, sorteada a cada partida</small>
         ${aleat ? '<span class="ok">✓ Em uso</span>' : '<button data-usar="arena:aleatoria">Usar</button>'}</div>
       ${j.arenas.map((a) => `<div class="vis-item ${a.usando ? 'usando' : ''} ${a.tenho ? '' : 'bloq'}">
         <div class="vis-arena partida-mini${semDesenho(a) ? ' sem-desenho' : ''}" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : semDesenho(a) ? `style="background:${fundoReserva(a, 'arena')}"` : ''}><span>${esc(a.icone)}</span></div>
         <b>${esc(a.nome)}</b>${a.anime ? `<small>${esc(a.anime)}</small>` : ''}${a.preco ? '' : '<small>Grátis</small>'}${botao('arena', a)}</div>`).join('')}
-    </div>
-    <h3>Versos das cartas</h3>
-    <div class="visuais-grade versos">
+    </div>`;
+  } else if (aba === 'verso') {
+    corpo = `<div class="visuais-grade versos">
       ${j.versos.map((v) => `<div class="vis-item ${v.usando ? 'usando' : ''} ${v.tenho ? '' : 'bloq'}">
         ${versoHTML('', v)}<b>${esc(v.icone)} ${esc(v.nome)}</b>${v.anime ? `<small>${esc(v.anime)}</small>` : ''}${v.preco ? '' : '<small>Grátis</small>'}${botao('verso', v)}</div>`).join('')}
     </div>`;
+  } else {
+    const esc_ = j.escolha.avatar || 'inicial';
+    const filtro = localStorage.getItem('filtro_avatar') || 'todos';
+    const animes = [...new Set(j.avatares.map((a) => a.anime).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const lista = j.avatares.filter((a) => filtro === 'todos' || (filtro === 'meus' ? a.tenho : filtro === 'premios' ? a.preco < 0 : filtro === 'gerais' ? !a.anime : a.anime === filtro));
+    const dica = (a) => a.preco >= 0 || a.tenho ? '' : `<small class="av-dica">${esc(PREMIO_AVATAR[a.id] || 'Prêmio de evento, passe ou temporada')}</small>`;
+    const dicaAnime = (a) => !a.tenho && a.id.startsWith('an-') ? `<small class="av-dica">ou vença o chefe na História</small>` : '';
+    corpo = `<div class="av-topo">${avatarHTML(j.avatar, S.usuario.nome, 'av-lg')}
+        <div class="av-txt"><h3>Seu avatar</h3><p class="sub">${esc_ === 'inicial' ? 'Usando as iniciais do seu nome.' : esc_.startsWith('carta:') ? `Usando a arte da carta <b>${esc(nomeCarta(esc_.slice(6)))}</b>.` : `Usando <b>${esc(j.avatar.nome || '')}</b>.`}
+          Compre avatares temáticos aqui ou ganhe na História (vencendo o chefe de cada anime), no Passe, no Ranqueado, nos torneios, nas missões de nível e nos eventos.</p></div>
+        <div class="av-botoes">${esc_ === 'inicial' ? '' : '<button data-usar="avatar:inicial">Usar as iniciais</button>'}
+          <button class="principal" id="av-carta">🃏 Usar uma carta minha</button></div></div>
+      <div class="av-filtros"><label>Mostrar <select id="av-filtro"><option value="todos">Todos</option><option value="meus">Só os meus</option><option value="gerais">Gerais</option><option value="premios">Prêmios exclusivos</option>
+        <optgroup label="Por anime">${animes.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join('')}</optgroup></select></label></div>
+      <div class="visuais-grade avatares">
+      ${lista.map((a) => `<div class="vis-item ${a.usando ? 'usando' : ''} ${a.tenho ? '' : 'bloq'}">
+        ${avatarHTML({ tipo: 'item', ...a }, a.nome, 'av-lg')}<b>${esc(a.nome)}</b>${a.anime && a.anime !== a.nome ? `<small>${esc(a.anime)}</small>` : ''}${a.preco ? '' : '<small>Grátis</small>'}${botao('avatar', a)}${dica(a)}${dicaAnime(a)}</div>`).join('') || '<p class="vazio">Nada aqui ainda.</p>'}
+    </div>`;
+    setTimeout(() => { const s = $('#av-filtro'); if (s) { s.value = filtro; if (s.value !== filtro) s.value = 'todos'; } });
+  }
+  caixa.innerHTML = corpo;
+  const fil = $('#av-filtro');
+  if (fil) fil.onchange = () => { localStorage.setItem('filtro_avatar', fil.value); desenharVisuais(j); };
+  const bc = $('#av-carta');
+  if (bc) bc.onclick = () => escolherCartaAvatar(j.escolha.avatar, (r) => desenharVisuais(r));
   caixa.querySelectorAll('[data-usar],[data-comprar]').forEach((b) => (b.onclick = async () => {
     const comprar = !!b.dataset.comprar;
-    const [tipo, id] = (b.dataset.comprar || b.dataset.usar).split(':');
+    const v = b.dataset.comprar || b.dataset.usar;
+    const tipo = v.slice(0, v.indexOf(':')), id = v.slice(v.indexOf(':') + 1);
+    if (comprar && !confirmarClique(b, 'Clique de novo para pagar')) return;
     b.disabled = true;
     try {
       const r = await api('loja', comprar ? 'comprar_visual' : 'usar_visual', { tipo, id });
       if (comprar) aviso('Comprado e já em uso!', 'ok');
+      if (r.usuario) atualizarPerfil(r.usuario);
       desenharVisuais(r);
     } catch (e) { aviso(e.message); b.disabled = false; }
   }));
+}
+
+// Onde se ganham os avatares exclusivos (os que não se compram).
+const PREMIO_AVATAR = {
+  'av-temporada-ouro': 'Ranqueado: termine a temporada no Ouro ou acima', 'av-diamante': 'Ranqueado: termine a temporada no Diamante',
+  'av-grao-mestre': 'Ranqueado: termine a temporada no Grão-Mestre', 'av-campeao-torneio': 'Seja campeão de um torneio de fim de semana',
+  'av-veterano': 'Missão do nível 10', 'av-lenda': 'Missão do nível 25', 'av-nivel-max': 'Missão do nível 40',
+};
+
+// Escolhe uma carta da coleção para virar o avatar (a arte em círculo).
+async function escolherCartaAvatar(atual, depois) {
+  const col = (await api('colecao', 'minha', { _get: {} })).colecao;
+  const ordemR = ['divina', 'mitica', 'lendaria', 'epica', 'rara', 'incomum', 'comum'];
+  const minhas = Object.keys(col).filter((id) => col[id] > 0 && S.cartas[id])
+    .sort((a, b) => ordemR.indexOf(S.cartas[a].raridade) - ordemR.indexOf(S.cartas[b].raridade) || S.cartas[a].nome.localeCompare(S.cartas[b].nome));
+  const div = document.createElement('div');
+  div.id = 'ampliada';
+  div.innerHTML = `<div class="amp-caixa av-escolher"><h2>🃏 Usar uma carta como avatar</h2>
+    <p class="sub">A arte da carta aparece em círculo na sua bolinha do perfil. Só cartas que você tem (${minhas.length}).</p>
+    <input id="av-busca" placeholder="Buscar por nome, versão ou anime" autocomplete="off">
+    <div class="av-cartas" id="av-cartas"></div>
+    <div class="filtros"><button id="av-fechar">Fechar</button></div></div>`;
+  document.body.appendChild(div);
+  const desenhar = () => {
+    const q = $('#av-busca').value.trim().toLowerCase();
+    const lista = minhas.filter((id) => { const c = S.cartas[id]; return !q || `${c.nome} ${c.versao || ''} ${c.titulo || ''}`.toLowerCase().includes(q); }).slice(0, 150);
+    $('#av-cartas').innerHTML = lista.map((id) => `<button data-av-carta="${esc(id)}" class="${atual === 'carta:' + id ? 'usando' : ''}" title="${esc(nomeCarta(id))}">
+      ${avatarHTML({ tipo: 'carta', carta: id }, '', 'av-md')}<small>${esc(S.cartas[id].nome)}</small>${S.cartas[id].versao ? `<small>${esc(S.cartas[id].versao)}</small>` : ''}</button>`).join('')
+      || '<p class="vazio">Nenhuma carta encontrada.</p>';
+  };
+  desenhar();
+  $('#av-busca').oninput = desenhar;
+  $('#av-busca').focus();
+  div.addEventListener('click', async (e) => {
+    if (e.target === div || e.target.id === 'av-fechar') { div.remove(); return; }
+    const b = e.target.closest('[data-av-carta]');
+    if (!b) return;
+    try {
+      const r = await api('loja', 'usar_visual', { tipo: 'avatar', id: 'carta:' + b.dataset.avCarta });
+      if (r.usuario) atualizarPerfil(r.usuario);
+      aviso('Avatar trocado!', 'ok');
+      div.remove();
+      if (depois) depois(r);
+    } catch (err) { aviso(err.message); }
+  });
 }
 
 // ---------- Ranking ----------
@@ -542,7 +701,7 @@ async function telaRanking() {
     </div>
     <div class="painel"><h3>Ranking da temporada</h3>
       ${j.ranking.length ? `<table class="ranking"><tr><th>#</th><th>Jogador</th><th>Divisão</th><th>Pontos</th><th>V</th><th>D</th></tr>
-      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}">${esc(r.nome)}</a></td><td>${divs[r.divisao].icone} ${esc(r.rotulo || divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
+      ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}">${avatarHTML(r.avatar, r.nome, 'av-sm')}${esc(r.nome)}</a></td><td>${divs[r.divisao].icone} ${esc(r.rotulo || divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
       </table>` : '<p class="sub">Ninguém jogou Online nesta temporada ainda. Seja o primeiro!</p>'}
     </div>
     ${j.historico.length ? `<div class="painel"><h3>Suas temporadas</h3><table class="ranking"><tr><th>Temporada</th><th>Divisão</th><th>Pontos</th><th>Posição</th></tr>
@@ -573,14 +732,14 @@ async function telaPartida(id) {
     <div class="placar">
       <div class="lado eu">
         <div class="l-num"><b id="n-minhas">-</b><small>cartas</small></div>
-        <div class="l-info"><div class="l-nome">Você</div><div class="l-venc">🏆 <b id="v-minhas">0</b> rodadas vencidas</div>
+        <div class="l-info"><div class="l-nome"><span id="av-eu"></span>Você</div><div class="l-venc">🏆 <b id="v-minhas">0</b> rodadas vencidas</div>
           <div class="l-energia" title="Energia paga os golpes."><span>⚡ Energia <b id="et-minha"></b></span><span class="energia" id="e-minha"></span><small id="prox-energia"></small></div>
           <div class="l-seq" id="seq-derrotas"></div></div>
       </div>
       <div class="meio"><div id="rodada"></div><div id="arena"></div><div id="mesa"></div><div id="relogio"></div></div>
       <div class="lado ele">
         <div class="l-num"><b id="n-dele">-</b><small>cartas</small></div>
-        <div class="l-info"><div class="l-nome" id="nome-op">Oponente</div><div class="l-venc">🏆 <b id="v-dele">0</b> rodadas vencidas</div>
+        <div class="l-info"><div class="l-nome"><span id="av-op"></span><span id="nome-op">Oponente</span></div><div class="l-venc">🏆 <b id="v-dele">0</b> rodadas vencidas</div>
           <div class="l-energia"><span>⚡ Energia <b id="et-dele"></b></span><span class="energia" id="e-dele"></span></div></div>
       </div>
     </div>
@@ -633,6 +792,15 @@ async function buscarPartida() {
   }
 }
 
+// Bolinhas de perfil no placar (só redesenha quando muda, para a imagem não piscar).
+function avataresPlacar(p, g) {
+  const vis = g.visual || {};
+  const eu = avatarHTML(vis.avatar_meu || S.usuario.avatar, S.usuario.nome, 'av-sm');
+  const op = avatarHTML(vis.avatar_dele, p.oponente ? p.oponente.nome : '?', 'av-sm');
+  if ($('#av-eu') && $('#av-eu').dataset.h !== eu) { $('#av-eu').innerHTML = eu; $('#av-eu').dataset.h = eu; }
+  if ($('#av-op') && $('#av-op').dataset.h !== op) { $('#av-op').innerHTML = op; $('#av-op').dataset.h = op; }
+}
+
 function agendarBusca(ms) {
   pararTimer();
   S.timer = setTimeout(buscarPartida, ms);
@@ -654,6 +822,7 @@ function mostrarPartida(p) {
   }
   const g = p.jogo;
   if (!g) return;
+  avataresPlacar(p, g);
   // Par ou ímpar: decide quem começa.
   const pi = g.parimpar;
   if (pi && pi.pendente && !g.fim) { // (partida que acabou no par ou ímpar, por desistência ou tempo, vai direto para o fim)
@@ -1142,6 +1311,7 @@ function historiaFim(p, g, pr) {
   }
   if (ph && ph.primeira) txt += `<p class="hist-ganhou">${h.chefe ? '👑 Chefe derrotado! Você completou ' + esc(h.anime) + '!' : `Duelo ${h.fase} de ${h.total - 1} vencido!`} Prêmio da fase: 🪙 +${ph.moedas}</p>`;
   if (c) txt += `<p>🎁 A carta do chefe agora é sua:</p><div class="hist-premio">${cartaHTML(c, { atributos: S.atributos, pequena: true, nova: true })}</div>`;
+  if (ph && ph.avatar) txt += `<p class="hist-ganhou hist-avatar">${avatarHTML(ph.avatar, '', 'av-md')} Novo avatar: <b>${esc(ph.avatar.nome)}</b>. Use na Loja › Avatares.</p>`;
   const proxima = venceu && !h.chefe ? `<button class="principal" data-hist-prox="${h.fase + 1}">▶ Próxima fase</button>` : '';
   setTimeout(() => {
     const b = document.querySelector('[data-hist-prox]');

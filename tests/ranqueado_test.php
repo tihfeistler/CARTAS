@@ -57,7 +57,7 @@ ok($t['eu']['divisao']['id'] === 'diamante' && $t['eu']['jogos'] === 3, 'minha d
 $nomes = array_column($t['ranking'], 'nome');
 ok(in_array("Rqa$s", $nomes, true) && !in_array("Rqc$s", $nomes, true), 'ranking da temporada só tem quem jogou ranqueado');
 $dia = array_values(array_filter($t['divisoes'], fn($x) => $x['id'] === 'diamante'))[0];
-ok(count($dia['premio']['itens']) === 3 && $dia['premio']['itens'][0]['nome'] !== '', 'prêmios mostram os itens exclusivos');
+ok(count($dia['premio']['itens']) === 5 && $dia['premio']['itens'][0]['nome'] !== '', 'prêmios mostram os itens exclusivos');
 
 $r = chamar($jar['a'], 'loja', 'comprar_visual', ['tipo' => 'verso', 'id' => 'temporada-ouro']);
 ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'exclusivo'), 'verso exclusivo não se compra na Loja');

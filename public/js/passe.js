@@ -80,7 +80,7 @@ function desenharPasse(ps) {
 }
 
 // Janela de compra do premium: abre o Mercado Pago numa aba nova e fica conferindo se o pagamento caiu.
-function janelaPagamento(ps) {
+function janelaPagamento(ps, depois) {
   const real = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   document.querySelectorAll('#ampliada').forEach((x) => x.remove());
   const div = document.createElement('div');
@@ -109,7 +109,7 @@ function janelaPagamento(ps) {
         fechar();
         Som.tocar('premio');
         aviso('Pagamento aprovado! Passe premium liberado 👑', 'ok');
-        desenharPasse(r.passe);
+        if (depois) depois(r.passe); else desenharPasse(r.passe);
         return;
       }
       if (st) st.textContent = { pendente: '⏳ Ainda esperando o pagamento...', recusado: '❌ O pagamento foi recusado. Tente de novo.', expirado: '⌛ O pedido expirou. Clique em pagar de novo.', sem_compra: '' }[v.status] || '';

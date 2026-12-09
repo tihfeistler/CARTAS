@@ -346,15 +346,20 @@ function hist_vitoria(int $uid, array $h, int $estrelas = 1): array
     $bau = $totalAntes < $max && $totalAntes + $novas >= $max ? (int)$c['bau_anime'] : 0;
     $f = hist_fases($anime, $uid)[$fase - 1];
     $carta = null;
+    $avatar = null;
     if ($primeira && $f['chefe']) { // venceu o caminho todo: a carta básica do chefe (a carta Mestre do anime)
         $carta = hist_animes()[$anime]['premio'] ?? $f['lider'];
         if ($carta) {
             dar_carta($uid, $carta);
         }
+        require_once __DIR__ . '/visual.php'; // e o avatar temático do anime
+        if (($idAv = visual_avatar_do_anime($anime)) && visual_dar($uid, 'avatar', $idAv)) {
+            $avatar = ['tipo' => 'item'] + visual_itens('avatar')[$idAv];
+        }
     }
     if ($moedasEst + $bau > 0) {
         db()->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$moedasEst + $bau, $uid]);
     }
-    return ['primeira' => $primeira, 'moedas' => $primeira ? $f['moedas'] : 0, 'carta' => $carta, 'estrelas' => $estrelas,
+    return ['primeira' => $primeira, 'moedas' => $primeira ? $f['moedas'] : 0, 'carta' => $carta, 'avatar' => $avatar, 'estrelas' => $estrelas,
         'melhor' => max($antes, $estrelas), 'estrelas_novas' => $novas, 'moedas_estrelas' => $moedasEst, 'bau_anime' => $bau];
 }

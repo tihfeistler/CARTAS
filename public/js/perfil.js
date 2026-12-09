@@ -17,7 +17,7 @@ function desenharPerfil(p) {
   const nivelTxt = (c, l) => l.rotulo || `${l.meta.toLocaleString('pt-BR')}`;
   tela.innerHTML = `<section class="perfil-tela">
     <div class="painel pf-topo">
-      <div class="pf-avatar">${esc(iniciais(p.nome))}</div>
+      <div class="pf-avatar" ${p.proprio ? 'data-ir="loja/avatar" title="Trocar o avatar" style="cursor:pointer"' : ''}>${avatarHTML(p.avatar, p.nome, 'av-fill')}</div>
       <div class="pf-nome"><h2>${esc(p.nome)}</h2><small>Jogando desde ${dataBR(p.desde)}</small>
         <span class="pf-div div-${d.id}">${d.icone} ${esc(d.rotulo || d.nome)} · ${n.pontos} pts</span>
         ${p.amizade ? `<span class="pf-amizade">${{ nenhuma: '<button class="principal" id="pf-amigo">➕ Adicionar amigo</button>',
@@ -32,7 +32,8 @@ function desenharPerfil(p) {
     <div class="pf-meio">
       <div class="painel pf-favs"><h3>Cartas</h3>
         ${fav || craque ? `<div class="pf-destaques">
-          ${fav ? `<div><small>❤️ Favorita (mais usada)</small>${cartaHTML(S.cartas[fav.carta], { atributos: S.atributos, pequena: true })}<small>${fav.partidas} partida(s)</small></div>` : ''}
+          ${fav ? `<div><small>❤️ Favorita (mais usada)</small>${cartaHTML(S.cartas[fav.carta], { atributos: S.atributos, pequena: true })}<small>${fav.partidas} partida(s)</small>
+            ${p.proprio ? `<button class="pf-usar-av" data-usar-av="${esc(fav.carta)}" title="A arte da carta, em círculo, vira a sua bolinha do perfil">Usar como avatar</button>` : ''}</div>` : ''}
           ${craque ? `<div><small>🔥 Craque (mais rodadas vencidas)</small>${cartaHTML(S.cartas[craque.carta], { atributos: S.atributos, pequena: true })}<small>${craque.rodadas} rodada(s) vencida(s)</small></div>` : ''}
         </div>
         <div class="pf-listas"><div><h4>Mais usadas</h4>${p.cartas.mais_usadas.map((x) => cartaLinha(x, (y) => `${y.partidas} partida(s)`)).join('')}</div>
@@ -66,6 +67,14 @@ function desenharPerfil(p) {
         <td>${h.rodadas} × ${h.rodadas_dele}</td><td>🪙 ${h.moedas}${h.pontos ? ` · ${h.pontos > 0 ? '+' : ''}${h.pontos} pts` : ''}</td></tr>`).join('')}</table>` : '<p class="sub">Nenhuma partida terminada ainda.</p>'}
     </div>` : ''}
   </section>`;
+  tela.querySelectorAll('[data-usar-av]').forEach((b) => (b.onclick = async () => {
+    try {
+      const r = await api('loja', 'usar_visual', { tipo: 'avatar', id: 'carta:' + b.dataset.usarAv });
+      atualizarPerfil(r.usuario);
+      aviso('Pronto! A carta virou o seu avatar.', 'ok');
+      telaPerfil();
+    } catch (e) { aviso(e.message); }
+  }));
   const ba = $('#pf-amigo');
   if (ba) ba.onclick = async () => {
     ba.disabled = true;

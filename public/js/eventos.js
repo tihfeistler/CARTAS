@@ -25,7 +25,7 @@ function desenharEventos(lista, foco) {
       const r = await api('extras', 'resgatar', { id: +b.dataset.evMissao });
       if (r.usuario) atualizarPerfil(r.usuario);
       if (typeof Som !== 'undefined') Som.tocar('premio');
-      aviso(`+${r.premio.moedas} moedas${r.premio.carta ? ' + ' + nomeCarta(r.premio.carta) : ''}!`, 'ok');
+      aviso(`+${r.premio.moedas} moedas${r.premio.carta ? ' + ' + nomeCarta(r.premio.carta) : ''}${r.premio.item ? ' + ' + r.premio.item.nome : ''}!`, 'ok');
       telaEventos();
     } catch (e) { aviso(e.message); b.disabled = false; }
   }));
@@ -40,6 +40,7 @@ function desenharEventos(lista, foco) {
       div.innerHTML = `<div class="amp-caixa presentes"><div class="amp-info"><h2>🏆 Prêmio final do evento!</h2>
         ${r.moedas ? `<p class="lb-ev-valor">+🪙 ${r.moedas}</p>` : ''}
         ${r.carta && S.cartas[r.carta] ? `<div class="grade">${cartaHTML(S.cartas[r.carta], { atributos: S.atributos, pequena: true, nova: true })}</div>` : ''}
+        ${r.item ? `<p class="hist-avatar">${r.item.tipo === 'avatar' ? avatarHTML({ tipo: 'item', ...r.item }, r.item.nome, 'av-md') : esc(r.item.icone || '')} ${{ arena: 'Arena', verso: 'Verso', avatar: 'Avatar' }[r.item.tipo]} <b>${esc(r.item.nome)}</b>: escolha na Loja › Visual.</p>` : ''}
         <button class="principal" id="amp-fechar">Legal!</button></div></div>`;
       document.body.appendChild(div);
       div.onclick = (e) => { if (e.target === div || e.target.id === 'amp-fechar') div.remove(); };
@@ -54,7 +55,9 @@ function eventoHTML(e) {
   if (e.pacote_loja) efeitos.push(`📦 <b>${esc(e.pacote_loja.nome)}</b> na Loja: ${e.pacote_loja.qtd_cartas} cartas, ${e.pacote_loja.chance_anime}% de chance de cada uma ser do evento, por 🪙 ${e.pacote_loja.preco}`);
   if (e.bonus_moedas) efeitos.push(`🪙 +${e.bonus_moedas}% de moedas ao vencer${e.animes.length ? ` com 3+ cartas de ${esc(e.animes.join(' ou '))} no deck` : ''}`);
   if (e.chance_pacotes) efeitos.push(`🎴 Nos pacotes normais, ${e.chance_pacotes}% de chance de cada carta virar uma do evento`);
-  const final = e.final_moedas || e.final_carta;
+  const final = e.final_moedas || e.final_carta || e.final_item;
+  const fi = e.final_item;
+  const itemTxt = fi ? `${fi.tipo === 'avatar' ? avatarHTML({ tipo: 'item', ...fi }, fi.nome, 'av-xs') : esc(fi.icone || '')} ${{ arena: 'arena', verso: 'verso', avatar: 'avatar' }[fi.tipo] || ''} ${esc(fi.nome)}` : '';
   return `<div class="painel ev-card ${e.ativo ? '' : 'em-breve'}" data-ev="${e.id}" style="--ev-cor:${esc(e.cor)}">
     <div class="ev-topo"><span class="ev-emb">${esc(e.emblema)}</span>
       <div><h3>${esc(e.nome)}</h3>${e.animes.length ? `<div class="ev-animes">${e.animes.map((a) => `<span>${esc(a)}</span>`).join('')}</div>` : ''}</div>
@@ -71,7 +74,7 @@ function eventoHTML(e) {
     }).join('')}</div>` : ''}
     ${final ? `<div class="ev-final ${e.final_pego ? 'pego' : e.final_pronto ? 'pronto' : ''}"><span class="ev-emb">🏆</span>
       <div><b>Prêmio final</b><small>Complete todas as missões do evento</small></div>
-      <span class="ev-premio">${e.final_moedas ? `🪙 ${e.final_moedas}` : ''}${e.final_moedas && e.final_carta ? ' + ' : ''}${e.final_carta ? esc(nomeCarta(e.final_carta)) : ''}</span>
+      <span class="ev-premio">${e.final_moedas ? `🪙 ${e.final_moedas}` : ''}${e.final_moedas && e.final_carta ? ' + ' : ''}${e.final_carta ? esc(nomeCarta(e.final_carta)) : ''}${itemTxt ? ((e.final_moedas || e.final_carta) ? ' + ' : '') + itemTxt : ''}</span>
       ${e.final_pego ? '<span class="ok">✅ Pego</span>' : e.final_pronto ? `<button class="principal" data-ev-final="${e.id}">Pegar</button>` : `<span class="sub">${e.feitas}/${e.missoes.length}</span>`}</div>` : ''}
   </div>`;
 }
@@ -87,7 +90,10 @@ function eventosHoje(lista, linha) {
 // ---------- Admin ----------
 async function admEventosTema() {
   const j = await api('admin', 'eventos_tema', { _get: {} });
+  const vis = (await api('admin', 'visuais', { _get: {} })).itens.filter((i) => i.ativo);
   ADM.evTema = j;
+  const optItens = Object.entries({ avatar: 'Avatares', verso: 'Versos', arena: 'Arenas' }).map(([t, n]) => `<optgroup label="${n}">${vis.filter((i) => i.tipo === t)
+    .map((i) => `<option value="${t}:${esc(i.id)}">${esc(i.icone)} ${esc(i.nome)}${i.anime && i.anime !== i.nome ? ` (${esc(i.anime)})` : ''}${i.preco < 0 ? ' · exclusivo' : ''}</option>`).join('')}</optgroup>`).join('');
   const agora = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
   const ini = new Date(agora.getTime() + 864e5);
   const fim = new Date(agora.getTime() + 8 * 864e5);
@@ -123,7 +129,8 @@ async function admEventosTema() {
     <h4>Missões do evento</h4>
     <div id="et-missoes"></div><button type="button" id="et-add-missao">+ Missão</button>
     <h4>Prêmio final (completar todas as missões)</h4>
-    <div class="campos"><label>Moedas<input type="number" name="final_moedas" min="0" value="500"></label>${campoCarta('final_carta', 'Carta (opcional)')}</div>
+    <div class="campos"><label>Moedas<input type="number" name="final_moedas" min="0" value="500"></label>${campoCarta('final_carta', 'Carta (opcional)')}
+      <label>Avatar, verso ou arena (opcional)<select name="final_item"><option value="">— nenhum —</option>${optItens}</select></label></div>
     <label class="check ev-pub"><input type="checkbox" name="publicado"> <b>Publicar</b> (programado: aparece para os jogadores nas datas)</label>
     <div class="ev-bts"><button class="principal">Salvar evento</button> <button type="button" id="et-limpar">Novo / limpar</button></div></form>
     <h3>Eventos</h3>
@@ -168,6 +175,7 @@ async function admEventosTema() {
     f.inicio.value = paraInput(e.inicio);
     f.fim.value = paraInput(e.fim);
     f.final_carta.value = e.final_carta || '';
+    f.final_item.value = e.final_item ? e.final_item.ref : '';
     f.pacote.checked = e.pacote;
     f.publicado.checked = copia ? false : e.publicado;
     animesSel = [...e.animes];

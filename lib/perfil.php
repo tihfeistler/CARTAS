@@ -228,7 +228,7 @@ function pf_perfil(int $uid, bool $proprio): array
     $stats = pf_stats($uid);
     $jogos = $u['vitorias'] + $u['derrotas'] + $u['empates'];
     $cq = pf_conquistas($uid);
-    $r = ['nome' => $u['nome'], 'desde' => $st->fetchColumn(), 'proprio' => $proprio,
+    $r = ['nome' => $u['nome'], 'avatar' => $u['avatar'], 'desde' => $st->fetchColumn(), 'proprio' => $proprio,
         'numeros' => ['vitorias' => $u['vitorias'], 'derrotas' => $u['derrotas'], 'empates' => $u['empates'], 'jogos' => $jogos,
             'aproveitamento' => $jogos ? (int)round(100 * $u['vitorias'] / $jogos) : 0, 'sequencia' => $stats['sequencia'],
             'melhor_sequencia' => $stats['melhor_sequencia'], 'golpes' => $stats['golpes'], 'rodadas' => $stats['rodadas'],

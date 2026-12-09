@@ -19,8 +19,20 @@ function et_formatar(array $r): array
         'bonus_moedas' => (int)$r['bonus_moedas'], 'chance_pacotes' => (int)$r['chance_pacotes'],
         'pacote' => (bool)$r['pacote'], 'pacote_nome' => $r['pacote_nome'], 'pacote_preco' => (int)$r['pacote_preco'], 'pacote_qtd' => (int)$r['pacote_qtd'],
         'pacote_chance' => (int)$r['pacote_chance'], 'pacote_garantia' => $r['pacote_garantia'],
-        'final_moedas' => (int)$r['final_moedas'], 'final_carta' => $r['final_carta'] ?: null,
+        'final_moedas' => (int)$r['final_moedas'], 'final_carta' => $r['final_carta'] ?: null, 'final_item' => et_item($r['final_item'] ?? null),
         'segundos_inicio' => max(0, strtotime($r['inicio']) - time()), 'segundos_fim' => max(0, strtotime($r['fim']) - time())];
+}
+
+/** Item visual do prêmio final ("tipo:id") com nome e desenho para a tela; null se não há ou sumiu. */
+function et_item(?string $ref): ?array
+{
+    if (!$ref || !str_contains($ref, ':')) {
+        return null;
+    }
+    require_once __DIR__ . '/visual.php';
+    [$tipo, $id] = explode(':', $ref, 2);
+    $it = isset(VISUAL_TIPOS[$tipo]) ? (visual_itens($tipo, true)[$id] ?? null) : null;
+    return $it ? $it + ['ref' => $ref] : null;
 }
 
 /** Eventos publicados que estão valendo agora. */
@@ -165,7 +177,7 @@ function et_tela(int $uid): array
         $ev['missoes'] = $ms;
         $ev['feitas'] = $feitas;
         $ev['final_pego'] = (bool)$f->fetchColumn();
-        $ev['final_pronto'] = $ev['ativo'] && $ms && $feitas === count($ms) && !$ev['final_pego'] && ($ev['final_moedas'] || $ev['final_carta']);
+        $ev['final_pronto'] = $ev['ativo'] && $ms && $feitas === count($ms) && !$ev['final_pego'] && ($ev['final_moedas'] || $ev['final_carta'] || $ev['final_item']);
         $ev['prontas'] = count(array_filter($ms, fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada'])) + ($ev['final_pronto'] ? 1 : 0);
         $ev['pacote_loja'] = $pacotes[$ev['id']] ?? null;
         $r[] = $ev;
@@ -206,7 +218,10 @@ function et_resgatar_final(int $uid, int $eid): array
         if ($ev['final_carta']) {
             dar_carta($uid, $ev['final_carta']);
         }
-        return ['moedas' => $ev['final_moedas'], 'carta' => $ev['final_carta']];
+        if ($ev['final_item']) {
+            visual_dar($uid, $ev['final_item']['tipo'], $ev['final_item']['id']);
+        }
+        return ['moedas' => $ev['final_moedas'], 'carta' => $ev['final_carta'], 'item' => $ev['final_item']];
     });
 }
 
@@ -239,7 +254,7 @@ function et_salvar(?int $id, array $d, array $missoes): int
 {
     return transacao(function ($pdo) use ($id, $d, $missoes) {
         $cols = ['nome', 'descricao', 'animes', 'emblema', 'cor', 'inicio', 'fim', 'publicado', 'aviso_dias', 'bonus_moedas', 'chance_pacotes',
-            'pacote', 'pacote_nome', 'pacote_preco', 'pacote_qtd', 'pacote_chance', 'pacote_garantia', 'final_moedas', 'final_carta'];
+            'pacote', 'pacote_nome', 'pacote_preco', 'pacote_qtd', 'pacote_chance', 'pacote_garantia', 'final_moedas', 'final_carta', 'final_item'];
         $vals = array_map(fn($c) => $d[$c], $cols);
         if ($id) {
             $st = $pdo->prepare('UPDATE eventos_tema SET ' . implode(', ', array_map(fn($c) => "$c = ?", $cols)) . ' WHERE id = ?');

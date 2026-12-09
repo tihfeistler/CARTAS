@@ -18,7 +18,7 @@ function desenharAmigos(j) {
   const linha = (a) => {
     const [ic, txt] = SIT[a.situacao];
     return `<div class="am-linha sit-${a.situacao}">
-      <div class="am-avatar">${esc(iniciais(a.nome))}<i>${ic}</i></div>
+      <div class="am-avatar">${avatarHTML(a.avatar, a.nome, 'av-fill')}<i>${ic}</i></div>
       <div class="am-info"><a class="pf-link" href="#perfil/${encodeURIComponent(a.nome)}"><b>${esc(a.nome)}</b></a>
         <small>Nível ${a.nivel} · ${a.divisao.icone} ${esc(a.divisao.rotulo || a.divisao.nome)} · ${a.pontos} pts</small>
         <small class="am-sit">${txt}${a.situacao === 'offline' ? ` · visto ${vistoHa(a.visto_em)}` : ''}</small></div>
@@ -35,12 +35,12 @@ function desenharAmigos(j) {
       <div class="am-info"><b>${esc(c.de)}</b> te chamou para uma Sala.</div>
       <div class="am-acoes"><button class="principal" data-aceitar-convite="${c.id}">Jogar</button><button class="discreto" data-recusar-convite="${c.id}">Recusar</button></div></div>`).join('')}</div>` : ''}
     ${j.recebidos.length ? `<div class="painel"><h3>📨 Pedidos de amizade <span class="am-badge">${j.recebidos.length}</span></h3>${j.recebidos.map((r) => `<div class="am-linha">
-      <div class="am-avatar">${esc(iniciais(r.nome))}</div><div class="am-info"><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}"><b>${esc(r.nome)}</b></a><small>quer ser seu amigo</small></div>
+      <div class="am-avatar">${avatarHTML(r.avatar, r.nome, 'av-fill')}</div><div class="am-info"><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}"><b>${esc(r.nome)}</b></a><small>quer ser seu amigo</small></div>
       <div class="am-acoes"><button class="principal" data-aceitar="${r.id}">Aceitar</button><button class="discreto" data-recusar="${r.id}">Recusar</button></div></div>`).join('')}</div>` : ''}
     <div class="painel"><h3>Seus amigos <small>${j.amigos.length} de ${j.max} · ${on} online</small></h3>
       ${j.amigos.length ? j.amigos.map(linha).join('') : '<p class="sub">Você ainda não tem amigos no jogo. Adicione pelo nome acima, ou pelo botão no perfil de um jogador (clique no nome dele no Ranking).</p>'}</div>
     ${j.enviados.length ? `<div class="painel"><h3>⏳ Pedidos enviados</h3>${j.enviados.map((r) => `<div class="am-linha">
-      <div class="am-avatar">${esc(iniciais(r.nome))}</div><div class="am-info"><b>${esc(r.nome)}</b><small>esperando resposta</small></div>
+      <div class="am-avatar">${avatarHTML(r.avatar, r.nome, 'av-fill')}</div><div class="am-info"><b>${esc(r.nome)}</b><small>esperando resposta</small></div>
       <div class="am-acoes"><button class="discreto" data-remover="${r.id}">Cancelar</button></div></div>`).join('')}</div>` : ''}
   </section>`;
   $('#f-amigo').onsubmit = async (ev) => {

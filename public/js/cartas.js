@@ -14,6 +14,32 @@ function iniciais(nome) {
 }
 
 /**
+ * Avatar (a bolinha do perfil). av = {tipo:'inicial'} | {tipo:'carta', carta} | {tipo:'item', imagem, icone, cor1, cor2, nome}.
+ * Sem imagem, o item é desenhado com o ícone e as cores (degradê); a carta usa a arte dela recortada em círculo.
+ * cls: tamanho (av-sm, av-md, av-lg) ou av-fill (ocupa a caixa onde está).
+ */
+function avatarHTML(av, nome = '', cls = '') {
+  av = av || { tipo: 'inicial' };
+  const tit = nome ? ` title="${esc(nome)}"` : '';
+  if (av.tipo === 'carta') {
+    const c = (typeof S !== 'undefined' && S.cartas && S.cartas[av.carta]) || null;
+    if (c) {
+      const v = c.visual || {};
+      return c.imagem
+        ? `<span class="avatar av-carta ${cls}"${tit} style="background-image:url('${esc(c.imagem)}')"></span>`
+        : `<span class="avatar av-carta ${cls}"${tit} style="background:linear-gradient(160deg,${esc(corOkAv(v.cor1, '#333'))},${esc(corOkAv(v.cor2, '#555'))})"><i class="av-ico">${esc(v.emblema || '★')}</i></span>`;
+    }
+  }
+  if (av.tipo === 'item' || av.tipo === 'avatar') {
+    if (av.imagem) return `<span class="avatar av-item ${cls}"${tit} style="background-image:url('${esc(av.imagem)}')"></span>`;
+    const c1 = corOkAv(av.cor1, '#7c3aed'), c2 = corOkAv(av.cor2, '#0f172a');
+    return `<span class="avatar av-item ${cls}"${tit} style="background:radial-gradient(circle at 50% 38%, ${c1} 0%, color-mix(in srgb, ${c1} 45%, ${c2}) 48%, ${c2} 100%)"><i class="av-ico">${esc(av.icone || '★')}</i></span>`;
+  }
+  return `<span class="avatar av-inicial ${cls}"${tit}><b>${esc(iniciais(nome || '?'))}</b></span>`;
+}
+const corOkAv = (c, pad) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : pad);
+
+/**
  * HTML de uma carta.
  * opcoes: { atributos, clicavel, destaque (id do atributo), efetivo (valor com bônus), resultado ('vitoria'|'derrota'|'empate'),
  *           qtd, pequena, nova, selo (texto no canto), estrelas (1 a 5) }

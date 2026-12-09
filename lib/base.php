@@ -136,6 +136,8 @@ function usuario(int $id): array
     require_once __DIR__ . '/nivel.php';
     $u['nivel'] = xp_nivel($u['xp']);
     $u['admin'] = (bool)$u['admin'];
+    require_once __DIR__ . '/visual.php';
+    $u['avatar'] = visual_avatar($id);
     return $u;
 }
 

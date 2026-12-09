@@ -48,6 +48,12 @@ try {
     if (!in_array('verso', $colsU, true)) {
         $pdo->exec("ALTER TABLE usuarios ADD COLUMN verso VARCHAR(30) NOT NULL DEFAULT 'kame'");
     }
+    if (!in_array('avatar', $colsU, true)) { // bolinha do perfil
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN avatar VARCHAR(50) NOT NULL DEFAULT 'inicial' AFTER verso");
+    }
+    if (!in_array('final_item', $pdo->query('SHOW COLUMNS FROM eventos_tema')->fetchAll(PDO::FETCH_COLUMN), true)) { // item visual do prêmio final
+        $pdo->exec('ALTER TABLE eventos_tema ADD COLUMN final_item VARCHAR(45) NULL');
+    }
     if (!in_array('capita_ganha', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN capita_ganha TINYINT(1) NOT NULL DEFAULT 0');
     }
@@ -116,6 +122,14 @@ try {
     }
     if ($itT = $c['torneio']['item_campeao'] ?? null) { // verso exclusivo do campeão do torneio
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
+    }
+    if ($itT = $c['torneio']['avatar_campeao'] ?? null) { // avatar exclusivo do campeão do torneio
+        $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
+    }
+    // Avatares (bolinha do perfil) do config.php: entram uma vez; depois valem as edições do painel.
+    $stA = $pdo->prepare("INSERT IGNORE INTO itens_visuais (tipo, id, nome, anime, icone, preco, cor1, cor2, ordem) VALUES ('avatar', ?, ?, ?, ?, ?, ?, ?, ?)");
+    foreach ($c['avatares'] ?? [] as $i => $it) {
+        $stA->execute([$it['id'], $it['nome'], $it['anime'] ?? null, $it['icone'] ?? '', (int)($it['preco'] ?? 0), $it['cor1'] ?? '#7c3aed', $it['cor2'] ?? '#0f172a', $i]);
     }
     echo "Tabelas prontas.\n";
     // Torna uma conta administradora: instalar.php?admin=NOME (ou: php instalar.php admin=NOME)
@@ -236,6 +250,11 @@ try {
     }
     $pdo->commit();
     echo 'Tema: ' . $dados['tema'] . ' — ' . count($dados['cartas']) . ' cartas, ' . count($dados['pacotes']) . " pacotes.\n";
+    // Um avatar temático para cada anime (emblema + cores; a imagem se manda depois no painel, aba Avatares).
+    require_once __DIR__ . '/lib/base.php';
+    require_once __DIR__ . '/lib/visual.php';
+    $nAv = visual_avatares_animes();
+    echo 'Avatares: ' . $pdo->query("SELECT COUNT(*) FROM itens_visuais WHERE tipo = 'avatar'")->fetchColumn() . ($nAv ? " ($nAv novos de animes)" : '') . ".\n";
     // Eventos, missões e campeonatos de exemplo: instalar.php?exemplos=1 (ou: php instalar.php exemplos=1). Não repete os que já existem.
     if ($cli ? in_array('exemplos=1', $argv, true) : !empty($_GET['exemplos'])) {
         $criados = 0;
@@ -274,7 +293,6 @@ try {
         @mkdir(__DIR__ . '/img/cartas', 0775, true);
     }
     echo "Pronto! Abra http://localhost/cartas/\n";
-    echo "Imagens dos personagens: http://localhost/cartas/imagens.html\n";
     echo "Imagens por IA (prompts para o Gemini): http://localhost/cartas/prompts.html\n";
 } catch (Throwable $e) {
     http_response_code(500);

@@ -3,9 +3,10 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/extras.php';
-require __DIR__ . '/../lib/visual.php';
+require_once __DIR__ . '/../lib/visual.php';
 require __DIR__ . '/../lib/destaque.php';
 require __DIR__ . '/../lib/eventos_tema.php';
+require_once __DIR__ . '/../lib/moedas_pagas.php';
 
 function pacotes(): array
 {
@@ -42,6 +43,15 @@ api(function (string $acao, array $in, string $metodo) {
         case 'visuais':
             return visual_tudo($uid);
 
+        case 'moedas': // pacotes de moedas em dinheiro; confere e credita os pagamentos que caíram
+            return mp_tela($uid) + ['usuario' => usuario($uid)];
+
+        case 'pagar_moedas':
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            return ['compra' => mp_pagar($uid, (string)($in['id'] ?? ''))];
+
         case 'comprar_visual':
             if ($metodo !== 'POST') {
                 falhar('Use POST.', 405);
@@ -55,7 +65,7 @@ api(function (string $acao, array $in, string $metodo) {
                 falhar('Use POST.', 405);
             }
             visual_escolher($uid, (string)($in['tipo'] ?? ''), (string)($in['id'] ?? ''));
-            return visual_tudo($uid);
+            return visual_tudo($uid) + ['usuario' => usuario($uid)];
 
         case 'abrir':
             $pac = pacotes()[(string)($in['pacote'] ?? '')] ?? null;
@@ -85,4 +95,4 @@ api(function (string $acao, array $in, string $metodo) {
             return $res + ['usuario' => usuario($uid)];
     }
     falhar('Ação desconhecida.', 404);
-}, ['pacotes', 'visuais']);
+}, ['pacotes', 'visuais', 'moedas']);

@@ -1630,3 +1630,73 @@ button.bt-fundir { border-color: var(--destaque2); }
 /* a seta fica sempre no meio da folha; só o nome do álbum vizinho desce abaixo dela */
 .alb-ponta.outro { flex-direction: row; }
 .alb-ponta.outro small { position: absolute; top: calc(50% + 40px); left: 50%; translate: -50% 0; }
+
+/* ---------- Avatares (a bolinha do perfil) ---------- */
+.avatar { --av: 40px; width: var(--av); height: var(--av); border-radius: 50%; display: inline-grid; place-items: center; flex: none; overflow: hidden;
+  background: linear-gradient(145deg, #7c3aed, #db2777); background-size: cover; background-position: center; border: 2px solid #ffffff38;
+  box-shadow: 0 2px 8px #0007; vertical-align: middle; color: #fff; }
+.avatar.av-carta { background-position: 50% 12%; background-size: 130%; }
+.avatar .av-ico { position: static; font-style: normal; font-size: calc(var(--av) * .52); line-height: 1; filter: drop-shadow(0 2px 3px #0009); }
+.avatar.av-inicial b { font-size: calc(var(--av) * .38); font-weight: 900; text-shadow: 0 2px 6px #0008; }
+.avatar.av-xs { --av: 22px; border-width: 1px; }
+.avatar.av-sm { --av: 30px; }
+.avatar.av-md { --av: 52px; }
+.avatar.av-lg { --av: 96px; border-width: 3px; }
+.avatar.av-fill { width: 100%; height: 100%; border: 0; box-shadow: none; }
+.lb-avatar .avatar.av-fill, .pf-avatar .avatar.av-fill, .am-avatar .avatar.av-fill { --av: 100%; }
+.lb-avatar .av-fill .av-ico { font-size: 56px; } .lb-avatar .av-fill.av-inicial b { font-size: 40px; }
+.pf-avatar .av-fill .av-ico { font-size: 38px; } .pf-avatar .av-fill.av-inicial b { font-size: 28px; }
+.am-avatar .av-fill .av-ico { font-size: 22px; } .am-avatar .av-fill.av-inicial b { font-size: 15px; }
+.lb-avatar, .pf-avatar, .am-avatar { overflow: visible; }
+.lb-avatar > .avatar, .pf-avatar > .avatar, .am-avatar > .avatar { border-radius: 50%; }
+#p-nome { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.l-nome .avatar { margin-right: 8px; }
+.ranking td .avatar { margin-right: 8px; }
+.hist-avatar { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+/* Abas da parte Visual (Loja e painel admin): Arenas, Versos e Avatares */
+.abas-visual { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; border-bottom: 2px solid var(--borda); }
+.abas-visual button { border-radius: 10px 10px 0 0; border-bottom: 0; padding: 9px 18px; font-weight: 700; background: #1d0c33aa; }
+.abas-visual button.ativa { background: linear-gradient(180deg, #7c3aed, #4c1d95); color: #fff; }
+.abas-visual button small { opacity: .75; font-weight: 400; margin-left: 4px; }
+.visuais-grade.avatares { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.vis-item .avatar.av-lg { margin: 4px 0; }
+.vis-item.bloq > .avatar { filter: grayscale(.6) brightness(.7); }
+.av-topo { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: #1d0c33cc; border: 2px solid var(--borda); border-radius: 14px; padding: 14px 18px; margin-bottom: 14px; }
+.av-topo .av-txt { flex: 1; min-width: 220px; }
+.av-topo .av-txt h3 { margin: 0 0 4px; }
+.av-topo .av-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.av-filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.av-dica { font-size: 11px !important; line-height: 1.3; }
+.exclusivo { color: #fbbf24; font-size: 12px; font-weight: 700; }
+.amp-caixa.av-escolher { display: block; max-width: 900px; width: 94vw; max-height: 86vh; overflow: auto; }
+.av-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-top: 10px; }
+.av-cartas button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; background: #1d0c33aa; border: 2px solid transparent; border-radius: 10px; }
+.av-cartas button:hover, .av-cartas button.usando { border-color: #a78bfa; }
+.av-cartas button small { font-size: 11px; line-height: 1.2; color: var(--apagado); max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-usar-av { margin-top: 4px; font-size: 12px; padding: 4px 8px; }
+.fv-previa.avatar-prev { display: grid; place-items: center; }
+.fv-previa.avatar-prev .avatar { --av: 180px; }
+.adm-vis-previa .avatar { --av: 56px; }
+.fv-prompt { width: 100%; min-height: 96px; font-size: 12px; }
+.ps-item.avatar { width: 48px; height: 48px; border-radius: 50%; }
+#av-busca { width: 100%; margin-top: 8px; }
+.fv-previa.avatar-prev { min-width: 200px; min-height: 200px; }
+
+/* Loja em guias: Cartas (principal), Arenas, Versos, Avatares, Moedas e Passe VIP */
+@media (min-width: 901px) { .abas-loja { position: sticky; top: 60px; z-index: 5; background: var(--fundo, #12091f); padding-top: 6px; } }
+.moedas-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin: 14px 0; }
+.moeda-pac { position: relative; background: #1d0c33cc; border: 2px solid var(--borda); border-radius: 14px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.moeda-pac.destaque { border-color: #fbbf24; box-shadow: 0 0 22px #fbbf2455; }
+.moeda-pac .pac-selo { position: absolute; top: -12px; }
+.moeda-ico { font-size: 54px; filter: drop-shadow(0 4px 10px #0009); }
+.moeda-pac h3 { margin: 0; }
+.moeda-qtd { font-size: 22px; font-weight: 900; color: #fde047; margin: 0; display: flex; flex-direction: column; }
+.moeda-qtd small { font-size: 13px; color: #34d399; font-weight: 700; }
+.moeda-pac button { width: 100%; font-size: 17px; }
+.vip-card { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: linear-gradient(120deg, var(--c2), color-mix(in srgb, var(--c1) 40%, var(--c2))); border: 2px solid #fbbf24; }
+.vip-ico { font-size: 70px; filter: drop-shadow(0 4px 12px #000a); }
+.vip-txt { flex: 1; min-width: 260px; }
+.vip-txt h3 { margin: 0 0 2px; }
+.vip-txt ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.6; }
+.vip-acao { display: flex; flex-direction: column; gap: 8px; align-items: center; min-width: 200px; }

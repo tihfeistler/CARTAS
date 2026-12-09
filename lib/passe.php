@@ -45,7 +45,7 @@ function ps_premio(string $trilha, int $nivel, int $tid): array
     if ($def[0] === 'item') {
         $it = ps_colecao($tid)[$def[1]] ?? null;
         if ($it) {
-            return ['tipo' => 'item', 'item_tipo' => $it[0], 'item' => $it[1], 'nome' => ($it[0] === 'arena' ? 'Arena ' : 'Verso ') . $it[2],
+            return ['tipo' => 'item', 'item_tipo' => $it[0], 'item' => $it[1], 'nome' => (['arena' => 'Arena ', 'avatar' => 'Avatar '][$it[0]] ?? 'Verso ') . $it[2],
                 'icone' => $it[3], 'cor1' => $it[4], 'cor2' => $it[5]];
         }
         $def = ['moedas', 300];

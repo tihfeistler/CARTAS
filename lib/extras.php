@@ -319,9 +319,14 @@ function nm_lista(int $uid): array
         $meus[$r['missao']] = $r;
     }
     $r = [];
-    foreach (config('missoes_nivel') ?? [] as [$id, $nv, $obj, $meta, $moedas, $rar, $texto]) {
+    require_once __DIR__ . '/visual.php';
+    $avs = visual_itens('avatar', true);
+    foreach (config('missoes_nivel') ?? [] as $def) {
+        [$id, $nv, $obj, $meta, $moedas, $rar, $texto] = $def;
+        $av = isset($def[7], $avs[$def[7]]) ? $avs[$def[7]] : null;
         $m = $meus[$id] ?? null;
         $r[] = ['id' => $id, 'nivel' => $nv, 'objetivo' => $obj, 'meta' => $meta, 'premio' => $moedas, 'carta_raridade' => $rar, 'texto' => $texto,
+            'avatar' => $av ? ['tipo' => 'item'] + $av : null,
             'liberada' => $m !== null, 'progresso' => $m ? min((int)$m['progresso'], $meta) : 0, 'resgatada' => $m && (int)$m['resgatada'] === 1];
     }
     return $r;
@@ -340,7 +345,8 @@ function nm_resgatar(int $uid, string $id): array
         falhar('Missão desconhecida.');
     }
     [, , , $meta, $moedas, $rar] = $def;
-    return transacao(function ($pdo) use ($uid, $id, $meta, $moedas, $rar) {
+    $avatar = $def[7] ?? null;
+    return transacao(function ($pdo) use ($uid, $id, $meta, $moedas, $rar, $avatar) {
         $st = $pdo->prepare('SELECT progresso, resgatada FROM missoes_nivel WHERE usuario_id = ? AND missao = ? FOR UPDATE');
         $st->execute([$uid, $id]);
         $m = $st->fetch();
@@ -363,6 +369,14 @@ function nm_resgatar(int $uid, string $id): array
                 dar_carta($uid, $carta);
             }
         }
-        return ['moedas' => $moedas, 'carta' => $carta];
+        $av = null;
+        if ($avatar) {
+            require_once __DIR__ . '/visual.php';
+            if ($item = visual_itens('avatar', true)[$avatar] ?? null) {
+                visual_dar($uid, 'avatar', $avatar);
+                $av = $item['nome'];
+            }
+        }
+        return ['moedas' => $moedas, 'carta' => $carta, 'avatar' => $av];
     });
 }
