@@ -31,7 +31,7 @@ api(function (string $acao, array $in, string $metodo) {
             return ['partida' => partida_atualizar(sala_entrar($uid, (string)($in['codigo'] ?? '')), $uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['status_fila']);
 
 function fila_status(int $uid): array
 {

@@ -3,6 +3,7 @@
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/amigos_test.php http://127.0.0.1:8099
 // Precisa rodar no computador do banco (muda o "visto" direto no banco).
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/amigos.php';
 

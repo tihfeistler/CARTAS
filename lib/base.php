@@ -33,6 +33,8 @@ function responder(array $dados, int $status = 200): void
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
     echo json_encode($dados, JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -43,7 +45,9 @@ function falhar(string $msg, int $status = 400): void
 }
 
 // Roda a ação de um endpoint, transformando erros em JSON.
-function api(callable $acoes): void
+// $leitura = ações que só leem e podem vir por GET; todas as outras exigem POST com o cabeçalho X-Cartas
+// (assim outro site não consegue disparar uma ação pela conta do jogador com um link ou imagem).
+function api(callable $acoes, array $leitura = []): void
 {
     try {
         iniciar_sessao();
@@ -57,6 +61,9 @@ function api(callable $acoes): void
             $entrada = json_decode(file_get_contents('php://input') ?: '{}', true) ?: [];
         }
         $acao = (string)($_GET['acao'] ?? $entrada['acao'] ?? '');
+        if ($metodo !== 'POST' && !in_array($acao, $leitura, true)) {
+            falhar('Use POST.', 405);
+        }
         atualizacoes_vencidas();
         $res = $acoes($acao, $entrada, $metodo);
         responder(['ok' => true] + ($res ?? []));
@@ -96,7 +103,9 @@ function iniciar_sessao(): void
         return;
     }
     session_name('cartas_sessao');
-    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+    ini_set('session.use_strict_mode', '1'); // não aceita um id de sessão inventado por outra pessoa
+    $https = ($_SERVER['HTTPS'] ?? '') !== '' && ($_SERVER['HTTPS'] ?? '') !== 'off';
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/', 'secure' => $https]);
     session_start();
 }
 

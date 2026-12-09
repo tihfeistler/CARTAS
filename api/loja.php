@@ -83,4 +83,4 @@ api(function (string $acao, array $in, string $metodo) {
             return $res + ['usuario' => usuario($uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['pacotes', 'visuais']);

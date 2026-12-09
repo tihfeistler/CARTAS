@@ -29,4 +29,4 @@ api(function (string $acao, array $in, string $metodo) {
             return tn_tela($uid, $t['qual']); // o mesmo torneio, mesmo que o "atual" tenha virado o outro dia
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['tela']);

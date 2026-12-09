@@ -87,4 +87,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['ganhou' => $total, 'usuario' => usuario($uid), 'colecao' => colecao($uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['catalogo', 'minha', 'albuns', 'decks', 'deck_automatico']);

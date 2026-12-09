@@ -542,3 +542,14 @@ CREATE TABLE IF NOT EXISTS atualizacao_itens (
   motivo VARCHAR(200) NOT NULL DEFAULT '',
   UNIQUE (atualizacao_id, carta_id, campo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Proteção contra quem tenta adivinhar senhas e contra criar contas em massa (lib/seguranca.php).
+-- tipo: falha (login errado) ou cadastro. Linhas antigas são apagadas sozinhas.
+CREATE TABLE IF NOT EXISTS tentativas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  tipo VARCHAR(10) NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  login VARCHAR(100) NOT NULL DEFAULT '',
+  criado INT NOT NULL,
+  INDEX (tipo, ip, criado), INDEX (tipo, login, criado)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

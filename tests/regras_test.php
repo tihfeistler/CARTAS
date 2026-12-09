@@ -1,6 +1,7 @@
 <?php
 // Testes das regras puras. Rode: php tests/regras_test.php
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/regras.php';
 

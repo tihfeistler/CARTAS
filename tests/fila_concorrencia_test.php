@@ -2,6 +2,7 @@
 // Fila do Online com vários jogadores ao mesmo tempo: ninguém pode receber erro do banco (deadlock)
 // nem cair em duas partidas. Uso: PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8099 e depois: php tests/fila_concorrencia_test.php http://127.0.0.1:8099
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
 $falhas = 0;

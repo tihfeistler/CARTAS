@@ -163,6 +163,8 @@ $config = [
         ['n40', 40, 'vencer_ranqueado', 100, 3000, 'mitica', 'Vença 100 partidas ranqueadas'],
     ],
     'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
+    // Proteção das contas (lib/seguranca.php): senha errada demais bloqueia por alguns minutos; contas novas por endereço.
+    'seguranca' => ['falhas_conta' => 5, 'falhas_ip' => 20, 'janela_min' => 15, 'cadastros_ip_hora' => 3],
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],

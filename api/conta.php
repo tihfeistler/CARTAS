@@ -3,6 +3,7 @@
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 require __DIR__ . '/../lib/partida.php';
+require __DIR__ . '/../lib/seguranca.php';
 
 api(function (string $acao, array $in, string $metodo) {
     switch ($acao) {
@@ -19,6 +20,10 @@ api(function (string $acao, array $in, string $metodo) {
             if (mb_strlen($senha) < 6) {
                 falhar('A senha precisa ter pelo menos 6 caracteres.');
             }
+            if (mb_strlen($senha) > 200) {
+                falhar('Senha comprida demais.');
+            }
+            seg_antes_cadastro();
             $st = db()->prepare('SELECT nome, email FROM usuarios WHERE nome = ? OR email = ?');
             $st->execute([$nome, $email]);
             if ($r = $st->fetch()) {
@@ -38,18 +43,22 @@ api(function (string $acao, array $in, string $metodo) {
                 $pdo->prepare('INSERT INTO decks (usuario_id, cartas) VALUES (?, ?)')->execute([$uid, json_encode($deck)]);
                 return $uid;
             });
+            seg_cadastrou();
             session_regenerate_id(true);
             $_SESSION['uid'] = $uid;
             return ['usuario' => usuario($uid)];
 
         case 'login':
             $login = trim((string)($in['login'] ?? ''));
+            seg_antes_login($login);
             $st = db()->prepare('SELECT id, senha_hash FROM usuarios WHERE email = ? OR nome = ?');
             $st->execute([strtolower($login), $login]);
             $r = $st->fetch();
-            if (!$r || !password_verify((string)($in['senha'] ?? ''), $r['senha_hash'])) {
+            if (!$r || !password_verify(substr((string)($in['senha'] ?? ''), 0, 400), $r['senha_hash'])) {
+                seg_falhou($login);
                 falhar('Login ou senha incorretos.', 401);
             }
+            seg_acertou($login);
             session_regenerate_id(true);
             $_SESSION['uid'] = (int)$r['id'];
             return ['usuario' => usuario((int)$r['id'])];
@@ -104,4 +113,4 @@ api(function (string $acao, array $in, string $metodo) {
             return rq_tela(usuario_id());
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['eu', 'perfil', 'ranking']);

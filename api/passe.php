@@ -21,4 +21,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['ganhos' => $r, 'passe' => ps_tela($uid), 'usuario' => usuario($uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['tela', 'verificar']);

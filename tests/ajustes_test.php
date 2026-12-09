@@ -3,6 +3,7 @@
 // reaplicando o ajuste por cima do cartas.json. No fim desfaz e apaga tudo o que criou.
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/ajustes_test.php http://127.0.0.1:8099
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';
 

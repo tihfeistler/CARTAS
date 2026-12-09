@@ -54,4 +54,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['status' => $s, 'usuario' => usuario($uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['lista', 'meus', 'trocas', 'repetidas_de']);

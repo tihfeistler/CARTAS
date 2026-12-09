@@ -87,4 +87,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['campeonatos' => campeonatos_lista($uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['novidades', 'atualizacoes', 'missoes', 'campeonatos']);

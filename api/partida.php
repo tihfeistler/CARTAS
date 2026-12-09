@@ -110,7 +110,7 @@ api(function (string $acao, array $in, string $metodo) {
             })];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['estado', 'historia']);
 
 /** Deck do computador: sorteado do catálogo, mais forte conforme o nível. */
 function deck_ia(string $nivel): array

@@ -3,6 +3,7 @@
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/admin_test.php http://127.0.0.1:8099
 // Precisa rodar no computador do banco (promove a conta com "php instalar.php admin=NOME").
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
 $falhas = 0;

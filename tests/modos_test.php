@@ -2,6 +2,7 @@
 // Modos: Online casual (só moedas e XP), Treino (nada em jogo), nível do jogador (XP).
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/modos_test.php http://127.0.0.1:8099
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/partida.php';
 

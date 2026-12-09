@@ -33,4 +33,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['partida' => partida_visao(partida_carregar((int)$in['partida']), $uid)];
     }
     falhar('Ação desconhecida.', 404);
-});
+}, ['lista', 'pulso']);
