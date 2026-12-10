@@ -35,7 +35,7 @@ function tutFormasGanhar() {
   return `<ol class="tut-lista">
     <li><b>Ficar com todas as cartas</b> do rival: a partida acaba na hora.</li>
     <li><b>Acabaram as rodadas</b> (${k.max_rodadas || 40} numa partida normal): ganha quem tiver <b>mais cartas</b>. Número igual é empate.</li>
-    <li><b>O rival desiste</b> (botão 🏳) ou <b>abandona</b>: no Online, quem deixa o tempo acabar 3 vezes perde a partida.</li></ol>`;
+    <li><b>O rival desiste</b> (botão <b>🏳️ Desistir</b>, embaixo da mesa) ou <b>abandona</b>: no Online, quem deixa o tempo acabar 3 vezes perde a partida.</li></ol>`;
 }
 
 function tutPaginas() {

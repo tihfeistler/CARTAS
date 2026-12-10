@@ -746,7 +746,7 @@ async function telaPartida(id) {
       <div id="carta-dele"></div>
       <div class="monte dele"><div class="pilha" id="pilha-dele"></div><div class="monte-txt" id="monte-dele-txt">Monte do rival</div></div>
     </div>
-    <div class="acoes"><button id="desistir" class="discreto">🏳 Desistir</button></div>
+    <div class="acoes"><button id="desistir" class="discreto">🏳️ Desistir</button></div>
   </section>`;
   $('#desistir').onclick = async () => {
     if (!confirmarDesistir()) return;
@@ -770,7 +770,7 @@ function confirmarDesistir() {
   if (b.dataset.confirmar) return true;
   b.dataset.confirmar = '1';
   b.textContent = 'Clique de novo para desistir (conta como derrota)';
-  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = '🏳 Desistir'; } }, 3000);
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = '🏳️ Desistir'; } }, 3000);
   return false;
 }
 
