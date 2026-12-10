@@ -44,6 +44,7 @@ api(function (string $acao, array $in, string $metodo) {
                 return $uid;
             });
             seg_cadastrou();
+            seg_registrar_ip($uid);
             session_regenerate_id(true);
             $_SESSION['uid'] = $uid;
             return ['usuario' => usuario($uid)];
@@ -59,6 +60,7 @@ api(function (string $acao, array $in, string $metodo) {
                 falhar('Login ou senha incorretos.', 401);
             }
             seg_acertou($login);
+            seg_registrar_ip((int)$r['id']);
             session_regenerate_id(true);
             $_SESSION['uid'] = (int)$r['id'];
             return ['usuario' => usuario((int)$r['id'])];

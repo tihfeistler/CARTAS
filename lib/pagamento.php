@@ -125,6 +125,69 @@ function pg_verificar(array $c, ?bool &$aprovou = null): array
     return pg_compra((int)$c['id']);
 }
 
+/**
+ * Estornos: um pagamento aprovado pode ser devolvido depois (reembolso ou contestação no cartão). Sem conferir,
+ * alguém compraria moedas, gastaria e pediria o dinheiro de volta. Confere as compras aprovadas dos últimos
+ * 'dias_estorno' dias; a que foi estornada vira 'estornado', perde as moedas do pacote (até zerar) ou o Passe premium,
+ * e fica anotada nas suspeitas. Chamada pelo painel admin (botão "Conferir estornos") e pelo scripts/backup.php.
+ */
+function pg_conferir_estornos(int $max = 60): array
+{
+    if (!pg_configurado()) {
+        return [];
+    }
+    $dias = (int)(pg_cfg()['dias_estorno'] ?? 120);
+    $st = db()->prepare("SELECT * FROM compras WHERE status = 'aprovado' AND liberado_por IS NULL AND criado > ? ORDER BY id DESC LIMIT " . max(1, min(500, $max)));
+    $st->execute([time() - 86400 * $dias]);
+    $achados = [];
+    foreach ($st->fetchAll() as $c) {
+        [$cod, $r] = pg_http('GET', '/v1/payments/search?' . http_build_query(['external_reference' => $c['referencia'], 'sort' => 'date_created', 'criteria' => 'desc']));
+        if ($cod >= 300) {
+            continue;
+        }
+        $aprovado = false;
+        $estorno = null;
+        foreach ($r['results'] ?? [] as $p) {
+            if (($p['external_reference'] ?? '') !== $c['referencia']) {
+                continue;
+            }
+            $s = (string)($p['status'] ?? '');
+            $aprovado = $aprovado || $s === 'approved';
+            if (in_array($s, ['refunded', 'charged_back'], true)) {
+                $estorno = $p;
+            }
+        }
+        if (!$estorno || $aprovado) { // ainda há um pagamento aprovado valendo
+            continue;
+        }
+        $feito = transacao(function ($pdo) use ($c, $estorno) {
+            $up = $pdo->prepare("UPDATE compras SET status = 'estornado', obs = LEFT(CONCAT(COALESCE(obs, ''), ' | estornado: ', ?), 200), atualizado = ? WHERE id = ? AND status = 'aprovado'");
+            $up->execute([(string)($estorno['status'] ?? ''), time(), $c['id']]);
+            if ($up->rowCount() !== 1) {
+                return null;
+            }
+            $tirou = 0;
+            if (str_starts_with((string)$c['produto'], 'moedas-')) {
+                require_once __DIR__ . '/moedas_pagas.php';
+                $pac = mp_pacotes()[substr((string)$c['produto'], 7)] ?? null;
+                if ($pac && str_contains((string)$c['obs'], 'moedas creditadas')) {
+                    $tirou = $pac['moedas'] + $pac['bonus'];
+                    $pdo->prepare('UPDATE usuarios SET moedas = GREATEST(0, moedas - ?) WHERE id = ?')->execute([$tirou, (int)$c['usuario_id']]);
+                }
+            } elseif ($c['produto'] === 'passe') {
+                $pdo->prepare('UPDATE passe SET premium = 0 WHERE usuario_id = ? AND temporada_id = ?')->execute([(int)$c['usuario_id'], (int)$c['temporada_id']]);
+            }
+            require_once __DIR__ . '/seguranca.php';
+            seg_anotar('estorno', (int)$c['usuario_id'], null, "compra {$c['id']} ({$c['produto']}) estornada no Mercado Pago" . ($tirou ? ", -$tirou moedas" : ''));
+            return ['id' => (int)$c['id'], 'produto' => $c['produto'], 'moedas_tiradas' => $tirou];
+        });
+        if ($feito) {
+            $achados[] = $feito;
+        }
+    }
+    return $achados;
+}
+
 /** Compras para o painel admin (mais novas primeiro), com o nome do jogador. */
 function pg_lista(int $limite = 100): array
 {

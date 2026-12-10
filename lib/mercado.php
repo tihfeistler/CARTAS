@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/cartas.php';
 require_once __DIR__ . '/extras.php';
+require_once __DIR__ . '/seguranca.php';
 
 function mc_cfg(): array
 {
@@ -48,6 +49,7 @@ function mc_nome_carta(string $id): string
 
 function mc_anunciar(int $uid, string $cartaId, int $preco): int
 {
+    seg_pode_negociar($uid); // nível mínimo (contas falsas novas não vendem)
     if (!isset(catalogo()[$cartaId])) {
         falhar('Carta não encontrada.');
     }
@@ -85,6 +87,12 @@ function mc_cancelar(int $uid, int $id): void
 /** Compra: a carta vai para o comprador e as moedas (menos a taxa) para o vendedor. */
 function mc_comprar(int $uid, int $id): array
 {
+    seg_pode_negociar($uid);
+    $st = db()->prepare('SELECT vendedor_id FROM mercado WHERE id = ?');
+    $st->execute([$id]);
+    if ($vend = $st->fetchColumn()) {
+        seg_pode_negociar($uid, (int)$vend); // vendedor e comprador do mesmo dono: não
+    }
     return transacao(function ($pdo) use ($uid, $id) {
         $st = $pdo->prepare("SELECT * FROM mercado WHERE id = ? AND status = 'aberto' FOR UPDATE");
         $st->execute([$id]);
@@ -189,6 +197,7 @@ function troca_propor(int $uid, string $paraNome, string $dou, string $quero, in
     if ($para['id'] === $uid) {
         falhar('Escolha outro jogador.');
     }
+    seg_pode_negociar($uid, $para['id']);
     $cat = catalogo();
     if (!isset($cat[$dou]) || !isset($cat[$quero])) {
         falhar('Escolha a carta que você dá e a que você quer.');
@@ -226,6 +235,13 @@ function troca_propor(int $uid, string $paraNome, string $dou, string $quero, in
 /** Aceitar, recusar (quem recebeu) ou cancelar (quem propôs). */
 function troca_resolver(int $uid, int $id, string $acao): string
 {
+    if ($acao === 'aceitar') {
+        $st = db()->prepare('SELECT de_id FROM trocas WHERE id = ? AND para_id = ?');
+        $st->execute([$id, $uid]);
+        if ($de = $st->fetchColumn()) {
+            seg_pode_negociar($uid, (int)$de);
+        }
+    }
     return transacao(function ($pdo) use ($uid, $id, $acao) {
         $st = $pdo->prepare("SELECT * FROM trocas WHERE id = ? AND status = 'pendente' FOR UPDATE");
         $st->execute([$id]);

@@ -314,11 +314,18 @@ function partida_premiar(array &$p): void
     $p['estado']['premios'] = [];
     $pontosAntes = array_map(fn($u) => usuario($u)['pontos'], $lados); // os dois antes de mudar (ranqueado proporcional)
     $pontosAntes[2] ??= (int)($p['estado']['bot']['pontos'] ?? $pontosAntes[1]); // contra o "jogador" automático: os pontos dele
+    $anti = config('antitrapaca') ?? [];
+    $repetida = partida_rival_repetido($p); // Online contra a mesma pessoa muitas vezes no dia: não vale prêmio
+    if ($repetida) {
+        $p['estado']['sem_premio'] = 'mesmo_rival';
+    }
     foreach ($lados as $lado => $uid) {
         $v = $fim['vencedor'];
         $res = $v === 0 ? 'empates' : ($v === $lado ? 'vitorias' : 'derrotas');
         $moedas = $res === 'vitorias' ? $premioV : ($res === 'derrotas' ? $premioD : intdiv($premioV + $premioD, 2));
-        if ($fim['motivo'] === 'abandono' && $res === 'derrotas') {
+        // Quem desistiu ou abandonou não ganha nada (nem conta missão): "começa e desiste" não junta moedas.
+        $saiu = $res === 'derrotas' && ($fim['motivo'] === 'abandono' || ($fim['motivo'] === 'desistencia' && empty($anti['desistencia_paga'])));
+        if ($saiu || $repetida) {
             $moedas = 0;
         }
         $dq = $res === 'vitorias' ? dq_bonus_partida($p['estado'], $lado) : 0; // anime da semana no deck
@@ -327,15 +334,17 @@ function partida_premiar(array &$p): void
         if ($bonus > 0 && $moedas > 0) {
             $moedas = (int)round($moedas * (1 + $bonus / 100));
         }
-        missoes_registrar($uid, 'jogar');
         $stats = $p['estado']['stats'][(string)$lado] ?? [];
-        missoes_registrar($uid, 'rodadas', (int)($stats['rodadas'] ?? 0));
-        missoes_registrar($uid, 'usar_golpe', (int)($stats['golpes'] ?? 0));
-        missoes_registrar($uid, 'sinergia', (int)($stats['sinergia'] ?? 0));
-        if (empty($p['estado']['tutorial']) && empty($p['estado']['treino'])) {
+        if (!$saiu && !$repetida) {
+            missoes_registrar($uid, 'jogar');
+            missoes_registrar($uid, 'rodadas', (int)($stats['rodadas'] ?? 0));
+            missoes_registrar($uid, 'usar_golpe', (int)($stats['golpes'] ?? 0));
+            missoes_registrar($uid, 'sinergia', (int)($stats['sinergia'] ?? 0));
+        }
+        if (empty($p['estado']['tutorial']) && empty($p['estado']['treino']) && !$saiu && !$repetida) {
             et_registrar_partida($uid, $p['estado'], $lado, $res === 'vitorias');
         }
-        if ($res === 'vitorias') {
+        if ($res === 'vitorias' && !$repetida) {
             missoes_registrar($uid, 'vencer');
             if (in_array($p['modo'], ['ia', 'online'], true)) {
                 missoes_registrar($uid, 'vencer_' . $p['modo']);
@@ -352,7 +361,7 @@ function partida_premiar(array &$p): void
         }
         $pontos = 0;
         $rq = 0;
-        if ($p['modo'] === 'online' && !$casual) { // ranqueado
+        if ($p['modo'] === 'online' && !$casual && !$repetida) { // ranqueado
             $pontos = rq_pontos_partida($pontosAntes[$lado], $pontosAntes[3 - $lado], $res);
             $rq = 1;
         }
@@ -369,12 +378,14 @@ function partida_premiar(array &$p): void
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
-        [$xp, $subiu, $moedasNivel] = $p['modo'] === 'sala' || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
+        [$xp, $subiu, $moedasNivel] = $p['modo'] === 'sala' || $repetida || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
             ? [0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador
         // Passe da temporada: toda partida conta, menos Sala, Tutorial e desistência/abandono.
-        $passe = $p['modo'] === 'sala' || !empty($p['estado']['tutorial']) || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
+        $passe = $p['modo'] === 'sala' || $repetida || !empty($p['estado']['tutorial']) || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
             ? null : ps_ganhar($uid, $res);
-        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos] + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + ($ev ? ['evento_tema' => $ev] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
+        $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos]
+            + ($repetida ? ['sem_premio' => 'Vocês já jogaram ' . (int)$anti['mesmo_rival_dia'] . ' vezes hoje um contra o outro: esta partida não vale prêmio.'] : [])
+            + ($saiu && $fim['motivo'] === 'desistencia' ? ['sem_premio' => 'Quem desiste não ganha moedas.'] : []) + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + ($ev ? ['evento_tema' => $ev] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
             + ($p['modo'] === 'online' && !$casual ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : [])
             + ($passe && $passe['pontos'] ? ['passe' => $passe] : [])
             + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];
@@ -387,6 +398,27 @@ function partida_premiar(array &$p): void
     }
     db()->prepare('UPDATE partidas SET recompensa_paga = 1 WHERE id = ?')->execute([$p['id']]);
     $p['recompensa_paga'] = 1;
+}
+
+/**
+ * Online entre duas pessoas: já jogaram 'mesmo_rival_dia' partidas hoje uma contra a outra? Então esta não vale
+ * moedas, pontos, XP nem missões (evita duas contas combinadas passando vitórias uma para a outra).
+ */
+function partida_rival_repetido(array $p): bool
+{
+    $max = (int)(config('antitrapaca')['mesmo_rival_dia'] ?? 0);
+    if ($max <= 0 || $p['modo'] !== 'online' || $p['j2'] === null || isset($p['estado']['torneio'])) {
+        return false;
+    }
+    $st = db()->prepare("SELECT COUNT(*) FROM partidas WHERE modo = 'online' AND id < ? AND criado_em >= CURDATE()
+        AND ((j1 = ? AND j2 = ?) OR (j1 = ? AND j2 = ?))");
+    $st->execute([$p['id'], $p['j1'], $p['j2'], $p['j2'], $p['j1']]);
+    if ((int)$st->fetchColumn() < $max) {
+        return false;
+    }
+    require_once __DIR__ . '/seguranca.php';
+    seg_anotar('mesmo_rival', (int)$p['j1'], (int)$p['j2'], 'partida ' . $p['id']);
+    return true;
 }
 
 /** Resposta da partida do ponto de vista de um jogador. */
@@ -489,6 +521,21 @@ function partida_atualizar(int $id, int $uid, ?callable $mudar = null): array
         }
         return partida_visao($p, $uid);
     });
+}
+
+/**
+ * Trava de "partida nova" do jogador até o fim do pedido: dois pedidos de partida nova ao mesmo tempo esperam um
+ * pelo outro, e o segundo já vê a partida do primeiro (partida_em_andamento). O MySQL solta a trava sozinho no fim.
+ * Também tira o jogador da fila do Online.
+ */
+function partida_trava_nova(int $uid): void
+{
+    $st = db()->prepare('SELECT GET_LOCK(?, 5)');
+    $st->execute(['cartas_nova_' . $uid]);
+    if ((int)$st->fetchColumn() !== 1) {
+        falhar('Já estamos abrindo uma partida para você. Espere um instante.', 429);
+    }
+    db()->prepare('DELETE FROM fila WHERE usuario_id = ?')->execute([$uid]);
 }
 
 function partida_em_andamento(int $uid): ?int
