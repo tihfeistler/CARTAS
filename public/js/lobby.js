@@ -77,7 +77,7 @@ function telaLobby() {
         <li><b>Visual:</b> na Loja você escolhe a arena (o fundo da partida) e o verso das suas cartas. É só aparência, não muda o jogo.</li>
         <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${Object.entries(S.catalogo.sinergia || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia)) ? '+' : ''} cartas = +${p}%`).join(', ')} em todos os atributos delas. Cartas do mesmo <b>grupo</b> (Akatsuki, Kage, Bando do Chapéu de Palha...) somam mais: ${Object.entries(S.catalogo.sinergia_grupo || {}).map(([n, p]) => `${n}${n == Math.max(...Object.keys(S.catalogo.sinergia_grupo || { 0: 0 })) ? '+' : ''} = +${p}%`).join(', ')} por grupo, até +${S.catalogo.sinergia_teto || 6}% no total.</li>
         <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★ (Lendária, Mítica e Divina: de 2 em 2). Cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
-        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 30} rodadas.</li>
+        <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 40} rodadas.</li>
       </ul>
     </details>
   </section>`;

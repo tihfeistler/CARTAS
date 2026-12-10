@@ -30,7 +30,7 @@ Tema: personagens de anime conhecidos, só com os nomes. O jogo roda localmente,
 - Sinergia de anime: cartas do mesmo anime no deck ganham bônus em todos os atributos: 2 cartas +3%, 3 +6%, 4 +9%, 5 ou mais +12%.
 - Estrelas: cada carta da coleção vai de 1 a 5 estrelas; cada estrela acima de 1 dá +2% em todos os atributos (5★ = +8%). No difícil, as cartas do computador têm 3★.
 - Todos os bônus se multiplicam (elemento, sinergia, estrelas e golpe). Valores em `config.php`.
-- Fim: quem ficar sem cartas perde. Depois de 30 rodadas, vence quem tiver mais cartas.
+- Fim: quem ficar sem cartas perde. Depois de 40 rodadas, vence quem tiver mais cartas.
 - As cartas "ganhas" na partida voltam para o dono no fim. Ninguém perde cartas da coleção jogando.
 
 ## Modos

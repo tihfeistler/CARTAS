@@ -34,7 +34,7 @@ function tutFormasGanhar() {
   const k = S.catalogo;
   return `<ol class="tut-lista">
     <li><b>Ficar com todas as cartas</b> do rival: a partida acaba na hora.</li>
-    <li><b>Acabaram as rodadas</b> (${k.max_rodadas || 30} numa partida normal): ganha quem tiver <b>mais cartas</b>. Número igual é empate.</li>
+    <li><b>Acabaram as rodadas</b> (${k.max_rodadas || 40} numa partida normal): ganha quem tiver <b>mais cartas</b>. Número igual é empate.</li>
     <li><b>O rival desiste</b> (botão 🏳) ou <b>abandona</b>: no Online, quem deixa o tempo acabar 3 vezes perde a partida.</li></ol>`;
 }
 
@@ -47,7 +47,7 @@ function tutPaginas() {
   return [
     { icone: '🎯', titulo: 'O objetivo e as rodadas', html: `<p>Cada jogador tem um <b>monte de ${k.tamanho_deck} cartas</b> (o deck). Em cada rodada os dois mostram a carta de cima e comparam <b>um atributo</b>.
       Quem tiver o valor maior <b>vence a rodada e leva as duas cartas</b>.</p>
-      <p>Uma partida normal tem até <b>${k.max_rodadas || 30} rodadas</b>. Aqui no tutorial são ${5} cartas para cada um e até 8 rodadas.</p>
+      <p>Uma partida normal tem até <b>${k.max_rodadas || 40} rodadas</b>. Aqui no tutorial são ${5} cartas para cada um e até 8 rodadas.</p>
       <p><b>Formas de ganhar a partida:</b></p>${tutFormasGanhar()}` },
     { icone: '🃏', titulo: 'A carta', carta: c, html: `<ul class="tut-lista">
       <li><b>Código ${esc(c.codigo)}</b>: o número é o grupo de força e a letra a posição no grupo. As do <b>grupo A</b> (letra A) derrubam a carta Mestre.</li>

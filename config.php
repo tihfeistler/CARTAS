@@ -17,7 +17,7 @@ $config = [
     // Pontos do deck: cada carta custa pela raridade; o deck inteiro não pode passar do limite.
     'deck_max_divinas' => 1,
     'golpe_max' => 10,  // teto do bônus % de um golpe (golpes acima disso são cortados)
-    'max_rodadas' => 30,           // depois disso vence quem tiver mais cartas
+    'max_rodadas' => 40,           // depois disso vence quem tiver mais cartas
     // Energia: +1 a cada N rodadas para os dois; quem perde X rodadas seguidas ganha +1 extra a cada derrota seguida
     // a partir da X-ésima (2ª, 3ª, 4ª...). Vencer uma rodada zera a sequência. Empate não muda a sequência.
     'energia_cada' => 2,

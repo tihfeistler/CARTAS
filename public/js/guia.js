@@ -14,7 +14,7 @@ function guiaSecoes() {
       <ol><li>Quem está na vez escolhe <b>um dos 6 atributos</b> da própria carta (sem ver a do rival).</li>
         <li>Comparam o atributo, já com os bônus. O <b>maior vence</b> e leva as duas cartas para o fim do monte.</li>
         <li>Quem venceu escolhe o atributo da próxima rodada. Empate: as cartas ficam na mesa e vão para quem vencer a seguinte.</li></ol>
-      <p>A partida acaba quando alguém fica com <b>todas as cartas</b> ou depois de <b>${k.max_rodadas || 30} rodadas</b> (vence quem tiver mais cartas). Quem começa sai no <b>par ou ímpar</b>.</p>
+      <p>A partida acaba quando alguém fica com <b>todas as cartas</b> ou depois de <b>${k.max_rodadas || 40} rodadas</b> (vence quem tiver mais cartas). Quem começa sai no <b>par ou ímpar</b>.</p>
       <p>No Online você tem ${k.seg_por_jogada || 25} s para jogar; se o tempo acabar, o jogo escolhe por você.</p>`],
     ['carta', '🃏', 'A carta', `
       <ul><li><b>Código</b> (ex.: 3B): o número é o grupo de força e a letra a posição. O <b>grupo A</b> é o único que derruba a carta Mestre.</li>
