@@ -96,6 +96,9 @@ async function comecarTutorial(botao) {
 
 function fecharCoach() {
   $('#coach')?.remove();
+  $('#coach-modal')?.remove();
+  TUT_FILA = [];
+  TUT_ULTIMA = '';
   document.querySelectorAll('.tut-alvo').forEach((x) => x.classList.remove('tut-alvo'));
 }
 
@@ -201,9 +204,48 @@ function coachTutorial(p, g, momento) {
     txt = antes + (d ? d[1] : 'Agora é com você: vença as rodadas que faltam!');
     if (d && d[2]) alvo(d[2]);
   }
-  c.innerHTML = `<div class="coach-topo" data-coach-min title="Clique para minimizar ou abrir"><span>🎓 Treinador${titulo ? ` · ${titulo}` : ''}</span>
+  const html = `<div class="coach-topo" data-coach-min title="Clique para minimizar ou abrir"><span>🎓 Treinador${titulo ? ` · ${titulo}` : ''}</span>
       ${passo ? `<small>Passo ${passo} de ${TUT_PASSOS}</small>` : ''}<i class="coach-min">▾</i></div>
     ${passo ? `<div class="coach-barra"><i style="width:${Math.round(100 * passo / TUT_PASSOS)}%"></i></div>` : ''}
     <div class="coach-corpo"><p>${txt}</p>${extra}</div>`;
+  c.innerHTML = html;
   if (momento === 'fim') c.classList.remove('minimo');
+  tutExplicar(html, [momento, rod, titulo, passo, txt].join('|'));
+}
+
+// Cada explicação nova aparece primeiro no MEIO da tela, com o resto do jogo bloqueado, e só segue no botão
+// "Compreendi". Depois ela fica pequena no canto (para reler) e o jogador faz a ação destacada.
+// Se chegarem várias seguidas (ex.: resultado da rodada e a vez seguinte), elas entram numa fila.
+let TUT_FILA = [];
+let TUT_ULTIMA = '';
+function tutExplicar(html, chave) {
+  if (chave === TUT_ULTIMA || TUT_FILA.some((x) => x.chave === chave)) return;
+  TUT_ULTIMA = chave;
+  TUT_FILA.push({ html, chave });
+  if (!$('#coach-modal')) tutProxima();
+}
+function tutProxima() {
+  const item = TUT_FILA.shift();
+  const canto = $('#coach');
+  if (!item) {
+    $('#coach-modal')?.remove();
+    if (canto) canto.hidden = false;
+    return;
+  }
+  if (canto) canto.hidden = true;
+  let m = $('#coach-modal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'coach-modal';
+    document.body.appendChild(m);
+    // o fundo escuro segura todos os cliques: só a caixa do treinador funciona
+    m.addEventListener('click', (e) => {
+      if (e.target.closest('[data-compreendi]')) { e.stopPropagation(); tutProxima(); return; }
+      if (!e.target.closest('[data-ir]')) e.stopPropagation();
+    });
+  }
+  m.innerHTML = `<div class="coach-caixa">${item.html.replace('data-coach-min', '')}
+    <div class="coach-ok"><button class="principal" data-compreendi>Compreendi ✓</button></div></div>`;
+  m.querySelector('.coach-min')?.remove();
+  m.querySelector('[data-compreendi]').focus();
 }
