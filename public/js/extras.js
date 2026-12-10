@@ -742,7 +742,7 @@ async function admJogadores() {
 }
 
 // ---------- Passe premium: compras pelo Mercado Pago e liberação à mão ----------
-const COMPRA_STATUS = { pendente: '⏳ Esperando pagamento', aprovado: '✅ Pago', recusado: '❌ Recusado', expirado: '⌛ Expirou', liberado: '🎁 Liberado pelo admin', retirado: '↩️ Retirado pelo admin' };
+const COMPRA_STATUS = { pendente: '⏳ Esperando pagamento', aprovado: '✅ Pago', estornado: '↩️ Estornado (devolvido)', recusado: '❌ Recusado', expirado: '⌛ Expirou', liberado: '🎁 Liberado pelo admin', retirado: '↩️ Retirado pelo admin' };
 async function admCompras() {
   const j = await api('admin', 'compras', { _get: {} });
   const real = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -758,11 +758,16 @@ async function admCompras() {
       <input name="nome" list="dl-jog-pg" placeholder="Nome do jogador" required><input name="obs" placeholder="Observação (ex.: pagou por Pix direto)" maxlength="200">
       <button class="principal" name="dar" value="1">👑 Dar premium</button><button name="dar" value="0">Tirar</button></form>
     <datalist id="dl-jog-pg"></datalist>
-    <h3>Histórico</h3>
+    <h3>Histórico <button id="adm-estornos" title="Pergunta ao Mercado Pago se algum pagamento aprovado foi devolvido (reembolso ou contestação)">↩️ Conferir estornos</button></h3>
     <table class="ranking adm-tab"><tr><th>Quando</th><th>Jogador</th><th>Valor</th><th>Situação</th><th>Detalhe</th><th></th></tr>
     ${j.compras.map((c) => `<tr><td>${new Date(c.criado * 1000).toLocaleString('pt-BR')}</td><td><b>${esc(c.jogador)}</b><br><small>${String(c.produto).startsWith('moedas-') ? '🪙 Pacote de moedas' : '👑 Passe premium'}</small></td><td>${c.valor ? real(c.valor) : '-'}</td>
       <td>${COMPRA_STATUS[c.status] || esc(c.status)}</td><td><small>${c.pagamento ? `Pagamento MP ${esc(c.pagamento)}` : ''}${c.admin ? `por ${esc(c.admin)}` : ''}${c.obs ? ` · ${esc(c.obs)}` : ''}</small></td>
-      <td>${c.status === 'pendente' ? `<button data-pg-ver="${c.id}">Conferir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="sub">Nenhuma compra ainda.</td></tr>'}</table>`;
+      <td>${c.status === 'pendente' ? `<button data-pg-ver="${c.id}">Conferir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="sub">Nenhuma compra ainda.</td></tr>'}</table>
+    <h3>🛡️ Proteção contra trapaça</h3>
+    <p class="sub">Tentativas barradas: negociação entre contas da mesma conexão e partidas demais contra o mesmo rival no dia.</p>
+    <table class="ranking adm-tab"><tr><th>Quando</th><th>O quê</th><th>Conta</th><th>Outra conta</th><th>Detalhe</th></tr>
+    ${(j.suspeitas || []).map((x) => `<tr><td>${new Date(x.criado * 1000).toLocaleString('pt-BR')}</td><td>${{ negociacao: '🤝 Mercado/troca', mesmo_rival: '⚔️ Mesmo rival', estorno: '↩️ Estorno' }[x.tipo] || esc(x.tipo)}</td>
+      <td>${esc(x.conta || '-')}</td><td>${esc(x.outra || '-')}</td><td><small>${esc(x.obs)}</small></td></tr>`).join('') || '<tr><td colspan="5" class="sub">Nada suspeito até agora.</td></tr>'}</table>`;
   api('admin', 'jogadores', { _get: {} }).then((r) => { $('#dl-jog-pg').innerHTML = r.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join(''); }).catch(() => {});
   const f = $('#adm-lib');
   f.onsubmit = async (e) => {
@@ -771,6 +776,13 @@ async function admCompras() {
     try {
       const r = await api('admin', 'liberar_premium', { nome: f.nome.value, obs: f.obs.value, dar });
       aviso(`${r.jogador}: premium ${r.premium ? 'liberado' : 'retirado'}.`, 'ok');
+      admCompras();
+    } catch (err) { aviso(err.message); }
+  };
+  $('#adm-estornos').onclick = async () => {
+    try {
+      const r = await api('admin', 'conferir_estornos', {});
+      aviso(r.estornos.length ? `${r.estornos.length} estorno(s): moedas ou premium retirados.` : 'Nenhum pagamento estornado.', 'ok');
       admCompras();
     } catch (err) { aviso(err.message); }
   };

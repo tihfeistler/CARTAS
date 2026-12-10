@@ -56,7 +56,7 @@ db()->exec('DELETE FROM colecao WHERE usuario_id IN (' . implode(',', $uid) . ')
 dar_carta($uid['a'], $X, 3);
 dar_carta($uid['a'], $Z, 1);
 dar_carta($uid['b'], $Y, 2);
-db()->exec('UPDATE usuarios SET moedas = 1000 WHERE id IN (' . implode(',', $uid) . ')');
+db()->exec('UPDATE usuarios SET moedas = 1000, xp = 1000 WHERE id IN (' . implode(',', $uid) . ')'); // nível 5: o mercado abre no nível 3
 
 // ---- Mercado ----
 $m = chamar($jar['a'], 'mercado', 'meus');

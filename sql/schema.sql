@@ -634,3 +634,30 @@ CREATE TABLE IF NOT EXISTS carta_tags (
   tags VARCHAR(500) NOT NULL,            -- JSON: lista de grupos, por exemplo Akatsuki e Vila da Folha
   criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Limite de requisições por conta e por endereço (lib/seguranca.php seg_limite). Tabela na memória: zera quando o MySQL reinicia.
+CREATE TABLE IF NOT EXISTS limites (
+  chave VARCHAR(60) PRIMARY KEY,
+  janela INT NOT NULL,
+  n INT NOT NULL
+) ENGINE=MEMORY;
+
+-- Endereços de onde cada conta jogou (por dia). Contas que dividem endereço não negociam entre si nem se enfrentam no Online.
+CREATE TABLE IF NOT EXISTS usuario_ips (
+  usuario_id INT NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  visto DATE NOT NULL,
+  PRIMARY KEY (usuario_id, ip),
+  INDEX (ip)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tentativas barradas pela proteção contra trapaça (o admin vê na aba de compras e segurança).
+CREATE TABLE IF NOT EXISTS suspeitas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  tipo VARCHAR(20) NOT NULL,
+  usuario_id INT NOT NULL,
+  outro_id INT NULL,
+  obs VARCHAR(255) NOT NULL DEFAULT '',
+  criado INT NOT NULL,
+  INDEX (criado)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

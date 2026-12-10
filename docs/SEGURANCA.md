@@ -14,9 +14,41 @@ O que já protege o jogo (revisão de 09/12/2026):
 - **Textos na tela.** Nomes e textos passam por `esc()` antes de ir para o HTML. O nome de jogador aceita só letras, números, espaço, ponto, hífen e _.
 - **Segredos.** O token do Mercado Pago fica só em `config.local.php`, fora do git.
 
+
+O que entrou na preparação para o servidor público (10/12/2026):
+
+- **Limite de pedidos.** Cada conta pode fazer até 120 pedidos à API a cada 10 segundos, e cada endereço até 300. O jogo normal fica bem abaixo disso (a partida consulta 1 vez por segundo). Um robô clicando sem parar recebe "espere alguns segundos" (429). No próprio computador (localhost) não há limite. Números em `config.php`, em `seguranca`.
+- **Desistir não paga.** Antes, quem desistia ganhava o prêmio de derrota (5 a 25 moedas). Dava para abrir uma partida e desistir na hora, sem parar, para juntar moedas e avançar missões. Agora quem desiste ou abandona não ganha moedas, XP, Passe nem missões (config `antitrapaca.desistencia_paga`).
+- **Uma partida por vez de verdade.** Dois cliques no mesmo instante (ou duas abas) abriam duas partidas. Agora o pedido de partida nova trava o jogador até terminar, e quem já está numa partida não é pareado no Online.
+- **Contas do mesmo dono.** O jogo guarda de quais endereços cada conta jogou (`usuario_ips`). Contas que usaram a mesma conexão nos últimos 30 dias não compram uma da outra no Mercado, não trocam entre si e não se enfrentam no Online. Isso evita criar contas falsas para passar moedas e cartas para a principal. A tentativa fica anotada no Admin, na aba "💳 Passe e compras", em "🛡️ Proteção contra trapaça". Atenção: duas pessoas da mesma casa também ficam impedidas de negociar entre si. Para desligar, use `'antitrapaca' => ['dias_ligadas' => 0]` no `config.local.php`.
+- **Mercado a partir do nível 3.** Conta recém-criada não anuncia, não compra e não troca (config `antitrapaca.nivel_mercado`).
+- **Mesmo rival no dia.** No Online, a partir da 6ª partida no mesmo dia contra a mesma pessoa, a partida não vale moedas, pontos, XP nem missões (config `antitrapaca.mesmo_rival_dia`). O torneio não entra nessa conta.
+- **Estornos do Mercado Pago.** Um pagamento aprovado pode ser devolvido depois (reembolso ou contestação no cartão). O botão "↩️ Conferir estornos" no Admin e o backup diário perguntam ao Mercado Pago: a compra estornada vira "Estornado", o jogador perde as moedas do pacote (até zerar) ou o Passe premium, e fica anotado.
+- **Muita gente ao mesmo tempo.** Com dezenas de jogadores abrindo pacotes juntos, o MySQL às vezes desfazia uma compra para destravar outra (deadlock) e o jogador via "Erro no banco de dados". Agora o jogo tenta de novo sozinho (até 4 vezes).
+- **Proxy.** O cabeçalho `X-Forwarded-For` só é aceito vindo de um proxy listado em `seguranca.proxies`. Um pedido que passou por proxy nunca conta como "localhost" (nem no `instalar.php`).
+
+## Backup
+
+- `php scripts/backup.php` grava `backups/cartas-AAAA-MM-DD-HHMM.sql.gz` com o banco inteiro e guarda os 14 mais novos (config `backup`). Dá para rodar com gente jogando: o backup tira uma "foto" do banco num instante só. Com `--imagens`, também guarda a pasta `img/` (imagens das cartas, avatares e fundos) num `.zip`.
+- No XAMPP, `scripts\backup.bat` faz isso com um clique. Para rodar todo dia sozinho, abra o Agendador de Tarefas do Windows, crie uma tarefa básica diária e escolha o `backup.bat` (o MySQL precisa estar ligado na hora).
+- No servidor Linux, use o cron: `30 4 * * * php /caminho/do/jogo/scripts/backup.php --imagens`.
+- Para voltar um backup: `php scripts/restaurar.php backups/cartas-....sql.gz`. Ele confere se o arquivo está inteiro, pede para digitar SIM e faz um backup do estado atual antes de trocar.
+- A pasta `backups/` fica fora do git e é bloqueada para o navegador. Guarde também uma cópia FORA do servidor (Google Drive, HD externo): se o disco do servidor quebrar, o backup vai junto.
+
+## Teste com várias contas
+
+`tests/carga_test.php` cria 24 contas (ou o número que você passar) e faz tudo ao mesmo tempo: 12 cliques em pacote com moedas para 3, 8 cliques no prêmio de login, todos tentando comprar o mesmo anúncio enquanto o dono cancela, aceitar e cancelar uma troca juntos, partidas contra o computador e Online simultâneas com um backup rodando, contas da mesma conexão, mesmo rival, pagamento conferido 10 vezes e estorno. Confere que nada paga duas vezes, que nenhuma carta ou moeda aparece ou some, e que o servidor não dá erro.
+
+```
+php -S 127.0.0.1:8099                                   # ou o Apache do XAMPP
+php tests/carga_test.php http://127.0.0.1:8099 40      # no XAMPP: http://localhost/cartas
+```
+
 ## Antes de colocar num servidor público
 
 - Use HTTPS (o cookie fica `Secure` sozinho).
-- Se o servidor ficar atrás de um proxy (Cloudflare ou nginx), o endereço do jogador vem em outro cabeçalho. Ajuste `seg_ip()` em `lib/seguranca.php`, e a checagem de "localhost" do `instalar.php`, para não tratar todo mundo como local.
+- Se o servidor ficar atrás de um proxy (Cloudflare ou nginx), ponha o endereço do proxy em `'seguranca' => ['proxies' => ['127.0.0.1']]` no `config.local.php`. Sem isso, todos os jogadores parecem o mesmo endereço: o limite de pedidos e a regra de "contas do mesmo dono" passariam a valer para todo mundo junto.
+- Ligue o backup diário (acima) e guarde cópias fora do servidor.
+- No `php.ini` do servidor: `display_errors = Off` e `expose_php = Off`.
 - Troque a senha do MySQL (no XAMPP o padrão é root sem senha) e coloque-a em `config.local.php`.
 - Confira se o Apache lê o `.htaccess` (`AllowOverride All`). Se for nginx, bloqueie as mesmas pastas na configuração.

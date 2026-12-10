@@ -288,12 +288,17 @@ api(function (string $acao, array $in, string $metodo) {
             $t = rq_temporada();
             return ['compras' => pg_lista(), 'configurado' => pg_configurado(), 'preco' => (float)pg_cfg()['preco_passe'],
                 'temporada' => $t['nome'], 'tema' => ps_tema($t['id'])['nome'],
-                'premium' => (int)db()->query('SELECT COUNT(*) FROM passe WHERE premium = 1 AND temporada_id = ' . (int)$t['id'])->fetchColumn()];
+                'premium' => (int)db()->query('SELECT COUNT(*) FROM passe WHERE premium = 1 AND temporada_id = ' . (int)$t['id'])->fetchColumn(),
+                'suspeitas' => adm_suspeitas()];
 
         case 'liberar_premium': // dá (ou tira) o Passe premium da temporada atual de um jogador
             $post();
             require_once __DIR__ . '/../lib/passe.php';
             return ps_liberar(usuario_id(), (string)($in['nome'] ?? ''), !isset($in['dar']) || !empty($in['dar']), (string)($in['obs'] ?? ''));
+
+        case 'conferir_estornos': // pagamentos aprovados que foram devolvidos depois: tira as moedas ou o premium
+            $post();
+            return ['estornos' => pg_conferir_estornos(200)];
 
         case 'verificar_compra': // pergunta de novo ao Mercado Pago por uma compra pendente
             $post();
@@ -686,3 +691,15 @@ api(function (string $acao, array $in, string $metodo) {
     }
     falhar('Ação desconhecida.', 404);
 }, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);
+
+/** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
+function adm_suspeitas(): array
+{
+    try {
+        $st = db()->query('SELECT s.tipo, s.obs, s.criado, a.nome AS conta, b.nome AS outra FROM suspeitas s
+            LEFT JOIN usuarios a ON a.id = s.usuario_id LEFT JOIN usuarios b ON b.id = s.outro_id ORDER BY s.id DESC LIMIT 50');
+        return array_map(fn($x) => ['tipo' => $x['tipo'], 'obs' => $x['obs'], 'criado' => (int)$x['criado'], 'conta' => $x['conta'], 'outra' => $x['outra']], $st->fetchAll());
+    } catch (PDOException $e) {
+        return [];
+    }
+}

@@ -6,7 +6,7 @@ Options -Indexes
     Header always set Referrer-Policy "same-origin"
 </IfModule>
 # Arquivos que nunca devem ser baixados: git, cópias de configuração, banco, scripts e anotações.
-<FilesMatch "(^\.|\.(sql|md|py|sh|bak|old|orig|swp|log|ini|lock)$|~$|^config\.local\.php\..+)">
+<FilesMatch "(^\.|\.(sql|gz|zip|bat|md|py|sh|bak|old|orig|swp|log|ini|lock)$|~$|^config\.local\.php\..+)">
     Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
