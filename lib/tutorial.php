@@ -37,19 +37,56 @@ function tut_decks(): array
     $c2 ??= $normais[1];
     $capitas = array_values(array_filter($cat, fn($c) => $c['mestra']));
     usort($capitas, fn($x, $y) => [$x['titulo'] !== 'Naruto Shippuden', $x['id']] <=> [$y['titulo'] !== 'Naruto Shippuden', $y['id']]);
-    $eu = [$c1['id'], $c2['id'], $capitas[0]['id']];
-    foreach ($normais as $c) {
-        if (count($eu) >= $n) {
-            break;
-        }
-        if (!in_array($c['id'], $eu, true)) {
-            $eu[] = $c['id'];
-        }
-    }
+    $mestre = $capitas[0];
+    $atr = array_column(atributos(), 'id');
+    $el = regras_dados()['elementos'] ?? [];
+    $vence = fn($a, $b) => $a['elemento'] && $b['elemento'] && ($el[$a['elemento']]['vence'] ?? null) === $b['elemento'];
+    // ganha em TODOS os atributos com folga (o bônus de golpe, elemento ou sinergia não vira o jogo)
+    $domina = fn($a, $b) => !$vence($b, $a) && !array_filter($atr, fn($k) => (float)$a['valores'][$k] < (float)$b['valores'][$k] * 1.3 + 3);
     // computador: as comuns mais fracas, fora do grupo A (a carta Mestre vence todas)
     $fracas = array_values(array_filter($cat, fn($c) => !$c['mestra'] && $c['raridade'] === 'comum' && !str_ends_with($c['codigo'], 'A')));
     usort($fracas, fn($x, $y) => $soma($x) <=> $soma($y));
-    $ele = array_map(fn($c) => $c['id'], array_slice($fracas, 0, $n));
+    $usadas = [$c1['id'], $c2['id'], $mestre['id']];
+    $ele = [];
+    foreach ($fracas as $c) {
+        if (count($ele) >= 4) {
+            break;
+        }
+        if (!in_array($c['id'], $usadas, true)) {
+            $ele[] = $c;
+            $usadas[] = $c['id'];
+        }
+    }
+    // 4ª rodada (de propósito): a sua carta é fraca e a do Treinador bem forte -> você perde e vê o que acontece.
+    // A carta forte dele perde para a sua 1ª carta no atributo mais alto dela (na 6ª rodada você recupera).
+    $topo = array_reduce($atr, fn($b, $k) => $b === null || $c1['valores'][$k] > $c1['valores'][$b] ? $k : $b);
+    $c4 = null;
+    foreach (array_slice($fracas, 4) as $c) {
+        if (!in_array($c['id'], $usadas, true)) {
+            $c4 = $c;
+            break;
+        }
+    }
+    $forte = null;
+    foreach ($normais as $c) {
+        if (!in_array($c['id'], $usadas, true) && $c['id'] !== $c4['id'] && $domina($c, $c4)
+            && (float)$c['valores'][$topo] * 1.2 < (float)$c1['valores'][$topo] && !$vence($c, $c1)) {
+            $forte = $c;
+            break;
+        }
+    }
+    $usadas[] = $c4['id'];
+    $usadas[] = $forte['id'];
+    // 5ª rodada: o Treinador escolhe o atributo, mas a sua carta é melhor em tudo
+    $c5 = null;
+    foreach ($normais as $c) {
+        if (!in_array($c['id'], $usadas, true) && $domina($c, $ele[3])) {
+            $c5 = $c;
+            break;
+        }
+    }
+    $eu = [$c1['id'], $c2['id'], $mestre['id'], $c4['id'], $c5['id']];
+    $ele = [$ele[0]['id'], $ele[1]['id'], $ele[2]['id'], $forte['id'], $ele[3]['id']];
     return [$eu, $ele];
 }
 

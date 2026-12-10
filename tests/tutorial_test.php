@@ -43,7 +43,8 @@ ok(chamar($jar, 'conta', 'eu')['tutorial_feito'] === false, 'conta nova ainda n�
 [$eu, $ele] = tut_decks();
 $cat = catalogo();
 ok(count($eu) === 5 && count($ele) === 5 && $cat[$eu[2]]['mestra'] && ($cat[$eu[1]]['habilidade']['efeito'] ?? '') === 'bonus', 'cartas do tutorial: a 3ª é Capitã e a 2ª tem golpe de bônus');
-ok(!array_filter($ele, fn($id) => str_ends_with($cat[$id]['codigo'], 'A') || $cat[$id]['raridade'] !== 'comum'), 'computador só com comuns fora do grupo A');
+ok(!str_ends_with($cat[$ele[2]]['codigo'], 'A'), 'a Mestre (rodada 3) enfrenta uma carta fora do grupo A');
+ok(max(array_map(fn($id) => array_sum($cat[$id]['valores']), $ele)) > array_sum($cat[$eu[3]]['valores']), 'o Treinador tem uma carta forte para a rodada da derrota');
 
 $premios = [];
 for ($vez = 1; $vez <= 2; $vez++) {
@@ -58,8 +59,15 @@ for ($vez = 1; $vez <= 2; $vez++) {
     $p = chamar($jar, 'partida', 'parimpar', ['id' => $id, 'escolha' => $esc, 'numero' => random_int(0, 5)])['partida'];
     ok($p['jogo']['parimpar']['comeco'] === 'eu' && $p['jogo']['minha_vez'], "par ou ímpar ($esc) sempre dá para o jogador");
     $rod = 0;
-    while (!$p['jogo']['fim'] && $rod < 12) {
-        $rod++;
+    $res = [];
+    for ($i = 0; !$p['jogo']['fim'] && $i < 30; $i++) {
+        if (!$p['jogo']['minha_vez']) { // vez do Treinador: ele joga sozinho (pausa_ia 0)
+            usleep(300000);
+            $p = chamar($jar, 'partida', 'estado', null, ['id' => $id])['partida'];
+            $res[$p['jogo']['rodada'] - 1] = $p['jogo']['ultima']['resultado'] ?? '?';
+            continue;
+        }
+        $rod = $p['jogo']['rodada'];
         $c = $p['jogo']['carta'];
         if ($rod === 1 && $vez === 1) {
             ok($c['id'] === $eu[0], 'rodada 1: a carta do atributo alto');
@@ -72,8 +80,13 @@ for ($vez = 1; $vez <= 2; $vez++) {
             ok($c['mestra'], 'rodada 3: a Capitã');
         }
         $p = chamar($jar, 'partida', 'jogar', ['id' => $id, 'atributo' => $melhor($c), 'habilidade' => $golpe])['partida'];
+        $res[$rod] = $p['jogo']['ultima']['resultado'] ?? '?';
     }
-    ok($p['jogo']['fim'] && $p['jogo']['fim']['resultado'] === 'vitoria' && $rod === 5, "vitória em $rod rodadas (ficou com todas)");
+    $rod = $p['jogo']['rodada'];
+    if ($vez === 1) {
+        ok(($res[4] ?? '') === 'derrota' && ($res[5] ?? '') === 'vitoria', 'rodada 4: derrota de propósito; rodada 5: o Treinador escolhe e perde');
+    }
+    ok($p['jogo']['fim'] && $p['jogo']['fim']['resultado'] === 'vitoria' && $p['jogo']['fim']['motivo'] === 'cartas', "vitória com todas as cartas (" . json_encode($res) . ")");
     $premios[$vez] = $p['jogo']['fim']['premio'];
 }
 ok($premios[1]['tutorial'] === 200 && $premios[1]['moedas'] >= 200, '1ª vez: +200 de prêmio do tutorial');

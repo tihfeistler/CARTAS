@@ -1827,7 +1827,7 @@ select { cursor: pointer; }
 /* Tutorial: explicação no meio da tela, só ela clicável, avança no "Compreendi" (10/12, pedido do Tiago) */
 #coach-modal { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; padding: 16px;
   background: rgba(8, 4, 18, .62); backdrop-filter: blur(2px); }
-#coach-modal .coach-caixa { width: min(520px, 94vw); max-height: 90vh; overflow: auto; padding: 18px 20px; border-radius: 16px;
+#coach-modal .coach-caixa { width: min(640px, 94vw); max-height: 90vh; overflow: auto; padding: 18px 20px; border-radius: 16px;
   background: #1b0f33; border: 2px solid #4ade80; box-shadow: 0 16px 50px #000c, 0 0 24px rgba(74,222,128,.35); animation: coach-entra .3s ease-out; }
 #coach-modal .coach-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; color: #4ade80; margin-bottom: 8px; font-size: 17px; }
 #coach-modal .coach-topo small { color: #fff; opacity: .7; font-weight: 500; font-size: 13px; }
@@ -1843,3 +1843,14 @@ select { cursor: pointer; }
 /* Um tutorial só (10/12): a explicação fica no meio da tela; a caixa do canto não aparece mais. */
 #coach { display: none !important; }
 .tut-intro { background: #1b0f33; }
+/* Tutorial: tabelas dentro das explicações (elementos, sinergia, derrota, Mestre) */
+#coach-modal.aguarde { background: transparent; backdrop-filter: none; }
+.tut-tabela { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.tut-tabela th, .tut-tabela td { padding: 6px 8px; border-bottom: 1px solid #ffffff1f; text-align: left; vertical-align: top; }
+.tut-tabela th { color: #4ade80; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; background: #ffffff0d; }
+.tut-tabela tr.tut-linha-on td { background: rgba(74,222,128,.16); font-weight: 600; }
+.tut-tabelas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tut-tabelas .tut-tabela { margin: 6px 0; }
+.tut-lista { margin: 8px 0; padding-left: 22px; line-height: 1.55; }
+#coach-modal .tut-tabela + p, #coach-modal .tut-tabelas + p, #coach-modal .tut-lista + p { margin-top: 8px; }
+@media (max-width: 560px) { .tut-tabelas { grid-template-columns: 1fr; } }
