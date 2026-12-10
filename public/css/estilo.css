@@ -1816,3 +1816,10 @@ button.bt-fundir { border-color: var(--destaque2); }
 .guia-sec ul, .guia-sec ol { padding-left: 20px; }
 @media (max-width: 700px) { .guia-corpo { grid-template-columns: 1fr; } }
 #coach .coach-dica { font-size: 13px; margin-top: 8px; opacity: .9; }
+
+/* Ponteiro (10/12, pedido do Tiago): o cursor de texto (I) só aparece onde dá para digitar.
+   No resto do jogo fica a seta; botões, links e cartas continuam com a mãozinha (regras acima). */
+body { cursor: default; }
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]), textarea, select, [contenteditable="true"] { cursor: text; }
+select, label:has(input[type=checkbox]), input[type=checkbox], input[type=radio], a, [data-ir], [data-ampliar], .tut-pontos i, #coach .coach-topo { cursor: pointer; }
+select { cursor: pointer; }
