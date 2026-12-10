@@ -131,9 +131,10 @@ $config = [
         ['id' => 'p4', 'nome' => 'Tesouro', 'icone' => '👑', 'moedas' => 13000, 'bonus' => 3000, 'preco' => 39.90],
     ],
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
-    'sinergia' => [3 => 2, 4 => 3, 5 => 4],   // cartas do mesmo anime no deck => bônus % (5 ou mais = 4%)
-    'sinergia_grupo' => [2 => 1, 3 => 2],     // cartas do mesmo grupo (Akatsuki, Kage...) => bônus % para as cartas do grupo (3 ou mais = 2%)
-    'sinergia_teto' => 6,                     // soma de anime + grupos numa carta nunca passa disso (%)
+    // Regra do Tiago (10/12): só esses degraus. Anime: 3-5 cartas 1%, 6-11 cartas 2%, deck todo (12) 3%.
+    'sinergia' => [3 => 1, 6 => 2, 12 => 3],  // cartas do mesmo anime no deck => bônus %
+    'sinergia_grupo' => [3 => 1, 6 => 2],     // cartas do mesmo grupo (Akatsuki, Kage...) => bônus % para as cartas do grupo (6 ou mais = 2%)
+    'sinergia_teto' => 5,                     // soma de anime + grupos numa carta nunca passa disso (%)
     // ----- Fusão (estrelas): 3 cartas iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
     // No banco o nível vai de 1 (carta normal, sem estrela) a 6 (5★). Cópias totais: 1★ = 3, 2★ = 9, 3★ = 27, 4★ = 81, 5★ = 243.
     'bonus_estrela' => 1,  // % em todos os atributos por estrela (5★ = +5%)

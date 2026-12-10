@@ -267,6 +267,16 @@ document.addEventListener('click', async (e) => {
 const nomeAtributoCarta = (id) => (S.cartas[id] ? S.cartas[id].nome : id);
 const nomeAtributo = (id) => (S.atributos.find((a) => a.id === id) || { nome: id }).nome;
 
+// Degraus da sinergia em texto: "3 a 5 cartas = +1% · 6 a 11 = +2% · 12 (deck todo) = +3%".
+function sinergiaTexto(tab, sep = ' · ') {
+  const arr = Object.entries(tab || {});
+  return arr.map(([n, p], i) => {
+    const ate = i < arr.length - 1 ? +arr[i + 1][0] - 1 : null;
+    const faixa = ate === null ? (+n >= (S.catalogo.tamanho_deck || 12) ? `${n} cartas (deck todo)` : `${n} ou mais cartas`) : `${ate > +n ? `${n} a ${ate}` : n} cartas`;
+    return `${faixa} = +${p}%`;
+  }).join(sep);
+}
+
 // Bônus de sinergia de uma lista de cartas: [{anime, qtd, pct, grupo}] (anime e grupos: Akatsuki, Kage...).
 function sinergiaDeck(ids) {
   const conta = (tab, n, grupo) => Object.entries(n).map(([anime, qtd]) => {
@@ -316,8 +326,8 @@ async function telaDeck(arg) {
     const sin = sinergiaDeck(deck);
     $('#sinergia').innerHTML = sin.length
       ? sin.map((x) => `<span class="chip ${x.grupo ? 'grupo' : ''}">${x.grupo ? '🔗' : '🎌'} ${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
-        + `<span class="sub sin-teto">Anime e grupos somam, até +${S.catalogo.sinergia_teto || 6}% por carta.</span>`
-      : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime, ou 2 do mesmo grupo (Akatsuki, Kage...), para ganhar bônus.</span>`;
+        + `<span class="sub sin-teto">Anime e grupos somam, até +${S.catalogo.sinergia_teto || 5}% por carta.</span>`
+      : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime, ou ${Math.min(...Object.keys(S.catalogo.sinergia_grupo || { 3: 0 }).map(Number))} do mesmo grupo (Akatsuki, Kage...), para ganhar bônus.</span>`;
     const busca = buscaCartas();
     $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
     $('#salvar-deck').disabled = deck.length !== tam;

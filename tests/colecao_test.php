@@ -155,7 +155,7 @@ ok(($g['visual']['arena_dono'] === 'eu') === $g['minha_vez'] && $g['visual']['ar
     'o fundo é a arena de quem escolhe (' . $g['visual']['arena_dono'] . ')');
 ok($g['visual']['verso_meu']['id'] === 'kame' && $g['visual']['verso_dele']['id'] === 'ia', 'versos: kame (meu) e do computador');
 ok(!empty($g['carta']['visual']['sexto']), '6º atributo com nome do anime na carta: ' . ($g['carta']['visual']['sexto'] ?? '?'));
-ok(($g['sinergia'][$anime] ?? 0) === 3, "sinergia de $anime com 4 cartas: +3%");
+ok(($g['sinergia'][$anime] ?? 0) === 1, "sinergia de $anime com 4 cartas: +1% (3 a 5 cartas)");
 $est = json_decode((string)db()->query('SELECT estado FROM partidas WHERE id = ' . (int)$p['id'])->fetchColumn(), true);
 ok(($est['estrelas']['1'][$alvo] ?? 0) === 3, 'a carta fundida entra na partida com 2★ (nível 3)');
 // Garante que o jogador escolhe a 1ª rodada (se o computador ganhar todas, ele nunca escolheria).

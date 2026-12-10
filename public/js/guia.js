@@ -6,8 +6,8 @@ function guiaSecoes() {
   const venda = k.venda_repetida || {};
   const els = Object.values(DADOS.elementos || {});
   const ordemRar = ['comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'];
-  const sin = Object.entries(k.sinergia || {}).map(([n, p]) => `${n}${n === String(Math.max(...Object.keys(k.sinergia).map(Number))) ? '+' : ''} cartas = +${p}%`).join(' · ');
-  const sinG = Object.entries(k.sinergia_grupo || {}).map(([n, p]) => `${n} = +${p}%`).join(' · ');
+  const sin = sinergiaTexto(k.sinergia);
+  const sinG = sinergiaTexto(k.sinergia_grupo);
   return [
     ['basico', '🎯', 'Objetivo e rodada', `
       <p>Os dois jogadores têm um monte de <b>${k.tamanho_deck} cartas</b> (o seu deck). Em cada rodada, cada um mostra a carta de cima.</p>
@@ -36,7 +36,7 @@ function guiaSecoes() {
       <p>No deck: no máximo <b>1 Mestre</b> e <b>${k.deck_max_divinas || 1} Divina</b>. Na primeira entrada, o jogo sorteia 3 cartas Mestre e você escolhe uma de presente.</p>`],
     ['bonus', '🔥', 'Elementos, sinergia e estrelas', `
       <p><b>Elementos</b>: +${DADOS.bonus}% quando o seu vence o do rival. ${els.length ? els.map((e) => `${esc(e.icone)} ${esc(e.nome)} vence ${esc((DADOS.elementos[e.vence] || {}).nome || '?')}`).join(' · ') : ''}</p>
-      <p><b>Sinergia de anime</b> (cartas do mesmo anime no deck): ${sin}. <b>Grupos</b>: ${sinG}. A soma por carta não passa de ${k.sinergia_teto || 6}%.</p>
+      <p><b>Sinergia de anime</b> (cartas do mesmo anime no deck): ${sin}. <b>Grupos</b>: ${sinG}. A soma por carta não passa de ${k.sinergia_teto || 5}%.</p>
       <p><b>Estrelas</b>: cada ★ dá +${k.bonus_estrela}% em todos os atributos, até 5★. Veja como ganhar em Repetidas.</p>
       <p class="sub">Arenas e versos de carta são só visuais: não mudam nada no jogo.</p>`],
     ['repetidas', '♻️', 'Repetidas e fusão', `

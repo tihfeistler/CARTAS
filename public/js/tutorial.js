@@ -22,11 +22,16 @@ function tutTabelaElementos(destaque) {
 // Tabela da sinergia do deck: cartas do mesmo anime e do mesmo grupo.
 function tutTabelaSinergia() {
   const k = S.catalogo;
-  const lin = (tab) => Object.entries(tab || {}).map(([n, pct], i, arr) => `<tr><td>${n}${i === arr.length - 1 ? ' ou mais' : ''} cartas</td><td><b>+${pct}%</b></td></tr>`).join('');
+  // cada degrau vale até o próximo: 3 a 5 cartas, 6 a 11, 12 (o deck todo)
+  const lin = (tab) => Object.entries(tab || {}).map(([n, pct], i, arr) => {
+    const ate = i < arr.length - 1 ? +arr[i + 1][0] - 1 : null;
+    const faixa = ate === null ? (+n >= k.tamanho_deck ? `${n} cartas (o deck todo)` : `${n} ou mais cartas`) : `${ate > +n ? `${n} a ${ate}` : n} cartas`;
+    return `<tr><td>${faixa}</td><td><b>+${pct}%</b></td></tr>`;
+  }).join('');
   return `<div class="tut-tabelas"><table class="tut-tabela"><tr><th colspan="2">Mesmo anime no deck</th></tr>${lin(k.sinergia)}</table>
     <table class="tut-tabela"><tr><th colspan="2">Mesmo grupo (classe)</th></tr>${lin(k.sinergia_grupo)}</table></div>
-    <p class="sub">O bônus vale em todos os atributos das cartas que fazem parte da sinergia. Anime e grupo somam, até no máximo <b>+${k.sinergia_teto || 6}%</b> por carta.
-      Exemplo: 4 cartas de Naruto Shippuden, 2 delas da Akatsuki: todas as 4 ganham +${(k.sinergia || {})[4] ?? 3}%, e as 2 da Akatsuki ainda +${(k.sinergia_grupo || {})[2] ?? 1}%.</p>`;
+    <p class="sub">O bônus vale em todos os atributos das cartas que fazem parte da sinergia. Anime e grupo somam, até no máximo <b>+${k.sinergia_teto || 5}%</b> por carta.
+      Exemplo: 6 cartas de Naruto Shippuden, 3 delas da Akatsuki: todas as 6 ganham +${(k.sinergia || {})[6] ?? 2}%, e as 3 da Akatsuki ainda +${(k.sinergia_grupo || {})[3] ?? 1}%.</p>`;
 }
 
 // Formas de ganhar (e de perder) uma partida.
