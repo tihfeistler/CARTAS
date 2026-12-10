@@ -5,7 +5,7 @@
 declare(strict_types=1);
 
 $cli = PHP_SAPI === 'cli';
-if (!$cli && !in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+if (!$cli && (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true) || isset($_SERVER['HTTP_X_FORWARDED_FOR']) || isset($_SERVER['HTTP_CF_CONNECTING_IP']))) {
     http_response_code(403);
     exit('Só pode rodar no próprio computador.');
 }

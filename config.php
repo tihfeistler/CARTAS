@@ -201,7 +201,17 @@ $config = [
     ],
     'fuso' => 'America/Sao_Paulo',  // quando o dia "vira" para as missões diárias
     // Proteção das contas (lib/seguranca.php): senha errada demais bloqueia por alguns minutos; contas novas por endereço.
-    'seguranca' => ['falhas_conta' => 5, 'falhas_ip' => 20, 'janela_min' => 15, 'cadastros_ip_hora' => 3],
+    // proxies: endereço do Cloudflare/nginx na frente do jogo (o endereço real vem no X-Forwarded-For). limite_*: pedidos à API a cada limite_seg segundos.
+    'seguranca' => ['falhas_conta' => 5, 'falhas_ip' => 20, 'janela_min' => 15, 'cadastros_ip_hora' => 3,
+        'proxies' => [], 'limite_seg' => 10, 'limite_conta' => 120, 'limite_ip' => 300],
+    // Proteção contra trapaça (lib/seguranca.php e lib/partida.php):
+    //   nivel_mercado: nível mínimo para usar Mercado e Trocas (contas falsas novas não passam moedas).
+    //   dias_ligadas: contas que usaram o mesmo endereço nesse período não negociam entre si nem se enfrentam no Online (0 = desliga).
+    //   mesmo_rival_dia: partidas por dia contra a MESMA pessoa no Online que valem moedas e pontos (as seguintes valem 0).
+    //   desistencia_paga: desistir paga o prêmio de derrota? (false = não paga, evita "começa e desiste" para juntar moedas)
+    'antitrapaca' => ['nivel_mercado' => 3, 'dias_ligadas' => 30, 'mesmo_rival_dia' => 5, 'desistencia_paga' => false],
+    // Backup do banco (scripts/backup.php): pasta e quantos arquivos guardar.
+    'backup' => ['pasta' => __DIR__ . '/backups', 'guardar' => 14],
     // Prêmio de login diário (lib/login_diario.php): um por dia, em sequência de 7. Perdeu um dia, volta ao dia 1.
     'login_diario' => [1 => ['moedas' => 40], 2 => ['moedas' => 50], 3 => ['moedas' => 60], 4 => ['moedas' => 80],
         5 => ['moedas' => 100], 6 => ['moedas' => 120], 7 => ['moedas' => 200, 'carta' => 'epica']],

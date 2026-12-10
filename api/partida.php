@@ -6,6 +6,9 @@ require __DIR__ . '/../lib/partida.php';
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
     $id = (int)($in['id'] ?? $_GET['id'] ?? 0);
+    if (str_starts_with($acao, 'nova_')) {
+        partida_trava_nova($uid); // dois cliques (ou duas abas) ao mesmo tempo não abrem duas partidas
+    }
     switch ($acao) {
         case 'nova_ia':
             $nivel = (string)($in['nivel'] ?? 'normal');

@@ -51,6 +51,8 @@ function api(callable $acoes, array $leitura = []): void
 {
     try {
         iniciar_sessao();
+        require_once __DIR__ . '/seguranca.php';
+        seg_limite(isset($_SESSION['uid']) ? (int)$_SESSION['uid'] : null); // robô clicando sem parar recebe 429
         $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $entrada = [];
         if ($metodo === 'POST') {
@@ -72,6 +74,9 @@ function api(callable $acoes, array $leitura = []): void
         responder(['ok' => false, 'erro' => $e->getMessage()], $s >= 400 && $s < 600 ? $s : 400);
     } catch (PDOException $e) {
         error_log('[cartas] ' . $e->getMessage());
+        if (in_array((int)($e->errorInfo[1] ?? 0), [1213, 1205], true)) {
+            responder(['ok' => false, 'erro' => 'O servidor está muito ocupado agora. Tente de novo.'], 503);
+        }
         responder(['ok' => false, 'erro' => 'Erro no banco de dados. Rodou o instalar.php?'], 500);
     }
 }
@@ -118,7 +123,12 @@ function usuario_id(): int
     // Libera a sessão para não travar requisições paralelas (polling).
     session_write_close();
     // Último sinal (amigos veem quem está online). Só grava se passou meio minuto.
-    db()->prepare('UPDATE usuarios SET visto_em = NOW() WHERE id = ? AND (visto_em IS NULL OR visto_em < NOW() - INTERVAL 30 SECOND)')->execute([$id]);
+    $st = db()->prepare('UPDATE usuarios SET visto_em = NOW() WHERE id = ? AND (visto_em IS NULL OR visto_em < NOW() - INTERVAL 30 SECOND)');
+    $st->execute([$id]);
+    if ($st->rowCount() === 1) { // e o endereço de onde joga (contas do mesmo dono: lib/seguranca.php)
+        require_once __DIR__ . '/seguranca.php';
+        seg_registrar_ip($id);
+    }
     return $id;
 }
 
@@ -157,13 +167,23 @@ function transacao(callable $f)
     if ($pdo->inTransaction()) { // já dentro de outra: faz parte dela
         return $f($pdo);
     }
-    $pdo->beginTransaction();
-    try {
-        $r = $f($pdo);
-        $pdo->commit();
-        return $r;
-    } catch (Throwable $e) {
-        $pdo->rollBack();
-        throw $e;
+    // Com muita gente ao mesmo tempo, o MySQL às vezes desfaz uma transação para destravar duas que se esperavam
+    // (deadlock, erro 1213) ou cansa de esperar (1205). Nada foi gravado: tenta de novo, até 4 vezes.
+    for ($tentativa = 1; ; $tentativa++) {
+        $pdo->beginTransaction();
+        try {
+            $r = $f($pdo);
+            $pdo->commit();
+            return $r;
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $cod = $e instanceof PDOException ? (int)($e->errorInfo[1] ?? 0) : 0;
+            if (!in_array($cod, [1213, 1205], true) || $tentativa >= 4) {
+                throw $e;
+            }
+            usleep(random_int(20000, 80000) * $tentativa);
+        }
     }
 }

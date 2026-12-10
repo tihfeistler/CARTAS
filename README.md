@@ -56,7 +56,13 @@ php -S 127.0.0.1:8099                           # em outro terminal, na pasta do
 php tests/api_test.php http://127.0.0.1:8099    # API de ponta a ponta (cria contas de teste)
 php tests/colecao_test.php http://127.0.0.1:8099 # estrelas, álbuns, missões do dia, arena e sinergia
 php tests/aprimoramentos_test.php http://127.0.0.1:8099 # repetidas, conquistas e login diário com 4 contas
+php tests/carga_test.php http://127.0.0.1:8099 40  # 40 contas ao mesmo tempo: compras, prêmios, mercado, trocas, partidas
 ```
+
+## Backup do banco
+
+`scripts\backup.bat` (ou `php scripts/backup.php --imagens`) grava o banco em `backups/` e guarda os 14 mais novos.
+Para voltar: `php scripts/restaurar.php backups/cartas-....sql.gz`. Detalhes e como agendar todo dia em `docs/SEGURANCA.md`.
 
 Para o teste da API ir rápido, use `'pausa_ia' => 0` no `config.local.php`.
 

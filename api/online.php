@@ -9,6 +9,7 @@ api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
     switch ($acao) {
         case 'entrar_fila':
+            partida_trava_nova($uid);
             if (partida_em_andamento($uid)) {
                 falhar('Você já tem uma partida em andamento.', 409);
             }
@@ -76,9 +77,15 @@ function fila_parear(int $uid): ?int
         }
         // Faixa de pontos: até 15 s só nível parecido; de 15 a 30 s vai abrindo (lib/bot.php).
         $faixa = fila_faixa((int)$eu['espera']);
-        $st = $pdo->prepare('SELECT usuario_id FROM fila WHERE usuario_id <> ? AND tipo = ? AND ABS(pontos - ?) <= ?
-                             ORDER BY ABS(pontos - ?), entrou_em LIMIT 1 FOR UPDATE');
-        $st->execute([$uid, $eu['tipo'], $eu['pontos'], $faixa, $eu['pontos']]);
+        // Contas que usaram a mesma conexão (provável mesmo dono) não se enfrentam: config antitrapaca.dias_ligadas.
+        $dias = (int)(config('antitrapaca')['dias_ligadas'] ?? 30);
+        $ligadas = $dias > 0 ? 'AND NOT EXISTS (SELECT 1 FROM usuario_ips x JOIN usuario_ips y ON y.ip = x.ip AND y.usuario_id = ?
+            WHERE x.usuario_id = fila.usuario_id AND x.visto >= CURDATE() - INTERVAL ? DAY AND y.visto >= CURDATE() - INTERVAL ? DAY)' : '';
+        // ...nem quem já entrou numa partida por outro caminho (outra aba) enquanto estava na fila.
+        $ligadas .= " AND NOT EXISTS (SELECT 1 FROM partidas pa WHERE pa.status IN ('andamento','aguardando') AND (pa.j1 = fila.usuario_id OR pa.j2 = fila.usuario_id))";
+        $st = $pdo->prepare("SELECT usuario_id FROM fila WHERE usuario_id <> ? AND tipo = ? AND ABS(pontos - ?) <= ? $ligadas
+                             ORDER BY ABS(pontos - ?), entrou_em LIMIT 1 FOR UPDATE");
+        $st->execute(array_merge([$uid, $eu['tipo'], $eu['pontos'], $faixa], $dias > 0 ? [$uid, $dias, $dias] : [], [$eu['pontos']]));
         $casual = $eu['tipo'] === 'casual' ? ['casual' => true] : [];
         $outro = $st->fetchColumn();
         if (!$outro) {
