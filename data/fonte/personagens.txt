@@ -1329,3 +1329,314 @@ Tsukasa Fujii | 1 | E | Amigo de Taki | v | | | Tsukasa Fujii
 Shinta Takagi | 1 | T | Força do Amigo | t | | | Shinta Takagi
 Futaba Miyamizu | 2 | M | Bênção da Sacerdotisa:escudo | a | | | Futaba Miyamizu
 Yukari Yukino | 1 | E | Poema Clássico:foco | a | | | Yukari Yukino
+
+# ===================== DESENHOS ANIMADOS (10/12) =====================
+# Pedido do Tiago: desenhos ocidentais jogando JUNTO com os animes, na MESMA escala de força.
+# As notas seguem o poder real comparado aos animes (Patrick não aguenta mais que um titã): desenhos cômicos
+# ficam quase todos comuns/incomuns; desenhos de ação têm raras e épicas. Nenhum desenho é forçado a ter Lendária.
+
+## Avatar: A Lenda de Aang | 🌀 | #f59e0b | #0ea5e9 | avatar | avatar the last airbender
+Aang | 6 | V | Bola de Ar | v | | aang | Aang
+Katara | 6 | M | Dobra de Sangue:foco | a | | | Katara
+Zuko | 6 | L | Chamas Gêmeas | f | | | Zuko
+Toph Beifong | 6 | T | Dobra de Metal:escudo | t | | | Toph Beifong
+Sokka | 3 | E | Bumerangue:espiar | v | | | Sokka
+Azula | 7 | V | Fogo Azul | r | | | Azula
+Iroh | 7 | E | Redirecionar o Raio:escudo | r | | | Iroh
+Senhor do Fogo Ozai | 8 | M | Rajada do Senhor do Fogo | f | | ozai | Ozai
+Appa | 4 | T | Ventania da Cauda:trocar | v | | | Appa
+Momo | 1 | V | Lêmure Ladrão:espiar | v | | | Momo
+Suki | 3 | V | Guerreira Kyoshi | t | | | Suki
+Ty Lee | 3 | V | Bloqueio de Chi:foco | v | | | Ty Lee
+Mai | 3 | V | Facas Ocultas | t | | mai-avatar | Mai Avatar
+Combustão | 5 | M | Olho de Fogo | f | | | Combustion Man
+Aang | 9 | M | Fúria dos Avatares:45:4 | v | Estado Avatar | aang | Aang Avatar State
+Senhor do Fogo Ozai | 9 | M | Cometa de Sozin:40:4 | f | Cometa de Sozin | ozai | Ozai Sozin's Comet
+
+## Ben 10 | ⌚ | #16a34a | #111827 | ben10 | ben 10
+Ben Tennyson | 2 | B | Omnitrix:trocar | r | | | Ben Tennyson
+Ben Tennyson | 6 | M | Bola de Fogo | f | Chama | ben-tennyson | Heatblast
+Ben Tennyson | 6 | L | Palmas Sísmicas | t | Quatro Braços | ben-tennyson | Four Arms
+Ben Tennyson | 6 | V | Supervelocidade | v | XLR8 | ben-tennyson | XLR8
+Ben Tennyson | 6 | T | Escudo de Cristal:escudo | t | Diamante | ben-tennyson | Diamondhead
+Ben Tennyson | 3 | E | Plano Genial:espiar | r | Massa Cinzenta | ben-tennyson | Grey Matter
+Ben Tennyson | 5 | V | Atravessar Paredes:trocar | a | Fantasmático | ben-tennyson | Ghostfreak
+Ben Tennyson | 10 | M | Consenso de Celestialsapiens:60:5 | r | Alien X | ben-tennyson | Alien X
+Gwen Tennyson | 4 | M | Feitiço de Mana | a | | | Gwen Tennyson
+Vovô Max | 4 | E | Encanador Veterano:foco | t | | | Max Tennyson
+Kevin Levin | 5 | T | Absorver Matéria:escudo | t | | | Kevin Levin
+Vilgax | 8 | L | Conquistador de Mundos | r | | | Vilgax
+Charmcaster | 4 | M | Bolsa de Feitiços | a | | | Charmcaster
+Dr. Animo | 3 | E | Mutação Animal:trocar | t | | | Dr. Animo
+Zs'Skayr | 7 | M | Sombra de Anur | a | | | Zs'Skayr
+
+## Steven Universo | 💎 | #ec4899 | #f472b6 | steven-universe | steven universe
+Steven Universo | 5 | T | Escudo de Rosa:escudo | t | | | Steven Universe
+Garnet | 6 | L | Manoplas Gêmeas | r | | | Garnet
+Ametista | 4 | V | Chicote Giratório | t | | | Amethyst
+Pérola | 5 | V | Lança de Luz | a | | perola-steven | Pearl Steven Universe
+Lápis Lazúli | 6 | M | Mãos de Água | a | | | Lapis Lazuli
+Peridot | 2 | E | Metalcinese:espiar | t | | | Peridot
+Jaspe | 5 | L | Investida do Capacete | t | | | Jasper
+Connie Maheswaran | 3 | V | Espada de Rosa | v | | | Connie Maheswaran
+Alexandrita | 7 | L | Fusão Gigante | f | | | Alexandrite
+Diamante Amarelo | 8 | M | Destruir Gemas | r | | | Yellow Diamond
+Diamante Azul | 8 | M | Onda de Tristeza:foco | a | | | Blue Diamond
+Diamante Branco | 9 | E | Controle Total:trocar | v | | | White Diamond
+Leão | 4 | T | Rugido Portal:trocar | v | | leao-steven | Lion Steven Universe
+Steven Universo | 7 | M | Despertar Diamante:30:3 | t | Steven Diamante | steven-universo | Pink Steven
+
+## Jovens Titãs | 🦸 | #1d4ed8 | #facc15 | teen-titans | teen titans
+Robin | 4 | E | Bastão Retrátil:espiar | v | | | Robin Teen Titans
+Estelar | 6 | M | Raios Estelares | f | | | Starfire
+Ravena | 7 | M | Azarath Metrion Zinthos | a | | | Raven
+Mutano | 5 | V | Forma Animal:trocar | t | | | Beast Boy
+Ciborgue | 5 | T | Canhão Sônico | r | | | Cyborg
+Exterminador | 6 | E | Plano Mestre:foco | t | | | Slade
+Trigon | 9 | M | Fim do Mundo | f | | | Trigon
+Terra | 5 | T | Avalanche | t | | terra-titas | Terra Teen Titans
+Jinx | 3 | V | Má Sorte:trocar | r | | | Jinx
+Gizmo | 2 | E | Mochila de Engenhocas | r | | | Gizmo
+Mamute | 3 | T | Pancada do Mamute | t | | | Mammoth
+Irmão Sangue | 5 | E | Controle da Mente:foco | a | | | Brother Blood
+Kid Flash | 5 | V | Corrida Relâmpago | r | | | Kid Flash
+Ravena | 8 | M | Filha de Trigon:35:4 | f | Forma Demoníaca | ravena | Raven Demon
+
+## Hora de Aventura | 🗡️ | #0ea5e9 | #facc15 | adventuretime | adventure time
+Finn | 5 | L | Espada de Grama | v | | finn-o-humano | Finn
+Jake | 5 | T | Esticar:escudo | t | | jake-o-cachorro | Jake
+Princesa Jujuba | 3 | E | Laboratório Doce:espiar | a | | | Princess Bubblegum
+Marceline | 6 | M | Machado-Baixo | a | | | Marceline
+Rei Gelado | 5 | M | Raio de Gelo | a | | | Ice King
+Lich | 9 | M | Fim de Toda a Vida | t | | | The Lich
+BMO | 1 | E | Modo Videogame:espiar | r | | | BMO
+Princesa Caroço | 1 | B | Oh Meu Glob! | v | | | Lumpy Space Princess
+Princesa de Fogo | 6 | M | Chama Elemental | f | | | Flame Princess
+Lady Rainicórnio | 2 | V | Raio de Cores | v | | | Lady Rainicorn
+Billy | 6 | L | Herói Lendário | t | | billy-hora-de-aventura | Billy Adventure Time
+Prismo | 7 | E | Desejo Realizado:trocar | v | | | Prismo
+Gunter | 1 | T | Quac!:escudo | a | | | Gunter Adventure Time
+Gunter | 9 | M | Destruidor de Mundos:40:4 | t | Orgalorg | gunter | Gunter Orgalorg
+
+## Gravity Falls | 🔺 | #15803d | #facc15 | gravityfalls | gravity falls
+Dipper Pines | 2 | E | Diário 3:espiar | t | | | Dipper Pines
+Mabel Pines | 2 | B | Gancho de Escalada | v | | | Mabel Pines
+Tio Stan | 3 | L | Soco Soqueira | t | | | Grunkle Stan
+Ford Pines | 4 | E | Arma de Quantum:foco | r | | | Ford Pines
+Soos | 1 | T | Faz-Tudo:escudo | t | | | Soos Ramirez
+Wendy Corduroy | 2 | V | Machado de Lenhador | v | | | Wendy Corduroy
+Gideon Gleeful | 2 | E | Amuleto Místico:foco | a | | | Gideon Gleeful
+Pacifica Northwest | 1 | E | Fortuna da Família | a | | | Pacifica Northwest
+Velho McGucket | 3 | E | Robô Gigante:trocar | r | | | Old Man McGucket
+Bill Cipher | 9 | M | Esquisitapocalipse | f | | | Bill Cipher
+Gnomo Rei | 1 | V | Exército de Gnomos | t | | | Jeff gnome Gravity Falls
+Gompers | 1 | T | Cabrada:escudo | t | | | Gompers
+
+## He-Man | ⚔️ | #b45309 | #7c3aed | he-man | he-man masters of the universe
+Príncipe Adam | 3 | B | Pelos Poderes de Grayskull:trocar | r | | | Prince Adam
+Príncipe Adam | 7 | L | Espada do Poder | r | He-Man | principe-adam | He-Man
+She-Ra | 7 | L | Espada da Proteção | r | | | She-Ra
+Gato Guerreiro | 5 | T | Investida do Tigre | t | | | Battle Cat
+Gorpo | 1 | M | Mágica Atrapalhada | v | | | Orko
+Mentor | 3 | E | Invenção de Eternia:espiar | t | | | Man-At-Arms
+Teela | 4 | V | Capitã da Guarda | v | | | Teela
+Feiticeira | 6 | M | Guardiã de Grayskull:escudo | a | | | Sorceress Grayskull
+Esqueleto | 7 | M | Cajado do Carneiro | f | | | Skeletor
+Mandíbula | 3 | T | Mordida de Ferro | t | | | Trap Jaw
+Maligna | 5 | M | Cetro Maligno | a | | | Evil-Lyn
+Homem-Fera | 4 | L | Domar Feras:trocar | t | | | Beast Man
+Hordak | 7 | E | Exército da Horda | r | | | Hordak
+
+## ThunderCats | 🐱 | #dc2626 | #facc15 | thundercats | thundercats
+Lion-O | 6 | L | Espada Justiceira | r | | | Lion-O
+Tygra | 5 | V | Chicote Invisível:trocar | v | | | Tygra
+Panthro | 5 | T | Nunchakus | t | | | Panthro
+Cheetara | 5 | V | Velocidade de Chita | v | | | Cheetara
+WilyKit | 2 | V | Bolas de Fumaça | v | | | WilyKit
+WilyKat | 2 | V | Prancha Voadora | v | | | WilyKat
+Snarf | 1 | T | Snarf Snarf:escudo | a | | | Snarf
+Jaga | 6 | E | Espírito Guia:espiar | a | | | Jaga
+Mumm-Ra | 5 | E | Caldeirão Mágico:foco | t | | | Mumm-Ra
+Escamoso | 4 | T | Machado do Lagarto | a | | | Slithe
+Chacal | 3 | V | Ataque Traiçoeiro | t | | | Jackalman
+Abutre | 3 | E | Engenhoca Voadora | v | | | Vultureman
+Mumm-Ra | 8 | M | Antigos Espíritos do Mal:35:4 | f | O Eterno | mumm-ra | Mumm-Ra the Ever-Living
+
+## Danny Phantom | 👻 | #16a34a | #111827 | dannyphantom | danny phantom
+Danny Fenton | 2 | B | Disfarce Humano:trocar | a | | | Danny Fenton
+Danny Fenton | 6 | M | Grito Fantasma | a | Danny Phantom | danny-fenton | Danny Phantom
+Sam Manson | 1 | E | Planta Defensora | t | | | Sam Manson
+Tucker Foley | 1 | E | PDA Hacker:espiar | r | | | Tucker Foley
+Jazz Fenton | 2 | E | Psicologia:foco | a | | | Jazz Fenton
+Jack Fenton | 2 | T | Garrafa Térmica Fenton | r | | | Jack Fenton
+Maddie Fenton | 3 | L | Faixa Preta Caçadora | t | | | Maddie Fenton
+Vlad Plasmius | 7 | E | Duplicação:trocar | r | | | Vlad Plasmius
+Skulker | 4 | L | Caçador de Fantasmas | r | | | Skulker
+Ember McLain | 4 | M | Guitarra Hipnótica:foco | f | | | Ember McLain
+Fantasma da Caixa | 1 | T | Cuidado! Caixas!:escudo | t | | | Box Ghost
+Relógio | 8 | E | Parar o Tempo:espiar | v | | | Clockwork
+Dan Phantom | 8 | M | Lamento Fantasma Sombrio | f | | | Dan Phantom
+Rei Pariah Dark | 9 | T | Anel da Fúria | f | | | Pariah Dark
+
+## Kim Possible | 📟 | #dc2626 | #22c55e | kimpossible | kim possible
+Kim Possible | 4 | V | Gancho de Cabelo | v | | | Kim Possible
+Ron Stoppable | 1 | B | Booyah! | t | | | Ron Stoppable
+Rufus | 1 | V | Toupeira-Pelada:espiar | t | | | Rufus
+Wade | 1 | E | Kimmunicador:espiar | r | | | Wade Kim Possible
+Shego | 5 | L | Mãos de Plasma | r | | | Shego
+Dr. Drakken | 2 | E | Plano Maligno:foco | a | | | Dr. Drakken
+Mão de Macaco | 4 | L | Kung Fu do Macaco | v | | | Monkey Fist
+Duff Killigan | 3 | B | Bola de Golfe Explosiva | f | | | Duff Killigan
+DNAmy | 2 | E | Híbridos Fofinhos:trocar | t | | | DNAmy
+Señor Senior Senior | 2 | E | Covil Milionário | a | | | Senor Senior Senior
+Monique | 1 | B | Moda de Arrasar | v | | | Monique Kim Possible
+Sr. Barkin | 2 | T | Detenção:escudo | t | | | Mr. Barkin
+Ron Stoppable | 5 | L | Poder Místico do Macaco:25:3 | v | Poder do Macaco | ron-stoppable | Ron Mystical Monkey Power
+
+## Tartarugas Ninja | 🐢 | #16a34a | #2563eb | tmnt | teenage mutant ninja turtles
+Leonardo | 5 | B | Katanas Gêmeas | a | | | Leonardo TMNT
+Raphael | 5 | L | Sais Furiosos | f | | | Raphael TMNT
+Donatello | 4 | E | Bastão Bo:espiar | r | | | Donatello TMNT
+Michelangelo | 4 | V | Nunchakus Giratórios | v | | | Michelangelo TMNT
+Mestre Splinter | 6 | E | Mestre do Ninjutsu:foco | t | | | Splinter
+Destruidor | 6 | L | Garras do Clã do Pé | t | | | Shredder
+Krang | 5 | E | Tecnodromo:trocar | r | | | Krang
+Bebop | 3 | T | Investida do Javali | t | | | Bebop
+Rocksteady | 3 | T | Chifrada | t | | | Rocksteady
+April O'Neil | 1 | E | Reportagem Exclusiva:espiar | v | | | April O'Neil
+Casey Jones | 3 | L | Taco de Hóquei | t | | | Casey Jones
+Karai | 5 | V | Kunoichi das Sombras | a | | | Karai
+Baxter Stockman | 2 | E | Exterminadores Mouser | r | | | Baxter Stockman
+
+## As Meninas Superpoderosas | 💥 | #ec4899 | #38bdf8 | powerpuff | powerpuff girls
+Florzinha | 6 | E | Raio Laser dos Olhos | f | | | Blossom
+Lindinha | 6 | V | Grito Supersônico | a | | | Bubbles
+Docinho | 6 | L | Soco Superpoderoso | t | | | Buttercup
+Professor Utônio | 1 | E | Elemento X:espiar | r | | | Professor Utonium
+Macaco Louco | 4 | E | Cérebro Gigante:foco | r | | | Mojo Jojo
+Ele | 8 | M | Garras do Caos:trocar | f | | | HIM Powerpuff
+Garotos Desordeiros | 6 | L | Contra-Ataque dos Garotos | t | | | Rowdyruff Boys
+Gangue Gangrena | 2 | B | Briga de Rua | t | | | Gangreen Gang
+Princesa Mais-Grana | 2 | E | Mesada Infinita | a | | | Princess Morbucks
+Sedusa | 3 | V | Disfarce Perfeito:trocar | v | | | Sedusa
+Fuzzy Confusão | 3 | T | Fúria do Caipira | t | | | Fuzzy Lumpkins
+Prefeito | 1 | B | Linha Direta:espiar | a | | | Mayor Powerpuff
+Senhorita Keane | 1 | E | Aula do Jardim | a | | | Ms. Keane
+
+## Os Padrinhos Mágicos | 🪄 | #ec4899 | #22c55e | fairlyoddparents | fairly oddparents
+Timmy Turner | 1 | B | Eu Desejo...:trocar | v | | | Timmy Turner
+Cosmo | 4 | M | Varinha Desastrada | v | | | Cosmo
+Wanda | 5 | M | Poof Poof:escudo | a | | | Wanda
+Poof | 3 | M | Chocalho Mágico | v | | | Poof
+Jorgen Von Strangle | 8 | M | Livro das Regras:foco | r | | | Jorgen Von Strangle
+Vicky | 2 | E | Babá Malvada | f | | | Vicky
+Sr. Crocker | 2 | E | PADRINHOS MÁGICOS!:espiar | r | | | Denzel Crocker
+Anti-Cosmo | 5 | E | Plano Anti-Fada:foco | a | | | Anti-Cosmo
+Juandissimo | 4 | M | Charme Mágico | f | | | Juandissimo Magnifico
+Chester e AJ | 1 | E | Ideias de Gênio | t | | | Chester AJ
+Trixie Tang | 1 | B | Popularidade | a | | | Trixie Tang
+Duendinha | 4 | M | Bobinha de Ciúmes | r | | | Foop
+Bicho-Papão | 5 | M | Pesadelo Vivo | a | | | Head Pixie
+
+## Bob Esponja | 🧽 | #facc15 | #0ea5e9 | spongebob | spongebob squarepants
+Bob Esponja | 2 | B | Espátula do Siri Cascudo | a | | | SpongeBob SquarePants
+Patrick Estrela | 1 | T | Pedra Protetora:escudo | t | | | Patrick Star
+Lula Molusco | 1 | E | Solo de Clarinete:foco | a | | | Squidward Tentacles
+Sr. Siriguejo | 2 | T | Garras de Siri | a | | | Mr. Krabs
+Sandy Bochechas | 3 | L | Caratê do Texas | t | | | Sandy Cheeks
+Plankton | 2 | E | Fórmula Secreta:espiar | r | | | Plankton
+Gary | 1 | E | Miau:espiar | a | | | Gary the Snail
+Sra. Puff | 1 | T | Inflar:escudo | a | | | Mrs. Puff
+Pérola | 2 | B | Ataque de Baleia Adolescente | a | | perola-bob | Pearl Krabs
+Homem Sereia | 3 | M | Cinto Mágico | a | | | Mermaid Man
+Mexilhãozinho | 2 | V | Força do Parceiro | a | | | Barnacle Boy
+Holandês Voador | 5 | M | Maldição Fantasma:trocar | f | | | Flying Dutchman
+Rei Netuno | 6 | M | Tridente Real | a | | | King Neptune
+
+## Os Simpsons | 🍩 | #facc15 | #2563eb | simpsons | the simpsons
+Homer Simpson | 2 | T | Rosquinha Salvadora:escudo | t | | | Homer Simpson
+Marge Simpson | 1 | E | Cabelo Gigante | a | | | Marge Simpson
+Bart Simpson | 1 | V | Estilingue | v | | | Bart Simpson
+Lisa Simpson | 1 | E | Nota Máxima:espiar | a | | | Lisa Simpson
+Maggie Simpson | 1 | E | Chupeta Certeira | v | | | Maggie Simpson
+Sr. Burns | 2 | E | Solte os Cães:foco | r | | | Mr. Burns
+Smithers | 1 | E | Assistente Fiel | r | | | Waylon Smithers
+Ned Flanders | 1 | B | Okilly Dokilly:escudo | t | | | Ned Flanders
+Krusty | 1 | B | Torta na Cara | f | | | Krusty the Clown
+Moe Szyslak | 1 | T | Bar do Moe | f | | | Moe Szyslak
+Kang e Kodos | 4 | E | Raio Desintegrador | r | | | Kang and Kodos
+Nelson Muntz | 2 | L | Ha-Ha! | t | | | Nelson Muntz
+Bob Sideshow | 2 | E | Ancinho no Rosto:trocar | t | | | Sideshow Bob
+Barney Gumble | 1 | T | Arroto Épico | t | | | Barney Gumble
+
+## Scooby-Doo | 🐶 | #65a30d | #f97316 | scoobydoo | scooby-doo
+Scooby-Doo | 1 | V | Biscoito Scooby | t | | | Scooby-Doo
+Salsicha | 1 | V | Fugir Correndo:trocar | v | | | Shaggy Rogers
+Fred Jones | 1 | E | Armadilha do Fred:foco | t | | | Fred Jones
+Daphne Blake | 1 | V | Caratê da Daphne | v | | | Daphne Blake
+Velma Dinkley | 1 | E | Desmascarar:espiar | a | | | Velma Dinkley
+Scooby-Loo | 1 | L | Briga de Filhote | t | | | Scrappy-Doo
+Fantasma do Capitão Cutler | 2 | T | Mergulhador Brilhante | a | | | Captain Cutler
+Fantasma Espacial | 2 | M | Risada Arrepiante | r | | | Space Kook
+Cavaleiro Negro | 2 | T | Armadura Fantasma:escudo | t | | | Black Knight Ghost
+Monstro do Pântano | 3 | T | Lodo Assombrado | a | | | Creeper Scooby-Doo
+Lobisomem | 4 | L | Uivo da Lua Cheia | t | | lobisomem-scooby | Werewolf Scooby-Doo
+Mistério Máquina | 2 | B | Van do Mistério:trocar | v | | | Mystery Machine
+
+## Apenas um Show | 🦝 | #2563eb | #15803d | regularshow | regular show
+Mordecai | 2 | B | Ooooooh! | v | | | Mordecai
+Rigby | 2 | V | Golpe Baixo | t | | | Rigby
+Benson | 1 | E | Você Está Demitido!:foco | f | | | Benson
+Pairulito | 3 | B | Jolly Good Show:escudo | v | | | Pops Maellard
+Fantasminha | 1 | V | High Five Fantasma | v | | | Hi-Five Ghost
+Musculoso | 2 | L | Sabe quem mais...? | t | | | Muscle Man
+Skips | 5 | T | Imortal:escudo | t | | | Skips
+Thomas | 1 | E | Estagiário Infiltrado:espiar | t | | | Thomas Regular Show
+CJ | 3 | M | Nuvem de Tempestade | r | | | CJ Regular Show
+Sr. Maellard | 1 | E | Patrão do Parque | a | | | Mr. Maellard
+Anti-Pairulito | 9 | M | Destruidor do Universo | f | | | Anti-Pops
+Pairulito | 8 | M | Herói do Universo:30:4 | v | Campeão do Universo | pairulito | Pops Champion
+
+## O Laboratório de Dexter | 🧪 | #2563eb | #ec4899 | dexterslab | dexter's laboratory
+Dexter | 2 | E | Laboratório Secreto:espiar | r | | | Dexter
+Dee Dee | 1 | V | Ooooh, o que faz este botão? | v | | | Dee Dee
+Mandark | 2 | E | Laboratório Rival:foco | r | | | Mandark
+Macaco | 4 | V | Super-Macaco | v | | macaco-dexter | Monkey Dexter's Lab
+Major Glória | 6 | L | Punho da Liberdade | v | | | Major Glory
+Valhallen | 5 | M | Guitarra de Thor | r | | | Valhallen
+Agente Vagem | 3 | E | Espiã Treinada:trocar | a | | | Agent Honeydew
+Krunk | 4 | T | Krunk Esmaga | t | | | Krunk
+Mãe do Dexter | 1 | T | Luvas de Borracha:escudo | a | | | Dexter's Mom
+Pai do Dexter | 1 | B | Café da Manhã | t | | | Dexter's Dad
+Computador | 2 | E | Análise de Dados:espiar | r | | computador-dexter | Computer Dexter's Lab
+Dexter | 6 | T | Robô Gigante:30:4 | r | Robô Gigante | dexter | Dexter robot
+
+## Phineas e Ferb | 📐 | #f97316 | #16a34a | phineasandferb | phineas and ferb
+Phineas Flynn | 1 | E | Já sei o que vamos fazer hoje!:trocar | v | | | Phineas Flynn
+Ferb Fletcher | 1 | E | Engenharia Silenciosa:foco | t | | | Ferb Fletcher
+Perry, o Ornitorrinco | 3 | V | Agente P | a | | | Perry the Platypus
+Dr. Doofenshmirtz | 2 | E | ...-inador:trocar | r | | | Heinz Doofenshmirtz
+Candace Flynn | 1 | V | Vou contar pra mamãe!:espiar | f | | | Candace Flynn
+Isabella | 1 | B | Escoteira Exemplar | v | | isabella-phineas | Isabella Garcia-Shapiro
+Buford | 1 | T | Valentão | t | | | Buford Van Stomm
+Baljeet | 1 | E | Nota A+:espiar | a | | | Baljeet Tjinder
+Major Monograma | 1 | E | Ordens da Agência | a | | | Major Monogram
+Norm | 3 | T | Robô Gigante Norm | r | | | Norm Bot
+Vanessa Doofenshmirtz | 1 | V | Rebelde | a | | | Vanessa Doofenshmirtz
+Linda Flynn | 1 | B | Mamãe Chegou | a | | | Linda Flynn-Fletcher
+
+## Looney Tunes | 🥕 | #2563eb | #f97316 | looneytunes | looney tunes
+Pernalonga | 3 | E | O que é que há, velhinho?:trocar | v | | | Bugs Bunny
+Patolino | 1 | B | Você é desprezível! | a | | | Daffy Duck
+Gaguinho | 1 | B | Isso é tudo, pessoal | t | | | Porky Pig
+Hortelino Troca-Letras | 1 | E | Espingarda de Caça | t | | | Elmer Fudd
+Taz | 4 | T | Tornado da Tasmânia | v | | | Tasmanian Devil
+Piu-Piu | 1 | V | Eu acho que vi um gatinho | v | | | Tweety
+Frajola | 1 | V | Sofrendo Sucotash | a | | | Sylvester
+Papa-Léguas | 4 | V | Bip Bip! | v | | | Road Runner
+Coiote | 2 | E | Encomenda da ACME:foco | t | | | Wile E. Coyote
+Marvin, o Marciano | 4 | E | Modulador Explosivo Espacial | r | | | Marvin the Martian
+Ligeirinho | 3 | V | Arriba! Arriba! | f | | | Speedy Gonzales
+Eufrazino | 2 | L | Pistolas Gêmeas | f | | | Yosemite Sam
+Frangolino | 1 | B | Eu digo, eu digo | t | | | Foghorn Leghorn
+Lola Bunny | 2 | V | Enterrada | v | | | Lola Bunny

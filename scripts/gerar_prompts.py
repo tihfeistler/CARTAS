@@ -77,6 +77,11 @@ ELEMENTO = {
     'terra': 'with cracked ground and floating rock debris', 'raio': 'with crackling electric sparks in the air',
     'agua': 'with drops of rain and splashing water',
 }
+# Desenhos ocidentais (10/12): o prompt pede estilo de desenho animado, não de anime.
+DESENHOS = {'Avatar: A Lenda de Aang', 'Ben 10', 'Steven Universo', 'Jovens Titãs', 'Hora de Aventura', 'Gravity Falls',
+            'He-Man', 'ThunderCats', 'Danny Phantom', 'Kim Possible', 'Tartarugas Ninja', 'As Meninas Superpoderosas',
+            'Os Padrinhos Mágicos', 'Bob Esponja', 'Os Simpsons', 'Scooby-Doo', 'Apenas um Show', 'O Laboratório de Dexter',
+            'Phineas e Ferb', 'Looney Tunes'}
 RARIDADE = {
     'comum': '', 'incomum': '',
     'rara': 'A subtle glowing aura around the character.',
@@ -152,10 +157,11 @@ def main():
         d = dicas[cid]
         serie = d['serie']
         criatura = cid in criaturas
+        tipo = 'animated cartoon series' if c['titulo'] in DESENHOS else 'anime'
         pose = escolher(POSE_CRIATURA if criatura else POSE[perfil.get(cid, 'B')], cid, 'pose')
         hab = c.get('habilidade') or {}
         if hab.get('efeito') == 'bonus' and escolher([0, 0, 1], cid, 'golpe'):
-            pose = 'using their signature technique from the anime, with its effects visible'
+            pose = f'using their signature technique from the {tipo if tipo == "anime" else "show"}, with its effects visible'
         enquadra = escolher(ENQUADRAMENTO if not criatura else ENQUADRAMENTO[:6], cid, 'enq')
         # cenário, hora, cores e composição giram dentro do mesmo anime (passos diferentes): cartas vizinhas
         # nunca repetem a mesma combinação
@@ -167,12 +173,12 @@ def main():
         paleta = PALETA[(k * 7 + h // 7) % len(PALETA)]
         compo = COMPOSICAO[(k * 5 + h // 13) % len(COMPOSICAO)]
         partes = [
-            f"Anime illustration from \"{serie}\": {d['desc']}.",
-            (f"Draw exactly this creature in this exact form, in the colorful official art style of the {serie} anime:"
+            f"{'Cartoon' if tipo != 'anime' else 'Anime'} illustration from \"{serie}\": {d['desc']}.",
+            (f"Draw exactly this creature in this exact form, in the colorful official art style of the {serie} {tipo}:"
              " clean line art, cel shading, accurate body shape, proportions, markings and colors. Do not turn it into"
              " a human and do not mix in other forms." if criatura else
              f"Draw exactly this character at this age and in this exact form and outfit, in the colorful official art"
-             f" style of the {serie} anime: clean line art, cel shading, accurate body shape, markings, hair, eye, skin"
+             f" style of the {serie} {tipo}: clean line art, cel shading, accurate body shape, markings, hair, eye, skin"
              " and outfit colors. Do not mix in looks from other arcs, forms or ages."),
             f"Pose: {pose}.",
             f"Framing: {enquadra}.",
