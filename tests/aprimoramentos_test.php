@@ -134,7 +134,10 @@ $x = array_values(array_filter($r['jogadores'], fn($j) => $j['nome'] === "Apc$s"
 ok(($x['repetidas'] ?? 0) === 2, 'quem tem: mostra quantas repetidas (2)');
 $r = chamar($jar['a'], 'mercado', 'quem_tem', null, ['carta' => 'nao-existe']);
 ok(!$r['ok'], 'quem tem: carta inexistente é recusada');
-// troca de verdade entre duas contas (b dá a Comum 2 repetida e pede a Incomum de c)
+// troca de verdade entre duas contas (b dá a Comum 2 repetida e pede a Incomum de c). As contas de teste vêm todas
+// do mesmo endereço e são novas: a proteção contra trapaça recusaria, então aqui elas ganham nível e endereços apagados.
+db()->exec("UPDATE usuarios SET xp = 5000, visto_em = NOW() WHERE id IN ($b, $c)");
+db()->exec("DELETE FROM usuario_ips WHERE usuario_id IN ($b, $c)");
 $r = chamar($jar['b'], 'mercado', 'propor', ['para' => "Apc$s", 'dou' => $comum2, 'quero' => $incomum, 'moedas' => 0]);
 $tid = (int)db()->query("SELECT MAX(id) FROM trocas WHERE de_id = $b")->fetchColumn();
 $r2 = chamar($jar['c'], 'mercado', 'responder', ['id' => $tid, 'resposta' => 'aceitar']);
