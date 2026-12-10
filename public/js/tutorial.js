@@ -42,7 +42,7 @@ function tutPaginas() {
       <li><b>Grupos</b> (Akatsuki, Hashira, Bando do Chapéu de Palha...): 2 ou 3+ do mesmo grupo somam mais um pouco. O total por carta não passa de ${S.catalogo.sinergia_teto || 6}%.</li>
       <li><b>Estrelas</b>: ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela. Cada ★ dá +${S.catalogo.bonus_estrela}% em todos os atributos, até 5★.</li></ul>` },
     { icone: '✅', titulo: 'Bora jogar!', html: `<p>Agora é uma <b>partida guiada</b> de 8 rodadas contra o <b>Treinador</b>, com 5 cartas para cada um.</p>
-      <p>O balão verde no canto da tela explica cada passo e <span class="tut-alvo-ex">destaca</span> onde clicar.${S.tutorialFeito ? '' : ` Vencendo, você ganha <b>🪙 ${S.catalogo.premio_tutorial || 200} moedas</b>.`}</p>
+      <p>Em cada passo o Treinador explica aqui no meio da tela. Clique em <b>Compreendi</b> e faça o que estiver <span class="tut-alvo-ex">destacado em verde</span>.${S.tutorialFeito ? '' : ` Vencendo, você ganha <b>🪙 ${S.catalogo.premio_tutorial || 200} moedas</b>.`}</p>
       <p class="sub">Depois, todas as regras ficam no <a href="#guia" data-fechar-tut>📘 Guia do jogo</a>.</p>` },
   ];
 }
@@ -65,12 +65,12 @@ function tutIntro() {
     const desenhar = () => {
       const p = pags[i];
       div.innerHTML = `<div class="amp-caixa tut-intro"><button class="lb-fechar" data-x title="Fechar">✕</button>
-        <div class="tut-intro-topo"><span class="tut-intro-ico">${p.icone}</span><div><small>Como jogar · ${i + 1} de ${pags.length}</small><h2>${p.titulo}</h2></div></div>
+        <div class="tut-intro-topo"><span class="tut-intro-ico">${p.icone}</span><div><small>🎓 Treinador · Como jogar · ${i + 1} de ${pags.length}</small><h2>${p.titulo}</h2></div></div>
         <div class="tut-intro-corpo ${p.carta ? 'com-carta' : ''}">${p.carta ? `<div class="tut-intro-carta">${cartaHTML(p.carta, { atributos: S.atributos })}</div>` : ''}<div>${p.html}</div></div>
         <div class="tut-pontos">${pags.map((_, k) => `<i class="${k === i ? 'ativo' : k < i ? 'ok' : ''}" data-pag="${k}"></i>`).join('')}</div>
         <div class="linha tut-intro-bts">
           ${i > 0 ? '<button data-ant>← Voltar</button>' : '<button data-pular title="Ir direto para a partida guiada">Pular explicação</button>'}
-          ${i < pags.length - 1 ? '<button class="principal" data-prox>Próximo →</button>' : '<button class="principal" data-jogar>▶ Começar a partida guiada</button>'}
+          ${i < pags.length - 1 ? '<button class="principal" data-prox>Compreendi ✓</button>' : '<button class="principal" data-jogar>Compreendi ✓ Começar a partida</button>'}
         </div></div>`;
     };
     div.onclick = (e) => {
@@ -214,7 +214,7 @@ function coachTutorial(p, g, momento) {
 }
 
 // Cada explicação nova aparece primeiro no MEIO da tela, com o resto do jogo bloqueado, e só segue no botão
-// "Compreendi". Depois ela fica pequena no canto (para reler) e o jogador faz a ação destacada.
+// "Compreendi". Depois o jogador faz a ação destacada em verde.
 // Se chegarem várias seguidas (ex.: resultado da rodada e a vez seguinte), elas entram numa fila.
 let TUT_FILA = [];
 let TUT_ULTIMA = '';
@@ -226,13 +226,10 @@ function tutExplicar(html, chave) {
 }
 function tutProxima() {
   const item = TUT_FILA.shift();
-  const canto = $('#coach');
   if (!item) {
     $('#coach-modal')?.remove();
-    if (canto) canto.hidden = false;
     return;
   }
-  if (canto) canto.hidden = true;
   let m = $('#coach-modal');
   if (!m) {
     m = document.createElement('div');

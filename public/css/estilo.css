@@ -1839,3 +1839,7 @@ select { cursor: pointer; }
 #coach-modal .coach-dica { font-size: 14px; margin-top: 8px; opacity: .9; }
 #coach-modal .coach-ok { display: flex; justify-content: flex-end; margin-top: 14px; }
 #coach-modal .coach-ok button { width: auto; padding: 10px 22px; font-size: 16px; }
+
+/* Um tutorial só (10/12): a explicação fica no meio da tela; a caixa do canto não aparece mais. */
+#coach { display: none !important; }
+.tut-intro { background: #1b0f33; }
