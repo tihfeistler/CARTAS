@@ -1700,3 +1700,119 @@ button.bt-fundir { border-color: var(--destaque2); }
 .vip-txt h3 { margin: 0 0 2px; }
 .vip-txt ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.6; }
 .vip-acao { display: flex; flex-direction: column; gap: 8px; align-items: center; min-width: 200px; }
+
+/* ===== Repetidas: fundir, vender, anunciar ou trocar (10/12) ===== */
+.rep-caminhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+.rep-caminhos > div { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--painel2); border: 1px solid var(--borda); }
+.rep-caminhos small { color: var(--apagado); line-height: 1.35; }
+.rep-resumo, .rep-lote { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 8px 0; }
+.rep-resumo .principal { width: auto; }
+.rep-lote { padding: 8px 12px; border-radius: 12px; background: #ffffff08; border: 1px dashed var(--borda); }
+.rep-rar { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--cor, inherit); }
+.rep-rar.r-comum { --cor: var(--comum); } .rep-rar.r-incomum { --cor: var(--incomum); } .rep-rar.r-rara { --cor: var(--rara); } .rep-rar.r-epica { --cor: var(--epica); }
+.rep-rar.r-lendaria { --cor: var(--lendaria); } .rep-rar.r-mitica { --cor: var(--mitica); } .rep-rar.r-divina { --cor: var(--divina); }
+.rep-lote button small, .rep-opcoes button small { opacity: .75; font-weight: 500; }
+.rep-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 12px; }
+.rep-item { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 10px; border-radius: 14px; background: var(--painel); border: 1px solid var(--borda); }
+.rep-item.dica-fundir { border-color: #fbbf24; box-shadow: 0 0 12px rgba(251,191,36,.18); }
+.rep-item.dica-mercado { border-color: #60a5fa; }
+.rep-carta { grid-row: span 2; cursor: pointer; }
+.rep-carta .carta.pequena { width: 120px; }
+.rep-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rep-info small { color: var(--apagado); }
+.rep-qtd { font-weight: 700; color: var(--destaque2); }
+.rep-info .rq-barra { height: 7px; max-width: 220px; }
+.rep-info .rep-dica { color: #c9f7d8; }
+.rep-opcoes { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.rep-opcoes button, .rep-opcoes .botao { width: auto; padding: 6px 10px; font-size: 13px; }
+.rep-amp { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--borda); display: flex; flex-direction: column; gap: 6px; }
+.rep-anuncio { width: min(560px, 94vw); }
+.rep-anuncio-corpo { display: flex; gap: 14px; align-items: flex-start; }
+.rep-anuncio-corpo form { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.rep-anuncio-corpo .carta.pequena { width: 140px; flex: none; }
+.rep-liquido { margin: 0; }
+.bt-repetidas { border-color: var(--destaque2) !important; }
+.tr-procurar { margin: 6px 0 12px; display: flex; flex-direction: column; gap: 6px; }
+.tr-procurar > button { width: auto; align-self: flex-start; }
+.tr-quem-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-quem-lista button { width: auto; padding: 4px 10px; }
+@media (max-width: 700px) {
+  .rep-lista { grid-template-columns: 1fr; }
+  .rep-item { grid-template-columns: 1fr; } .rep-carta { grid-row: auto; justify-self: center; }
+  .rep-anuncio-corpo { flex-direction: column; align-items: center; }
+}
+
+/* ===== Conquistas: medalhas, categorias e filtros (10/12) ===== */
+.pf-medalhas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.pf-medalhas i { font-style: normal; display: inline-flex; align-items: center; gap: 2px; font-size: 18px; }
+.pf-medalhas i b { font-size: 13px; }
+.pf-medalhas small { color: var(--apagado); }
+.pf-quase { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 6px 0; font-size: 14px; }
+.pf-quase span { padding: 2px 8px; border-radius: 10px; background: #ffffff10; }
+.pf-cq-abas { margin-top: 8px; }
+.pf-cq-sep { flex: 0 0 12px; }
+.pf-cq-icone { position: relative; align-self: flex-start; }
+.pf-cq-med { position: absolute; right: -8px; bottom: -6px; font-size: 18px; font-style: normal; }
+.pf-cq.med-bronze { border-color: #b4793f88; } .pf-cq.med-prata { border-color: #cbd5e1aa; } .pf-cq.med-ouro { border-color: #fbbf24aa; }
+.pf-cq.med-platina { border-color: #67e8f9aa; } .pf-cq.med-diamante { border-color: #a78bfa; box-shadow: 0 0 14px rgba(167,139,250,.25); }
+.pf-niveis i.ok.med-bronze { background: #b4793f; color: #fff; } .pf-niveis i.ok.med-prata { background: #cbd5e1; color: #1e1233; }
+.pf-niveis i.ok.med-ouro { background: #fbbf24; color: #2a1a05; } .pf-niveis i.ok.med-platina { background: #67e8f9; color: #082f35; }
+.pf-niveis i.ok.med-diamante { background: #a78bfa; color: #1e0b33; }
+.pf-niveis i.novo { outline: 2px solid #fbbf24; }
+.pf-cq-dica { font-style: italic; }
+.pf-cq-pegar { width: auto !important; align-self: flex-start; padding: 4px 12px; font-size: 13px; }
+
+/* ===== Login diário: sequência, semanas, marcos e recuperar (10/12) ===== */
+.ld-seq { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; font-size: 17px; }
+.ld-seq small { color: var(--apagado); font-size: 13px; }
+.ld-dia.especial { background: linear-gradient(160deg, #f5b04255, #fbbf2433); border-color: #fbbf24; }
+.ld-semanas { display: flex; gap: 6px; margin-top: 4px; }
+.ld-semanas i { flex: 1; font-style: normal; text-align: center; font-size: 12px; padding: 4px; border-radius: 8px; background: #ffffff0d; border: 1px solid #ffffff18; color: var(--apagado); }
+.ld-semanas i.ok { background: #4ade8033; border-color: #4ade80; color: #fff; }
+.ld-semanas i.agora { border: 2px solid #f5b042; color: #fff; font-weight: 700; }
+.ld-explica { margin: 6px 0 0; }
+.ld-recuperar { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; margin: 6px 0; border-radius: 12px; background: #f8717122; border: 1px solid #f87171; }
+.ld-recuperar button { width: auto; align-self: flex-start; }
+.ld-recuperar small { color: var(--apagado); }
+.ld-marcos { margin-top: 14px; padding-top: 10px; border-top: 1px solid #ffffff18; display: flex; flex-direction: column; gap: 6px; }
+.ld-marcos small { color: var(--apagado); }
+.ld-marcos-linha { display: flex; gap: 6px; }
+.ld-marcos-linha span { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border-radius: 10px; background: #ffffff0a; border: 1px solid #ffffff18; font-size: 18px; }
+.ld-marcos-linha span b { font-size: 14px; } .ld-marcos-linha span small { font-size: 10px; }
+.ld-marcos-linha span.ok { opacity: .6; } .ld-marcos-linha span.prox { border-color: #f5b042; }
+.ld-marco-ganho { color: #fde68a; }
+
+/* ===== Tutorial: explicação em páginas e balão minimizável (10/12) ===== */
+.tut-intro { position: relative; flex-direction: column; align-items: stretch; width: min(760px, 95vw); max-height: 92vh; overflow: auto; padding: 22px 26px;
+  background: linear-gradient(180deg, #1f3a2b, #170c2a 60%); border: 2px solid #4ade80; }
+.tut-intro-topo { display: flex; gap: 14px; align-items: center; }
+.tut-intro-topo h2 { margin: 2px 0 0; } .tut-intro-topo small { color: #4ade80; font-weight: 700; }
+.tut-intro-ico { font-size: 44px; }
+.tut-intro-corpo { margin: 12px 0; line-height: 1.5; font-size: 16px; }
+.tut-intro-corpo.com-carta { display: flex; gap: 18px; align-items: flex-start; }
+.tut-intro-carta { flex: none; width: 220px; } .tut-intro-carta .carta { width: 220px; }
+.tut-lista { padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.tut-pontos { display: flex; justify-content: center; gap: 8px; margin: 4px 0 10px; }
+.tut-pontos i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff30; cursor: pointer; }
+.tut-pontos i.ok { background: #4ade8088; } .tut-pontos i.ativo { background: #4ade80; transform: scale(1.3); }
+.tut-intro-bts { justify-content: space-between; } .tut-intro-bts button { width: auto; }
+.tut-alvo-ex { outline: 2px solid #4ade80; border-radius: 4px; padding: 0 4px; }
+#coach .coach-topo { cursor: pointer; gap: 8px; }
+#coach .coach-min { font-style: normal; transition: transform .2s; }
+#coach.minimo .coach-corpo, #coach.minimo .coach-barra { display: none; }
+#coach.minimo .coach-min { transform: rotate(180deg); }
+#coach .coach-barra { height: 4px; border-radius: 3px; background: #ffffff20; margin-bottom: 8px; overflow: hidden; }
+#coach .coach-barra i { display: block; height: 100%; background: #4ade80; }
+#coach .coach-passos { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+@media (max-width: 700px) {
+  .tut-intro-corpo.com-carta { flex-direction: column; align-items: center; }
+  .tut-intro-carta, .tut-intro-carta .carta { width: 180px; }
+}
+
+/* ===== Guia do jogo (10/12) ===== */
+.guia-corpo { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; }
+.guia-sec { line-height: 1.5; scroll-margin-top: 80px; }
+.guia-sec h3 { margin-top: 0; }
+.guia-sec ul, .guia-sec ol { padding-left: 20px; }
+@media (max-width: 700px) { .guia-corpo { grid-template-columns: 1fr; } }
+#coach .coach-dica { font-size: 13px; margin-top: 8px; opacity: .9; }

@@ -135,6 +135,7 @@ async function mcTrocas() {
   $('#mc-corpo').innerHTML = `<div class="mc-colunas">
     <div class="painel mc-novo"><h3>Propor uma troca</h3>
       <p class="sub">Você dá uma carta repetida sua (e, se quiser, moedas) e pede uma carta repetida do outro jogador. A sua carta fica guardada até ele responder.</p>
+      <div class="tr-procurar"><button type="button" id="tr-procurar">🔎 Procurar quem tem uma carta que me falta</button><div id="tr-quem"></div></div>
       <form id="tr-form">
         <label>Jogador <span class="mc-linha-form"><input name="para" placeholder="Nome do jogador" required autocomplete="off"><button type="button" id="tr-ver">Ver repetidas</button></span></label>
         <label>Eu dou <span class="campo-carta"><button type="button" class="esc-carta" id="tr-dou"><span class="sub">Escolher uma repetida sua...</span></button></span></label>
@@ -185,6 +186,36 @@ async function mcTrocas() {
     } catch (err) { aviso(err.message); }
   };
   $('#tr-ver').onclick = verDele;
+  // veio da tela Repetidas com a carta escolhida
+  if (S.trocaDou && rep[S.trocaDou]) {
+    sel.dou = S.trocaDou;
+    $('#tr-dou').innerHTML = mcCarta(sel.dou, '', false);
+  }
+  S.trocaDou = null;
+  // procurar quem tem: escolhe uma carta (as que faltam primeiro) e lista quem tem cópia repetida dela
+  $('#tr-procurar').onclick = async () => {
+    const col = (await api('colecao', 'minha', { _get: {} })).colecao;
+    const faltam = {};
+    S.catalogo.cartas.forEach((c) => { if (!col[c.id]) faltam[c.id] = 1; });
+    const id = await seletorCarta({ ids: Object.keys(faltam).length ? faltam : null, titulo: 'Cartas que faltam na sua coleção' });
+    if (!id) return;
+    try {
+      const r = await api('mercado', 'quem_tem', { _get: { carta: id } });
+      $('#tr-quem').innerHTML = `<div class="tr-quem-topo">${mcCarta(id)}</div>${r.jogadores.length
+        ? `<p class="sub">Quem tem repetida (clique para preparar a proposta):</p><div class="tr-quem-lista">${r.jogadores.map((x) => `<button type="button" data-quem="${esc(x.nome)}">${esc(x.nome)} <small>x${x.repetidas}</small></button>`).join('')}</div>`
+        : '<p class="sub">Ninguém tem esta carta repetida agora. Tente o Mercado › Comprar ou abra pacotes.</p>'}`;
+      $('#tr-quem').querySelectorAll('[data-quem]').forEach((b) => (b.onclick = async () => {
+        form.para.value = b.dataset.quem;
+        await verDele();
+        if (sel.dele && sel.dele[id]) {
+          sel.quero = id;
+          $('#tr-quero').innerHTML = mcCarta(id, '', false);
+          pronto();
+        }
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+    } catch (err) { aviso(err.message); }
+  };
   form.para.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); verDele(); } };
   form.para.oninput = pronto;
   $('#tr-quero').onclick = async () => {

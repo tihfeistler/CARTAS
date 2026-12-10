@@ -20,6 +20,8 @@ function desenharPerfil(p) {
       <div class="pf-avatar" ${p.proprio ? 'data-ir="loja/avatar" title="Trocar o avatar" style="cursor:pointer"' : ''}>${avatarHTML(p.avatar, p.nome, 'av-fill')}</div>
       <div class="pf-nome"><h2>${esc(p.nome)}</h2><small>Jogando desde ${dataBR(p.desde)}</small>
         <span class="pf-div div-${d.id}">${d.icone} ${esc(d.rotulo || d.nome)} · ${n.pontos} pts</span>
+        <span class="pf-medalhas" title="Medalhas das conquistas">${Object.values(p.medalhas || {}).filter((m) => m.qtd).map((m) => `<i>${m.icone}<b>${m.qtd}</b></i>`).join('')}
+          <small>🏅 ${p.conquistas_pontos || 0} pontos de conquista</small></span>
         ${p.amizade ? `<span class="pf-amizade">${{ nenhuma: '<button class="principal" id="pf-amigo">➕ Adicionar amigo</button>',
           amigo: '<span class="ok">🤝 Vocês são amigos</span>', enviado: '<span class="sub">⏳ Pedido de amizade enviado</span>',
           recebido: '<button class="principal" id="pf-amigo">✅ Aceitar pedido de amizade</button>' }[p.amizade]}</span>` : ''}</div>
@@ -47,19 +49,7 @@ function desenharPerfil(p) {
         <p class="sub">⚡ ${n.golpes} golpes usados · 🎯 ${n.rodadas} rodadas vencidas${n.sequencia > 1 ? ` · 🔥 ${n.sequencia} vitórias seguidas agora` : ''}</p>
       </div>
     </div>
-    <div class="painel pf-conq"><div class="pf-conq-topo"><h3>🏅 Conquistas <small>${p.conquistas_feitas} de ${p.conquistas_total}</small></h3>
-      ${p.proprio && p.conquistas.some((c) => c.para_resgatar) ? `<button class="principal" id="pf-resgatar">Resgatar ${p.conquistas.reduce((s, c) => s + c.niveis.filter((l) => l.alcancado && !l.resgatado).reduce((a, l) => a + l.moedas, 0), 0)} moedas</button>` : ''}</div>
-      <div class="pf-conq-grade">${p.conquistas.map((c) => {
-        const prox = c.proxima;
-        const pct = prox ? Math.min(100, Math.round(100 * c.valor / prox.meta)) : 100;
-        return `<div class="pf-cq ${c.alcancados === c.total ? 'completa' : ''} ${c.para_resgatar && p.proprio ? 'pronta' : ''}">
-          <span class="pf-cq-icone">${c.icone}</span>
-          <div class="pf-cq-txt"><b>${esc(c.nome)}</b><small>${esc(c.descricao)}</small>
-            <span class="pf-niveis">${c.niveis.map((l) => `<i class="${l.alcancado ? 'ok' : ''}" title="${esc(nivelTxt(c, l))}: ${l.moedas} moedas${l.resgatado ? ' (resgatado)' : ''}">${esc(nivelTxt(c, l))}</i>`).join('')}</span>
-            ${prox ? `<span class="rq-barra"><i style="width:${pct}%"></i></span><small>${c.id === 'ranqueado' ? `${c.valor} de ${prox.meta} pontos` : `${c.valor.toLocaleString('pt-BR')} de ${prox.meta.toLocaleString('pt-BR')}`} · próximo: 🪙 ${prox.moedas}</small>` : '<small class="ok">✅ Completa!</small>'}
-          </div></div>`;
-      }).join('')}</div>
-    </div>
+    <div class="painel pf-conq" id="pf-conq"></div>
     ${p.proprio ? `<div class="painel"><h3>Últimas partidas</h3>
       ${p.historico.length ? `<table class="ranking pf-hist"><tr><th>Quando</th><th>Modo</th><th>Contra</th><th>Resultado</th><th>Rodadas</th><th>Prêmio</th></tr>
       ${p.historico.map((h) => `<tr class="res-${h.resultado}"><td>${dataBR(h.quando)}</td><td>${esc(h.modo)}</td><td>${esc(h.oponente)}</td>
@@ -84,13 +74,53 @@ function desenharPerfil(p) {
       telaPerfil(encodeURIComponent(p.nome));
     } catch (e) { aviso(e.message); ba.disabled = false; }
   };
-  const b = $('#pf-resgatar');
-  if (b) b.onclick = async () => {
+  desenharConquistas(p);
+}
+
+// Conquistas: abas por categoria, filtro (prontas, em andamento, completas), medalha de cada nível e o que falta.
+let PF_CQ = { cat: 'todas', filtro: 'todas' };
+function desenharConquistas(p) {
+  const el = $('#pf-conq');
+  if (!el) return;
+  const cats = p.conquistas_categorias || {};
+  const lista = p.conquistas.filter((c) => (PF_CQ.cat === 'todas' || c.categoria === PF_CQ.cat)
+    && (PF_CQ.filtro === 'todas' || (PF_CQ.filtro === 'prontas' ? c.para_resgatar && p.proprio : PF_CQ.filtro === 'completas' ? c.alcancados === c.total : c.alcancados < c.total)))
+    .sort((a, b) => (p.proprio ? (b.para_resgatar > 0) - (a.para_resgatar > 0) : 0) || (a.alcancados === a.total) - (b.alcancados === b.total) || b.progresso - a.progresso);
+  const prontas = p.conquistas.reduce((s, c) => s + (c.moedas_resgatar || 0), 0);
+  const quase = p.proprio ? p.conquistas.filter((c) => c.proxima && c.progresso >= 50).sort((a, b) => b.progresso - a.progresso).slice(0, 3) : [];
+  const fmt = (v) => (+v).toLocaleString('pt-BR');
+  const nivelTxt = (l) => l.rotulo || fmt(l.meta);
+  el.innerHTML = `<div class="pf-conq-topo"><h3>🏅 Conquistas <small>${p.conquistas_feitas} de ${p.conquistas_total} níveis · ${p.conquistas_pontos || 0} pontos</small></h3>
+      ${p.proprio && prontas ? `<button class="principal" id="pf-resgatar">Resgatar tudo: 🪙 ${prontas}</button>` : ''}</div>
+    <p class="sub">Cada conquista tem níveis: 🥉 bronze, 🥈 prata, 🥇 ouro, 💠 platina e 💎 diamante. Todo nível alcançado dá moedas (resgate aqui) e pontos de conquista, que aparecem no seu perfil para os outros jogadores.</p>
+    ${quase.length ? `<div class="pf-quase"><b>🎯 Quase lá:</b> ${quase.map((c) => `<span>${c.icone} ${esc(c.nome)} <small>${c.progresso}%</small></span>`).join('')}</div>` : ''}
+    <div class="filtros pf-cq-abas">${[['todas', 'Todas'], ...Object.entries(cats)].map(([id, nome]) => `<button data-cq-cat="${id}" class="${PF_CQ.cat === id ? 'ativa' : ''}">${esc(nome)}</button>`).join('')}
+      <span class="pf-cq-sep"></span>${[['todas', 'Todos os estados'], ...(p.proprio ? [['prontas', '🎁 Para resgatar']] : []), ['andamento', 'Em andamento'], ['completas', '✅ Completas']]
+        .map(([id, nome]) => `<button data-cq-f="${id}" class="${PF_CQ.filtro === id ? 'ativa' : ''}">${nome}</button>`).join('')}</div>
+    <div class="pf-conq-grade">${lista.map((c) => {
+      const prox = c.proxima;
+      return `<div class="pf-cq ${c.alcancados === c.total ? 'completa' : ''} ${c.para_resgatar && p.proprio ? 'pronta' : ''} ${c.medalha ? 'med-' + c.medalha : ''}">
+        <span class="pf-cq-icone">${c.icone}${c.medalha_icone ? `<i class="pf-cq-med">${c.medalha_icone}</i>` : ''}</span>
+        <div class="pf-cq-txt"><b>${esc(c.nome)}</b><small>${esc(c.descricao)}</small>
+          <span class="pf-niveis">${c.niveis.map((l) => `<i class="${l.alcancado ? 'ok med-' + l.medalha : ''} ${l.alcancado && !l.resgatado && p.proprio ? 'novo' : ''}" title="${esc(nivelTxt(l))}: ${l.moedas} moedas e ${l.pontos} pontos${l.resgatado ? ' (resgatado)' : l.alcancado ? ' (pronto para resgatar)' : ''}">${l.alcancado ? l.medalha_icone : ''}${esc(nivelTxt(l))}</i>`).join('')}</span>
+          ${prox ? `<span class="rq-barra"><i style="width:${c.progresso}%"></i></span><small>${c.id === 'ranqueado' ? `${fmt(c.valor)} de ${fmt(prox.meta)} pontos` : `${fmt(c.valor)} de ${fmt(prox.meta)}`} · próximo: ${prox.medalha_icone} 🪙 ${prox.moedas}</small>` : '<small class="ok">✅ Completa! Todas as medalhas.</small>'}
+          ${c.dica ? `<small class="pf-cq-dica">💡 ${esc(c.dica)}</small>` : ''}
+          ${p.proprio && c.para_resgatar ? `<button class="principal pf-cq-pegar" data-cq-pegar="${c.id}">Resgatar 🪙 ${c.moedas_resgatar}</button>` : ''}
+        </div></div>`;
+    }).join('') || '<p class="sub">Nenhuma conquista com esse filtro.</p>'}</div>`;
+  el.querySelectorAll('[data-cq-cat]').forEach((b) => (b.onclick = () => { PF_CQ.cat = b.dataset.cqCat; desenharConquistas(p); }));
+  el.querySelectorAll('[data-cq-f]').forEach((b) => (b.onclick = () => { PF_CQ.filtro = b.dataset.cqF; desenharConquistas(p); }));
+  const resgatar = async (b, id) => {
     b.disabled = true;
     try {
-      const r = await api('conta', 'resgatar_conquista', {});
+      const r = await api('conta', 'resgatar_conquista', id ? { id } : {});
+      if (typeof Som !== 'undefined') Som.tocar('premio');
       aviso(`Você ganhou ${r.moedas} moedas com as conquistas!`, 'ok');
+      if (r.usuario) atualizarPerfil(r.usuario);
       desenharPerfil(r.perfil);
     } catch (e) { aviso(e.message); b.disabled = false; }
   };
+  const b = $('#pf-resgatar');
+  if (b) b.onclick = () => resgatar(b, '');
+  el.querySelectorAll('[data-cq-pegar]').forEach((x) => (x.onclick = () => resgatar(x, x.dataset.cqPegar)));
 }

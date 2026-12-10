@@ -5,26 +5,42 @@ declare(strict_types=1);
 require_once __DIR__ . '/cartas.php';
 require_once __DIR__ . '/ranqueado.php';
 
-/** Conquistas: cada uma tem níveis [meta, moedas]; o prêmio de cada nível é resgatado uma vez. */
+/** Categorias das conquistas (abas no perfil). */
+const PF_CATEGORIAS = ['partidas' => '⚔️ Partidas', 'colecao' => '📚 Coleção', 'modos' => '🗺️ Modos e eventos', 'social' => '🤝 Social'];
+
+/** Medalha de cada nível (o 1º é bronze, depois prata, ouro, platina e diamante) e os pontos de conquista dele. */
+const PF_MEDALHAS = [['bronze', '🥉', 10], ['prata', '🥈', 25], ['ouro', '🥇', 50], ['platina', '💠', 100], ['diamante', '💎', 200]];
+
+/** Conquistas: cada uma tem níveis [meta, moedas(, rótulo)]; o prêmio de cada nível é resgatado uma vez. */
 function pf_conquistas_def(): array
 {
     $rq = [];
     foreach (array_slice(rq_divisoes(), 1) as $i => $d) {
         $rq[] = [(int)$d['min'], [100, 200, 300, 500, 1000][$i] ?? 500, $d['icone'] . ' ' . $d['nome']];
     }
+    // [ícone, nome, descrição, níveis, categoria, dica de onde conseguir]
     return [
-        'vitorias' => ['🏆', 'Vencedor', 'Vença partidas (qualquer modo)', [[1, 50], [10, 100], [50, 250], [200, 600]]],
-        'sequencia' => ['🔥', 'Imparável', 'Vença partidas seguidas', [[3, 100], [5, 200], [10, 500]]],
-        'golpes' => ['⚡', 'Mestre dos golpes', 'Use golpes nas partidas', [[10, 50], [100, 200], [500, 500]]],
-        'rodadas' => ['🎯', 'Rodada a rodada', 'Vença rodadas', [[100, 50], [1000, 200], [5000, 500]]],
-        'colecao' => ['📚', 'Colecionador', 'Tenha cartas diferentes', [[50, 100], [150, 250], [300, 500], [600, 1000]]],
-        'albuns' => ['📖', 'Álbum completo', 'Complete álbuns de anime (resgate o prêmio na Coleção)', [[1, 100], [5, 300], [20, 800]]],
-        'chefes' => ['👑', 'Caçador de chefes', 'Vença chefes do Modo História', [[1, 100], [10, 300], [30, 800]]],
-        'lendas' => ['💎', 'Lendas', 'Tenha cartas Lendárias, Míticas ou Divinas diferentes', [[1, 100], [5, 300], [15, 800]]],
-        'fusao' => ['⭐', 'Forjador', 'Funda uma carta até ter estrelas', [[1, 50], [3, 150], [5, 500]]],
-        'ranqueado' => ['🏅', 'Escalada', 'Chegue a uma divisão do ranqueado', $rq],
-        'mercado' => ['💰', 'Comerciante', 'Venda cartas no Mercado', [[1, 50], [10, 150], [50, 400]]],
-        'trocas' => ['🔁', 'Bom de troca', 'Faça trocas (aceitas)', [[1, 50], [10, 200]]],
+        'vitorias' => ['🏆', 'Vencedor', 'Vença partidas (qualquer modo)', [[1, 50], [10, 100], [50, 250], [200, 600], [500, 1200]], 'partidas', 'Toda vitória conta: Online, Batalha, História, Treino e Sala.'],
+        'sequencia' => ['🔥', 'Imparável', 'Vença partidas seguidas', [[3, 100], [5, 200], [10, 500]], 'partidas', 'Uma derrota zera a sequência. Empate também.'],
+        'perfeito' => ['💯', 'Vitória perfeita', 'Vença uma partida sem perder nenhuma rodada', [[1, 100], [5, 250], [20, 600]], 'partidas', 'Não vale Tutorial nem Treino. Empates não estragam.'],
+        'dificil' => ['🤖', 'Desafiante', 'Vença o computador no nível Difícil', [[1, 100], [10, 300], [50, 800]], 'partidas', 'Modo Batalha, nível Difícil.'],
+        'online' => ['⚔️', 'Duelista', 'Vença partidas Online (ranqueado ou casual)', [[1, 50], [25, 250], [100, 600], [300, 1500]], 'partidas', 'Fila do Online, ranqueada ou casual.'],
+        'golpes' => ['⚡', 'Mestre dos golpes', 'Use golpes nas partidas', [[10, 50], [100, 200], [500, 500]], 'partidas', 'Cada carta tem um golpe que custa energia.'],
+        'rodadas' => ['🎯', 'Rodada a rodada', 'Vença rodadas', [[100, 50], [1000, 200], [5000, 500]], 'partidas', 'Cada rodada vencida em qualquer partida.'],
+        'colecao' => ['📚', 'Colecionador', 'Tenha cartas diferentes', [[50, 100], [150, 250], [300, 500], [600, 1000]], 'colecao', 'Pacotes da Loja, História, Mercado e trocas.'],
+        'lendas' => ['💎', 'Lendas', 'Tenha cartas Lendárias, Míticas ou Divinas diferentes', [[1, 100], [5, 300], [15, 800]], 'colecao', 'O Pacote Lendário garante uma.'],
+        'fusao' => ['⭐', 'Forjador', 'Funda uma carta até ter estrelas', [[1, 50], [3, 150], [5, 500]], 'colecao', 'Junte repetidas e funda na Coleção (♻️ Repetidas).'],
+        'albuns' => ['📖', 'Álbum completo', 'Complete álbuns e resgate o prêmio', [[1, 100], [5, 300], [20, 800]], 'colecao', 'Álbuns de anime, de grupo e de arco contam.'],
+        'pacotes' => ['🎴', 'Abridor de pacotes', 'Abra pacotes de cartas', [[10, 50], [50, 200], [200, 600]], 'colecao', 'Qualquer pacote da Loja.'],
+        'chefes' => ['👑', 'Caçador de chefes', 'Vença chefes do Modo História', [[1, 100], [10, 300], [30, 800]], 'modos', 'O chefe é a 12ª fase de cada anime.'],
+        'estrelas_hist' => ['✨', 'Estrelas da História', 'Junte estrelas nas fases do Modo História', [[12, 100], [60, 300], [200, 800]], 'modos', '3★ vencendo 75% das rodadas da fase.'],
+        'ranqueado' => ['🏅', 'Escalada', 'Chegue a uma divisão do ranqueado', $rq, 'modos', 'Conta o maior número de pontos que você já teve.'],
+        'torneio' => ['🏟️', 'Campeão de torneio', 'Ganhe o torneio do fim de semana', [[1, 300], [3, 600], [10, 1500]], 'modos', 'Torneios de sábado e domingo (Campeonatos).'],
+        'missoes' => ['📋', 'Dedicado', 'Complete missões do dia', [[10, 50], [50, 200], [200, 600]], 'modos', 'Missões diárias resgatadas.'],
+        'fiel' => ['📆', 'Presença', 'Pegue o prêmio de login em dias diferentes', [[7, 50], [30, 200], [100, 500], [365, 1500]], 'modos', 'Não precisa ser seguido: conta o total de dias.'],
+        'mercado' => ['💰', 'Comerciante', 'Venda cartas no Mercado', [[1, 50], [10, 150], [50, 400]], 'social', 'Anuncie suas repetidas no Mercado.'],
+        'trocas' => ['🔁', 'Bom de troca', 'Faça trocas (aceitas)', [[1, 50], [10, 200], [30, 500]], 'social', 'Mercado › Trocas.'],
+        'amigos' => ['🤝', 'Popular', 'Tenha amigos no jogo', [[1, 50], [5, 150], [15, 400]], 'social', 'Peça amizade pelo nome ou pelo perfil.'],
     ];
 }
 
@@ -44,10 +60,13 @@ function pf_registrar(int $uid, array $estado, int $lado, string $res, int $pont
     $l = (string)$lado;
     $s = $estado['stats'][$l] ?? [];
     $venceu = $res === 'vitorias' ? 1 : 0;
+    // vitória perfeita: o rival não venceu nenhuma rodada (Tutorial e Treino não contam)
+    $perfeita = $venceu && empty($estado['tutorial']) && empty($estado['treino']) && (int)($s['rodadas'] ?? 0) > 0
+        && (int)($estado['stats'][(string)(3 - $lado)]['rodadas'] ?? 0) === 0 ? 1 : 0;
     db()->prepare('UPDATE perfil_stats SET partidas = partidas + 1, golpes = golpes + ?, rodadas = rodadas + ?,
                    sequencia = IF(?, sequencia + 1, 0), melhor_sequencia = GREATEST(melhor_sequencia, IF(?, sequencia, 0)),
-                   max_pontos = GREATEST(max_pontos, ?) WHERE usuario_id = ?')
-        ->execute([(int)($s['golpes'] ?? 0), (int)($s['rodadas'] ?? 0), $venceu, $venceu, $pontosAgora, $uid]);
+                   max_pontos = GREATEST(max_pontos, ?), perfeitas = perfeitas + ? WHERE usuario_id = ?')
+        ->execute([(int)($s['golpes'] ?? 0), (int)($s['rodadas'] ?? 0), $venceu, $venceu, $pontosAgora, $perfeita, $uid]);
     // MariaDB/MySQL aplicam as atribuições do SET em ordem: melhor_sequencia já vê a sequência nova.
     $deck = $estado['decks'][$l] ?? [];
     $ganhas = $s['cartas'] ?? [];
@@ -66,6 +85,11 @@ function pf_metricas(int $uid): array
     $q = function (string $sql) use ($uid) {
         $x = db()->prepare($sql);
         $x->execute([$uid]);
+        return (int)$x->fetchColumn();
+    };
+    $q2 = function (string $sql) use ($uid) {
+        $x = db()->prepare($sql);
+        $x->execute([$uid, $uid]);
         return (int)$x->fetchColumn();
     };
     $cat = catalogo();
@@ -87,6 +111,18 @@ function pf_metricas(int $uid): array
         'lendas' => $lendas,
         'fusao' => $maxEst,
         'ranqueado' => $maxPontos,
+        'perfeito' => $st['perfeitas'] ?? 0,
+        'dificil' => $q("SELECT COUNT(*) FROM partidas WHERE j1 = ? AND modo = 'ia' AND nivel_ia = 'dificil' AND status = 'fim' AND vencedor = 1
+                         AND JSON_EXTRACT(estado, '$.historia') IS NULL AND JSON_EXTRACT(estado, '$.treino') IS NULL AND JSON_EXTRACT(estado, '$.tutorial') IS NULL"),
+        'online' => $q2("SELECT COUNT(*) FROM partidas WHERE modo = 'online' AND status = 'fim' AND ((j1 = ? AND vencedor = 1) OR (j2 = ? AND vencedor = 2))"),
+        'pacotes' => $q('SELECT COUNT(*) FROM aberturas WHERE usuario_id = ?'),
+        'estrelas_hist' => $q('SELECT COALESCE(SUM(estrelas), 0) FROM historia_progresso WHERE usuario_id = ?'),
+        'torneio' => $q("SELECT COUNT(*) FROM torneio_jogos g JOIN torneio_jogadores j ON j.torneio_id = g.torneio_id AND j.slot = g.vencedor
+                         WHERE j.usuario_id = ? AND g.rodada = (SELECT MAX(rodada) FROM torneio_jogos x WHERE x.torneio_id = g.torneio_id)
+                         AND (SELECT COUNT(*) FROM torneio_jogos y WHERE y.torneio_id = g.torneio_id AND y.rodada = g.rodada) = 1"),
+        'missoes' => $q('SELECT COUNT(*) FROM diarias WHERE usuario_id = ? AND resgatada = 1 AND idx < ' . (defined('SEM_IDX') ? SEM_IDX : 10)),
+        'fiel' => $q('SELECT COALESCE(MAX(total), 0) FROM login_diario WHERE usuario_id = ?'),
+        'amigos' => $q2("SELECT COUNT(*) FROM amigos WHERE status = 'aceito' AND (de = ? OR para = ?)"),
         'mercado' => $q("SELECT COUNT(*) FROM mercado WHERE vendedor_id = ? AND status = 'vendido'"),
         'trocas' => $q("SELECT COUNT(*) FROM trocas WHERE status = 'aceita' AND de_id = ?") + $q("SELECT COUNT(*) FROM trocas WHERE status = 'aceita' AND para_id = ?"),
     ];
@@ -103,18 +139,43 @@ function pf_conquistas(int $uid): array
         $feitos[$l['conquista']][(int)$l['nivel']] = true;
     }
     $r = [];
-    foreach (pf_conquistas_def() as $id => [$icone, $nome, $desc, $niveis]) {
+    foreach (pf_conquistas_def() as $id => $d) {
+        [$icone, $nome, $desc, $niveis] = $d;
         $v = $m[$id] ?? 0;
         $lv = [];
         foreach ($niveis as $i => $n) {
-            $lv[] = ['nivel' => $i + 1, 'meta' => $n[0], 'moedas' => $n[1], 'rotulo' => $n[2] ?? null,
+            $med = PF_MEDALHAS[min($i, 4)]; // bronze, prata, ouro, platina, diamante
+            $lv[] = ['nivel' => $i + 1, 'meta' => $n[0], 'moedas' => $n[1], 'rotulo' => $n[2] ?? null, 'medalha' => $med[0], 'medalha_icone' => $med[1], 'pontos' => $med[2],
                 'alcancado' => $v >= $n[0], 'resgatado' => !empty($feitos[$id][$i + 1])];
         }
         $alc = count(array_filter($lv, fn($x) => $x['alcancado']));
         $prox = $lv[$alc] ?? null;
-        $r[] = ['id' => $id, 'icone' => $icone, 'nome' => $nome, 'descricao' => $desc, 'valor' => $v, 'niveis' => $lv,
-            'alcancados' => $alc, 'total' => count($lv), 'proxima' => $prox,
-            'para_resgatar' => count(array_filter($lv, fn($x) => $x['alcancado'] && !$x['resgatado']))];
+        $antes = $alc ? $lv[$alc - 1]['meta'] : 0;
+        $r[] = ['id' => $id, 'icone' => $icone, 'nome' => $nome, 'descricao' => $desc, 'categoria' => $d[4] ?? 'partidas', 'dica' => $d[5] ?? '',
+            'valor' => $v, 'niveis' => $lv, 'alcancados' => $alc, 'total' => count($lv), 'proxima' => $prox,
+            // quanto falta para o próximo nível (0 a 100), contando a partir do nível anterior
+            'progresso' => $prox ? (int)min(99, floor(100 * max(0, $v - $antes) / max(1, $prox['meta'] - $antes))) : 100,
+            'medalha' => $alc ? $lv[$alc - 1]['medalha'] : null, 'medalha_icone' => $alc ? $lv[$alc - 1]['medalha_icone'] : null,
+            'pontos' => array_sum(array_map(fn($x) => $x['alcancado'] ? $x['pontos'] : 0, $lv)),
+            'para_resgatar' => count(array_filter($lv, fn($x) => $x['alcancado'] && !$x['resgatado'])),
+            'moedas_resgatar' => array_sum(array_map(fn($x) => $x['alcancado'] && !$x['resgatado'] ? $x['moedas'] : 0, $lv))];
+    }
+    return $r;
+}
+
+/** Quantas medalhas de cada tipo o jogador tem (para a vitrine do perfil). */
+function pf_medalhas(array $cq): array
+{
+    $r = [];
+    foreach (PF_MEDALHAS as [$id, $icone]) {
+        $r[$id] = ['icone' => $icone, 'qtd' => 0];
+    }
+    foreach ($cq as $c) {
+        foreach ($c['niveis'] as $l) {
+            if ($l['alcancado']) {
+                $r[$l['medalha']]['qtd']++;
+            }
+        }
     }
     return $r;
 }
@@ -235,7 +296,9 @@ function pf_perfil(int $uid, bool $proprio): array
             'pontos' => $u['pontos'], 'divisao' => rq_divisao($u['pontos'])],
         'colecao' => ['tenho' => count(array_filter(colecao($uid))), 'total' => count(catalogo())],
         'por_modo' => pf_por_modo($uid), 'cartas' => pf_cartas($uid),
-        'conquistas' => $cq, 'conquistas_feitas' => array_sum(array_column($cq, 'alcancados')), 'conquistas_total' => array_sum(array_column($cq, 'total'))];
+        'conquistas' => $cq, 'conquistas_feitas' => array_sum(array_column($cq, 'alcancados')), 'conquistas_total' => array_sum(array_column($cq, 'total')),
+        'conquistas_pontos' => array_sum(array_column($cq, 'pontos')), 'conquistas_categorias' => PF_CATEGORIAS,
+        'medalhas' => pf_medalhas($cq)];
     if ($proprio) {
         $r['historico'] = pf_historico($uid);
     }

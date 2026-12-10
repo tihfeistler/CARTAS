@@ -205,6 +205,21 @@ $config = [
     // Prêmio de login diário (lib/login_diario.php): um por dia, em sequência de 7. Perdeu um dia, volta ao dia 1.
     'login_diario' => [1 => ['moedas' => 40], 2 => ['moedas' => 50], 3 => ['moedas' => 60], 4 => ['moedas' => 80],
         5 => ['moedas' => 100], 6 => ['moedas' => 120], 7 => ['moedas' => 200, 'carta' => 'epica']],
+    // Extras do login diário: a cada 'semana_especial' semanas seguidas sem faltar, o 7º dia dá uma carta melhor;
+    // faltou só 1 dia, dá para 'recuperar' a sequência pagando moedas (1 vez a cada 'recuperar_dias' dias);
+    // marcos pelo total de dias de login (não precisam ser seguidos).
+    'login_diario_extra' => [
+        'semana_especial' => 4, 'carta_especial' => 'lendaria',
+        'recuperar' => 100, 'recuperar_dias' => 7,
+        'marcos' => [
+            30 => ['moedas' => 300],
+            60 => ['moedas' => 400, 'carta' => 'epica'],
+            100 => ['moedas' => 600, 'avatar' => 'av-fiel'],
+            200 => ['moedas' => 1000, 'carta' => 'lendaria'],
+            365 => ['moedas' => 2000, 'carta' => 'mitica'],
+        ],
+        'avatar' => ['avatar', 'av-fiel', 'Presença de Ferro', '📆', '#38bdf8', '#0c1a33'],
+    ],
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],

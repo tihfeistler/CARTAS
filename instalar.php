@@ -100,6 +100,13 @@ try {
     if (!in_array('atualizacao_id', $pdo->query('SHOW COLUMNS FROM carta_ajustes')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE carta_ajustes ADD COLUMN atualizacao_id INT NULL');
     }
+    if (!in_array('perfeitas', $pdo->query('SHOW COLUMNS FROM perfil_stats')->fetchAll(PDO::FETCH_COLUMN), true)) { // conquista Vitória perfeita
+        $pdo->exec('ALTER TABLE perfil_stats ADD COLUMN perfeitas INT NOT NULL DEFAULT 0');
+    }
+    if (!in_array('sequencia', $pdo->query('SHOW COLUMNS FROM login_diario')->fetchAll(PDO::FETCH_COLUMN), true)) { // login: dias seguidos e recuperação
+        $pdo->exec('ALTER TABLE login_diario ADD COLUMN sequencia INT NOT NULL DEFAULT 0, ADD COLUMN recuperado DATE NULL');
+        $pdo->exec('UPDATE login_diario SET sequencia = dia');
+    }
     // Arenas e versos do config.php entram no banco uma vez (edições feitas no painel são mantidas).
     $stV = $pdo->prepare('INSERT IGNORE INTO itens_visuais (tipo, id, nome, anime, icone, preco, ordem) VALUES (?, ?, ?, ?, ?, ?, ?)');
     foreach (['arena' => 'arenas', 'verso' => 'versos'] as $tipoV => $chaveV) {
@@ -121,6 +128,9 @@ try {
         }
     }
     if ($itT = $c['torneio']['item_campeao'] ?? null) { // verso exclusivo do campeão do torneio
+        $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
+    }
+    if ($itT = $c['login_diario_extra']['avatar'] ?? null) { // avatar exclusivo de quem entra muitos dias
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
     if ($itT = $c['torneio']['avatar_campeao'] ?? null) { // avatar exclusivo do campeão do torneio

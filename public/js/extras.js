@@ -102,7 +102,9 @@ async function novidadesLobby() {
     else if (tipo === 'evento') verEvento(j.eventos[+alvo]);
   }));
   if (j.login && j.login.pode) {
-    partes.unshift(linha('📆', `<b>Prêmio do dia ${j.login.dia}/7</b>`, `${loginPremioTxt(j.login.premios[j.login.dia - 1])} · pegue antes da meia-noite`, [['Pegar', 'login:', true]], 'pronta lb-login-linha'));
+    const rec = j.login.recuperar && j.login.recuperar.pode;
+    partes.unshift(linha('📆', `<b>Prêmio do dia ${j.login.dia}/7</b>`, rec ? `Você faltou ontem: dá para manter a sequência de ${j.login.recuperar.sequencia} dia(s)`
+      : `${loginPremioTxt(j.login.premios[j.login.dia - 1])}${j.login.sequencia > 1 ? ` · 🔥 ${j.login.sequencia} dias seguidos` : ''} · pegue antes da meia-noite`, [['Pegar', 'login:', true]], 'pronta lb-login-linha'));
     caixa.innerHTML = partes.join('');
     caixa.querySelector('[data-nov="login:"]').onclick = (ev) => { ev.stopPropagation(); janelaLogin(j.login); };
   }
@@ -128,20 +130,49 @@ async function novidadesLobby() {
 }
 
 // ---------- Prêmio de login diário: 7 dias seguidos, o 7º é o maior ----------
-const LOGIN_RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária' };
+const LOGIN_RAR = { rara: 'Rara', epica: 'Épica', lendaria: 'Lendária', mitica: 'Mítica' };
 const loginPremioTxt = (p) => (p ? `🪙 ${p.moedas}${p.carta ? ` + carta ${LOGIN_RAR[p.carta] || p.carta}` : ''}` : '');
+const horasMin = (seg) => `${Math.floor(seg / 3600)}h${String(Math.floor((seg % 3600) / 60)).padStart(2, '0')}`;
 
 function janelaLogin(l) {
   const caixas = l.premios.map((p) => {
     const est = p.dia < l.dia || (p.dia === l.dia && l.pegou_hoje) ? 'pego' : p.dia === l.dia ? 'hoje' : 'depois';
-    return `<div class="ld-dia ${est} ${p.carta ? 'grande' : ''}"><small>Dia ${p.dia}</small>
-      <span class="ld-ico">${est === 'pego' ? '✅' : p.carta ? '🎁' : '🪙'}</span><b>${p.moedas}</b>${p.carta ? `<i>+ ${LOGIN_RAR[p.carta] || p.carta}</i>` : ''}</div>`;
+    return `<div class="ld-dia ${est} ${p.carta ? 'grande' : ''} ${p.especial ? 'especial' : ''}"><small>Dia ${p.dia}</small>
+      <span class="ld-ico">${est === 'pego' ? '✅' : p.especial ? '🌟' : p.carta ? '🎁' : '🪙'}</span><b>${p.moedas}</b>${p.carta ? `<i>+ ${LOGIN_RAR[p.carta] || p.carta}</i>` : ''}</div>`;
   }).join('');
+  const n = l.semana_especial || 0;
+  const semanas = n ? `<div class="ld-semanas" title="A cada ${n} semanas seguidas sem faltar, o 7º dia dá uma carta ${LOGIN_RAR[l.carta_especial] || ''}">
+      ${Array.from({ length: n }, (_, i) => `<i class="${i + 1 < l.semana ? 'ok' : i + 1 === l.semana ? 'agora' : ''}">${i + 1 === n ? '🌟' : ''}Semana ${i + 1}</i>`).join('')}</div>
+    <p class="sub ld-explica">${l.semana === n ? `<b>Semana especial!</b> Complete o 7º dia e a carta vira <b>${LOGIN_RAR[l.carta_especial] || l.carta_especial}</b>.`
+      : `Na ${n}ª semana seguida sem faltar, o 7º dia dá uma carta <b>${LOGIN_RAR[l.carta_especial] || l.carta_especial}</b> no lugar da Épica.`}</p>` : '';
+  const pm = l.proximo_marco;
+  const marcos = (l.marcos || []).length ? `<div class="ld-marcos"><b>📅 Marcos de presença</b> <small>(total de dias, não precisam ser seguidos: você tem ${l.total})</small>
+      <div class="ld-marcos-linha">${l.marcos.map((m) => `<span class="${m.feito ? 'ok' : m === pm || (pm && m.dias === pm.dias) ? 'prox' : ''}" title="${m.dias} dias: 🪙 ${m.moedas}${m.carta ? ` + carta ${LOGIN_RAR[m.carta] || m.carta}` : ''}${m.avatar ? ' + avatar exclusivo' : ''}">
+        ${m.feito ? '✅' : m.avatar ? '🖼️' : m.carta ? '🎁' : '🪙'}<b>${m.dias}</b><small>dias</small></span>`).join('')}</div>
+      ${pm ? `<span class="rq-barra"><i style="width:${Math.round(100 * l.total / pm.dias)}%"></i></span><small>Faltam ${pm.dias - l.total} dia(s) para ${loginPremioTxt(pm)}${pm.avatar ? ' + avatar exclusivo' : ''}.</small>` : '<small class="ok">Todos os marcos feitos!</small>'}</div>` : '';
+  const rec = l.recuperar || {};
+  const recuperar = rec.pode ? `<div class="ld-recuperar">😬 Você faltou ontem e a sequência de <b>${rec.sequencia} dia(s)</b> ia zerar.
+      <button id="ld-recuperar">Manter a sequência por 🪙 ${rec.custo}</button><small>Só dá quando falta 1 dia, e no máximo 1 vez por semana.</small></div>` : '';
   const div = janelaLobby(`<h2>📆 Prêmio de login</h2>
-    <p class="sub">${l.perdeu ? 'Você perdeu um dia e a sequência recomeçou. ' : ''}Entre todo dia para seguir a sequência. No 7º dia o prêmio é maior. Se faltar um dia, volta para o dia 1.</p>
+    <p class="ld-seq">${l.sequencia > 1 ? `🔥 <b>${l.sequencia} dias seguidos</b>` : l.sequencia === 1 ? '🔥 1 dia seguido' : 'Comece a sua sequência hoje!'}
+      <small>${l.pegou_hoje ? `Próximo prêmio em ${horasMin(l.segundos_amanha)}` : `Pegue antes da meia-noite (faltam ${horasMin(l.segundos_amanha)})`}</small></p>
+    ${recuperar}
+    <p class="sub">${l.perdeu && !rec.pode ? 'Você perdeu um dia e a sequência recomeçou. ' : ''}Entre todo dia para seguir a sequência. No 7º dia o prêmio é maior. Se faltar um dia, volta para o dia 1.</p>
     <div class="ld-dias">${caixas}</div>
+    ${semanas}
     <div class="ld-ganho" id="ld-ganho"></div>
-    <div class="lb-janela-bts">${l.pode ? `<button class="principal" id="ld-pegar">Pegar prêmio do dia ${l.dia}</button>` : '<button class="principal" data-fechar>Volte amanhã!</button>'}</div>`, 'ld-janela');
+    <div class="lb-janela-bts">${l.pode ? `<button class="principal" id="ld-pegar">Pegar prêmio do dia ${l.dia}</button>` : `<button class="principal" data-fechar>Volte amanhã! (${horasMin(l.segundos_amanha)})</button>`}</div>
+    ${marcos}`, 'ld-janela');
+  const br = div.querySelector('#ld-recuperar');
+  if (br) br.onclick = async () => {
+    br.disabled = true;
+    try {
+      const r = await api('extras', 'login_recuperar', {});
+      if (r.usuario) atualizarPerfil(r.usuario);
+      aviso('Sequência mantida! Agora pegue o prêmio de hoje.', 'ok');
+      janelaLogin(r.login);
+    } catch (e) { aviso(e.message); br.disabled = false; }
+  };
   const bt = div.querySelector('#ld-pegar');
   if (!bt) return;
   bt.onclick = async () => {
@@ -152,8 +183,12 @@ function janelaLogin(l) {
       if (typeof Som !== 'undefined') Som.tocar('premio');
       const dia = div.querySelector('.ld-dia.hoje');
       if (dia) { dia.className = dia.className.replace('hoje', 'pego'); dia.querySelector('.ld-ico').textContent = '✅'; }
-      div.querySelector('#ld-ganho').innerHTML = `<p class="lb-ev-valor">+🪙 ${r.moedas}</p>${r.carta && S.cartas[r.carta]
-        ? `<p>E uma carta nova:</p><div class="grade">${cartaHTML(S.cartas[r.carta], { atributos: S.atributos, pequena: true, nova: true })}</div>` : ''}`;
+      const cartas = [r.carta, r.marco && r.marco.carta].filter((x) => x && S.cartas[x]);
+      const amanha = r.login && r.login.premios[r.login.dia % 7];
+      div.querySelector('#ld-ganho').innerHTML = `<p class="lb-ev-valor">+🪙 ${r.moedas}${r.especial ? ' 🌟' : ''}</p>
+        ${r.marco ? `<p class="ld-marco-ganho">📅 <b>Marco de ${r.marco.dias} dias!</b> +🪙 ${r.marco.moedas}${r.marco.avatar ? ' e um <b>avatar exclusivo</b> (troque na Loja › Avatares)' : ''}</p>` : ''}
+        ${cartas.length ? `<p>${cartas.length > 1 ? 'Cartas novas:' : 'E uma carta nova:'}</p><div class="grade">${cartas.map((x) => cartaHTML(S.cartas[x], { atributos: S.atributos, pequena: true, nova: true })).join('')}</div>` : ''}
+        <p class="sub">🔥 ${r.sequencia} dia(s) seguido(s).${amanha ? ` Amanhã: ${loginPremioTxt(amanha)}.` : ''}</p>`;
       bt.outerHTML = '<button class="principal" data-fechar>Legal!</button>';
     } catch (e) { aviso(e.message); bt.disabled = false; }
   };

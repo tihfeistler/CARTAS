@@ -123,7 +123,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -202,10 +202,10 @@ async function telaColecao() {
         ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
         <button data-f="fundir" class="bt-fundir" title="Cartas com repetidas suficientes para ganhar estrela">⭐ Pode fundir (${fundiveis.size})</button>
         <a class="botao" href="#album">📖 Álbum</a>
-        <button id="vender" ${repetidas ? '' : 'disabled'} title="Repetidas também servem para fundir cartas (estrelas). Clique numa carta para fundir.">Vender ${repetidas} repetida(s)</button>
+        <a class="botao bt-repetidas" href="#repetidas" title="Fundir, vender ao jogo, anunciar no Mercado ou trocar">♻️ Repetidas (${repetidas})</a>
       </div>
       ${filtroBuscaHTML()}
-      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>.</p>
+      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>. Em <a href="#repetidas">♻️ Repetidas</a> você escolhe, carta por carta, entre fundir, vender ao jogo, anunciar no Mercado ou trocar.</p>
     </div>
     <div id="grade" class="grade"></div>
   </section>`;
@@ -214,13 +214,6 @@ async function telaColecao() {
     tela.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
     desenhar();
   }));
-  $('#vender').onclick = async () => {
-    try {
-      const r = await api('colecao', 'vender_repetidas', {});
-      aviso(`Você ganhou ${r.ganhou} moedas.`, 'ok');
-      telaColecao();
-    } catch (e) { aviso(e.message); }
-  };
   tela.querySelector('[data-f="todas"]').classList.add('ativa');
   ligarBusca(desenhar);
   $('#grade').onclick = (ev) => {
@@ -256,7 +249,8 @@ function evoluirHTML(id, qtd, estrelas) {
     ${custo == null ? '<p class="ok">5 estrelas: nível máximo!</p>'
       : `<button class="principal" data-evoluir="${esc(id)}" ${rep >= custo ? '' : 'disabled'}>Fundir para ${est + 1}★</button>
          <p class="sub">${est === 0 ? `${n} cartas iguais viram 1 de 1★` : `${n} cartas de ${est}★ viram 1 de ${est + 1}★`} (${precisa} cópias no total; faltam ${Math.max(0, custo - rep)}).
-         ${est + 1}★ dá +${(est + 1) * b}% em todos os atributos.</p>`}</div>`;
+         ${est + 1}★ dá +${(est + 1) * b}% em todos os atributos.</p>`}
+    ${typeof repOpcoesHTML === 'function' ? repOpcoesHTML(id, qtd) : ''}</div>`;
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-evoluir]');

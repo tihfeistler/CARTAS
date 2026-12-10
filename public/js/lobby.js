@@ -176,7 +176,8 @@ function acaoLobby(modo) {
   } else if (modo === 'historia') {
     corpo = '<p class="lb-txt">Um caminho por anime: 3 desafios e o chefe, a carta Mestre do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova.</p>';
   } else if (modo === 'tutorial') {
-    corpo = `<p class="lb-txt">Uma partida curta com o treinador: atributos, golpes, a carta Mestre e o par ou ímpar.${S.tutorialFeito ? '' : ' Na primeira vitória, <b>🪙 200 moedas</b>.'}</p>`;
+    corpo = `<p class="lb-txt">Primeiro uma explicação rápida em páginas (a carta, a rodada, energia, golpes, a carta Mestre e os bônus), depois uma partida curta com o treinador, que mostra cada passo.${S.tutorialFeito ? '' : ` Na primeira vitória, <b>🪙 ${S.catalogo.premio_tutorial || 200} moedas</b>.`}</p>
+      <p class="lb-txt"><a href="#guia">📘 Ler o Guia do jogo</a> com todas as regras.</p>`;
   }
   const rotulo = { online: '⚔ JOGAR', ia: '▶ JOGAR', treino: '▶ TREINAR', sala: '＋ CRIAR SALA', historia: '▶ VER', tutorial: '▶ COMEÇAR' }[modo];
   caixa.innerHTML = `<div class="lb-modo-tit"><span>${m.icone}</span><div><small>Modo</small><h3>${m.nome}</h3></div></div>

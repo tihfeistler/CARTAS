@@ -43,6 +43,9 @@ api(function (string $acao, array $in, string $metodo) {
         case 'repetidas_de':
             return troca_repetidas_de((string)($in['nome'] ?? $_GET['nome'] ?? ''));
 
+        case 'quem_tem': // jogadores com cópia repetida de uma carta (para propor troca)
+            return ['carta' => (string)($in['carta'] ?? $_GET['carta'] ?? ''), 'jogadores' => troca_quem_tem($uid, (string)($in['carta'] ?? $_GET['carta'] ?? ''))];
+
         case 'propor':
             $post();
             troca_propor($uid, (string)($in['para'] ?? ''), (string)($in['dou'] ?? ''), (string)($in['quero'] ?? ''), (int)($in['moedas'] ?? 0));
@@ -54,4 +57,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['status' => $s, 'usuario' => usuario($uid)];
     }
     falhar('Ação desconhecida.', 404);
-}, ['lista', 'meus', 'trocas', 'repetidas_de']);
+}, ['lista', 'meus', 'trocas', 'repetidas_de', 'quem_tem']);

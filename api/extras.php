@@ -59,6 +59,9 @@ api(function (string $acao, array $in, string $metodo) {
         case 'login_resgatar':
             return ld_resgatar($uid) + ['usuario' => usuario($uid), 'login' => ld_estado($uid)];
 
+        case 'login_recuperar': // faltou só 1 dia: paga moedas e mantém a sequência
+            return ld_recuperar($uid) + ['usuario' => usuario($uid), 'login' => ld_estado($uid)];
+
         case 'presentes_vistos':
             db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);
             return [];

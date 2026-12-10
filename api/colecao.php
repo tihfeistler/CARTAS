@@ -15,7 +15,8 @@ api(function (string $acao, array $in, string $metodo) {
                 'efeitos' => array_values($d['efeitos']), 'energia' => $d['energia'], 'tamanho_deck' => (int)config('tamanho_deck'), 'deck_max_divinas' => (int)config('deck_max_divinas'),
                 'venda_repetida' => config('venda_repetida'), 'sinergia' => config('sinergia'), 'sinergia_grupo' => config('sinergia_grupo'), 'sinergia_teto' => (int)config('sinergia_teto'), 'bonus_estrela' => $d['bonus_estrela'], 'golpe_max' => $d['golpe_max'],
                 'custo_estrela' => config('custo_estrela'), 'custo_estrela_2em2' => config('custo_estrela_2em2'), 'fusao_2em2' => config('fusao_2em2'), 'premio_album_por_carta' => (int)config('premio_album_por_carta'), 'premio_album_grupo_por_carta' => (int)config('premio_album_grupo_por_carta'),
-                'recompensas' => config('recompensas'), 'seg_por_jogada' => (int)config('seg_por_jogada'), 'max_rodadas' => (int)config('max_rodadas'), 'energia_cada' => (int)config('energia_cada'), 'energia_sequencia' => (int)config('energia_sequencia')];
+                'recompensas' => config('recompensas'), 'seg_por_jogada' => (int)config('seg_por_jogada'), 'max_rodadas' => (int)config('max_rodadas'), 'energia_cada' => (int)config('energia_cada'), 'energia_sequencia' => (int)config('energia_sequencia'),
+                'premio_tutorial' => (int)((config('tutorial') ?? [])['premio'] ?? 200)];
 
         case 'minha':
             return ['colecao' => colecao($uid), 'estrelas' => (object)estrelas($uid), 'deck' => deck($uid)];
@@ -68,23 +69,25 @@ api(function (string $acao, array $in, string $metodo) {
             return ['deck' => $ids];
 
         case 'vender_repetidas':
-            // Vende as cópias extras (deixa sempre 1 de cada carta).
-            $total = transacao(function ($pdo) use ($uid) {
-                $st = $pdo->prepare('SELECT carta_id, quantidade FROM colecao WHERE usuario_id = ? AND quantidade > 1 FOR UPDATE');
-                $st->execute([$uid]);
-                $total = 0;
-                $precos = config('venda_repetida');
-                foreach ($st->fetchAll() as $r) {
-                    $c = catalogo()[$r['carta_id']] ?? null;
-                    if ($c) {
-                        $total += ((int)$r['quantidade'] - 1) * (int)$precos[$c['raridade']];
-                    }
-                }
-                $pdo->prepare('UPDATE colecao SET quantidade = 1 WHERE usuario_id = ? AND quantidade > 1')->execute([$uid]);
-                $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$total, $uid]);
-                return $total;
-            });
-            return ['ganhou' => $total, 'usuario' => usuario($uid), 'colecao' => colecao($uid)];
+            // Vende as cópias extras (deixa sempre 1 de cada carta). 'raridades' (lista) limita a venda a essas raridades.
+            $rar = isset($in['raridades']) ? array_values(array_map('strval', (array)$in['raridades'])) : null;
+            $r = vender_repetidas($uid, $rar);
+            return $r + ['usuario' => usuario($uid), 'colecao' => colecao($uid), 'estrelas' => (object)estrelas($uid)];
+
+        case 'vender_carta': // vende algumas cópias repetidas de uma carta só
+            $r = vender_repetidas($uid, null, (string)($in['id'] ?? ''), (int)($in['qtd'] ?? 1));
+            return $r + ['usuario' => usuario($uid), 'colecao' => colecao($uid), 'estrelas' => (object)estrelas($uid)];
+
+        case 'fundir_tudo': // funde tudo o que dá (uma carta com 'id', ou todas das 'raridades' escolhidas)
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $rar = isset($in['raridades']) ? array_values(array_map('strval', (array)$in['raridades'])) : null;
+            $f = fundir_tudo($uid, (string)($in['id'] ?? ''), $rar);
+            if ($f['fusoes']) {
+                missoes_registrar($uid, 'evoluir', $f['fusoes']);
+            }
+            return $f + ['colecao' => colecao($uid), 'estrelas' => (object)estrelas($uid)];
     }
     falhar('Ação desconhecida.', 404);
 }, ['catalogo', 'minha', 'albuns', 'decks', 'deck_automatico']);

@@ -307,3 +307,15 @@ function troca_repetidas_de(string $nome): array
     $u = troca_usuario_por_nome($nome);
     return ['jogador' => $u['nome'], 'repetidas' => (object)mc_repetidas($u['id'])];
 }
+
+/** Quem tem cópia repetida desta carta (até 20 jogadores, os que entraram por último primeiro). */
+function troca_quem_tem(int $uid, string $cartaId): array
+{
+    if (!isset(catalogo()[$cartaId])) {
+        falhar('Carta não encontrada.');
+    }
+    $st = db()->prepare('SELECT u.nome, c.quantidade - 1 AS repetidas FROM colecao c JOIN usuarios u ON u.id = c.usuario_id
+                         WHERE c.carta_id = ? AND c.quantidade > 1 AND c.usuario_id <> ? ORDER BY u.visto_em IS NULL, u.visto_em DESC LIMIT 20');
+    $st->execute([$cartaId, $uid]);
+    return array_map(fn($l) => ['nome' => $l['nome'], 'repetidas' => (int)$l['repetidas']], $st->fetchAll());
+}

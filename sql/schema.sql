@@ -327,6 +327,7 @@ CREATE TABLE IF NOT EXISTS perfil_stats (
   sequencia INT NOT NULL DEFAULT 0,
   melhor_sequencia INT NOT NULL DEFAULT 0,
   max_pontos INT NOT NULL DEFAULT 0,
+  perfeitas INT NOT NULL DEFAULT 0,
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -563,7 +564,9 @@ CREATE TABLE IF NOT EXISTS login_diario (
   ultimo DATE NOT NULL,
   dia TINYINT NOT NULL DEFAULT 1,
   total INT NOT NULL DEFAULT 0,
-  semanas INT NOT NULL DEFAULT 0
+  semanas INT NOT NULL DEFAULT 0,
+  sequencia INT NOT NULL DEFAULT 0,
+  recuperado DATE NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ===== Eventos temáticos programados pelo admin: datas, animes, pacote próprio, bônus e missões =====

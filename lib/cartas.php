@@ -238,6 +238,79 @@ function evoluir_carta(int $uid, string $cartaId): int
 }
 
 /**
+ * Vende cópias repetidas ao jogo pelo preço fixo da raridade ('venda_repetida'). Sempre fica 1 de cada carta.
+ * Sem $id: todas as repetidas (só das $raridades, se vier a lista). Com $id: até $qtd cópias dessa carta.
+ */
+function vender_repetidas(int $uid, ?array $raridades = null, string $id = '', int $qtd = 0): array
+{
+    return transacao(function ($pdo) use ($uid, $raridades, $id, $qtd) {
+        $sql = 'SELECT carta_id, quantidade FROM colecao WHERE usuario_id = ? AND quantidade > 1' . ($id !== '' ? ' AND carta_id = ?' : '') . ' FOR UPDATE';
+        $st = $pdo->prepare($sql);
+        $st->execute($id !== '' ? [$uid, $id] : [$uid]);
+        $linhas = $st->fetchAll();
+        if ($id !== '' && !$linhas) {
+            falhar('Você não tem cópias repetidas desta carta.');
+        }
+        $precos = config('venda_repetida');
+        $up = $pdo->prepare('UPDATE colecao SET quantidade = quantidade - ? WHERE usuario_id = ? AND carta_id = ?');
+        $total = 0;
+        $cartas = 0;
+        foreach ($linhas as $r) {
+            $c = catalogo()[$r['carta_id']] ?? null;
+            if (!$c || ($raridades !== null && !in_array($c['raridade'], $raridades, true))) {
+                continue;
+            }
+            $n = (int)$r['quantidade'] - 1;
+            if ($id !== '') {
+                $n = max(1, min($n, $qtd));
+            }
+            $up->execute([$n, $uid, $r['carta_id']]);
+            $total += $n * (int)$precos[$c['raridade']];
+            $cartas += $n;
+        }
+        if (!$cartas && ($id !== '' || $raridades !== null)) { // sem filtro, "nada a vender" só devolve 0
+            falhar('Nenhuma repetida para vender com essa escolha.');
+        }
+        $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$total, $uid]);
+        return ['ganhou' => $total, 'vendidas' => $cartas];
+    });
+}
+
+/** Funde tudo o que der: uma carta ($id) ou todas (só das $raridades, se vier a lista). Devolve as fusões feitas. */
+function fundir_tudo(int $uid, string $id = '', ?array $raridades = null): array
+{
+    return transacao(function ($pdo) use ($uid, $id, $raridades) {
+        $sql = 'SELECT carta_id, quantidade, estrelas FROM colecao WHERE usuario_id = ? AND quantidade > 1' . ($id !== '' ? ' AND carta_id = ?' : '') . ' FOR UPDATE';
+        $st = $pdo->prepare($sql);
+        $st->execute($id !== '' ? [$uid, $id] : [$uid]);
+        $up = $pdo->prepare('UPDATE colecao SET quantidade = ?, estrelas = ? WHERE usuario_id = ? AND carta_id = ?');
+        $fusoes = 0;
+        $cartas = [];
+        foreach ($st->fetchAll() as $r) {
+            $c = catalogo()[$r['carta_id']] ?? null;
+            if (!$c || ($raridades !== null && !in_array($c['raridade'], $raridades, true))) {
+                continue;
+            }
+            $q = (int)$r['quantidade'];
+            $e0 = $e = max(1, (int)$r['estrelas']);
+            while (($custo = custo_evoluir($e, $c['raridade'])) !== null && $q - 1 >= $custo) {
+                $q -= $custo;
+                $e++;
+            }
+            if ($e > $e0) {
+                $up->execute([$q, $e, $uid, $r['carta_id']]);
+                $fusoes += $e - $e0;
+                $cartas[$r['carta_id']] = $e;
+            }
+        }
+        if (!$fusoes) {
+            falhar($id !== '' ? 'Ainda não há cópias suficientes para fundir esta carta.' : 'Nenhuma carta pode ser fundida agora.');
+        }
+        return ['fusoes' => $fusoes, 'cartas' => (object)$cartas];
+    });
+}
+
+/**
  * Álbuns de figurinhas: um por anime (parte), um por grupo (Akatsuki, Kage...) e um por arco (etiqueta).
  * Cada álbum traz as cartas na ordem das folhas (personagem e as versões dele juntas), quantas o jogador tem
  * e o prêmio de completar. 'anime' = chave do resgate (nome do anime, "grupo:Nome" ou "arco:Nome").
