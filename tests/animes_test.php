@@ -87,7 +87,7 @@ $orig = 'Hunter x Hunter';
 $novo = "Hunter x Hunter $s";
 db()->prepare('INSERT INTO historia_progresso (usuario_id, anime, fase, estrelas) VALUES (?, ?, 1, 3)')->execute([$uid, $orig]);
 db()->prepare('INSERT INTO albuns_resgatados (usuario_id, anime) VALUES (?, ?)')->execute([$uid, $orig]);
-ok(!chamar($adm, 'admin', 'renomear_anime', ['antigo' => $orig, 'novo' => 'Naruto'])['ok'], 'não renomeia para um nome que já existe');
+ok(!chamar($adm, 'admin', 'renomear_anime', ['antigo' => $orig, 'novo' => 'Dragon Ball'])['ok'], 'não renomeia para um nome que já existe');
 $r = chamar($adm, 'admin', 'renomear_anime', ['antigo' => $orig, 'novo' => $novo]);
 $t = $titulos();
 ok($r['ok'] && in_array($novo, $t, true) && !in_array($orig, $t, true), "renomeado: $orig → $novo");
