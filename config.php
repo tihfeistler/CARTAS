@@ -133,10 +133,8 @@ $config = [
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     // Regra do Tiago (10/12): só esses degraus. Anime: 3-5 cartas 1%, 6-11 cartas 2%, deck todo (12) 3%.
     'sinergia' => [3 => 1, 6 => 2, 12 => 3],  // cartas do mesmo anime no deck => bônus %
-    // Coleções de desenhos animados (atalho "só desenhos" na regra de entrada dos chefes de evento)
-    'desenhos' => ['Avatar: A Lenda de Aang', 'Ben 10', 'Steven Universo', 'Jovens Titãs', 'Hora de Aventura', 'Gravity Falls', 'He-Man',
-        'ThunderCats', 'Danny Phantom', 'Kim Possible', 'Tartarugas Ninja', 'As Meninas Superpoderosas', 'Os Padrinhos Mágicos', 'Bob Esponja',
-        'Os Simpsons', 'Scooby-Doo', 'Apenas um Show', 'O Laboratório de Dexter', 'Phineas e Ferb', 'Looney Tunes'],
+    // Estúdios dos desenhos animados (os 20 desenhos são classes dentro deles): atalho "só desenhos" na regra de entrada dos chefes
+    'desenhos' => ['Nickelodeon', 'Cartoon Network', 'Disney', 'Warner Bros.', 'Clássicos dos Anos 80'],
     'sinergia_grupo' => [3 => 1, 6 => 2],     // cartas do mesmo grupo (Akatsuki, Kage...) => bônus % para as cartas do grupo (6 ou mais = 2%)
     'sinergia_teto' => 5,                     // soma de anime + grupos numa carta nunca passa disso (%)
     // ----- Fusão (estrelas): 3 cartas iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.

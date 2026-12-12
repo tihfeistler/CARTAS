@@ -75,7 +75,8 @@ ok(!$saiu, 'carta exclusiva não sai no sorteio dos pacotes');
 ok(!in_array($ex, array_merge(...array_values(array_map(fn($a) => $a['cartas'], hist_animes()))), true), 'carta exclusiva fora do Modo História');
 
 // ---------- Evento crossover ----------
-$animes = array_slice($desenhos, 0, 12);
+$outros = array_values(array_diff($titulos, $desenhos, ['Dragon Ball']));
+$animes = array_merge($desenhos, array_slice($outros, 0, 12 - count($desenhos))); // 12 coleções
 $dkTam = (int)config('tamanho_deck');
 $chefe1 = ['nome' => 'Rei dos Desenhos', 'lider' => (string)$q1("SELECT id FROM cartas WHERE ativa = 1 AND titulo = " . db()->quote($desenhos[0]) . " ORDER BY id LIMIT 1"),
     'nivel' => 'facil', 'estrelas' => 3, 'tentativas_dia' => 2, 'intro' => 'Só desenhos entram aqui!', 'derrota' => 'Fui apagado...',
@@ -94,12 +95,12 @@ $ev['crossover'] = true;
 $r = chamar($adm, 'admin', 'salvar_evento_tema', $ev);
 ok(!$r['ok'], 'crossover com 13 animes é recusado (máximo 12)');
 $ev['animes'] = $animes;
-ok(!chamar($adm, 'admin', 'salvar_evento_tema', ['chefes' => [['entrada' => ['animes' => [$desenhos[0]], 'raridade_max' => 'comum', 'elementos' => ['raio']]] + $chefe1]] + $ev)['ok'],
+ok(!chamar($adm, 'admin', 'salvar_evento_tema', ['chefes' => [['entrada' => ['animes' => [$desenhos[0]], 'classes' => ['Akatsuki'], 'raridade_max' => 'comum']] + $chefe1]] + $ev)['ok'],
     'regra de entrada impossível (poucas cartas no jogo) é recusada');
 ok(!chamar($adm, 'admin', 'salvar_evento_tema', ['chefes' => [['regras' => [['tipo' => 'bonus', 'valor' => 5]]] + $chefe1]] + $ev)['ok'], 'regra de bônus sem atributo é recusada');
 $r = chamar($adm, 'admin', 'salvar_evento_tema', $ev);
 $eid = (int)($r['id'] ?? 0);
-ok($r['ok'] && $eid > 0, 'crossover com 12 desenhos, 2 chefes e loja salvo: ' . ($r['erro'] ?? ''));
+ok($r['ok'] && $eid > 0, 'crossover com 12 coleções, 2 chefes e loja salvo: ' . ($r['erro'] ?? ''));
 $adme = array_values(array_filter($r['eventos'] ?? [], fn($e) => $e['id'] === $eid))[0] ?? [];
 ok(($adme['crossover'] ?? false) && count($adme['chefes'] ?? []) === 2 && count($adme['loja'] ?? []) === 2, 'painel mostra crossover, chefes e loja');
 ok(($adme['chefes'][0]['regras'][0]['texto'] ?? '') === 'O chefe tem +10% em todos os atributos.', 'texto da regra "forte"');

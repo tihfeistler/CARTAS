@@ -96,7 +96,7 @@ function cx_entrada_texto(array $ent): string
     $rar = ['comum' => 'Comum', 'incomum' => 'Incomum', 'rara' => 'Rara', 'epica' => 'Épica', 'lendaria' => 'Lendária', 'mitica' => 'Mítica', 'divina' => 'Divina'];
     $p = [];
     $desenhos = config('desenhos') ?? [];
-    if ($ent['animes'] && !array_diff($ent['animes'], $desenhos) && count($ent['animes']) >= count($desenhos) - 2) {
+    if ($ent['animes'] && $desenhos && !array_diff($ent['animes'], $desenhos) && !array_diff($desenhos, $ent['animes'])) { // exatamente todos os estúdios
         $p[] = 'de desenhos animados';
     } elseif ($ent['animes']) {
         $p[] = 'de ' . (count($ent['animes']) > 4 ? count($ent['animes']) . ' coleções (' . implode(', ', array_slice($ent['animes'], 0, 3)) . '...)' : implode(', ', $ent['animes']));
