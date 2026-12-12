@@ -17,6 +17,19 @@ $config = [
     // Pontos do deck: cada carta custa pela raridade; o deck inteiro não pode passar do limite.
     'deck_max_divinas' => 1,
     'golpe_max' => 10,  // teto do bônus % de um golpe (golpes acima disso são cortados)
+    // ----- Equilíbrio (painel › Estatísticas › Alertas): quando uma carta, golpe ou bônus acende alerta.
+    // A carta é comparada com a média da PRÓPRIA raridade (uma comum não precisa vencer 50%), e só acende
+    // quando a diferença passa da margem mesmo contando a sorte (intervalo de confiança de 95%).
+    'balanceamento' => [
+        'margem' => 8,          // pontos de % acima/abaixo do esperado
+        'min_rodadas' => 30,    // carta, anime ou golpe com menos rodadas que isso não é julgado
+        'passo_max' => 3,       // a sugestão mexe no máximo isso por atributo (cuidado para não exagerar)
+        // % das rodadas em que o bônus estava presente e mudou o resultado (acima disso: bônus forte demais)
+        'decide_max' => ['sinergia' => 6, 'estrelas' => 6, 'elemento' => 15, 'golpe' => 35, 'regra' => 30],
+        'mestre_max' => 15,     // % de todas as rodadas decididas pela carta Mestre
+        'comeca_max' => 58,     // % de vitória de quem começa a partida
+        'simulacao_max' => 10000, // partidas simuladas guardadas no máximo (apague para rodar mais)
+    ],
     'max_rodadas' => 40,           // depois disso vence quem tiver mais cartas
     // Energia: +1 a cada N rodadas para os dois; quem perde X rodadas seguidas ganha +1 extra a cada derrota seguida
     // a partir da X-ésima (2ª, 3ª, 4ª...). Vencer uma rodada zera a sequência. Empate não muda a sequência.

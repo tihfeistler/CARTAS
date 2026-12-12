@@ -94,6 +94,13 @@ try {
     if (!in_array('tags', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // grupos (organizações) da carta
         $pdo->exec('ALTER TABLE cartas ADD COLUMN tags VARCHAR(500) NULL');
     }
+    // Equilíbrio (12/12): o que decidiu cada rodada (bônus, Mestre) e quem começou a partida
+    if (!in_array('bonus', $pdo->query('SHOW COLUMNS FROM stat_rodadas')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE stat_rodadas ADD COLUMN motivo VARCHAR(10) NULL, ADD COLUMN bonus VARCHAR(160) NULL');
+    }
+    if (!in_array('comecou', $pdo->query('SHOW COLUMNS FROM stat_partidas')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE stat_partidas ADD COLUMN comecou TINYINT NULL');
+    }
     if (!in_array('evento_id', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // missões de evento temático
         $pdo->exec('ALTER TABLE missoes ADD COLUMN evento_id INT NULL, ADD KEY (evento_id)');
     }

@@ -1854,3 +1854,16 @@ select { cursor: pointer; }
 .tut-lista { margin: 8px 0; padding-left: 22px; line-height: 1.55; }
 #coach-modal .tut-tabela + p, #coach-modal .tut-tabelas + p, #coach-modal .tut-lista + p { margin-top: 8px; }
 @media (max-width: 560px) { .tut-tabelas { grid-template-columns: 1fr; } }
+
+/* Equilíbrio: alertas e simulador */
+.est-aviso { background: rgba(250,204,21,.08); border: 1px solid rgba(250,204,21,.3); border-radius: 10px; padding: 10px 14px; }
+.est-como { margin: 10px 0 16px; }
+.est-como summary { cursor: pointer; color: var(--apagado); }
+.sim-form { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; margin: 12px 0; }
+.sim-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.sim-form label.est-chk { flex-direction: row; align-items: center; }
+.sim-form .aj-acoes { width: 100%; }
+.sim-barra { height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 10px; }
+.sim-barra i { display: block; height: 100%; background: linear-gradient(90deg, #22c55e, #4ade80); transition: width .3s; }
+.sim-form label.est-chk { gap: 8px; align-self: center; }
+.sim-form input[name=carta] { min-width: 260px; }

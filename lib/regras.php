@@ -253,6 +253,50 @@ function regras_comparar(array $c1, array $c2, array $atrib, array $d = [], arra
     return $res($atrib['maior_vence'] ? $maior : 3 - $maior, 'atributo');
 }
 
+/**
+ * Para o equilíbrio: quais bônus estavam na rodada ('p') e quais decidiram o resultado ('d'): sem aquele bônus
+ * (nos dois lados), a rodada teria outro resultado. Tipos: golpe, sinergia, estrelas, elemento, regra (História).
+ * Devolve [] quando não havia bônus.
+ */
+function regras_bonus_decisivos(array $c1, array $c2, array $atrib, array $d, array $mods, array $r): array
+{
+    $tem = [];
+    foreach (['1', '2'] as $l) {
+        if (!empty($mods[$l]['mult']) || !empty($mods[$l]['foco'])) {
+            $tem['golpe'] = true;
+        }
+        foreach (array_keys($mods[$l]['extras'] ?? []) as $k) {
+            $tem[in_array($k, ['sinergia', 'estrelas'], true) ? $k : 'regra'] = true;
+        }
+        if (in_array('elemento', $r['bonus'][$l] ?? [], true)) {
+            $tem['elemento'] = true;
+        }
+    }
+    if (!$tem) {
+        return [];
+    }
+    $decide = [];
+    foreach (array_keys($tem) as $k) {
+        $m = $mods;
+        $dd = $d;
+        foreach (['1', '2'] as $l) {
+            if ($k === 'golpe') {
+                unset($m[$l]['mult'], $m[$l]['foco']);
+            } elseif ($k === 'elemento') {
+                $dd['bonus_elemento'] = 0;
+            } elseif ($k === 'regra') {
+                unset($m[$l]['extras']['regra'], $m[$l]['extras']['casa']);
+            } else {
+                unset($m[$l]['extras'][$k]);
+            }
+        }
+        if (regras_comparar($c1, $c2, $atrib, $dd, $m)['vencedor'] !== $r['vencedor']) {
+            $decide[] = $k;
+        }
+    }
+    return ['p' => array_keys($tem), 'd' => $decide];
+}
+
 /** A habilidade da carta do topo de um lado, se ainda puder ser usada agora. */
 function regras_habilidade_disponivel(array $e, int $jogador, array $cat, array $d): ?array
 {
@@ -436,7 +480,14 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         'na_mesa' => count($mesa),
     ];
     // Registro de todas as rodadas para as estatísticas do painel (carta x carta, atributo, quem venceu, golpes usados)
-    $e['log'][] = ['c' => [$id1, $id2], 'a' => $atribId, 'e' => $jogador, 'v' => $venc, 'g' => $golpesRodada];
+    $log = ['c' => [$id1, $id2], 'a' => $atribId, 'e' => $jogador, 'v' => $venc, 'g' => $golpesRodada];
+    if ($r['motivo'] !== 'atributo') {
+        $log['m'] = $r['motivo']; // mestra, grupo_a, empate
+    }
+    if ($x = regras_bonus_decisivos($c1, $c2, $atrib, $d, $mods, $r)) {
+        $log['bd'] = $x; // bônus presentes na rodada e os que decidiram o resultado (equilíbrio no painel)
+    }
+    $e['log'][] = $log;
     array_unshift($e['historico'], [$e['rodada'], $jogador, $atribId, $id1, $id2, $venc]);
     $e['historico'] = array_slice($e['historico'], 0, 10);
     $e['rodada']++;

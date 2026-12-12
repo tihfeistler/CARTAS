@@ -52,13 +52,16 @@ function ia_quer_antes(array $hab, array $carta, array $atributos, string $nivel
  * Devolve [atributo, usarHabilidade].
  */
 function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, string $nivel, callable $percentil, array $d,
-    ?callable $extras = null): array
+    ?callable $extras = null, int $lado = 2): array
 {
     $podeHab = $hab && $hab['quando'] === 'jogada';
     if ($dele) {
-        $mods = function ($com, $atrib) use ($hab, $extras) {
+        // $lado = lado do computador (2 na Batalha; a simulação usa os dois). $extras devolve os bônus por lado ('1'/'2').
+        $eu = (string)$lado;
+        $ele = (string)(3 - $lado);
+        $mods = function ($com, $atrib) use ($hab, $extras, $eu, $ele) {
             $x = $extras ? $extras($atrib) : ['1' => [], '2' => []];
-            return ['2' => ($com ? regras_mods_hab($hab) : []) + ['extras' => $x['2']], '1' => ['extras' => $x['1']]];
+            return [$eu => ($com ? regras_mods_hab($hab) : []) + ['extras' => $x[$eu]], $ele => ['extras' => $x[$ele]]];
         };
         foreach ([false, true] as $com) {
             if ($com && !$podeHab) {
@@ -67,9 +70,8 @@ function ia_decidir(array $minha, ?array $dele, ?array $hab, array $atributos, s
             $melhor = null;
             foreach (ia_notas($minha, $atributos, $percentil) as $id => $nota) {
                 $a = array_values(array_filter($atributos, fn($x) => $x['id'] === $id))[0];
-                // A IA é sempre o lado 2 aqui.
-                $r = regras_comparar($dele, $minha, $a, $d, $mods($com, $id));
-                if ($r['vencedor'] === 2) {
+                $r = $lado === 2 ? regras_comparar($dele, $minha, $a, $d, $mods($com, $id)) : regras_comparar($minha, $dele, $a, $d, $mods($com, $id));
+                if ($r['vencedor'] === $lado) {
                     $melhor = $id;
                     break;
                 }

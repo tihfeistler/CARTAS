@@ -215,6 +215,25 @@ api(function (string $acao, array $in, string $metodo) {
             $dias = max(0, min(3650, (int)($_GET['dias'] ?? $in['dias'] ?? 30)));
             return stat_relatorio($modo, $dias, !empty($_GET['todos'] ?? $in['todos'] ?? '')) + ['importadas' => $importadas, 'modos' => STAT_MODOS];
 
+        case 'equilibrio': // alertas: o que está forte ou fraco demais, bônus que decidem rodadas, Mestre, quem começa
+            require_once __DIR__ . '/../lib/simulador.php';
+            $modo = (string)($_GET['modo'] ?? 'valendo');
+            return stat_alertas($modo, max(0, min(3650, (int)($_GET['dias'] ?? 30))), !empty($_GET['todos']) || $modo === 'simulacao')
+                + ['simuladas' => sim_total(), 'simulacao_max' => (int)(config('balanceamento')['simulacao_max'] ?? 10000)];
+
+        case 'simular': // computador x computador, gravado como modo "simulacao"
+            $post();
+            require_once __DIR__ . '/../lib/simulador.php';
+            @set_time_limit(60);
+            return sim_rodar((int)($in['n'] ?? 200), ['decks' => (string)($in['decks'] ?? 'misto'), 'nivel' => (string)($in['nivel'] ?? 'dificil'),
+                'estrelas' => !empty($in['estrelas']), 'carta' => ($in['carta'] ?? '') !== '' ? (string)$in['carta'] : null,
+                'anime' => (string)($in['anime'] ?? '')], 8.0);
+
+        case 'simular_apagar':
+            $post();
+            require_once __DIR__ . '/../lib/simulador.php';
+            return ['apagadas' => sim_apagar()];
+
         case 'estatisticas_detalhe': // cruzamento de uma carta ou de um anime
             $tipo = ($_GET['tipo'] ?? '') === 'anime' ? 'anime' : 'carta';
             return stat_detalhe($tipo, (string)($_GET['id'] ?? ''), (string)($_GET['modo'] ?? 'valendo'),
@@ -690,7 +709,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array
