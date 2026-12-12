@@ -417,3 +417,9 @@
   .lb-leque { height: 140px; }
   .lb-carta { width: 80px; height: 112px; } .lb-carta.meio { width: 94px; height: 132px; }
 }
+@media (max-width: 700px) {
+  /* fundo atrás do JOGAR e do botão do modo, para a lista não aparecer por trás */
+  #tela:has(> .lobby2)::after { content: ''; position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); height: 84px; z-index: 25;
+    pointer-events: none; background: linear-gradient(180deg, #12091f00 0%, #12091fee 28%, #12091f 100%); }
+  .lc-modo { background: linear-gradient(180deg, #2a1650, #1a0d31) !important; }
+}
