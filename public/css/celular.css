@@ -490,3 +490,80 @@ body:has(#dk-escolha) #ampliada { z-index: 50; }
   .dk-vaga span { font-size: 40px; }
   .dk-tirar { width: 26px; height: 26px; top: -6px; right: -6px; font-size: 12px; }
 }
+
+/* ---- Montagem do deck com cara de jogo: painel de vagas, regras e bônus de composição ---- */
+body:has(#dk-escolha) #aviso { z-index: 60; }
+.dk-painel { margin: 10px 0 12px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--borda);
+  background: linear-gradient(135deg, #1d1033, #120a22); box-shadow: inset 0 1px 0 #ffffff12; }
+.dk-painel.cheio { border-color: #22c55e88; background: linear-gradient(135deg, #0f2a1d, #10091f); }
+.dkp-linha { display: flex; align-items: center; gap: 10px; }
+.dkp-cont { font-size: 15px; color: var(--apagado); white-space: nowrap; }
+.dkp-cont b { font-size: 26px; color: #fff; }
+.dk-painel.cheio .dkp-cont b { color: #4ade80; }
+.dkp-pips { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; min-width: 0; }
+.dkp-pips i { height: 12px; border-radius: 4px; background: #ffffff14; border: 1px solid #ffffff1f; transform: skewX(-12deg); }
+.dkp-pips i.on { background: linear-gradient(#facc15, #f59e0b); border-color: #fde68a; box-shadow: 0 0 6px #f59e0b88; }
+.dkp-pips i.novo { background: linear-gradient(#a78bfa, #7c3aed); border-color: #c4b5fd; box-shadow: 0 0 8px #8b5cf6aa; animation: dkp-pop .35s ease-out; }
+.dk-painel.cheio .dkp-pips i { background: linear-gradient(#4ade80, #16a34a); border-color: #bbf7d0; box-shadow: 0 0 6px #22c55e88; }
+@keyframes dkp-pop { from { transform: skewX(-12deg) scaleY(1.9); filter: brightness(1.8); } }
+.dkp-status { font-weight: 900; font-size: 13px; letter-spacing: .5px; color: var(--apagado); white-space: nowrap; text-transform: uppercase; }
+.dk-painel.cheio .dkp-status { color: #4ade80; }
+.dkp-regras { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 12px; }
+.dkp-regras > span:not(.dkp-teto) { padding: 2px 8px; border-radius: 999px; background: #ffffff10; color: var(--apagado); }
+.dkp-regras > span.usado { background: #f59e0b26; color: #fcd34d; }
+.dkp-teto { color: var(--apagado); font-size: 11px; }
+.dkp-bonus-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dkp-bonus { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 13px;
+  background: #0ea5e926; border: 1px solid #38bdf866; color: #e0f2fe; }
+.dkp-bonus.grupo { background: #a855f726; border-color: #c084fc66; color: #f3e8ff; }
+.dkp-bonus small { opacity: .75; }
+.dkp-bonus b { color: #4ade80; }
+.dkp-bonus em { font-style: normal; font-weight: 900; font-size: 10px; padding: 1px 5px; border-radius: 6px; background: #facc15; color: #1a1000; animation: dkp-brilho 1s ease-in-out infinite alternate; }
+.dkp-bonus.novo { box-shadow: 0 0 12px #facc1588; border-color: #facc15; }
+@keyframes dkp-brilho { to { filter: brightness(1.4); } }
+.dkp-quase { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px dashed #ffffff33; color: var(--apagado); }
+.dkp-quase b { color: #fcd34d; margin-left: 3px; }
+.dkp-vazio { font-size: 12px; color: var(--apagado); white-space: normal; flex: 1 1 100% !important; }
+/* bônus de cada carta no deck */
+.dk-slot { position: relative; }
+.dk-bonus { position: absolute; left: 8px; top: 34px; z-index: 4; padding: 2px 7px; border-radius: 8px; font-size: 12px; font-weight: 900;
+  background: #16a34a; color: #fff; box-shadow: 0 2px 8px #000a; pointer-events: none; }
+/* janela de escolher */
+#dke-painel .dk-painel { margin: 8px 0 4px; padding: 8px 10px; }
+.dke-ok-txt { color: #4ade80; }
+.dke-ganho { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); z-index: 6; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 900;
+  white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px #000b; }
+.dke-ganho.ativa { background: #facc15; color: #1a1000; animation: dkp-brilho .8s ease-in-out infinite alternate; }
+.dke-ganho.perto { background: #312e81; color: #e0e7ff; border: 1px solid #818cf8; }
+.dke-ganho.tem { background: #14532d; color: #bbf7d0; border: 1px solid #4ade80; }
+#dke-lista .carta.dke-cheio > *, #dke-lista .carta.dke-bloq > *:not(.dke-motivo) { filter: grayscale(.85) brightness(.45); }
+#dke-lista .carta.dke-cheio { cursor: not-allowed; }
+#dke-lista .carta.dke-cheio::after { content: 'DECK CHEIO'; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 5;
+  padding: 4px 8px; border-radius: 8px; background: #000c; color: #cbd5e1; font-weight: 900; font-size: 11px; letter-spacing: .5px; white-space: nowrap; }
+#dke-lista .carta.dke-bloq { cursor: not-allowed; }
+.dke-motivo { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 6; padding: 4px 8px; border-radius: 8px;
+  background: #7f1d1d; color: #fee2e2; font-weight: 900; font-size: 11px; white-space: nowrap; box-shadow: 0 2px 10px #000c; }
+.dke-msg { margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 14px; background: #1e293b; border: 1px solid var(--borda); animation: dke-entra .25s ease-out; }
+.dke-msg.ruim { background: #7f1d1d; border-color: #f87171; color: #fee2e2; }
+.dke-msg.cheio, .dke-msg.ok { background: #14532d; border-color: #4ade80; color: #dcfce7; }
+.dke-msg.bonus { background: linear-gradient(90deg, #713f12, #4c1d95); border-color: #facc15; color: #fff; }
+@keyframes dke-entra { from { transform: translateY(8px); opacity: 0; } }
+#dke-ok.pulsar { animation: dke-pulsa 1s ease-in-out infinite; background: #16a34a; border-color: #4ade80; color: #fff; }
+@keyframes dke-pulsa { 50% { box-shadow: 0 0 0 6px #22c55e44; } }
+@media (max-width: 700px) {
+  .dk-painel { padding: 8px 10px; }
+  .dkp-cont b { font-size: 21px; }
+  .dkp-pips { gap: 3px; }
+  .dkp-pips i { height: 10px; }
+  .dkp-status { font-size: 11px; }
+  .dkp-teto { display: none; }
+  .dkp-bonus { font-size: 12px; padding: 3px 8px; }
+  .dkp-quase { font-size: 11px; padding: 3px 8px; }
+  #dke-painel .dkp-regras { display: none; }
+  #dke-painel .dkp-bonus-lista { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #dke-painel .dkp-bonus-lista > * { flex: none; }
+  .dke-ganho { font-size: 9.5px; padding: 1px 5px; top: 4px; }
+  .dke-motivo, #dke-lista .carta.dke-cheio::after { font-size: 9.5px; padding: 3px 5px; }
+  .dke-msg { font-size: 13px; }
+  .dk-bonus { font-size: 10px; left: 5px; top: 24px; padding: 1px 5px; }
+}

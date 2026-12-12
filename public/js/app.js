@@ -297,6 +297,65 @@ function sinergiaDeck(ids) {
   return [...conta(S.catalogo.sinergia, n, false), ...conta(S.catalogo.sinergia_grupo, g, true)];
 }
 
+// Detalhe da sinergia para a montagem do deck: cada anime/grupo com quantas cartas tem, o bônus de agora
+// e quanto falta para o próximo degrau (para mostrar "falta 1 para +1%").
+function sinergiaFaixas(ids) {
+  const n = {}; const g = {};
+  [...new Set(ids)].forEach((id) => {
+    const c = S.cartas[id];
+    if (!c) return;
+    n[c.titulo] = (n[c.titulo] || 0) + 1;
+    (c.tags || []).forEach((t) => (g[t] = (g[t] || 0) + 1));
+  });
+  const monta = (tab, cont, grupo) => Object.entries(cont).map(([nome, qtd]) => {
+    const degraus = Object.entries(tab || {}).map(([m, p]) => [+m, +p]).sort((a, b) => a[0] - b[0]);
+    let pct = 0; let prox = null;
+    degraus.forEach(([m, p]) => { if (qtd >= m) pct = p; else if (!prox) prox = { falta: m - qtd, pct: p }; });
+    return { nome, qtd, pct, prox, grupo };
+  });
+  return [...monta(S.catalogo.sinergia, n, false), ...monta(S.catalogo.sinergia_grupo, g, true)];
+}
+
+// Bônus total de sinergia de uma carta dentro de um deck (anime + grupos, com teto).
+function bonusCartaDeck(id, ids) {
+  const c = S.cartas[id];
+  if (!c) return 0;
+  const f = sinergiaFaixas(ids);
+  const soma = f.filter((x) => (x.grupo ? (c.tags || []).includes(x.nome) : x.nome === c.titulo)).reduce((a, x) => a + x.pct, 0);
+  return Math.min(soma, S.catalogo.sinergia_teto || 5);
+}
+
+// Painel "de jogo" da montagem: vagas preenchidas, regras (Mestre/Divina) e os bônus de composição.
+// base = cartas já no deck; novos = escolhidas agora na janela (aparecem destacadas).
+function painelDeckHTML(base, novos = []) {
+  const tam = S.catalogo.tamanho_deck || 12;
+  const todos = [...base, ...novos];
+  const cheio = todos.length >= tam;
+  const pips = Array.from({ length: tam }, (_, i) => `<i class="${i < base.length ? 'on' : i < todos.length ? 'novo' : ''}"></i>`).join('');
+  const mestre = todos.filter((x) => S.cartas[x]?.mestra).length;
+  const divina = todos.filter((x) => S.cartas[x]?.raridade === 'divina').length;
+  const antes = sinergiaFaixas(base);
+  const agora = sinergiaFaixas(todos);
+  const ativos = agora.filter((x) => x.pct > 0).sort((a, b) => b.pct - a.pct || b.qtd - a.qtd);
+  const quase = agora.filter((x) => x.prox && x.prox.falta <= 2 && x.qtd >= 1 && (x.pct > 0 || x.qtd >= 2)).sort((a, b) => a.prox.falta - b.prox.falta).slice(0, 4);
+  const chip = (x) => {
+    const velho = antes.find((y) => y.nome === x.nome && y.grupo === x.grupo);
+    const ganhou = novos.length && (!velho || velho.pct < x.pct);
+    return `<span class="dkp-bonus ${x.grupo ? 'grupo' : ''} ${ganhou ? 'novo' : ''}">${x.grupo ? '🔗' : '🎌'} ${esc(x.nome)} <small>×${x.qtd}</small> <b>+${x.pct}%</b>${ganhou ? '<em>NOVO!</em>' : ''}</span>`;
+  };
+  const dica = (x) => `<span class="dkp-quase">${x.grupo ? '🔗' : '🎌'} ${esc(x.nome)} ×${x.qtd} → falta ${x.prox.falta} para <b>+${x.prox.pct}%</b></span>`;
+  return `<div class="dk-painel ${cheio ? 'cheio' : ''}">
+    <div class="dkp-linha">
+      <div class="dkp-cont"><b>${todos.length}</b>/${tam}</div>
+      <div class="dkp-pips">${pips}</div>
+      <div class="dkp-status">${cheio ? '✓ DECK COMPLETO' : `faltam ${tam - todos.length}`}</div>
+    </div>
+    <div class="dkp-regras"><span class="${mestre ? 'usado' : ''}">👑 Mestre ${mestre}/1</span><span class="${divina ? 'usado' : ''}">💎 Divina ${divina}/1</span>
+      <span class="dkp-teto">Bônus de composição: anime e grupos somam, até +${S.catalogo.sinergia_teto || 5}% por carta</span></div>
+    <div class="dkp-bonus-lista">${ativos.length ? ativos.map(chip).join('') : quase.length ? '' : '<span class="dkp-vazio">Sem bônus ainda: junte 3 do mesmo anime ou grupo (Akatsuki, Hashira...).</span>'}${quase.map(dica).join('')}</div>
+  </div>`;
+}
+
 // ---------- Deck ----------
 // Vários decks: espaços com nome (5 grátis, mais na Loja). O "ativo" é o que vai para as partidas.
 async function telaDeck(arg) {
@@ -325,13 +384,9 @@ async function telaDeck(arg) {
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
     // as 12 vagas: as cartas do deck (✕ tira) e molduras com "+" que abrem a janela de escolher
-    $('#no-deck').innerHTML = deck.map((id) => `<div class="dk-slot">${cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })}<button class="dk-tirar" data-tirar="${esc(id)}" title="Tirar do deck">✕</button></div>`).join('')
+    $('#no-deck').innerHTML = deck.map((id) => { const b = bonusCartaDeck(id, deck); return `<div class="dk-slot">${cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })}${b ? `<span class="dk-bonus" title="Bônus de composição desta carta">+${b}%</span>` : ''}<button class="dk-tirar" data-tirar="${esc(id)}" title="Tirar do deck">✕</button></div>`; }).join('')
       + Array.from({ length: Math.max(0, tam - deck.length) }, (_, i) => `<button class="dk-vaga" data-vaga title="Adicionar cartas"><span>+</span><small>${deck.length + i + 1}/${tam}</small></button>`).join('');
-    const sin = sinergiaDeck(deck);
-    $('#sinergia').innerHTML = sin.length
-      ? sin.map((x) => `<span class="chip ${x.grupo ? 'grupo' : ''}">${x.grupo ? '🔗' : '🎌'} ${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
-        + `<span class="sub sin-teto">Anime e grupos somam, até +${S.catalogo.sinergia_teto || 5}% por carta.</span>`
-      : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime, ou ${Math.min(...Object.keys(S.catalogo.sinergia_grupo || { 3: 0 }).map(Number))} do mesmo grupo (Akatsuki, Kage...), para ganhar bônus.</span>`;
+    $('#sinergia').innerHTML = painelDeckHTML(deck);
     $('#salvar-deck').disabled = deck.length !== tam;
     $('#dk-status').textContent = mudou ? '● Alterações não salvas' : '';
     $('#dk-status').className = 'dk-status ' + (mudou ? 'ruim' : 'ok');
@@ -349,7 +404,7 @@ async function telaDeck(arg) {
         <button id="dk-usar">✓ Usar nas partidas</button><span id="dk-status" class="dk-status"></span>
       </div>
     </div>
-    <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade dk-vagas"></div>
+    <div id="sinergia"></div><div id="no-deck" class="grade dk-vagas"></div>
   </section>`;
   tela.onclick = async (ev) => {
     const sb = ev.target.closest('[data-slot]');
@@ -390,44 +445,88 @@ async function telaDeck(arg) {
     div.id = 'dk-escolha';
     const rars = ORDEM_RAR.filter((r) => minhas.some((c) => c.raridade === r && !deck.includes(c.id)));
     div.innerHTML = `<div class="dke-caixa">
-      <div class="dke-topo"><h3>Escolha até <b>${livres}</b> carta${livres > 1 ? 's' : ''}</h3><button class="dke-x" data-dke-fechar title="Fechar">✕</button></div>
+      <div class="dke-topo"><h3 id="dke-titulo"></h3><button class="dke-x" data-dke-fechar title="Fechar">✕</button></div>
+      <div id="dke-painel"></div>
       ${filtroBuscaHTML()}
       <div class="filtros busca dke-filtros">
         <select id="dke-rar"><option value="">Todas as raridades</option>${rars.map((r) => `<option value="${r}">${RARIDADE_NOME[r]}</option>`).join('')}</select>
-        <select id="dke-ordem"><option value="forca">Mais fortes primeiro</option><option value="nome">Nome (A-Z)</option><option value="raridade">Raridade</option><option value="anime">Anime</option></select>
+        <select id="dke-ordem"><option value="forca">Mais fortes primeiro</option><option value="bonus">Que dão bônus primeiro</option><option value="nome">Nome (A-Z)</option><option value="raridade">Raridade</option><option value="anime">Anime</option></select>
       </div>
       <div id="dke-lista" class="grade"></div>
+      <div id="dke-msg" class="dke-msg" hidden></div>
       <div class="dke-pe"><span id="dke-cont"></span><button data-dke-fechar>Cancelar</button><button class="principal" id="dke-ok" disabled>Adicionar</button></div>
     </div>`;
     document.body.appendChild(div);
     document.body.classList.add('sem-rolar');
-    const fechar = () => { div.remove(); document.body.classList.remove('sem-rolar'); document.removeEventListener('keydown', esc_); };
+    let tMsg = 0;
+    const msg = (t, tipo = '') => { // recado dentro da janela (o aviso normal ficaria escondido atrás dela)
+      const m = $('#dke-msg');
+      m.innerHTML = t; m.className = 'dke-msg ' + tipo; m.hidden = false;
+      m.style.animation = 'none'; void m.offsetWidth; m.style.animation = '';
+      clearTimeout(tMsg); tMsg = setTimeout(() => { m.hidden = true; }, 3200);
+    };
+    const fechar = () => { clearTimeout(tMsg); div.remove(); document.body.classList.remove('sem-rolar'); document.removeEventListener('keydown', esc_); };
     const esc_ = (e) => { if (e.key === 'Escape') fechar(); };
     document.addEventListener('keydown', esc_);
     const pode = (id) => { // regras do deck contando as já marcadas
       const junto = [...deck, ...marcadas];
-      if (S.cartas[id].mestra && junto.some((x) => S.cartas[x].mestra)) return 'Só cabe 1 carta Mestre no deck.';
-      if (S.cartas[id].raridade === 'divina' && junto.some((x) => S.cartas[x].raridade === 'divina')) return 'Só cabe 1 carta Divina no deck.';
+      if (S.cartas[id].mestra && junto.some((x) => S.cartas[x].mestra)) return 'Já tem Mestre';
+      if (S.cartas[id].raridade === 'divina' && junto.some((x) => S.cartas[x].raridade === 'divina')) return 'Já tem Divina';
       return '';
+    };
+    // o que a carta ganharia/ativaria entrando agora: "🔗 Akatsuki +1%" ou "🎌 Naruto 2/3"
+    const ganho = (id) => {
+      const antes = sinergiaFaixas([...deck, ...marcadas]);
+      const depois = sinergiaFaixas([...deck, ...marcadas, id]);
+      const c = S.cartas[id];
+      const meus = depois.filter((x) => (x.grupo ? (c.tags || []).includes(x.nome) : x.nome === c.titulo));
+      const sobe = meus.map((x) => ({ x, v: antes.find((y) => y.nome === x.nome && y.grupo === x.grupo) })).filter(({ x, v }) => x.pct > (v ? v.pct : 0));
+      if (sobe.length) return { tipo: 'ativa', txt: sobe.map(({ x }) => `${x.grupo ? '🔗' : '🎌'} +${x.pct}%`).join(' '), titulo: sobe.map(({ x }) => `${x.nome} com ${x.qtd}: +${x.pct}%`).join(' · ') };
+      const perto = meus.filter((x) => x.qtd >= 2 && x.prox).sort((a, b) => a.prox.falta - b.prox.falta)[0];
+      if (perto) return { tipo: 'perto', txt: `${perto.grupo ? '🔗' : '🎌'} ${perto.qtd}/${perto.qtd + perto.prox.falta}`, titulo: `${perto.nome}: faltariam ${perto.prox.falta} para +${perto.prox.pct}%` };
+      const tem = meus.find((x) => x.pct > 0);
+      if (tem) return { tipo: 'tem', txt: `${tem.grupo ? '🔗' : '🎌'} +${tem.pct}%`, titulo: `Entra no bônus ${tem.nome} (+${tem.pct}%)` };
+      return null;
+    };
+    const desenharTopo = () => {
+      const cheio = marcadas.length >= livres;
+      $('#dke-titulo').innerHTML = cheio ? `<span class="dke-ok-txt">✓ ${tam}/${tam} · deck completo!</span>` : `Escolha ${livres - marcadas.length === livres ? 'até' : 'mais'} <b>${livres - marcadas.length}</b> carta${livres - marcadas.length > 1 ? 's' : ''}`;
+      $('#dke-painel').innerHTML = painelDeckHTML(deck, marcadas);
+      $('#dke-cont').textContent = cheio ? 'Tudo escolhido' : `${marcadas.length} de ${livres}`;
+      const ok = $('#dke-ok');
+      ok.disabled = !marcadas.length;
+      ok.classList.toggle('pulsar', cheio);
+      ok.textContent = marcadas.length ? (cheio ? `✓ Adicionar ${marcadas.length} e completar` : `Adicionar ${marcadas.length}`) : 'Adicionar';
     };
     const lista = () => {
       const busca = buscaCartas();
       const rar = $('#dke-rar').value;
       const ordem = $('#dke-ordem').value;
+      const cheio = marcadas.length >= livres;
       const cs = minhas.filter((c) => !deck.includes(c.id) && busca(c) && (!rar || c.raridade === rar));
+      const ganhos = {};
+      cs.forEach((c) => { if (!marcadas.includes(c.id)) ganhos[c.id] = ganho(c.id); });
+      const pesoG = (c) => (ganhos[c.id]?.tipo === 'ativa' ? 3 : ganhos[c.id]?.tipo === 'perto' ? 2 : ganhos[c.id]?.tipo === 'tem' ? 1 : 0);
       cs.sort(ordem === 'nome' ? (a, b) => a.nome.localeCompare(b.nome)
         : ordem === 'raridade' ? (a, b) => ORDEM_RAR.indexOf(a.raridade) - ORDEM_RAR.indexOf(b.raridade) || forca(b) - forca(a)
           : ordem === 'anime' ? (a, b) => a.titulo.localeCompare(b.titulo) || forca(b) - forca(a)
-            : (a, b) => forca(b) - forca(a));
-      $('#dke-lista').innerHTML = cs.map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id], selo: marcadas.includes(c.id) ? '✓' : '' })
-        .replace('class="carta ', `class="carta ${marcadas.includes(c.id) ? 'dke-marcada ' : ''}`)).join('') || '<p class="vazio">Nenhuma carta com esses filtros.</p>';
-      contar();
-    };
-    const contar = () => {
-      $('#dke-cont').textContent = `${marcadas.length} de ${livres}`;
-      const ok = $('#dke-ok');
-      ok.disabled = !marcadas.length;
-      ok.textContent = marcadas.length ? `Adicionar ${marcadas.length}` : 'Adicionar';
+            : ordem === 'bonus' ? (a, b) => pesoG(b) - pesoG(a) || forca(b) - forca(a)
+              : (a, b) => forca(b) - forca(a));
+      const caixa = $('#dke-lista');
+      const rolou = caixa.scrollTop;
+      caixa.innerHTML = cs.map((c) => {
+        const marc = marcadas.includes(c.id);
+        const bloq = marc ? '' : pode(c.id);
+        const g = ganhos[c.id];
+        const cls = marc ? 'dke-marcada' : bloq ? 'dke-bloq' : cheio ? 'dke-cheio' : '';
+        const extra = (g && !bloq && !cheio ? `<span class="dke-ganho ${g.tipo}" title="${esc(g.titulo)}">${esc(g.txt)}</span>` : '')
+          + (bloq ? `<span class="dke-motivo">🚫 ${esc(bloq)}</span>` : '');
+        return cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })
+          .replace('class="carta ', `class="carta ${cls} `)
+          .replace('<div class="c-arte"', `${extra}<div class="c-arte"`);
+      }).join('') || '<p class="vazio">Nenhuma carta com esses filtros.</p>';
+      caixa.scrollTop = rolou;
+      desenharTopo();
     };
     ligarBusca(lista);
     $('#dke-rar').onchange = lista;
@@ -435,25 +534,33 @@ async function telaDeck(arg) {
     div.onclick = (e) => {
       if (e.target === div || e.target.closest('[data-dke-fechar]')) return fechar();
       if (e.target.closest('#dke-ok')) {
+        const antes = sinergiaFaixas(deck).filter((x) => x.pct > 0).length;
         deck.push(...marcadas);
         mudou = true;
         fechar();
         desenhar();
+        const depois = sinergiaFaixas(deck).filter((x) => x.pct > 0).length;
         if (deck.length === tam) aviso('Deck completo! Toque em Salvar deck.', 'ok');
+        else if (depois > antes) aviso('Novo bônus de composição ativado!', 'ok');
         return;
       }
       if (e.target.closest('[data-ampliar]')) return; // ⤢ abre a carta grande
       const c = e.target.closest('.carta[data-id]');
       if (!c) return;
       const id = c.dataset.id;
-      if (marcadas.includes(id)) marcadas = marcadas.filter((x) => x !== id);
-      else if (marcadas.length >= livres) return aviso(`Só cabem mais ${livres} carta${livres > 1 ? 's' : ''} no deck.`);
-      else { const erro = pode(id); if (erro) return aviso(erro); marcadas.push(id); }
-      c.classList.toggle('dke-marcada', marcadas.includes(id));
-      let selo = c.querySelector('.c-selo');
-      if (marcadas.includes(id) && !selo) { selo = document.createElement('span'); selo.className = 'c-selo'; selo.textContent = '✓'; c.querySelector('.c-arte').appendChild(selo); }
-      if (!marcadas.includes(id) && selo) selo.remove();
-      contar();
+      if (marcadas.includes(id)) {
+        marcadas = marcadas.filter((x) => x !== id);
+        return lista();
+      }
+      if (marcadas.length >= livres) return msg(`O deck já fechou <b>${tam}/${tam}</b>. Toque numa carta escolhida para trocar, ou em <b>Adicionar</b>.`, 'cheio');
+      const erro = pode(id);
+      if (erro) return msg(erro === 'Já tem Mestre' ? '👑 O deck só pode ter <b>1 carta Mestre</b>, e já tem uma.' : '💎 O deck só pode ter <b>1 carta Divina</b>, e já tem uma.', 'ruim');
+      const antes = sinergiaFaixas([...deck, ...marcadas]);
+      marcadas.push(id);
+      const novos = sinergiaFaixas([...deck, ...marcadas]).filter((x) => x.pct > 0 && x.pct > (antes.find((y) => y.nome === x.nome && y.grupo === x.grupo)?.pct || 0));
+      lista();
+      if (novos.length) msg(novos.map((x) => `${x.grupo ? '🔗' : '🎌'} <b>${esc(x.nome)}</b> ×${x.qtd}: bônus <b>+${x.pct}%</b> ativado!`).join('<br>'), 'bonus');
+      else if (marcadas.length >= livres) msg(`✓ <b>${tam}/${tam}</b>! Deck completo: toque em Adicionar.`, 'ok');
     };
     lista();
   };
