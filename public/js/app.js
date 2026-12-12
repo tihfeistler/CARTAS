@@ -528,6 +528,44 @@ async function telaDeck(arg) {
       caixa.scrollTop = rolou;
       desenharTopo();
     };
+    // Dica ao passar o mouse: anime e classes da carta e o que cada um ganha se ela entrar no deck.
+    const dicaHTML = (id) => {
+      const c = S.cartas[id];
+      const marc = marcadas.includes(id);
+      const sem = [...deck, ...marcadas].filter((x) => x !== id);
+      const antes = sinergiaFaixas(sem);
+      const depois = sinergiaFaixas([...sem, id]);
+      const linha = (nome, grupo) => {
+        const a = antes.find((y) => y.nome === nome && y.grupo === grupo) || { qtd: 0, pct: 0 };
+        const d = depois.find((y) => y.nome === nome && y.grupo === grupo);
+        let r;
+        if (d.pct > a.pct) r = `<b class="sobe">${a.pct ? `+${a.pct}% → ` : ''}+${d.pct}% ${marc ? 'ativo' : 'ativa'}!</b>`;
+        else if (d.pct) r = `<span class="tem">mantém +${d.pct}%</span>`;
+        else r = `<span class="falta">falta${d.prox.falta > 1 ? 'm' : ''} ${d.prox.falta} para +${d.prox.pct}%</span>`;
+        return `<li>${grupo ? '🔗' : '🎌'} <span class="nm">${esc(nome)}</span> <small>${a.qtd} → ${d.qtd}</small> ${r}</li>`;
+      };
+      const bloq = marc ? '' : pode(id);
+      const total = Math.min(depois.filter((x) => (x.grupo ? (c.tags || []).includes(x.nome) : x.nome === c.titulo)).reduce((s, x) => s + x.pct, 0), S.catalogo.sinergia_teto || 5);
+      return `<div class="dd-nome">${esc(c.nome)}${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}</div>
+        <ul>${linha(c.titulo, false)}${(c.tags || []).map((t) => linha(t, true)).join('')}</ul>
+        <div class="dd-total">${bloq ? `🚫 ${esc(bloq)}: não pode entrar` : !marc && marcadas.length >= tam - deck.length ? `Deck cheio: desmarque uma escolhida para trocar por esta (ela daria <b>+${total}%</b>)` : `Bônus desta carta no deck: <b>+${total}%</b>${total >= (S.catalogo.sinergia_teto || 5) ? ' (teto)' : ''}`}</div>`;
+    };
+    const dica = document.createElement('div');
+    dica.id = 'dke-dica';
+    dica.hidden = true;
+    div.appendChild(dica);
+    let dicaId = null;
+    $('#dke-lista').addEventListener('mousemove', (e) => {
+      const c = e.target.closest('.carta[data-id]');
+      if (!c) { dica.hidden = true; dicaId = null; return; }
+      if (c.dataset.id !== dicaId) { dicaId = c.dataset.id; dica.innerHTML = dicaHTML(dicaId); dica.hidden = false; }
+      const w = dica.offsetWidth; const h = dica.offsetHeight;
+      let x = e.clientX + 16; let y = e.clientY + 16;
+      if (x + w > innerWidth - 8) x = e.clientX - w - 16;
+      if (y + h > innerHeight - 8) y = innerHeight - h - 8;
+      dica.style.left = Math.max(8, x) + 'px'; dica.style.top = Math.max(8, y) + 'px';
+    });
+    $('#dke-lista').addEventListener('mouseleave', () => { dica.hidden = true; dicaId = null; });
     ligarBusca(lista);
     $('#dke-rar').onchange = lista;
     $('#dke-ordem').onchange = lista;
@@ -550,6 +588,7 @@ async function telaDeck(arg) {
       const id = c.dataset.id;
       if (marcadas.includes(id)) {
         marcadas = marcadas.filter((x) => x !== id);
+        dicaId = null;
         return lista();
       }
       if (marcadas.length >= livres) return msg(`O deck já fechou <b>${tam}/${tam}</b>. Toque numa carta escolhida para trocar, ou em <b>Adicionar</b>.`, 'cheio');
@@ -557,6 +596,7 @@ async function telaDeck(arg) {
       if (erro) return msg(erro === 'Já tem Mestre' ? '👑 O deck só pode ter <b>1 carta Mestre</b>, e já tem uma.' : '💎 O deck só pode ter <b>1 carta Divina</b>, e já tem uma.', 'ruim');
       const antes = sinergiaFaixas([...deck, ...marcadas]);
       marcadas.push(id);
+      dicaId = null;
       const novos = sinergiaFaixas([...deck, ...marcadas]).filter((x) => x.pct > 0 && x.pct > (antes.find((y) => y.nome === x.nome && y.grupo === x.grupo)?.pct || 0));
       lista();
       if (novos.length) msg(novos.map((x) => `${x.grupo ? '🔗' : '🎌'} <b>${esc(x.nome)}</b> ×${x.qtd}: bônus <b>+${x.pct}%</b> ativado!`).join('<br>'), 'bonus');
