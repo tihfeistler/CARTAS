@@ -74,8 +74,52 @@ window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); // guarda o pedido para mostrar no nosso botão
   pedidoInstalar = e;
   atualizarBotaoInstalar();
+  faixaInstalar();
 });
 window.addEventListener('appinstalled', () => { pedidoInstalar = null; atualizarBotaoInstalar(); });
+
+// ---------- Textos longos recolhidos no celular ----------
+// Explicações no topo das telas (p.sub e o parágrafo logo depois de um título) ocupavam meia tela no telefone.
+// No celular ficam com 2 linhas e um botão "ler mais"; no computador nada muda.
+const telaPequena = window.matchMedia('(max-width: 700px)');
+function recolherTextos() {
+  if (!telaPequena.matches) return;
+  document.querySelectorAll('#tela p.sub, #tela h2 + p, #tela h3 + p, #tela .cabecalho + p').forEach((p) => {
+    if (p.dataset.recolher || p.closest('.pacote, .lb-nov, .lb-acao, .mc-linha, #ampliada, .partida, form, .guia-corpo')) return;
+    p.dataset.recolher = '1';
+    if (p.scrollHeight < 84) return; // até ~3 linhas fica como está
+    p.classList.add('recolhido');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ler-mais';
+    b.textContent = 'ler mais ▾';
+    b.onclick = () => {
+      const aberto = p.classList.toggle('recolhido');
+      b.textContent = aberto ? 'ler mais ▾' : 'ler menos ▴';
+    };
+    p.after(b);
+  });
+}
+
+// ---------- Faixa "Instalar o jogo" no Início (celular) ----------
+function faixaInstalar() {
+  const lobby = document.querySelector('#tela .lobby2');
+  if (!lobby || !telaPequena.matches || instalado() || lobby.querySelector('.instalar-faixa')) return;
+  if (!(pedidoInstalar || ehIOS) || localStorage.getItem('faixa_instalar_fechada')) return;
+  const f = document.createElement('div');
+  f.className = 'instalar-faixa';
+  f.innerHTML = `<span>📲</span><div><b>Jogue como aplicativo</b>Tela cheia, ícone no celular e abre mais rápido.</div>
+    <button class="principal" data-instalar>Instalar</button><button class="fechar-faixa" title="Não mostrar mais">✕</button>`;
+  f.querySelector('[data-instalar]').onclick = () => { f.remove(); instalarApp(); };
+  f.querySelector('.fechar-faixa').onclick = () => { localStorage.setItem('faixa_instalar_fechada', '1'); f.remove(); };
+  lobby.prepend(f);
+}
+
+let telaMudou = null;
+new MutationObserver(() => {
+  clearTimeout(telaMudou);
+  telaMudou = setTimeout(() => { recolherTextos(); faixaInstalar(); }, 120);
+}).observe($('#tela'), { childList: true, subtree: true });
 
 // ---------- Início ----------
 window.addEventListener('hashchange', marcarNavCelular);

@@ -265,6 +265,11 @@ try {
     require_once __DIR__ . '/lib/visual.php';
     $nAv = visual_avatares_animes();
     echo 'Avatares: ' . $pdo->query("SELECT COUNT(*) FROM itens_visuais WHERE tipo = 'avatar'")->fetchColumn() . ($nAv ? " ($nAv novos de animes)" : '') . ".\n";
+    // Miniaturas das imagens (celular e cartas pequenas): cria as que faltam por até 20 s; as outras saem na hora em que alguém abrir.
+    require_once __DIR__ . '/lib/cartas.php';
+    $mini = imagem_mini_todas(20);
+    echo $mini['suportado'] ? "Miniaturas das cartas: {$mini['feitas']} criadas" . ($mini['faltam'] ? ", {$mini['faltam']} ficam para depois (rode de novo ou deixe o jogo criar)" : '') . ".\n"
+        : "Miniaturas das cartas: a extensão GD do PHP (com webp) não está ligada; o jogo usa as imagens normais.\n";
     // Eventos, missões e campeonatos de exemplo: instalar.php?exemplos=1 (ou: php instalar.php exemplos=1). Não repete os que já existem.
     if ($cli ? in_array('exemplos=1', $argv, true) : !empty($_GET['exemplos'])) {
         $criados = 0;

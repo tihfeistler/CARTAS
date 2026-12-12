@@ -127,3 +127,202 @@
 }
 @media (max-width: 700px) { #topo #instalar-app { display: none !important; } }
 #instalar-app { font-size: 13px; }
+
+/* ===================================================================
+   Celular, 2ª rodada (12/12): o que ainda ficava ruim no telefone.
+   - abas e filtros numa faixa que rola de lado (antes viravam 4 a 8 linhas de botões)
+   - textos longos de explicação recolhidos ("ler mais", celular.js)
+   - Início compacto: modos numa faixa em cima, jogador numa linha, JOGAR na primeira tela
+   - janelas (Mestre de boas-vindas, carta grande, pacote) cabendo na tela
+   - Loja em lista, partida cabendo em telas baixas, toque sem "hover grudado"
+   =================================================================== */
+@media (max-width: 700px) {
+  /* --- faixas que rolam de lado --- */
+  .filtros:not(.dq-admin):has(> button), .abas-visual, .alb-abas, .dk-espacos, .tn-abas, .pf-cq-abas, .guia-indice {
+    flex-wrap: nowrap !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    scrollbar-width: none; margin-left: -10px; margin-right: -10px; padding-left: 10px; padding-right: 10px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent);
+            mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent);
+  }
+  .filtros:not(.dq-admin):has(> button)::-webkit-scrollbar, .abas-visual::-webkit-scrollbar, .alb-abas::-webkit-scrollbar,
+  .dk-espacos::-webkit-scrollbar, .tn-abas::-webkit-scrollbar, .pf-cq-abas::-webkit-scrollbar, .guia-indice::-webkit-scrollbar { display: none; }
+  .filtros:not(.dq-admin):has(> button) > *, .abas-visual > *, .alb-abas > *, .dk-espacos > *, .tn-abas > *, .pf-cq-abas > *, .guia-indice > * {
+    flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap;
+  }
+  .tn-abas { flex-direction: row; }
+  .abas-visual button { padding: 8px 14px; }
+  .dk-espacos { padding-top: 10px; } /* o selo "EM USO" fica acima do botão */
+  .dk-espaco { min-width: 112px; }
+
+  /* --- textos de explicação recolhidos (celular.js põe .recolhido e o botão) --- */
+  .recolhido { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .ler-mais { display: inline-block; margin: -4px 0 8px; padding: 2px 0; border: 0; background: none; color: var(--destaque2); font-size: 13px; font-weight: 700; }
+  .ler-mais:hover { transform: none; }
+
+  /* --- títulos: subtítulo embaixo, sem empurrar para os lados --- */
+  .cabecalho { align-items: baseline; }
+  .cabecalho h2 { margin: 4px 0; }
+
+  /* --- Início compacto --- */
+  .lobby2 { display: flex; flex-direction: column; gap: 10px; }
+  .lb-modos { order: -1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+    margin: 0 -10px; padding: 4px 10px 8px; }
+  .lb-modos::-webkit-scrollbar { display: none; }
+  .lb-modo { flex: 0 0 auto; flex-direction: row; gap: 6px; padding: 8px 12px; border-radius: 12px; scroll-snap-align: start; }
+  .lb-modo-ico { width: auto; height: auto; background: none; font-size: 20px; margin: 0; }
+  .lb-modo b { font-size: 14px; white-space: nowrap; }
+  .lb-modo.ativo, .lb-modo:hover:not(:disabled) { transform: none; }
+  .lb-modo.ativo { box-shadow: 0 3px 0 #0008, 0 0 14px #ffffff22; }
+  .lb-novo { top: -6px; right: -4px; font-size: 9px; }
+  .lb-hero { min-height: 0; padding: 12px; gap: 10px; border-radius: 18px; }
+  .lb-jogador { display: grid; grid-template-columns: 58px 1fr; gap: 2px 12px; text-align: left; align-items: center; }
+  .lb-avatar { width: 58px; height: 58px; font-size: 22px; grid-row: span 2; border-width: 3px; }
+  .lb-avatar i { font-size: 18px; bottom: -4px; right: -4px; }
+  .lb-nome { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .lb-nome h2 { margin: 0; font-size: 18px; flex-basis: 100%; }
+  .lb-div { font-size: 11px; padding: 2px 8px; }
+  .lb-barra { grid-column: 2; height: 6px; }
+  .lb-prox { grid-column: 2; font-size: 11px; }
+  .lb-numeros { display: none; }
+  .lb-vitrine { flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; }
+  .lb-leque { width: 104px; height: 92px; flex: none; }
+  .lb-carta { width: 52px; height: 74px; border-radius: 7px; border-width: 2px; }
+  .lb-carta.meio { width: 58px; height: 82px; }
+  .lb-carta b, .lb-carta .lb-selo { display: none; }
+  .lb-carta .lb-emb { font-size: 24px; }
+  .lb-leque:hover .lb-carta.esq { transform: translateX(-112%) rotate(-10deg) scale(.86); }
+  .lb-leque:hover .lb-carta.dir { transform: translateX(12%) rotate(10deg) scale(.86); }
+  .lb-leque:hover .lb-carta.meio { transform: translateX(-50%); }
+  .lb-vitrine > .lb-deck { flex: 1; min-width: 0; flex-wrap: nowrap; padding: 4px 4px 4px 10px; }
+  .lb-deck label { flex: 1; min-width: 0; gap: 6px; font-size: 13px; }
+  .lb-deck select { flex: 1; min-width: 0; max-width: none; width: 100%; padding: 6px; }
+  .lb-deck-info { display: none; }
+  .lb-acao { padding: 12px; gap: 10px; }
+  .lb-modo-tit { display: none; } /* o modo já aparece marcado na faixa de cima */
+  .lb-info { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; }
+  .lb-info li { padding: 4px 8px; }
+  .lb-txt { font-size: 13px; }
+  .lb-jogar { padding: 14px; font-size: 21px; }
+  .lb-atalhos { display: none; } /* já estão na barra de baixo e no "Mais" */
+  .lb-rail { padding: 12px; }
+
+  /* --- janelas --- */
+  #ampliada { padding: 8px; box-sizing: border-box; }
+  .amp-caixa { box-sizing: border-box; }
+  .amp-caixa.escolha-capita { align-items: stretch; width: calc(100vw - 16px); max-width: none; }
+  .escolha-capita .amp-info { width: 100%; max-width: none; min-width: 0; }
+  .escolha-capita .grade { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; justify-content: flex-start;
+    margin: 8px -14px; padding: 8px 14px 12px; scrollbar-width: none; }
+  .escolha-capita .grade .carta { flex: 0 0 min(220px, 64vw); max-width: none; scroll-snap-align: center; }
+  .escolha-capita .grade .carta .c-arte { height: min(220px, 34vh); }
+  .escolha-capita #capita-ok { width: 100%; position: sticky; bottom: 0; }
+  .amp-info h2 { font-size: 19px; margin-top: 4px; }
+
+  /* --- pacote aberto: 2 por linha, centralizado --- */
+  .grade.revelar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; }
+  .grade.revelar .virar { width: 100%; display: flex; justify-content: center; }
+
+  /* --- Loja: pacotes em lista (arte do lado) --- */
+  .pacotes { grid-template-columns: 1fr; gap: 10px; }
+  .pacote { display: grid; grid-template-columns: 74px 1fr; gap: 2px 12px; text-align: left; align-items: center; padding: 12px; }
+  .pacote .pac-arte { grid-row: span 4; width: 74px; height: 100px; margin: 0; font-size: 30px; align-self: start; }
+  .pacote .pac-arte small { font-size: 11px; }
+  .pacote h3 { margin: 0; font-size: 16px; }
+  .pacote p { margin: 0; font-size: 13px; }
+  .pacote .pac-selo { justify-self: start; }
+  .pacote .chances { justify-content: flex-start; margin: 4px 0; font-size: 11px; gap: 2px 8px; }
+  .pacote > button[data-pacote] { grid-column: 1 / -1; width: 100%; margin-top: 6px; }
+  .pacote > p.ok { grid-column: 1 / -1; }
+  .dk-loja { flex-wrap: wrap; gap: 10px; }
+  .dk-loja .modo-icone { font-size: 30px; }
+  .dk-loja > div { flex: 1 1 200px; }
+  .dk-loja > button { flex: 1 1 100%; }
+  .dq-admin select { max-width: 100%; }
+
+  /* --- coleção e deck: menos cartas montadas de uma vez (o navegador pula as que estão fora da tela) --- */
+  .grade > .carta.pequena, .grade > .virar { content-visibility: auto; contain-intrinsic-size: auto 300px; }
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid; gap: 8px; }
+  .carta.pequena { max-width: none; }
+  .carta.pequena .c-arte { height: 150px; }
+
+  /* --- partida: cabe em telas baixas; verso do rival mais estreito --- */
+  .mesa-jogo:has(#carta-dele > .carta.verso) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .mesa-jogo:has(#carta-dele > .carta.verso) #carta-dele { align-self: stretch; display: flex; }
+  #carta-dele > .carta.verso { flex: 1; min-height: 200px; height: auto; }
+  .partida .acoes { margin-top: 4px; }
+  .partida .acoes #desistir { padding: 6px 14px; font-size: 13px; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  #minha-carta .c-arte, #carta-dele .c-arte { height: 104px; }
+  .mesa-jogo .attr { min-height: 28px; padding: 4px 7px; }
+  .mesa-jogo #centro { padding: 4px 8px; }
+  #msg { font-size: 13px; } .sua-vez { font-size: 15px; }
+  .partida .placar { padding: 4px 6px; }
+}
+@media (max-width: 380px) {
+  .lb-leque { display: none; }
+  #topo .marca { font-size: 16px; }
+  #topo .pontos { display: none; }
+}
+/* toque: sem "hover grudado" depois de tocar; um leve aperto no toque */
+@media (hover: none) {
+  button:hover:not(:disabled) { transform: none; }
+  .escolha-capita .carta:hover, .pi-numeros button:not(:disabled):hover, .modo:hover, .lb-jogar:hover:not(:disabled) { transform: none; }
+  button:active:not(:disabled) { transform: scale(.97); }
+  .lb-jogar:active:not(:disabled) { transform: translateY(3px); }
+}
+/* Aviso "instalar o jogo" (celular.js), só no celular */
+.instalar-faixa { display: none; }
+@media (max-width: 700px) {
+  .instalar-faixa { order: -2; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: linear-gradient(120deg, #7c3aed33, #ff4f9a33);
+    border: 1px solid #ff4f9a55; font-size: 13px; }
+  .instalar-faixa b { display: block; font-size: 14px; }
+  .instalar-faixa > span { font-size: 26px; }
+  .instalar-faixa > div { flex: 1; }
+  .instalar-faixa button { padding: 8px 12px; }
+  .instalar-faixa .fechar-faixa { padding: 4px 8px; background: none; border: 0; color: var(--apagado); }
+}
+@media (max-width: 700px) {
+  .rq-eu { flex-wrap: wrap; gap: 12px; }
+  .rq-info { min-width: 0; }
+  .rq-emblema { font-size: 56px; }
+  .rq-eu > button { flex: 1 1 100%; }
+  .lb-avatar .av-fill, .lb-avatar span { font-size: 22px; }
+}
+@media (max-width: 700px) {
+  .ms-diarias, .ms-diarias.c4 { grid-template-columns: 1fr; }
+  .ms-niveis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ms-niveis .ms-card { padding: 12px; min-width: 0; }
+  .ms-card { padding: 14px; }
+  .ms-topo { padding: 14px; gap: 12px; }
+  .pf-conq-grade { grid-template-columns: 1fr; }
+  .pf-cq { min-width: 0; flex-wrap: wrap; }
+  .am-topo > div { min-width: 0; flex: 1 1 100%; }
+  .rq-eu > * { min-width: 0; }
+  /* tabelas largas rolam de lado dentro da própria caixa */
+  #tela table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+@media (max-width: 700px) {
+  .rq-meio, .pf-meio, .mc-colunas, .amigos-tela { grid-template-columns: minmax(0, 1fr); }
+  .ms-pe { flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  .rq-premio { grid-template-columns: minmax(0, 1fr) auto; }
+  .rq-premio .rq-itens { grid-column: 1 / -1; }
+  .ms-bau { flex-wrap: wrap; gap: 10px 14px; padding: 14px; }
+  .ms-bau-ico { font-size: 40px; }
+  .ms-bau-txt { flex: 1 1 60%; min-width: 0; }
+  .ms-bau > .ms-premio, .ms-bau > .ms-andando, .ms-bau > .ms-coletar, .ms-bau > .ms-ok { flex: 1 1 auto; text-align: center; }
+}
+@media (max-width: 700px) {
+  .alb-leque-carta, .alb-leque-carta:hover { width: 96px; transform: translateX(calc(-50% + var(--i) * 58px)) rotate(calc(var(--i) * 8deg)); }
+  .alb-leque-carta .carta.pequena { width: 96px; }
+  .alb-leque-carta .carta.pequena .c-arte { height: 120px; }
+  .alb-leque-carta .c-attrs, .alb-leque-carta .c-hab { display: none; }
+}
+@media (max-width: 700px) {
+  .lb-avatar .av-fill.av-inicial b { font-size: 22px; }
+  .lb-avatar .av-fill .av-ico { font-size: 30px; }
+  .lb-fila:empty { display: none; }
+  .lb-acao { min-height: 0; }
+}

@@ -381,7 +381,7 @@ const form2obj = (f) => Object.fromEntries(new FormData(f));
 function miniCarta(c) {
   if (!c) return '<span class="adm-mini vazia">?</span>';
   const v = c.visual || {};
-  return c.imagem ? `<img class="adm-mini" src="${esc(c.imagem)}" loading="lazy" alt="">`
+  return c.imagem ? `<img class="adm-mini" src="${esc(c.mini || c.imagem)}" loading="lazy" alt="">`
     : `<span class="adm-mini vazia" style="background:linear-gradient(160deg,${esc(v.cor1 || '#333')},${esc(v.cor2 || '#555')})">${esc(v.emblema || '?')}</span>`;
 }
 // Campo de carta com seletor visual (no lugar de digitar o id)
