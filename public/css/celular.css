@@ -423,3 +423,20 @@
     pointer-events: none; background: linear-gradient(180deg, #12091f00 0%, #12091fee 28%, #12091f 100%); }
   .lc-modo { background: linear-gradient(180deg, #2a1650, #1a0d31) !important; }
 }
+@media (max-width: 700px) {
+  /* Meus decks: 3 cartas por linha para ver o deck inteiro sem rolar tanto */
+  #no-deck.grade, #fora.grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #no-deck .carta.pequena, #fora .carta.pequena { padding: 3px; border-width: 2px; border-radius: 10px; }
+  #no-deck .carta.pequena .c-arte, #fora .carta.pequena .c-arte { height: 104px; border-radius: 7px; }
+  #no-deck .c-nome, #fora .c-nome { font-size: 11px; }
+  #no-deck .c-titulo, #fora .c-titulo, #no-deck .c-versao, #fora .c-versao { font-size: 8px; }
+  #no-deck .c-topo, #fora .c-topo { transform: scale(.8); transform-origin: top left; width: 125%; }
+  #no-deck .c-elemento, #fora .c-elemento { width: 18px; height: 18px; font-size: 10px; }
+  #no-deck .c-zoom, #fora .c-zoom { width: 24px; height: 24px; font-size: 12px; }
+  #no-deck .c-rodape, #fora .c-rodape { padding: 12px 4px 3px; }
+  #no-deck .c-attrs, #fora .c-attrs { gap: 2px; }
+  #no-deck .attr, #fora .attr { font-size: 9.5px; padding: 1px 4px; }
+  #no-deck .attr b, #fora .attr b { font-size: 10px; }
+  #no-deck .c-hab, #fora .c-hab { display: none; }
+  #no-deck .grade > .carta, #fora > .carta { contain-intrinsic-size: auto 200px; }
+}
