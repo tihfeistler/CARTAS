@@ -2,7 +2,7 @@
 // botão "Instalar app" e o service worker (sw.js) que guarda os arquivos do jogo para abrir mais rápido.
 const NAV_BAIXO = [['lobby', '🏠', 'Início'], ['colecao', '📚', 'Coleção'], ['deck', '🃏', 'Deck'], ['loja', '🛒', 'Loja']];
 const NAV_MAIS = [['mercado', '⚖️', 'Mercado'], ['missoes', '🎯', 'Missões'], ['campeonatos', '🏆', 'Campeonatos'], ['ranking', '📊', 'Ranking'],
-  ['amigos', '🤝', 'Amigos'], ['passe', '🎟️', 'Passe'], ['historia', '📖', 'História'], ['perfil', '👤', 'Perfil'], ['eventos', '🎪', 'Eventos'], ['notas', '📢', 'Notas'], ['admin', '🛠️', 'Admin']];
+  ['amigos', '🤝', 'Amigos'], ['passe', '🎟️', 'Passe'], ['iniciante', '🎓', 'Iniciante'], ['historia', '📖', 'História'], ['perfil', '👤', 'Perfil'], ['eventos', '🎪', 'Eventos'], ['notas', '📢', 'Notas'], ['admin', '🛠️', 'Admin']];
 let pedidoInstalar = null;
 const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 const instalado = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

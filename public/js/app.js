@@ -123,7 +123,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -628,7 +628,7 @@ async function desenharVisuais(dados) {
 const PREMIO_AVATAR = {
   'av-temporada-ouro': 'Ranqueado: termine a temporada no Ouro ou acima', 'av-diamante': 'Ranqueado: termine a temporada no Diamante',
   'av-grao-mestre': 'Ranqueado: termine a temporada no Grão-Mestre', 'av-campeao-torneio': 'Seja campeão de um torneio de fim de semana',
-  'av-veterano': 'Missão do nível 10', 'av-lenda': 'Missão do nível 25', 'av-nivel-max': 'Missão do nível 40',
+  'av-aprendiz': 'Formatura do Passe de Iniciante (nível 10)', 'av-veterano': 'Missão do nível 10', 'av-lenda': 'Missão do nível 25', 'av-nivel-max': 'Missão do nível 40',
 };
 
 // Escolhe uma carta da coleção para virar o avatar (a arte em círculo).
@@ -1278,7 +1278,7 @@ function fimDePartida(p, g) {
   $('#golpe').innerHTML = '';
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
-    ${pr && pr.treino ? '<p>🏋️ Treino: não vale moedas, XP nem pontos.</p>' : pr && pr.sem_premio ? `<p>⚠️ ${esc(pr.sem_premio)}</p>` : pr ? `<p>+${pr.moedas} moedas${pr.xp ? ` · <b class="xp-ganho">+${pr.xp} XP</b>` : ''}</p>` : ''}
+    ${pr && pr.treino ? '<p>🏋️ Treino: não vale moedas, XP nem pontos.</p>' : pr && pr.sem_premio ? `<p>⚠️ ${esc(pr.sem_premio)}</p>` : pr ? `<p>+${pr.moedas} moedas${pr.xp ? ` · <b class="xp-ganho">+${pr.xp} XP</b>${pr.xp_iniciante ? ` <small class="sub">(+${pr.xp_iniciante}% do Passe de Iniciante)</small>` : ''}` : ''}</p>` : ''}
     ${pr && pr.passe ? `<p class="ps-fim">🎟️ +${pr.passe.pontos} no Passe${pr.passe.subiu ? ` · <b>nível ${pr.passe.nivel}!</b> <a href="#passe">resgatar</a>` : ''}</p>` : ''}
     ${pr && pr.nivel_subiu ? `<p class="nivel-subiu">⬆ Subiu para o nível ${pr.nivel.nivel}! +${pr.moedas_nivel} moedas</p>` : ''}
     ${pr && p.casual ? '<p class="sub">🎮 Casual: não mexe nos pontos do ranqueado</p>' : ''}

@@ -127,3 +127,9 @@
 }
 @media (max-width: 700px) { #topo #instalar-app { display: none !important; } }
 #instalar-app { font-size: 13px; }
+
+/* Passe de Iniciante no celular */
+@media (max-width: 700px) {
+  .ini-topo { flex-direction: column; text-align: center; }
+  .ini-trilha { grid-template-columns: 1fr; }
+}

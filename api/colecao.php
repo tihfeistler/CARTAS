@@ -44,6 +44,7 @@ api(function (string $acao, array $in, string $metodo) {
             [, $ativo] = dk_info($uid);
             $ids = array_values(array_map('strval', (array)($in['cartas'] ?? [])));
             dk_salvar($uid, (int)($in['slot'] ?? $ativo), $ids, isset($in['nome']) ? (string)$in['nome'] : null);
+            missoes_registrar($uid, 'deck'); // Passe de Iniciante: montar/editar um deck
             return ['deck' => $ids] + dk_resposta($uid);
 
         case 'decks': // todos os espaços de deck

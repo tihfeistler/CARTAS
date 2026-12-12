@@ -38,11 +38,29 @@ function xp_total_max(): int
     return $t;
 }
 
-/** Dá XP pelo resultado. Devolve [xp ganho, níveis subidos, moedas do prêmio de nível] (moedas já pagas). */
+/** Dá XP pelo resultado. Com o Passe de Iniciante aberto, abaixo do nível final, ganha 'bonus_xp' % a mais.
+ *  Devolve [xp ganho, níveis subidos, moedas do prêmio de nível (já pagas), % de bônus do iniciante]. */
 function xp_ganhar(int $uid, string $res): array
 {
     $c = xp_cfg();
     $ganho = (int)($c[$res] ?? 0);
+    if ($ganho <= 0) {
+        return [0, 0, 0, 0];
+    }
+    require_once __DIR__ . '/iniciante.php';
+    $bonus = in_bonus_xp($uid, xp_nivel((int)db()->query('SELECT xp FROM usuarios WHERE id = ' . $uid)->fetchColumn())['nivel']);
+    if ($bonus > 0) {
+        $ganho = (int)round($ganho * (1 + $bonus / 100));
+    }
+    $r = xp_somar($uid, $ganho);
+    return [$r[0], $r[1], $r[2], $r[0] > 0 ? $bonus : 0];
+}
+
+/** Soma XP (partida, missão do Passe de Iniciante...). No nível máximo o XP para de contar.
+ *  Devolve [xp ganho, níveis subidos, moedas do prêmio de nível] (moedas já pagas). */
+function xp_somar(int $uid, int $ganho): array
+{
+    $c = xp_cfg();
     if ($ganho <= 0) {
         return [0, 0, 0];
     }

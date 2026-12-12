@@ -159,6 +159,8 @@ function missoes_registrar(int $uid, string $objetivo, int $qtd = 1): void
     db()->prepare('INSERT INTO missoes_progresso (usuario_id, missao_id, progresso)
         SELECT ?, id, ? FROM missoes WHERE ativa = 1 AND objetivo = ? AND inicio <= NOW() AND (fim IS NULL OR fim > NOW())
         ON DUPLICATE KEY UPDATE progresso = progresso + VALUES(progresso)')->execute([$uid, $qtd, $objetivo]);
+    require_once __DIR__ . '/iniciante.php';
+    in_registrar($uid, $objetivo, $qtd); // Passe de Iniciante
 }
 
 function missoes_do_jogador(int $uid): array

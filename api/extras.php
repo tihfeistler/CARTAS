@@ -11,6 +11,7 @@ require_once __DIR__ . '/../lib/visual.php';
 require_once __DIR__ . '/../lib/login_diario.php';
 require_once __DIR__ . '/../lib/eventos_tema.php';
 require_once __DIR__ . '/../lib/animes.php';
+require_once __DIR__ . '/../lib/iniciante.php';
 
 api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
@@ -39,6 +40,7 @@ api(function (string $acao, array $in, string $metodo) {
                     return atu_resumo();
                 })(),
                 'login' => ld_estado($uid),
+                'iniciante' => in_resumo($uid), // Passe de Iniciante (null quando a conta já se formou ou não entrou)
                 'eventos_tema' => et_resumo($uid),
                 'partes' => an_novidades(), // partes (animes) lançadas há pouco ou chegando
                 'diarias' => ['feitas' => count(array_filter($diarias, fn($m) => $m['progresso'] >= $m['meta'])), 'total' => count($diarias)]];
@@ -61,6 +63,18 @@ api(function (string $acao, array $in, string $metodo) {
 
         case 'login_recuperar': // faltou só 1 dia: paga moedas e mantém a sequência
             return ld_recuperar($uid) + ['usuario' => usuario($uid), 'login' => ld_estado($uid)];
+
+        case 'iniciante': // Passe de Iniciante: etapas, missões de primeiros passos e baús
+            return ['iniciante' => in_tela($uid)];
+
+        case 'iniciante_missao':
+            return ['premio' => in_resgatar_missao($uid, (string)($in['id'] ?? '')), 'usuario' => usuario($uid), 'iniciante' => in_tela($uid)];
+
+        case 'iniciante_etapa':
+            return ['premio' => in_resgatar_etapa($uid, (int)($in['etapa'] ?? 0)), 'usuario' => usuario($uid), 'iniciante' => in_tela($uid)];
+
+        case 'iniciante_escolher': // formatura: a carta escolhida entre as sorteadas
+            return ['premio' => in_escolher($uid, (string)($in['carta'] ?? '')), 'usuario' => usuario($uid), 'iniciante' => in_tela($uid)];
 
         case 'presentes_vistos':
             db()->prepare('UPDATE presentes SET visto = 1 WHERE usuario_id = ?')->execute([$uid]);
@@ -108,4 +122,4 @@ api(function (string $acao, array $in, string $metodo) {
             return ['campeonatos' => campeonatos_lista($uid)];
     }
     falhar('Ação desconhecida.', 404);
-}, ['novidades', 'atualizacoes', 'missoes', 'campeonatos', 'login_diario', 'eventos_tema']);
+}, ['novidades', 'atualizacoes', 'missoes', 'campeonatos', 'login_diario', 'eventos_tema', 'iniciante']);
