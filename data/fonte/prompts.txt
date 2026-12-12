@@ -1219,10 +1219,16 @@
 @ pekoms | One Piece (Whole Cake Island arc) | Pekoms: small lion mink with a turtle shell on his back, sunglasses, Hawaiian shirt, gun in hand
 @ capone-bege | One Piece (Whole Cake Island arc) | Capone "Gang" Bege: short man with a big chin, fedora hat, pinstripe suit, cigar, his body becoming a fortress with tiny soldiers
 
-# ===================== DESENHOS ANIMADOS (10/12) =====================
-# Desenhos ocidentais: o gerador troca "anime" por "animated cartoon series" no prompt (lista DESENHOS em gerar_prompts.py).
+# ===================== DESENHOS ANIMADOS (10/12, por estúdio em 12/12) =====================
+# A coleção é o estúdio; cada desenho tem a sua linha % (série) com os cenários dele.
+# O gerador troca "anime" por "animated cartoon series" no prompt (lista DESENHOS em gerar_prompts.py).
 
-## Avatar: A Lenda de Aang | Avatar: The Last Airbender | Southern Water Tribe village of ice and snow; Air Temple on misty mountain peaks; Ba Sing Se walls and rooftops; Fire Nation palace with red pillars; Earth Kingdom forest; Ember Island beach; Fire Nation airships in a burning sky
+## Nickelodeon | Nickelodeon cartoons | Southern Water Tribe village of ice and snow; Air Temple on misty mountain peaks; Bikini Bottom; Krusty Krab restaurant; Timmy's bedroom with the fishbowl; Fairy World with floating clouds; Amity Park streets at night; Fenton Works house with the ghost portal
+% Nickelodeon | Avatar: The Last Airbender | Southern Water Tribe village of ice and snow; Air Temple on misty mountain peaks; Ba Sing Se walls and rooftops; Fire Nation palace with red pillars; Earth Kingdom forest; Ember Island beach; Fire Nation airships in a burning sky
+% Nickelodeon | SpongeBob SquarePants | Bikini Bottom; Krusty Krab restaurant; SpongeBob's pineapple house; Jellyfish Fields; Goo Lagoon beach; Rock Bottom; Chum Bucket
+% Nickelodeon | The Fairly OddParents | Timmy's bedroom with the fishbowl; Fairy World with floating clouds; Dimmsdale town; school; Crocker's lair; Jorgen's castle
+% Nickelodeon | Danny Phantom | Amity Park streets at night; Fenton Works house with the ghost portal; the Ghost Zone green void with floating doors; Casper High school; Vlad's mansion; Fenton lab
+# Avatar: A Lenda de Aang
 @ aang | Avatar: The Last Airbender | Aang, 12-year-old Air Nomad boy: bald head with a blue arrow tattoo pointing down the forehead, grey eyes, yellow and orange monk clothes, wooden airbending staff with glider wings
 @ katara | Avatar: The Last Airbender | Katara, 14-year-old Water Tribe girl: brown skin, long dark brown hair in a braid with hair loopies, blue eyes, blue Water Tribe dress with white fur trim, water whip swirling around her hands
 @ zuko | Avatar: The Last Airbender | Prince Zuko, 16 years old: big burn scar around his left eye, golden eyes, short black hair, dark red Fire Nation clothes, fire in his fists
@@ -1239,117 +1245,35 @@
 @ combustao | Avatar: The Last Airbender | Combustion Man, huge bald assassin: third eye tattoo on his forehead, metal prosthetic arm and leg, dark armored clothes, explosive beam from the forehead
 @ aang-estado-avatar | Avatar: The Last Airbender | Aang in the Avatar State: arrow tattoos and eyes glowing bright white, floating inside a sphere of air, surrounded by orbiting rings of water, fire and earth
 @ ozai-cometa-de-sozin | Avatar: The Last Airbender | Fire Lord Ozai empowered by Sozin's Comet: long black hair loose, flying with fire jets from his feet, huge torrents of fire, red comet streaking across the sky
-
-## Ben 10 | Ben 10 (original series) | small town Bellwood street; RV camping site in the desert; alien spaceship interior; Mount Rushmore; dark forest at night; amusement park; Plumbers secret base
-@ ben-tennyson | Ben 10 (original series) | Ben Tennyson, 10-year-old boy: messy brown hair, green eyes, white t-shirt with a black stripe, green cargo pants, the green and black Omnitrix watch on his wrist
-@ ben-tennyson-chama | Ben 10 (original series) | Heatblast, Ben's fire alien: body of burning magma rock, flaming head, black and green suit with the Omnitrix symbol on the chest, fireballs in his hands | criatura
-@ ben-tennyson-quatro-bracos | Ben 10 (original series) | Four Arms, Ben's alien: huge red muscular body, four arms, four yellow eyes, black and white tank top with the Omnitrix symbol on the belt | criatura
-@ ben-tennyson-xlr8 | Ben 10 (original series) | XLR8, Ben's speed alien: small blue and black velociraptor-like body, helmet visor over the face, striped tail, wheels on the feet, Omnitrix on the chest | criatura
-@ ben-tennyson-diamante | Ben 10 (original series) | Diamondhead, Ben's alien: tall body made of green crystal, sharp crystal head, black and white suit with the Omnitrix symbol, crystal shards forming in his arms | criatura
-@ ben-tennyson-massa-cinzenta | Ben 10 (original series) | Grey Matter, Ben's tiny alien: very small grey frog-like body, huge head and big green eyes, Omnitrix on the belly | criatura
-@ ben-tennyson-fantasmatico | Ben 10 (original series) | Ghostfreak, Ben's ghost alien: ghostly white and grey body with black stripes, one big green eye, floating claws, chains-like tail | criatura
-@ ben-tennyson-alien-x | Ben 10: Alien Force | Alien X, Ben's most powerful alien: humanoid body black as outer space full of stars and galaxies, white horns, glowing green eyes | criatura
-@ gwen-tennyson | Ben 10 (original series) | Gwen Tennyson, 10 years old: short orange hair with a blue hair clip, green eyes, blue shirt with a cat logo, white capri pants, pink mana glowing in her hands
-@ vovo-max | Ben 10 (original series) | Grandpa Max Tennyson: older man with grey hair, big belly, red Hawaiian shirt with flowers, holding a big alien plasma gun
-@ kevin-levin | Ben 10: Alien Force | Kevin Levin, 16 years old: long black hair, dark grey eyes, black t-shirt with a white stripe, his skin turned into metal armor by absorbing matter
-@ vilgax | Ben 10 (original series) | Vilgax, alien warlord: huge green body, squid-like face with tentacles hanging down, red eyes, black and red armor, ship-style metal shoulder spikes
-@ charmcaster | Ben 10 (original series) | Charmcaster, sorceress: long silver hair, pale skin, purple and grey hooded outfit, spell bag at her belt, glowing purple magic
-@ dr-animo | Ben 10 (original series) | Dr. Animo, mad scientist: wild white hair, green skin, white lab coat, big helmet with an antenna, mutant animals behind him
-@ zs-skayr | Ben 10 (original series) | Zs'Skayr, Ghostfreak freed: white and black ghostly body, one big eye, tentacles in his face, dark claws, shadowy aura | criatura
-
-## Steven Universo | Steven Universe | Beach City boardwalk; the beach house built into the cliff with the giant Gem statue; the Gem Temple inside; Homeworld palace; the Kindergarten canyon full of holes; Moon Base above the Earth; strawberry battlefield
-@ steven-universo | Steven Universe | Steven Universe, 14-year-old boy: curly black hair, chubby build, red t-shirt with a yellow star, blue jeans, pink sandals, pink bubble shield with a rose
-@ garnet | Steven Universe | Garnet, tall Gem fusion: square black afro, dark red skin, visor sunglasses hiding three eyes, black and red bodysuit, red gems in each palm, big gauntlets
-@ ametista | Steven Universe | Amethyst, short Gem: lilac skin, long messy white hair, black tank top with a star, leggings, purple gem on her chest, whip with crystals
-@ perola-steven | Steven Universe | Pearl, slim Gem: pale skin with blue tones, short peach-colored hair with a pointy nose, white gem on her forehead, blue top and yellow sash, holding a spear
-@ lapis-lazuli | Steven Universe | Lapis Lazuli, Gem: blue skin, short dark blue hair, blue gem on her back, flowing blue skirt, water wings spreading from her back
-@ peridot | Steven Universe | Peridot, small green Gem: triangular blonde hair, green skin, green gem on her forehead, visor, green and black uniform with a yellow diamond
-@ jaspe | Steven Universe | Jasper, big Homeworld soldier Gem: orange skin with stripes, long white wild hair, orange gem as a nose, battle helmet, muscular
-@ connie-maheswaran | Steven Universe | Connie Maheswaran, 13-year-old girl: brown skin, long dark hair, glasses, sky blue dress, holding Rose's pink-handled sword
-@ alexandrita | Steven Universe | Alexandrite, huge fusion of Garnet, Amethyst and Pearl: six arms, six eyes, two mouths, light pink skin, big white hair | criatura
-@ diamante-amarelo | Steven Universe | Yellow Diamond, giant Gem ruler: very tall, yellow skin, pointed yellow hair, yellow suit with shoulder pads, stern face, yellow lightning
-@ diamante-azul | Steven Universe | Blue Diamond, giant Gem ruler: very tall, blue skin, hood-like cape, long blue gown, sad expression, blue tears and waves of sorrow
-@ diamante-branco | Steven Universe | White Diamond, giant Gem ruler: tallest of all, white skin, white hair, white dress with a long cape, calm empty smile, white light everywhere
-@ leao-steven | Steven Universe | Lion, magical pink lion: big pink fur, light pink mane, calm half-closed eyes, mouth roaring to open a portal | criatura
-@ steven-universo-steven-diamante | Steven Universe Future | Steven in his pink Diamond form: whole body glowing bright pink, curly hair, glowing pink eyes, his gem shining on his belly, huge power
-
-## Jovens Titãs | Teen Titans (2003 series) | Titans Tower T-shaped building on an island; Jump City streets at night; Titans living room with big window; underground Slade lair with gears; red sky of the end of the world; neon city rooftops
-@ robin | Teen Titans (2003 series) | Robin, teen hero leader: black spiky hair, black domino mask, red tunic with an R logo, green gloves and pants, yellow cape, retractable bo staff
-@ estelar | Teen Titans (2003 series) | Starfire, Tamaranean princess: orange skin, very long red hair, green eyes glowing, purple top and skirt, silver armor details, green energy starbolts
-@ ravena | Teen Titans (2003 series) | Raven, half-demon girl: grey skin, short violet hair, red gem on her forehead, dark blue hooded cloak, black aura of dark magic
-@ mutano | Teen Titans (2003 series) | Beast Boy, shape-shifter: green skin, green hair, pointy ears, black and purple suit, turning into a green tiger mid-transformation
-@ ciborgue | Teen Titans (2003 series) | Cyborg, half-robot teen: dark skin, robotic body in white and blue metal, red cybernetic eye, sonic cannon arm glowing blue
-@ exterminador | Teen Titans (2003 series) | Slade, mastermind villain: black and orange split mask with one eye hole, armored grey and black suit, utility belt, calm menacing pose
-@ trigon | Teen Titans (2003 series) | Trigon, giant demon lord: red skin, four glowing yellow eyes, white hair, huge horns, black and gold armor, towering over a burning city | criatura
-@ terra-titas | Teen Titans (2003 series) | Terra, earth controlling teen: long blonde hair, blue eyes, black shirt, brown shorts, goggles, floating on a big boulder
-@ jinx | Teen Titans (2003 series) | Jinx, villain girl: pink hair in two horn-shaped tails, pink cat eyes, grey skin, black and purple dress, pink hex energy
-@ gizmo | Teen Titans (2003 series) | Gizmo, small genius villain: bald kid, green goggles, grey suit with a big mechanical backpack with spider legs
-@ mamute | Teen Titans (2003 series) | Mammoth, giant villain: huge muscular body, long orange hair, black and white HIVE uniform, angry face
-@ irmao-sangue | Teen Titans (2003 series) | Brother Blood, headmaster villain: pale bald man, red and white headmaster robes, glowing red eyes, mind control energy
-@ kid-flash | Teen Titans (2003 series) | Kid Flash, speedster: yellow and red suit with a lightning bolt, red hair, mask with yellow lightning ears, running with speed lines
-@ ravena-forma-demoniaca | Teen Titans (2003 series) | Raven in her demon form: giant dark cloak like a raven, four glowing red eyes, black tentacles of shadow, rage
-
-## Hora de Aventura | Adventure Time | Candy Kingdom with candy buildings; Ice Kingdom with frozen mountains; Finn and Jake's tree house; Land of Ooo grassland with rolling hills; Nightosphere; dungeon with treasures; Fire Kingdom
-@ finn-o-humano | Adventure Time | Finn the Human, 14-year-old boy: white hat with little bear ears, blue t-shirt, blue shorts, green backpack, holding a golden sword
-@ jake-o-cachorro | Adventure Time | Jake the Dog, magic dog: yellow-orange stretchy body, round black eyes, stretched into a huge fist | criatura
-@ princesa-jujuba | Adventure Time | Princess Bubblegum, candy princess: pink skin, long pink gum hair, golden crown, pink dress, lab goggles and science flask
-@ marceline | Adventure Time | Marceline the Vampire Queen: grey-blue skin, very long black hair, two bite marks on her neck, grey tank top, jeans, red boots, axe-shaped bass guitar
-@ rei-gelado | Adventure Time | Ice King: blue skin, long white beard, big nose, golden crown with red gems, blue robe, flying and shooting ice beams
-@ lich | Adventure Time | The Lich, ancient evil: skeleton-like body with green burning eyes, huge antlers, rotting robes, green aura of death | criatura
-@ bmo | Adventure Time | BMO, small living video game console: teal square body, simple happy face on the screen, small arms and legs, buttons | criatura
-@ princesa-caroco | Adventure Time | Lumpy Space Princess: lilac cloud-shaped lumpy body, floating, small yellow star on her forehead, sassy face | criatura
-@ princesa-de-fogo | Adventure Time | Flame Princess, princess of the Fire Kingdom: body made of fire with orange skin, flaming hair, gem on her forehead, burning dress
-@ lady-rainicornio | Adventure Time | Lady Rainicorn, rainbow unicorn: long snake-like body striped in rainbow colors, white horn, flying | criatura
-@ billy-hora-de-aventura | Adventure Time | Billy, legendary hero: huge muscular old warrior, very long blond hair and beard, brown armor, gauntlet, epic heroic look
-@ prismo | Adventure Time | Prismo, wish granter: pink geometric silhouette like a flat 2D shape, simple face, inside his pink room in the Time Room | criatura
-@ gunter | Adventure Time | Gunter, small penguin: black and white penguin with a yellow beak, round innocent eyes | criatura
-@ gunter-orgalorg | Adventure Time | Gunter revealed as Orgalorg, cosmic destroyer: giant monster form with purple tentacles, many eyes, huge power, penguin shell cracking | criatura
-
-## Gravity Falls | Gravity Falls | Mystery Shack tourist trap in the forest; dark pine forest of Gravity Falls; town main street; Weirdmageddon sky with a red crack; secret underground laboratory; lake with a boat; Bill's floating pyramid
-@ dipper-pines | Gravity Falls | Dipper Pines, 12-year-old boy: brown hair, blue and white cap with a pine tree, orange t-shirt, blue vest, shorts, holding the red Journal 3 with a golden 6-finger hand
-@ mabel-pines | Gravity Falls | Mabel Pines, 12-year-old girl: long brown hair, braces, colorful knitted sweater with a shooting star, pink skirt, grappling hook
-@ tio-stan | Gravity Falls | Grunkle Stan, old con man: grey hair, glasses, red fez hat, black suit, brass knuckles, big nose
-@ ford-pines | Gravity Falls | Ford Pines, scientist: grey hair, glasses, six fingers on each hand, brown trench coat, red sweater, holding a quantum destabilizer gun
-@ soos | Gravity Falls | Soos, friendly handyman: chubby young man, brown hair, green cap with a question mark, brown shirt with a question mark
-@ wendy-corduroy | Gravity Falls | Wendy Corduroy, 15-year-old girl: long red hair, green plaid shirt, trapper hat, jeans, holding an axe
-@ gideon-gleeful | Gravity Falls | Gideon Gleeful, child psychic: huge white pompadour, light blue suit, bolo tie with a glowing turquoise mystical amulet
-@ pacifica-northwest | Gravity Falls | Pacifica Northwest, rich girl: long blonde hair, purple dress, pink shirt, haughty look
-@ velho-mcgucket | Gravity Falls | Old Man McGucket: crazy old man with a long white beard, overalls, missing teeth, giant robot behind him
-@ bill-cipher | Gravity Falls | Bill Cipher, dream demon: yellow triangle with one eye, small black top hat, bow tie, thin black arms and legs, blue flames | criatura
-@ gnomo-rei | Gravity Falls | Jeff, gnome leader: small gnome with a long white beard, pointy red hat, blue shirt, many gnomes behind him | criatura
-@ gompers | Gravity Falls | Gompers, the goat: small white and brown goat chewing something | criatura
-
-## He-Man | He-Man and the Masters of the Universe (1983) | Castle Grayskull with a skull-shaped front over a chasm; Snake Mountain; Eternia rocky landscape with purple sky; royal palace of Eternos; Etheria Whispering Woods; Fright Zone of the Horde
-@ principe-adam | He-Man and the Masters of the Universe (1983) | Prince Adam: blond pageboy hair, pink sleeveless shirt, lilac pants, white vest, holding the Power Sword
-@ principe-adam-he-man | He-Man and the Masters of the Universe (1983) | He-Man: huge muscular body, blond pageboy hair, chest harness with a cross, furry briefs, raising the Power Sword with lightning
-@ she-ra | She-Ra: Princess of Power (1985) | She-Ra: long blonde hair, golden winged tiara, white dress with gold, red cape, Sword of Protection raised
-@ gato-guerreiro | He-Man and the Masters of the Universe (1983) | Battle Cat, giant armored tiger: green fur with dark stripes, red armored helmet and red saddle, roaring | criatura
-@ gorpo | He-Man and the Masters of the Universe (1983) | Orko, small floating wizard: red hat and blue scarf hiding the face, only two yellow eyes visible, red robe with orange O | criatura
-@ mentor | He-Man and the Masters of the Universe (1983) | Man-At-Arms, master weapon maker: brown mustache, orange and green armor, green helmet, arm cannon on one wrist, mace
-@ teela | He-Man and the Masters of the Universe (1983) | Teela, captain of the guard: red hair in a ponytail, golden armor, white bodysuit, holding a staff
-@ feiticeira | He-Man and the Masters of the Universe (1983) | The Sorceress of Grayskull: falcon-like feathered headdress and cape in white and orange, glowing magic
-@ esqueleto | He-Man and the Masters of the Universe (1983) | Skeletor: blue body, yellow skull face, purple hood, black armor harness, ram-headed staff glowing
-@ mandibula | He-Man and the Masters of the Universe (1983) | Trap Jaw, cyborg villain: blue skin, huge metal jaw, red helmet, robotic arm with interchangeable laser and claw
-@ maligna | He-Man and the Masters of the Universe (1983) | Evil-Lyn, evil sorceress: yellow skin, white hair, tall blue and black headpiece, blue armored outfit, orb-topped staff glowing
-@ homem-fera | He-Man and the Masters of the Universe (1983) | Beast-Man, savage warrior: orange fur all over, primitive face, red armor and shoulder pads, whip, wild animals behind him
-@ hordak | She-Ra: Princess of Power (1985) | Hordak, Horde leader: blue-grey skin, skull face, red eyes, black armor with a bat symbol, cannon arm
-
-## ThunderCats | ThunderCats (1985) | Cats Lair fortress shaped like a cat head; Third Earth jungle; Mumm-Ra's Black Pyramid; Thundera exploding planet in space; castle of Plun-Darr; rocky desert with ruins
-@ lion-o | ThunderCats (1985) | Lion-O: long red mane-like hair, blue suit with the ThunderCats emblem, Sword of Omens and Claw Shield
-@ tygra | ThunderCats (1985) | Tygra, ThunderCat architect: tiger stripes on his skin, brown hair, grey suit with the ThunderCats emblem, bolo whip
-@ panthro | ThunderCats (1985) | Panthro, ThunderCat mechanic: dark blue-grey skin, bald, black goggles, muscular, black suit with spikes, nunchakus
-@ cheetara | ThunderCats (1985) | Cheetara, ThunderCat: blonde hair with leopard spots, yellow bodysuit, extendable staff, running faster than wind
-@ wilykit | ThunderCats (1985) | WilyKit, young ThunderCat girl: orange-red hair, cat ears and tail, blue outfit, pouch of smoke bombs
-@ wilykat | ThunderCats (1985) | WilyKat, young ThunderCat boy: orange-red hair, cat ears and tail, blue outfit, riding a hover board
-@ snarf | ThunderCats (1985) | Snarf, loyal pet: small orange and yellow furry creature with long whiskers, red spots, big worried eyes | criatura
-@ jaga | ThunderCats (1985) | Jaga the Wise, spirit: old ThunderCat warrior in blue robes, white beard, translucent glowing ghost floating in the sky | criatura
-@ mumm-ra | ThunderCats (1985) | Mumm-Ra in decayed form: bony old mummy with grey skin, bandages, red cloak, glowing red eyes, sitting near his cauldron | criatura
-@ escamoso | ThunderCats (1985) | Slithe, mutant lizard leader: green scaly lizard man, yellow eyes, sharp teeth, black and brown armor, big axe | criatura
-@ chacal | ThunderCats (1985) | Jackalman, mutant: jackal head with grey-brown fur, red armor with a shoulder plate, wooden club | criatura
-@ abutre | ThunderCats (1985) | Vultureman, mutant inventor: bald vulture head with a hooked beak, feathered wings, blue lab-like tunic, strange gadget weapon | criatura
-@ mumm-ra-o-eterno | ThunderCats (1985) | Mumm-Ra the Ever-Living: huge muscular blue body, red cloak and headdress, glowing red eyes, dark power
-
-## Danny Phantom | Danny Phantom | Amity Park streets at night; Fenton Works house with the ghost portal; the Ghost Zone green void with floating doors; Casper High school; Vlad's mansion; Fenton lab
+# Bob Esponja
+@ bob-esponja | SpongeBob SquarePants | SpongeBob SquarePants: yellow square sea sponge with holes, big blue eyes, buck teeth, white shirt, red tie, brown square pants, holding the Krusty Krab spatula | criatura
+@ patrick-estrela | SpongeBob SquarePants | Patrick Star: pink starfish with a round belly, green shorts with purple flowers, silly open-mouthed smile | criatura
+@ lula-molusco | SpongeBob SquarePants | Squidward Tentacles: turquoise octopus with a long droopy nose, bald head, half-closed eyes, brown shirt, holding a clarinet | criatura
+@ sr-siriguejo | SpongeBob SquarePants | Mr. Krabs: red crab with eyes on stalks, big claws, blue shirt with a belt, money in his claw | criatura
+@ sandy-bochechas | SpongeBob SquarePants | Sandy Cheeks, squirrel from Texas: brown fur, white diving suit with a round glass air helmet with a flower, karate stance | criatura
+@ plankton | SpongeBob SquarePants | Plankton: tiny green plankton with one big red eye, antennae, evil grin, holding a tiny plan | criatura
+@ gary | SpongeBob SquarePants | Gary the Snail: blue-pink snail with eyes on stalks and a pink spiral shell | criatura
+@ sra-puff | SpongeBob SquarePants | Mrs. Puff, boating teacher: pufferfish, inflated into a round ball with spikes, blue sailor hat | criatura
+@ perola-bob | SpongeBob SquarePants | Pearl Krabs: huge teenage sperm whale, grey, blonde pigtails, cheerleader outfit | criatura
+@ homem-sereia | SpongeBob SquarePants | Mermaid Man, old superhero: white beard, orange top with a seashell belt, purple mask, green tail-like pants | criatura
+@ mexilhaozinho | SpongeBob SquarePants | Barnacle Boy, old sidekick: short, sailor cap, red mask, blue sailor top, grumpy | criatura
+@ holandes-voador | SpongeBob SquarePants | The Flying Dutchman, ghost pirate: glowing green skin, long beard, black captain coat and hat, floating | criatura
+@ rei-netuno | SpongeBob SquarePants | King Neptune, sea king: muscular, long white beard, golden crown, golden trident, red cape
+# Os Padrinhos Mágicos
+@ timmy-turner | The Fairly OddParents | Timmy Turner, 10-year-old boy: brown hair, big pink baseball cap, pink t-shirt, blue jeans, buck teeth, excited wishing face
+@ cosmo | The Fairly OddParents | Cosmo, small fairy godfather: green hair, green eyes, floating gold crown, white shirt, black pants, little wings, star wand, goofy smile
+@ wanda | The Fairly OddParents | Wanda, small fairy godmother: pink hair in a big swirl, pink eyes, floating gold crown, yellow shirt, black pants, little wings, star wand
+@ poof | The Fairly OddParents | Poof, baby fairy: round purple body like a ball, small floating crown, tiny wings, purple rattle, cute face | criatura
+@ jorgen-von-strangle | The Fairly OddParents | Jorgen Von Strangle, toughest fairy: giant muscular man, black crew cut, square jaw, black tank top, army pants, tiny wings, giant wand
+@ vicky | The Fairly OddParents | Vicky, evil babysitter: teenage girl, long red ponytail, green t-shirt, black pants, sinister grin
+@ sr-crocker | The Fairly OddParents | Denzel Crocker, crazy teacher: hunched man with grey skin, ears on his neck, crazy eyes, brown suit, pointing and yelling about fairies
+@ anti-cosmo | The Fairly OddParents | Anti-Cosmo, anti-fairy: blue skin, monocle, black suit, bat wings, black star wand, British gentleman villain
+@ juandissimo | The Fairly OddParents | Juandissimo Magnifico, vain fairy: muscular, long black hair, red open shirt, tiny wings, wand, flexing
+@ chester-e-aj | The Fairly OddParents | Chester and AJ, Timmy's best friends: Chester with blond hair and big braces in a baseball shirt, AJ with a big bald head and a red sweater
+@ trixie-tang | The Fairly OddParents | Trixie Tang, popular girl: long black hair, purple top, white skirt, holding a smartphone, smug look
+@ duendinha | The Fairly OddParents | Foop, baby anti-fairy: round blue body, tiny bat wings, black rattle, evil grin | criatura
+@ bicho-papao | The Fairly OddParents | Head Pixie, leader of the pixies: grey skin, pointed grey cone hat, grey business suit, flat bored face, phone in hand
+# Danny Phantom
 @ danny-fenton | Danny Phantom | Danny Fenton, 14-year-old boy: black hair, blue eyes, white t-shirt with a red oval, blue jeans
 @ danny-fenton-danny-phantom | Danny Phantom | Danny Phantom: white hair, glowing green eyes, black and white jumpsuit with a DP logo, white gloves, green ectoplasmic energy
 @ sam-manson | Danny Phantom | Sam Manson: goth girl, black hair with a ponytail, purple eyes, black top, plaid skirt, purple boots
@@ -1365,37 +1289,75 @@
 @ dan-phantom | Danny Phantom | Dan Phantom: evil adult Danny, white fire hair, red eyes, black suit, cape
 @ rei-pariah-dark | Danny Phantom | Pariah Dark, Ghost King: giant ghost with a flame crown, green armor, sword and ring of rage
 
-## Kim Possible | Kim Possible | Middleton High school; secret villain lair in a volcano; Drakken's lair with giant lasers; rooftops at night; Wade's room with computers; jungle temple
-@ kim-possible | Kim Possible | Kim Possible: long red hair, green eyes, black crop top, cargo pants, gloves, Kimmunicator
-@ ron-stoppable | Kim Possible | Ron Stoppable: blond boy with freckles, red shirt, cargo pants, Rufus on his shoulder
-@ rufus | Kim Possible | Rufus, naked mole rat: pink hairless body, small eyes, buck teeth | criatura
-@ wade | Kim Possible | Wade: young genius boy with a computer, headset, smiling
-@ shego | Kim Possible | Shego: green and black jumpsuit, pale green skin, long black hair, green plasma hands
-@ dr-drakken | Kim Possible | Dr. Drakken: blue skin, black hair in a ponytail, scar under eye, blue lab coat
-@ mao-de-macaco | Kim Possible | Monkey Fist: martial arts villain with monkey hands and feet, black gi, kung fu pose
-@ duff-killigan | Kim Possible | Duff Killigan: Scottish villain golfer, kilt, red beard, exploding golf balls
-@ dnamy | Kim Possible | DNAmy: plump scientist woman, glasses, lab coat, cute hybrid creatures
-@ senor-senior-senior | Kim Possible | Señor Senior Senior: old rich Spanish villain, grey hair, mustache, smoking jacket
-@ monique | Kim Possible | Monique: fashionable girl, dark hair, stylish clothes
-@ sr-barkin | Kim Possible | Mr. Barkin: strict teacher, muscular, mustache, white shirt and tie
-@ ron-stoppable-poder-do-macaco | Kim Possible | Ron Stoppable with Mystical Monkey Power: blue glowing aura, determined, fighting stance
-
-## Tartarugas Ninja | Teenage Mutant Ninja Turtles (1987) | New York sewers lair; rooftops of New York at night; Technodrome; Shredder's hideout; city streets with graffiti; pizza place
-@ leonardo | Teenage Mutant Ninja Turtles (1987) | Leonardo, teenage mutant ninja turtle: green skin, brown shell, blue bandana mask with tails, brown belt with an L buckle, elbow and knee pads, two katanas crossed on his back
-@ raphael | Teenage Mutant Ninja Turtles (1987) | Raphael, teenage mutant ninja turtle: green skin, brown shell, red bandana mask with tails, belt with an R buckle, elbow and knee pads, twin sai daggers, tough grin
-@ donatello | Teenage Mutant Ninja Turtles (1987) | Donatello, teenage mutant ninja turtle: green skin, brown shell, purple bandana mask with tails, belt with a D buckle, knee pads, long wooden bo staff
-@ michelangelo | Teenage Mutant Ninja Turtles (1987) | Michelangelo, teenage mutant ninja turtle: green skin, brown shell, orange bandana mask with tails, belt with an M buckle, spinning nunchakus, a slice of pizza, big smile
-@ mestre-splinter | Teenage Mutant Ninja Turtles (1987) | Master Splinter, old mutant rat sensei: brown and grey fur, long thin whiskers and white beard, maroon kimono robe, wooden walking stick, calm wise eyes
-@ destruidor | Teenage Mutant Ninja Turtles (1987) | The Shredder, ninja master: silver metal helmet with a face mask, purple cape, armor with sharp blades on shoulders and arms, glaring red eyes
-@ krang | Teenage Mutant Ninja Turtles (1987) | Krang, small pink alien brain with tentacles and a mouth, sitting inside the transparent stomach of a big robotic android body in a white shirt and blue shorts
-@ bebop | Teenage Mutant Ninja Turtles (1987) | Bebop, mutant warthog: purple mohawk, red sunglasses, nose ring, sleeveless purple vest, belt with ammo, big tusks
-@ rocksteady | Teenage Mutant Ninja Turtles (1987) | Rocksteady, mutant rhinoceros: grey skin, big horn, red army beret, camo vest, heavy laser rifle
-@ april-o-neil | Teenage Mutant Ninja Turtles (1987) | April O'Neil, TV news reporter: short red hair, yellow jumpsuit with a white belt, holding a microphone, determined look
-@ casey-jones | Teenage Mutant Ninja Turtles (1987) | Casey Jones, vigilante: white hockey mask, long black hair, black sleeveless shirt, gloves, golf bag full of baseball bats and a hockey stick
-@ karai | Teenage Mutant Ninja Turtles (2003) | Karai, Foot Clan kunoichi leader: black hair with a pointed bob, grey and black Foot ninja armor with the red Foot symbol, katana, cold stare
-@ baxter-stockman | Teenage Mutant Ninja Turtles (1987) | Baxter Stockman, mad scientist: thin man with glasses and a goatee, white lab coat, remote control, small round Mouser robots with big jaws at his feet
-
-## As Meninas Superpoderosas | The Powerpuff Girls (1998) | Townsville skyline; Powerpuff house; Mojo Jojo's volcano observatory; Townsville park; city hall; HIM's red dimension
+## Cartoon Network | Cartoon Network cartoons | small town Bellwood street; RV camping site in the desert; Beach City boardwalk; the beach house built into the cliff with the giant Gem statue; Candy Kingdom with candy buildings; Ice Kingdom with frozen mountains; park with the big house; park cart; Townsville skyline; Powerpuff house; Dexter's secret laboratory; Dexter's bedroom
+% Cartoon Network | Ben 10 (original series) | small town Bellwood street; RV camping site in the desert; alien spaceship interior; Mount Rushmore; dark forest at night; amusement park; Plumbers secret base
+% Cartoon Network | Ben 10: Alien Force | small town Bellwood street; RV camping site in the desert; alien spaceship interior; Mount Rushmore; dark forest at night; amusement park; Plumbers secret base
+% Cartoon Network | Steven Universe | Beach City boardwalk; the beach house built into the cliff with the giant Gem statue; the Gem Temple inside; Homeworld palace; the Kindergarten canyon full of holes; Moon Base above the Earth; strawberry battlefield
+% Cartoon Network | Steven Universe Future | Beach City boardwalk; the beach house built into the cliff with the giant Gem statue; the Gem Temple inside; Homeworld palace; the Kindergarten canyon full of holes; Moon Base above the Earth; strawberry battlefield
+% Cartoon Network | Adventure Time | Candy Kingdom with candy buildings; Ice Kingdom with frozen mountains; Finn and Jake's tree house; Land of Ooo grassland with rolling hills; Nightosphere; dungeon with treasures; Fire Kingdom
+% Cartoon Network | Regular Show | park with the big house; park cart; coffee shop; space battle; video game arcade
+% Cartoon Network | The Powerpuff Girls (1998) | Townsville skyline; Powerpuff house; Mojo Jojo's volcano observatory; Townsville park; city hall; HIM's red dimension
+% Cartoon Network | Dexter's Laboratory | Dexter's secret laboratory; Dexter's bedroom; Mandark's lab; city; school
+# Ben 10
+@ ben-tennyson | Ben 10 (original series) | Ben Tennyson, 10-year-old boy: messy brown hair, green eyes, white t-shirt with a black stripe, green cargo pants, the green and black Omnitrix watch on his wrist
+@ ben-tennyson-chama | Ben 10 (original series) | Heatblast, Ben's fire alien: body of burning magma rock, flaming head, black and green suit with the Omnitrix symbol on the chest, fireballs in his hands | criatura
+@ ben-tennyson-quatro-bracos | Ben 10 (original series) | Four Arms, Ben's alien: huge red muscular body, four arms, four yellow eyes, black and white tank top with the Omnitrix symbol on the belt | criatura
+@ ben-tennyson-xlr8 | Ben 10 (original series) | XLR8, Ben's speed alien: small blue and black velociraptor-like body, helmet visor over the face, striped tail, wheels on the feet, Omnitrix on the chest | criatura
+@ ben-tennyson-diamante | Ben 10 (original series) | Diamondhead, Ben's alien: tall body made of green crystal, sharp crystal head, black and white suit with the Omnitrix symbol, crystal shards forming in his arms | criatura
+@ ben-tennyson-massa-cinzenta | Ben 10 (original series) | Grey Matter, Ben's tiny alien: very small grey frog-like body, huge head and big green eyes, Omnitrix on the belly | criatura
+@ ben-tennyson-fantasmatico | Ben 10 (original series) | Ghostfreak, Ben's ghost alien: ghostly white and grey body with black stripes, one big green eye, floating claws, chains-like tail | criatura
+@ ben-tennyson-alien-x | Ben 10: Alien Force | Alien X, Ben's most powerful alien: humanoid body black as outer space full of stars and galaxies, white horns, glowing green eyes | criatura
+@ gwen-tennyson | Ben 10 (original series) | Gwen Tennyson, 10 years old: short orange hair with a blue hair clip, green eyes, blue shirt with a cat logo, white capri pants, pink mana glowing in her hands
+@ vovo-max | Ben 10 (original series) | Grandpa Max Tennyson: older man with grey hair, big belly, red Hawaiian shirt with flowers, holding a big alien plasma gun
+@ kevin-levin | Ben 10: Alien Force | Kevin Levin, 16 years old: long black hair, dark grey eyes, black t-shirt with a white stripe, his skin turned into metal armor by absorbing matter
+@ vilgax | Ben 10 (original series) | Vilgax, alien warlord: huge green body, squid-like face with tentacles hanging down, red eyes, black and red armor, ship-style metal shoulder spikes
+@ charmcaster | Ben 10 (original series) | Charmcaster, sorceress: long silver hair, pale skin, purple and grey hooded outfit, spell bag at her belt, glowing purple magic
+@ dr-animo | Ben 10 (original series) | Dr. Animo, mad scientist: wild white hair, green skin, white lab coat, big helmet with an antenna, mutant animals behind him
+@ zs-skayr | Ben 10 (original series) | Zs'Skayr, Ghostfreak freed: white and black ghostly body, one big eye, tentacles in his face, dark claws, shadowy aura | criatura
+# Steven Universo
+@ steven-universo | Steven Universe | Steven Universe, 14-year-old boy: curly black hair, chubby build, red t-shirt with a yellow star, blue jeans, pink sandals, pink bubble shield with a rose
+@ garnet | Steven Universe | Garnet, tall Gem fusion: square black afro, dark red skin, visor sunglasses hiding three eyes, black and red bodysuit, red gems in each palm, big gauntlets
+@ ametista | Steven Universe | Amethyst, short Gem: lilac skin, long messy white hair, black tank top with a star, leggings, purple gem on her chest, whip with crystals
+@ perola-steven | Steven Universe | Pearl, slim Gem: pale skin with blue tones, short peach-colored hair with a pointy nose, white gem on her forehead, blue top and yellow sash, holding a spear
+@ lapis-lazuli | Steven Universe | Lapis Lazuli, Gem: blue skin, short dark blue hair, blue gem on her back, flowing blue skirt, water wings spreading from her back
+@ peridot | Steven Universe | Peridot, small green Gem: triangular blonde hair, green skin, green gem on her forehead, visor, green and black uniform with a yellow diamond
+@ jaspe | Steven Universe | Jasper, big Homeworld soldier Gem: orange skin with stripes, long white wild hair, orange gem as a nose, battle helmet, muscular
+@ connie-maheswaran | Steven Universe | Connie Maheswaran, 13-year-old girl: brown skin, long dark hair, glasses, sky blue dress, holding Rose's pink-handled sword
+@ alexandrita | Steven Universe | Alexandrite, huge fusion of Garnet, Amethyst and Pearl: six arms, six eyes, two mouths, light pink skin, big white hair | criatura
+@ diamante-amarelo | Steven Universe | Yellow Diamond, giant Gem ruler: very tall, yellow skin, pointed yellow hair, yellow suit with shoulder pads, stern face, yellow lightning
+@ diamante-azul | Steven Universe | Blue Diamond, giant Gem ruler: very tall, blue skin, hood-like cape, long blue gown, sad expression, blue tears and waves of sorrow
+@ diamante-branco | Steven Universe | White Diamond, giant Gem ruler: tallest of all, white skin, white hair, white dress with a long cape, calm empty smile, white light everywhere
+@ leao-steven | Steven Universe | Lion, magical pink lion: big pink fur, light pink mane, calm half-closed eyes, mouth roaring to open a portal | criatura
+@ steven-universo-steven-diamante | Steven Universe Future | Steven in his pink Diamond form: whole body glowing bright pink, curly hair, glowing pink eyes, his gem shining on his belly, huge power
+# Hora de Aventura
+@ finn-o-humano | Adventure Time | Finn the Human, 14-year-old boy: white hat with little bear ears, blue t-shirt, blue shorts, green backpack, holding a golden sword
+@ jake-o-cachorro | Adventure Time | Jake the Dog, magic dog: yellow-orange stretchy body, round black eyes, stretched into a huge fist | criatura
+@ princesa-jujuba | Adventure Time | Princess Bubblegum, candy princess: pink skin, long pink gum hair, golden crown, pink dress, lab goggles and science flask
+@ marceline | Adventure Time | Marceline the Vampire Queen: grey-blue skin, very long black hair, two bite marks on her neck, grey tank top, jeans, red boots, axe-shaped bass guitar
+@ rei-gelado | Adventure Time | Ice King: blue skin, long white beard, big nose, golden crown with red gems, blue robe, flying and shooting ice beams
+@ lich | Adventure Time | The Lich, ancient evil: skeleton-like body with green burning eyes, huge antlers, rotting robes, green aura of death | criatura
+@ bmo | Adventure Time | BMO, small living video game console: teal square body, simple happy face on the screen, small arms and legs, buttons | criatura
+@ princesa-caroco | Adventure Time | Lumpy Space Princess: lilac cloud-shaped lumpy body, floating, small yellow star on her forehead, sassy face | criatura
+@ princesa-de-fogo | Adventure Time | Flame Princess, princess of the Fire Kingdom: body made of fire with orange skin, flaming hair, gem on her forehead, burning dress
+@ lady-rainicornio | Adventure Time | Lady Rainicorn, rainbow unicorn: long snake-like body striped in rainbow colors, white horn, flying | criatura
+@ billy-hora-de-aventura | Adventure Time | Billy, legendary hero: huge muscular old warrior, very long blond hair and beard, brown armor, gauntlet, epic heroic look
+@ prismo | Adventure Time | Prismo, wish granter: pink geometric silhouette like a flat 2D shape, simple face, inside his pink room in the Time Room | criatura
+@ gunter | Adventure Time | Gunter, small penguin: black and white penguin with a yellow beak, round innocent eyes | criatura
+@ gunter-orgalorg | Adventure Time | Gunter revealed as Orgalorg, cosmic destroyer: giant monster form with purple tentacles, many eyes, huge power, penguin shell cracking | criatura
+# Apenas um Show
+@ mordecai | Regular Show | Mordecai: tall blue jay with a white belly, hands instead of wings, casual friendly pose | criatura
+@ rigby | Regular Show | Rigby: small brown raccoon with a striped tail, mischievous grin | criatura
+@ benson | Regular Show | Benson: gumball machine man with a glass dome head full of gumballs, red face when angry, black pants | criatura
+@ pairulito | Regular Show | Pops Maellard: lollipop-shaped round white head, black top hat, monocle, brown suit with a pink bow tie, happy face
+@ fantasminha | Regular Show | Hi-Five Ghost: small white ghost with a hand growing from the top of his head | criatura
+@ musculoso | Regular Show | Muscle Man: short chubby green man, shirtless, white shoes, boastful grin
+@ skips | Regular Show | Skips: tall grey yeti with white hair, skating | criatura
+@ thomas | Regular Show | Thomas: young goat intern in a shirt and tie, holding coffee | criatura
+@ cj | Regular Show | CJ: girl made of a cloud, puffy white body, can turn into a storm | criatura
+@ sr-maellard | Regular Show | Mr. Maellard: old man with a lollipop-shaped head, mustache, suit
+@ anti-pairulito | Regular Show | Anti-Pops: dark purple version of Pops with a black top hat, evil eyes, cosmic power | criatura
+@ pairulito-campeao-do-universo | Regular Show | Pops as the champion of the universe: lollipop-shaped head, top hat, glowing with golden cosmic light, fighting pose
+# As Meninas Superpoderosas
 @ florzinha | The Powerpuff Girls (1998) | Blossom, Powerpuff Girl: tiny girl with a huge round head, big pink eyes, long orange hair with a big red bow, pink dress with a black stripe, flying with a pink light trail
 @ lindinha | The Powerpuff Girls (1998) | Bubbles, Powerpuff Girl: tiny girl with a huge round head, big blue eyes, blonde pigtails, light blue dress with a black stripe, flying with a blue light trail
 @ docinho | The Powerpuff Girls (1998) | Buttercup, Powerpuff Girl: tiny girl with a huge round head, big green eyes, short black flipped hair, green dress with a black stripe, fists clenched, flying with a green light trail
@@ -1409,38 +1371,66 @@
 @ fuzzy-confusao | The Powerpuff Girls (1998) | Fuzzy Lumpkins, grumpy hillbilly: pink furry body, big round nose, brown hat, blue overalls, holding a boomstick rifle | criatura
 @ prefeito | The Powerpuff Girls (1998) | Mayor of Townsville: tiny old man with a white mustache, black top hat, monocle, black suit, red phone in his hands
 @ senhorita-keane | The Powerpuff Girls (1998) | Ms. Keane, kindergarten teacher: brown hair in a bun, round glasses, pink sweater, chalkboard behind her
+# O Laboratório de Dexter
+@ dexter | Dexter's Laboratory | Dexter, boy genius: short boy with red-orange hair, big black glasses, white lab coat, purple gloves, black boots
+@ dee-dee | Dexter's Laboratory | Dee Dee, tall girl: blonde pigtails, pink tutu ballerina outfit, reaching for a button
+@ mandark | Dexter's Laboratory | Mandark, rival genius: black hair in a spiky crest, glasses, lab coat, evil laugh
+@ macaco-dexter | Dexter's Laboratory | Monkey, superhero monkey: brown fur, black mask, yellow belt, red cape | criatura
+@ major-gloria | Dexter's Laboratory | Major Glory: tall muscular superhero, star-spangled red white and blue costume, blond hair
+@ valhallen | Dexter's Laboratory | Valhallen: Norse god rock star with long blond hair, viking helmet, electric guitar shaped like an axe
+@ agente-vagem | Dexter's Laboratory | Agent Honeydew: spy woman, red hair, black suit, gadgets
+@ krunk | Dexter's Laboratory | Krunk: big purple monster with a small head, big arms, smiling | criatura
+@ mae-do-dexter | Dexter's Laboratory | Dexter's mom: blonde woman, green dress, yellow rubber gloves
+@ pai-do-dexter | Dexter's Laboratory | Dexter's dad: big man, brown hair, mustache, green sweater
+@ computador-dexter | Dexter's Laboratory | Dexter's giant computer: large lab computer screen with a female face | criatura
+@ dexter-robo-gigante | Dexter's Laboratory | Dexter's giant robot: giant mech with Dexter inside the cockpit, red and white | criatura
 
-## Os Padrinhos Mágicos | The Fairly OddParents | Timmy's bedroom with the fishbowl; Fairy World with floating clouds; Dimmsdale town; school; Crocker's lair; Jorgen's castle
-@ timmy-turner | The Fairly OddParents | Timmy Turner, 10-year-old boy: brown hair, big pink baseball cap, pink t-shirt, blue jeans, buck teeth, excited wishing face
-@ cosmo | The Fairly OddParents | Cosmo, small fairy godfather: green hair, green eyes, floating gold crown, white shirt, black pants, little wings, star wand, goofy smile
-@ wanda | The Fairly OddParents | Wanda, small fairy godmother: pink hair in a big swirl, pink eyes, floating gold crown, yellow shirt, black pants, little wings, star wand
-@ poof | The Fairly OddParents | Poof, baby fairy: round purple body like a ball, small floating crown, tiny wings, purple rattle, cute face | criatura
-@ jorgen-von-strangle | The Fairly OddParents | Jorgen Von Strangle, toughest fairy: giant muscular man, black crew cut, square jaw, black tank top, army pants, tiny wings, giant wand
-@ vicky | The Fairly OddParents | Vicky, evil babysitter: teenage girl, long red ponytail, green t-shirt, black pants, sinister grin
-@ sr-crocker | The Fairly OddParents | Denzel Crocker, crazy teacher: hunched man with grey skin, ears on his neck, crazy eyes, brown suit, pointing and yelling about fairies
-@ anti-cosmo | The Fairly OddParents | Anti-Cosmo, anti-fairy: blue skin, monocle, black suit, bat wings, black star wand, British gentleman villain
-@ juandissimo | The Fairly OddParents | Juandissimo Magnifico, vain fairy: muscular, long black hair, red open shirt, tiny wings, wand, flexing
-@ chester-e-aj | The Fairly OddParents | Chester and AJ, Timmy's best friends: Chester with blond hair and big braces in a baseball shirt, AJ with a big bald head and a red sweater
-@ trixie-tang | The Fairly OddParents | Trixie Tang, popular girl: long black hair, purple top, white skirt, holding a smartphone, smug look
-@ duendinha | The Fairly OddParents | Foop, baby anti-fairy: round blue body, tiny bat wings, black rattle, evil grin | criatura
-@ bicho-papao | The Fairly OddParents | Head Pixie, leader of the pixies: grey skin, pointed grey cone hat, grey business suit, flat bored face, phone in hand
-
-## Bob Esponja | SpongeBob SquarePants | Bikini Bottom; Krusty Krab restaurant; SpongeBob's pineapple house; Jellyfish Fields; Goo Lagoon beach; Rock Bottom; Chum Bucket
-@ bob-esponja | SpongeBob SquarePants | SpongeBob SquarePants: yellow square sea sponge with holes, big blue eyes, buck teeth, white shirt, red tie, brown square pants, holding the Krusty Krab spatula | criatura
-@ patrick-estrela | SpongeBob SquarePants | Patrick Star: pink starfish with a round belly, green shorts with purple flowers, silly open-mouthed smile | criatura
-@ lula-molusco | SpongeBob SquarePants | Squidward Tentacles: turquoise octopus with a long droopy nose, bald head, half-closed eyes, brown shirt, holding a clarinet | criatura
-@ sr-siriguejo | SpongeBob SquarePants | Mr. Krabs: red crab with eyes on stalks, big claws, blue shirt with a belt, money in his claw | criatura
-@ sandy-bochechas | SpongeBob SquarePants | Sandy Cheeks, squirrel from Texas: brown fur, white diving suit with a round glass air helmet with a flower, karate stance | criatura
-@ plankton | SpongeBob SquarePants | Plankton: tiny green plankton with one big red eye, antennae, evil grin, holding a tiny plan | criatura
-@ gary | SpongeBob SquarePants | Gary the Snail: blue-pink snail with eyes on stalks and a pink spiral shell | criatura
-@ sra-puff | SpongeBob SquarePants | Mrs. Puff, boating teacher: pufferfish, inflated into a round ball with spikes, blue sailor hat | criatura
-@ perola-bob | SpongeBob SquarePants | Pearl Krabs: huge teenage sperm whale, grey, blonde pigtails, cheerleader outfit | criatura
-@ homem-sereia | SpongeBob SquarePants | Mermaid Man, old superhero: white beard, orange top with a seashell belt, purple mask, green tail-like pants | criatura
-@ mexilhaozinho | SpongeBob SquarePants | Barnacle Boy, old sidekick: short, sailor cap, red mask, blue sailor top, grumpy | criatura
-@ holandes-voador | SpongeBob SquarePants | The Flying Dutchman, ghost pirate: glowing green skin, long beard, black captain coat and hat, floating | criatura
-@ rei-netuno | SpongeBob SquarePants | King Neptune, sea king: muscular, long white beard, golden crown, golden trident, red cape
-
-## Os Simpsons | The Simpsons | Simpsons house; Springfield nuclear power plant; Moe's Tavern; Springfield Elementary; Kwik-E-Mart; Springfield downtown
+## Disney | Disney Channel cartoons | Mystery Shack tourist trap in the forest; dark pine forest of Gravity Falls; Middleton High school; secret villain lair in a volcano; backyard with a big tree; Danville; Simpsons house; Springfield nuclear power plant
+% Disney | Gravity Falls | Mystery Shack tourist trap in the forest; dark pine forest of Gravity Falls; town main street; Weirdmageddon sky with a red crack; secret underground laboratory; lake with a boat; Bill's floating pyramid
+% Disney | Kim Possible | Middleton High school; secret villain lair in a volcano; Drakken's lair with giant lasers; rooftops at night; Wade's room with computers; jungle temple
+% Disney | Phineas and Ferb | backyard with a big tree; Danville; Doofenshmirtz Evil Incorporated tower; OWCA base; summer sky
+% Disney | The Simpsons | Simpsons house; Springfield nuclear power plant; Moe's Tavern; Springfield Elementary; Kwik-E-Mart; Springfield downtown
+# Gravity Falls
+@ dipper-pines | Gravity Falls | Dipper Pines, 12-year-old boy: brown hair, blue and white cap with a pine tree, orange t-shirt, blue vest, shorts, holding the red Journal 3 with a golden 6-finger hand
+@ mabel-pines | Gravity Falls | Mabel Pines, 12-year-old girl: long brown hair, braces, colorful knitted sweater with a shooting star, pink skirt, grappling hook
+@ tio-stan | Gravity Falls | Grunkle Stan, old con man: grey hair, glasses, red fez hat, black suit, brass knuckles, big nose
+@ ford-pines | Gravity Falls | Ford Pines, scientist: grey hair, glasses, six fingers on each hand, brown trench coat, red sweater, holding a quantum destabilizer gun
+@ soos | Gravity Falls | Soos, friendly handyman: chubby young man, brown hair, green cap with a question mark, brown shirt with a question mark
+@ wendy-corduroy | Gravity Falls | Wendy Corduroy, 15-year-old girl: long red hair, green plaid shirt, trapper hat, jeans, holding an axe
+@ gideon-gleeful | Gravity Falls | Gideon Gleeful, child psychic: huge white pompadour, light blue suit, bolo tie with a glowing turquoise mystical amulet
+@ pacifica-northwest | Gravity Falls | Pacifica Northwest, rich girl: long blonde hair, purple dress, pink shirt, haughty look
+@ velho-mcgucket | Gravity Falls | Old Man McGucket: crazy old man with a long white beard, overalls, missing teeth, giant robot behind him
+@ bill-cipher | Gravity Falls | Bill Cipher, dream demon: yellow triangle with one eye, small black top hat, bow tie, thin black arms and legs, blue flames | criatura
+@ gnomo-rei | Gravity Falls | Jeff, gnome leader: small gnome with a long white beard, pointy red hat, blue shirt, many gnomes behind him | criatura
+@ gompers | Gravity Falls | Gompers, the goat: small white and brown goat chewing something | criatura
+# Kim Possible
+@ kim-possible | Kim Possible | Kim Possible: long red hair, green eyes, black crop top, cargo pants, gloves, Kimmunicator
+@ ron-stoppable | Kim Possible | Ron Stoppable: blond boy with freckles, red shirt, cargo pants, Rufus on his shoulder
+@ rufus | Kim Possible | Rufus, naked mole rat: pink hairless body, small eyes, buck teeth | criatura
+@ wade | Kim Possible | Wade: young genius boy with a computer, headset, smiling
+@ shego | Kim Possible | Shego: green and black jumpsuit, pale green skin, long black hair, green plasma hands
+@ dr-drakken | Kim Possible | Dr. Drakken: blue skin, black hair in a ponytail, scar under eye, blue lab coat
+@ mao-de-macaco | Kim Possible | Monkey Fist: martial arts villain with monkey hands and feet, black gi, kung fu pose
+@ duff-killigan | Kim Possible | Duff Killigan: Scottish villain golfer, kilt, red beard, exploding golf balls
+@ dnamy | Kim Possible | DNAmy: plump scientist woman, glasses, lab coat, cute hybrid creatures
+@ senor-senior-senior | Kim Possible | Señor Senior Senior: old rich Spanish villain, grey hair, mustache, smoking jacket
+@ monique | Kim Possible | Monique: fashionable girl, dark hair, stylish clothes
+@ sr-barkin | Kim Possible | Mr. Barkin: strict teacher, muscular, mustache, white shirt and tie
+@ ron-stoppable-poder-do-macaco | Kim Possible | Ron Stoppable with Mystical Monkey Power: blue glowing aura, determined, fighting stance
+# Phineas e Ferb
+@ phineas-flynn | Phineas and Ferb | Phineas Flynn: boy with a triangle-shaped head, red hair, orange and white striped shirt, blue shorts
+@ ferb-fletcher | Phineas and Ferb | Ferb Fletcher: tall boy with a rectangular head, green hair, purple shirt, quiet
+@ perry-o-ornitorrinco | Phineas and Ferb | Perry the Platypus: teal platypus with an orange beak and tail, brown fedora, secret agent pose | criatura
+@ dr-doofenshmirtz | Phineas and Ferb | Dr. Heinz Doofenshmirtz, evil scientist: hunched posture, messy brown hair, long nose, white lab coat over black clothes, holding a remote for a big -inator machine
+@ candace-flynn | Phineas and Ferb | Candace Flynn: teenage girl, long orange hair, red shirt, white skirt, phone
+@ isabella-phineas | Phineas and Ferb | Isabella: girl with black hair, pink bow, orange Fireside Girls uniform
+@ buford | Phineas and Ferb | Buford Van Stomm, big bully kid: stocky body, black hair, black t-shirt with a skull, cargo shorts, arms crossed, tough face
+@ baljeet | Phineas and Ferb | Baljeet Tjinder, nerdy boy: brown skin, black hair, round glasses, light blue shirt with a white collar, holding a test with an A+
+@ major-monograma | Phineas and Ferb | Major Monogram, head of the agency: big man with a thick single unibrow and mustache, green military uniform with medals, on a big video screen
+@ norm | Phineas and Ferb | Norm, giant friendly robot: huge humanoid robot built like a 1950s salesman, grey metal body, brown suit and tie painted on, square head, smiling | criatura
+@ vanessa-doofenshmirtz | Phineas and Ferb | Vanessa Doofenshmirtz, goth teenage girl: long black hair, pale skin, black boots, black jacket and dress, bored eye roll
+@ linda-flynn | Phineas and Ferb | Linda Flynn-Fletcher, mom: short red hair, white blouse, blue pants, car keys in hand, kind smile
+# Os Simpsons
 @ homer-simpson | The Simpsons | Homer Simpson: yellow skin, bald with two hairs on top, stubble, big belly, white short sleeve shirt, blue pants, holding a pink donut
 @ marge-simpson | The Simpsons | Marge Simpson: yellow skin, very tall blue beehive hair, green strapless dress, red pearl necklace
 @ bart-simpson | The Simpsons | Bart Simpson, 10 years old: yellow skin, spiky hair, red t-shirt, blue shorts, slingshot, skateboard
@@ -1456,63 +1446,13 @@
 @ bob-sideshow | The Simpsons | Sideshow Bob: tall man, huge spiky red hair, green shirt, purple pants, menacing smile
 @ barney-gumble | The Simpsons | Barney Gumble: yellow skin, messy brown hair, stubble, dirty white t-shirt, loud burp
 
-## Scooby-Doo | Scooby-Doo, Where Are You! (1969) | haunted mansion; abandoned amusement park; foggy graveyard; Mystery Machine van on the road; old lighthouse; spooky castle
-@ scooby-doo | Scooby-Doo, Where Are You! (1969) | Scooby-Doo, Great Dane dog: brown fur with black spots, blue collar with a gold SD tag, scared and funny expression | criatura
-@ salsicha | Scooby-Doo, Where Are You! (1969) | Shaggy Rogers: tall thin young man, messy brown hair, scruffy goatee, baggy green v-neck shirt, brown bell-bottom pants
-@ fred-jones | Scooby-Doo, Where Are You! (1969) | Fred Jones: blond hair, white long sleeve shirt, orange ascot, blue pants, holding a trap plan
-@ daphne-blake | Scooby-Doo, Where Are You! (1969) | Daphne Blake: long red hair, purple headband, purple dress, pink tights, green scarf
-@ velma-dinkley | Scooby-Doo, Where Are You! (1969) | Velma Dinkley: short brown bob hair, thick square glasses, orange turtleneck sweater, red skirt, magnifying glass
-@ scooby-loo | Scooby-Doo (1979) | Scrappy-Doo, puppy: small brown Great Dane puppy with a blue collar, fists up ready to fight | criatura
-@ fantasma-do-capitao-cutler | Scooby-Doo, Where Are You! (1969) | Captain Cutler's ghost: old deep sea diving suit with a round brass helmet, covered in glowing green seaweed
-@ fantasma-espacial | Scooby-Doo, Where Are You! (1969) | Space Kook: white space suit with a glass helmet, skull face inside, creepy laugh
-@ cavaleiro-negro | Scooby-Doo, Where Are You! (1969) | Black Knight ghost: full black medieval armor, lance, glowing eyes inside the helmet
-@ monstro-do-pantano | Scooby-Doo, Where Are You! (1969) | The Creeper: green-skinned monster with a ragged brown suit and wild hair, arms out | criatura
-@ lobisomem-scooby | Scooby-Doo | Werewolf from Scooby-Doo: hunched brown furry werewolf with fangs, yellow eyes, torn shirt | criatura
-@ misterio-maquina | Scooby-Doo, Where Are You! (1969) | The Mystery Machine: turquoise and green van with orange flowers and the name painted on the side | criatura
-
-## Apenas um Show | Regular Show | park with the big house; park cart; coffee shop; space battle; video game arcade
-@ mordecai | Regular Show | Mordecai: tall blue jay with a white belly, hands instead of wings, casual friendly pose | criatura
-@ rigby | Regular Show | Rigby: small brown raccoon with a striped tail, mischievous grin | criatura
-@ benson | Regular Show | Benson: gumball machine man with a glass dome head full of gumballs, red face when angry, black pants | criatura
-@ pairulito | Regular Show | Pops Maellard: lollipop-shaped round white head, black top hat, monocle, brown suit with a pink bow tie, happy face
-@ fantasminha | Regular Show | Hi-Five Ghost: small white ghost with a hand growing from the top of his head | criatura
-@ musculoso | Regular Show | Muscle Man: short chubby green man, shirtless, white shoes, boastful grin
-@ skips | Regular Show | Skips: tall grey yeti with white hair, skating | criatura
-@ thomas | Regular Show | Thomas: young goat intern in a shirt and tie, holding coffee | criatura
-@ cj | Regular Show | CJ: girl made of a cloud, puffy white body, can turn into a storm | criatura
-@ sr-maellard | Regular Show | Mr. Maellard: old man with a lollipop-shaped head, mustache, suit
-@ anti-pairulito | Regular Show | Anti-Pops: dark purple version of Pops with a black top hat, evil eyes, cosmic power | criatura
-@ pairulito-campeao-do-universo | Regular Show | Pops as the champion of the universe: lollipop-shaped head, top hat, glowing with golden cosmic light, fighting pose
-
-## O Laboratório de Dexter | Dexter's Laboratory | Dexter's secret laboratory; Dexter's bedroom; Mandark's lab; city; school
-@ dexter | Dexter's Laboratory | Dexter, boy genius: short boy with red-orange hair, big black glasses, white lab coat, purple gloves, black boots
-@ dee-dee | Dexter's Laboratory | Dee Dee, tall girl: blonde pigtails, pink tutu ballerina outfit, reaching for a button
-@ mandark | Dexter's Laboratory | Mandark, rival genius: black hair in a spiky crest, glasses, lab coat, evil laugh
-@ macaco-dexter | Dexter's Laboratory | Monkey, superhero monkey: brown fur, black mask, yellow belt, red cape | criatura
-@ major-gloria | Dexter's Laboratory | Major Glory: tall muscular superhero, star-spangled red white and blue costume, blond hair
-@ valhallen | Dexter's Laboratory | Valhallen: Norse god rock star with long blond hair, viking helmet, electric guitar shaped like an axe
-@ agente-vagem | Dexter's Laboratory | Agent Honeydew: spy woman, red hair, black suit, gadgets
-@ krunk | Dexter's Laboratory | Krunk: big purple monster with a small head, big arms, smiling | criatura
-@ mae-do-dexter | Dexter's Laboratory | Dexter's mom: blonde woman, green dress, yellow rubber gloves
-@ pai-do-dexter | Dexter's Laboratory | Dexter's dad: big man, brown hair, mustache, green sweater
-@ computador-dexter | Dexter's Laboratory | Dexter's giant computer: large lab computer screen with a female face | criatura
-@ dexter-robo-gigante | Dexter's Laboratory | Dexter's giant robot: giant mech with Dexter inside the cockpit, red and white | criatura
-
-## Phineas e Ferb | Phineas and Ferb | backyard with a big tree; Danville; Doofenshmirtz Evil Incorporated tower; OWCA base; summer sky
-@ phineas-flynn | Phineas and Ferb | Phineas Flynn: boy with a triangle-shaped head, red hair, orange and white striped shirt, blue shorts
-@ ferb-fletcher | Phineas and Ferb | Ferb Fletcher: tall boy with a rectangular head, green hair, purple shirt, quiet
-@ perry-o-ornitorrinco | Phineas and Ferb | Perry the Platypus: teal platypus with an orange beak and tail, brown fedora, secret agent pose | criatura
-@ dr-doofenshmirtz | Phineas and Ferb | Dr. Heinz Doofenshmirtz, evil scientist: hunched posture, messy brown hair, long nose, white lab coat over black clothes, holding a remote for a big -inator machine
-@ candace-flynn | Phineas and Ferb | Candace Flynn: teenage girl, long orange hair, red shirt, white skirt, phone
-@ isabella-phineas | Phineas and Ferb | Isabella: girl with black hair, pink bow, orange Fireside Girls uniform
-@ buford | Phineas and Ferb | Buford Van Stomm, big bully kid: stocky body, black hair, black t-shirt with a skull, cargo shorts, arms crossed, tough face
-@ baljeet | Phineas and Ferb | Baljeet Tjinder, nerdy boy: brown skin, black hair, round glasses, light blue shirt with a white collar, holding a test with an A+
-@ major-monograma | Phineas and Ferb | Major Monogram, head of the agency: big man with a thick single unibrow and mustache, green military uniform with medals, on a big video screen
-@ norm | Phineas and Ferb | Norm, giant friendly robot: huge humanoid robot built like a 1950s salesman, grey metal body, brown suit and tie painted on, square head, smiling | criatura
-@ vanessa-doofenshmirtz | Phineas and Ferb | Vanessa Doofenshmirtz, goth teenage girl: long black hair, pale skin, black boots, black jacket and dress, bored eye roll
-@ linda-flynn | Phineas and Ferb | Linda Flynn-Fletcher, mom: short red hair, white blouse, blue pants, car keys in hand, kind smile
-
-## Looney Tunes | Looney Tunes | desert canyon; rabbit hole; farm; outer space; Acme factory
+## Warner Bros. | Warner Bros. cartoons | desert canyon; rabbit hole; haunted mansion; abandoned amusement park; Titans Tower T-shaped building on an island; Jump City streets at night
+% Warner Bros. | Looney Tunes | desert canyon; rabbit hole; farm; outer space; Acme factory
+% Warner Bros. | Scooby-Doo, Where Are You! (1969) | haunted mansion; abandoned amusement park; foggy graveyard; Mystery Machine van on the road; old lighthouse; spooky castle
+% Warner Bros. | Scooby-Doo | haunted mansion; abandoned amusement park; foggy graveyard; Mystery Machine van on the road; old lighthouse; spooky castle
+% Warner Bros. | Scooby-Doo (1979) | haunted mansion; abandoned amusement park; foggy graveyard; Mystery Machine van on the road; old lighthouse; spooky castle
+% Warner Bros. | Teen Titans (2003 series) | Titans Tower T-shaped building on an island; Jump City streets at night; Titans living room with big window; underground Slade lair with gears; red sky of the end of the world; neon city rooftops
+# Looney Tunes
 @ pernalonga | Looney Tunes | Bugs Bunny, grey and white rabbit: long ears, white gloves, buck teeth, half-closed cool eyes, eating a carrot, leaning casually | criatura
 @ patolino | Looney Tunes | Daffy Duck: black duck with an orange beak and feet, white ring around his neck, furious and talking a lot | criatura
 @ gaguinho | Looney Tunes | Porky Pig: chubby pink pig, blue jacket, red bow tie, no pants, shy smile, waving | criatura
@@ -1527,3 +1467,80 @@
 @ eufrazino | Looney Tunes | Yosemite Sam, cowboy: very short man with a huge red mustache that covers his face, big cowboy hat, two pistols firing
 @ frangolino | Looney Tunes | Foghorn Leghorn: big white rooster with a red comb and wattle, yellow beak, talking loud, chest out | criatura
 @ lola-bunny | Looney Tunes | Lola Bunny: slim tan rabbit, long ears with blonde bangs, blue eyes, purple basketball jersey, dunking a ball | criatura
+# Scooby-Doo
+@ scooby-doo | Scooby-Doo, Where Are You! (1969) | Scooby-Doo, Great Dane dog: brown fur with black spots, blue collar with a gold SD tag, scared and funny expression | criatura
+@ salsicha | Scooby-Doo, Where Are You! (1969) | Shaggy Rogers: tall thin young man, messy brown hair, scruffy goatee, baggy green v-neck shirt, brown bell-bottom pants
+@ fred-jones | Scooby-Doo, Where Are You! (1969) | Fred Jones: blond hair, white long sleeve shirt, orange ascot, blue pants, holding a trap plan
+@ daphne-blake | Scooby-Doo, Where Are You! (1969) | Daphne Blake: long red hair, purple headband, purple dress, pink tights, green scarf
+@ velma-dinkley | Scooby-Doo, Where Are You! (1969) | Velma Dinkley: short brown bob hair, thick square glasses, orange turtleneck sweater, red skirt, magnifying glass
+@ scooby-loo | Scooby-Doo (1979) | Scrappy-Doo, puppy: small brown Great Dane puppy with a blue collar, fists up ready to fight | criatura
+@ fantasma-do-capitao-cutler | Scooby-Doo, Where Are You! (1969) | Captain Cutler's ghost: old deep sea diving suit with a round brass helmet, covered in glowing green seaweed
+@ fantasma-espacial | Scooby-Doo, Where Are You! (1969) | Space Kook: white space suit with a glass helmet, skull face inside, creepy laugh
+@ cavaleiro-negro | Scooby-Doo, Where Are You! (1969) | Black Knight ghost: full black medieval armor, lance, glowing eyes inside the helmet
+@ monstro-do-pantano | Scooby-Doo, Where Are You! (1969) | The Creeper: green-skinned monster with a ragged brown suit and wild hair, arms out | criatura
+@ lobisomem-scooby | Scooby-Doo | Werewolf from Scooby-Doo: hunched brown furry werewolf with fangs, yellow eyes, torn shirt | criatura
+@ misterio-maquina | Scooby-Doo, Where Are You! (1969) | The Mystery Machine: turquoise and green van with orange flowers and the name painted on the side | criatura
+# Jovens Titãs
+@ robin | Teen Titans (2003 series) | Robin, teen hero leader: black spiky hair, black domino mask, red tunic with an R logo, green gloves and pants, yellow cape, retractable bo staff
+@ estelar | Teen Titans (2003 series) | Starfire, Tamaranean princess: orange skin, very long red hair, green eyes glowing, purple top and skirt, silver armor details, green energy starbolts
+@ ravena | Teen Titans (2003 series) | Raven, half-demon girl: grey skin, short violet hair, red gem on her forehead, dark blue hooded cloak, black aura of dark magic
+@ mutano | Teen Titans (2003 series) | Beast Boy, shape-shifter: green skin, green hair, pointy ears, black and purple suit, turning into a green tiger mid-transformation
+@ ciborgue | Teen Titans (2003 series) | Cyborg, half-robot teen: dark skin, robotic body in white and blue metal, red cybernetic eye, sonic cannon arm glowing blue
+@ exterminador | Teen Titans (2003 series) | Slade, mastermind villain: black and orange split mask with one eye hole, armored grey and black suit, utility belt, calm menacing pose
+@ trigon | Teen Titans (2003 series) | Trigon, giant demon lord: red skin, four glowing yellow eyes, white hair, huge horns, black and gold armor, towering over a burning city | criatura
+@ terra-titas | Teen Titans (2003 series) | Terra, earth controlling teen: long blonde hair, blue eyes, black shirt, brown shorts, goggles, floating on a big boulder
+@ jinx | Teen Titans (2003 series) | Jinx, villain girl: pink hair in two horn-shaped tails, pink cat eyes, grey skin, black and purple dress, pink hex energy
+@ gizmo | Teen Titans (2003 series) | Gizmo, small genius villain: bald kid, green goggles, grey suit with a big mechanical backpack with spider legs
+@ mamute | Teen Titans (2003 series) | Mammoth, giant villain: huge muscular body, long orange hair, black and white HIVE uniform, angry face
+@ irmao-sangue | Teen Titans (2003 series) | Brother Blood, headmaster villain: pale bald man, red and white headmaster robes, glowing red eyes, mind control energy
+@ kid-flash | Teen Titans (2003 series) | Kid Flash, speedster: yellow and red suit with a lightning bolt, red hair, mask with yellow lightning ears, running with speed lines
+@ ravena-forma-demoniaca | Teen Titans (2003 series) | Raven in her demon form: giant dark cloak like a raven, four glowing red eyes, black tentacles of shadow, rage
+
+## Clássicos dos Anos 80 | 1980s Saturday morning cartoons | Castle Grayskull with a skull-shaped front over a chasm; Snake Mountain; Cats Lair fortress shaped like a cat head; Third Earth jungle; New York sewers lair; rooftops of New York at night
+% Clássicos dos Anos 80 | He-Man and the Masters of the Universe (1983) | Castle Grayskull with a skull-shaped front over a chasm; Snake Mountain; Eternia rocky landscape with purple sky; royal palace of Eternos; Etheria Whispering Woods; Fright Zone of the Horde
+% Clássicos dos Anos 80 | She-Ra: Princess of Power (1985) | Castle Grayskull with a skull-shaped front over a chasm; Snake Mountain; Eternia rocky landscape with purple sky; royal palace of Eternos; Etheria Whispering Woods; Fright Zone of the Horde
+% Clássicos dos Anos 80 | ThunderCats (1985) | Cats Lair fortress shaped like a cat head; Third Earth jungle; Mumm-Ra's Black Pyramid; Thundera exploding planet in space; castle of Plun-Darr; rocky desert with ruins
+% Clássicos dos Anos 80 | Teenage Mutant Ninja Turtles (1987) | New York sewers lair; rooftops of New York at night; Technodrome; Shredder's hideout; city streets with graffiti; pizza place
+% Clássicos dos Anos 80 | Teenage Mutant Ninja Turtles (2003) | New York sewers lair; rooftops of New York at night; Technodrome; Shredder's hideout; city streets with graffiti; pizza place
+# He-Man
+@ principe-adam | He-Man and the Masters of the Universe (1983) | Prince Adam: blond pageboy hair, pink sleeveless shirt, lilac pants, white vest, holding the Power Sword
+@ principe-adam-he-man | He-Man and the Masters of the Universe (1983) | He-Man: huge muscular body, blond pageboy hair, chest harness with a cross, furry briefs, raising the Power Sword with lightning
+@ she-ra | She-Ra: Princess of Power (1985) | She-Ra: long blonde hair, golden winged tiara, white dress with gold, red cape, Sword of Protection raised
+@ gato-guerreiro | He-Man and the Masters of the Universe (1983) | Battle Cat, giant armored tiger: green fur with dark stripes, red armored helmet and red saddle, roaring | criatura
+@ gorpo | He-Man and the Masters of the Universe (1983) | Orko, small floating wizard: red hat and blue scarf hiding the face, only two yellow eyes visible, red robe with orange O | criatura
+@ mentor | He-Man and the Masters of the Universe (1983) | Man-At-Arms, master weapon maker: brown mustache, orange and green armor, green helmet, arm cannon on one wrist, mace
+@ teela | He-Man and the Masters of the Universe (1983) | Teela, captain of the guard: red hair in a ponytail, golden armor, white bodysuit, holding a staff
+@ feiticeira | He-Man and the Masters of the Universe (1983) | The Sorceress of Grayskull: falcon-like feathered headdress and cape in white and orange, glowing magic
+@ esqueleto | He-Man and the Masters of the Universe (1983) | Skeletor: blue body, yellow skull face, purple hood, black armor harness, ram-headed staff glowing
+@ mandibula | He-Man and the Masters of the Universe (1983) | Trap Jaw, cyborg villain: blue skin, huge metal jaw, red helmet, robotic arm with interchangeable laser and claw
+@ maligna | He-Man and the Masters of the Universe (1983) | Evil-Lyn, evil sorceress: yellow skin, white hair, tall blue and black headpiece, blue armored outfit, orb-topped staff glowing
+@ homem-fera | He-Man and the Masters of the Universe (1983) | Beast-Man, savage warrior: orange fur all over, primitive face, red armor and shoulder pads, whip, wild animals behind him
+@ hordak | She-Ra: Princess of Power (1985) | Hordak, Horde leader: blue-grey skin, skull face, red eyes, black armor with a bat symbol, cannon arm
+# ThunderCats
+@ lion-o | ThunderCats (1985) | Lion-O: long red mane-like hair, blue suit with the ThunderCats emblem, Sword of Omens and Claw Shield
+@ tygra | ThunderCats (1985) | Tygra, ThunderCat architect: tiger stripes on his skin, brown hair, grey suit with the ThunderCats emblem, bolo whip
+@ panthro | ThunderCats (1985) | Panthro, ThunderCat mechanic: dark blue-grey skin, bald, black goggles, muscular, black suit with spikes, nunchakus
+@ cheetara | ThunderCats (1985) | Cheetara, ThunderCat: blonde hair with leopard spots, yellow bodysuit, extendable staff, running faster than wind
+@ wilykit | ThunderCats (1985) | WilyKit, young ThunderCat girl: orange-red hair, cat ears and tail, blue outfit, pouch of smoke bombs
+@ wilykat | ThunderCats (1985) | WilyKat, young ThunderCat boy: orange-red hair, cat ears and tail, blue outfit, riding a hover board
+@ snarf | ThunderCats (1985) | Snarf, loyal pet: small orange and yellow furry creature with long whiskers, red spots, big worried eyes | criatura
+@ jaga | ThunderCats (1985) | Jaga the Wise, spirit: old ThunderCat warrior in blue robes, white beard, translucent glowing ghost floating in the sky | criatura
+@ mumm-ra | ThunderCats (1985) | Mumm-Ra in decayed form: bony old mummy with grey skin, bandages, red cloak, glowing red eyes, sitting near his cauldron | criatura
+@ escamoso | ThunderCats (1985) | Slithe, mutant lizard leader: green scaly lizard man, yellow eyes, sharp teeth, black and brown armor, big axe | criatura
+@ chacal | ThunderCats (1985) | Jackalman, mutant: jackal head with grey-brown fur, red armor with a shoulder plate, wooden club | criatura
+@ abutre | ThunderCats (1985) | Vultureman, mutant inventor: bald vulture head with a hooked beak, feathered wings, blue lab-like tunic, strange gadget weapon | criatura
+@ mumm-ra-o-eterno | ThunderCats (1985) | Mumm-Ra the Ever-Living: huge muscular blue body, red cloak and headdress, glowing red eyes, dark power
+# Tartarugas Ninja
+@ leonardo | Teenage Mutant Ninja Turtles (1987) | Leonardo, teenage mutant ninja turtle: green skin, brown shell, blue bandana mask with tails, brown belt with an L buckle, elbow and knee pads, two katanas crossed on his back
+@ raphael | Teenage Mutant Ninja Turtles (1987) | Raphael, teenage mutant ninja turtle: green skin, brown shell, red bandana mask with tails, belt with an R buckle, elbow and knee pads, twin sai daggers, tough grin
+@ donatello | Teenage Mutant Ninja Turtles (1987) | Donatello, teenage mutant ninja turtle: green skin, brown shell, purple bandana mask with tails, belt with a D buckle, knee pads, long wooden bo staff
+@ michelangelo | Teenage Mutant Ninja Turtles (1987) | Michelangelo, teenage mutant ninja turtle: green skin, brown shell, orange bandana mask with tails, belt with an M buckle, spinning nunchakus, a slice of pizza, big smile
+@ mestre-splinter | Teenage Mutant Ninja Turtles (1987) | Master Splinter, old mutant rat sensei: brown and grey fur, long thin whiskers and white beard, maroon kimono robe, wooden walking stick, calm wise eyes
+@ destruidor | Teenage Mutant Ninja Turtles (1987) | The Shredder, ninja master: silver metal helmet with a face mask, purple cape, armor with sharp blades on shoulders and arms, glaring red eyes
+@ krang | Teenage Mutant Ninja Turtles (1987) | Krang, small pink alien brain with tentacles and a mouth, sitting inside the transparent stomach of a big robotic android body in a white shirt and blue shorts
+@ bebop | Teenage Mutant Ninja Turtles (1987) | Bebop, mutant warthog: purple mohawk, red sunglasses, nose ring, sleeveless purple vest, belt with ammo, big tusks
+@ rocksteady | Teenage Mutant Ninja Turtles (1987) | Rocksteady, mutant rhinoceros: grey skin, big horn, red army beret, camo vest, heavy laser rifle
+@ april-o-neil | Teenage Mutant Ninja Turtles (1987) | April O'Neil, TV news reporter: short red hair, yellow jumpsuit with a white belt, holding a microphone, determined look
+@ casey-jones | Teenage Mutant Ninja Turtles (1987) | Casey Jones, vigilante: white hockey mask, long black hair, black sleeveless shirt, gloves, golf bag full of baseball bats and a hockey stick
+@ karai | Teenage Mutant Ninja Turtles (2003) | Karai, Foot Clan kunoichi leader: black hair with a pointed bob, grey and black Foot ninja armor with the red Foot symbol, katana, cold stare
+@ baxter-stockman | Teenage Mutant Ninja Turtles (1987) | Baxter Stockman, mad scientist: thin man with glasses and a goatee, white lab coat, remote control, small round Mouser robots with big jaws at his feet

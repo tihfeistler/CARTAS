@@ -1313,7 +1313,7 @@
   "intro": "Detetive espiritual em serviço! Vamos resolver isso no soco.",
   "derrota": "Hehe, você é forte. Vamos de novo amanhã!"
  },
- "Avatar: A Lenda de Aang": {
+ "Nickelodeon": {
   "regras": [
    {
     "tipo": "bonus",
@@ -1331,25 +1331,7 @@
   "intro": "O cometa chegou. Hoje eu queimo o mundo e me torno o Rei Fênix!",
   "derrota": "Minha dobra de fogo... ele a tirou de mim?!"
  },
- "Ben 10": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "forca",
-    "valor": 8,
-    "nome": "Armadura de Vilgax"
-   },
-   {
-    "tipo": "sem_golpe",
-    "atributo": null,
-    "valor": 0,
-    "nome": "Omnitrix Travado"
-   }
-  ],
-  "intro": "Entregue o Omnitrix, Tennyson. Desta vez não há para onde correr.",
-  "derrota": "Isto não acabou, Tennyson! Vilgax sempre volta!"
- },
- "Steven Universo": {
+ "Cartoon Network": {
   "regras": [
    {
     "tipo": "bonus",
@@ -1367,7 +1349,25 @@
   "intro": "Você está fora do seu lugar. Deixe-me consertar isso.",
   "derrota": "Hm... talvez eu não seja tão perfeita assim."
  },
- "Jovens Titãs": {
+ "Disney": {
+  "regras": [
+   {
+    "tipo": "bonus",
+    "atributo": "forca",
+    "valor": 8,
+    "nome": "Mãos de Plasma"
+   },
+   {
+    "tipo": "sem_golpe",
+    "atributo": null,
+    "valor": 0,
+    "nome": "Sem Kimmunicador"
+   }
+  ],
+  "intro": "Missão difícil, hein? Pena que eu jogo para vencer.",
+  "derrota": "Tá, essa você ganhou. Não se acostuma."
+ },
+ "Warner Bros.": {
   "regras": [
    {
     "tipo": "bonus",
@@ -1385,61 +1385,7 @@
   "intro": "A profecia se cumpre. Este mundo agora pertence a mim.",
   "derrota": "Impossível! A luz de minha filha... me consome!"
  },
- "Hora de Aventura": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "resistencia",
-    "valor": 8,
-    "nome": "Ser Cósmico"
-   },
-   {
-    "tipo": "invertido",
-    "atributo": "inteligencia",
-    "valor": 0,
-    "nome": "Terra de Ooo"
-   }
-  ],
-  "intro": "Quac... QUAC! Eu não sou só um pinguim. Eu sou Orgalorg!",
-  "derrota": "Quac. (Gunter volta a ser só um pinguim.)"
- },
- "Gravity Falls": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "inteligencia",
-    "valor": 8,
-    "nome": "Diário 1"
-   },
-   {
-    "tipo": "casa",
-    "atributo": null,
-    "valor": 6,
-    "nome": "Cabana do Mistério"
-   }
-  ],
-  "intro": "Mostre que você entende o estranho tanto quanto eu.",
-  "derrota": "Fascinante. Preciso anotar isso no diário."
- },
- "He-Man": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "forca",
-    "valor": 8,
-    "nome": "Pelos Poderes de Grayskull"
-   },
-   {
-    "tipo": "casa",
-    "atributo": null,
-    "valor": 6,
-    "nome": "Castelo de Grayskull"
-   }
-  ],
-  "intro": "Eu tenho a força! Mostre que você também tem.",
-  "derrota": "Bela luta! Eternia está em boas mãos."
- },
- "ThunderCats": {
+ "Clássicos dos Anos 80": {
   "regras": [
    {
     "tipo": "bonus",
@@ -1448,229 +1394,13 @@
     "nome": "Antigos Espíritos do Mal"
    },
    {
-    "tipo": "bloqueio",
-    "atributo": "espirito",
-    "valor": 0,
-    "nome": "Pirâmide Negra"
+    "tipo": "casa",
+    "atributo": null,
+    "valor": 6,
+    "nome": "Sábado de Manhã"
    }
   ],
   "intro": "Antigos espíritos do mal, transformem esta forma decadente em Mumm-Ra, o de vida eterna!",
   "derrota": "Maldição! Voltarei ao meu sarcófago... por enquanto."
- },
- "Danny Phantom": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "resistencia",
-    "valor": 8,
-    "nome": "Coroa de Fogo"
-   },
-   {
-    "tipo": "energia",
-    "atributo": null,
-    "valor": 0,
-    "nome": "Zona Fantasma"
-   }
-  ],
-  "intro": "Eu sou o Rei de todos os fantasmas. Ajoelhe-se!",
-  "derrota": "Não... selado de novo no Sono Eterno..."
- },
- "Kim Possible": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "poder",
-    "valor": 8,
-    "nome": "Mãos de Plasma"
-   },
-   {
-    "tipo": "sem_golpe",
-    "atributo": null,
-    "valor": 0,
-    "nome": "Sem Kimmunicador"
-   }
-  ],
-  "intro": "Missão difícil, hein? Pena que eu jogo para vencer.",
-  "derrota": "Tá, essa você ganhou. Não se acostuma."
- },
- "Tartarugas Ninja": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "velocidade",
-    "valor": 8,
-    "nome": "Ninjutsu do Clã do Pé"
-   },
-   {
-    "tipo": "casa",
-    "atributo": null,
-    "valor": 6,
-    "nome": "Esgotos de Nova York"
-   }
-  ],
-  "intro": "Desta vez, tartarugas, o Clã do Pé triunfará!",
-  "derrota": "Eu vou me vingar, tartarugas! Ouviram?!"
- },
- "As Meninas Superpoderosas": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "espirito",
-    "valor": 8,
-    "nome": "Elemento X"
-   },
-   {
-    "tipo": "invertido",
-    "atributo": "forca",
-    "valor": 0,
-    "nome": "Mundo do Ele"
-   }
-  ],
-  "intro": "Ooooh, que adorável. Vamos brincar um pouquinho...",
-  "derrota": "Garotinhas malvadas! Isso não teve graça nenhuma!"
- },
- "Os Padrinhos Mágicos": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "poder",
-    "valor": 8,
-    "nome": "Livro das Regras"
-   },
-   {
-    "tipo": "bloqueio",
-    "atributo": "inteligencia",
-    "valor": 0,
-    "nome": "Regra da Fada"
-   }
-  ],
-  "intro": "Pequeno humano! Quebrou as regras! Agora vai ter que me vencer!",
-  "derrota": "Hm. Jorgen admite: você é durão. Pequeno, mas durão."
- },
- "Bob Esponja": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "resistencia",
-    "valor": 8,
-    "nome": "Pressão do Fundo do Mar"
-   },
-   {
-    "tipo": "casa",
-    "atributo": null,
-    "valor": 6,
-    "nome": "Fenda do Biquíni"
-   }
-  ],
-  "intro": "Quem ousa perturbar o rei dos sete mares?!",
-  "derrota": "Hum. Até que você tem valor, criatura de terra seca."
- },
- "Os Simpsons": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "inteligencia",
-    "valor": 8,
-    "nome": "Tecnologia de Rigel 7"
-   },
-   {
-    "tipo": "energia",
-    "atributo": null,
-    "valor": 0,
-    "nome": "Casa da Árvore dos Horrores"
-   }
-  ],
-  "intro": "Saudações, terráqueo. Prepare-se para ser dominado. Muahaha!",
-  "derrota": "Retirada, Kodos! Os terráqueos são mais espertos do que parecem!"
- },
- "Scooby-Doo": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "forca",
-    "valor": 8,
-    "nome": "Lua Cheia"
-   },
-   {
-    "tipo": "bloqueio",
-    "atributo": "inteligencia",
-    "valor": 0,
-    "nome": "Noite de Nevoeiro"
-   }
-  ],
-  "intro": "Auuuuu! Saiam desta cidade, enxeridos!",
-  "derrota": "E eu teria conseguido, se não fossem vocês, garotos enxeridos!"
- },
- "Apenas um Show": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "espirito",
-    "valor": 8,
-    "nome": "Batalha do Universo"
-   },
-   {
-    "tipo": "sem_capita",
-    "atributo": null,
-    "valor": 0,
-    "nome": "Folga no Parque"
-   }
-  ],
-  "intro": "Jolly good! Vamos jogar uma boa partida, não acha?",
-  "derrota": "Que jogo esplêndido! Muito, muito esplêndido!"
- },
- "O Laboratório de Dexter": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "forca",
-    "valor": 8,
-    "nome": "Liberdade e Justiça"
-   },
-   {
-    "tipo": "casa",
-    "atributo": null,
-    "valor": 6,
-    "nome": "Laboratório Secreto"
-   }
-  ],
-  "intro": "Pela liberdade e pela justiça! Lute com honra, cidadão!",
-  "derrota": "Uma derrota gloriosa! Os Amigos da Justiça vão ouvir falar de você!"
- },
- "Phineas e Ferb": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "velocidade",
-    "valor": 8,
-    "nome": "Agente P"
-   },
-   {
-    "tipo": "invertido",
-    "atributo": "forca",
-    "valor": 0,
-    "nome": "Dia de Férias"
-   }
-  ],
-  "intro": "(Perry coloca o chapéu e cruza os braços. A missão começou.)",
-  "derrota": "(Perry tira o chapéu e volta a fazer \"krrrr\".)"
- },
- "Looney Tunes": {
-  "regras": [
-   {
-    "tipo": "bonus",
-    "atributo": "poder",
-    "valor": 8,
-    "nome": "Modulador Espacial"
-   },
-   {
-    "tipo": "elemento",
-    "atributo": null,
-    "valor": 20,
-    "nome": "Loucura de Desenho"
-   }
-  ],
-  "intro": "Isso me deixa muito, muito zangado. Eu vou explodir este planeta!",
-  "derrota": "Onde está o kaboom? Era para ter um KABOOM devastador!"
  }
 }
