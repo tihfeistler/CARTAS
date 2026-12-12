@@ -1854,3 +1854,46 @@ select { cursor: pointer; }
 .tut-lista { margin: 8px 0; padding-left: 22px; line-height: 1.55; }
 #coach-modal .tut-tabela + p, #coach-modal .tut-tabelas + p, #coach-modal .tut-lista + p { margin-top: 8px; }
 @media (max-width: 560px) { .tut-tabelas { grid-template-columns: 1fr; } }
+
+/* ===== Passe de Iniciante (public/js/iniciante.js) ===== */
+.ini-tela { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+.ini-topo { display: flex; gap: 20px; align-items: center; background: linear-gradient(135deg, #2b1d05 0%, var(--painel) 55%); border-color: #a16207; }
+.ini-selo { font-size: 54px; width: 90px; height: 90px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #facc15 0%, #a16207 70%); box-shadow: 0 0 24px #facc1555; flex: none; }
+.ini-info { flex: 1; min-width: 0; }
+.ini-info h2 { margin: 0 0 4px; }
+.ini-info .sub { margin: 0 0 10px; }
+.ini-bonus { margin: 8px 0 0; }
+.ini-avatar { display: grid; justify-items: center; gap: 4px; flex: none; }
+.ini-avatar small { color: var(--apagado); }
+.ini-trilha { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.ini-etapa { background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px; position: relative; }
+.ini-etapa header { display: flex; align-items: center; gap: 10px; }
+.ini-etapa header > div { flex: 1; }
+.ini-etapa h3 { margin: 0; font-size: 1.05em; }
+.ini-etapa header small { color: var(--apagado); }
+.ini-e-ico { font-size: 26px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--painel2); flex: none; }
+.ini-etapa.atual { border-color: #facc15; box-shadow: 0 0 0 1px #facc15, 0 0 22px #facc1533; }
+.ini-etapa.completa { opacity: .72; }
+.ini-etapa.completa .ini-e-ico { background: #14532d; }
+.ini-etapa.trancada { filter: saturate(.4); }
+.ini-bau { font-size: .85em; color: var(--apagado); white-space: nowrap; }
+.ini-bau.aberto { color: var(--ok); }
+.ini-bau-bt { padding: 6px 10px; animation: ini-pulsa 1.4s ease-in-out infinite; }
+@keyframes ini-pulsa { 50% { box-shadow: 0 0 16px #ff4f9a99; } }
+.ini-missoes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.ini-missao { display: flex; align-items: center; gap: 10px; background: #140b24; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; }
+.ini-missao.pronta { border-color: var(--destaque2); }
+.ini-missao.feita { opacity: .6; }
+.ini-m-txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.ini-m-txt small { color: var(--apagado); }
+.ini-m-barra { display: block; height: 5px; border-radius: 3px; background: #ffffff1a; overflow: hidden; }
+.ini-m-barra i { display: block; height: 100%; background: linear-gradient(90deg, #facc15, #f97316); }
+.ini-ok { color: var(--ok); font-weight: 700; font-size: 1.2em; }
+.ini-premio { margin: 10px 0 0; font-size: .9em; color: var(--apagado); }
+.ini-premio b { color: var(--texto); font-weight: 600; }
+.ini-trava { margin: 6px 0 0; font-size: .85em; }
+.ini-formatura { margin: 10px 0 0; }
+.ini-escolha { margin-top: 12px; }
+.ini-escolha .grade { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ini-opcao { display: grid; gap: 6px; justify-items: center; }
+.lb-nov.ini-linha .lb-nov-ico { height: 40px; line-height: 40px; font-size: 22px; background: radial-gradient(circle, #facc15 0%, #a16207 80%); border-radius: 50%; }

@@ -133,6 +133,9 @@ try {
     if ($itT = $c['login_diario_extra']['avatar'] ?? null) { // avatar exclusivo de quem entra muitos dias
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
+    if ($itT = $c['iniciante']['avatar'] ?? null) { // avatar exclusivo da formatura do Passe de Iniciante
+        $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
+    }
     if ($itT = $c['torneio']['avatar_campeao'] ?? null) { // avatar exclusivo do campeão do torneio
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }

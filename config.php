@@ -231,6 +231,59 @@ $config = [
         ],
         'avatar' => ['avatar', 'av-fiel', 'Presença de Ferro', '📆', '#38bdf8', '#0c1a33'],
     ],
+    // Passe de Iniciante (lib/iniciante.php): grátis, para contas novas, do nível 1 ao 'ate_nivel'. Cada etapa libera no
+    // nível dela e tem missões de primeiros passos (moedas + XP ao resgatar); com todas resgatadas abre o baú da etapa.
+    // A última etapa (formatura) pede o nível final e as etapas anteriores: dá moedas, o avatar e uma carta da raridade
+    // 'carta_final' à escolha entre 3. Enquanto o passe está aberto e o jogador está abaixo do nível final, as partidas
+    // dão 'bonus_xp' % a mais de XP. Contas que já estavam no nível final quando o passe chegou não entram.
+    // Missão: [id, objetivo, meta, moedas, xp, texto, atalho]. Objetivos: os das missões (vencer_ia, abrir_pacote...),
+    // mais 'tutorial' e 'mestre' (já feitos ou não), 'login' (dias de login diário no total) e 'deck' (salvar um deck).
+    'iniciante' => [
+        'ate_nivel' => 10, 'bonus_xp' => 50, 'carta_final' => 'lendaria', 'opcoes_final' => 3,
+        'avatar' => ['avatar', 'av-aprendiz', 'Aprendiz Formado', '🎓', '#facc15', '#1e1b4b'],
+        'etapas' => [
+            1 => ['nome' => 'Boas-vindas', 'icone' => '👋', 'premio' => ['moedas' => 100], 'missoes' => [
+                ['tutorial', 'tutorial', 1, 50, 30, 'Termine o Tutorial (partida guiada)', 'tutorial'],
+                ['mestre', 'mestre', 1, 30, 20, 'Escolha sua carta Mestre de boas-vindas', 'lobby'],
+                ['pacote1', 'abrir_pacote', 1, 40, 20, 'Abra seu 1º pacote na Loja', 'loja'],
+            ]],
+            2 => ['nome' => 'Primeira vitória', 'icone' => '🤖', 'premio' => ['moedas' => 150], 'missoes' => [
+                ['batalha1', 'vencer_ia', 1, 50, 30, 'Vença 1 Batalha contra o computador', 'ia'],
+                ['deck', 'deck', 1, 30, 20, 'Monte ou edite um deck em Meu deck', 'deck'],
+                ['login1', 'login', 1, 30, 20, 'Pegue o prêmio do login diário', 'login'],
+            ]],
+            3 => ['nome' => 'Golpes e sinergia', 'icone' => '⚡', 'premio' => ['moedas' => 100, 'carta' => 'rara'], 'missoes' => [
+                ['golpes3', 'usar_golpe', 3, 40, 30, 'Use 3 golpes nas partidas', 'ia'],
+                ['sinergia5', 'sinergia', 5, 40, 30, 'Vença 5 rodadas com bônus de sinergia', 'deck'],
+                ['vencer3', 'vencer', 3, 50, 30, 'Vença 3 partidas', 'ia'],
+            ]],
+            4 => ['nome' => 'Modo História', 'icone' => '📖', 'premio' => ['moedas' => 200], 'missoes' => [
+                ['hist2', 'vencer_historia', 2, 60, 40, 'Vença 2 fases do Modo História', 'historia'],
+                ['login3', 'login', 3, 50, 30, 'Pegue o prêmio do login diário em 3 dias', 'login'],
+            ]],
+            5 => ['nome' => 'Primeiro Online', 'icone' => '⚔️', 'premio' => ['moedas' => 150, 'carta' => 'epica'], 'missoes' => [
+                ['online1', 'vencer_online', 1, 80, 50, 'Vença 1 partida Online (ranqueado ou casual)', 'online'],
+                ['rodadas60', 'rodadas', 60, 60, 40, 'Vença 60 rodadas', 'ia'],
+            ]],
+            6 => ['nome' => 'Coleção', 'icone' => '📚', 'premio' => ['moedas' => 250], 'missoes' => [
+                ['pacote3', 'abrir_pacote', 3, 60, 30, 'Abra 3 pacotes', 'loja'],
+                ['fusao1', 'evoluir', 1, 60, 40, 'Faça sua 1ª fusão (3 cartas iguais viram 1★)', 'repetidas'],
+            ]],
+            7 => ['nome' => 'Rumo aos chefes', 'icone' => '🐉', 'premio' => ['moedas' => 250], 'missoes' => [
+                ['hist5', 'vencer_historia', 5, 80, 50, 'Vença 5 fases do Modo História', 'historia'],
+                ['vencer10', 'vencer', 10, 80, 50, 'Vença 10 partidas', 'ia'],
+            ]],
+            8 => ['nome' => 'Ranqueado', 'icone' => '🏆', 'premio' => ['moedas' => 150, 'carta' => 'epica'], 'missoes' => [
+                ['rank2', 'vencer_ranqueado', 2, 100, 50, 'Vença 2 partidas ranqueadas', 'online'],
+                ['golpes15', 'usar_golpe', 15, 60, 30, 'Use 15 golpes nas partidas', 'ia'],
+            ]],
+            9 => ['nome' => 'Desafio', 'icone' => '🔥', 'premio' => ['moedas' => 300], 'missoes' => [
+                ['dificil1', 'vencer_dificil', 1, 100, 50, 'Vença 1 Batalha no difícil', 'ia'],
+                ['login7', 'login', 7, 80, 40, 'Pegue o prêmio do login diário em 7 dias', 'login'],
+            ]],
+            10 => ['nome' => 'Formatura', 'icone' => '🎓', 'premio' => ['moedas' => 500, 'avatar' => 'av-aprendiz'], 'missoes' => []],
+        ],
+    ],
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,
     ],

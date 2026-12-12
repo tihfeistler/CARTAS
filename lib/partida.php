@@ -378,8 +378,8 @@ function partida_premiar(array &$p): void
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
-        [$xp, $subiu, $moedasNivel] = $p['modo'] === 'sala' || $repetida || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
-            ? [0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador
+        [$xp, $subiu, $moedasNivel, $xpIni] = $p['modo'] === 'sala' || $repetida || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
+            ? [0, 0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador (+ bônus do Passe de Iniciante)
         // Passe da temporada: toda partida conta, menos Sala, Tutorial e desistência/abandono.
         $passe = $p['modo'] === 'sala' || $repetida || !empty($p['estado']['tutorial']) || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
             ? null : ps_ganhar($uid, $res);
@@ -388,6 +388,7 @@ function partida_premiar(array &$p): void
             + ($saiu && $fim['motivo'] === 'desistencia' ? ['sem_premio' => 'Quem desiste não ganha moedas.'] : []) + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + ($ev ? ['evento_tema' => $ev] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
             + ($p['modo'] === 'online' && !$casual ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : [])
             + ($passe && $passe['pontos'] ? ['passe' => $passe] : [])
+            + ($xpIni ? ['xp_iniciante' => $xpIni] : [])
             + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];
     }
     if ($p['j2'] !== null) {

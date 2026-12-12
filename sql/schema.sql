@@ -664,3 +664,17 @@ CREATE TABLE IF NOT EXISTS suspeitas (
   criado INT NOT NULL,
   INDEX (criado)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===== Passe de Iniciante (lib/iniciante.php): etapas e missões de primeiros passos até o nível 10 =====
+-- chave 'inicio' = a conta entrou no passe (resgatada 1 = formatura concluída), 'e<N>' = baú da etapa N,
+-- o resto = id da missão (config iniciante). opcoes guarda as cartas sorteadas para a escolha final.
+CREATE TABLE IF NOT EXISTS iniciante (
+  usuario_id INT NOT NULL,
+  chave VARCHAR(20) NOT NULL,
+  progresso INT NOT NULL DEFAULT 0,
+  resgatada TINYINT(1) NOT NULL DEFAULT 0,
+  opcoes JSON NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, chave),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

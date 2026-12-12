@@ -57,6 +57,7 @@ async function novidadesLobby() {
   const linha = (ico, tit, txt, botoes, cls = '') => `<div class="lb-nov ${cls}"><span class="lb-nov-ico">${ico}</span>
     <div>${tit}${txt ? `<small>${txt}</small>` : ''}</div>
     <div class="lb-nov-bts">${botoes.map(([r, a, p]) => `<button class="${p ? 'lb-bt-forte' : ''}" data-nov="${a}">${r}</button>`).join('')}</div></div>`;
+  if (j.iniciante) partes.push(linhaIniciante(j.iniciante, linha)); // Passe de Iniciante (contas novas), logo no alto
   if (j.destaque) {
     const d = j.destaque;
     partes.push(linha(esc(d.emblema), `<small class="lb-semana-tag">⭐ Anime da semana · ${tempoRestante(d.segundos_restantes)}</small><b class="lb-semana-nome">${esc(d.anime)}</b>`,

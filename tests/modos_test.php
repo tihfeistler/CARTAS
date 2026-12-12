@@ -70,7 +70,9 @@ $ma = $u($uid['a'])['moedas'];
 $v = terminar($pid, $uid['a'], 1);
 $pr = $v['jogo']['fim']['premio'];
 ok($pr['moedas'] === 60 && $pr['pontos'] === 0 && !isset($pr['dif_rival']) && $u($uid['a'])['pontos'] === $pa, 'vitória no casual: 60 moedas, pontos do ranqueado não mudam');
-ok($pr['xp'] === 30 && $u($uid['a'])['xp'] === 30 && $u($uid['c'])['xp'] === 10, 'XP: +30 na vitória, +10 na derrota');
+$bx = 1 + (int)(config('iniciante')['bonus_xp'] ?? 0) / 100; // contas novas têm o bônus do Passe de Iniciante
+ok($pr['xp'] === (int)round(30 * $bx) && $u($uid['a'])['xp'] === (int)round(30 * $bx) && $u($uid['c'])['xp'] === (int)round(10 * $bx)
+    && ($pr['xp_iniciante'] ?? 0) === (int)(config('iniciante')['bonus_xp'] ?? 0), 'XP: +30 na vitória, +10 na derrota (mais o bônus do iniciante)');
 ok((int)db()->query("SELECT jogos_temporada FROM usuarios WHERE id = {$uid['a']}")->fetchColumn() === 0, 'casual não conta jogo do ranqueado');
 
 // casual: computador para qualquer divisão depois de 30 s
