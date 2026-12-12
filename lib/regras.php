@@ -485,7 +485,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         $log['m'] = $r['motivo']; // mestra, grupo_a, empate
     }
     if ($x = regras_bonus_decisivos($c1, $c2, $atrib, $d, $mods, $r)) {
-        $log['x'] = $x; // bônus presentes na rodada e os que decidiram o resultado (equilíbrio no painel)
+        $log['bd'] = $x; // bônus presentes na rodada e os que decidiram o resultado (equilíbrio no painel)
     }
     $e['log'][] = $log;
     array_unshift($e['historico'], [$e['rodada'], $jogador, $atribId, $id1, $id2, $venc]);

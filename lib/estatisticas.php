@@ -55,7 +55,7 @@ function stat_registrar(array $p): void
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?)');
     foreach ($e['log'] as $l) {
         $r->execute([$p['id'], $agora, $modo, $l['c'][0], $l['c'][1], $l['a'], (int)$l['e'], (int)$l['v'], $h2, $l['g'] ? json_encode($l['g']) : null,
-            $l['m'] ?? null, !empty($l['x']) ? json_encode($l['x']) : null]);
+            ($l['m'] ?? 'atributo') === 'atributo' ? null : $l['m'], !empty($l['bd']) ? json_encode($l['bd']) : null]);
     }
 }
 

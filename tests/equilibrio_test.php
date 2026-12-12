@@ -91,7 +91,7 @@ ok($det['partidas'] >= 60, "simular com uma carta: ela aparece em {$det['partida
 
 // 6) partida normal também grava o que decidiu a rodada
 $e = sim_partida(sim_deck('tema'), sim_deck('livre'));
-ok(!empty($e['fim']) && count(array_filter($e['log'], fn($l) => isset($l['x']))) > 0, 'log da partida tem os bônus de cada rodada');
+ok(!empty($e['fim']) && count(array_filter($e['log'], fn($l) => isset($l['bd']))) > 0, 'log da partida tem os bônus de cada rodada');
 
 ok(sim_apagar() > 0 && sim_total() === 0, 'apagar simulações');
 echo $falhas ? "\n$falhas FALHA(S)\n" : "\nTudo certo.\n";
