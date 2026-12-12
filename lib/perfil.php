@@ -253,7 +253,7 @@ function pf_historico(int $uid, int $n = 20): array
         if (!empty($e['tutorial'])) {
             $op = '🎓 Treinador';
         }
-        $modo = !empty($e['tutorial']) ? '🎓 Tutorial' : ($h ? '📖 ' . $h['anime'] . ' · fase ' . $h['fase']
+        $modo = !empty($e['tutorial']) ? '🎓 Tutorial' : ($h ? (!empty($h['crossover']) ? '⚔️ Chefe · ' . $h['crossover']['evento_nome'] : '📖 ' . $h['anime'] . ' · fase ' . $h['fase'])
             : (!empty($e['treino']) ? '🏋️ Treino · ' . $e['treino']['anime'] : (!empty($e['casual']) ? '🎮 Online casual'
             : (['ia' => '🤖 Batalha', 'online' => '⚔️ Ranqueado', 'sala' => '🤝 Sala'][$p['modo']] ?? $p['modo']))));
         if (!empty($e['treino'])) {
@@ -263,7 +263,7 @@ function pf_historico(int $uid, int $n = 20): array
         $r[] = ['id' => (int)$p['id'], 'quando' => $p['atualizado_em'], 'modo' => $modo, 'oponente' => $op ?? '?',
             'resultado' => $v === 0 ? 'empate' : ($v === $lado ? 'vitoria' : 'derrota'), 'motivo' => $fim['motivo'] ?? '',
             'rodadas' => (int)($e['stats'][(string)$lado]['rodadas'] ?? 0), 'rodadas_dele' => (int)($e['stats'][(string)(3 - $lado)]['rodadas'] ?? 0),
-            'moedas' => (int)($pr['moedas'] ?? 0), 'pontos' => (int)($pr['pontos'] ?? 0)];
+            'moedas' => (int)($pr['moedas'] ?? 0), 'pontos' => (int)($pr['pontos'] ?? 0), 'replay' => !empty($e['log'])];
     }
     return $r;
 }

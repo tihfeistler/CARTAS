@@ -35,7 +35,15 @@ function responder(array $dados, int $status = 200): void
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
-    echo json_encode($dados, JSON_UNESCAPED_UNICODE);
+    $json = (string)json_encode($dados, JSON_UNESCAPED_UNICODE);
+    // Compactado (gzip): o catálogo de cartas cai de ~900 KB para ~120 KB, o que pesa muito no celular.
+    if (strlen($json) > 2048 && function_exists('gzencode') && !ini_get('zlib.output_compression') && !headers_sent()
+        && stripos((string)($_SERVER['HTTP_ACCEPT_ENCODING'] ?? ''), 'gzip') !== false) {
+        header('Content-Encoding: gzip');
+        header('Vary: Accept-Encoding');
+        $json = (string)gzencode($json, 5);
+    }
+    echo $json;
     exit;
 }
 

@@ -94,8 +94,32 @@ try {
     if (!in_array('tags', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // grupos (organizações) da carta
         $pdo->exec('ALTER TABLE cartas ADD COLUMN tags VARCHAR(500) NULL');
     }
+    // Equilíbrio (12/12): o que decidiu cada rodada (bônus, Mestre) e quem começou a partida
+    if (!in_array('bonus', $pdo->query('SHOW COLUMNS FROM stat_rodadas')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE stat_rodadas ADD COLUMN motivo VARCHAR(10) NULL, ADD COLUMN bonus VARCHAR(160) NULL');
+    }
+    if (!in_array('comecou', $pdo->query('SHOW COLUMNS FROM stat_partidas')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE stat_partidas ADD COLUMN comecou TINYINT NULL');
+    }
     if (!in_array('evento_id', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // missões de evento temático
         $pdo->exec('ALTER TABLE missoes ADD COLUMN evento_id INT NULL, ADD KEY (evento_id)');
+    }
+    if (!in_array('premio_fichas', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // crossover: fichas do evento
+        $pdo->exec('ALTER TABLE missoes ADD COLUMN premio_fichas INT NOT NULL DEFAULT 0');
+    }
+    $colsEt = $pdo->query('SHOW COLUMNS FROM eventos_tema')->fetchAll(PDO::FETCH_COLUMN);
+    foreach (['crossover' => 'TINYINT(1) NOT NULL DEFAULT 0', 'ficha_nome' => "VARCHAR(30) NOT NULL DEFAULT ''", 'ficha_emblema' => "VARCHAR(8) NOT NULL DEFAULT ''"] as $col => $tipo) {
+        if (!in_array($col, $colsEt, true)) {
+            $pdo->exec("ALTER TABLE eventos_tema ADD COLUMN $col $tipo");
+        }
+    }
+    // pacote único antigo do evento vira o 1º da lista de pacotes do evento (aba Evento da Loja)
+    $pdo->exec("INSERT INTO evento_pacotes (evento_id, nome, preco, qtd, garantia, chance)
+        SELECT id, IF(pacote_nome = '', CONCAT('Pacote ', nome), pacote_nome), pacote_preco, pacote_qtd, pacote_garantia, pacote_chance
+        FROM eventos_tema WHERE pacote = 1 AND id NOT IN (SELECT evento_id FROM evento_pacotes)");
+    $pdo->exec('UPDATE eventos_tema SET pacote = 0 WHERE pacote = 1');
+    if (!in_array('exclusiva', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // carta só de evento
+        $pdo->exec('ALTER TABLE cartas ADD COLUMN exclusiva TINYINT(1) NOT NULL DEFAULT 0');
     }
     if (!in_array('atualizacao_id', $pdo->query('SHOW COLUMNS FROM carta_ajustes')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE carta_ajustes ADD COLUMN atualizacao_id INT NULL');
@@ -131,6 +155,9 @@ try {
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
     if ($itT = $c['login_diario_extra']['avatar'] ?? null) { // avatar exclusivo de quem entra muitos dias
+        $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
+    }
+    if ($itT = $c['iniciante']['avatar'] ?? null) { // avatar exclusivo da formatura do Passe de Iniciante
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
     if ($itT = $c['torneio']['avatar_campeao'] ?? null) { // avatar exclusivo do campeão do torneio
@@ -279,6 +306,11 @@ try {
     require_once __DIR__ . '/lib/visual.php';
     $nAv = visual_avatares_animes();
     echo 'Avatares: ' . $pdo->query("SELECT COUNT(*) FROM itens_visuais WHERE tipo = 'avatar'")->fetchColumn() . ($nAv ? " ($nAv novos de animes)" : '') . ".\n";
+    // Miniaturas das imagens (celular e cartas pequenas): cria as que faltam por até 20 s; as outras saem na hora em que alguém abrir.
+    require_once __DIR__ . '/lib/cartas.php';
+    $mini = imagem_mini_todas(20);
+    echo $mini['suportado'] ? "Miniaturas das cartas: {$mini['feitas']} criadas" . ($mini['faltam'] ? ", {$mini['faltam']} ficam para depois (rode de novo ou deixe o jogo criar)" : '') . ".\n"
+        : "Miniaturas das cartas: o PHP está sem a extensão GD. Entre como admin e abra http://localhost/cartas/miniaturas.html (o navegador faz as miniaturas).\n";
     // Eventos, missões e campeonatos de exemplo: instalar.php?exemplos=1 (ou: php instalar.php exemplos=1). Não repete os que já existem.
     if ($cli ? in_array('exemplos=1', $argv, true) : !empty($_GET['exemplos'])) {
         $criados = 0;

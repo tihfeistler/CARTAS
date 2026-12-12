@@ -51,10 +51,11 @@ function desenharPerfil(p) {
     </div>
     <div class="painel pf-conq" id="pf-conq"></div>
     ${p.proprio ? `<div class="painel"><h3>Últimas partidas</h3>
-      ${p.historico.length ? `<table class="ranking pf-hist"><tr><th>Quando</th><th>Modo</th><th>Contra</th><th>Resultado</th><th>Rodadas</th><th>Prêmio</th></tr>
+      ${p.historico.length ? `<table class="ranking pf-hist"><tr><th>Quando</th><th>Modo</th><th>Contra</th><th>Resultado</th><th>Rodadas</th><th>Prêmio</th><th></th></tr>
       ${p.historico.map((h) => `<tr class="res-${h.resultado}"><td>${dataBR(h.quando)}</td><td>${esc(h.modo)}</td><td>${esc(h.oponente)}</td>
         <td><b>${RES_NOME[h.resultado]}</b>${h.motivo && h.motivo !== 'cartas' && h.motivo !== 'rodadas' ? ` <small>(${esc(MOTIVOS[h.motivo] || h.motivo)})</small>` : ''}</td>
-        <td>${h.rodadas} × ${h.rodadas_dele}</td><td>🪙 ${h.moedas}${h.pontos ? ` · ${h.pontos > 0 ? '+' : ''}${h.pontos} pts` : ''}</td></tr>`).join('')}</table>` : '<p class="sub">Nenhuma partida terminada ainda.</p>'}
+        <td>${h.rodadas} × ${h.rodadas_dele}</td><td>🪙 ${h.moedas}${h.pontos ? ` · ${h.pontos > 0 ? '+' : ''}${h.pontos} pts` : ''}</td>
+        <td>${h.replay ? `<a class="botao rp-bt" href="#replay/${h.id}" title="Rever a partida rodada a rodada">▶ Replay</a>` : ''}</td></tr>`).join('')}</table>` : '<p class="sub">Nenhuma partida terminada ainda.</p>'}
     </div>` : ''}
   </section>`;
   tela.querySelectorAll('[data-usar-av]').forEach((b) => (b.onclick = async () => {

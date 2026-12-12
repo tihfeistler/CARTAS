@@ -31,7 +31,16 @@ api(function (string $acao, array $in, string $metodo) {
     $uid = usuario_id();
     switch ($acao) {
         case 'pacotes':
-            return ['pacotes' => array_values(pacotes()), 'destaque' => dq_atual(), 'eventos_tema' => et_ativos(), 'animes' => array_keys(dq_animes())];
+            return ['pacotes' => array_values(pacotes()), 'destaque' => dq_atual(), 'eventos_tema' => et_ativos(), 'animes' => array_keys(dq_animes()),
+                'eventos_loja' => et_loja_evento($uid)]; // aba Evento: pacotes e visuais dos eventos ativos
+
+        case 'comprar_visual_evento': // arena, verso ou avatar à venda no evento (moedas)
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            et_comprar_visual($uid, (int)($in['evento'] ?? 0), (string)($in['tipo'] ?? ''), (string)($in['id'] ?? ''));
+            visual_escolher($uid, (string)$in['tipo'], (string)$in['id']); // já passa a usar
+            return ['eventos_loja' => et_loja_evento($uid), 'usuario' => usuario($uid)];
 
         case 'definir_destaque': // admin troca o anime da semana
             if ($metodo !== 'POST') {

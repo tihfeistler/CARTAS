@@ -81,7 +81,8 @@ function admin_carta(array $in): array
         'titulo' => $titulo,
         'raridade' => $rar,
         'grupo' => $grupo,
-        'mestra' => !empty($in['mestra']) ? 1 : 0,
+        'mestra' => !empty($in['mestra']) && empty($in['exclusiva']) ? 1 : 0, // carta exclusiva de evento não pode ser Mestre
+        'exclusiva' => !empty($in['exclusiva']) ? 1 : 0, // só sai em evento (chefe, loja do evento, missão, prêmio final)
         'descricao' => admin_texto($in['descricao'] ?? '', 255, 'descrição', false),
         'elemento' => $el,
         'habilidade' => json_encode($hab, JSON_UNESCAPED_UNICODE),
@@ -215,6 +216,25 @@ api(function (string $acao, array $in, string $metodo) {
             $dias = max(0, min(3650, (int)($_GET['dias'] ?? $in['dias'] ?? 30)));
             return stat_relatorio($modo, $dias, !empty($_GET['todos'] ?? $in['todos'] ?? '')) + ['importadas' => $importadas, 'modos' => STAT_MODOS];
 
+        case 'equilibrio': // alertas: o que está forte ou fraco demais, bônus que decidem rodadas, Mestre, quem começa
+            require_once __DIR__ . '/../lib/simulador.php';
+            $modo = (string)($_GET['modo'] ?? 'valendo');
+            return stat_alertas($modo, max(0, min(3650, (int)($_GET['dias'] ?? 30))), !empty($_GET['todos']) || $modo === 'simulacao')
+                + ['simuladas' => sim_total(), 'simulacao_max' => (int)(config('balanceamento')['simulacao_max'] ?? 10000)];
+
+        case 'simular': // computador x computador, gravado como modo "simulacao"
+            $post();
+            require_once __DIR__ . '/../lib/simulador.php';
+            @set_time_limit(60);
+            return sim_rodar((int)($in['n'] ?? 200), ['decks' => (string)($in['decks'] ?? 'misto'), 'nivel' => (string)($in['nivel'] ?? 'dificil'),
+                'estrelas' => !empty($in['estrelas']), 'carta' => ($in['carta'] ?? '') !== '' ? (string)$in['carta'] : null,
+                'anime' => (string)($in['anime'] ?? '')], 8.0);
+
+        case 'simular_apagar':
+            $post();
+            require_once __DIR__ . '/../lib/simulador.php';
+            return ['apagadas' => sim_apagar()];
+
         case 'estatisticas_detalhe': // cruzamento de uma carta ou de um anime
             $tipo = ($_GET['tipo'] ?? '') === 'anime' ? 'anime' : 'carta';
             return stat_detalhe($tipo, (string)($_GET['id'] ?? ''), (string)($_GET['modo'] ?? 'valendo'),
@@ -336,9 +356,9 @@ api(function (string $acao, array $in, string $metodo) {
             $codigo = ((int)$st->fetchColumn() + 1) . $k['grupo'];
             $pers = trim((string)($in['personagem'] ?? '')) ?: $id;
             db()->prepare('INSERT INTO cartas (id, codigo, grupo, nome, versao, personagem, titulo, raridade, mestra, descricao, elemento, habilidade,
-                busca, visual, valores, ativa, criada_admin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)')
+                busca, visual, valores, ativa, criada_admin, exclusiva) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?)')
                 ->execute([$id, $codigo, $k['grupo'], $k['nome'], $k['versao'], $pers, $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
-                    $k['elemento'], $k['habilidade'], trim($k['nome'] . ' ' . ($k['versao'] ?? '')), $k['visual'], $k['valores']]);
+                    $k['elemento'], $k['habilidade'], trim($k['nome'] . ' ' . ($k['versao'] ?? '')), $k['visual'], $k['valores'], $k['exclusiva']]);
             an_definir_arco([$id], (string)($in['arco'] ?? ''));
             if (isset($in['tags'])) {
                 gr_definir([$id], $in['tags']);
@@ -364,9 +384,9 @@ api(function (string $acao, array $in, string $metodo) {
                 $codigo = ((int)$st->fetchColumn() + 1) . $k['grupo'];
             }
             db()->prepare('UPDATE cartas SET codigo = ?, grupo = ?, nome = ?, versao = ?, titulo = ?, raridade = ?, mestra = ?, descricao = ?,
-                elemento = ?, habilidade = ?, valores = ? WHERE id = ?')
+                elemento = ?, habilidade = ?, valores = ?, exclusiva = ? WHERE id = ?')
                 ->execute([$codigo, $k['grupo'], $k['nome'], $k['versao'], $k['titulo'], $k['raridade'], $k['mestra'], $k['descricao'],
-                    $k['elemento'], $k['habilidade'], $k['valores'], $id]);
+                    $k['elemento'], $k['habilidade'], $k['valores'], $k['exclusiva'], $id]);
             an_definir_arco([$id], (string)($in['arco'] ?? ''));
             if (isset($in['tags'])) {
                 gr_definir([$id], $in['tags']);
@@ -541,7 +561,8 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
 
         case 'eventos_tema':
-            return ['eventos' => et_admin_lista(), 'objetivos' => OBJETIVOS];
+            return ['eventos' => et_admin_lista(), 'objetivos' => OBJETIVOS, 'desenhos' => config('desenhos') ?? [], 'classes' => array_keys(gr_lista()),
+                'regras' => CX_TIPOS_REGRA, 'regras_atributo' => CX_REGRA_ATRIB];
 
         case 'salvar_evento_tema':
             $post();
@@ -557,8 +578,10 @@ api(function (string $acao, array $in, string $metodo) {
                     falhar("Anime não encontrado: $a");
                 }
             }
-            if (count($animes) > 6) {
-                falhar('No máximo 6 animes por evento.');
+            $crossover = !empty($in['crossover']);
+            $maxAnimes = $crossover ? 12 : 6; // crossover junta mais universos (animes e desenhos)
+            if (count($animes) > $maxAnimes) {
+                falhar("No máximo $maxAnimes animes por evento" . ($crossover ? '.' : ' (marque Crossover para juntar até 12).'));
             }
             $existe = fn($c) => $c === null || db()->query('SELECT 1 FROM cartas WHERE id = ' . db()->quote($c))->fetchColumn();
             $cartaFinal = trim((string)($in['final_carta'] ?? '')) ?: null;
@@ -586,7 +609,9 @@ api(function (string $acao, array $in, string $metodo) {
                 'pacote' => $pacote ? 1 : 0, 'pacote_nome' => admin_texto($in['pacote_nome'] ?? '', 80, 'nome do pacote', false),
                 'pacote_preco' => $num('pacote_preco', 50, 10000, 400), 'pacote_qtd' => $num('pacote_qtd', 1, 10, 5),
                 'pacote_chance' => $num('pacote_chance', 10, 100, 70), 'pacote_garantia' => $garantia,
-                'final_moedas' => $num('final_moedas', 0, 100000), 'final_carta' => $cartaFinal, 'final_item' => $itemFinal];
+                'final_moedas' => $num('final_moedas', 0, 100000), 'final_carta' => $cartaFinal, 'final_item' => $itemFinal,
+                'crossover' => $crossover ? 1 : 0, 'ficha_nome' => admin_texto($in['ficha_nome'] ?? '', 30, 'nome das fichas', false),
+                'ficha_emblema' => mb_substr(trim((string)($in['ficha_emblema'] ?? '')), 0, 4)];
             $missoes = [];
             foreach (array_slice((array)($in['missoes'] ?? []), 0, 12) as $m) {
                 $obj = (string)($m['objetivo'] ?? '');
@@ -601,9 +626,53 @@ api(function (string $acao, array $in, string $metodo) {
                     falhar('Carta do prêmio de missão não encontrada.');
                 }
                 $missoes[] = ['id' => (int)($m['id'] ?? 0), 'titulo' => admin_texto($m['titulo'] ?? '', 80, 'título da missão'), 'objetivo' => $obj,
-                    'meta' => max(1, min(10000, (int)($m['meta'] ?? 1))), 'premio_moedas' => max(0, min(100000, (int)($m['premio_moedas'] ?? 0))), 'premio_carta' => $carta];
+                    'meta' => max(1, min(10000, (int)($m['meta'] ?? 1))), 'premio_moedas' => max(0, min(100000, (int)($m['premio_moedas'] ?? 0))), 'premio_carta' => $carta,
+                    'premio_fichas' => max(0, min(100000, (int)($m['premio_fichas'] ?? 0)))];
             }
-            $id = et_salvar(!empty($in['id']) ? (int)$in['id'] : null, $d, $missoes);
+            // Crossover: chefes com regras próprias e loja do evento (sem as listas no pedido, ficam como estão)
+            $mexeCx = array_key_exists('chefes', $in) || array_key_exists('loja', $in);
+            $chefes = $mexeCx ? cx_validar_chefes((array)($in['chefes'] ?? []), $animes) : null;
+            $loja = $mexeCx ? cx_validar_loja((array)($in['loja'] ?? [])) : null;
+            if (in_array(true, array_map(fn($m) => in_array($m['objetivo'], ['enfrentar_chefe', 'vencer_chefe'], true), $missoes), true) && $mexeCx && !$chefes) {
+                falhar('Missões de chefe precisam de pelo menos um chefe no evento.');
+            }
+            // Aba Evento da Loja: pacotes do evento e arenas/versos/avatares à venda com moedas (sem as listas no pedido, ficam como estão)
+            $pacotesEv = null;
+            if (array_key_exists('pacotes', $in)) {
+                $pacotesEv = [];
+                foreach (array_slice((array)$in['pacotes'], 0, 6) as $i => $pc) {
+                    $pAnimes = array_values(array_unique(array_filter(array_map(fn($a) => trim((string)$a), (array)($pc['animes'] ?? [])))));
+                    foreach ($pAnimes as $a) {
+                        if (!in_array($a, $todos, true)) {
+                            falhar("Pacote do evento: anime não encontrado ($a).");
+                        }
+                    }
+                    if (!$pAnimes && !$animes) {
+                        falhar('Os pacotes do evento precisam de pelo menos um anime (no evento ou no próprio pacote).');
+                    }
+                    $gar = (string)($pc['garantia'] ?? 'rara');
+                    if (!in_array($gar, ET_GARANTIAS, true)) {
+                        falhar('Garantia do pacote inválida.');
+                    }
+                    $pacotesEv[] = ['id' => (int)($pc['id'] ?? 0), 'nome' => admin_texto($pc['nome'] ?? '', 80, 'nome do pacote ' . ($i + 1)),
+                        'descricao' => admin_texto($pc['descricao'] ?? '', 255, 'descrição', false), 'preco' => max(10, min(100000, (int)($pc['preco'] ?? 400))),
+                        'qtd' => max(1, min(10, (int)($pc['qtd'] ?? 5))), 'garantia' => $gar,
+                        'chance' => !empty($pc['so_evento']) ? 100 : max(10, min(99, (int)($pc['chance'] ?? 70))), 'animes' => $pAnimes];
+                }
+            }
+            $visuaisEv = null;
+            if (array_key_exists('visuais_venda', $in)) {
+                $visuaisEv = [];
+                foreach (array_slice((array)$in['visuais_venda'], 0, 24) as $v) {
+                    $it = et_item((string)($v['ref'] ?? ''));
+                    if (!$it) {
+                        falhar('Item à venda no evento não encontrado.');
+                    }
+                    $visuaisEv[$it['tipo'] . ':' . $it['id']] = ['tipo' => $it['tipo'], 'id' => $it['id'], 'preco' => max(0, min(1000000, (int)($v['preco'] ?? 0)))];
+                }
+                $visuaisEv = array_values($visuaisEv);
+            }
+            $id = et_salvar(!empty($in['id']) ? (int)$in['id'] : null, $d, $missoes, $chefes, $loja, $pacotesEv, $visuaisEv);
             return ['id' => $id, 'eventos' => et_admin_lista()];
 
         case 'apagar_evento_tema':
@@ -622,7 +691,7 @@ api(function (string $acao, array $in, string $metodo) {
         case 'salvar_missao':
             $post();
             $obj = (string)($in['objetivo'] ?? '');
-            if (!isset(OBJETIVOS[$obj]) || in_array($obj, ['jogar_tema', 'vencer_tema'], true)) {
+            if (!isset(OBJETIVOS[$obj]) || in_array($obj, ['jogar_tema', 'vencer_tema', 'enfrentar_chefe', 'vencer_chefe'], true)) {
                 falhar('Objetivo inválido.');
             }
             $carta = trim((string)($in['premio_carta'] ?? '')) ?: null;
@@ -690,7 +759,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array

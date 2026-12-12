@@ -17,6 +17,19 @@ $config = [
     // Pontos do deck: cada carta custa pela raridade; o deck inteiro não pode passar do limite.
     'deck_max_divinas' => 1,
     'golpe_max' => 10,  // teto do bônus % de um golpe (golpes acima disso são cortados)
+    // ----- Equilíbrio (painel › Estatísticas › Alertas): quando uma carta, golpe ou bônus acende alerta.
+    // A carta é comparada com a média da PRÓPRIA raridade (uma comum não precisa vencer 50%), e só acende
+    // quando a diferença passa da margem mesmo contando a sorte (intervalo de confiança de 95%).
+    'balanceamento' => [
+        'margem' => 8,          // pontos de % acima/abaixo do esperado
+        'min_rodadas' => 30,    // carta, anime ou golpe com menos rodadas que isso não é julgado
+        'passo_max' => 3,       // a sugestão mexe no máximo isso por atributo (cuidado para não exagerar)
+        // % das rodadas em que o bônus estava presente e mudou o resultado (acima disso: bônus forte demais)
+        'decide_max' => ['sinergia' => 6, 'estrelas' => 6, 'elemento' => 15, 'golpe' => 35, 'regra' => 30],
+        'mestre_max' => 15,     // % de todas as rodadas decididas pela carta Mestre
+        'comeca_max' => 58,     // % de vitória de quem começa a partida
+        'simulacao_max' => 10000, // partidas simuladas guardadas no máximo (apague para rodar mais)
+    ],
     'max_rodadas' => 40,           // depois disso vence quem tiver mais cartas
     // Energia: +1 a cada N rodadas para os dois; quem perde X rodadas seguidas ganha +1 extra a cada derrota seguida
     // a partir da X-ésima (2ª, 3ª, 4ª...). Vencer uma rodada zera a sequência. Empate não muda a sequência.
@@ -31,6 +44,10 @@ $config = [
     // pelo computador: nome comum, pontos parecidos (±60) e deck da mesma força. Vale pontos do ranqueado normalmente.
     'fila' => ['faixa_inicial' => 100, 'faixa_ate' => 400, 'seg_parecido' => 15, 'seg_abrir' => 30,
         'bot_ate_pontos' => 2200, 'bot_variacao_pontos' => 60],
+    // ----- Replay: rever partidas que acabaram (Perfil > Últimas partidas e Ranking > Partidas do topo) -----
+    // top = quantos primeiros do ranking entram em "Partidas do topo" (além de todo Grão-Mestre);
+    // dias = até quantos dias atrás; lista = quantas partidas aparecem.
+    'replay' => ['top' => 10, 'dias' => 14, 'lista' => 20],
     // ----- Ranqueado (partidas Online): temporadas, divisões pelos pontos e prêmios no fim da temporada -----
     'ranqueado' => [
         'dias' => 30,                 // duração de uma temporada
@@ -133,6 +150,8 @@ $config = [
     // ----- Sinergia: cartas do mesmo anime no deck -> % a mais em todos os atributos dessas cartas.
     // Regra do Tiago (10/12): só esses degraus. Anime: 3-5 cartas 1%, 6-11 cartas 2%, deck todo (12) 3%.
     'sinergia' => [3 => 1, 6 => 2, 12 => 3],  // cartas do mesmo anime no deck => bônus %
+    // Coleções de desenhos animados (atalho "só desenhos" na regra de entrada dos chefes de evento)
+    'desenhos' => ['Nickelodeon', 'Cartoon Network', 'Disney', 'Warner Bros.', 'Clássicos dos Anos 80'], // 12/12: coleções por estúdio
     'sinergia_grupo' => [3 => 1, 6 => 2],     // cartas do mesmo grupo (Akatsuki, Kage...) => bônus % para as cartas do grupo (6 ou mais = 2%)
     'sinergia_teto' => 5,                     // soma de anime + grupos numa carta nunca passa disso (%)
     // ----- Fusão (estrelas): 3 cartas iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
@@ -230,6 +249,59 @@ $config = [
             365 => ['moedas' => 2000, 'carta' => 'mitica'],
         ],
         'avatar' => ['avatar', 'av-fiel', 'Presença de Ferro', '📆', '#38bdf8', '#0c1a33'],
+    ],
+    // Passe de Iniciante (lib/iniciante.php): grátis, para contas novas, do nível 1 ao 'ate_nivel'. Cada etapa libera no
+    // nível dela e tem missões de primeiros passos (moedas + XP ao resgatar); com todas resgatadas abre o baú da etapa.
+    // A última etapa (formatura) pede o nível final e as etapas anteriores: dá moedas, o avatar e uma carta da raridade
+    // 'carta_final' à escolha entre 3. Enquanto o passe está aberto e o jogador está abaixo do nível final, as partidas
+    // dão 'bonus_xp' % a mais de XP. Contas que já estavam no nível final quando o passe chegou não entram.
+    // Missão: [id, objetivo, meta, moedas, xp, texto, atalho]. Objetivos: os das missões (vencer_ia, abrir_pacote...),
+    // mais 'tutorial' e 'mestre' (já feitos ou não), 'login' (dias de login diário no total) e 'deck' (salvar um deck).
+    'iniciante' => [
+        'ate_nivel' => 10, 'bonus_xp' => 50, 'carta_final' => 'lendaria', 'opcoes_final' => 3,
+        'avatar' => ['avatar', 'av-aprendiz', 'Aprendiz Formado', '🎓', '#facc15', '#1e1b4b'],
+        'etapas' => [
+            1 => ['nome' => 'Boas-vindas', 'icone' => '👋', 'premio' => ['moedas' => 100], 'missoes' => [
+                ['tutorial', 'tutorial', 1, 50, 30, 'Termine o Tutorial (partida guiada)', 'tutorial'],
+                ['mestre', 'mestre', 1, 30, 20, 'Escolha sua carta Mestre de boas-vindas', 'lobby'],
+                ['pacote1', 'abrir_pacote', 1, 40, 20, 'Abra seu 1º pacote na Loja', 'loja'],
+            ]],
+            2 => ['nome' => 'Primeira vitória', 'icone' => '🤖', 'premio' => ['moedas' => 150], 'missoes' => [
+                ['batalha1', 'vencer_ia', 1, 50, 30, 'Vença 1 Batalha contra o computador', 'ia'],
+                ['deck', 'deck', 1, 30, 20, 'Monte ou edite um deck em Meu deck', 'deck'],
+                ['login1', 'login', 1, 30, 20, 'Pegue o prêmio do login diário', 'login'],
+            ]],
+            3 => ['nome' => 'Golpes e sinergia', 'icone' => '⚡', 'premio' => ['moedas' => 100, 'carta' => 'rara'], 'missoes' => [
+                ['golpes3', 'usar_golpe', 3, 40, 30, 'Use 3 golpes nas partidas', 'ia'],
+                ['sinergia5', 'sinergia', 5, 40, 30, 'Vença 5 rodadas com bônus de sinergia', 'deck'],
+                ['vencer3', 'vencer', 3, 50, 30, 'Vença 3 partidas', 'ia'],
+            ]],
+            4 => ['nome' => 'Modo História', 'icone' => '📖', 'premio' => ['moedas' => 200], 'missoes' => [
+                ['hist2', 'vencer_historia', 2, 60, 40, 'Vença 2 fases do Modo História', 'historia'],
+                ['login3', 'login', 3, 50, 30, 'Pegue o prêmio do login diário em 3 dias', 'login'],
+            ]],
+            5 => ['nome' => 'Primeiro Online', 'icone' => '⚔️', 'premio' => ['moedas' => 150, 'carta' => 'epica'], 'missoes' => [
+                ['online1', 'vencer_online', 1, 80, 50, 'Vença 1 partida Online (ranqueado ou casual)', 'online'],
+                ['rodadas60', 'rodadas', 60, 60, 40, 'Vença 60 rodadas', 'ia'],
+            ]],
+            6 => ['nome' => 'Coleção', 'icone' => '📚', 'premio' => ['moedas' => 250], 'missoes' => [
+                ['pacote3', 'abrir_pacote', 3, 60, 30, 'Abra 3 pacotes', 'loja'],
+                ['fusao1', 'evoluir', 1, 60, 40, 'Faça sua 1ª fusão (3 cartas iguais viram 1★)', 'repetidas'],
+            ]],
+            7 => ['nome' => 'Rumo aos chefes', 'icone' => '🐉', 'premio' => ['moedas' => 250], 'missoes' => [
+                ['hist5', 'vencer_historia', 5, 80, 50, 'Vença 5 fases do Modo História', 'historia'],
+                ['vencer10', 'vencer', 10, 80, 50, 'Vença 10 partidas', 'ia'],
+            ]],
+            8 => ['nome' => 'Ranqueado', 'icone' => '🏆', 'premio' => ['moedas' => 150, 'carta' => 'epica'], 'missoes' => [
+                ['rank2', 'vencer_ranqueado', 2, 100, 50, 'Vença 2 partidas ranqueadas', 'online'],
+                ['golpes15', 'usar_golpe', 15, 60, 30, 'Use 15 golpes nas partidas', 'ia'],
+            ]],
+            9 => ['nome' => 'Desafio', 'icone' => '🔥', 'premio' => ['moedas' => 300], 'missoes' => [
+                ['dificil1', 'vencer_dificil', 1, 100, 50, 'Vença 1 Batalha no difícil', 'ia'],
+                ['login7', 'login', 7, 80, 40, 'Pegue o prêmio do login diário em 7 dias', 'login'],
+            ]],
+            10 => ['nome' => 'Formatura', 'icone' => '🎓', 'premio' => ['moedas' => 500, 'avatar' => 'av-aprendiz'], 'missoes' => []],
+        ],
     ],
     'venda_repetida' => [          // moedas por carta repetida vendida
         'comum' => 5, 'incomum' => 12, 'rara' => 30, 'epica' => 80, 'lendaria' => 250, 'mitica' => 700, 'divina' => 2000,

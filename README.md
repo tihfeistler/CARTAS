@@ -92,6 +92,11 @@ Os nomes dos personagens pertencem aos seus autores e estúdios. Os atributos fo
 - **Cartas**: ver todas (inclusive desativadas), criar carta nova (com prévia), editar e ativar/desativar. Cartas criadas no painel não são apagadas pelo `instalar.php`; já as edições em cartas do `cartas.json` voltam ao original quando ele roda de novo.
 - **Enviar cartas**: carta e/ou moedas para um ou mais jogadores (ou todos), com mensagem. O jogador vê um aviso de presente ao abrir o início.
 - **Eventos**: com início e fim; moedas extras nas partidas (%) ou desconto nos pacotes (%). Aparecem no início.
+- **Eventos temáticos e crossover** (aba 🎪 Eventos temáticos): datas, animes, pacote, bônus, missões e prêmio final. Marque **⚔️ Crossover** para juntar até 12 animes e desenhos. Cada evento pode ter:
+  - **Chefes**: carta do chefe, deck (o que faltar completa sozinho), nível, estrelas das cartas, até 4 regras (as do Modo História e "chefe mais forte em tudo"), **regra de entrada** do deck do jogador (só tais animes/desenhos, classes, elementos, raridade máxima, quantas cartas precisam cumprir), tentativas por dia, "só depois do anterior", falas e prêmios (1ª vitória: moedas, carta, avatar/verso/arena, fichas; depois: fichas por vitória).
+  - **Fichas e loja do evento**: moeda própria (nome e emblema), ganha nos chefes e nas missões (campo Fichas; objetivos "Enfrentar/Vencer chefes do evento"). A loja vende cartas, avatares/versos/arenas e moedas por fichas, com limite por jogador. Só abre durante o evento.
+  - **Cartas exclusivas de evento**: em Cartas, marque "Exclusiva de evento". Ela não sai em pacotes, no computador, na História nem nos álbuns: só como prêmio de evento.
+  - Teste: `php tests/crossover_test.php http://127.0.0.1:8099`
 - **Missões**: objetivo (jogar, vencer, vencer o computador, vencer no online, abrir pacotes), quantidade, prêmio em moedas e/ou carta, prazo opcional. O jogador resgata na tela Missões.
 - **Campeonatos**: pontos corridos entre inscritos; partidas online ou em sala entre dois inscritos valem 3 pontos (vitória) e 1 (empate). Ao encerrar, os prêmios vão para os primeiros colocados.
 - Teste: `php tests/admin_test.php http://127.0.0.1:8099`

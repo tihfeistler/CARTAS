@@ -57,6 +57,7 @@ function guiaSecoes() {
         <li><b>🏟️ Torneios</b>: sábado e domingo, chave de 16, prêmio das inscrições.</li></ul>`],
     ['premios', '🪙', 'Moedas e prêmios', `
       <ul><li><b>Partidas</b>: moedas e XP (sobe de nível, até o 40).</li>
+        <li><b>🎓 Passe de Iniciante</b> (contas novas, até o nível 10): 10 etapas com missões de primeiros passos, um baú por etapa e +50% de XP nas partidas. Na formatura, no nível 10, você escolhe 1 carta Lendária entre 3 e ganha o avatar Aprendiz Formado.</li>
         <li><b>📆 Login diário</b>: um prêmio por dia, sequência de 7 dias com carta no 7º. Semanas seguidas e marcos de dias dão prêmios maiores.</li>
         <li><b>🎯 Missões</b>: do dia, da semana e por nível.</li>
         <li><b>🏅 Conquistas</b>: no Perfil, com medalhas de bronze a diamante e moedas em cada nível.</li>

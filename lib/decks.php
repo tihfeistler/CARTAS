@@ -189,7 +189,7 @@ function dk_cartas_para_jogar(int $uid, int $slot): array
  */
 function treino_deck(string $anime): array
 {
-    $cat = catalogo();
+    $cat = catalogo_sorteio();
     $doAnime = array_values(array_filter($cat, fn($c) => $c['titulo'] === $anime));
     if (!$doAnime) {
         falhar('Anime inválido.');

@@ -17,7 +17,7 @@ const TIPOS_ONLINE = {
 function capaCarta(c, cls = '') {
   if (!c) return `<div class="lb-carta vazia ${cls}"><span>?</span></div>`;
   const v = c.visual || {};
-  const fundo = c.imagem ? `background-image:url('${esc(c.imagem)}')` : `background:linear-gradient(160deg,${esc(v.cor1 || '#333')},${esc(v.cor2 || '#555')})`;
+  const fundo = c.imagem ? `background-image:url('${esc(c.mini || c.imagem)}')` : `background:linear-gradient(160deg,${esc(v.cor1 || '#333')},${esc(v.cor2 || '#555')})`;
   return `<div class="lb-carta r-${esc(c.raridade)} ${c.mestra ? 'capita' : ''} ${cls}" style="${fundo}" data-ampliar="${esc(c.id)}">
     ${c.imagem ? '' : `<span class="lb-emb">${esc(v.emblema || '★')}</span>`}
     ${c.mestra ? '<i class="lb-selo">MESTRE</i>' : ''}<b>${esc(c.nome)}</b></div>`;

@@ -65,7 +65,7 @@ function bot_deck(array $deckJogador): array
 {
     $cat = catalogo();
     $grupos = ['n' => [], 'm' => []];
-    foreach ($cat as $c) {
+    foreach (catalogo_sorteio() as $c) {
         $grupos[$c['mestra'] ? 'm' : 'n'][] = ['id' => $c['id'], 'p' => poder_carta($c), 'r' => $c['raridade']];
     }
     $usadas = [];
@@ -116,7 +116,7 @@ function bot_criar(int $pontosJogador): array
     // avatar como o de uma pessoa: às vezes as iniciais, às vezes um avatar de anime ou a arte de uma carta
     $avs = array_keys(array_filter(visual_itens('avatar'), fn($i) => $i['preco'] >= 0));
     $sorte = random_int(1, 10);
-    $cartas = array_keys(array_filter(catalogo(), fn($c) => in_array($c['raridade'], ['rara', 'epica', 'lendaria'], true)));
+    $cartas = array_keys(array_filter(catalogo_sorteio(), fn($c) => in_array($c['raridade'], ['rara', 'epica', 'lendaria'], true)));
     $avatar = $sorte <= 3 || !$avs ? 'inicial' : ($sorte <= 6 && $cartas ? 'carta:' . $cartas[array_rand($cartas)] : $avs[array_rand($avs)]);
     return ['nome' => bot_nome(), 'pontos' => $pontos, 'nivel' => $pontos < 1400 ? 'normal' : 'dificil',
         'verso' => $versos ? $versos[array_rand($versos)] : 'kame', 'avatar' => $avatar];

@@ -352,7 +352,7 @@ function partida_premiar(array &$p): void
             if ($p['modo'] === 'online' && empty($p['estado']['casual'])) {
                 missoes_registrar($uid, 'vencer_ranqueado');
             }
-            if (isset($p['estado']['historia'])) {
+            if (isset($p['estado']['historia']) && empty($p['estado']['historia']['crossover'])) {
                 missoes_registrar($uid, 'vencer_historia');
             }
             if ($p['modo'] === 'ia' && $p['nivel_ia'] === 'dificil') {
@@ -371,23 +371,31 @@ function partida_premiar(array &$p): void
             $moedas += $tut;
         }
         $hist = null;
-        if (isset($p['estado']['historia']) && $lado === 1 && $res === 'vitorias') { // modo história: 1ª vitória na fase
+        $chefe = null;
+        if (!empty($p['estado']['historia']['crossover']) && $lado === 1) { // chefe de evento: prêmios e fichas
+            $chefe = cx_resultado($uid, $p['estado']['historia'], $res === 'vitorias', hist_estrelas($p['estado'], 1));
+            $moedas += $chefe['moedas'] ?? 0;
+            if (!$saiu) {
+                cx_registrar_missoes($uid, (int)$p['estado']['historia']['crossover']['evento'], $res === 'vitorias');
+            }
+        } elseif (isset($p['estado']['historia']) && $lado === 1 && $res === 'vitorias') { // modo história: 1ª vitória na fase
             $hist = hist_vitoria($uid, $p['estado']['historia'], hist_estrelas($p['estado'], 1));
             $moedas += $hist['moedas'];
         }
         db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
         pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
-        [$xp, $subiu, $moedasNivel] = $p['modo'] === 'sala' || $repetida || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
-            ? [0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador
+        [$xp, $subiu, $moedasNivel, $xpIni] = $p['modo'] === 'sala' || $repetida || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
+            ? [0, 0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador (+ bônus do Passe de Iniciante)
         // Passe da temporada: toda partida conta, menos Sala, Tutorial e desistência/abandono.
         $passe = $p['modo'] === 'sala' || $repetida || !empty($p['estado']['tutorial']) || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
             ? null : ps_ganhar($uid, $res);
         $p['estado']['premios'][(string)$lado] = ['moedas' => $moedas, 'pontos' => $pontos]
             + ($repetida ? ['sem_premio' => 'Vocês já jogaram ' . (int)$anti['mesmo_rival_dia'] . ' vezes hoje um contra o outro: esta partida não vale prêmio.'] : [])
-            + ($saiu && $fim['motivo'] === 'desistencia' ? ['sem_premio' => 'Quem desiste não ganha moedas.'] : []) + ($hist ? ['historia' => $hist] : []) + ($dq ? ['destaque' => $dq] : []) + ($ev ? ['evento_tema' => $ev] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
+            + ($saiu && $fim['motivo'] === 'desistencia' ? ['sem_premio' => 'Quem desiste não ganha moedas.'] : []) + ($hist ? ['historia' => $hist] : []) + ($chefe ? ['chefe' => $chefe] : []) + ($dq ? ['destaque' => $dq] : []) + ($ev ? ['evento_tema' => $ev] : []) + (!empty($p['estado']['tutorial']) ? ['tutorial' => $tut] : [])
             + ($p['modo'] === 'online' && !$casual ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : [])
             + ($passe && $passe['pontos'] ? ['passe' => $passe] : [])
+            + ($xpIni ? ['xp_iniciante' => $xpIni] : [])
             + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];
     }
     if ($p['j2'] !== null) {

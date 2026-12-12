@@ -2,7 +2,6 @@
 // Modos: Online casual (só moedas e XP), Treino (nada em jogo), nível do jogador (XP).
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/modos_test.php http://127.0.0.1:8099
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/partida.php';
 
@@ -70,7 +69,8 @@ $ma = $u($uid['a'])['moedas'];
 $v = terminar($pid, $uid['a'], 1);
 $pr = $v['jogo']['fim']['premio'];
 ok($pr['moedas'] === 60 && $pr['pontos'] === 0 && !isset($pr['dif_rival']) && $u($uid['a'])['pontos'] === $pa, 'vitória no casual: 60 moedas, pontos do ranqueado não mudam');
-ok($pr['xp'] === 30 && $u($uid['a'])['xp'] === 30 && $u($uid['c'])['xp'] === 10, 'XP: +30 na vitória, +10 na derrota');
+$xpI = 1 + (int)(config('iniciante')['bonus_xp'] ?? 0) / 100; // Passe de Iniciante: XP a mais até o nível 10
+ok($pr['xp'] === (int)round(30 * $xpI) && $u($uid['a'])['xp'] === (int)round(30 * $xpI) && $u($uid['c'])['xp'] === (int)round(10 * $xpI), 'XP: +30 na vitória, +10 na derrota (com o bônus do Iniciante)');
 ok((int)db()->query("SELECT jogos_temporada FROM usuarios WHERE id = {$uid['a']}")->fetchColumn() === 0, 'casual não conta jogo do ranqueado');
 
 // casual: computador para qualquer divisão depois de 30 s
