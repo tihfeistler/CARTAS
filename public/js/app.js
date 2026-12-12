@@ -392,7 +392,7 @@ async function telaDeck(arg) {
     div.innerHTML = `<div class="dke-caixa">
       <div class="dke-topo"><h3>Escolha até <b>${livres}</b> carta${livres > 1 ? 's' : ''}</h3><button class="dke-x" data-dke-fechar title="Fechar">✕</button></div>
       ${filtroBuscaHTML()}
-      <div class="filtros dke-filtros">
+      <div class="filtros busca dke-filtros">
         <select id="dke-rar"><option value="">Todas as raridades</option>${rars.map((r) => `<option value="${r}">${RARIDADE_NOME[r]}</option>`).join('')}</select>
         <select id="dke-ordem"><option value="forca">Mais fortes primeiro</option><option value="nome">Nome (A-Z)</option><option value="raridade">Raridade</option><option value="anime">Anime</option></select>
       </div>
