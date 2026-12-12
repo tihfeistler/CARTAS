@@ -436,7 +436,11 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
         'na_mesa' => count($mesa),
     ];
     // Registro de todas as rodadas para as estatísticas do painel (carta x carta, atributo, quem venceu, golpes usados)
-    $e['log'][] = ['c' => [$id1, $id2], 'a' => $atribId, 'e' => $jogador, 'v' => $venc, 'g' => $golpesRodada];
+    // Também guarda o necessário para o replay (lib/replay.php): valores com bônus, motivo, bônus, extras, escudo e montes depois da rodada.
+    $e['log'][] = ['c' => [$id1, $id2], 'a' => $atribId, 'e' => $jogador, 'v' => $venc, 'g' => $golpesRodada,
+        'x' => array_map(fn($x) => round((float)$x, 1), $r['valores']), 'm' => $r['motivo'],
+        'b' => array_filter($r['bonus']) ?: null, 'ex' => array_filter($r['extras'] ?? []) ?: null, 's' => $salva ? 1 : 0,
+        'n' => [count($e['montes']['1']), count($e['montes']['2']), count($e['empate'])]];
     array_unshift($e['historico'], [$e['rodada'], $jogador, $atribId, $id1, $id2, $venc]);
     $e['historico'] = array_slice($e['historico'], 0, 10);
     $e['rodada']++;

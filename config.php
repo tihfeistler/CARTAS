@@ -31,6 +31,10 @@ $config = [
     // pelo computador: nome comum, pontos parecidos (±60) e deck da mesma força. Vale pontos do ranqueado normalmente.
     'fila' => ['faixa_inicial' => 100, 'faixa_ate' => 400, 'seg_parecido' => 15, 'seg_abrir' => 30,
         'bot_ate_pontos' => 2200, 'bot_variacao_pontos' => 60],
+    // ----- Replay: rever partidas que acabaram (Perfil > Últimas partidas e Ranking > Partidas do topo) -----
+    // top = quantos primeiros do ranking entram em "Partidas do topo" (além de todo Grão-Mestre);
+    // dias = até quantos dias atrás; lista = quantas partidas aparecem.
+    'replay' => ['top' => 10, 'dias' => 14, 'lista' => 20],
     // ----- Ranqueado (partidas Online): temporadas, divisões pelos pontos e prêmios no fim da temporada -----
     'ranqueado' => [
         'dias' => 30,                 // duração de uma temporada
