@@ -59,23 +59,46 @@ function rq_pontos_partida(int $meus, int $dele, string $res): int
     return 0;
 }
 
-/** Temporada em andamento. Cria a primeira e vira a temporada quando o prazo acaba (encerrando e premiando). */
+/** Temporada em andamento. Cria a primeira e vira a temporada quando o prazo acaba (encerrando e premiando).
+ *  Se o admin deixou a próxima preparada no painel (planejada = 1), é ela que começa. */
 function rq_temporada(): array
 {
-    $t = db()->query('SELECT * FROM temporadas WHERE encerrada = 0 ORDER BY id DESC LIMIT 1')->fetch();
+    $t = db()->query('SELECT * FROM temporadas WHERE encerrada = 0 AND planejada = 0 ORDER BY id DESC LIMIT 1')->fetch();
     if ($t && strtotime($t['fim']) <= time()) {
         rq_encerrar((int)$t['id']);
         $t = null;
     }
     if (!$t) {
-        $n = (int)db()->query('SELECT COUNT(*) FROM temporadas')->fetchColumn() + 1;
-        $dias = (int)(config('ranqueado')['dias'] ?? 30);
-        db()->prepare('INSERT INTO temporadas (nome, inicio, fim) VALUES (?, NOW(), DATE_ADD(NOW(), INTERVAL ? DAY))')
-            ->execute(["Temporada $n", $dias]);
-        $t = db()->query('SELECT * FROM temporadas WHERE encerrada = 0 ORDER BY id DESC LIMIT 1')->fetch();
+        $diasPadrao = (int)(config('ranqueado')['dias'] ?? 30);
+        $plan = db()->query('SELECT id, dias FROM temporadas WHERE encerrada = 0 AND planejada = 1 ORDER BY id LIMIT 1')->fetch();
+        if ($plan) {
+            db()->prepare('UPDATE temporadas SET planejada = 0, inicio = NOW(), fim = DATE_ADD(NOW(), INTERVAL ? DAY) WHERE id = ? AND planejada = 1')
+                ->execute([max(1, (int)($plan['dias'] ?: $diasPadrao)), $plan['id']]);
+        } else {
+            $n = (int)db()->query('SELECT COUNT(*) FROM temporadas WHERE planejada = 0')->fetchColumn() + 1;
+            db()->prepare('INSERT INTO temporadas (nome, inicio, fim) VALUES (?, NOW(), DATE_ADD(NOW(), INTERVAL ? DAY))')
+                ->execute(["Temporada $n", $diasPadrao]);
+        }
+        $t = db()->query('SELECT * FROM temporadas WHERE encerrada = 0 AND planejada = 0 ORDER BY id DESC LIMIT 1')->fetch();
     }
     return ['id' => (int)$t['id'], 'nome' => $t['nome'], 'inicio' => $t['inicio'], 'fim' => $t['fim'],
         'segundos_restantes' => max(0, strtotime($t['fim']) - time())];
+}
+
+/** Divisões com os prêmios da temporada: os do painel (temporadas.premios) ou, sem eles, os do config.php. */
+function rq_premios(int $tid): array
+{
+    $st = db()->prepare('SELECT premios FROM temporadas WHERE id = ?');
+    $st->execute([$tid]);
+    $salvos = json_decode((string)$st->fetchColumn(), true);
+    return array_map(function ($d) use ($salvos) {
+        if (is_array($salvos) && isset($salvos[$d['id']])) {
+            $p = $salvos[$d['id']];
+            $d['premio'] = ['moedas' => (int)($p['moedas'] ?? 0),
+                'itens' => array_values(array_filter(array_map(fn($r) => str_contains((string)$r, ':') ? explode(':', (string)$r, 2) : null, (array)($p['itens'] ?? []))))];
+        }
+        return $d;
+    }, rq_divisoes());
 }
 
 /**
@@ -95,9 +118,10 @@ function rq_encerrar(int $tid): array
         }
         $jog = $pdo->query('SELECT id, nome, pontos FROM usuarios WHERE jogos_temporada > 0 ORDER BY pontos DESC, vitorias DESC')->fetchAll();
         $premiados = [];
+        $premios = array_column(rq_premios($tid), 'premio', 'id'); // do painel ou do config.php
         foreach ($jog as $i => $u) {
             $d = rq_divisao((int)$u['pontos']);
-            $pr = $d['premio'] ?? [];
+            $pr = $premios[$d['id']] ?? $d['premio'] ?? [];
             $pdo->prepare('INSERT INTO temporada_resultados (temporada_id, usuario_id, pontos, divisao, posicao) VALUES (?, ?, ?, ?, ?)')
                 ->execute([$tid, $u['id'], $u['pontos'], $d['id'], $i + 1]);
             $itens = [];
@@ -148,7 +172,7 @@ function rq_tela(int $uid): array
     $divs = array_map(function ($d) use ($itens) {
         $d['premio']['itens'] = array_values(array_filter(array_map(fn($x) => $itens[$x[0] . ':' . $x[1]] ?? null, $d['premio']['itens'] ?? [])));
         return $d;
-    }, rq_divisoes());
+    }, rq_premios($t['id']));
     return ['temporada' => $t, 'eu' => ['pontos' => $u['pontos'], 'jogos' => $jogos, 'divisao' => rq_divisao($u['pontos'])],
         'divisoes' => $divs, 'ranking' => $rank, 'historico' => $hist->fetchAll(),
         'regras' => ['niveis' => (int)(config('ranqueado')['niveis'] ?? 4), 'pontos_nivel' => (int)(config('ranqueado')['pontos_nivel'] ?? 100),

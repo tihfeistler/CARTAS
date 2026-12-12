@@ -15,16 +15,35 @@ function ps_cfg(): array
         'moedas_gratis' => 20, 'moedas_premium' => 40, 'gratis' => [], 'premium' => [], 'temas' => []];
 }
 
-/** Tema da temporada (rodízio da lista do config): nome, ícone, cores, animes em destaque e itens exclusivos. */
+/** Tema da temporada: o escolhido no painel (temporadas.tema) ou, sem ele, o rodízio da lista do config.
+ *  Nome, ícone, cores, animes em destaque e itens exclusivos ([tipo, id, nome, ícone, cor1, cor2]; a posição na lista é o
+ *  'item' N dos prêmios do passe; posição vazia = null, e o prêmio vira moedas). */
 function ps_tema(int $tid): array
 {
+    static $cache = [];
+    if (isset($cache[$tid])) {
+        return $cache[$tid];
+    }
     $t = ps_cfg()['temas'];
     require_once __DIR__ . '/animes.php';
     $tema = $t ? $t[($tid - 1) % count($t)] : [];
+    $st = db()->prepare('SELECT tema FROM temporadas WHERE id = ?');
+    $st->execute([$tid]);
+    $salvo = json_decode((string)$st->fetchColumn(), true);
+    if (is_array($salvo) && !empty($salvo['nome'])) {
+        $itens = [];
+        foreach (array_slice((array)($salvo['itens'] ?? []), 0, 4) as $ref) {
+            [$tipo, $id] = str_contains((string)$ref, ':') ? explode(':', (string)$ref, 2) : ['', ''];
+            $it = $tipo !== '' ? (visual_itens($tipo, true)[$id] ?? null) : null;
+            $itens[] = $it ? [$tipo, $id, $it['nome'], $it['icone'], $it['cor1'], $it['cor2']] : null;
+        }
+        $tema = ['nome' => (string)$salvo['nome'], 'icone' => (string)($salvo['icone'] ?? '🎟️'), 'cor1' => (string)($salvo['cor1'] ?? '#a78bfa'),
+            'cor2' => (string)($salvo['cor2'] ?? '#140a1f'), 'animes' => array_values((array)($salvo['animes'] ?? [])), 'itens' => $itens, 'painel' => true];
+    }
     if (isset($tema['animes'])) {
         $tema['animes'] = array_map('an_atual', $tema['animes']); // animes renomeados no painel (partes)
     }
-    return $tema + ['nome' => 'Temporada', 'icone' => '🎟️', 'cor1' => '#a78bfa', 'cor2' => '#140a1f', 'animes' => [], 'itens' => []];
+    return $cache[$tid] = $tema + ['nome' => 'Temporada', 'icone' => '🎟️', 'cor1' => '#a78bfa', 'cor2' => '#140a1f', 'animes' => [], 'itens' => []];
 }
 
 /** Itens exclusivos desta temporada. */
@@ -77,7 +96,7 @@ function ps_ganhar(int $uid, string $res): array
     $c = ps_cfg();
     $ganho = (int)($c['ganho'][$res] ?? 0);
     // temporada aberta, sem virar a temporada aqui (isto roda no meio do fim da partida)
-    $tid = (int)db()->query('SELECT id FROM temporadas WHERE encerrada = 0 ORDER BY id DESC LIMIT 1')->fetchColumn();
+    $tid = (int)db()->query('SELECT id FROM temporadas WHERE encerrada = 0 AND planejada = 0 ORDER BY id DESC LIMIT 1')->fetchColumn();
     if (!$tid || !$ganho) {
         return ['pontos' => 0, 'subiu' => false, 'nivel' => 0];
     }

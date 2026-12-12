@@ -107,6 +107,12 @@ try {
     if (!in_array('premio_fichas', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // crossover: fichas do evento
         $pdo->exec('ALTER TABLE missoes ADD COLUMN premio_fichas INT NOT NULL DEFAULT 0');
     }
+    $colsTp = $pdo->query('SHOW COLUMNS FROM temporadas')->fetchAll(PDO::FETCH_COLUMN); // temporada e Passe pelo painel
+    foreach (['planejada' => 'TINYINT(1) NOT NULL DEFAULT 0', 'dias' => 'INT NULL', 'tema' => 'TEXT NULL', 'premios' => 'TEXT NULL'] as $col => $tipo) {
+        if (!in_array($col, $colsTp, true)) {
+            $pdo->exec("ALTER TABLE temporadas ADD COLUMN $col $tipo");
+        }
+    }
     $colsEt = $pdo->query('SHOW COLUMNS FROM eventos_tema')->fetchAll(PDO::FETCH_COLUMN);
     foreach (['crossover' => 'TINYINT(1) NOT NULL DEFAULT 0', 'ficha_nome' => "VARCHAR(30) NOT NULL DEFAULT ''", 'ficha_emblema' => "VARCHAR(8) NOT NULL DEFAULT ''"] as $col => $tipo) {
         if (!in_array($col, $colsEt, true)) {

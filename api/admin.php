@@ -742,6 +742,21 @@ api(function (string $acao, array $in, string $metodo) {
             }
             return [];
 
+        case 'temporadas': // aba Temporada e Passe: atual, próxima preparada, temas, prêmios e histórico
+            require_once __DIR__ . '/../lib/temporada_admin.php';
+            return ta_tela();
+
+        case 'salvar_temporada':
+            $post();
+            require_once __DIR__ . '/../lib/temporada_admin.php';
+            return ta_salvar($in);
+
+        case 'apagar_temporada_proxima':
+            $post();
+            require_once __DIR__ . '/../lib/temporada_admin.php';
+            ta_apagar_proxima();
+            return [];
+
         case 'encerrar_temporada': // vira a temporada agora (premia e reinicia os pontos)
             $post();
             require_once __DIR__ . '/../lib/ranqueado.php';
@@ -759,7 +774,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array
