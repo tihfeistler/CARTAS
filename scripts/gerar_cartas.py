@@ -103,14 +103,35 @@ def golpe(txt, forca, versao=False):
     return {'nome': nome, 'efeito': 'bonus', 'valor': valor, 'custo': custo}
 
 
+# Orçamento por força (12/12, pedido do Tiago): cartas da mesma força somam os mesmos pontos.
+# A carta pode ter UM atributo forte (aquilo em que o personagem é bom de verdade, como a cabeça do estrategista),
+# mas paga por ele com os outros mais baixos. Assim uma Comum ainda surpreende no ponto forte dela,
+# sem ser melhor que uma Rara em quase tudo. A raridade não muda.
+ORCAMENTO_EXTRA = 12   # pontos acima de 6 x base (a soma do perfil Lutador, o mais alto sem ponto forte)
+PICO_ACIMA = 22        # o ponto forte fica no máximo isso acima da base da força
+
+
 def valores(cid, forca, perfil):
     base = 16 + 7.8 * forca
     v = {}
     for i, a in enumerate(ATRS):
         x = base + PERFIL[perfil][i] + ruido(cid + a, 6)
         v[a] = x
-    if perfil == 'E':  # estrategistas: cabeça não depende de quanto batem
-        v['inteligencia'] = 74 + 2.4 * forca + ruido(cid + 'int', 4)
+    if perfil == 'E':  # estrategistas: cabeça não depende de quanto batem (mas cabe no orçamento)
+        v['inteligencia'] = min(74 + 2.4 * forca, base + PICO_ACIMA) + ruido(cid + 'int', 4)
+    v = {a: max(5, min(99, x)) for a, x in v.items()}
+    # passou do orçamento: tira o excesso dos outros atributos (o ponto forte fica), sem descer de 5
+    pico = max(v, key=v.get)
+    excesso = sum(v.values()) - (6 * base + ORCAMENTO_EXTRA)
+    outros = [a for a in ATRS if a != pico]
+    while excesso > 0.01 and outros:
+        parte = excesso / len(outros)
+        for a in list(outros):
+            tira = min(parte, v[a] - 5)
+            v[a] -= tira
+            excesso -= tira
+            if v[a] <= 5:
+                outros.remove(a)
     return {a: int(max(5, min(99, round(x)))) for a, x in v.items()}
 
 

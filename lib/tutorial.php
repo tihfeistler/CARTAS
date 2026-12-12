@@ -60,9 +60,12 @@ function tut_decks(): array
     // 4ª rodada (de propósito): a sua carta é fraca e a do Treinador bem forte -> você perde e vê o que acontece.
     // A carta forte dele perde para a sua 1ª carta no atributo mais alto dela (na 6ª rodada você recupera).
     $topo = array_reduce($atr, fn($b, $k) => $b === null || $c1['valores'][$k] > $c1['valores'][$b] ? $k : $b);
+    // ...e na 7ª rodada ela enfrenta a carta que você ganhou na 1ª (o jogador escolhe o atributo mais alto dela): tem que perder ali.
+    $e0 = $ele[0];
+    $topoE0 = array_reduce($atr, fn($b, $k) => $b === null || $e0['valores'][$k] > $e0['valores'][$b] ? $k : $b);
     $c4 = null;
     foreach (array_slice($fracas, 4) as $c) {
-        if (!in_array($c['id'], $usadas, true)) {
+        if (!in_array($c['id'], $usadas, true) && (float)$e0['valores'][$topoE0] > (float)$c['valores'][$topoE0] * 1.3 + 3 && !$vence($c, $e0)) {
             $c4 = $c;
             break;
         }
