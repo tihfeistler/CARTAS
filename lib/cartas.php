@@ -77,6 +77,99 @@ function imagem_carta(string $id): ?string
     return is_string($u) && preg_match('#^https://#', $u) ? $u : null;
 }
 
+// ---------- Miniaturas (celular e cartas pequenas) ----------
+// A imagem da carta tem ~680x800 e 50 a 400 KB; numa grade da Coleção isso pesa dezenas de MB no celular.
+// A miniatura (largura MINI_LARGURA, webp) fica em img/cartas/mini/<id>.webp e é criada na primeira vez que alguém
+// a pede (api/mini.php) ou pelo instalar.php. Sem a extensão GD do PHP, o jogo segue usando a imagem normal.
+const MINI_LARGURA = 300;
+
+function imagem_arquivo(string $id): ?string
+{
+    $dir = __DIR__ . '/../img/cartas/';
+    $img = imagem_carta($id);
+    if ($img === null || strncmp($img, 'img/cartas/', 11) !== 0) return null;
+    $arq = $dir . basename(strtok(substr($img, 11), '?'));
+    return is_file($arq) ? $arq : null;
+}
+
+function mini_suportado(): bool
+{
+    return function_exists('imagewebp') && function_exists('imagecreatetruecolor');
+}
+
+function imagem_mini(string $id): ?string
+{
+    if (!($orig = imagem_arquivo($id))) return null;
+    $mini = __DIR__ . '/../img/cartas/mini/' . $id . '.webp';
+    if (is_file($mini) && filemtime($mini) >= filemtime($orig)) return 'img/cartas/mini/' . $id . '.webp?v=' . filemtime($mini);
+    // sem GD, as miniaturas são feitas pelo navegador do admin (miniaturas.html); até lá, a imagem normal
+    return mini_suportado() ? 'api/mini.php?id=' . rawurlencode($id) . '&v=' . filemtime($orig) : null;
+}
+
+/** Cartas com imagem na pasta e sem miniatura atualizada: [{id, imagem}] (miniaturas.html). */
+function imagem_mini_faltam(): array
+{
+    $r = [];
+    foreach (db()->query('SELECT id FROM cartas')->fetchAll(PDO::FETCH_COLUMN) as $id) {
+        $u = imagem_mini($id);
+        if (($u === null || strncmp($u, 'api/', 4) === 0) && imagem_arquivo($id)) $r[] = ['id' => $id, 'imagem' => imagem_carta($id)];
+    }
+    return $r;
+}
+
+/** Grava a miniatura feita no navegador (webp). */
+function imagem_mini_guardar(string $id, string $bytes): void
+{
+    if (!preg_match('/^[a-z0-9-]{1,40}$/', $id) || !imagem_arquivo($id)) throw new RuntimeException('carta sem imagem');
+    if (strlen($bytes) > 300000 || substr($bytes, 0, 4) !== 'RIFF' || substr($bytes, 8, 4) !== 'WEBP') throw new RuntimeException('miniatura inválida');
+    $dir = __DIR__ . '/../img/cartas/mini/';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    if (file_put_contents($dir . $id . '.webp', $bytes) === false) throw new RuntimeException('não deu para gravar');
+}
+
+/** Cria (ou refaz, se a imagem mudou) a miniatura. Devolve o caminho do arquivo ou null se não deu. */
+function imagem_mini_gerar(string $id): ?string
+{
+    if (!mini_suportado() || !preg_match('/^[a-z0-9-]+$/', $id) || !($orig = imagem_arquivo($id))) return null;
+    $dir = __DIR__ . '/../img/cartas/mini/';
+    $mini = $dir . $id . '.webp';
+    if (is_file($mini) && filemtime($mini) >= filemtime($orig)) return $mini;
+    $dados = @file_get_contents($orig);
+    $im = $dados !== false ? @imagecreatefromstring($dados) : false; // png, jpg e webp
+    if (!$im) return null;
+    [$w, $h] = [imagesx($im), imagesy($im)];
+    if ($w > MINI_LARGURA) {
+        $nh = (int)round($h * MINI_LARGURA / $w);
+        $novo = imagecreatetruecolor(MINI_LARGURA, $nh);
+        imagealphablending($novo, false);
+        imagesavealpha($novo, true);
+        imagecopyresampled($novo, $im, 0, 0, 0, 0, MINI_LARGURA, $nh, $w, $h);
+        imagedestroy($im);
+        $im = $novo;
+    }
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $tmp = $mini . '.' . getmypid() . '.tmp';
+    $ok = @imagewebp($im, $tmp, 72);
+    imagedestroy($im);
+    if (!$ok || !@rename($tmp, $mini)) { @unlink($tmp); return null; }
+    return $mini;
+}
+
+/** instalar.php: cria as miniaturas que faltam, até $segundos (as que sobrarem são criadas quando alguém abrir). */
+function imagem_mini_todas(int $segundos = 20): array
+{
+    $fim = microtime(true) + $segundos;
+    $feitas = 0; $faltam = 0;
+    if (!mini_suportado()) return ['suportado' => false, 'feitas' => 0, 'faltam' => 0];
+    foreach (db()->query('SELECT id FROM cartas')->fetchAll(PDO::FETCH_COLUMN) as $id) {
+        $u = imagem_mini($id);
+        if ($u === null || strncmp($u, 'api/', 4) !== 0) continue;
+        if (microtime(true) > $fim) { $faltam++; continue; }
+        imagem_mini_gerar($id) ? $feitas++ : $faltam++;
+    }
+    return ['suportado' => true, 'feitas' => $feitas, 'faltam' => $faltam];
+}
+
 /**
  * Baixa a imagem de um endereço https para img/cartas/<id>.<ext>, para o jogo não depender do link.
  * Guarda em img/cartas/baixadas.json de onde veio cada arquivo. Devolve o caminho ou lança erro.
@@ -177,6 +270,7 @@ function formatar_carta(array $r): array
         'busca' => $r['busca'] ?? null,
         'wiki' => $r['wiki'] ?? null,
         'imagem' => imagem_carta($r['id']),
+        'mini' => imagem_mini($r['id']), // versão leve para cartas pequenas e para o celular
         'visual' => $r['visual'] ? json_decode($r['visual'], true) : null,
         'valores' => json_decode($r['valores'], true),
     ];

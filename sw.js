@@ -2,7 +2,7 @@
 // O jogo é todo online: a API (api/) vai sempre direto ao servidor e nunca é guardada.
 // Arquivos do jogo (public/, img/, data/) ficam guardados para abrir rápido; como o index.html troca o ?v= a cada
 // versão, um arquivo novo é sempre baixado de novo. A página principal tenta a rede primeiro.
-const CACHE = 'duelo-v1';
+const CACHE = 'duelo-v2';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'index.html'])).catch(() => {}));

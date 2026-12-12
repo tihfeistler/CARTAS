@@ -26,7 +26,7 @@ function avatarHTML(av, nome = '', cls = '') {
     if (c) {
       const v = c.visual || {};
       return c.imagem
-        ? `<span class="avatar av-carta ${cls}"${tit} style="background-image:url('${esc(c.imagem)}')"></span>`
+        ? `<span class="avatar av-carta ${cls}"${tit} style="background-image:url('${esc(c.mini || c.imagem)}')"></span>`
         : `<span class="avatar av-carta ${cls}"${tit} style="background:linear-gradient(160deg,${esc(corOkAv(v.cor1, '#333'))},${esc(corOkAv(v.cor2, '#555'))})"><i class="av-ico">${esc(v.emblema || '★')}</i></span>`;
     }
   }
@@ -57,6 +57,13 @@ function nomeAtr(c, a) {
   return { nome: a.nome, curto: CURTO[a.id] || a.nome.slice(0, 3).toUpperCase(), dica };
 }
 
+// Imagem leve (miniatura) nas cartas pequenas e em qualquer carta no celular; a carta grande usa a imagem inteira.
+const CELULAR = window.matchMedia('(max-width: 700px)');
+function imagemLeve(c, o = {}) {
+  if (!c.mini || o.grande) return c.imagem;
+  return o.pequena || CELULAR.matches ? c.mini : c.imagem;
+}
+
 function cartaHTML(c, o = {}) {
   const v = c.visual || { cor1: '#334155', cor2: '#64748b', emblema: '★' };
   const linhas = (o.atributos || []).map((a) => {
@@ -78,7 +85,7 @@ function cartaHTML(c, o = {}) {
   return `<div class="${cls.join(' ')}" data-id="${esc(c.id)}">
     <div class="c-arte" style="--c1:${esc(v.cor1)};--c2:${esc(v.cor2)}">
       <span class="c-iniciais">${esc(iniciais(c.nome))}</span>
-      ${c.imagem ? `<img class="c-img" src="${esc(c.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+      ${c.imagem ? `<img class="c-img" src="${esc(imagemLeve(c, o))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${c.mini ? `if(this.src.indexOf('${esc(c.imagem)}')<0){this.src='${esc(c.imagem)}'}else{this.remove()}` : 'this.remove()'}">` : ''}
       <div class="c-topo"><span class="c-codigo">${esc(c.codigo)}</span><span class="c-rar">${RARIDADE_NOME[c.raridade]}</span></div>
       ${o.selo ? `<span class="c-selo">${esc(o.selo)}</span>` : ''}
       ${c.mestra ? '<span class="c-mestra" title="Mestre: vence qualquer carta, menos as do grupo A">★ MESTRE</span>' : ''}

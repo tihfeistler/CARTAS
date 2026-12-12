@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miniaturas das cartas</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #12091f; color: #eee; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  .barra { height: 16px; background: #0008; border-radius: 99px; overflow: hidden; border: 1px solid #fff2; }
+  .barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffb547, #ff4f9a); transition: width .2s; }
+  button { padding: 10px 18px; border-radius: 10px; border: 0; background: #ff4f9a; color: #fff; font-weight: 700; cursor: pointer; }
+  .sub { color: #b9a9d6; } .ok { color: #4ade80; } .erro { color: #f87171; }
+</style>
+</head>
+<body>
+<h1>📱 Miniaturas das cartas</h1>
+<p class="sub">Versões leves das imagens (300 px de largura) que o jogo usa nas cartas pequenas e no celular. O seu PHP não tem a extensão GD,
+  então quem faz as miniaturas é este navegador. Entre no jogo com a conta de administrador antes. Pode fechar e voltar: continua de onde parou.
+  Quando trocar imagens de cartas, abra esta página de novo.</p>
+<p id="estado">Carregando…</p>
+<div class="barra"><i id="prog"></i></div>
+<p><button id="ir" hidden>Fazer as miniaturas</button></p>
+<p id="erros" class="erro"></p>
+<script>
+const LARG = 300;
+const api = (acao, dados) => fetch('api/imagens.php?acao=' + acao, dados ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Cartas': '1' }, body: JSON.stringify(dados) } : {})
+  .then((r) => r.json()).then((j) => { if (!j.ok) throw new Error(j.erro || 'erro'); return j; });
+const estado = document.getElementById('estado');
+function miniatura(src) {
+  return new Promise((ok, falha) => {
+    const img = new Image();
+    img.onload = () => {
+      const w = Math.min(LARG, img.naturalWidth), h = Math.round(img.naturalHeight * w / img.naturalWidth);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      c.toBlob((b) => (b && b.type === 'image/webp' ? ok(b) : falha(new Error('o navegador não gera webp'))), 'image/webp', 0.72);
+    };
+    img.onerror = () => falha(new Error('imagem não abriu'));
+    img.src = src;
+  });
+}
+const base64 = (b) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(b); });
+async function rodar(lista) {
+  document.getElementById('ir').hidden = true;
+  let feitas = 0, erros = 0;
+  for (const c of lista) {
+    try {
+      await api('mini_enviar', { id: c.id, dados: await base64(await miniatura(c.imagem)) });
+      feitas++;
+    } catch (e) { erros++; document.getElementById('erros').textContent += `${c.id}: ${e.message}. `; }
+    document.getElementById('prog').style.width = Math.round((feitas + erros) * 100 / lista.length) + '%';
+    estado.textContent = `${feitas} de ${lista.length} feitas${erros ? `, ${erros} com erro` : ''}…`;
+  }
+  estado.innerHTML = `<span class="ok">Pronto! ${feitas} miniaturas feitas${erros ? `, ${erros} com erro` : ''}.</span> Pode voltar ao jogo.`;
+}
+api('mini_faltam', {}).then((j) => {
+  if (!j.cartas.length) { estado.innerHTML = '<span class="ok">Todas as miniaturas já estão feitas.</span>'; document.getElementById('prog').style.width = '100%'; return; }
+  estado.textContent = `${j.cartas.length} cartas sem miniatura.`;
+  const b = document.getElementById('ir');
+  b.hidden = false;
+  b.onclick = () => rodar(j.cartas);
+  rodar(j.cartas); // já começa sozinho
+}).catch((e) => { estado.innerHTML = `<span class="erro">${e.message}</span> Entre no jogo com a conta de administrador e abra esta página de novo.`; });
+</script>
+</body>
+</html>
