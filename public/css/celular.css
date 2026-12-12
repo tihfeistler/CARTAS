@@ -585,3 +585,7 @@ body:has(#dk-escolha) #aviso { z-index: 60; }
 #dke-dica .dd-total { margin-top: 8px; padding-top: 6px; border-top: 1px solid #ffffff1a; color: #cbd5e1; }
 #dke-dica .dd-total b { color: #4ade80; }
 @media (hover: none) { #dke-dica { display: none; } }
+/* deck sempre 12 cartas: no computador, 3 linhas de 4 (no celular ficam 4 linhas de 3) */
+@media (min-width: 701px) {
+  #no-deck.dk-vagas { display: grid; grid-template-columns: repeat(4, 180px); gap: 18px 16px; justify-content: center; }
+}
