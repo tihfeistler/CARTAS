@@ -53,7 +53,8 @@ function desenharEventos(lista, foco) {
 
 function eventoHTML(e) {
   const efeitos = [];
-  if (e.pacote_loja) efeitos.push(`📦 <b>${esc(e.pacote_loja.nome)}</b> na Loja: ${e.pacote_loja.qtd_cartas} cartas, ${e.pacote_loja.chance_anime}% de chance de cada uma ser do evento, por 🪙 ${e.pacote_loja.preco}`);
+  (e.pacotes_loja || []).forEach((p) => efeitos.push(`📦 <b>${esc(p.nome)}</b> na Loja: ${p.qtd_cartas} cartas, ${p.chance_anime >= 100 ? 'só cartas do evento' : `${p.chance_anime}% de chance de cada uma ser do evento`}, por 🪙 ${p.preco}`));
+  if (e.visuais_venda) efeitos.push(`🎨 ${e.visuais_venda} arena(s), verso(s) ou avatar(es) do evento à venda na Loja`);
   if (e.bonus_moedas) efeitos.push(`🪙 +${e.bonus_moedas}% de moedas ao vencer${e.animes.length ? ` com 3+ cartas de ${esc(e.animes.join(' ou '))} no deck` : ''}`);
   if (e.chance_pacotes) efeitos.push(`🎴 Nos pacotes normais, ${e.chance_pacotes}% de chance de cada carta virar uma do evento`);
   const final = e.final_moedas || e.final_carta || e.final_item;
@@ -65,7 +66,7 @@ function eventoHTML(e) {
       <span class="ev-tempo">${e.ativo ? `⏳ acaba em <b>${quandoEv(e.segundos_fim)}</b>` : `🔜 começa em <b>${quandoEv(e.segundos_inicio)}</b>`}<small>${dataBR(e.inicio)} → ${dataBR(e.fim)}</small></span></div>
     ${e.descricao ? `<p>${esc(e.descricao)}</p>` : ''}
     ${efeitos.length ? `<ul class="ev-efeitos">${efeitos.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
-    ${e.pacote_loja ? '<button data-ir="loja">Ir para a Loja</button>' : ''}
+    ${e.ativo && (e.pacote_loja || e.visuais_venda) ? '<button data-ir="loja/evento">🛍️ Ver na Loja (aba Evento)</button>' : ''}
     ${chefesHTML(e)}
     ${e.missoes.length ? `<h4>Missões do evento · ${e.feitas}/${e.missoes.length}</h4><div class="ev-missoes">${e.missoes.map((m) => {
       const pronta = m.progresso >= m.meta;
@@ -123,14 +124,11 @@ async function admEventosTema() {
       <label>Moedas extras ao vencer (%)<input type="number" name="bonus_moedas" min="0" max="50" value="10"></label>
       <label>Chance nos pacotes normais (%)<input type="number" name="chance_pacotes" min="0" max="30" value="10"></label>
     </div>
-    <h4><label class="check"><input type="checkbox" name="pacote" checked> Pacote do evento na Loja</label></h4>
-    <div class="campos et-pacote">
-      <label>Nome do pacote<input name="pacote_nome" maxlength="80" placeholder="vazio = Pacote + nome do evento"></label>
-      <label>Preço<input type="number" name="pacote_preco" min="50" max="10000" value="400"></label>
-      <label>Cartas<input type="number" name="pacote_qtd" min="1" max="10" value="5"></label>
-      <label>Chance de ser do evento (%)<input type="number" name="pacote_chance" min="10" max="100" value="70"></label>
-      <label>Garante pelo menos<select name="pacote_garantia">${Object.entries(RAR_EV).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
-    </div>
+    <h4>🛍️ Aba Evento da Loja <small class="sub">(com moedas normais; aparece na Loja só enquanto o evento durar)</small></h4>
+    <b>Pacotes do evento</b> <small class="sub">(até 6)</small>
+    <div id="et-pacotes"></div><button type="button" id="et-add-pacote">+ Pacote</button>
+    <div class="cx-bloco"><b>Arenas, versos e avatares à venda</b> <small class="sub">(pode vender até os "só como prêmio"; crie o item em Arenas e versos)</small>
+      <div id="et-visuais"></div><button type="button" id="et-add-visual">+ Item à venda</button></div>
     <h4>Missões do evento</h4>
     <div id="et-missoes"></div><button type="button" id="et-add-missao">+ Missão</button>
     <h4>Prêmio final (completar todas as missões)</h4>
@@ -144,7 +142,7 @@ async function admEventosTema() {
     ${j.eventos.map((e) => `<tr class="${e.situacao === 'encerrado' ? 'off' : ''}"><td><span class="ev-mini" style="background:${esc(e.cor)}">${esc(e.emblema)}</span> <b>${esc(e.nome)}</b>
         <small class="tag ev-sit-${e.situacao}">${{ rascunho: 'rascunho', programado: 'programado', ativo: 'ativo agora', encerrado: 'encerrado' }[e.situacao]}</small><br><small>${esc(e.animes.join(', ') || 'geral')}</small></td>
       <td>${dataBR(e.inicio)} → ${dataBR(e.fim)}</td>
-      <td><small>${[e.crossover ? '⚔️ crossover' : '', e.pacote ? `pacote 🪙${e.pacote_preco}` : '', e.bonus_moedas ? `+${e.bonus_moedas}% moedas` : '', e.chance_pacotes ? `${e.chance_pacotes}% nos pacotes` : '', `${e.missoes.length} missões`,
+      <td><small>${[e.crossover ? '⚔️ crossover' : '', e.pacotes.length ? `${e.pacotes.length} pacote(s)` : e.pacote ? `pacote 🪙${e.pacote_preco}` : '', e.visuais_venda.length ? `${e.visuais_venda.length} item(ns) à venda` : '', e.bonus_moedas ? `+${e.bonus_moedas}% moedas` : '', e.chance_pacotes ? `${e.chance_pacotes}% nos pacotes` : '', `${e.missoes.length} missões`,
         e.chefes.length ? `${e.chefes.length} chefe(s)` : '', e.loja.length ? `${e.loja.length} na loja` : ''].filter(Boolean).join(' · ')}</small>${cxAdmResumo(e)}</td>
       <td><small>${e.missoes.length ? `${Math.max(0, ...e.missoes.map((m) => m.completas))} completaram alguma · ${e.finais} prêmio(s) final(is)` : '-'}</small></td>
       <td><button data-et-ed="${e.id}">Editar</button> <button data-et-dup="${e.id}" title="Copiar para um evento novo">Duplicar</button> <button data-et-del="${e.id}">Apagar</button></td></tr>`).join('') || '<tr><td colspan="5">Nenhum evento temático ainda.</td></tr>'}</table>`;
@@ -163,6 +161,40 @@ async function admEventosTema() {
     desenharAnimes();
   };
   const cx = cxAdmLigar(f, j, () => animesSel);
+  const RAR_PAC = { ...RAR_EV, mitica: 'Mítica' };
+  const linhaPacote = (pc = {}) => {
+    const div = document.createElement('div');
+    div.className = 'et-pacote-l cx-adm-loja';
+    div.dataset.id = pc.id || '';
+    const so = (pc.chance ?? 70) >= 100;
+    div.innerHTML = `<label>Nome<input data-k="nome" maxlength="80" value="${esc(pc.nome || '')}" placeholder="ex.: Pacote Choque de Universos"></label>
+      <label>Preço (moedas)<input type="number" data-k="preco" min="10" value="${pc.preco ?? 400}"></label>
+      <label class="cx-l-qtd">Cartas<input type="number" data-k="qtd" min="1" max="10" value="${pc.qtd ?? 5}"></label>
+      <label>Garante pelo menos<select data-k="garantia">${Object.entries(RAR_PAC).map(([k, n]) => `<option value="${k}" ${k === (pc.garantia || 'rara') ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label>Cartas do evento<select data-k="modo"><option value="so" ${so ? 'selected' : ''}>Só cartas dos animes do evento</option><option value="chance" ${so ? '' : 'selected'}>Mais chance (o resto normal)</option></select></label>
+      <label class="cx-l-qtd et-chance">Chance (%)<input type="number" data-k="chance" min="10" max="99" value="${so ? 70 : pc.chance ?? 70}"></label>
+      <label>Só destes animes <small>(vazio = os do evento)</small><select data-k="animes" multiple size="3">${[...new Set(S.catalogo.cartas.map((c) => c.titulo))].sort().map((a) => `<option ${(pc.animes || []).includes(a) ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+      <label>Descrição (opcional)<input data-k="descricao" maxlength="255" value="${esc(pc.descricao || '')}"></label>
+      <button type="button" class="et-tirar" title="Tirar o pacote">🗑️</button>`;
+    const modo = div.querySelector('[data-k="modo"]');
+    const ver = () => { div.querySelector('.et-chance').hidden = modo.value === 'so'; };
+    modo.onchange = ver;
+    ver();
+    div.querySelector('.et-tirar').onclick = () => div.remove();
+    $('#et-pacotes').appendChild(div);
+  };
+  const linhaVisual = (v = {}) => {
+    const div = document.createElement('div');
+    div.className = 'et-visual-l cx-adm-loja';
+    div.innerHTML = `<label>Item<select data-k="ref">${optItens}</select></label>
+      <label class="cx-l-qtd">Preço (moedas)<input type="number" data-k="preco" min="0" value="${v.preco ?? 800}"></label>
+      <button type="button" class="et-tirar" title="Tirar da venda">🗑️</button>`;
+    if (v.ref) div.querySelector('[data-k="ref"]').value = v.ref;
+    div.querySelector('.et-tirar').onclick = () => div.remove();
+    $('#et-visuais').appendChild(div);
+  };
+  $('#et-add-pacote').onclick = () => { if (document.querySelectorAll('.et-pacote-l').length >= 6) return aviso('No máximo 6 pacotes por evento.'); linhaPacote({ nome: 'Pacote ' + (f.nome.value || 'do evento') }); };
+  $('#et-add-visual').onclick = () => linhaVisual();
   const linhaMissao = (m = {}) => {
     const div = document.createElement('div');
     div.className = 'et-missao campos';
@@ -184,14 +216,18 @@ async function admEventosTema() {
     f.reset();
     $('#et-missoes').innerHTML = '';
     f.id.value = copia ? '' : e.id;
-    ['nome', 'emblema', 'cor', 'descricao', 'aviso_dias', 'bonus_moedas', 'chance_pacotes', 'pacote_nome', 'pacote_preco', 'pacote_qtd', 'pacote_chance', 'pacote_garantia', 'final_moedas']
+    ['nome', 'emblema', 'cor', 'descricao', 'aviso_dias', 'bonus_moedas', 'chance_pacotes', 'final_moedas']
       .forEach((k) => (f[k].value = e[k] ?? ''));
     if (copia) f.nome.value = e.nome + ' (cópia)';
     f.inicio.value = paraInput(e.inicio);
     f.fim.value = paraInput(e.fim);
     f.final_carta.value = e.final_carta || '';
     f.final_item.value = e.final_item ? e.final_item.ref : '';
-    f.pacote.checked = e.pacote;
+    $('#et-pacotes').innerHTML = '';
+    $('#et-visuais').innerHTML = '';
+    (e.pacotes || []).forEach((pc) => linhaPacote(copia ? { ...pc, id: '' } : pc));
+    if (e.pacote && !(e.pacotes || []).length) linhaPacote({ nome: e.pacote_nome || 'Pacote ' + e.nome, preco: e.pacote_preco, qtd: e.pacote_qtd, chance: e.pacote_chance, garantia: e.pacote_garantia });
+    (e.visuais_venda || []).forEach(linhaVisual);
     f.crossover.checked = e.crossover;
     f.publicado.checked = copia ? false : e.publicado;
     cx.preencher(e, copia);
@@ -202,7 +238,7 @@ async function admEventosTema() {
     $('#et-titulo').textContent = copia ? 'Novo evento (cópia)' : `Editando: ${e.nome}`;
     f.scrollIntoView({ behavior: 'smooth' });
   };
-  $('#et-limpar').onclick = () => { f.reset(); f.id.value = ''; f.final_carta.value = ''; atualizarCamposCarta(f); animesSel = []; desenharAnimes(); $('#et-missoes').innerHTML = ''; cx.preencher(null); $('#et-titulo').textContent = 'Novo evento temático'; };
+  $('#et-limpar').onclick = () => { f.reset(); f.id.value = ''; f.final_carta.value = ''; atualizarCamposCarta(f); animesSel = []; desenharAnimes(); $('#et-missoes').innerHTML = ''; $('#et-pacotes').innerHTML = ''; $('#et-visuais').innerHTML = ''; cx.preencher(null); $('#et-titulo').textContent = 'Novo evento temático'; };
   desenharAnimes();
   [{ titulo: 'Jogue com o time do evento', objetivo: 'jogar_tema', meta: 5, premio_moedas: 100 }, { titulo: 'Vença com o time do evento', objetivo: 'vencer_tema', meta: 3, premio_moedas: 200 },
     { titulo: 'Abra pacotes', objetivo: 'abrir_pacote', meta: 2, premio_moedas: 100 }].forEach(linhaMissao);
@@ -211,7 +247,13 @@ async function admEventosTema() {
     const o = form2obj(f);
     const missoes = [...document.querySelectorAll('.et-missao')].map((d) => ({ id: d.dataset.id ? +d.dataset.id : 0,
       ...Object.fromEntries([...d.querySelectorAll('[data-k]')].map((x) => [x.dataset.k, x.value])), premio_carta: d.querySelector('input[name="m_carta"]').value }));
-    const dados = { ...o, animes: animesSel, missoes, pacote: f.pacote.checked, publicado: f.publicado.checked, crossover: f.crossover.checked, ...cx.dados() };
+    const pacotes = [...document.querySelectorAll('.et-pacote-l')].map((d) => {
+      const k = (n) => d.querySelector(`[data-k="${n}"]`);
+      return { id: d.dataset.id ? +d.dataset.id : 0, nome: k('nome').value, preco: +k('preco').value, qtd: +k('qtd').value, garantia: k('garantia').value,
+        so_evento: k('modo').value === 'so', chance: +k('chance').value, animes: [...k('animes').selectedOptions].map((o) => o.value), descricao: k('descricao').value };
+    });
+    const visuais_venda = [...document.querySelectorAll('.et-visual-l')].map((d) => ({ ref: d.querySelector('[data-k="ref"]').value, preco: +d.querySelector('[data-k="preco"]').value }));
+    const dados = { ...o, animes: animesSel, missoes, pacote: false, pacotes, visuais_venda, publicado: f.publicado.checked, crossover: f.crossover.checked, ...cx.dados() };
     ['m_carta', 'c_lider', 'c_carta', 'l_carta'].forEach((k) => delete dados[k]);
     try {
       await api('admin', 'salvar_evento_tema', dados);
@@ -226,5 +268,38 @@ async function admEventosTema() {
     const e = achar(b.dataset.etDel);
     if (b.dataset.certeza !== '1') { b.dataset.certeza = '1'; b.textContent = 'Certeza?'; return; }
     try { await api('admin', 'apagar_evento_tema', { id: e.id }); aviso('Evento apagado.', 'ok'); admEventosTema(); } catch (err) { aviso(err.message); }
+  }));
+}
+
+// ---------- Loja › aba Evento (moedas normais): pacotes do evento e arenas/versos/avatares do evento ----------
+function lojaEventoHTML(lista, j) {
+  const pacs = Object.fromEntries(j.pacotes.map((p) => [p.id, p]));
+  const visual = (v) => v.tipo === 'arena'
+    ? `<div class="vis-arena partida-mini${semDesenho(v) ? ' sem-desenho' : ''}" data-arena="${esc(v.id)}" ${v.imagem ? `style="background-image:url('${esc(v.imagem)}')"` : semDesenho(v) ? `style="background:${fundoReserva(v, 'arena')}"` : ''}><span>${esc(v.icone)}</span></div>`
+    : v.tipo === 'verso' ? versoHTML('', v) : avatarHTML({ tipo: 'item', ...v }, v.nome, 'av-lg');
+  return `<p class="sub">Coisas que só ficam à venda enquanto o evento durar. Paga com moedas normais. (As fichas do evento são gastas na loja do próprio evento, em Eventos.)</p>
+    ${lista.map((e) => `<div class="painel ev-card ev-loja" style="--ev-cor:${esc(e.cor)}">
+      <div class="ev-topo"><span class="ev-emb">${esc(e.emblema)}</span><div><h3>${esc(e.nome)}${e.crossover ? ' <span class="cx-selo">⚔️ CROSSOVER</span>' : ''}</h3>
+        ${e.animes.length ? `<div class="ev-animes">${e.animes.map((a) => `<span>${esc(a)}</span>`).join('')}</div>` : ''}</div>
+        <span class="ev-tempo">⏳ acaba em <b>${quandoEv(e.segundos_fim)}</b><small>até ${dataBR(e.fim)}</small></span></div>
+      ${e.pacotes.length ? `<h4>📦 Pacotes do evento</h4><div class="pacotes">${e.pacotes.map((id) => (pacs[id] ? pacoteHTML(pacs[id], j) : '')).join('')}</div>` : ''}
+      ${e.visuais.length ? `<h4>🎨 Arenas, versos e avatares do evento</h4><div class="visuais-grade ev-vis">${e.visuais.map((v) => `<div class="vis-item ${v.tenho ? 'usando' : 'bloq'}">
+        ${visual(v)}<b>${esc(v.icone && v.tipo !== 'arena' && v.tipo !== 'avatar' ? v.icone + ' ' : '')}${esc(v.nome)}</b><small>${{ arena: 'Arena', verso: 'Verso', avatar: 'Avatar' }[v.tipo]}${v.preco < 0 ? ' · exclusivo do evento' : ''}</small>
+        ${v.tenho ? '<span class="ok">✓ Você já tem</span>' : `<button class="principal" data-ev-vis="${e.id}|${v.tipo}|${esc(v.id)}">Comprar por ${v.preco_evento} 🪙</button>`}</div>`).join('')}</div>` : ''}
+    </div>`).join('')}
+    <div id="abertura-ev"></div>`;
+}
+
+function ligarLojaEvento(recarregar) {
+  tela.querySelectorAll('[data-ev-vis]').forEach((b) => (b.onclick = async () => {
+    const [evento, tipo, id] = b.dataset.evVis.split('|');
+    if (!confirmarClique(b, 'Clique de novo para pagar')) return;
+    b.disabled = true;
+    try {
+      const r = await api('loja', 'comprar_visual_evento', { evento: +evento, tipo, id });
+      if (r.usuario) atualizarPerfil(r.usuario);
+      aviso('Comprado e já em uso!', 'ok');
+      recarregar();
+    } catch (err) { aviso(err.message); b.disabled = false; }
   }));
 }

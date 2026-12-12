@@ -617,7 +617,43 @@ api(function (string $acao, array $in, string $metodo) {
             if (in_array(true, array_map(fn($m) => in_array($m['objetivo'], ['enfrentar_chefe', 'vencer_chefe'], true), $missoes), true) && $mexeCx && !$chefes) {
                 falhar('Missões de chefe precisam de pelo menos um chefe no evento.');
             }
-            $id = et_salvar(!empty($in['id']) ? (int)$in['id'] : null, $d, $missoes, $chefes, $loja);
+            // Aba Evento da Loja: pacotes do evento e arenas/versos/avatares à venda com moedas (sem as listas no pedido, ficam como estão)
+            $pacotesEv = null;
+            if (array_key_exists('pacotes', $in)) {
+                $pacotesEv = [];
+                foreach (array_slice((array)$in['pacotes'], 0, 6) as $i => $pc) {
+                    $pAnimes = array_values(array_unique(array_filter(array_map(fn($a) => trim((string)$a), (array)($pc['animes'] ?? [])))));
+                    foreach ($pAnimes as $a) {
+                        if (!in_array($a, $todos, true)) {
+                            falhar("Pacote do evento: anime não encontrado ($a).");
+                        }
+                    }
+                    if (!$pAnimes && !$animes) {
+                        falhar('Os pacotes do evento precisam de pelo menos um anime (no evento ou no próprio pacote).');
+                    }
+                    $gar = (string)($pc['garantia'] ?? 'rara');
+                    if (!in_array($gar, ET_GARANTIAS, true)) {
+                        falhar('Garantia do pacote inválida.');
+                    }
+                    $pacotesEv[] = ['id' => (int)($pc['id'] ?? 0), 'nome' => admin_texto($pc['nome'] ?? '', 80, 'nome do pacote ' . ($i + 1)),
+                        'descricao' => admin_texto($pc['descricao'] ?? '', 255, 'descrição', false), 'preco' => max(10, min(100000, (int)($pc['preco'] ?? 400))),
+                        'qtd' => max(1, min(10, (int)($pc['qtd'] ?? 5))), 'garantia' => $gar,
+                        'chance' => !empty($pc['so_evento']) ? 100 : max(10, min(99, (int)($pc['chance'] ?? 70))), 'animes' => $pAnimes];
+                }
+            }
+            $visuaisEv = null;
+            if (array_key_exists('visuais_venda', $in)) {
+                $visuaisEv = [];
+                foreach (array_slice((array)$in['visuais_venda'], 0, 24) as $v) {
+                    $it = et_item((string)($v['ref'] ?? ''));
+                    if (!$it) {
+                        falhar('Item à venda no evento não encontrado.');
+                    }
+                    $visuaisEv[$it['tipo'] . ':' . $it['id']] = ['tipo' => $it['tipo'], 'id' => $it['id'], 'preco' => max(0, min(1000000, (int)($v['preco'] ?? 0)))];
+                }
+                $visuaisEv = array_values($visuaisEv);
+            }
+            $id = et_salvar(!empty($in['id']) ? (int)$in['id'] : null, $d, $missoes, $chefes, $loja, $pacotesEv, $visuaisEv);
             return ['id' => $id, 'eventos' => et_admin_lista()];
 
         case 'apagar_evento_tema':

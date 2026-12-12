@@ -665,6 +665,28 @@ CREATE TABLE IF NOT EXISTS evento_loja (
   limite INT NOT NULL DEFAULT 1,           -- por jogador (0 = sem limite)
   KEY (evento_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Aba "Evento" da Loja (moedas normais): pacotes do evento e arenas/versos/avatares à venda só durante o evento
+CREATE TABLE IF NOT EXISTS evento_pacotes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  evento_id INT NOT NULL,
+  ordem INT NOT NULL DEFAULT 0,
+  nome VARCHAR(80) NOT NULL,
+  descricao VARCHAR(255) NOT NULL DEFAULT '',
+  preco INT NOT NULL DEFAULT 400,
+  qtd INT NOT NULL DEFAULT 5,
+  garantia VARCHAR(10) NOT NULL DEFAULT 'rara',
+  chance INT NOT NULL DEFAULT 70,          -- % de cada carta ser dos animes (100 = só cartas dos animes)
+  animes TEXT NULL,                        -- JSON (vazio = os animes do evento)
+  KEY (evento_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS evento_visuais (
+  evento_id INT NOT NULL,
+  tipo VARCHAR(10) NOT NULL,               -- arena, verso ou avatar
+  item VARCHAR(30) NOT NULL,
+  preco INT NOT NULL,                      -- moedas (vale também para item "só como prêmio")
+  ordem INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (evento_id, tipo, item)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS evento_loja_compras (
   usuario_id INT NOT NULL,
   item_id INT NOT NULL,

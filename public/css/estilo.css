@@ -1909,3 +1909,9 @@ select { cursor: pointer; }
   .cx-lider { justify-self: center; }
   .ev-form .cx-falas { grid-template-columns: 1fr; }
 }
+
+/* Loja › aba Evento */
+.ev-loja-aviso { padding: 8px 12px; border-radius: 10px; background: #8a5cff22; border: 1px solid #8a5cff55; }
+.ev-loja .pacotes { margin-top: 6px; }
+.ev-loja h4 { margin: 14px 0 6px; }
+.et-pacote-l select[multiple] { min-height: 64px; }

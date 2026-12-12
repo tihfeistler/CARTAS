@@ -106,6 +106,11 @@ try {
             $pdo->exec("ALTER TABLE eventos_tema ADD COLUMN $col $tipo");
         }
     }
+    // pacote único antigo do evento vira o 1º da lista de pacotes do evento (aba Evento da Loja)
+    $pdo->exec("INSERT INTO evento_pacotes (evento_id, nome, preco, qtd, garantia, chance)
+        SELECT id, IF(pacote_nome = '', CONCAT('Pacote ', nome), pacote_nome), pacote_preco, pacote_qtd, pacote_garantia, pacote_chance
+        FROM eventos_tema WHERE pacote = 1 AND id NOT IN (SELECT evento_id FROM evento_pacotes)");
+    $pdo->exec('UPDATE eventos_tema SET pacote = 0 WHERE pacote = 1');
     if (!in_array('exclusiva', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // carta só de evento
         $pdo->exec('ALTER TABLE cartas ADD COLUMN exclusiva TINYINT(1) NOT NULL DEFAULT 0');
     }

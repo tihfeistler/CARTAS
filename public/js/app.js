@@ -405,8 +405,23 @@ async function telaDeck(arg) {
 }
 
 // ---------- Loja ----------
+// Cartão de um pacote da Loja (aba Cartas e aba Evento)
+function pacoteHTML(p, j) {
+  return `
+      <div class="pacote p-${esc(p.id)} ${p.evento ? 'p-evento' : ''}">
+        <div class="pac-arte">${p.destaque ? `<span class="pac-emblema">${esc(j.destaque.emblema)}</span>` : ''}${p.evento ? `<span class="pac-emblema">${esc(p.emblema)}</span>` : ''}${esc(p.qtd_cartas)}<small>cartas</small></div>
+        ${p.destaque ? `<span class="pac-selo">⭐ Só esta semana</span>` : ''}${p.evento ? `<span class="pac-selo ev">🎪 ${esc(p.evento_nome)} · até ${dataBR(p.fim)}</span>` : ''}
+        <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
+        <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%</b></li>`).join('')}</ul>
+        <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.desconto ? `<s>${p.preco_normal}</s> ` : ''}${p.preco} moedas</button>
+        ${p.desconto ? `<p class="ok">Evento: ${p.desconto}% de desconto!</p>` : ''}
+      </div>`;
+}
+
 async function telaLoja(abaVisual) {
   const j = await api('loja', 'pacotes', { _get: {} });
+  const evLoja = j.eventos_loja || [];
+  const LOJA_ABAS = evLoja.length ? { evento: '🎪 Evento', ...LOJA_ABAS_BASE } : LOJA_ABAS_BASE; // aba Evento só com evento ativo
   const aba = LOJA_ABAS[abaVisual] ? abaVisual : 'cartas'; // Cartas é a guia principal
   tela.innerHTML = `
   <section class="loja-tela">
@@ -416,19 +431,13 @@ async function telaLoja(abaVisual) {
     <p class="sub">Use as moedas ganhas nas partidas para abrir pacotes.</p>
     ${destaqueHTML(j.destaque, true)}
     ${S.usuario.admin ? `<div class="filtros dq-admin"><label>Trocar o anime da semana (admin): <select id="dq-anime">${j.animes.map((a) => `<option ${a === j.destaque.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>` : ''}
-    <div class="pacotes">${j.pacotes.map((p) => `
-      <div class="pacote p-${esc(p.id)} ${p.evento ? 'p-evento' : ''}">
-        <div class="pac-arte">${p.destaque ? `<span class="pac-emblema">${esc(j.destaque.emblema)}</span>` : ''}${p.evento ? `<span class="pac-emblema">${esc(p.emblema)}</span>` : ''}${esc(p.qtd_cartas)}<small>cartas</small></div>
-        ${p.destaque ? `<span class="pac-selo">⭐ Só esta semana</span>` : ''}${p.evento ? `<span class="pac-selo ev">🎪 ${esc(p.evento_nome)} · até ${dataBR(p.fim)}</span>` : ''}
-        <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
-        <ul class="chances">${Object.entries(p.chances).map(([r, v]) => `<li class="r-${r}">${RARIDADE_NOME[r]} <b>${v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%</b></li>`).join('')}</ul>
-        <button class="principal" data-pacote="${esc(p.id)}">Abrir por ${p.desconto ? `<s>${p.preco_normal}</s> ` : ''}${p.preco} moedas</button>
-        ${p.desconto ? `<p class="ok">Evento: ${p.desconto}% de desconto!</p>` : ''}
-      </div>`).join('')}
+    ${evLoja.length ? `<p class="ev-loja-aviso">🎪 ${evLoja.map((e) => `<b>${esc(e.emblema)} ${esc(e.nome)}</b>`).join(', ')}: pacotes e itens do evento na aba <a href="#loja/evento">Evento</a>.</p>` : ''}
+    <div class="pacotes">${j.pacotes.filter((p) => !p.evento).map((p) => pacoteHTML(p, j)).join('')}
     </div>
     <div id="abertura"></div>
     <div id="dk-loja"></div>
     </div>
+    <div id="loja-evento" ${aba === 'evento' ? '' : 'hidden'}>${evLoja.length ? lojaEventoHTML(evLoja, j) : ''}</div>
     <div id="loja-moedas" hidden></div>
     <div id="loja-vip" hidden></div>
     <div id="loja-visual" ${VIS_ABAS[aba] ? '' : 'hidden'}>
@@ -442,6 +451,7 @@ async function telaLoja(abaVisual) {
   const mostrarAba = (k) => {
     tela.querySelectorAll('[data-aba-loja]').forEach((x) => x.classList.toggle('ativa', x.dataset.abaLoja === k));
     $('#loja-cartas').hidden = k !== 'cartas';
+    $('#loja-evento').hidden = k !== 'evento';
     $('#loja-visual').hidden = !VIS_ABAS[k];
     $('#loja-moedas').hidden = k !== 'moedas';
     $('#loja-vip').hidden = k !== 'vip';
@@ -451,7 +461,9 @@ async function telaLoja(abaVisual) {
     history.replaceState(null, '', k === 'cartas' ? '#loja' : '#loja/' + k);
   };
   tela.querySelectorAll('[data-aba-loja]').forEach((b) => (b.onclick = () => mostrarAba(b.dataset.abaLoja)));
-  if (aba === 'moedas' || aba === 'vip') mostrarAba(aba);
+  if (aba === 'moedas' || aba === 'vip' || aba === 'evento') mostrarAba(aba);
+  ligarLojaEvento(() => telaLoja('evento'));
+  tela.querySelectorAll('a[href="#loja/evento"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); mostrarAba('evento'); }));
   const dqSel = $('#dq-anime');
   if (dqSel) dqSel.onchange = async () => {
     try {
@@ -465,7 +477,7 @@ async function telaLoja(abaVisual) {
     try {
       const r = await api('loja', 'abrir', { pacote: b.dataset.pacote });
       revelarPacote(r.cartas, r.novas, () => {
-        const ab = $('#abertura');
+        const ab = b.closest('#loja-evento') ? $('#abertura-ev') : $('#abertura'); // aba Evento tem o próprio lugar
         if (!ab) return;
         ab.innerHTML = `<h3>Você tirou:</h3><div class="grade revelar">${r.cartas.map((id, i) => `<div class="virar brilho-${esc(S.cartas[id].raridade)}" style="animation-delay:${i * 0.35}s">${cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true, nova: r.novas[i] })}</div>`).join('')}</div>`;
         r.cartas.forEach((id, i) => { Som.tocar('virar', i * 350); if (S.cartas[id].raridade === 'rara') Som.tocar('rara', i * 350 + 250); });
@@ -499,7 +511,7 @@ async function lojaEspacos() {
 
 // Arenas, versos e avatares: comprar e escolher, cada um na sua aba.
 const VIS_ABAS = { arena: '🏟️ Arenas', verso: '🎴 Versos', avatar: '🙂 Avatares' };
-const LOJA_ABAS = { cartas: '🃏 Cartas', ...VIS_ABAS, moedas: '💰 Moedas', vip: '👑 Passe VIP' };
+const LOJA_ABAS_BASE = { cartas: '🃏 Cartas', ...VIS_ABAS, moedas: '💰 Moedas', vip: '👑 Passe VIP' };
 const realBR = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 // Loja › Moedas: pacotes de moedas em dinheiro (Mercado Pago, Pix ou cartão). Ao abrir, confere pagamentos que caíram.

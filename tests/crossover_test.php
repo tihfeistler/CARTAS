@@ -227,12 +227,43 @@ unset($ev['chefes'], $ev['loja']);
 chamar($adm, 'admin', 'salvar_evento_tema', $ev);
 ok(count($tela()['chefes']) === 1 && count($tela()['loja']) === 2, 'salvar sem as listas não apaga chefes nem loja');
 
+// ---------- Aba Evento da Loja (moedas): pacotes do evento e visuais à venda ----------
+$avEx = (string)$q1("SELECT id FROM itens_visuais WHERE tipo = 'avatar' AND preco < 0 AND ativo = 1 ORDER BY id LIMIT 1");
+$ev['pacotes'] = [['nome' => 'Pacote Só Desenhos', 'preco' => 300, 'qtd' => 5, 'garantia' => 'rara', 'so_evento' => true, 'animes' => [$desenhos[0]]],
+    ['nome' => 'Pacote Mistura', 'preco' => 200, 'qtd' => 4, 'garantia' => 'rara', 'chance' => 50]];
+$ev['visuais_venda'] = [['ref' => "avatar:$avEx", 'preco' => 700]];
+ok(!chamar($adm, 'admin', 'salvar_evento_tema', ['visuais_venda' => [['ref' => 'avatar:nao-existe', 'preco' => 1]]] + $ev)['ok'], 'item à venda inexistente é recusado');
+$r = chamar($adm, 'admin', 'salvar_evento_tema', $ev);
+$adme = array_values(array_filter($r['eventos'] ?? [], fn($e) => $e['id'] === $eid))[0] ?? [];
+ok($r['ok'] && count($adme['pacotes'] ?? []) === 2 && ($adme['pacotes'][0]['chance'] ?? 0) === 100 && count($adme['visuais_venda'] ?? []) === 1, 'painel: 2 pacotes (1 só do anime) e 1 avatar à venda: ' . ($r['erro'] ?? ''));
+db()->exec("UPDATE eventos_tema SET inicio = NOW() - INTERVAL 1 MINUTE WHERE id = $eid"); // salvar de novo pôs o início no futuro
+$lj = chamar($jar, 'loja', 'pacotes');
+$evl = array_values(array_filter($lj['eventos_loja'] ?? [], fn($e) => $e['id'] === $eid))[0] ?? null;
+ok($evl && count($evl['pacotes']) === 2 && count($evl['visuais']) === 1 && !$evl['visuais'][0]['tenho'], 'Loja: aba Evento com os 2 pacotes e o avatar');
+$pSo = array_values(array_filter($lj['pacotes'], fn($p) => $p['id'] === $evl['pacotes'][0]))[0];
+db()->exec("UPDATE usuarios SET moedas = moedas + 5000 WHERE id = $uid");
+$tit = [];
+for ($i = 0; $i < 3; $i++) {
+    $ab = chamar($jar, 'loja', 'abrir', ['pacote' => $pSo['id']]);
+    foreach ($ab['cartas'] ?? [] as $id) {
+        $tit[] = catalogo()[$id]['titulo'];
+    }
+}
+ok(count($tit) === 15 && array_unique($tit) === [$desenhos[0]], 'pacote "só do anime": as 15 cartas são de ' . $desenhos[0] . ' (' . implode(', ', array_unique($tit)) . ')');
+$m0 = $moedas($uid);
+$r = chamar($jar, 'loja', 'comprar_visual_evento', ['evento' => $eid, 'tipo' => 'avatar', 'id' => $avEx]);
+ok(($r['ok'] ?? false) && $moedas($uid) === $m0 - 700 && (int)$q1("SELECT COUNT(*) FROM visuais WHERE usuario_id = $uid AND tipo = 'avatar' AND item = " . db()->quote($avEx)) === 1, 'comprou o avatar exclusivo do evento por 700 moedas: ' . ($r['erro'] ?? ''));
+ok(!chamar($jar, 'loja', 'comprar_visual_evento', ['evento' => $eid, 'tipo' => 'avatar', 'id' => $avEx])['ok'], 'não compra o mesmo avatar duas vezes');
+
 // fim do evento: loja fecha
 db()->exec("UPDATE eventos_tema SET fim = NOW() - INTERVAL 1 MINUTE WHERE id = $eid");
 $r = chamar($jar, 'extras', 'evento_loja', ['id' => $itMoedas['id']]);
 ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'fechada'), 'evento acabou: loja fechada');
 $r = chamar($jar, 'partida', 'nova_chefe', ['chefe' => $c1['id'], 'slot' => 2]);
 ok(!$r['ok'], 'evento acabou: chefe fechado');
+$lj = chamar($jar, 'loja', 'pacotes');
+ok(!array_filter($lj['eventos_loja'] ?? [], fn($e) => $e['id'] === $eid) && !array_filter($lj['pacotes'], fn($p) => ($p['evento'] ?? 0) === $eid), 'evento acabou: aba Evento e pacotes somem da Loja');
+ok(!chamar($jar, 'loja', 'abrir', ['pacote' => $pSo['id']])['ok'], 'evento acabou: pacote do evento não abre');
 
 // apagar leva tudo
 $r = chamar($adm, 'admin', 'apagar_evento_tema', ['id' => $eid]);
