@@ -466,8 +466,15 @@ body:has(#dk-escolha) #ampliada { z-index: 50; }
 .dke-filtros select { flex: 1; min-width: 0; }
 #dke-lista { flex: 1; overflow-y: auto; margin: 10px -4px 0; padding: 8px 4px; align-content: flex-start; }
 #dke-lista .carta { cursor: pointer; }
-#dke-lista .carta.dke-marcada { box-shadow: 0 0 0 3px var(--ok, #4ade80), 0 0 18px #4ade8088; }
-#dke-lista .carta .c-selo { background: #4ade80; color: #052e16; font-size: 16px; }
+/* escolhida: carta acinzentada e apagada, com um selo grande "✓ ESCOLHIDA" no meio (borda colorida já é a raridade) */
+#dke-lista .carta { position: relative; transition: filter .15s, opacity .15s, transform .15s; }
+#dke-lista .carta.dke-marcada { transform: scale(.95); border-color: #6b7280 !important; box-shadow: none; }
+#dke-lista .carta.dke-marcada > * { filter: grayscale(1) brightness(.5); }
+#dke-lista .carta.dke-marcada .c-selo { display: none; }
+#dke-lista .carta.dke-marcada::after { content: '✓ ESCOLHIDA'; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-8deg);
+  z-index: 5; padding: 6px 10px; border-radius: 10px; background: #fff; color: #12091f; font-weight: 900; font-size: 13px; letter-spacing: .5px;
+  white-space: nowrap; box-shadow: 0 4px 14px #000c; }
+#dke-lista .carta .c-selo { display: none; }
 .dke-pe { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--borda); }
 .dke-pe #dke-cont { flex: 1; color: var(--apagado); }
 @media (max-width: 700px) {
