@@ -464,7 +464,7 @@ async function admCartas() {
     })() : '';
     $('#adm-lista').innerHTML = `${resumo}<table class="ranking adm-tab"><tr><th><input type="checkbox" id="cl-todas" title="Marcar todas as da lista"></th><th></th><th>Cód.</th><th>Carta</th><th>Anime / parte</th><th>Arco</th><th>Grupos</th><th>Raridade</th><th>Golpe</th><th></th></tr>
       ${l.slice(0, 300).map((c) => `<tr class="${c.ativa ? '' : 'off'} ${sel.has(c.id) ? 'cl-sel' : ''}"><td><input type="checkbox" data-sel="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''}></td>
-        <td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.mestra ? ' <small class="tag capita-tag">Mestre</small>' : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}<br><small>${esc(c.id)}</small></td>
+        <td><button class="mini-btn" data-ver="${esc(c.id)}" title="Ver carta">${miniCarta(c)}</button></td><td>${esc(c.codigo)}</td><td><b>${esc(c.nome)}</b>${c.versao ? ` <small>${esc(c.versao)}</small>` : ''}${c.mestra ? ' <small class="tag capita-tag">Mestre</small>' : ''}${c.criada_admin ? ' <small class="tag">criada aqui</small>' : ''}${c.exclusiva ? ' <small class="tag cx-excl-tag">exclusiva de evento</small>' : ''}<br><small>${esc(c.id)}</small></td>
         <td>${esc(c.titulo)}</td><td>${c.arco ? `<small class="tag">${esc(c.arco)}</small>` : '<small class="sub">—</small>'}</td>
         <td>${(c.tags || []).map((t) => `<small class="tag grupo-tag">${esc(t)}</small>`).join(' ') || '<small class="sub">—</small>'}</td><td>${RARIDADE_NOME[c.raridade]}</td><td>${c.habilidade ? esc(c.habilidade.nome) : ''}</td>
         <td><button data-ver="${esc(c.id)}">Ver</button> <button data-editar="${esc(c.id)}">Editar</button> <button data-capita="${esc(c.id)}" title="Uma carta Mestre por anime/parte">${c.mestra ? 'Tirar Mestre' : 'Mestre'}</button> <button data-ativar="${esc(c.id)}">${c.ativa ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
@@ -582,6 +582,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
         <label>Grupo (A = mais fortes)<select name="grupo">${'ABCDEFGH'.split('').map((g) => `<option ${v.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
         <label>Elemento<select name="elemento">${DADOS.lista_elementos.map((e) => `<option value="${e.id}" ${v.elemento === e.id ? 'selected' : ''}>${e.icone} ${esc(e.nome)}</option>`).join('')}</select></label>
         <label class="check"><input type="checkbox" name="mestra" ${v.mestra ? 'checked' : ''}> Carta Mestre (1 por anime)</label>
+        <label class="check" title="Não sai em pacotes, no computador, na História nem nos álbuns: só como prêmio de evento (chefe, loja do evento, missão ou prêmio final)"><input type="checkbox" name="exclusiva" ${v.exclusiva ? 'checked' : ''}> ⚔️ Exclusiva de evento</label>
       </div>
       <h3>Atributos (1 a 100)</h3>
       <div class="campos c6">${S.atributos.map((a) => `<label>${esc(a.id === 'espirito' ? 'Energia (Chakra, Ki...)' : a.nome)}<input type="number" min="1" max="100" name="v_${a.id}" value="${v.valores[a.id]}" required></label>`).join('')}</div>
@@ -607,7 +608,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
     const o = form2obj(f);
     return {
       id: c ? c.id : undefined, nome: o.nome, versao: o.versao, titulo: o.titulo, arco: o.arco, tags: o.tags || '', personagem: o.personagem, raridade: o.raridade, grupo: o.grupo,
-      elemento: o.elemento, mestra: !!o.mestra, descricao: o.descricao, imagem: o.imagem,
+      elemento: o.elemento, mestra: !!o.mestra && !o.exclusiva, exclusiva: !!o.exclusiva, descricao: o.descricao, imagem: o.imagem,
       valores: Object.fromEntries(S.atributos.map((a) => [a.id, +o['v_' + a.id]])),
       habilidade: { nome: o.h_nome, efeito: o.h_efeito, valor: +o.h_valor, custo: +o.h_custo },
     };

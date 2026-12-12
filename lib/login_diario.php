@@ -87,7 +87,7 @@ function ld_estado(int $uid): array
 function ld_sortear_carta(int $uid, string $raridade): ?string
 {
     $col = colecao($uid);
-    $op = array_values(array_filter(catalogo(), fn($c) => $c['raridade'] === $raridade && !$c['mestra']));
+    $op = array_values(array_filter(catalogo_sorteio(), fn($c) => $c['raridade'] === $raridade && !$c['mestra']));
     $novas = array_values(array_filter($op, fn($c) => empty($col[$c['id']])));
     $lista = $novas ?: $op;
     if (!$lista) {

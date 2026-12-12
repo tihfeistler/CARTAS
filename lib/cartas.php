@@ -31,6 +31,16 @@ function catalogo(): array
     return $c;
 }
 
+/**
+ * Cartas que podem sair por sorte (pacotes, computador, História, prêmios sorteados, álbuns): o catálogo sem as
+ * exclusivas de evento, que só chegam pelo próprio evento (chefe, loja do evento, missão ou prêmio final).
+ */
+function catalogo_sorteio(): array
+{
+    static $c = null;
+    return $c ??= array_filter(catalogo(), fn($x) => !$x['exclusiva']);
+}
+
 require_once __DIR__ . '/regras.php';
 
 // Elementos, efeitos das habilidades e energia (vêm direto de data/cartas.json).
@@ -168,6 +178,7 @@ function formatar_carta(array $r): array
         'personagem' => $r['personagem'] ?? $r['id'],
         'titulo' => $r['titulo'],
         'arco' => ($r['arco'] ?? null) ?: null,
+        'exclusiva' => !empty($r['exclusiva']), // só de evento: não sai em pacote nem no computador
         'tags' => json_decode((string)($r['tags'] ?? ''), true) ?: [], // grupos (organizações): sinergia de grupo e álbuns
         'raridade' => $r['raridade'],
         'mestra' => (bool)$r['mestra'],
@@ -324,7 +335,7 @@ function albuns(int $uid): array
     $st->execute([$uid]);
     $feitos = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
     $an = an_dados();
-    $cat = catalogo();
+    $cat = catalogo_sorteio(); // exclusivas de evento ficam fora dos álbuns (não daria para completar depois do evento)
     // ordem das folhas: o personagem na ordem em que aparece no catálogo, com as versões dele logo depois
     $primeiro = [];
     $i = 0;
@@ -542,7 +553,7 @@ function sortear_raridade(array $chances): string
 function sortear_carta(string $raridade): string
 {
     $ids = [];
-    foreach (catalogo() as $c) {
+    foreach (catalogo_sorteio() as $c) {
         if ($c['raridade'] === $raridade) {
             $ids[] = $c['id'];
         }

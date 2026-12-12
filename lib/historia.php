@@ -63,7 +63,8 @@ function hist_regra_texto(array $r, string $anime): string
         'bloqueio' => "$a não pode ser escolhido (para os dois lados).",
         'energia' => 'O inimigo começa com a energia cheia (golpe pronto).',
         'invertido' => "Em $a, vence o MENOR valor.",
-        'casa' => "Suas cartas de $anime ganham +$v%.",
+        'casa' => 'Suas cartas de ' . (($r['anime'] ?? '') ?: $anime) . " ganham +$v%.",
+        'forte' => "O chefe tem +$v% em todos os atributos.",
         'elemento' => "A vantagem de elemento vale +$v% (o normal é +" . (int)(regras_dados()['bonus_elemento'] ?? 10) . '%).',
         'sem_capita' => 'A carta Mestre não tem poder: vale só pelos atributos (dos dois lados).',
         'sem_golpe' => 'Ninguém pode usar golpes.',
@@ -107,7 +108,7 @@ function hist_animes(): array
     }
     $r = [];
     $cat = catalogo();
-    foreach ($cat as $c) {
+    foreach (catalogo_sorteio() as $c) { // exclusivas de evento não entram no caminho da História
         $t = $c['titulo'];
         $r[$t] ??= ['anime' => $t, 'emblema' => $c['visual']['emblema'] ?? '', 'cartas' => [], 'capita' => null, 'chefe' => null, 'premio' => null];
         if ($c['mestra']) {
@@ -272,7 +273,7 @@ function hist_deck(string $anime, int $fase, int $uid = 0): array
         }
     }
     // completa com cartas de outros animes na faixa de força do nível (como no modo contra o computador)
-    $todas = array_values(array_filter(catalogo(), fn($c) => !$c['mestra'] && $c['titulo'] !== $anime));
+    $todas = array_values(array_filter(catalogo_sorteio(), fn($c) => !$c['mestra'] && $c['titulo'] !== $anime));
     usort($todas, fn($x, $y) => poder_carta($x) <=> poder_carta($y));
     $n = count($todas);
     $faixa = match ($f['nivel']) {

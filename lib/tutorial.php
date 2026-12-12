@@ -14,7 +14,7 @@ function tut_cfg(): array
 /** Cartas do tutorial: [jogador, computador], já na ordem em que saem. */
 function tut_decks(): array
 {
-    $cat = array_values(catalogo());
+    $cat = array_values(catalogo_sorteio());
     $n = tut_cfg()['cartas'];
     $soma = fn($c) => array_sum(array_map(fn($a) => (float)$c['valores'][$a['id']], atributos()));
     $maxAtr = fn($c) => max(array_map(fn($a) => (float)$c['valores'][$a['id']], atributos()));

@@ -29,7 +29,7 @@ function dq_semana(?DateTimeImmutable $agora = null): array
 function dq_animes(): array
 {
     $r = [];
-    foreach (catalogo() as $c) {
+    foreach (catalogo_sorteio() as $c) {
         $r[$c['titulo']] ??= ['anime' => $c['titulo'], 'emblema' => $c['visual']['emblema'] ?? '', 'cartas' => 0];
         $r[$c['titulo']]['cartas']++;
     }
@@ -100,7 +100,7 @@ function dq_puxar(string $carta, string $anime, int $chance): string
     }
     $rar = catalogo()[$carta]['raridade'] ?? '';
     $ids = [];
-    foreach (catalogo() as $c) {
+    foreach (catalogo_sorteio() as $c) {
         if ($c['titulo'] === $anime && $c['raridade'] === $rar) {
             $ids[] = $c['id'];
         }

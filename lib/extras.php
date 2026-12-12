@@ -19,6 +19,8 @@ const OBJETIVOS = [
     // só em missões de evento temático (contam quando o deck tem 3+ cartas de um anime do evento)
     'jogar_tema' => 'Jogar com 3+ cartas do anime do evento',
     'vencer_tema' => 'Vencer com 3+ cartas do anime do evento',
+    'enfrentar_chefe' => 'Enfrentar chefes do evento',
+    'vencer_chefe' => 'Vencer chefes do evento',
 ];
 
 // As missões da semana ficam na tabela diarias com dia = segunda-feira da semana e idx de 10 em diante
@@ -179,7 +181,7 @@ function formatar_missao(array $m): array
 {
     return ['id' => (int)$m['id'], 'titulo' => $m['titulo'], 'descricao' => $m['descricao'], 'objetivo' => $m['objetivo'],
         'objetivo_nome' => OBJETIVOS[$m['objetivo']] ?? $m['objetivo'], 'meta' => (int)$m['meta'],
-        'premio_moedas' => (int)$m['premio_moedas'], 'premio_carta' => $m['premio_carta'], 'inicio' => $m['inicio'],
+        'premio_moedas' => (int)$m['premio_moedas'], 'premio_carta' => $m['premio_carta'], 'premio_fichas' => (int)($m['premio_fichas'] ?? 0), 'inicio' => $m['inicio'],
         'fim' => $m['fim'], 'ativa' => (bool)$m['ativa'], 'evento_id' => isset($m['evento_id']) ? (int)$m['evento_id'] ?: null : null];
 }
 
@@ -187,7 +189,7 @@ function formatar_missao(array $m): array
 function missao_resgatar(int $uid, int $mid): array
 {
     return transacao(function ($pdo) use ($uid, $mid) {
-        $st = $pdo->prepare('SELECT m.meta, m.premio_moedas, m.premio_carta, p.progresso, p.resgatada FROM missoes m
+        $st = $pdo->prepare('SELECT m.meta, m.premio_moedas, m.premio_carta, m.premio_fichas, m.evento_id, p.progresso, p.resgatada FROM missoes m
             JOIN missoes_progresso p ON p.missao_id = m.id AND p.usuario_id = ? WHERE m.id = ? FOR UPDATE');
         $st->execute([$uid, $mid]);
         $m = $st->fetch();
@@ -202,7 +204,12 @@ function missao_resgatar(int $uid, int $mid): array
         if ($m['premio_carta']) {
             dar_carta($uid, $m['premio_carta']);
         }
-        return ['moedas' => (int)$m['premio_moedas'], 'carta' => $m['premio_carta']];
+        $fichas = $m['evento_id'] ? (int)$m['premio_fichas'] : 0; // fichas da loja do evento
+        if ($fichas > 0) {
+            require_once __DIR__ . '/crossover.php';
+            cx_dar_fichas($uid, (int)$m['evento_id'], $fichas);
+        }
+        return ['moedas' => (int)$m['premio_moedas'], 'carta' => $m['premio_carta']] + ($fichas ? ['fichas' => $fichas] : []);
     });
 }
 
@@ -361,7 +368,7 @@ function nm_resgatar(int $uid, string $id): array
         $carta = null;
         if ($rar) {
             $col = colecao($uid);
-            $op = array_values(array_filter(catalogo(), fn($c) => $c['raridade'] === $rar && !$c['mestra']));
+            $op = array_values(array_filter(catalogo_sorteio(), fn($c) => $c['raridade'] === $rar && !$c['mestra']));
             $novas = array_values(array_filter($op, fn($c) => empty($col[$c['id']])));
             $lista = $novas ?: $op;
             if ($lista) {

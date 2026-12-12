@@ -54,6 +54,17 @@ api(function (string $acao, array $in, string $metodo) {
             $id = partida_criar('ia', $uid, null, $meu, $h['deck'], $h['nivel'], ['historia' => $h['historia']] + (isset($h['energia']) ? ['energia' => $h['energia']] : []));
             return ['partida' => partida_atualizar($id, $uid)];
 
+        case 'nova_chefe': // chefe de um evento (crossover): regras próprias e deck que cumpra a regra de entrada
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            if (partida_em_andamento($uid)) {
+                falhar('Termine ou desista da partida em andamento primeiro.', 409);
+            }
+            [$meu, $dele, $nivel, $extra] = cx_preparar($uid, (int)($in['chefe'] ?? 0), (int)($in['slot'] ?? 0));
+            $id = partida_criar('ia', $uid, null, $meu, $dele, $nivel, $extra);
+            return ['partida' => partida_atualizar($id, $uid)];
+
         case 'nova_tutorial': // partida guiada (não precisa de deck pronto)
             if ($metodo !== 'POST') {
                 falhar('Use POST.', 405);
@@ -126,7 +137,7 @@ api(function (string $acao, array $in, string $metodo) {
 /** Deck do computador: sorteado do catálogo, mais forte conforme o nível. */
 function deck_ia(string $nivel): array
 {
-    $todas = array_values(array_filter(catalogo(), fn($c) => !$c['mestra']));
+    $todas = array_values(array_filter(catalogo_sorteio(), fn($c) => !$c['mestra']));
     usort($todas, fn($a, $b) => poder_carta($a) <=> poder_carta($b));
     $n = count($todas);
     // fácil: metade mais fraca; normal: todas (Mestre às vezes); difícil: metade mais forte + uma carta Mestre.
@@ -138,7 +149,7 @@ function deck_ia(string $nivel): array
     shuffle($faixa);
     $deck = array_map(fn($c) => $c['id'], array_slice($faixa, 0, (int)config('tamanho_deck')));
     if ($nivel === 'dificil' || ($nivel === 'normal' && random_int(0, 1) === 1)) {
-        $mestras = array_values(array_filter(catalogo(), fn($c) => $c['mestra']));
+        $mestras = array_values(array_filter(catalogo_sorteio(), fn($c) => $c['mestra']));
         if ($mestras) {
             $deck[0] = $mestras[array_rand($mestras)]['id'];
         }

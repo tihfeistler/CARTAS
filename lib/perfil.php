@@ -253,7 +253,7 @@ function pf_historico(int $uid, int $n = 20): array
         if (!empty($e['tutorial'])) {
             $op = '🎓 Treinador';
         }
-        $modo = !empty($e['tutorial']) ? '🎓 Tutorial' : ($h ? '📖 ' . $h['anime'] . ' · fase ' . $h['fase']
+        $modo = !empty($e['tutorial']) ? '🎓 Tutorial' : ($h ? (!empty($h['crossover']) ? '⚔️ Chefe · ' . $h['crossover']['evento_nome'] : '📖 ' . $h['anime'] . ' · fase ' . $h['fase'])
             : (!empty($e['treino']) ? '🏋️ Treino · ' . $e['treino']['anime'] : (!empty($e['casual']) ? '🎮 Online casual'
             : (['ia' => '🤖 Batalha', 'online' => '⚔️ Ranqueado', 'sala' => '🤝 Sala'][$p['modo']] ?? $p['modo']))));
         if (!empty($e['treino'])) {

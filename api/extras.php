@@ -50,6 +50,12 @@ api(function (string $acao, array $in, string $metodo) {
         case 'eventos_tema': // tela dos eventos temáticos: ativos e anunciados, com missões
             return ['eventos' => et_tela($uid)];
 
+        case 'evento_loja': // compra na loja do evento com as fichas
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            return cx_comprar($uid, (int)($in['id'] ?? 0)) + ['usuario' => usuario($uid), 'eventos' => et_tela($uid)];
+
         case 'evento_final':
             return et_resgatar_final($uid, (int)($in['id'] ?? 0)) + ['usuario' => usuario($uid), 'eventos' => et_tela($uid)];
 
