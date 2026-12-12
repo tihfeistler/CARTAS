@@ -361,7 +361,8 @@ async function telaAdmin(aba) {
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}
       <a class="adm-link" href="prompts.html" target="_blank" rel="noopener" title="Todas as cartas, com o prompt para gerar a imagem no Gemini e colar">🖼️ Imagens das cartas (prompts) ↗</a>
-      <a class="adm-link" href="fundos.html" target="_blank" rel="noopener" title="Imagem de fundo das folhas de cada álbum (prompts para o Gemini)">📖 Fundos do álbum ↗</a></div></div>
+      <a class="adm-link" href="fundos.html" target="_blank" rel="noopener" title="Imagem de fundo das folhas de cada álbum (prompts para o Gemini)">📖 Fundos do álbum ↗</a>
+      <a class="adm-link" href="miniaturas.html" target="_blank" rel="noopener" title="Versões leves das imagens para o celular (quando o PHP não tem GD)">📱 Miniaturas ↗</a></div></div>
     <div id="adm"></div></section>
     <datalist id="dl-cartas">${S.catalogo.cartas.map((c) => `<option value="${esc(c.id)}">${esc(nomeCarta(c.id))} · ${esc(c.titulo)} · ${RARIDADE_NOME[c.raridade]}</option>`).join('')}</datalist>
     <datalist id="dl-animes">${[...new Set(S.catalogo.cartas.map((c) => c.titulo))].sort().map((a) => `<option value="${esc(a)}">`).join('')}</datalist>`;
@@ -381,7 +382,7 @@ const form2obj = (f) => Object.fromEntries(new FormData(f));
 function miniCarta(c) {
   if (!c) return '<span class="adm-mini vazia">?</span>';
   const v = c.visual || {};
-  return c.imagem ? `<img class="adm-mini" src="${esc(c.imagem)}" loading="lazy" alt="">`
+  return c.imagem ? `<img class="adm-mini" src="${esc(c.mini || c.imagem)}" loading="lazy" alt="">`
     : `<span class="adm-mini vazia" style="background:linear-gradient(160deg,${esc(v.cor1 || '#333')},${esc(v.cor2 || '#555')})">${esc(v.emblema || '?')}</span>`;
 }
 // Campo de carta com seletor visual (no lugar de digitar o id)
