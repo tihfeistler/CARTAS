@@ -385,6 +385,7 @@ CREATE TABLE IF NOT EXISTS stat_partidas (
   deck1 TEXT NULL,
   deck2 TEXT NULL,
   completa TINYINT(1) NOT NULL DEFAULT 1,
+  comecou TINYINT NULL,
   INDEX (criado), INDEX (modo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -401,6 +402,8 @@ CREATE TABLE IF NOT EXISTS stat_rodadas (
   humano1 TINYINT(1) NOT NULL DEFAULT 1,
   humano2 TINYINT(1) NOT NULL DEFAULT 0,
   golpes TEXT NULL,
+  motivo VARCHAR(10) NULL,
+  bonus VARCHAR(160) NULL,
   INDEX (criado), INDEX (modo), INDEX (partida_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

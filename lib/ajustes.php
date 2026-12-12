@@ -130,9 +130,9 @@ function aj_reaplicar(): int
 function aj_desempenho(string $id, string $de, string $ate, ?string $atributo): array
 {
     $sql = 'SELECT COUNT(*) n, COALESCE(SUM(v), 0) v FROM (
-        SELECT IF(vencedor = 1, 1, 0) v FROM stat_rodadas WHERE carta1 = ? AND criado >= ? AND criado < ? AND modo NOT IN (\'treino\',\'tutorial\') %s
+        SELECT IF(vencedor = 1, 1, 0) v FROM stat_rodadas WHERE carta1 = ? AND criado >= ? AND criado < ? AND modo NOT IN (\'treino\',\'tutorial\',\'simulacao\') %s
         UNION ALL
-        SELECT IF(vencedor = 2, 1, 0) v FROM stat_rodadas WHERE carta2 = ? AND humano2 = 1 AND criado >= ? AND criado < ? AND modo NOT IN (\'treino\',\'tutorial\') %s) x';
+        SELECT IF(vencedor = 2, 1, 0) v FROM stat_rodadas WHERE carta2 = ? AND humano2 = 1 AND criado >= ? AND criado < ? AND modo NOT IN (\'treino\',\'tutorial\',\'simulacao\') %s) x';
     $r = [];
     foreach (['geral' => null, 'atributo' => $atributo] as $k => $atr) {
         if ($k === 'atributo' && $atr === null) {
