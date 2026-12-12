@@ -115,10 +115,37 @@ function faixaInstalar() {
   lobby.prepend(f);
 }
 
+// ---------- Início no celular: botão do modo ao lado do JOGAR (fixos embaixo) e lista de modos que sobe ----------
+function lobbyCelular() {
+  const lobby = document.querySelector('#tela .lobby2');
+  if (!lobby) { document.body.classList.remove('modos-abertos'); return; }
+  let b = lobby.querySelector('.lc-modo');
+  if (!b) {
+    b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lc-modo';
+    b.title = 'Trocar o modo de jogo';
+    b.onclick = () => document.body.classList.add('modos-abertos');
+    const fundo = document.createElement('div');
+    fundo.className = 'lc-fundo';
+    fundo.onclick = () => document.body.classList.remove('modos-abertos');
+    lobby.append(b, fundo);
+    const modos = lobby.querySelector('.lb-modos');
+    if (modos) modos.addEventListener('click', (e) => { if (e.target.closest('[data-modo]')) document.body.classList.remove('modos-abertos'); });
+  }
+  const at = lobby.querySelector('.lb-modo.ativo');
+  const ico = at ? at.querySelector('.lb-modo-ico')?.textContent : '🎮';
+  const nome = at ? at.querySelector('b')?.textContent : 'Modo';
+  const html = `<span>${esc(ico || '')}</span><b>${esc(nome || '')}</b><small>TROCAR ▾</small>`;
+  if (b.innerHTML !== html) b.innerHTML = html;
+}
+window.addEventListener('hashchange', () => document.body.classList.remove('modos-abertos'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.body.classList.remove('modos-abertos'); });
+
 let telaMudou = null;
 new MutationObserver(() => {
   clearTimeout(telaMudou);
-  telaMudou = setTimeout(() => { recolherTextos(); faixaInstalar(); }, 120);
+  telaMudou = setTimeout(() => { recolherTextos(); faixaInstalar(); lobbyCelular(); }, 60);
 }).observe($('#tela'), { childList: true, subtree: true });
 
 // ---------- Início ----------

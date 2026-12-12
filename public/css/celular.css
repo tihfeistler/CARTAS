@@ -326,3 +326,92 @@
   .lb-fila:empty { display: none; }
   .lb-acao { min-height: 0; }
 }
+
+/* ===================================================================
+   Celular, 3ª rodada (12/12): Início com cara de jogo de celular.
+   Vitrine do deck no meio, jogador numa linha, JOGAR fixo embaixo (acima da barra de menu)
+   e o modo num botão ao lado, que abre a lista de modos de baixo para cima (celular.js).
+   =================================================================== */
+.lc-modo, .lc-fundo { display: none; }
+@media (max-width: 700px) {
+  .lc-modo { display: flex; } .lc-fundo { display: block; }
+  #tela:has(> .lobby2) { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .lobby2 .instalar-faixa { display: none; } /* instalar fica no "Mais" */
+
+  /* palco: arena no fundo, jogador em cima, cartas do deck no meio */
+  .lb-hero { padding: 10px 10px 12px; gap: 6px; border-radius: 18px; min-height: 0; }
+  .lb-hero::before { background: linear-gradient(180deg, #12091fd9 0%, #12091f33 30%, #12091f22 60%, #12091fe6 100%); }
+  .lb-jogador { display: flex; flex-direction: row; align-items: center; gap: 10px; text-align: left; }
+  .lb-avatar { width: 42px; height: 42px; flex: none; border-width: 2px; grid-row: auto; }
+  .lb-avatar i { font-size: 14px; bottom: -3px; right: -5px; }
+  .lb-avatar .av-fill.av-inicial b { font-size: 16px; }
+  .lb-avatar .av-fill .av-ico { font-size: 22px; }
+  .lb-nome { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .lb-nome h2 { flex-basis: auto; font-size: 17px; margin: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-nivel { font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .lb-nivel .lb-xp { width: 44px; }
+  .lb-barra, .lb-prox, .lb-numeros { display: none; }
+  .lb-vitrine { flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+  .lb-leque { width: 100%; height: 178px; display: block; }
+  .lb-carta { width: 100px; height: 140px; border-radius: 10px; border-width: 2px; }
+  .lb-carta.meio { width: 116px; height: 162px; }
+  .lb-carta b { display: block; font-size: 11px; padding: 5px 6px; }
+  .lb-carta.meio .lb-selo { display: block; font-size: 8px; top: 5px; left: 5px; }
+  .lb-carta .lb-emb { font-size: 40px; }
+  .lb-vitrine > .lb-deck { flex: none; width: auto; max-width: 100%; padding: 3px 3px 3px 10px; border-radius: 99px; }
+  .lb-deck label { font-size: 12px; }
+  .lb-deck select { width: auto; max-width: 52vw; padding: 4px 6px; border-radius: 99px; font-size: 13px; }
+  .lb-deck button { padding: 4px 9px; border-radius: 99px; }
+
+  /* opções do modo (Ranqueado/Casual, nível da IA, sala...) logo abaixo, sem caixa pesada */
+  .lb-acao { background: #0b0616cc; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 10px; gap: 8px; border-radius: 14px; }
+  .lb-acao:not(:has(> :not(#jogar):not(.lb-modo-tit):not(.lb-fila:empty))) { display: none; }
+  .lb-tipos button { padding: 7px 4px; }
+  .lb-tipos small { font-size: 10px; }
+  .lb-info { justify-content: center; }
+  .lb-txt { font-size: 12.5px; }
+
+  /* JOGAR fixo embaixo + botão do modo ao lado */
+  .lobby2 #jogar.lb-jogar { position: fixed; z-index: 26; left: 122px; right: 10px; bottom: calc(66px + env(safe-area-inset-bottom));
+    margin: 0; height: 58px; padding: 0 10px; font-size: 20px; border-radius: 16px; }
+  .lc-modo { position: fixed; z-index: 26; left: 10px; width: 104px; bottom: calc(66px + env(safe-area-inset-bottom)); height: 58px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px; border-radius: 16px;
+    background: #1d0f36f2; border: 1px solid #ffffff2e; box-shadow: 0 6px 18px #0009; font-size: 12px; line-height: 1.1; }
+  .lc-modo span { font-size: 20px; }
+  .lc-modo b { font-size: 12px; white-space: nowrap; }
+  .lc-modo small { font-size: 9px; color: var(--apagado); letter-spacing: .5px; }
+  .lc-modo:active { transform: scale(.96); }
+  .lobby2 .lb-fila:not(:empty) { position: fixed; z-index: 26; left: 10px; right: 10px; bottom: calc(130px + env(safe-area-inset-bottom));
+    background: #0b0616ee; border-radius: 12px; padding: 8px; }
+
+  /* lista de modos: sobe de baixo */
+  .lb-modos { order: 0; position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom)); background: var(--painel); border-radius: 20px 20px 0 0; border-top: 1px solid var(--borda);
+    overflow: visible; transform: translateY(105%); transition: transform .22s ease-out; box-shadow: 0 -10px 40px #000c; }
+  .lb-modos::before { content: 'Escolha o modo'; grid-column: 1 / -1; font-weight: 800; font-size: 15px; text-align: center; margin-bottom: 2px; }
+  body.modos-abertos .lb-modos { transform: none; }
+  .lb-modo { flex-direction: row; justify-content: flex-start; text-align: left; gap: 10px; padding: 12px 10px; }
+  .lb-modo-ico { font-size: 26px; }
+  .lb-modo b { font-size: 14px; display: block; white-space: normal; }
+  .lb-modo small { display: block; font-size: 11px; }
+  .lb-modo > b, .lb-modo > small { grid-column: 2; }
+  .lb-modo { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; align-items: center; }
+  .lb-modo .lb-modo-ico { grid-row: span 2; }
+  .lc-fundo { position: fixed; inset: 0; z-index: 44; background: #0009; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  body.modos-abertos .lc-fundo { opacity: 1; pointer-events: auto; }
+
+  /* faixa "Hoje": cada linha numa altura só, botão à direita */
+  .lb-rail h3 { margin-bottom: 2px; }
+  .lb-novidades { gap: 6px; }
+  .lb-nov { flex-wrap: nowrap; padding: 8px 10px; gap: 10px; }
+  .lb-nov > div:not(.lb-nov-bts) { flex: 1; min-width: 0; }
+  .lb-nov > .lb-nov-bts { flex: none; padding-left: 0; flex-direction: column; gap: 4px; }
+  .lb-nov-bts button { flex: none; min-width: 72px; padding: 6px 10px; }
+  .lb-nov-ico { font-size: 22px; width: 30px; }
+  .lb-nov small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .lb-regras { display: none; } /* as regras estão no Guia (❓ no "Mais") */
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .lb-leque { height: 140px; }
+  .lb-carta { width: 80px; height: 112px; } .lb-carta.meio { width: 94px; height: 132px; }
+}
