@@ -142,10 +142,46 @@ function lobbyCelular() {
 window.addEventListener('hashchange', () => document.body.classList.remove('modos-abertos'));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.body.classList.remove('modos-abertos'); });
 
+// ---------- Faixas que rolam de lado ----------
+// No celular o dedo arrasta; no computador (modo celular do Chrome, mouse) dá para arrastar com o mouse
+// e a rodinha também rola para o lado. O esmaecido da direita some quando chega ao fim.
+const FAIXAS = '.filtros, .abas-visual, .alb-abas, .dk-espacos, .tn-abas, .pf-cq-abas, .guia-indice, .escolha-capita .grade';
+let arrasto = null;
+window.addEventListener('pointermove', (e) => {
+  if (!arrasto) return;
+  const d = e.clientX - arrasto.x0;
+  if (Math.abs(d) > 6) { arrasto.moveu = true; arrasto.f.classList.add('arrastando'); }
+  if (arrasto.moveu) arrasto.f.scrollLeft = arrasto.s0 - d;
+});
+window.addEventListener('pointerup', () => {
+  if (arrasto && arrasto.moveu) { arrasto.f.dataset.arrastou = '1'; arrasto.f.classList.remove('arrastando'); }
+  arrasto = null;
+});
+function ligarFaixas() {
+  if (!telaPequena.matches) return;
+  document.querySelectorAll(FAIXAS).forEach((f) => {
+    if (f.dataset.faixa || f.scrollWidth <= f.clientWidth + 2) return;
+    f.dataset.faixa = '1';
+    const fim = () => f.classList.toggle('rola-fim', f.scrollLeft + f.clientWidth >= f.scrollWidth - 4);
+    f.addEventListener('scroll', fim, { passive: true });
+    fim();
+    f.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = f.scrollWidth - f.clientWidth;
+      if ((e.deltaY > 0 && f.scrollLeft >= max - 1) || (e.deltaY < 0 && f.scrollLeft <= 0)) return; // no fim, a página rola
+      f.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }, { passive: false });
+    f.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') arrasto = { f, x0: e.clientX, s0: f.scrollLeft, moveu: false }; });
+    // depois de arrastar, o clique que vem junto não aperta o botão
+    f.addEventListener('click', (e) => { if (f.dataset.arrastou) { delete f.dataset.arrastou; e.stopPropagation(); e.preventDefault(); } }, true);
+  });
+}
+
 let telaMudou = null;
 new MutationObserver(() => {
   clearTimeout(telaMudou);
-  telaMudou = setTimeout(() => { recolherTextos(); faixaInstalar(); lobbyCelular(); }, 60);
+  telaMudou = setTimeout(() => { recolherTextos(); faixaInstalar(); lobbyCelular(); ligarFaixas(); }, 60);
 }).observe($('#tela'), { childList: true, subtree: true });
 
 // ---------- Início ----------

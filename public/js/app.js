@@ -184,7 +184,8 @@ async function telaColecao() {
   const total = S.catalogo.cartas.length;
   const tem = Object.keys(col).length;
   const repetidas = Object.values(col).reduce((s, n) => s + Math.max(0, n - 1), 0);
-  let filtro = 'todas';
+  // padrão: as cartas que o jogador tem (a escolha fica guardada)
+  let filtro = localStorage.getItem('filtro_colecao') || 'tenho';
   const fundiveis = new Set(S.catalogo.cartas.filter((c) => podeFundir(c.id, col[c.id] || 0, est[c.id] || 1)).map((c) => c.id));
   const desenhar = () => {
     const busca = buscaCartas();
@@ -211,10 +212,11 @@ async function telaColecao() {
   </section>`;
   tela.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
     filtro = b.dataset.f;
+    localStorage.setItem('filtro_colecao', filtro);
     tela.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
     desenhar();
   }));
-  tela.querySelector('[data-f="todas"]').classList.add('ativa');
+  (tela.querySelector(`[data-f="${filtro}"]`) || tela.querySelector('[data-f="tenho"]')).classList.add('ativa');
   ligarBusca(desenhar);
   $('#grade').onclick = (ev) => {
     const c = ev.target.closest('.carta[data-id]');
