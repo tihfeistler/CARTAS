@@ -97,6 +97,18 @@ try {
     if (!in_array('evento_id', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // missões de evento temático
         $pdo->exec('ALTER TABLE missoes ADD COLUMN evento_id INT NULL, ADD KEY (evento_id)');
     }
+    if (!in_array('premio_fichas', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // crossover: fichas do evento
+        $pdo->exec('ALTER TABLE missoes ADD COLUMN premio_fichas INT NOT NULL DEFAULT 0');
+    }
+    $colsEt = $pdo->query('SHOW COLUMNS FROM eventos_tema')->fetchAll(PDO::FETCH_COLUMN);
+    foreach (['crossover' => 'TINYINT(1) NOT NULL DEFAULT 0', 'ficha_nome' => "VARCHAR(30) NOT NULL DEFAULT ''", 'ficha_emblema' => "VARCHAR(8) NOT NULL DEFAULT ''"] as $col => $tipo) {
+        if (!in_array($col, $colsEt, true)) {
+            $pdo->exec("ALTER TABLE eventos_tema ADD COLUMN $col $tipo");
+        }
+    }
+    if (!in_array('exclusiva', $pdo->query('SHOW COLUMNS FROM cartas')->fetchAll(PDO::FETCH_COLUMN), true)) { // carta só de evento
+        $pdo->exec('ALTER TABLE cartas ADD COLUMN exclusiva TINYINT(1) NOT NULL DEFAULT 0');
+    }
     if (!in_array('atualizacao_id', $pdo->query('SHOW COLUMNS FROM carta_ajustes')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE carta_ajustes ADD COLUMN atualizacao_id INT NULL');
     }

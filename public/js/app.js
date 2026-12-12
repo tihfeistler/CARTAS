@@ -1193,7 +1193,7 @@ function revelar(g, p) {
   if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
   if (xd.estrelas) ef.push(`Estrelas: +${xd.estrelas}% para ${nomeOp}`);
   const rgNome = (tipo) => { const r = p.historia && (p.historia.regras || [p.historia.regra]).find((x) => x && x.tipo === tipo); return esc(r ? r.nome : 'da fase'); };
-  if (xd.regra) ef.push(`📜 Regra ${rgNome('bonus')}: +${xd.regra}% para ${nomeOp}`);
+  if (xd.regra) ef.push(`📜 Regra ${rgNome(p.historia && (p.historia.regras || []).some((r) => r.tipo === 'forte') ? 'forte' : 'bonus')}: +${xd.regra}% para ${nomeOp}`);
   if (xm.casa) ef.push(`🏠 Regra ${rgNome('casa')}: +${xm.casa}% para você`);
   if (p.historia && (p.historia.regras || []).some((r) => r.tipo === 'invertido' && r.atributo === u.atributo)) ef.push(`🔃 Regra ${rgNome('invertido')}: o menor valor venceu`);
   u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
@@ -1299,6 +1299,7 @@ function fimDePartida(p, g) {
 function historiaFim(p, g, pr) {
   const h = p.historia;
   if (!h) return '<button class="principal" data-ir="lobby">Voltar ao início</button>';
+  if (h.crossover) return crossoverFim(p, g, pr); // chefe de evento
   const ph = pr && pr.historia;
   const c = ph && ph.carta && S.cartas[ph.carta];
   const venceu = g.fim.resultado === 'vitoria';

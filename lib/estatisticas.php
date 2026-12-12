@@ -5,7 +5,7 @@
 // atributo, raridade, Mestre, deck e golpe, com filtro de modo e período.
 declare(strict_types=1);
 
-const STAT_MODOS = ['ranqueado' => 'Ranqueado', 'casual' => 'Casual', 'batalha' => 'Batalha', 'historia' => 'História',
+const STAT_MODOS = ['ranqueado' => 'Ranqueado', 'casual' => 'Casual', 'batalha' => 'Batalha', 'historia' => 'História', 'chefe' => 'Chefe de evento',
     'sala' => 'Sala', 'treino' => 'Treino', 'tutorial' => 'Tutorial'];
 
 function stat_modo(array $p): string
@@ -16,6 +16,9 @@ function stat_modo(array $p): string
     }
     if (!empty($e['treino'])) {
         return 'treino';
+    }
+    if (!empty($e['historia']['crossover'])) {
+        return 'chefe';
     }
     if (isset($e['historia'])) {
         return 'historia';

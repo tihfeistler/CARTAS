@@ -1433,7 +1433,7 @@ span.est-baixa, b.est-baixa { color: #60a5fa; }
   .ev-missao, .ev-final { grid-template-columns: 1fr auto; }
   .ev-missao .ev-premio, .ev-final .ev-premio { grid-column: 1; }
 }
-.ev-form .et-missao { display: grid; grid-template-columns: 2fr 2fr 90px 100px 2fr 44px; gap: 8px; }
+.ev-form .et-missao { display: grid; grid-template-columns: 2fr 2fr 90px 100px 80px 2fr 44px; gap: 8px; }
 .ev-form .et-missao .et-tirar { width: 44px; padding: 8px 0; }
 @media (max-width: 900px) { .ev-form .et-missao { grid-template-columns: 1fr 1fr; } }
 
@@ -1854,3 +1854,58 @@ select { cursor: pointer; }
 .tut-lista { margin: 8px 0; padding-left: 22px; line-height: 1.55; }
 #coach-modal .tut-tabela + p, #coach-modal .tut-tabelas + p, #coach-modal .tut-lista + p { margin-top: 8px; }
 @media (max-width: 560px) { .tut-tabelas { grid-template-columns: 1fr; } }
+
+/* ===== Crossover: chefes do evento, fichas e loja do evento ===== */
+.cx-selo { font-size: 11px; vertical-align: middle; padding: 2px 8px; border-radius: 99px; background: linear-gradient(90deg, #ef4444, #8b5cf6); color: #fff; letter-spacing: .5px; }
+.cx-chefes { display: grid; gap: 10px; }
+.cx-chefe { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 10px; border-radius: 12px; background: #0004; border: 1px solid #ffffff14; }
+.cx-chefe.vencido { border-color: #4ade8066; }
+.cx-chefe.bloqueado { opacity: .6; }
+.cx-lider .carta { width: 150px; }
+.cx-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cx-cab { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 17px; }
+.cx-feito { font-size: 13px; color: #4ade80; }
+.hist-estrelas-fim.mini { font-size: 13px; display: inline; }
+.cx-fala { font-style: italic; color: var(--apagado); margin: 0; }
+.cx-entrada { margin: 0; font-size: 13px; padding: 6px 10px; border-radius: 8px; background: #3b82f622; border: 1px solid #3b82f655; }
+.cx-premios { margin: 0; font-size: 13px; }
+.cx-pe { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; }
+.cx-excl { color: #f472b6; }
+.cx-excl-tag { background: #be185d !important; }
+.cx-saldo { float: right; font-size: 14px; padding: 2px 10px; border-radius: 99px; background: #f5b04233; color: #f5c84b; }
+.cx-loja { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.cx-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; background: #0003; border: 1px solid #ffffff12; }
+.cx-item > div { display: flex; flex-direction: column; min-width: 0; }
+.cx-item small { color: var(--apagado); font-size: 12px; }
+.cx-item.esgotado { opacity: .55; }
+.cx-ico { font-size: 30px; width: 42px; text-align: center; }
+.cx-modal { max-width: 520px; }
+.cx-decks { display: grid; gap: 6px; margin: 10px 0; }
+.cx-deck { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #ffffff0a; cursor: pointer; }
+.cx-deck.nao { opacity: .6; cursor: not-allowed; }
+.cx-deck .cx-erro { grid-column: 2 / 4; color: #fca5a5; font-size: 12px; }
+.cx-check { display: block; margin: 8px 0; }
+.cx-adm-chefe { margin-bottom: 10px; border-left: 3px solid #ef4444; }
+.cx-adm-topo { display: flex; gap: 8px; align-items: center; }
+.cx-adm-topo input[data-k="nome"] { flex: 1; font-weight: 700; }
+.cx-adm-topo button { padding: 6px 10px; }
+.cx-bloco { margin-top: 10px; display: grid; gap: 6px; }
+.cx-deck-adm, .cx-ent-animes, .cx-ent-classes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cx-carta-chip { display: inline-flex; align-items: center; gap: 4px; }
+.cx-carta-chip .adm-mini { width: 22px; height: 30px; }
+.cx-ent-linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cx-ent-linha > span:first-child { min-width: 110px; color: var(--apagado); font-size: 13px; }
+.cx-ent-linha select { max-width: 240px; }
+.ev-form .cx-regra, .ev-form .cx-adm-loja { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.cx-regra > label, .cx-adm-loja > label, .cx-adm-loja > span { flex: 1 1 160px; }
+.cx-regra > label.cx-r-val, .cx-adm-loja > label.cx-l-qtd { flex: 0 1 100px; }
+.cx-regra .et-tirar, .cx-adm-loja .et-tirar { width: 44px; flex: none; padding: 8px 0; }
+.cx-adm-loja { padding: 8px; border-radius: 10px; background: #ffffff06; margin-bottom: 6px; }
+.ev-form .cx-falas { grid-template-columns: 1fr 1fr; }
+.cx-bloco > small { display: inline; }
+.cx-adm-loja [hidden], .cx-regra [hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .cx-chefe { grid-template-columns: 1fr; }
+  .cx-lider { justify-self: center; }
+  .ev-form .cx-falas { grid-template-columns: 1fr; }
+}

@@ -34,7 +34,7 @@ api(function (string $acao, array $in, string $metodo) {
                     ->execute([$nome, $email, password_hash($senha, PASSWORD_DEFAULT), (int)config('moedas_iniciais')]);
                 $uid = (int)$pdo->lastInsertId();
                 // Cartas iniciais: comuns e incomuns diferentes, para montar o primeiro deck.
-                $iniciais = array_values(array_filter(catalogo(), fn($c) => in_array($c['raridade'], ['comum', 'incomum'], true) && !$c['mestra']));
+                $iniciais = array_values(array_filter(catalogo_sorteio(), fn($c) => in_array($c['raridade'], ['comum', 'incomum'], true) && !$c['mestra']));
                 shuffle($iniciais);
                 foreach (array_slice($iniciais, 0, (int)config('cartas_iniciais')) as $c) {
                     dar_carta($uid, $c['id']);

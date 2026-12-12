@@ -65,7 +65,7 @@ function bot_deck(array $deckJogador): array
 {
     $cat = catalogo();
     $grupos = ['n' => [], 'm' => []];
-    foreach ($cat as $c) {
+    foreach (catalogo_sorteio() as $c) {
         $grupos[$c['mestra'] ? 'm' : 'n'][] = ['id' => $c['id'], 'p' => poder_carta($c), 'r' => $c['raridade']];
     }
     $usadas = [];

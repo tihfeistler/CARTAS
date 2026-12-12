@@ -7,6 +7,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/extras.php';
 require_once __DIR__ . '/cartas.php';
 require_once __DIR__ . '/destaque.php';
+require_once __DIR__ . '/crossover.php'; // chefes, fichas e loja do evento
 
 const ET_BONUS_MAX = 50;   // teto do bônus de moedas somando os eventos ativos (%)
 const ET_CHANCE_MAX = 30;  // teto da chance nos pacotes normais (%)
@@ -20,6 +21,7 @@ function et_formatar(array $r): array
         'pacote' => (bool)$r['pacote'], 'pacote_nome' => $r['pacote_nome'], 'pacote_preco' => (int)$r['pacote_preco'], 'pacote_qtd' => (int)$r['pacote_qtd'],
         'pacote_chance' => (int)$r['pacote_chance'], 'pacote_garantia' => $r['pacote_garantia'],
         'final_moedas' => (int)$r['final_moedas'], 'final_carta' => $r['final_carta'] ?: null, 'final_item' => et_item($r['final_item'] ?? null),
+        'crossover' => !empty($r['crossover']), 'ficha' => cx_ficha($r), 'ficha_nome' => $r['ficha_nome'] ?? '', 'ficha_emblema' => $r['ficha_emblema'] ?? '',
         'segundos_inicio' => max(0, strtotime($r['inicio']) - time()), 'segundos_fim' => max(0, strtotime($r['fim']) - time())];
 }
 
@@ -122,7 +124,7 @@ function et_puxar(string $carta, array $animes, int $chance): string
     }
     $rar = catalogo()[$carta]['raridade'] ?? '';
     $ids = [];
-    foreach (catalogo() as $c) {
+    foreach (catalogo_sorteio() as $c) {
         if (in_array($c['titulo'], $animes, true) && $c['raridade'] === $rar) {
             $ids[] = $c['id'];
         }
@@ -180,6 +182,9 @@ function et_tela(int $uid): array
         $ev['final_pronto'] = $ev['ativo'] && $ms && $feitas === count($ms) && !$ev['final_pego'] && ($ev['final_moedas'] || $ev['final_carta'] || $ev['final_item']);
         $ev['prontas'] = count(array_filter($ms, fn($m) => $m['progresso'] >= $m['meta'] && !$m['resgatada'])) + ($ev['final_pronto'] ? 1 : 0);
         $ev['pacote_loja'] = $pacotes[$ev['id']] ?? null;
+        $ev['chefes'] = cx_chefes_jogador($uid, $ev, $ev['ativo']);
+        $ev['loja'] = cx_loja($ev['id'], $uid);
+        $ev['fichas'] = cx_saldo($uid, $ev['id']);
         $r[] = $ev;
     }
     return $r;
@@ -190,7 +195,9 @@ function et_resumo(int $uid): array
 {
     return array_map(fn($e) => ['id' => $e['id'], 'nome' => $e['nome'], 'emblema' => $e['emblema'], 'cor' => $e['cor'], 'ativo' => $e['ativo'],
         'animes' => $e['animes'], 'segundos_inicio' => $e['segundos_inicio'], 'segundos_fim' => $e['segundos_fim'], 'missoes' => count($e['missoes']),
-        'feitas' => $e['feitas'], 'prontas' => $e['prontas'], 'pacote' => (bool)$e['pacote_loja'], 'bonus_moedas' => $e['bonus_moedas']], et_tela($uid));
+        'feitas' => $e['feitas'], 'prontas' => $e['prontas'], 'pacote' => (bool)$e['pacote_loja'], 'bonus_moedas' => $e['bonus_moedas'],
+        'crossover' => $e['crossover'], 'chefes' => count($e['chefes']), 'chefes_vencidos' => count(array_filter($e['chefes'], fn($c) => $c['vitorias'] > 0)),
+        'loja' => count($e['loja']), 'fichas' => $e['fichas'], 'ficha' => $e['ficha']], et_tela($uid));
 }
 
 /** Prêmio final: completou todas as missões do evento (durante o evento). */
@@ -240,6 +247,9 @@ function et_admin_lista(): array
         $f->execute([$e['id']]);
         $e['finais'] = (int)$f->fetchColumn();
         $agora = time();
+        $e['chefes'] = cx_chefes($e['id'], false);
+        $e['loja'] = array_map('cx_formatar_loja', db()->query('SELECT * FROM evento_loja WHERE evento_id = ' . $e['id'] . ' ORDER BY ordem, id')->fetchAll());
+        $e['numeros'] = cx_admin_numeros($e['id']);
         $e['situacao'] = !$e['publicado'] ? 'rascunho' : (strtotime($e['fim']) <= $agora ? 'encerrado' : (strtotime($e['inicio']) <= $agora ? 'ativo' : 'programado'));
         $r[] = $e;
     }
@@ -248,13 +258,16 @@ function et_admin_lista(): array
 
 /**
  * Cria ou edita um evento com as missões. $dados já validados pelo api/admin.php (datas no formato do banco).
- * Missões: lista de ['id'?, 'titulo', 'objetivo', 'meta', 'premio_moedas', 'premio_carta'?]. As que sumirem da lista são apagadas.
+ * Missões: lista de ['id'?, 'titulo', 'objetivo', 'meta', 'premio_moedas', 'premio_carta'?, 'premio_fichas'?]. As que sumirem da lista são apagadas.
+ * Chefes e loja do evento (crossover): já validados por cx_validar_chefes / cx_validar_loja; null = não mexe.
  */
-function et_salvar(?int $id, array $d, array $missoes): int
+function et_salvar(?int $id, array $d, array $missoes, ?array $chefes = null, ?array $loja = null): int
 {
-    return transacao(function ($pdo) use ($id, $d, $missoes) {
+    return transacao(function ($pdo) use ($id, $d, $missoes, $chefes, $loja) {
+        $d += ['crossover' => 0, 'ficha_nome' => '', 'ficha_emblema' => ''];
         $cols = ['nome', 'descricao', 'animes', 'emblema', 'cor', 'inicio', 'fim', 'publicado', 'aviso_dias', 'bonus_moedas', 'chance_pacotes',
-            'pacote', 'pacote_nome', 'pacote_preco', 'pacote_qtd', 'pacote_chance', 'pacote_garantia', 'final_moedas', 'final_carta', 'final_item'];
+            'pacote', 'pacote_nome', 'pacote_preco', 'pacote_qtd', 'pacote_chance', 'pacote_garantia', 'final_moedas', 'final_carta', 'final_item',
+            'crossover', 'ficha_nome', 'ficha_emblema'];
         $vals = array_map(fn($c) => $d[$c], $cols);
         if ($id) {
             $st = $pdo->prepare('UPDATE eventos_tema SET ' . implode(', ', array_map(fn($c) => "$c = ?", $cols)) . ' WHERE id = ?');
@@ -268,20 +281,23 @@ function et_salvar(?int $id, array $d, array $missoes): int
         }
         $manter = [];
         foreach ($missoes as $m) {
-            $linha = [$m['titulo'], '', $m['objetivo'], $m['meta'], $m['premio_moedas'], $m['premio_carta'], $d['inicio'], $d['fim'], $d['publicado']];
+            $linha = [$m['titulo'], '', $m['objetivo'], $m['meta'], $m['premio_moedas'], $m['premio_carta'], (int)($m['premio_fichas'] ?? 0), $d['inicio'], $d['fim'], $d['publicado']];
             $mid = (int)($m['id'] ?? 0);
             $existe = $mid ? $pdo->query("SELECT 1 FROM missoes WHERE id = $mid AND evento_id = $id")->fetchColumn() : false;
             if ($existe) {
-                $pdo->prepare('UPDATE missoes SET titulo = ?, descricao = ?, objetivo = ?, meta = ?, premio_moedas = ?, premio_carta = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ?')
+                $pdo->prepare('UPDATE missoes SET titulo = ?, descricao = ?, objetivo = ?, meta = ?, premio_moedas = ?, premio_carta = ?, premio_fichas = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ?')
                     ->execute([...$linha, $mid]);
             } else {
-                $pdo->prepare('INSERT INTO missoes (titulo, descricao, objetivo, meta, premio_moedas, premio_carta, inicio, fim, ativa, evento_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                $pdo->prepare('INSERT INTO missoes (titulo, descricao, objetivo, meta, premio_moedas, premio_carta, premio_fichas, inicio, fim, ativa, evento_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
                     ->execute([...$linha, $id]);
                 $mid = (int)$pdo->lastInsertId();
             }
             $manter[] = $mid;
         }
         $pdo->prepare('DELETE FROM missoes WHERE evento_id = ?' . ($manter ? ' AND id NOT IN (' . implode(',', $manter) . ')' : ''))->execute([$id]);
+        if ($chefes !== null || $loja !== null) {
+            cx_salvar($pdo, $id, $chefes ?? [], $loja ?? []);
+        }
         return $id;
     });
 }
@@ -291,6 +307,7 @@ function et_apagar(int $id): void
     transacao(function ($pdo) use ($id) {
         $pdo->prepare('DELETE FROM missoes WHERE evento_id = ?')->execute([$id]);
         $pdo->prepare('DELETE FROM evento_final WHERE evento_id = ?')->execute([$id]);
+        cx_apagar($pdo, $id);
         $pdo->prepare('DELETE FROM eventos_tema WHERE id = ?')->execute([$id]);
     });
 }

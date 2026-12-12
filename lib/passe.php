@@ -209,7 +209,7 @@ function ps_resgatar(int $uid, ?int $nivel = null, ?string $trilha = null): arra
                 $ganhos['moedas'] += $pr['moedas'];
             } elseif ($pr['tipo'] === 'carta') {
                 $animes = ps_tema($tid)['animes'];
-                $todas = array_values(array_filter(catalogo(), fn($c) => $c['raridade'] === $pr['raridade'] && !$c['mestra']));
+                $todas = array_values(array_filter(catalogo_sorteio(), fn($c) => $c['raridade'] === $pr['raridade'] && !$c['mestra']));
                 $op = array_values(array_filter($todas, fn($c) => in_array($c['titulo'], $animes, true))) ?: $todas; // do tema, se houver
                 $novas = array_values(array_filter($op, fn($c) => empty($col[$c['id']])));
                 $lista = $novas ?: $op;

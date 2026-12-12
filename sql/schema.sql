@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS cartas (
   valores JSON NOT NULL,               -- {"forca": 80, ...}
   ativa TINYINT(1) NOT NULL DEFAULT 1,
   criada_admin TINYINT(1) NOT NULL DEFAULT 0, -- criada no painel (não vem do cartas.json)
-  arco VARCHAR(80) NULL                  -- arco da carta (etiqueta para filtrar, não muda o jogo)
+  arco VARCHAR(80) NULL,                 -- arco da carta (etiqueta para filtrar, não muda o jogo)
+  exclusiva TINYINT(1) NOT NULL DEFAULT 0 -- só sai em evento (prêmio, chefe, loja do evento): fora dos pacotes, do computador e dos álbuns
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS colecao (
@@ -162,6 +163,7 @@ CREATE TABLE IF NOT EXISTS missoes (
   fim DATETIME NULL,
   ativa TINYINT(1) NOT NULL DEFAULT 1,
   evento_id INT NULL,                  -- missão de um evento temático (eventos_tema)
+  premio_fichas INT NOT NULL DEFAULT 0, -- fichas do evento (só em missão de evento)
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -593,6 +595,9 @@ CREATE TABLE IF NOT EXISTS eventos_tema (
   final_moedas INT NOT NULL DEFAULT 0,     -- prêmio por completar todas as missões do evento
   final_carta VARCHAR(40) NULL,
   final_item VARCHAR(45) NULL,             -- item visual do prêmio final (tipo:id), ex.: avatar:an-naruto
+  crossover TINYINT(1) NOT NULL DEFAULT 0, -- selo de crossover (junta até 12 animes/desenhos)
+  ficha_nome VARCHAR(30) NOT NULL DEFAULT '', -- moeda própria do evento (vazio = Fichas)
+  ficha_emblema VARCHAR(8) NOT NULL DEFAULT '',
   criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY (inicio), KEY (fim)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -601,6 +606,70 @@ CREATE TABLE IF NOT EXISTS evento_final (
   evento_id INT NOT NULL,
   criado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (usuario_id, evento_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===== Crossover: chefes com regras próprias, fichas do evento e loja do evento (tudo criado no painel) =====
+-- Qualquer evento temático pode ter chefes e loja. A coluna "crossover" (coluna em eventos_tema) só muda o selo e deixa juntar até 12 animes.
+CREATE TABLE IF NOT EXISTS evento_chefes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  evento_id INT NOT NULL,
+  ordem INT NOT NULL DEFAULT 0,
+  nome VARCHAR(80) NOT NULL,
+  lider VARCHAR(40) NOT NULL,              -- carta que aparece como o chefe (vai sempre no deck dele)
+  intro VARCHAR(255) NOT NULL DEFAULT '',  -- fala antes da partida
+  derrota VARCHAR(255) NOT NULL DEFAULT '',-- fala quando perde
+  nivel VARCHAR(10) NOT NULL DEFAULT 'normal',
+  estrelas TINYINT NOT NULL DEFAULT 1,     -- nível de estrelas das cartas do chefe (1 = normal, 6 = 5★)
+  deck TEXT NULL,                          -- JSON: cartas escolhidas (o resto completa sozinho)
+  regras TEXT NULL,                        -- JSON: [{tipo, atributo, valor, nome, anime?}] (mesmos tipos do Modo História + forte)
+  entrada TEXT NULL,                       -- JSON: {animes, classes, raridade_max, elementos, minimo}: que deck o jogador pode usar
+  tentativas_dia INT NOT NULL DEFAULT 0,   -- 0 = sem limite
+  em_ordem TINYINT(1) NOT NULL DEFAULT 0,  -- só libera depois de vencer o chefe anterior
+  premio_moedas INT NOT NULL DEFAULT 0,    -- 1ª vitória
+  premio_carta VARCHAR(40) NULL,
+  premio_item VARCHAR(45) NULL,
+  premio_fichas INT NOT NULL DEFAULT 0,
+  fichas_vitoria INT NOT NULL DEFAULT 0,   -- cada vitória depois da 1ª
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  KEY (evento_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS evento_chefe_prog (
+  usuario_id INT NOT NULL,
+  chefe_id INT NOT NULL,
+  vitorias INT NOT NULL DEFAULT 0,
+  derrotas INT NOT NULL DEFAULT 0,
+  estrelas TINYINT NOT NULL DEFAULT 0,     -- melhor resultado (1 a 3)
+  dia DATE NULL,                           -- tentativas contadas neste dia
+  tentativas INT NOT NULL DEFAULT 0,
+  primeira DATETIME NULL,                  -- quando venceu pela 1ª vez
+  PRIMARY KEY (usuario_id, chefe_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS evento_fichas (
+  usuario_id INT NOT NULL,
+  evento_id INT NOT NULL,
+  saldo INT NOT NULL DEFAULT 0,
+  ganhas INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (usuario_id, evento_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS evento_loja (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  evento_id INT NOT NULL,
+  ordem INT NOT NULL DEFAULT 0,
+  tipo VARCHAR(10) NOT NULL,               -- carta, item (arena/verso/avatar) ou moedas
+  ref VARCHAR(45) NULL,                    -- id da carta ou tipo:id do item
+  qtd INT NOT NULL DEFAULT 1,              -- cópias da carta ou quantidade de moedas
+  preco INT NOT NULL,                      -- em fichas do evento
+  limite INT NOT NULL DEFAULT 1,           -- por jogador (0 = sem limite)
+  KEY (evento_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS evento_loja_compras (
+  usuario_id INT NOT NULL,
+  item_id INT NOT NULL,
+  qtd INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (usuario_id, item_id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

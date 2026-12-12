@@ -129,9 +129,13 @@ function regras_extras(array $e, int $lado, string $cartaId, array $cat, string 
     }
     foreach (regras_hist($e) as $rg) { // modo História: regras do anime
         if ($lado === 2 && $rg['tipo'] === 'bonus' && $atribId !== '' && $rg['atributo'] === $atribId) {
-            $x['regra'] = (int)$rg['valor']; // bônus do inimigo num atributo
+            $x['regra'] = ($x['regra'] ?? 0) + (int)$rg['valor']; // bônus do inimigo num atributo
         }
-        if ($lado === 1 && $rg['tipo'] === 'casa' && ($cat[$cartaId]['titulo'] ?? '') === ($e['historia']['anime'] ?? '')) {
+        if ($lado === 2 && $rg['tipo'] === 'forte') { // chefe de evento: bônus em todos os atributos
+            $x['regra'] = ($x['regra'] ?? 0) + (int)$rg['valor'];
+        }
+        // suas cartas do anime ganham força (no chefe de evento, a regra pode dizer qual anime)
+        if ($lado === 1 && $rg['tipo'] === 'casa' && ($cat[$cartaId]['titulo'] ?? '') === (($rg['anime'] ?? '') ?: ($e['historia']['anime'] ?? ''))) {
             $x['casa'] = (int)$rg['valor']; // suas cartas do próprio anime ganham força
         }
     }
