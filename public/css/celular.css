@@ -425,20 +425,61 @@
 }
 @media (max-width: 700px) {
   /* Meus decks: 3 cartas por linha para ver o deck inteiro sem rolar tanto */
-  #no-deck.grade, #fora.grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  #no-deck .carta.pequena, #fora .carta.pequena { padding: 3px; border-width: 2px; border-radius: 10px; }
-  #no-deck .carta.pequena .c-arte, #fora .carta.pequena .c-arte { height: 104px; border-radius: 7px; }
-  #no-deck .c-nome, #fora .c-nome { font-size: 11px; }
-  #no-deck .c-titulo, #fora .c-titulo, #no-deck .c-versao, #fora .c-versao { font-size: 8px; }
-  #no-deck .c-topo, #fora .c-topo { gap: 2px; }
-  #no-deck .c-codigo, #fora .c-codigo { font-size: 8px !important; padding: 1px 4px; }
-  #no-deck .c-rar, #fora .c-rar { display: none; } /* a raridade já aparece na cor da borda */
-  #no-deck .c-elemento, #fora .c-elemento { width: 18px; height: 18px; font-size: 10px; }
-  #no-deck .c-zoom, #fora .c-zoom { width: 24px; height: 24px; font-size: 12px; }
-  #no-deck .c-rodape, #fora .c-rodape { padding: 12px 4px 3px; }
-  #no-deck .c-attrs, #fora .c-attrs { gap: 2px; }
-  #no-deck .attr, #fora .attr { font-size: 9.5px; padding: 1px 4px; }
-  #no-deck .attr b, #fora .attr b { font-size: 10px; }
-  #no-deck .c-hab, #fora .c-hab { display: none; }
-  #no-deck .grade > .carta, #fora > .carta { contain-intrinsic-size: auto 200px; }
+  #no-deck.grade, #dke-lista.grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #no-deck .carta.pequena, #dke-lista .carta.pequena { padding: 3px; border-width: 2px; border-radius: 10px; }
+  #no-deck .carta.pequena .c-arte, #dke-lista .carta.pequena .c-arte { height: 104px; border-radius: 7px; }
+  #no-deck .c-nome, #dke-lista .c-nome { font-size: 11px; }
+  #no-deck .c-titulo, #dke-lista .c-titulo, #no-deck .c-versao, #dke-lista .c-versao { font-size: 8px; }
+  #no-deck .c-topo, #dke-lista .c-topo { gap: 2px; }
+  #no-deck .c-codigo, #dke-lista .c-codigo { font-size: 8px !important; padding: 1px 4px; }
+  #no-deck .c-rar, #dke-lista .c-rar { display: none; } /* a raridade já aparece na cor da borda */
+  #no-deck .c-elemento, #dke-lista .c-elemento { width: 18px; height: 18px; font-size: 10px; }
+  #no-deck .c-zoom, #dke-lista .c-zoom { width: 24px; height: 24px; font-size: 12px; }
+  #no-deck .c-rodape, #dke-lista .c-rodape { padding: 12px 4px 3px; }
+  #no-deck .c-attrs, #dke-lista .c-attrs { gap: 2px; }
+  #no-deck .attr, #dke-lista .attr { font-size: 9.5px; padding: 1px 4px; }
+  #no-deck .attr b, #dke-lista .attr b { font-size: 10px; }
+  #no-deck .c-hab, #dke-lista .c-hab { display: none; }
+  #no-deck .dk-slot > .carta, #dke-lista > .carta { contain-intrinsic-size: auto 200px; }
+}
+
+/* ===== Meus decks: 12 vagas + janela de escolher cartas (computador e celular) ===== */
+.dk-vagas { align-items: stretch; }
+.dk-slot { position: relative; }
+.dk-tirar { position: absolute; top: -8px; right: -8px; z-index: 3; width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  background: #1a0d31; border: 2px solid #f87171; color: #fca5a5; font-weight: 900; font-size: 14px; line-height: 1; box-shadow: 0 3px 8px #000a; }
+.dk-tirar:hover:not(:disabled) { background: #7f1d1d; color: #fff; transform: none; }
+.dk-vaga { width: 180px; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border: 2px dashed #ffffff40; border-radius: 14px; background: repeating-linear-gradient(135deg, #ffffff06 0 10px, #ffffff0c 10px 20px); color: var(--apagado); }
+.dk-vaga span { font-size: 54px; font-weight: 300; line-height: 1; color: var(--destaque2); }
+.dk-vaga small { font-size: 12px; }
+.dk-vaga:hover:not(:disabled) { border-color: var(--destaque2); background: #ffb54714; }
+body.sem-rolar { overflow: hidden; }
+#dk-escolha { position: fixed; inset: 0; z-index: 35; background: #07030de6; display: flex; align-items: center; justify-content: center; padding: 16px; }
+body:has(#dk-escolha) #ampliada { z-index: 50; }
+.dke-caixa { width: min(1100px, 100%); max-height: 100%; display: flex; flex-direction: column; background: var(--painel); border: 1px solid var(--borda);
+  border-radius: 18px; padding: 14px 16px; box-shadow: 0 20px 60px #000c; }
+.dke-topo { display: flex; align-items: center; gap: 10px; }
+.dke-topo h3 { margin: 0; flex: 1; }
+.dke-x { padding: 4px 10px; }
+.dke-caixa .filtros { margin-top: 8px; }
+.dke-filtros select { flex: 1; min-width: 0; }
+#dke-lista { flex: 1; overflow-y: auto; margin: 10px -4px 0; padding: 8px 4px; align-content: flex-start; }
+#dke-lista .carta { cursor: pointer; }
+#dke-lista .carta.dke-marcada { box-shadow: 0 0 0 3px var(--ok, #4ade80), 0 0 18px #4ade8088; }
+#dke-lista .carta .c-selo { background: #4ade80; color: #052e16; font-size: 16px; }
+.dke-pe { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--borda); }
+.dke-pe #dke-cont { flex: 1; color: var(--apagado); }
+@media (max-width: 700px) {
+  #dk-escolha { padding: 0; align-items: stretch; z-index: 45; }
+  .dke-caixa { border-radius: 0; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); border: 0; }
+  .dke-caixa .filtros.busca { flex-wrap: wrap; }
+  .dke-caixa .filtros.busca input { flex: 1 1 100%; }
+  .dke-caixa .filtros select { flex: 1 1 40%; font-size: 14px; }
+  .dke-pe button { padding: 10px 14px; }
+  .dke-pe #dke-ok { flex: 1; }
+  #no-deck .dk-slot .carta, #no-deck .dk-vaga { width: 100%; }
+  .dk-vaga { min-height: 0; aspect-ratio: 5 / 8; border-radius: 10px; }
+  .dk-vaga span { font-size: 40px; }
+  .dk-tirar { width: 26px; height: 26px; top: -6px; right: -6px; font-size: 12px; }
 }

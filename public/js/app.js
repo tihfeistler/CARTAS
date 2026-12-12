@@ -324,14 +324,14 @@ async function telaDeck(arg) {
   };
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
-    $('#no-deck').innerHTML = deck.map((id) => cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })).join('') || '<p class="vazio">Clique nas cartas abaixo para colocar no deck.</p>';
+    // as 12 vagas: as cartas do deck (✕ tira) e molduras com "+" que abrem a janela de escolher
+    $('#no-deck').innerHTML = deck.map((id) => `<div class="dk-slot">${cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })}<button class="dk-tirar" data-tirar="${esc(id)}" title="Tirar do deck">✕</button></div>`).join('')
+      + Array.from({ length: Math.max(0, tam - deck.length) }, (_, i) => `<button class="dk-vaga" data-vaga title="Adicionar cartas"><span>+</span><small>${deck.length + i + 1}/${tam}</small></button>`).join('');
     const sin = sinergiaDeck(deck);
     $('#sinergia').innerHTML = sin.length
       ? sin.map((x) => `<span class="chip ${x.grupo ? 'grupo' : ''}">${x.grupo ? '🔗' : '🎌'} ${esc(x.anime)} x${x.qtd}: +${x.pct}%</span>`).join('')
         + `<span class="sub sin-teto">Anime e grupos somam, até +${S.catalogo.sinergia_teto || 5}% por carta.</span>`
       : `<span class="sub">Sem sinergia: coloque ${Math.min(...Object.keys(S.catalogo.sinergia || { 3: 0 }).map(Number))} ou mais cartas do mesmo anime, ou ${Math.min(...Object.keys(S.catalogo.sinergia_grupo || { 3: 0 }).map(Number))} do mesmo grupo (Akatsuki, Kage...), para ganhar bônus.</span>`;
-    const busca = buscaCartas();
-    $('#fora').innerHTML = minhas.filter((c) => !deck.includes(c.id) && busca(c)).map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })).join('');
     $('#salvar-deck').disabled = deck.length !== tam;
     $('#dk-status').textContent = mudou ? '● Alterações não salvas' : '';
     $('#dk-status').className = 'dk-status ' + (mudou ? 'ruim' : 'ok');
@@ -349,8 +349,7 @@ async function telaDeck(arg) {
         <button id="dk-usar">✓ Usar nas partidas</button><span id="dk-status" class="dk-status"></span>
       </div>
     </div>
-    <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade"></div>
-    <h3>Fora do deck</h3>${filtroBuscaHTML()}<div id="fora" class="grade"></div>
+    <h3>No deck</h3><div id="sinergia" class="chips sinergia-deck" style="justify-content:flex-start"></div><div id="no-deck" class="grade dk-vagas"></div>
   </section>`;
   tela.onclick = async (ev) => {
     const sb = ev.target.closest('[data-slot]');
@@ -371,18 +370,93 @@ async function telaDeck(arg) {
       } catch (e) { aviso(e.message); }
       return;
     }
-    const c = ev.target.closest('.carta[data-id]');
-    if (!c || !$('#no-deck')) return;
-    const id = c.dataset.id;
-    if (deck.includes(id)) deck = deck.filter((x) => x !== id);
-    else if (deck.length >= tam) return aviso(`O deck já tem ${tam} cartas.`);
-    else if (S.cartas[id].mestra && deck.some((x) => S.cartas[x].mestra)) return aviso('Só cabe 1 carta Mestre no deck.');
-    else if (S.cartas[id].raridade === 'divina' && deck.some((x) => S.cartas[x].raridade === 'divina')) return aviso('Só cabe 1 carta Divina no deck.');
-    else deck.push(id);
-    mudou = true;
-    desenhar();
+    const tirar = ev.target.closest('[data-tirar]');
+    if (tirar) {
+      deck = deck.filter((x) => x !== tirar.dataset.tirar);
+      mudou = true;
+      desenhar();
+      return;
+    }
+    if (ev.target.closest('[data-vaga]')) escolherCartasDeck();
   };
-  ligarBusca(desenhar);
+  // Janela por cima com as cartas que ficam de fora: filtros, toca em várias e adiciona todas de uma vez.
+  const forca = (c) => Object.values(c.valores || {}).reduce((a, b) => a + b, 0);
+  const ORDEM_RAR = ['divina', 'mitica', 'lendaria', 'epica', 'rara', 'incomum', 'comum'];
+  const escolherCartasDeck = () => {
+    const livres = tam - deck.length;
+    if (livres <= 0) return aviso(`O deck já tem ${tam} cartas. Tire uma (✕) para trocar.`);
+    let marcadas = [];
+    const div = document.createElement('div');
+    div.id = 'dk-escolha';
+    const rars = ORDEM_RAR.filter((r) => minhas.some((c) => c.raridade === r && !deck.includes(c.id)));
+    div.innerHTML = `<div class="dke-caixa">
+      <div class="dke-topo"><h3>Escolha até <b>${livres}</b> carta${livres > 1 ? 's' : ''}</h3><button class="dke-x" data-dke-fechar title="Fechar">✕</button></div>
+      ${filtroBuscaHTML()}
+      <div class="filtros dke-filtros">
+        <select id="dke-rar"><option value="">Todas as raridades</option>${rars.map((r) => `<option value="${r}">${RARIDADE_NOME[r]}</option>`).join('')}</select>
+        <select id="dke-ordem"><option value="forca">Mais fortes primeiro</option><option value="nome">Nome (A-Z)</option><option value="raridade">Raridade</option><option value="anime">Anime</option></select>
+      </div>
+      <div id="dke-lista" class="grade"></div>
+      <div class="dke-pe"><span id="dke-cont"></span><button data-dke-fechar>Cancelar</button><button class="principal" id="dke-ok" disabled>Adicionar</button></div>
+    </div>`;
+    document.body.appendChild(div);
+    document.body.classList.add('sem-rolar');
+    const fechar = () => { div.remove(); document.body.classList.remove('sem-rolar'); document.removeEventListener('keydown', esc_); };
+    const esc_ = (e) => { if (e.key === 'Escape') fechar(); };
+    document.addEventListener('keydown', esc_);
+    const pode = (id) => { // regras do deck contando as já marcadas
+      const junto = [...deck, ...marcadas];
+      if (S.cartas[id].mestra && junto.some((x) => S.cartas[x].mestra)) return 'Só cabe 1 carta Mestre no deck.';
+      if (S.cartas[id].raridade === 'divina' && junto.some((x) => S.cartas[x].raridade === 'divina')) return 'Só cabe 1 carta Divina no deck.';
+      return '';
+    };
+    const lista = () => {
+      const busca = buscaCartas();
+      const rar = $('#dke-rar').value;
+      const ordem = $('#dke-ordem').value;
+      const cs = minhas.filter((c) => !deck.includes(c.id) && busca(c) && (!rar || c.raridade === rar));
+      cs.sort(ordem === 'nome' ? (a, b) => a.nome.localeCompare(b.nome)
+        : ordem === 'raridade' ? (a, b) => ORDEM_RAR.indexOf(a.raridade) - ORDEM_RAR.indexOf(b.raridade) || forca(b) - forca(a)
+          : ordem === 'anime' ? (a, b) => a.titulo.localeCompare(b.titulo) || forca(b) - forca(a)
+            : (a, b) => forca(b) - forca(a));
+      $('#dke-lista').innerHTML = cs.map((c) => cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id], selo: marcadas.includes(c.id) ? '✓' : '' })
+        .replace('class="carta ', `class="carta ${marcadas.includes(c.id) ? 'dke-marcada ' : ''}`)).join('') || '<p class="vazio">Nenhuma carta com esses filtros.</p>';
+      contar();
+    };
+    const contar = () => {
+      $('#dke-cont').textContent = `${marcadas.length} de ${livres}`;
+      const ok = $('#dke-ok');
+      ok.disabled = !marcadas.length;
+      ok.textContent = marcadas.length ? `Adicionar ${marcadas.length}` : 'Adicionar';
+    };
+    ligarBusca(lista);
+    $('#dke-rar').onchange = lista;
+    $('#dke-ordem').onchange = lista;
+    div.onclick = (e) => {
+      if (e.target === div || e.target.closest('[data-dke-fechar]')) return fechar();
+      if (e.target.closest('#dke-ok')) {
+        deck.push(...marcadas);
+        mudou = true;
+        fechar();
+        desenhar();
+        if (deck.length === tam) aviso('Deck completo! Toque em Salvar deck.', 'ok');
+        return;
+      }
+      if (e.target.closest('[data-ampliar]')) return; // ⤢ abre a carta grande
+      const c = e.target.closest('.carta[data-id]');
+      if (!c) return;
+      const id = c.dataset.id;
+      if (marcadas.includes(id)) marcadas = marcadas.filter((x) => x !== id);
+      else if (marcadas.length >= livres) return aviso(`Só cabem mais ${livres} carta${livres > 1 ? 's' : ''} no deck.`);
+      else { const erro = pode(id); if (erro) return aviso(erro); marcadas.push(id); }
+      c.classList.toggle('dke-marcada', marcadas.includes(id));
+      let selo = c.querySelector('.c-selo');
+      if (marcadas.includes(id) && !selo) { selo = document.createElement('span'); selo.className = 'c-selo'; selo.textContent = '✓'; c.querySelector('.c-arte').appendChild(selo); }
+      if (!marcadas.includes(id) && selo) selo.remove();
+      contar();
+    };
+    lista();
+  };
   $('#auto').onclick = async () => {
     deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck;
     mudou = true;
