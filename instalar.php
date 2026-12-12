@@ -269,7 +269,7 @@ try {
     require_once __DIR__ . '/lib/cartas.php';
     $mini = imagem_mini_todas(20);
     echo $mini['suportado'] ? "Miniaturas das cartas: {$mini['feitas']} criadas" . ($mini['faltam'] ? ", {$mini['faltam']} ficam para depois (rode de novo ou deixe o jogo criar)" : '') . ".\n"
-        : "Miniaturas das cartas: a extensão GD do PHP (com webp) não está ligada; o jogo usa as imagens normais.\n";
+        : "Miniaturas das cartas: o PHP está sem a extensão GD. Entre como admin e abra http://localhost/cartas/miniaturas.html (o navegador faz as miniaturas).\n";
     // Eventos, missões e campeonatos de exemplo: instalar.php?exemplos=1 (ou: php instalar.php exemplos=1). Não repete os que já existem.
     if ($cli ? in_array('exemplos=1', $argv, true) : !empty($_GET['exemplos'])) {
         $criados = 0;

@@ -44,6 +44,16 @@ api(function (string $acao, array $in, string $metodo) {
             $feitas = imagens_baixadas();
             return ['pendentes' => array_filter($urls, fn($u, $id) => ($feitas[$id] ?? null) !== $u, ARRAY_FILTER_USE_BOTH)];
 
+        case 'mini_faltam': // miniaturas.html: imagens sem miniatura (servidor sem a extensão GD)
+            return ['cartas' => imagem_mini_faltam(), 'gd' => mini_suportado()];
+        case 'mini_enviar': // miniatura já feita no navegador (webp, 300 px de largura)
+            $bytes = base64_decode((string)($in['dados'] ?? ''), true);
+            try {
+                imagem_mini_guardar((string)($in['id'] ?? ''), $bytes === false ? '' : $bytes);
+            } catch (RuntimeException $e) {
+                falhar($e->getMessage());
+            }
+            return [];
         case 'subir': // o navegador já baixou a imagem e manda os bytes (base64)
             $id = (string)($in['id'] ?? '');
             if (empty($urls[$id]) || $urls[$id] !== ($in['url'] ?? null)) {

@@ -99,10 +99,32 @@ function mini_suportado(): bool
 
 function imagem_mini(string $id): ?string
 {
-    if (!mini_suportado() || !($orig = imagem_arquivo($id))) return null;
+    if (!($orig = imagem_arquivo($id))) return null;
     $mini = __DIR__ . '/../img/cartas/mini/' . $id . '.webp';
     if (is_file($mini) && filemtime($mini) >= filemtime($orig)) return 'img/cartas/mini/' . $id . '.webp?v=' . filemtime($mini);
-    return 'api/mini.php?id=' . rawurlencode($id) . '&v=' . filemtime($orig);
+    // sem GD, as miniaturas são feitas pelo navegador do admin (miniaturas.html); até lá, a imagem normal
+    return mini_suportado() ? 'api/mini.php?id=' . rawurlencode($id) . '&v=' . filemtime($orig) : null;
+}
+
+/** Cartas com imagem na pasta e sem miniatura atualizada: [{id, imagem}] (miniaturas.html). */
+function imagem_mini_faltam(): array
+{
+    $r = [];
+    foreach (db()->query('SELECT id FROM cartas')->fetchAll(PDO::FETCH_COLUMN) as $id) {
+        $u = imagem_mini($id);
+        if (($u === null || strncmp($u, 'api/', 4) === 0) && imagem_arquivo($id)) $r[] = ['id' => $id, 'imagem' => imagem_carta($id)];
+    }
+    return $r;
+}
+
+/** Grava a miniatura feita no navegador (webp). */
+function imagem_mini_guardar(string $id, string $bytes): void
+{
+    if (!preg_match('/^[a-z0-9-]{1,40}$/', $id) || !imagem_arquivo($id)) throw new RuntimeException('carta sem imagem');
+    if (strlen($bytes) > 300000 || substr($bytes, 0, 4) !== 'RIFF' || substr($bytes, 8, 4) !== 'WEBP') throw new RuntimeException('miniatura inválida');
+    $dir = __DIR__ . '/../img/cartas/mini/';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    if (file_put_contents($dir . $id . '.webp', $bytes) === false) throw new RuntimeException('não deu para gravar');
 }
 
 /** Cria (ou refaz, se a imagem mudou) a miniatura. Devolve o caminho do arquivo ou null se não deu. */
