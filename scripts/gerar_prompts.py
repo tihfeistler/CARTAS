@@ -78,10 +78,7 @@ ELEMENTO = {
     'agua': 'with drops of rain and splashing water',
 }
 # Desenhos ocidentais (10/12): o prompt pede estilo de desenho animado, não de anime.
-DESENHOS = {'Avatar: A Lenda de Aang', 'Ben 10', 'Steven Universo', 'Jovens Titãs', 'Hora de Aventura', 'Gravity Falls',
-            'He-Man', 'ThunderCats', 'Danny Phantom', 'Kim Possible', 'Tartarugas Ninja', 'As Meninas Superpoderosas',
-            'Os Padrinhos Mágicos', 'Bob Esponja', 'Os Simpsons', 'Scooby-Doo', 'Apenas um Show', 'O Laboratório de Dexter',
-            'Phineas e Ferb', 'Looney Tunes'}
+DESENHOS = {'Nickelodeon', 'Cartoon Network', 'Disney', 'Warner Bros.', 'Clássicos dos Anos 80'}  # 12/12: coleções por estúdio
 RARIDADE = {
     'comum': '', 'incomum': '',
     'rara': 'A subtle glowing aura around the character.',

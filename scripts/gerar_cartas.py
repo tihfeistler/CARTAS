@@ -33,14 +33,9 @@ SEXTO = {
     'Mushoku Tensei': ('Mana', 'MAN'), 'Seven Deadly Sins': ('Magia', 'MAG'), 'Akame ga Kill': ('Teigu', 'TEI'),
     'Soul Eater': ('Alma', 'ALM'), 'Noragami': ('Shinki', 'SHI'), 'Made in Abyss': ('Abismo', 'ABI'), 'Mashle': ('Magia', 'MAG'),
     'Hellsing': ('Sangue', 'SAN'), 'Digimon': ('Digievolução', 'DIG'), 'Sword Art Online': ('Sistema', 'SIS'),
-    # desenhos animados (10/12)
-    'Avatar: A Lenda de Aang': ('Dobra', 'DOB'), 'Ben 10': ('Omnitrix', 'OMN'), 'Steven Universo': ('Gema', 'GEM'),
-    'Jovens Titãs': ('Heroísmo', 'HER'), 'Hora de Aventura': ('Aventura', 'AVE'), 'Gravity Falls': ('Mistério', 'MIS'),
-    'He-Man': ('Grayskull', 'GRA'), 'ThunderCats': ('Thundera', 'THU'), 'Danny Phantom': ('Ectoplasma', 'ECT'),
-    'Kim Possible': ('Missão', 'MSS'), 'Tartarugas Ninja': ('Ninjutsu', 'NIN'), 'As Meninas Superpoderosas': ('Elemento X', 'ELX'),
-    'Os Padrinhos Mágicos': ('Magia', 'MAG'), 'Bob Esponja': ('Alegria', 'ALE'), 'Os Simpsons': ('Sorte', 'SOR'),
-    'Scooby-Doo': ('Coragem', 'COR'), 'Apenas um Show': ('Zoeira', 'ZOE'), 'O Laboratório de Dexter': ('Ciência', 'CIE'),
-    'Phineas e Ferb': ('Invenção', 'INV'), 'Looney Tunes': ('Loucura', 'LOU'),
+    # desenhos animados (12/12: coleção = estúdio; cada desenho é uma classe em data/grupos.json)
+    'Nickelodeon': ('Slime', 'SLM'), 'Cartoon Network': ('Toon', 'TOO'), 'Disney': ('Magia', 'MAG'),
+    'Warner Bros.': ('Loucura', 'LOU'), 'Clássicos dos Anos 80': ('Nostalgia', 'NOS'),
 }
 ELEM = {'f': 'fogo', 'v': 'vento', 't': 'terra', 'r': 'raio', 'a': 'agua'}
 PERFIL = {  # ajuste por atributo: força, velocidade, poder, inteligência, resistência, espírito

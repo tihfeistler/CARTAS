@@ -207,6 +207,20 @@ try {
         $stRn->execute([$rn['novo'], $rn['antigo']]);
         $nRen += $stRn->rowCount();
     }
+    // 12/12: os 20 desenhos viraram classes dentro do estúdio (Nickelodeon, Cartoon Network...). Álbum já resgatado
+    // de um desenho passa a ser o álbum da classe; anime da semana que era um desenho passa a ser o estúdio.
+    $estudioDe = ['Avatar: A Lenda de Aang' => 'Nickelodeon', 'Bob Esponja' => 'Nickelodeon', 'Os Padrinhos Mágicos' => 'Nickelodeon',
+        'Danny Phantom' => 'Nickelodeon', 'Ben 10' => 'Cartoon Network', 'Steven Universo' => 'Cartoon Network',
+        'Hora de Aventura' => 'Cartoon Network', 'Apenas um Show' => 'Cartoon Network', 'As Meninas Superpoderosas' => 'Cartoon Network',
+        'O Laboratório de Dexter' => 'Cartoon Network', 'Gravity Falls' => 'Disney', 'Kim Possible' => 'Disney', 'Phineas e Ferb' => 'Disney',
+        'Os Simpsons' => 'Disney', 'Looney Tunes' => 'Warner Bros.', 'Scooby-Doo' => 'Warner Bros.', 'Jovens Titãs' => 'Warner Bros.',
+        'He-Man' => 'Clássicos dos Anos 80', 'ThunderCats' => 'Clássicos dos Anos 80', 'Tartarugas Ninja' => 'Clássicos dos Anos 80'];
+    $stAl = $pdo->prepare('UPDATE IGNORE albuns_resgatados SET anime = ? WHERE anime = ?');
+    $stDq = $pdo->prepare('UPDATE destaques SET anime = ? WHERE anime = ?');
+    foreach ($estudioDe as $desenho => $estudio) {
+        $stAl->execute(["grupo:$desenho", $desenho]);
+        $stDq->execute([$estudio, $desenho]);
+    }
     // cartas movidas de parte no painel, uma a uma
     if (!in_array('mestra', $pdo->query('SHOW COLUMNS FROM carta_partes')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE carta_partes ADD COLUMN mestra TINYINT(1) NULL');
