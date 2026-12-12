@@ -263,7 +263,7 @@ function pf_historico(int $uid, int $n = 20): array
         $r[] = ['id' => (int)$p['id'], 'quando' => $p['atualizado_em'], 'modo' => $modo, 'oponente' => $op ?? '?',
             'resultado' => $v === 0 ? 'empate' : ($v === $lado ? 'vitoria' : 'derrota'), 'motivo' => $fim['motivo'] ?? '',
             'rodadas' => (int)($e['stats'][(string)$lado]['rodadas'] ?? 0), 'rodadas_dele' => (int)($e['stats'][(string)(3 - $lado)]['rodadas'] ?? 0),
-            'moedas' => (int)($pr['moedas'] ?? 0), 'pontos' => (int)($pr['pontos'] ?? 0)];
+            'moedas' => (int)($pr['moedas'] ?? 0), 'pontos' => (int)($pr['pontos'] ?? 0), 'replay' => !empty($e['log'])];
     }
     return $r;
 }

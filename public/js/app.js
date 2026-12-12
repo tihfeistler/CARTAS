@@ -124,7 +124,7 @@ function rotear() {
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
   ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
-    admin: () => telaAdmin(arg), partida: () => telaPartida(+arg) }[rota] || telaLobby)();
+    admin: () => telaAdmin(arg), partida: () => telaPartida(+arg), replay: () => telaReplay(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
 // Botão ⤢ em qualquer carta abre a carta grande (antes de qualquer outro clique na carta).
@@ -708,10 +708,12 @@ async function telaRanking() {
       ${j.ranking.map((r, i) => `<tr class="${r.nome === S.usuario.nome ? 'eu' : ''}"><td>${i + 1}</td><td><a class="pf-link" href="#perfil/${encodeURIComponent(r.nome)}">${avatarHTML(r.avatar, r.nome, 'av-sm')}${esc(r.nome)}</a></td><td>${divs[r.divisao].icone} ${esc(r.rotulo || divs[r.divisao].nome)}</td><td>${r.pontos}</td><td>${r.vitorias}</td><td>${r.derrotas}</td></tr>`).join('')}
       </table>` : '<p class="sub">Ninguém jogou Online nesta temporada ainda. Seja o primeiro!</p>'}
     </div>
+    <div class="painel" id="rp-topo"></div>
     ${j.historico.length ? `<div class="painel"><h3>Suas temporadas</h3><table class="ranking"><tr><th>Temporada</th><th>Divisão</th><th>Pontos</th><th>Posição</th></tr>
       ${j.historico.map((h) => `<tr><td>${esc(h.nome)}</td><td>${divs[h.divisao] ? divs[h.divisao].icone + ' ' + esc(divs[h.divisao].nome) : esc(h.divisao)}</td><td>${h.pontos}</td><td>${h.posicao}º</td></tr>`).join('')}</table></div>` : ''}
   </section>`;
   tela.querySelectorAll('[data-ir]').forEach((b) => (b.onclick = () => (location.hash = '#' + b.dataset.ir)));
+  if (typeof painelReplaysTopo === 'function') painelReplaysTopo($('#rp-topo')); // public/js/replay.js
   const be = $('#rq-encerrar');
   if (be) be.onclick = async () => {
     be.disabled = true;
@@ -1288,7 +1290,8 @@ function fimDePartida(p, g) {
     ${pr && pr.evento_tema ? `<p class="dq-bonus">🎪 +${pr.evento_tema}% de moedas pelo evento</p>` : ''}
     ${p.torneio ? `<p class="tn-fim">🏆 Torneio · ${esc(p.torneio.fase)}: ${g.fim.resultado === 'vitoria' ? 'você passou!' : g.fim.resultado === 'derrota' ? 'você foi eliminado.' : 'empate: passa quem venceu mais rodadas.'}</p>
       <button class="principal" data-ir="campeonatos">Ver a chave do torneio</button>` : ''}
-    ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}`;
+    ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}
+    ${p.tutorial || g.fim.motivo === 'cancelada' ? '' : `<p><a class="botao rp-bt" href="#replay/${p.id}">▶ Ver o replay</a></p>`}`;
   coachTutorial(p, g, 'fim');
   if (p.tutorial) S.tutorialFeito = S.tutorialFeito || g.fim.resultado === 'vitoria';
   $('#desistir').hidden = true;

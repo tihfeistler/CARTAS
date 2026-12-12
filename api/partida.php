@@ -73,6 +73,14 @@ api(function (string $acao, array $in, string $metodo) {
         case 'estado':
             return ['partida' => partida_atualizar($id, $uid)];
 
+        case 'replay': // rever uma partida que acabou (as suas, ou as ranqueadas do topo)
+            require_once __DIR__ . '/../lib/replay.php';
+            return ['replay' => rp_replay($id, $uid)];
+
+        case 'replays_topo': // partidas ranqueadas recentes do Grão-Mestre e dos primeiros do ranking
+            require_once __DIR__ . '/../lib/replay.php';
+            return rp_lista_topo();
+
         case 'jogar':
             $atrib = (string)($in['atributo'] ?? '');
             $usar = !empty($in['habilidade']);
@@ -121,7 +129,7 @@ api(function (string $acao, array $in, string $metodo) {
             })];
     }
     falhar('Ação desconhecida.', 404);
-}, ['estado', 'historia']);
+}, ['estado', 'historia', 'replay', 'replays_topo']);
 
 /** Deck do computador: sorteado do catálogo, mais forte conforme o nível. */
 function deck_ia(string $nivel): array
