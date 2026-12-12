@@ -431,7 +431,7 @@
   #no-deck .c-nome, #fora .c-nome { font-size: 11px; }
   #no-deck .c-titulo, #fora .c-titulo, #no-deck .c-versao, #fora .c-versao { font-size: 8px; }
   #no-deck .c-topo, #fora .c-topo { gap: 2px; }
-  #no-deck .c-rar, #fora .c-rar, #no-deck .c-codigo, #fora .c-codigo { font-size: 8px; padding: 1px 4px; letter-spacing: 0; }
+  #no-deck .c-rar, #fora .c-rar, #no-deck .c-codigo, #fora .c-codigo { font-size: 8px; padding: 1px 4px; letter-spacing: 0 !important; font-size: 8px !important; }
   #no-deck .c-elemento, #fora .c-elemento { width: 18px; height: 18px; font-size: 10px; }
   #no-deck .c-zoom, #fora .c-zoom { width: 24px; height: 24px; font-size: 12px; }
   #no-deck .c-rodape, #fora .c-rodape { padding: 12px 4px 3px; }
