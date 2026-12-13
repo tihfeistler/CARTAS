@@ -558,7 +558,18 @@ async function admCartas() {
       try { await api('admin', 'definir_capita', { id: c.id, capita: !c.mestra }); c.mestra = !c.mestra; aviso(c.mestra ? `${c.nome} agora é a carta Mestre de ${c.titulo}.` : 'Carta Mestre tirada.', 'ok'); desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
     }
     if (b.dataset.ativar && c) {
-      try { await api('admin', 'ativar_carta', { id: c.id, ativa: !c.ativa }); c.ativa = !c.ativa; desenhar(); await recarregarCatalogo(); } catch (err) { aviso(err.message); }
+      try {
+        if (c.ativa && !b.dataset.certeza) { // antes de tirar do jogo: mostra quem usa e pede o 2º clique
+          const u = await api('admin', 'uso_carta', { _get: { id: c.id } });
+          if (u.donos || u.decks || u.anuncios || u.trocas) {
+            certeza(b, '⚠️ Desativar mesmo?');
+            aviso(`${u.donos} jogador(es) têm esta carta e ${u.decks} deck(s) usam. Os decks trocam por outra carta da coleção, ${u.anuncios} anúncio(s) e ${u.trocas} troca(s) são cancelados e todos recebem um aviso. Clique de novo para desativar.`, 'ok');
+            return;
+          }
+        }
+        const r = await api('admin', 'ativar_carta', { id: c.id, ativa: !c.ativa }); c.ativa = !c.ativa; desenhar(); await recarregarCatalogo();
+        if (r.retirada && r.retirada.avisados) aviso(`Carta desativada: ${r.retirada.decks} deck(s) trocaram a carta${r.retirada.sem_troca ? `, ${r.retirada.sem_troca} ficaram com vaga` : ''}, ${r.retirada.anuncios} anúncio(s) e ${r.retirada.trocas} troca(s) cancelados, ${r.retirada.avisados} jogador(es) avisados.`, 'ok');
+      } catch (err) { aviso(err.message); }
     }
   };
   desenharFiltros();

@@ -400,9 +400,18 @@ api(function (string $acao, array $in, string $metodo) {
             admin_imagem($id, $in['imagem'] ?? null);
             return ['id' => $id, 'codigo' => $codigo, 'aviso' => 'Cartas do cartas.json voltam ao original se você rodar o instalar.php de novo.'];
 
+        case 'uso_carta': // antes de desativar: quantos decks, donos, anúncios e trocas usam a carta
+            require_once __DIR__ . '/../lib/cartas_retiradas.php';
+            return cr_uso((string)($_GET['id'] ?? ''));
+
         case 'ativar_carta':
             $post();
-            db()->prepare('UPDATE cartas SET ativa = ? WHERE id = ?')->execute([!empty($in['ativa']) ? 1 : 0, (string)($in['id'] ?? '')]);
+            $id = (string)($in['id'] ?? '');
+            db()->prepare('UPDATE cartas SET ativa = ? WHERE id = ?')->execute([!empty($in['ativa']) ? 1 : 0, $id]);
+            if (empty($in['ativa'])) { // saiu do jogo: decks trocam a carta, Mercado e trocas cancelados, jogadores avisados
+                require_once __DIR__ . '/../lib/cartas_retiradas.php';
+                return ['retirada' => cr_retirar($id)];
+            }
             return [];
 
         case 'visuais': // arenas, versos e avatares, inclusive desativados, com quantos jogadores compraram
@@ -796,7 +805,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array

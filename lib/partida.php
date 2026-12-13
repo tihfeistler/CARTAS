@@ -76,8 +76,8 @@ function partida_estado_inicial(string $modo, array $deck1, array $deck2, ?int $
     // Sinergia de anime de cada deck e estrelas das cartas (o computador tem estrelas pelo nível).
     $tab = config('sinergia') ?? [];
     foreach (['1' => [$deck1, $j1], '2' => [$deck2, $j2]] as $l => [$deck, $uid]) {
-        $e['sinergia'][$l] = regras_sinergia($deck, catalogo(), $tab);
-        $e['sinergia_grupos'][$l] = regras_sinergia_grupos($deck, catalogo(), config('sinergia_grupo') ?? []);
+        $e['sinergia'][$l] = regras_sinergia($deck, catalogo_partida(), $tab);
+        $e['sinergia_grupos'][$l] = regras_sinergia_grupos($deck, catalogo_partida(), config('sinergia_grupo') ?? []);
         if ($uid !== null) {
             $est = estrelas($uid);
             $e['estrelas'][$l] = array_filter(array_intersect_key($est, array_flip($deck)), fn($n) => $n > 1);
@@ -176,7 +176,7 @@ function partida_atributos(array $p): array
 /** Faz a jogada de um lado e marca a hora do lance. */
 function partida_jogar(array &$p, int $lado, string $atrib, bool $porTempo = false, bool $usarHab = false): void
 {
-    $e = regras_jogar($p['estado'], $lado, $atrib, catalogo(), atributos(), time(), regras_dados(), $usarHab);
+    $e = regras_jogar($p['estado'], $lado, $atrib, catalogo_partida(), atributos(), time(), regras_dados(), $usarHab);
     $e['lance_em'] = time();
     $e['faltas'] = $p['estado']['faltas'] ?? ['1' => 0, '2' => 0];
     $e['faltas'][(string)$lado] = $porTempo ? $e['faltas'][(string)$lado] + 1 : 0;
@@ -235,7 +235,7 @@ function partida_avancar(array &$p): bool
     }
     if ($p['modo'] !== 'ia' && $e['prazo'] > 0 && time() > $e['prazo']) {
         $lado = $e['vez'];
-        $carta = catalogo()[$e['montes'][(string)$lado][0]];
+        $carta = catalogo_partida()[$e['montes'][(string)$lado][0]];
         partida_jogar($p, $lado, ia_escolher($carta, partida_atributos($p), 'facil', 'percentil'), true);
         return true;
     }
@@ -246,7 +246,7 @@ function partida_avancar(array &$p): bool
 function partida_turno_ia(array &$p): void
 {
     $nivel = $p['estado']['bot']['nivel'] ?? $p['nivel_ia'] ?? 'normal';
-    $cat = catalogo();
+    $cat = catalogo_partida();
     $d = regras_dados();
     $e = $p['estado'];
     $h = regras_habilidade_disponivel($e, 2, $cat, $d);
@@ -273,12 +273,12 @@ function partida_turno_ia(array &$p): void
  */
 function partida_trunfo(array &$p, int $lado): void
 {
-    $e = regras_trunfo($p['estado'], $lado, catalogo());
+    $e = regras_trunfo($p['estado'], $lado, catalogo_partida());
     if ($e !== null) {
         $p['estado'] = $e;
         return;
     }
-    $carta = catalogo()[$p['estado']['montes'][(string)$lado][0]];
+    $carta = catalogo_partida()[$p['estado']['montes'][(string)$lado][0]];
     $ops = array_filter(partida_atributos($p), fn($a) => empty($a['invertido']));
     usort($ops, fn($a, $b) => $carta['valores'][$b['id']] <=> $carta['valores'][$a['id']]);
     partida_jogar($p, $lado, ($ops[0] ?? atributos()[0])['id']);
@@ -287,7 +287,7 @@ function partida_trunfo(array &$p, int $lado): void
 /** Habilidade usada antes de escolher (Espiar, Trocar). */
 function partida_usar_antes(array &$p, int $lado): void
 {
-    $p['estado'] = regras_usar_antes($p['estado'], $lado, catalogo(), regras_dados());
+    $p['estado'] = regras_usar_antes($p['estado'], $lado, catalogo_partida(), regras_dados());
 }
 
 /** Paga moedas e conta vitórias/derrotas uma única vez, quando a partida termina. */
@@ -483,7 +483,7 @@ function partida_visao(array $p, int $uid): array
     if (!$p['estado'] || !isset($p['estado']['montes'])) {
         return $base;
     }
-    $v = regras_visao($p['estado'], $lado, catalogo(), regras_dados());
+    $v = regras_visao($p['estado'], $lado, catalogo_partida(), regras_dados());
     // Visual: o fundo é a arena de quem está escolhendo o atributo (quem venceu a rodada anterior);
     // os versos são os de cada jogador.
     $minha = visual_arena_partida($uid, (int)$p['id'], (int)$v['rodada']);

@@ -517,6 +517,20 @@ function deck(int $uid): array
     return $d ? json_decode($d, true) : [];
 }
 
+/** Catálogo para as partidas: o normal + cartas desativadas ou de partes ainda não lançadas (uma partida que já começou
+ *  com uma carta que o admin desativou termina normalmente). */
+function catalogo_partida(): array
+{
+    static $c = null;
+    if ($c === null) {
+        $c = catalogo();
+        foreach (db()->query('SELECT * FROM cartas') as $r) {
+            $c[$r['id']] ??= formatar_carta($r);
+        }
+    }
+    return $c;
+}
+
 // Confere se o deck é válido para a coleção do jogador; devolve a mensagem de erro ou null.
 function validar_deck(array $ids, array $colecao): ?string
 {
@@ -529,7 +543,10 @@ function validar_deck(array $ids, array $colecao): ?string
     $mestras = 0;
     foreach ($usadas as $id => $n) {
         if (!isset($cat[$id])) {
-            return 'Carta desconhecida no deck.';
+            $st = db()->prepare('SELECT nome FROM cartas WHERE id = ?');
+            $st->execute([$id]);
+            $nome = $st->fetchColumn();
+            return $nome !== false ? "A carta $nome saiu do jogo: troque-a no deck." : 'Carta desconhecida no deck.';
         }
         if ($n > 1) {
             return 'Cada carta só pode entrar uma vez no deck.';
