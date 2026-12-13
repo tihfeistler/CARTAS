@@ -52,7 +52,7 @@ api(function (string $acao, array $in, string $metodo) {
         case 'login':
             $login = trim((string)($in['login'] ?? ''));
             seg_antes_login($login);
-            $st = db()->prepare('SELECT id, senha_hash FROM usuarios WHERE email = ? OR nome = ?');
+            $st = db()->prepare('SELECT id, senha_hash, bloqueado_ate, bloqueio_motivo FROM usuarios WHERE email = ? OR nome = ?');
             $st->execute([strtolower($login), $login]);
             $r = $st->fetch();
             if (!$r || !password_verify(substr((string)($in['senha'] ?? ''), 0, 400), $r['senha_hash'])) {
@@ -60,10 +60,19 @@ api(function (string $acao, array $in, string $metodo) {
                 falhar('Login ou senha incorretos.', 401);
             }
             seg_acertou($login);
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            if ($msg = ja_bloqueio_msg($r['bloqueado_ate'], $r['bloqueio_motivo'])) {
+                falhar($msg, 403);
+            }
             seg_registrar_ip((int)$r['id']);
             session_regenerate_id(true);
             $_SESSION['uid'] = (int)$r['id'];
             return ['usuario' => usuario((int)$r['id'])];
+
+        case 'recuperar': // "Esqueci a senha": código que o admin gerou + senha nova
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            ja_recuperar(trim((string)($in['login'] ?? '')), (string)($in['codigo'] ?? ''), (string)($in['senha'] ?? ''));
+            return ['mensagem' => 'Senha trocada! Agora entre com a senha nova.'];
 
         case 'sair':
             $_SESSION = [];

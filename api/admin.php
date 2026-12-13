@@ -491,17 +491,39 @@ api(function (string $acao, array $in, string $metodo) {
             });
             return ['enviados' => count(array_unique($ids))];
 
-        case 'jogadores':
-            $r = db()->query('SELECT u.id, u.nome, u.email, u.moedas, u.pontos, u.vitorias, u.derrotas, u.admin, u.criado_em,
-                (SELECT COALESCE(SUM(quantidade), 0) FROM colecao c WHERE c.usuario_id = u.id) AS cartas
-                FROM usuarios u ORDER BY u.nome')->fetchAll();
-            foreach ($r as &$u) {
-                foreach (['id', 'moedas', 'pontos', 'vitorias', 'derrotas', 'cartas'] as $c) {
-                    $u[$c] = (int)$u[$c];
-                }
-                $u['admin'] = (bool)$u['admin'];
-            }
-            return ['jogadores' => $r];
+        case 'jogadores': // busca, ordem e páginas de 50 (lib/jogadores_admin.php)
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            return ja_lista(mb_substr(trim((string)($_GET['q'] ?? '')), 0, 60), (string)($_GET['ordem'] ?? 'nome'), (int)($_GET['pagina'] ?? 1), (string)($_GET['filtro'] ?? ''));
+
+        case 'jogadores_nomes': // só os nomes de todos (listas de sugestão do Enviar, Arenas e Passe)
+            return ['jogadores' => array_map(fn($n) => ['nome' => $n], db()->query('SELECT nome FROM usuarios ORDER BY nome')->fetchAll(PDO::FETCH_COLUMN))];
+
+        case 'jogador': // ficha de um jogador
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            return ja_ficha((int)($_GET['id'] ?? 0));
+
+        case 'bloquear':
+            $post();
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            ja_bloquear(usuario_id(), (int)($in['id'] ?? 0), (int)($in['dias'] ?? 0), (string)($in['motivo'] ?? ''));
+            return [];
+
+        case 'desbloquear':
+            $post();
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            ja_desbloquear((int)($in['id'] ?? 0));
+            return [];
+
+        case 'codigo_senha':
+            $post();
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            return ['codigo' => ja_codigo_senha(usuario_id(), (int)($in['id'] ?? 0))];
+
+        case 'definir_admin':
+            $post();
+            require_once __DIR__ . '/../lib/jogadores_admin.php';
+            ja_definir_admin(usuario_id(), (int)($in['id'] ?? 0), !empty($in['admin']));
+            return [];
 
         case 'enviar':
             $post();
@@ -774,7 +796,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array

@@ -1969,3 +1969,15 @@ select { cursor: pointer; }
 .ev-loja .pacotes { margin-top: 6px; }
 .ev-loja h4 { margin: 14px 0 6px; }
 .et-pacote-l select[multiple] { min-height: 64px; }
+
+/* Painel: aba Jogadores (public/js/jogadores.js) e "Esqueci a senha" */
+.login button.link { background: none; border: 0; color: var(--sub, #a5a0c0); text-decoration: underline; cursor: pointer; padding: 4px; box-shadow: none; }
+.jog-ficha h4 { margin: 18px 0 6px; }
+.jog-acoes { gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.jog-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.jog-pags { gap: 12px; justify-content: center; margin: 12px 0; }
+.aviso-bloqueio { background: rgba(239, 68, 68, .15); border: 1px solid rgba(239, 68, 68, .5); border-radius: 8px; padding: 8px 12px; }
+.jog-codigo { border-color: #fbbf24; }
+.jog-cod { font-size: 1.6em; letter-spacing: 3px; color: #fbbf24; user-select: all; }
+.tag.erro { background: rgba(239, 68, 68, .25); color: #fca5a5; }
+@media (max-width: 700px) { .jog-colunas { grid-template-columns: 1fr; } }

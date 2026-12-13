@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   capita_opcoes VARCHAR(255) NULL,  -- as 3 Capitãs sorteadas para escolher (JSON)
   jogos_temporada INT NOT NULL DEFAULT 0,  -- partidas ranqueadas (online) na temporada atual
   visto_em DATETIME NULL,  -- último sinal (para os amigos verem quem está online)
+  bloqueado_ate DATETIME NULL,  -- conta bloqueada pelo admin até esta data (2099 = sem data para acabar)
+  bloqueio_motivo VARCHAR(255) NULL,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -774,5 +776,14 @@ CREATE TABLE IF NOT EXISTS iniciante (
   opcoes JSON NULL,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (usuario_id, chave),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Código de recuperação de senha gerado pelo admin (aba Jogadores): vale 24 h e uma vez só
+CREATE TABLE IF NOT EXISTS senha_codigos (
+  usuario_id INT PRIMARY KEY,
+  codigo_hash VARCHAR(255) NOT NULL,
+  expira DATETIME NOT NULL,
+  criado_por INT NULL,
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

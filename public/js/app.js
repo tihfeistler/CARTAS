@@ -17,6 +17,7 @@ async function api(arquivo, acao, dados = null) {
   const j = await r.json().catch(() => ({ ok: false, erro: 'Resposta inválida do servidor.' }));
   if (r.status === 401 && acao !== 'login') {
     mostrarLogin();
+    if (/bloqueada/.test(j.erro || '')) { aviso(j.erro); throw new Error(j.erro); } // conta bloqueada pelo admin
   }
   if (!j.ok) throw new Error(j.erro || 'Erro.');
   if (j.usuario) atualizarPerfil(j.usuario);
@@ -58,6 +59,15 @@ function mostrarLogin() {
       <input name="login" placeholder="E-mail ou nome" autocomplete="username" required>
       <input name="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
       <button class="principal">Entrar</button>
+      <button type="button" class="link" id="esqueci">Esqueci a senha</button>
+    </form>
+    <form id="f-recuperar" hidden>
+      <p class="sub">Peça ao administrador do jogo um <b>código de recuperação</b>. Ele vale 24 horas.</p>
+      <input name="login" placeholder="E-mail ou nome" autocomplete="username" required>
+      <input name="codigo" placeholder="Código (ex.: ABCD-EFGH)" autocomplete="one-time-code" required>
+      <input name="senha" type="password" placeholder="Senha nova (mínimo 6)" autocomplete="new-password" minlength="6" required>
+      <button class="principal">Trocar a senha</button>
+      <button type="button" class="link" id="voltar-entrar">Voltar</button>
     </form>
     <form id="f-criar" hidden>
       <input name="nome" placeholder="Nome de jogador (aparece para os outros)" maxlength="20" required>
@@ -70,7 +80,21 @@ function mostrarLogin() {
     tela.querySelectorAll('[data-aba]').forEach((x) => x.classList.toggle('ativa', x === b));
     $('#f-entrar').hidden = b.dataset.aba !== 'entrar';
     $('#f-criar').hidden = b.dataset.aba !== 'criar';
+    $('#f-recuperar').hidden = true;
   }));
+  $('#esqueci').onclick = () => { $('#f-entrar').hidden = true; $('#f-recuperar').hidden = false; };
+  $('#voltar-entrar').onclick = () => { $('#f-recuperar').hidden = true; $('#f-entrar').hidden = false; };
+  $('#f-recuperar').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    try {
+      const r = await api('conta', 'recuperar', Object.fromEntries(new FormData(f)));
+      aviso(r.mensagem, 'ok');
+      $('#f-entrar').login.value = f.login.value;
+      f.reset();
+      $('#voltar-entrar').click();
+    } catch (e) { aviso(e.message); }
+  };
   const enviar = (form, acao) => (form.onsubmit = async (ev) => {
     ev.preventDefault();
     try {

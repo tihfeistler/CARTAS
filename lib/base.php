@@ -128,6 +128,19 @@ function usuario_id(): int
     if ($id <= 0) {
         falhar('Faça login para continuar.', 401);
     }
+    static $conferido = [];
+    if (!isset($conferido[$id])) { // conta bloqueada pelo admin: sai na hora (lib/jogadores_admin.php)
+        $st = db()->prepare('SELECT bloqueado_ate, bloqueio_motivo FROM usuarios WHERE id = ?');
+        $st->execute([$id]);
+        $b = $st->fetch();
+        if ($b && $b['bloqueado_ate'] !== null && strtotime($b['bloqueado_ate']) > time()) {
+            require_once __DIR__ . '/jogadores_admin.php';
+            $_SESSION = [];
+            session_destroy();
+            falhar(ja_bloqueio_msg($b['bloqueado_ate'], $b['bloqueio_motivo']), 401);
+        }
+        $conferido[$id] = true;
+    }
     // Libera a sessão para não travar requisições paralelas (polling).
     session_write_close();
     // Último sinal (amigos veem quem está online). Só grava se passou meio minuto.

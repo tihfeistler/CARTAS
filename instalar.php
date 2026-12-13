@@ -107,6 +107,10 @@ try {
     if (!in_array('premio_fichas', $pdo->query('SHOW COLUMNS FROM missoes')->fetchAll(PDO::FETCH_COLUMN), true)) { // crossover: fichas do evento
         $pdo->exec('ALTER TABLE missoes ADD COLUMN premio_fichas INT NOT NULL DEFAULT 0');
     }
+    $colsUb = $pdo->query('SHOW COLUMNS FROM usuarios')->fetchAll(PDO::FETCH_COLUMN); // bloqueio de conta pelo painel
+    if (!in_array('bloqueado_ate', $colsUb, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN bloqueado_ate DATETIME NULL, ADD COLUMN bloqueio_motivo VARCHAR(255) NULL');
+    }
     $colsTp = $pdo->query('SHOW COLUMNS FROM temporadas')->fetchAll(PDO::FETCH_COLUMN); // temporada e Passe pelo painel
     foreach (['planejada' => 'TINYINT(1) NOT NULL DEFAULT 0', 'dias' => 'INT NULL', 'tema' => 'TEXT NULL', 'premios' => 'TEXT NULL'] as $col => $tipo) {
         if (!in_array($col, $colsTp, true)) {

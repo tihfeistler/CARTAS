@@ -156,7 +156,7 @@ function rq_tela(int $uid): array
     $st = db()->prepare('SELECT jogos_temporada FROM usuarios WHERE id = ?');
     $st->execute([$uid]);
     $jogos = (int)$st->fetchColumn();
-    $rank = db()->query('SELECT id, nome, pontos, vitorias, derrotas, jogos_temporada FROM usuarios WHERE jogos_temporada > 0 ORDER BY pontos DESC, vitorias DESC LIMIT 100')->fetchAll();
+    $rank = db()->query('SELECT id, nome, pontos, vitorias, derrotas, jogos_temporada FROM usuarios WHERE jogos_temporada > 0 AND (bloqueado_ate IS NULL OR bloqueado_ate < NOW()) ORDER BY pontos DESC, vitorias DESC LIMIT 100')->fetchAll();
     $avs = visual_avatares(array_column($rank, 'id'));
     $rank = array_map(fn($r) => ['nome' => $r['nome'], 'avatar' => $avs[(int)$r['id']] ?? ['tipo' => 'inicial'], 'pontos' => (int)$r['pontos'], 'vitorias' => (int)$r['vitorias'], 'derrotas' => (int)$r['derrotas'],
         'divisao' => rq_divisao((int)$r['pontos'])['id'], 'rotulo' => rq_divisao((int)$r['pontos'])['rotulo']], $rank);

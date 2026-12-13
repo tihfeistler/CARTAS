@@ -638,7 +638,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
 
 // Enviar cartas e moedas
 async function admEnviar() {
-  const j = await api('admin', 'jogadores', { _get: {} });
+  const j = await api('admin', 'jogadores_nomes', { _get: {} });
   $('#adm').innerHTML = `<form class="painel form-adm" id="f-enviar">
     <h3>Enviar cartas e/ou moedas</h3>
     <label>Para (nomes separados por vírgula)<input name="para" list="dl-jog" placeholder="ex.: protego, amigo"></label>
@@ -774,11 +774,7 @@ async function admCampeonatos() {
 }
 
 // Jogadores
-async function admJogadores() {
-  const j = await api('admin', 'jogadores', { _get: {} });
-  $('#adm').innerHTML = `<table class="ranking adm-tab"><tr><th>Jogador</th><th>E-mail</th><th>Moedas</th><th>Cartas</th><th>Pontos</th><th>V/D</th><th>Desde</th></tr>
-    ${j.jogadores.map((u) => `<tr><td><b>${esc(u.nome)}</b>${u.admin ? ' <small class="tag">admin</small>' : ''}</td><td>${esc(u.email)}</td><td>${u.moedas}</td><td>${u.cartas}</td><td>${u.pontos}</td><td>${u.vitorias}/${u.derrotas}</td><td>${dataBR(u.criado_em)}</td></tr>`).join('')}</table>`;
-}
+// admJogadores: public/js/jogadores.js
 
 // ---------- Passe premium: compras pelo Mercado Pago e liberação à mão ----------
 const COMPRA_STATUS = { pendente: '⏳ Esperando pagamento', aprovado: '✅ Pago', estornado: '↩️ Estornado (devolvido)', recusado: '❌ Recusado', expirado: '⌛ Expirou', liberado: '🎁 Liberado pelo admin', retirado: '↩️ Retirado pelo admin' };
@@ -807,7 +803,7 @@ async function admCompras() {
     <table class="ranking adm-tab"><tr><th>Quando</th><th>O quê</th><th>Conta</th><th>Outra conta</th><th>Detalhe</th></tr>
     ${(j.suspeitas || []).map((x) => `<tr><td>${new Date(x.criado * 1000).toLocaleString('pt-BR')}</td><td>${{ negociacao: '🤝 Mercado/troca', mesmo_rival: '⚔️ Mesmo rival', estorno: '↩️ Estorno' }[x.tipo] || esc(x.tipo)}</td>
       <td>${esc(x.conta || '-')}</td><td>${esc(x.outra || '-')}</td><td><small>${esc(x.obs)}</small></td></tr>`).join('') || '<tr><td colspan="5" class="sub">Nada suspeito até agora.</td></tr>'}</table>`;
-  api('admin', 'jogadores', { _get: {} }).then((r) => { $('#dl-jog-pg').innerHTML = r.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join(''); }).catch(() => {});
+  api('admin', 'jogadores_nomes', { _get: {} }).then((r) => { $('#dl-jog-pg').innerHTML = r.jogadores.map((u) => `<option value="${esc(u.nome)}">`).join(''); }).catch(() => {});
   const f = $('#adm-lib');
   f.onsubmit = async (e) => {
     e.preventDefault();
@@ -1182,7 +1178,7 @@ function previaVisual(it) {
 
 async function admVisual() {
   const j = await api('admin', 'visuais', { _get: {} });
-  const jog = await api('admin', 'jogadores', { _get: {} });
+  const jog = await api('admin', 'jogadores_nomes', { _get: {} });
   const el = $('#adm');
   let aba = localStorage.getItem('adm_aba_visual');
   if (!TIPO_VIS[aba]) aba = 'arena';
