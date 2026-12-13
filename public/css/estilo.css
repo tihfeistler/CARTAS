@@ -1981,3 +1981,4 @@ select { cursor: pointer; }
 .jog-cod { font-size: 1.6em; letter-spacing: 3px; color: #fbbf24; user-select: all; }
 .tag.erro { background: rgba(239, 68, 68, .25); color: #fca5a5; }
 @media (max-width: 700px) { .jog-colunas { grid-template-columns: 1fr; } }
+tr.ma-alerta td { background: rgba(239, 68, 68, .08); }

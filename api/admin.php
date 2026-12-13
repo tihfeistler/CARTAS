@@ -400,6 +400,22 @@ api(function (string $acao, array $in, string $metodo) {
             admin_imagem($id, $in['imagem'] ?? null);
             return ['id' => $id, 'codigo' => $codigo, 'aviso' => 'Cartas do cartas.json voltam ao original se você rodar o instalar.php de novo.'];
 
+        case 'mercado': // moderação do Mercado (lib/mercado_admin.php)
+            require_once __DIR__ . '/../lib/mercado_admin.php';
+            return ma_tela(mb_substr(trim((string)($_GET['q'] ?? '')), 0, 60));
+
+        case 'mercado_cancelar':
+            $post();
+            require_once __DIR__ . '/../lib/mercado_admin.php';
+            ma_cancelar_anuncio((int)($in['id'] ?? 0), (string)($in['motivo'] ?? ''));
+            return [];
+
+        case 'troca_cancelar':
+            $post();
+            require_once __DIR__ . '/../lib/mercado_admin.php';
+            ma_cancelar_troca((int)($in['id'] ?? 0), (string)($in['motivo'] ?? ''));
+            return [];
+
         case 'uso_carta': // antes de desativar: quantos decks, donos, anúncios e trocas usam a carta
             require_once __DIR__ . '/../lib/cartas_retiradas.php';
             return cr_uso((string)($_GET['id'] ?? ''));
@@ -805,7 +821,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta', 'mercado']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array
