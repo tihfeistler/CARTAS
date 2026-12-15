@@ -1,0 +1,70 @@
+/* Replay de partidas (public/js/replay.js) */
+.replay { display: flex; flex-direction: column; gap: 12px; }
+.rp-topo { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.rp-titulo { flex: 1; min-width: 200px; }
+.rp-titulo h2 { margin: 0; }
+.rp-titulo small, .rp-final small { display: block; color: var(--apagado); }
+.rp-final { text-align: center; }
+.rp-final b { font-size: 20px; }
+.rp-final.vitoria b { color: var(--ok); } .rp-final.derrota b { color: var(--ruim); } .rp-final.empate b, .rp-final.neutro b { color: var(--destaque2); }
+.res.neutro { color: var(--destaque2); }
+
+.rp-mesa { position: relative; border-radius: 14px; padding: 14px; background-color: #12091f; background-size: cover; background-position: center;
+  border: 1px solid var(--borda); overflow: hidden; }
+.rp-mesa::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, transparent 40%, #000a 100%); }
+.rp-mesa > * { position: relative; z-index: 1; }
+.rp-placar { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: 14px;
+  background: #0c0616cc; backdrop-filter: blur(6px); border-radius: 12px; padding: 8px 14px; }
+.rp-jog { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rp-jog.dir { flex-direction: row-reverse; text-align: right; }
+.rp-jog b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-jog small { color: var(--apagado); font-size: 12px; }
+.rp-num { text-align: center; line-height: 1.1; }
+.rp-num > b { font-size: 28px; display: block; }
+.rp-num small { font-size: 11px; opacity: .8; display: block; }
+.rp-num span { font-size: 13px; }
+.rp-rodada { font-weight: 800; font-size: 16px; padding: 4px 12px; border-radius: 20px; background: #ffffff14; white-space: nowrap; }
+.rp-jogo { display: grid; grid-template-columns: 1fr minmax(220px, 340px) 1fr; align-items: center; gap: 18px; padding: 18px 6px 6px; min-height: 420px; }
+.rp-carta { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rp-centro { text-align: center; font-size: 16px; background: #0c0616b3; border-radius: 12px; padding: 14px; }
+.rp-intro { font-size: 22px; font-weight: 800; }
+.rp-intro i { opacity: .6; margin: 0 6px; }
+.rp-valores { font-size: 26px; font-weight: 800; margin-top: 6px; }
+.rp-valores .vitoria { color: var(--ok); } .rp-valores .derrota { color: var(--ruim); } .rp-valores .empate { color: var(--destaque2); }
+.rp-golpe { background: linear-gradient(90deg, #f59e0b, #ef4444); color: #fff; font-weight: 800; padding: 4px 12px; border-radius: 20px; font-size: 13px; }
+
+.rp-controles { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rp-controles > button { min-width: 46px; }
+.rp-vel { display: inline-flex; gap: 4px; margin-left: 6px; }
+.rp-vel button { padding: 4px 9px; font-size: 13px; }
+.rp-vel button.ativa { border-color: var(--destaque); background: var(--destaque); color: #fff; }
+.rp-linha { flex: 1 1 100%; display: flex; gap: 3px; flex-wrap: wrap; margin-top: 4px; }
+.rp-linha button { width: 16px; height: 16px; min-width: 0; padding: 0; border-radius: 4px; border: 1px solid #0006; }
+.rp-linha button.v0 { background: #a3a3a3; } .rp-linha button.v1 { background: #4ade80; } .rp-linha button.v2 { background: #f87171; }
+.rp-linha button.atual { outline: 2px solid #fff; outline-offset: 1px; transform: scale(1.2); }
+.rp-aviso { margin: 0; }
+.rp-decks > div { margin-bottom: 10px; }
+.rp-grade { gap: 8px; }
+.rp-grade .carta.pequena { width: 120px; }
+.rp-grade .carta .c-hab { display: none; }
+
+.pf-hist .rp-bt, .rp-topo-lista .botao { padding: 4px 10px; font-size: 13px; white-space: nowrap; }
+.rp-vs span { display: inline-flex; align-items: center; gap: 5px; }
+.rp-vs span.venc { font-weight: 700; }
+.rp-vs i { opacity: .6; margin: 0 8px; }
+.rp-vs small { opacity: .7; }
+
+@media (max-width: 760px) {
+  .rp-placar { grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .rp-placar .rp-jog { display: none; }
+  .rp-jogo { grid-template-columns: 1fr 1fr; gap: 8px; min-height: 0; }
+  .rp-centro { grid-column: 1 / -1; order: -1; }
+  .rp-carta .carta { width: 100%; max-width: 170px; }
+  .rp-carta .carta .c-hab { display: none; }
+}
+.rp-centro .res.grande { font-size: 30px; line-height: 1.15; }
+.rp-grade .carta.pequena { width: 140px; }
+@media (max-width: 760px) {
+  .rp-centro .res.grande { font-size: 22px; }
+  .rp-grade .carta.pequena { width: 46%; }
+}

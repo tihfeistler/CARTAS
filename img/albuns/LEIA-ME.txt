@@ -1,0 +1,4 @@
+Fundos das folhas do álbum (um por álbum: anime, grupo ou arco).
+Gere no app do Gemini com o prompt pronto de fundos.html (link no painel Admin) e cole lá com Ctrl+V.
+O arquivo fica aqui com o nome do álbum, ex.: naruto-shippuden.webp, grupo-akatsuki.webp.
+Sem imagem, a folha usa a arena do anime ou as cores e o emblema dele.

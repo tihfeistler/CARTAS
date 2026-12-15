@@ -1,0 +1,18 @@
+Imagens do verso das cartas (opcional). O verso é só visual: aparece no seu monte, na carta escondida e na Loja.
+Salve aqui com o id do verso (.webp, .jpg ou .png), formato em pé 5:7, por exemplo 500x700:
+  kame, akatsuki, pokebola (grátis); bandana, haori, chapeu-de-palha, tropa, death-note, shinigami, sharingan, esferas (Loja); ia (verso do computador).
+Sem imagem, vale o desenho do jogo (scripts/gerar_visuais.py). A imagem deve ser o verso inteiro, sem texto escrito.
+
+Prompts para o Gemini (verso de carta colecionável, sem personagens, simétrico, sem texto):
+kame            - Back design of a collectible trading card, portrait 5:7, orange fabric of Goku's gi with dark blue bands at top and bottom, a white circle in the center with the black kanji for turtle, clean anime style.
+akatsuki        - Back design of a collectible trading card, portrait 5:7, black cloth of the Akatsuki cloak from Naruto with several red clouds outlined in white, elegant, anime style.
+pokebola        - Back design of a collectible trading card, portrait 5:7, a big shiny Poké Ball in the center over a dark blue background with faint Poké Ball outlines, anime style.
+bandana         - Back design of a collectible trading card, portrait 5:7, a Hidden Leaf ninja forehead protector: polished metal plate with the engraved leaf symbol on dark blue cloth, anime style.
+haori           - Back design of a collectible trading card, portrait 5:7, Tanjiro's green and black checkered haori pattern from Demon Slayer, with his hanafuda earring (white with a red rising sun) in the center.
+chapeu-de-palha - Back design of a collectible trading card, portrait 5:7, the Straw Hat Pirates Jolly Roger from One Piece: white skull with a straw hat and crossed bones on a black flag, slightly waving fabric.
+tropa           - Back design of a collectible trading card, portrait 5:7, the Survey Corps Wings of Freedom emblem from Attack on Titan (a white wing and a blue wing on a shield) on a dark green cloak fabric.
+death-note      - Back design of a collectible trading card, portrait 5:7, the black Death Note notebook cover with its gothic white title, dark leather texture, a faint shinigami apple shadow.
+shinigami       - Back design of a collectible trading card, portrait 5:7, black shihakusho fabric from Bleach with a white zanpakuto sword across the card and the kanji for shinigami in white brush strokes.
+sharingan       - Back design of a collectible trading card, portrait 5:7, a large glowing red Sharingan eye with three black tomoe in the center over a dark background, anime style.
+esferas         - Back design of a collectible trading card, portrait 5:7, the seven Dragon Balls (orange crystal spheres with red stars) arranged in a circle with the four-star ball in the center, dark background with golden glow.
+ia              - Back design of a collectible trading card, portrait 5:7, futuristic circuit board pattern in cyan on dark navy, a glowing robot eye in the center.

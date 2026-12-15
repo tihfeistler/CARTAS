@@ -1,0 +1,4 @@
+Imagens dos avatares (a bolinha do perfil): img/avatares/<id>.webp (ou .png/.jpg).
+O jeito fácil é pelo painel Admin > Arenas, versos e avatares > aba Avatares > Editar:
+o formulário tem um prompt pronto para o Gemini (app gratuito). Cole a imagem gerada com Ctrl+V:
+o jogo recorta o centro em 512x512 e salva aqui. Sem imagem, o avatar usa o ícone e as cores do item.

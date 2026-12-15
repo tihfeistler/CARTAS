@@ -1,0 +1,13 @@
+config.local.php
+.DS_Store
+img/cartas/*
+!img/cartas/LEIA-ME.txt
+img/imagens.json
+__pycache__/
+img/versos/*
+!img/versos/LEIA-ME.txt
+img/albuns/*
+!img/albuns/LEIA-ME.txt
+img/avatares/*
+!img/avatares/LEIA-ME.txt
+backups/
