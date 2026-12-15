@@ -8,7 +8,18 @@ function config(?string $chave = null)
     if ($c === null) {
         $c = require __DIR__ . '/../config.php';
     }
-    return $chave === null ? $c : ($c[$chave] ?? null);
+    if ($chave === null) {
+        return $c;
+    }
+    // Números do dia a dia mudados no painel (aba ⚙️ Configurações) valem por cima do config.php.
+    static $aplicado = [];
+    if (!isset($aplicado[$chave]) && in_array($chave, ['recompensas', 'xp', 'mercado', 'venda_repetida', 'login_diario', 'login_diario_extra',
+            'diarias', 'pacotes_moedas', 'pagamento', 'ranqueado', 'passe', 'torneio'], true)) {
+        $aplicado[$chave] = true;
+        require_once __DIR__ . '/config_jogo.php';
+        $c[$chave] = cj_aplicar($chave, $c[$chave] ?? null);
+    }
+    return $c[$chave] ?? null;
 }
 
 function db(): PDO

@@ -1982,3 +1982,4 @@ select { cursor: pointer; }
 .tag.erro { background: rgba(239, 68, 68, .25); color: #fca5a5; }
 @media (max-width: 700px) { .jog-colunas { grid-template-columns: 1fr; } }
 tr.ma-alerta td { background: rgba(239, 68, 68, .08); }
+tr.cj-mudado td:first-child{color:#fbbf24}

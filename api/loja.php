@@ -15,7 +15,14 @@ function pacotes(): array
     $tema = dq_pacote(dq_atual()); // pacote do anime da semana vem primeiro
     $tema['chances'] = json_encode($tema['chances']);
     $evs = array_map(fn($p) => ['chances' => json_encode($p['chances'])] + $p, et_pacotes()); // pacotes dos eventos temáticos
-    foreach (array_merge($evs, [$tema], db()->query('SELECT * FROM pacotes ORDER BY ordem')->fetchAll()) as $p) {
+    require_once __DIR__ . '/../lib/config_jogo.php';
+    $cj = cj_valores(); // preço e cartas dos pacotes mudados no painel (aba ⚙️ Configurações)
+    $loja = array_map(function ($p) use ($cj) {
+        $p['preco'] = $cj["pacotes_loja.{$p['id']}.preco"] ?? $p['preco'];
+        $p['qtd_cartas'] = $cj["pacotes_loja.{$p['id']}.qtd_cartas"] ?? $p['qtd_cartas'];
+        return $p;
+    }, db()->query('SELECT * FROM pacotes ORDER BY ordem')->fetchAll());
+    foreach (array_merge($evs, [$tema], $loja) as $p) {
         $p['preco_normal'] = (int)$p['preco'];
         $p['preco'] = (int)round($p['preco'] * (100 - $desc) / 100);
         $p['desconto'] = $desc;

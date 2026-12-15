@@ -787,3 +787,11 @@ CREATE TABLE IF NOT EXISTS senha_codigos (
   criado_por INT NULL,
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Números do dia a dia mudados no painel (aba Configurações), por cima do config.php. Caminho = chave.subchave (ex.: recompensas.ia_facil.0)
+CREATE TABLE IF NOT EXISTS config_jogo (
+  caminho VARCHAR(120) PRIMARY KEY,
+  valor VARCHAR(40) NOT NULL,
+  admin_id INT NULL,
+  atualizado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

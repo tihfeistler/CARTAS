@@ -404,6 +404,19 @@ api(function (string $acao, array $in, string $metodo) {
             require_once __DIR__ . '/../lib/mercado_admin.php';
             return ma_tela(mb_substr(trim((string)($_GET['q'] ?? '')), 0, 60));
 
+        case 'configuracoes': // números do dia a dia por cima do config.php (lib/config_jogo.php)
+            require_once __DIR__ . '/../lib/config_jogo.php';
+            return ['grupos' => cj_tela()];
+
+        case 'salvar_configuracoes':
+            $post();
+            require_once __DIR__ . '/../lib/config_jogo.php';
+            $m = $in['mudancas'] ?? null;
+            if (!is_array($m) || !$m) {
+                falhar('Nada para salvar.');
+            }
+            return ['salvos' => cj_salvar($m, usuario_id()), 'grupos' => cj_tela()];
+
         case 'mercado_cancelar':
             $post();
             require_once __DIR__ . '/../lib/mercado_admin.php';
@@ -821,7 +834,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta', 'mercado']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta', 'mercado', 'configuracoes']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array
