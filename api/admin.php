@@ -156,7 +156,9 @@ api(function (string $acao, array $in, string $metodo) {
                 'cartas' => $q('SELECT COUNT(*) FROM cartas WHERE ativa = 1'),
                 'cartas_criadas' => $q('SELECT COUNT(*) FROM cartas WHERE criada_admin = 1'),
                 'partidas' => $q('SELECT COUNT(*) FROM partidas'),
-                'eventos_ativos' => count(eventos_ativos()),
+                'eventos_ativos' => count(eventos_ativos()), // eventos rápidos
+                'eventos_tema_ativos' => count(array_filter(et_ativos(), fn($e) => empty($e['crossover']))),
+                'crossovers_ativos' => count(array_filter(et_ativos(), fn($e) => !empty($e['crossover']))),
                 'objetivos' => OBJETIVOS,
                 'animes' => array_column(an_lista(), 'nome'), // inclui partes ainda não lançadas
             ];

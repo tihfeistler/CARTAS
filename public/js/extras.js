@@ -371,7 +371,7 @@ async function telaAdmin(aba) {
   api('admin', 'resumo', { _get: {} }).then((r) => {
     ADM.objetivos = r.objetivos;
     if (r.animes) $('#dl-animes').innerHTML = r.animes.map((a) => `<option value="${esc(a)}">`).join(''); // com as partes ainda não lançadas
-    $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) ativo(s)`;
+    $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) rápido(s), ${r.eventos_tema_ativos ?? 0} temático(s) e ${r.crossovers_ativos ?? 0} crossover(s) ativo(s)`;
   }).catch((e) => aviso(e.message));
   try {
     await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, animes: admAnimes, eventos: admEventos, temas: admEventosTema, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores, mercado: admMercado, temporada: admTemporada, config: admConfiguracoes, compras: admCompras }[ADM.aba] || admCartas)();
