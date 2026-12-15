@@ -463,12 +463,16 @@ CREATE TABLE IF NOT EXISTS torneios (
   sabado DATE NOT NULL UNIQUE,
   status VARCHAR(12) NOT NULL DEFAULT 'inscricoes',
   rodada TINYINT NOT NULL DEFAULT 0,
-  inicio INT NOT NULL
+  inicio INT NOT NULL,
+  nome VARCHAR(60) NULL,                 -- torneio especial criado no painel (data própria)
+  inscricao INT NULL,                    -- inscrição própria do torneio especial (vazio = a do config)
+  especial TINYINT(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS torneio_inscritos (
   torneio_id INT NOT NULL,
   usuario_id INT NOT NULL,
+  pago INT NULL,                         -- moedas pagas na inscrição (devolvidas se o torneio for cancelado)
   PRIMARY KEY (torneio_id, usuario_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

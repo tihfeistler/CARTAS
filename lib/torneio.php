@@ -53,10 +53,10 @@ function tn_hora(string $dia, float $horas): int
 }
 
 /** Prêmios em moedas: % das inscrições de pessoas de verdade (os rivais automáticos não pagam), com mínimo garantido. */
-function tn_premios(int $reais): array
+function tn_premios(int $reais, ?int $inscricao = null): array
 {
     $c = tn_cfg();
-    $total = max((int)$c['garantia'], intdiv($reais * (int)$c['inscricao'] * (int)$c['premio_pct'], 100));
+    $total = max((int)$c['garantia'], intdiv($reais * ($inscricao ?? (int)$c['inscricao']) * (int)$c['premio_pct'], 100));
     $r = [];
     foreach ($c['divisao'] as $pos => $pct) {
         $r[$pos] = (int)floor($total * (float)$pct / 100);
@@ -99,6 +99,14 @@ function tn_carregar(int $id): array
 /** O torneio de sábado ou domingo desta semana (cria na primeira vez) já atualizado: inscrições, prazos e fases. */
 function tn_atual(string $qual = ''): array
 {
+    if (preg_match('/^x(\d+)$/', $qual, $m)) { // torneio especial (criado no painel, data própria): a linha já existe
+        $t = tn_carregar((int)$m[1]);
+        if (!$t['especial']) {
+            falhar('Torneio não encontrado.', 404);
+        }
+        tn_avancar($t['id']);
+        return tn_carregar($t['id']) + ['qual' => $qual];
+    }
     $qual = in_array($qual, ['sab', 'dom'], true) ? $qual : tn_qual_auto();
     $dia = tn_dia($qual);
     $inicio = tn_hora($dia, (float)tn_cfg()['inicio_hora']);
@@ -272,7 +280,7 @@ function tn_reais(int $id): int
 function tn_premiar(array $t, array $final): void
 {
     $cfg = tn_cfg();
-    $cfg['premios'] = tn_premios(tn_reais($t['id']))['pos'];
+    $cfg['premios'] = tn_premios(tn_reais($t['id']), $t['inscricao'] ?? null)['pos'];
     $quem = tn_lugares($t['id']);
     $pos = [$final['vencedor'] => 1, ($final['vencedor'] === $final['a'] ? $final['b'] : $final['a']) => 2];
     foreach (tn_jogos($t['id'], tn_rodadas() - 1) as $j) { // perdedores da semifinal
@@ -319,21 +327,22 @@ function tn_inscrever(int $uid, string $qual = ''): void
         falhar('As inscrições deste torneio já fecharam.');
     }
     deck_para_jogar($uid); // precisa de deck pronto
-    transacao(function ($pdo) use ($t, $uid, $cfg) {
+    $taxa = (int)($t['inscricao'] ?? $cfg['inscricao']);
+    transacao(function ($pdo) use ($t, $uid, $cfg, $taxa) {
         $st = $pdo->prepare('SELECT COUNT(*) FROM torneio_inscritos WHERE torneio_id = ? FOR UPDATE');
         $st->execute([$t['id']]);
         if ((int)$st->fetchColumn() >= (int)$cfg['vagas']) {
             falhar('O torneio está lotado.');
         }
-        $st = $pdo->prepare('INSERT IGNORE INTO torneio_inscritos (torneio_id, usuario_id) VALUES (?, ?)');
-        $st->execute([$t['id'], $uid]);
+        $st = $pdo->prepare('INSERT IGNORE INTO torneio_inscritos (torneio_id, usuario_id, pago) VALUES (?, ?, ?)');
+        $st->execute([$t['id'], $uid, $taxa]);
         if ($st->rowCount() === 0) {
             falhar('Você já está inscrito.');
         }
         $st = $pdo->prepare('UPDATE usuarios SET moedas = moedas - ? WHERE id = ? AND moedas >= ?');
-        $st->execute([$cfg['inscricao'], $uid, $cfg['inscricao']]);
+        $st->execute([$taxa, $uid, $taxa]);
         if ($st->rowCount() === 0) {
-            falhar('Moedas insuficientes: a inscrição custa ' . $cfg['inscricao'] . '.');
+            falhar('Moedas insuficientes: a inscrição custa ' . $taxa . '.');
         }
     });
 }
@@ -346,10 +355,13 @@ function tn_sair(int $uid, string $qual = ''): void
         falhar('O torneio já começou.');
     }
     transacao(function ($pdo) use ($t, $uid) {
+        $st = $pdo->prepare('SELECT pago FROM torneio_inscritos WHERE torneio_id = ? AND usuario_id = ?');
+        $st->execute([$t['id'], $uid]);
+        $pago = $st->fetchColumn();
         $st = $pdo->prepare('DELETE FROM torneio_inscritos WHERE torneio_id = ? AND usuario_id = ?');
         $st->execute([$t['id'], $uid]);
         if ($st->rowCount()) {
-            $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([tn_cfg()['inscricao'], $uid]);
+            $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$pago !== false && $pago !== null ? (int)$pago : (int)($t['inscricao'] ?? tn_cfg()['inscricao']), $uid]);
         }
     });
 }
@@ -462,8 +474,9 @@ function tn_tela(int $uid, string $qual = ''): array
 {
     $t = tn_atual($qual);
     $cfg = tn_cfg();
+    $taxa = (int)($t['inscricao'] ?? $cfg['inscricao']);
     $inscritos = tn_reais($t['id']);
-    $premios = tn_premios($inscritos);
+    $premios = tn_premios($inscritos, $taxa);
     $st = db()->prepare('SELECT 1 FROM torneio_inscritos WHERE torneio_id = ? AND usuario_id = ?');
     $st->execute([$t['id'], $uid]);
     $inscrito = (bool)$st->fetchColumn();
@@ -511,10 +524,17 @@ function tn_tela(int $uid, string $qual = ''): array
         $x = $st->fetch() ?: ['status' => 'inscricoes', 'eu' => 0];
         $dias[] = ['qual' => $q, 'nome' => $nome, 'dia' => tn_dia($q), 'status' => $x['status'], 'inscrito' => (bool)$x['eu']];
     }
-    return ['dias' => $dias, 'torneio' => ['id' => $t['id'], 'qual' => $t['qual'], 'dia_nome' => $cfg['dias'][$t['qual']] ?? '', 'sabado' => $t['sabado'], 'status' => $t['status'], 'rodada' => $t['rodada'],
+    // torneios especiais ainda não encerrados entram nas abas, depois do fim de semana
+    $esp = db()->prepare("SELECT t.id, t.nome, t.sabado, t.status, (SELECT COUNT(*) FROM torneio_inscritos i WHERE i.torneio_id = t.id AND i.usuario_id = ?) eu
+        FROM torneios t WHERE t.especial = 1 AND t.status IN ('inscricoes', 'andamento') ORDER BY t.inicio LIMIT 6");
+    $esp->execute([$uid]);
+    foreach ($esp->fetchAll() as $e) {
+        $dias[] = ['qual' => 'x' . $e['id'], 'nome' => $e['nome'], 'dia' => $e['sabado'], 'status' => $e['status'], 'inscrito' => (bool)$e['eu']];
+    }
+    return ['dias' => $dias, 'torneio' => ['id' => $t['id'], 'qual' => $t['qual'], 'dia_nome' => $t['nome'] ?? ($cfg['dias'][$t['qual']] ?? ''), 'sabado' => $t['sabado'], 'status' => $t['status'], 'rodada' => $t['rodada'],
         'fase' => $t['rodada'] ? tn_nome_fase($t['rodada']) : null, 'inicio' => $t['inicio'], 'agora' => time(),
         'prazo' => $t['status'] === 'andamento' ? tn_prazo($t, $t['rodada']) : null, 'campeao' => $campeao],
-        'vagas' => (int)$cfg['vagas'], 'inscritos' => $inscritos, 'inscrito' => $inscrito, 'inscricao' => (int)$cfg['inscricao'],
+        'vagas' => (int)$cfg['vagas'], 'inscritos' => $inscritos, 'inscrito' => $inscrito, 'inscricao' => $taxa,
         'premios' => $premios['pos'], 'premio_total' => $premios['total'], 'premio_pct' => (int)$cfg['premio_pct'], 'garantia' => (int)$cfg['garantia'],
         'item_campeao' => $cfg['item_campeao'] ? $cfg['item_campeao'][2] : null,
         'avatar_campeao' => $cfg['avatar_campeao'] ? $cfg['avatar_campeao'][2] : null,

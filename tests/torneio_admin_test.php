@@ -21,7 +21,7 @@ function recusa(callable $f): bool
 }
 
 $s = ta2_tela();
-ok(count($s['torneios']) === 2 && $s['torneios'][0]['qual'] === 'sab' && $s['torneios'][1]['qual'] === 'dom', 'tela tem sábado e domingo');
+ok(count($s['torneios']) === 2 && $s['torneios'][0]['dia'] === 'Sábado' && $s['torneios'][1]['dia'] === 'Domingo', 'tela tem sábado e domingo');
 
 db()->exec("INSERT INTO torneios (sabado, inicio, status) VALUES ('2099-01-02', " . (time() + 999999) . ", 'cancelado')");
 $id = (int)db()->lastInsertId();

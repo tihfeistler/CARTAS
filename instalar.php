@@ -117,6 +117,15 @@ try {
             $pdo->exec("ALTER TABLE temporadas ADD COLUMN $col $tipo");
         }
     }
+    $colsTn = $pdo->query('SHOW COLUMNS FROM torneios')->fetchAll(PDO::FETCH_COLUMN); // torneios especiais pelo painel
+    foreach (['nome' => 'VARCHAR(60) NULL', 'inscricao' => 'INT NULL', 'especial' => 'TINYINT(1) NOT NULL DEFAULT 0'] as $col => $tipo) {
+        if (!in_array($col, $colsTn, true)) {
+            $pdo->exec("ALTER TABLE torneios ADD COLUMN $col $tipo");
+        }
+    }
+    if (!in_array('pago', $pdo->query('SHOW COLUMNS FROM torneio_inscritos')->fetchAll(PDO::FETCH_COLUMN), true)) {
+        $pdo->exec('ALTER TABLE torneio_inscritos ADD COLUMN pago INT NULL');
+    }
     $colsEt = $pdo->query('SHOW COLUMNS FROM eventos_tema')->fetchAll(PDO::FETCH_COLUMN);
     foreach (['crossover' => 'TINYINT(1) NOT NULL DEFAULT 0', 'ficha_nome' => "VARCHAR(30) NOT NULL DEFAULT ''", 'ficha_emblema' => "VARCHAR(8) NOT NULL DEFAULT ''"] as $col => $tipo) {
         if (!in_array($col, $colsEt, true)) {

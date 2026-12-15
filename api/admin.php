@@ -426,6 +426,18 @@ api(function (string $acao, array $in, string $metodo) {
             require_once __DIR__ . '/../lib/torneio_admin.php';
             return ta2_tela();
 
+        case 'torneio_criar':
+            $post();
+            require_once __DIR__ . '/../lib/torneio_admin.php';
+            $id = ta2_criar_especial((string)($in['nome'] ?? ''), (string)($in['dia'] ?? ''), (int)($in['hora'] ?? 14),
+                isset($in['inscricao']) && $in['inscricao'] !== '' ? (int)$in['inscricao'] : null);
+            return ['id' => $id];
+
+        case 'torneio_cancelar':
+            $post();
+            require_once __DIR__ . '/../lib/torneio_admin.php';
+            return ['devolvidas' => ta2_cancelar((int)($in['id'] ?? 0))];
+
         case 'torneio_comecar':
             $post();
             require_once __DIR__ . '/../lib/torneio_admin.php';
