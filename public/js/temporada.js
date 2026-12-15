@@ -14,10 +14,23 @@ async function admTemporada() {
 
   const chips = (lista, attr) => lista.map((v, i) => `<span class="tag ta-chip">${esc(attr === 'item' ? nomeItem(v) : v)} <button type="button" data-ta-tirar="${attr}" data-i="${i}" title="Tirar">✕</button></span>`).join('') || '<small class="sub">nenhum</small>';
 
+  const RARIDADES = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', epica: 'Épica', lendaria: 'Lendária', mitica: 'Mítica', divina: 'Divina' };
+  const celulaTrilha = (n, tr, v) => {
+    const [tipo, val] = (v || '').split(':');
+    const sel = (opts, cur) => `<select data-tr-tipo="${n}:${tr}">${opts}</select>`;
+    const tipos = `<option value="">— moedas padrão —</option><option value="moedas" ${tipo === 'moedas' ? 'selected' : ''}>Moedas</option>
+      <option value="carta" ${tipo === 'carta' ? 'selected' : ''}>Carta</option><option value="item" ${tipo === 'item' ? 'selected' : ''}>Item do tema</option>`;
+    const extra = tipo === 'carta' ? `<select data-tr-val="${n}:${tr}">${Object.entries(RARIDADES).map(([k, l]) => `<option value="${k}" ${k === val ? 'selected' : ''}>${l}</option>`).join('')}</select>`
+      : tipo === 'item' ? `<select data-tr-val="${n}:${tr}">${[0, 1, 2, 3].map((i) => `<option value="${i}" ${String(i) === val ? 'selected' : ''}>Item ${i + 1}</option>`).join('')}</select>`
+      : `<input type="number" min="1" max="100000" data-tr-val="${n}:${tr}" value="${tipo === 'moedas' ? esc(val) : ''}" placeholder="moedas" style="width:6em">`;
+    return `${sel(tipos)} ${extra}`;
+  };
+  const linhasTrilha = (rows) => rows.sort((a, b) => a[0] - b[0]).map(([n, g, p]) => `<tr data-nivel="${n}"><td><input type="number" min="1" max="100" value="${n}" data-tr-nivel style="width:5em"></td>
+    <td>${celulaTrilha(n, 'g', g)}</td><td>${celulaTrilha(n, 'p', p)}</td><td><button type="button" data-tr-tirar="${n}">✕</button></td></tr>`).join('');
   // Formulário de uma temporada (atual ou próxima). Estado em memória para chips (animes e itens por divisão).
   const estado = {};
   const formHTML = (t, alvo) => {
-    estado[alvo] = { animes: [...t.tema.animes], premios: JSON.parse(JSON.stringify(t.premios)) };
+    estado[alvo] = { animes: [...t.tema.animes], premios: JSON.parse(JSON.stringify(t.premios)), trilhas: (t.trilhas || []).map((r) => [...r]) };
     const tm = t.tema;
     return `<form class="painel form-adm ta-form" data-alvo="${alvo}">
       <h3>${alvo === 'atual' ? `🏆 Temporada atual <small class="tag ok">em andamento</small>` : '📅 Próxima temporada <small class="tag">preparada</small>'}</h3>
@@ -56,6 +69,15 @@ async function admTemporada() {
           <td><div class="ta-chips" data-chips="div:${d.id}">${chips(estado[alvo].premios[d.id]?.itens || [], 'item')}</div>
             <select data-ta-add-item="${d.id}">${opcoesItens('').replace('— nenhum —', '+ dar um item…')}</select></td></tr>`).join('')}
       </table>
+      <h4>🎖️ Prêmios por nível do Passe</h4>
+      <label class="check"><input type="checkbox" name="trilhas_auto" ${t.trilhas_auto ? 'checked' : ''}> Padrão (config.php)</label>
+      <div class="ta-trilhas" ${t.trilhas_auto ? 'hidden' : ''}>
+        <p class="sub">Os níveis que não aparecem aqui ganham moedas padrão do config.php.
+          Em cada trilha: moedas (quantidade), carta (raridade) ou item do tema (1 a 4).</p>
+        <table class="ranking adm-tab"><tr><th>Nível</th><th>Grátis</th><th>Premium</th><th></th></tr>
+          <tbody data-trilhas>${linhasTrilha(estado[alvo].trilhas, t.itens_niveis)}</tbody></table>
+        <button type="button" data-ta-add-nivel>+ Adicionar nível</button>
+      </div>
       <button class="principal">${alvo === 'atual' ? 'Salvar temporada atual' : 'Salvar próxima temporada'}</button>
       ${alvo === 'proxima' ? ' <button type="button" data-ta-desfazer>Desfazer (volta a ser automática)</button>' : ''}
     </form>`;
@@ -90,6 +112,27 @@ async function admTemporada() {
     redesenharChips(f, alvo);
     f.tema_auto.onchange = () => (f.querySelector('.ta-tema').hidden = f.tema_auto.checked);
     f.premios_auto.onchange = () => (f.querySelector('.ta-premios').hidden = f.premios_auto.checked);
+    // Prêmios por nível: lê o que está na tela (tipo + valor de cada trilha) e redesenha a tabela.
+    const lerTrilhas = () => [...f.querySelectorAll('tr[data-nivel]')].map((tr) => {
+      const n = +tr.querySelector('[data-tr-nivel]').value;
+      const ref = (tr2) => { const t = tr.querySelector(`[data-tr-tipo="${n}:${tr2}"]`)?.value; if (!t) return ''; return t + ':' + (tr.querySelector(`[data-tr-val="${n}:${tr2}"]`)?.value || ''); };
+      return [n, ref('g'), ref('p')];
+    });
+    const desenharTrilhas = () => { e.trilhas = lerTrilhas(); f.querySelector('[data-trilhas]').innerHTML = linhasTrilha(e.trilhas); };
+    f.querySelector('[data-trilhas]').onchange = (ev) => { if (ev.target.matches('[data-tr-tipo]')) desenharTrilhas(); };
+    f.querySelector('[data-ta-add-nivel]').onclick = () => {
+      const rows = lerTrilhas();
+      const prox = rows.length ? Math.max(...rows.map((r) => r[0])) + 1 : 1;
+      e.trilhas = [...rows, [prox, '', '']];
+      f.querySelector('[data-trilhas]').innerHTML = linhasTrilha(e.trilhas);
+    };
+    f.querySelector('[data-trilhas]').onclick = (ev) => {
+      const b = ev.target.closest('[data-tr-tirar]');
+      if (!b) return;
+      e.trilhas = lerTrilhas().filter((r) => r[0] !== +b.dataset.trTirar);
+      f.querySelector('[data-trilhas]').innerHTML = linhasTrilha(e.trilhas);
+    };
+    f.trilhas_auto.onchange = () => (f.querySelector('.ta-trilhas').hidden = f.trilhas_auto.checked);
     f.tema_pronto.onchange = () => {
       const x = j.temas[+f.tema_pronto.value];
       if (!x) return;
@@ -129,7 +172,8 @@ async function admTemporada() {
       const premios = f.premios_auto.checked ? { auto: true } : Object.fromEntries(j.divisoes.map((d) => [d.id, { moedas: +f['moedas_' + d.id].value || 0, itens: e.premios[d.id]?.itens || [] }]));
       const tema = f.tema_auto.checked ? { auto: true } : { nome: f.tema_nome.value, icone: f.tema_icone.value, cor1: f.tema_cor1.value, cor2: f.tema_cor2.value,
         animes: e.animes, itens: [0, 1, 2, 3].map((i) => f['tema_item' + i].value) };
-      const dados = { alvo, nome: f.nome.value, tema, premios };
+      const trilhas = f.trilhas_auto.checked ? { auto: true } : { niveis: lerTrilhas().filter((r) => r[0] > 0) };
+      const dados = { alvo, nome: f.nome.value, tema, premios, trilhas };
       if (alvo === 'atual') dados.fim = f.fim.value; else dados.dias = +f.dias.value;
       try { await api('admin', 'salvar_temporada', dados); aviso(alvo === 'atual' ? 'Temporada atual salva.' : 'Próxima temporada salva.', 'ok'); admTemporada(); } catch (err) { aviso(err.message); }
     };

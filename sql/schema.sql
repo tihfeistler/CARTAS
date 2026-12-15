@@ -263,7 +263,8 @@ CREATE TABLE IF NOT EXISTS temporadas (
   planejada TINYINT(1) NOT NULL DEFAULT 0,  -- próxima temporada preparada no painel (começa quando a atual acabar)
   dias INT NULL,                            -- duração da planejada (dias, contados de quando ela começar)
   tema TEXT NULL,                           -- tema do Passe escolhido no painel (JSON), vazio = rodízio do config.php
-  premios TEXT NULL                         -- prêmios por divisão escolhidos no painel (JSON), vazio = config.php
+  premios TEXT NULL,                        -- prêmios por divisão escolhidos no painel (JSON), vazio = config.php
+  trilhas TEXT NULL                         -- prêmios por nível do Passe escolhidos no painel (JSON {g,p}), vazio = config.php
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS temporada_resultados (

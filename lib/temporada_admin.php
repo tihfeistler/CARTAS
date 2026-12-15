@@ -46,7 +46,56 @@ function ta_formatar(array $t): array
     $premiado->execute([$tid]);
     return ['id' => $tid, 'nome' => $t['nome'], 'inicio' => $t['inicio'], 'fim' => $t['fim'], 'dias' => $t['dias'] !== null ? (int)$t['dias'] : null,
         'planejada' => (bool)$t['planejada'], 'tema' => ta_tema_painel($tid), 'tema_auto' => empty(json_decode((string)$t['tema'], true)),
-        'premios' => ta_premios_painel($tid), 'premios_auto' => empty(json_decode((string)$t['premios'], true)), 'premium' => (int)$premiado->fetchColumn()];
+        'premios' => ta_premios_painel($tid), 'premios_auto' => empty(json_decode((string)$t['premios'], true)), 'premium' => (int)$premiado->fetchColumn(),
+        'trilhas' => ta_trilhas_painel($tid), 'trilhas_auto' => !ps_trilhas($tid)['painel'], 'itens_niveis' => ta_niveis_itens($tid)];
+}
+
+/** Prêmios por nível do Passe no formato do painel: [nível, grátis, premium] com "tipo:valor" ('' = moedas padrão). */
+function ta_trilhas_painel(int $tid): array
+{
+    $t = ps_trilhas($tid);
+    $niveis = array_unique(array_merge(array_keys($t['g']), array_keys($t['p'])));
+    sort($niveis);
+    $ref = fn($d) => $d ? $d[0] . ':' . $d[1] : '';
+    return array_map(fn($n) => [(int)$n, $ref($t['g'][$n] ?? null), $ref($t['p'][$n] ?? null)], $niveis);
+}
+
+/** Valida os prêmios por nível vindos do painel. null = os do config.php. */
+function ta_validar_trilhas($in): ?string
+{
+    if (!is_array($in) || !empty($in['auto'])) {
+        return null;
+    }
+    $max = (int)ps_cfg()['niveis'];
+    $raridades = ['comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'];
+    $r = ['g' => [], 'p' => []];
+    foreach (array_slice((array)($in['niveis'] ?? []), 0, 2 * $max) as $linha) {
+        [$n, $g, $p] = array_pad(array_values((array)$linha), 3, '');
+        $n = (int)$n;
+        if ($n < 1 || $n > $max) {
+            falhar("Nível do Passe inválido: use de 1 a $max.");
+        }
+        foreach (['g' => $g, 'p' => $p] as $tr => $v) {
+            $v = trim((string)$v);
+            if ($v === '') {
+                continue;
+            }
+            [$tipo, $val] = array_pad(explode(':', $v, 2), 2, '');
+            $nomeTr = $tr === 'g' ? 'grátis' : 'premium';
+            if ($tipo === 'moedas' && ctype_digit($val) && (int)$val >= 1 && (int)$val <= 100000) {
+                $r[$tr][$n] = ['moedas', (int)$val];
+            } elseif ($tipo === 'carta' && in_array($val, $raridades, true)) {
+                $r[$tr][$n] = ['carta', $val];
+            } elseif ($tipo === 'item' && in_array($val, ['0', '1', '2', '3'], true)) {
+                $r[$tr][$n] = ['item', (int)$val];
+            } else {
+                falhar("Nível $n ($nomeTr): prêmio inválido. Moedas de 1 a 100000, carta de uma raridade ou item 1 a 4 do tema.");
+            }
+        }
+    }
+    ksort($r['g']);
+    ksort($r['p']);
+    return json_encode(['g' => (object)$r['g'], 'p' => (object)$r['p']]);
 }
 
 /** Tudo para a aba do painel. */
@@ -69,13 +118,14 @@ function ta_tela(): array
         'itens_niveis' => ta_niveis_itens()];
 }
 
-/** Em que nível e trilha cada item do tema (0-3) é entregue no Passe. */
-function ta_niveis_itens(): array
+/** Em que nível e trilha cada item do tema (0-3) é entregue no Passe (da temporada, ou do config sem $tid). */
+function ta_niveis_itens(?int $tid = null): array
 {
     $c = ps_cfg();
+    $t = $tid ? ps_trilhas($tid) : ['g' => $c['gratis'], 'p' => $c['premium']];
     $r = [[], [], [], []];
-    foreach (['gratis' => 'grátis', 'premium' => 'premium'] as $k => $nome) {
-        foreach ($c[$k] as $nivel => $def) {
+    foreach (['g' => 'grátis', 'p' => 'premium'] as $k => $nome) {
+        foreach ($t[$k] as $nivel => $def) {
             if (($def[0] ?? '') === 'item' && isset($r[(int)$def[1]])) {
                 $r[(int)$def[1]][] = "nível $nivel ($nome)";
             }
@@ -154,6 +204,7 @@ function ta_salvar(array $in): array
     }
     $tema = ta_validar_tema($in['tema'] ?? null);
     $premios = ta_validar_premios($in['premios'] ?? null);
+    $trilhas = ta_validar_trilhas($in['trilhas'] ?? null);
     if ($alvo === 'atual') {
         $t = rq_temporada();
         $fim = strtotime(str_replace('T', ' ', (string)($in['fim'] ?? '')));
@@ -166,8 +217,8 @@ function ta_salvar(array $in): array
         if ($fim > strtotime($t['inicio']) + 180 * 86400) {
             falhar('Uma temporada pode durar no máximo 180 dias.');
         }
-        db()->prepare('UPDATE temporadas SET nome = ?, fim = ?, tema = ?, premios = ? WHERE id = ? AND encerrada = 0')
-            ->execute([$nome, date('Y-m-d H:i:s', $fim), $tema, $premios, $t['id']]);
+        db()->prepare('UPDATE temporadas SET nome = ?, fim = ?, tema = ?, premios = ?, trilhas = ? WHERE id = ? AND encerrada = 0')
+            ->execute([$nome, date('Y-m-d H:i:s', $fim), $tema, $premios, $trilhas, $t['id']]);
         return ['id' => $t['id']];
     }
     $dias = (int)($in['dias'] ?? 0);
@@ -176,12 +227,12 @@ function ta_salvar(array $in): array
     }
     $plan = db()->query('SELECT id FROM temporadas WHERE encerrada = 0 AND planejada = 1 ORDER BY id LIMIT 1')->fetchColumn();
     if ($plan) {
-        db()->prepare('UPDATE temporadas SET nome = ?, dias = ?, tema = ?, premios = ? WHERE id = ?')->execute([$nome, $dias, $tema, $premios, $plan]);
+        db()->prepare('UPDATE temporadas SET nome = ?, dias = ?, tema = ?, premios = ?, trilhas = ? WHERE id = ?')->execute([$nome, $dias, $tema, $premios, $trilhas, $plan]);
         return ['id' => (int)$plan];
     }
     rq_temporada(); // garante a atual antes (a próxima precisa ter id maior)
-    db()->prepare('INSERT INTO temporadas (nome, inicio, fim, planejada, dias, tema, premios) VALUES (?, NOW(), NOW(), 1, ?, ?, ?)')
-        ->execute([$nome, $dias, $tema, $premios]);
+    db()->prepare('INSERT INTO temporadas (nome, inicio, fim, planejada, dias, tema, premios, trilhas) VALUES (?, NOW(), NOW(), 1, ?, ?, ?, ?)')
+        ->execute([$nome, $dias, $tema, $premios, $trilhas]);
     return ['id' => (int)db()->lastInsertId()];
 }
 

@@ -52,11 +52,28 @@ function ps_colecao(int $tid): array
     return ps_tema($tid)['itens'];
 }
 
+/** Prêmios por nível da temporada: os do painel (temporadas.trilhas) ou, sem eles, os do config.
+ *  ['g' => [nível => [tipo, valor]], 'p' => [...]]; tipo: moedas (quantidade), carta (raridade) ou item (0-3 do tema). */
+function ps_trilhas(int $tid): array
+{
+    static $cache = [];
+    if (!isset($cache[$tid])) {
+        $c = ps_cfg();
+        $st = db()->prepare('SELECT trilhas FROM temporadas WHERE id = ?');
+        $st->execute([$tid]);
+        $salvo = json_decode((string)$st->fetchColumn(), true);
+        $cache[$tid] = is_array($salvo) && isset($salvo['g'], $salvo['p'])
+            ? ['g' => (array)$salvo['g'], 'p' => (array)$salvo['p'], 'painel' => true]
+            : ['g' => $c['gratis'], 'p' => $c['premium'], 'painel' => false];
+    }
+    return $cache[$tid];
+}
+
 /** Prêmio de um nível numa trilha ('g' grátis, 'p' premium), já com nome e ícone para a tela. */
 function ps_premio(string $trilha, int $nivel, int $tid): array
 {
     $c = ps_cfg();
-    $def = ($trilha === 'p' ? $c['premium'] : $c['gratis'])[$nivel] ?? ['moedas', (int)($trilha === 'p' ? $c['moedas_premium'] : $c['moedas_gratis'])];
+    $def = ps_trilhas($tid)[$trilha === 'p' ? 'p' : 'g'][$nivel] ?? ['moedas', (int)($trilha === 'p' ? $c['moedas_premium'] : $c['moedas_gratis'])];
     $nomesR = ['rara' => 'Rara', 'epica' => 'Épica', 'lendaria' => 'Lendária', 'mitica' => 'Mítica', 'divina' => 'Divina', 'comum' => 'Comum', 'incomum' => 'Incomum'];
     if ($def[0] === 'carta') {
         return ['tipo' => 'carta', 'raridade' => $def[1], 'nome' => 'Carta ' . ($nomesR[$def[1]] ?? $def[1]), 'icone' => '🃏'];
