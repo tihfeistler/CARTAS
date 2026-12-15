@@ -124,7 +124,8 @@ function cj_campos(): array
         ['passe.ganho.empates', 'Pontos por empate', 'int', 0, 1000], ['passe.ganho.derrotas', 'Pontos por derrota', 'int', 0, 1000],
         ['passe.moedas_gratis', 'Moedas nos níveis sem prêmio (grátis)', 'int', 0, 100000], ['passe.moedas_premium', 'Moedas nos níveis sem prêmio (premium)', 'int', 0, 100000]]];
     $g[] = ['id' => 'torneio', 'nome' => '🥊 Torneio de fim de semana', 'campos' => [['torneio.inscricao', 'Inscrição (moedas)', 'int', 0, 100000],
-        ['torneio.premio_pct', 'Parte das inscrições que vira prêmio (%)', 'int', 0, 100], ['torneio.garantia', 'Prêmio mínimo garantido', 'int', 0, 1000000]]];
+        ['torneio.premio_pct', 'Parte das inscrições que vira prêmio (%)', 'int', 0, 100], ['torneio.garantia', 'Prêmio mínimo garantido', 'int', 0, 1000000],
+        ['torneio.vagas', 'Vagas (4, 8, 16 ou 32)', 'int', 4, 32], ['torneio.inicio_hora', 'Hora de início (0 a 23, horário de Brasília)', 'int', 0, 23]]];
     return $g;
 }
 
@@ -168,6 +169,9 @@ function cj_salvar(array $mudancas, int $admin): int
         $num = $c[2] === 'int' ? (int)round((float)$v) : round((float)$v, 2);
         if ($num < $c[3] || $num > $c[4]) {
             falhar("{$c[1]}: use um número de {$c[3]} a {$c[4]}.");
+        }
+        if ($caminho === 'torneio.vagas' && !in_array($num, [4, 8, 16, 32], true)) {
+            falhar('Vagas do torneio: use 4, 8, 16 ou 32.');
         }
         db()->prepare('INSERT INTO config_jogo (caminho, valor, admin_id) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor), admin_id = VALUES(admin_id)')
             ->execute([$caminho, (string)$num, $admin]);

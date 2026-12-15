@@ -14,11 +14,21 @@ function hist_cfg(): array
 }
 
 /** Regras especiais (com o texto explicando) e falas do chefe de cada anime (data/historia.json). */
-function hist_dados(?string $anime = null): array
+function hist_dados(?string $anime = null, bool $recarregar = false): array
 {
     static $d = null;
-    if ($d === null) {
+    if ($d === null || $recarregar) {
         $d = json_decode((string)@file_get_contents(__DIR__ . '/../data/historia.json'), true) ?: [];
+        // ajustes feitos no painel (aba História) por cima do data/historia.json
+        try {
+            foreach (db()->query('SELECT anime, dados FROM historia_ajustes')->fetchAll() as $a) {
+                if (isset($d[$a['anime']])) {
+                    $d[$a['anime']] = array_merge($d[$a['anime']], json_decode((string)$a['dados'], true) ?: []);
+                }
+            }
+        } catch (PDOException $e) {
+            // instalação antiga, sem a tabela: vale o arquivo
+        }
         foreach ($d as $t => &$x) {
             $x['regras'] = array_map(fn($r) => $r + ['texto' => hist_regra_texto($r, $t)], $x['regras'] ?? (isset($x['regra']) ? [$x['regra']] : []));
         }

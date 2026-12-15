@@ -406,6 +406,32 @@ api(function (string $acao, array $in, string $metodo) {
             require_once __DIR__ . '/../lib/mercado_admin.php';
             return ma_tela(mb_substr(trim((string)($_GET['q'] ?? '')), 0, 60));
 
+        case 'historia': // aba História: intro, derrota e regras de cada anime (lib/historia_admin.php)
+            require_once __DIR__ . '/../lib/historia_admin.php';
+            return ha_lista();
+
+        case 'historia_salvar':
+            $post();
+            require_once __DIR__ . '/../lib/historia_admin.php';
+            ha_salvar((string)($in['anime'] ?? ''), $in, usuario_id());
+            return [];
+
+        case 'historia_padrao':
+            $post();
+            require_once __DIR__ . '/../lib/historia_admin.php';
+            ha_padrao((string)($in['anime'] ?? ''));
+            return [];
+
+        case 'torneios': // aba Torneios: os de sábado e domingo desta semana (lib/torneio_admin.php)
+            require_once __DIR__ . '/../lib/torneio_admin.php';
+            return ta2_tela();
+
+        case 'torneio_comecar':
+            $post();
+            require_once __DIR__ . '/../lib/torneio_admin.php';
+            ta2_comecar((int)($in['id'] ?? 0));
+            return [];
+
         case 'configuracoes': // números do dia a dia por cima do config.php (lib/config_jogo.php)
             require_once __DIR__ . '/../lib/config_jogo.php';
             return ['grupos' => cj_tela()];
@@ -836,7 +862,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta', 'mercado', 'configuracoes']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta', 'mercado', 'configuracoes', 'torneios', 'historia']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array

@@ -796,3 +796,11 @@ CREATE TABLE IF NOT EXISTS config_jogo (
   admin_id INT NULL,
   atualizado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Modo História pelo painel (aba História): intro, derrota e regras de um anime por cima de data/historia.json (dados = JSON)
+CREATE TABLE IF NOT EXISTS historia_ajustes (
+  anime VARCHAR(120) PRIMARY KEY,
+  dados TEXT NOT NULL,
+  admin_id INT NULL,
+  atualizado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
