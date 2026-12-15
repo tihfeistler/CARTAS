@@ -24,7 +24,7 @@ if (!$arq || !is_file($arq)) {
 }
 $gz = gzopen($arq, 'rb');
 $cabeca = (string)gzgets($gz);
-if (!str_starts_with($cabeca, '-- Backup do Duelo de Cartas')) {
+if (!str_starts_with($cabeca, '-- Backup do Shonen Duel')) {
     fwrite(STDERR, "Este arquivo não parece um backup do jogo.\n");
     exit(1);
 }

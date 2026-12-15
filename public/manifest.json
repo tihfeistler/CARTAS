@@ -1,7 +1,7 @@
 {
   "id": "../index.html",
-  "name": "Duelo de Cartas",
-  "short_name": "Duelo",
+  "name": "Shonen Duel",
+  "short_name": "Shonen Duel",
   "description": "Jogo de cartas de anime: escolha o atributo, vença a rodada e colecione.",
   "start_url": "../index.html#lobby",
   "scope": "../",

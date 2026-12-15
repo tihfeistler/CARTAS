@@ -59,7 +59,7 @@ async function instalarApp() {
     const r = await pedidoInstalar.userChoice.catch(() => null);
     pedidoInstalar = null;
     atualizarBotaoInstalar();
-    if (r && r.outcome === 'accepted') aviso('Pronto! O Duelo de Cartas agora tem ícone na sua tela.', 'ok');
+    if (r && r.outcome === 'accepted') aviso('Pronto! O Shonen Duel agora tem ícone na sua tela.', 'ok');
     return;
   }
   if (ehIOS) {

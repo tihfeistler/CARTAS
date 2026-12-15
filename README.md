@@ -1,4 +1,4 @@
-# Duelo de Cartas
+# Shonen Duel
 
 Jogo de cartas para navegador: cada jogador vira a carta de cima do seu monte, quem tem a vez escolhe um atributo e o maior valor leva as duas cartas. Junto vem a coleção: pacotes, raridades, repetidas e montagem de deck. Tema atual: **personagens de anime** (só nomes; arte gerada pelo próprio jogo, sem imagens oficiais).
 

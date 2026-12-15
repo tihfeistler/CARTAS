@@ -50,7 +50,7 @@ $pdo->exec('SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ');
 $pdo->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT'); // foto do banco neste instante
 
 $banco = (string)config('db_nome');
-gzwrite($gz, "-- Backup do Duelo de Cartas, banco `$banco`, " . date('d/m/Y H:i:s') . "\n"
+gzwrite($gz, "-- Backup do Shonen Duel, banco `$banco`, " . date('d/m/Y H:i:s') . "\n"
     . "-- Restaurar: php scripts/restaurar.php " . basename($arq) . "\n"
     . "SET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS = 0;\nSET UNIQUE_CHECKS = 0;\n\n");
 
