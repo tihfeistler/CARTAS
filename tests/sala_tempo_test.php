@@ -9,6 +9,9 @@ declare(strict_types=1);
 require __DIR__ . '/guarda.php'; // só roda num banco de teste
 
 require __DIR__ . '/../lib/base.php';
+// O campeonato semanal desliga os campeonatos de pontos corridos: liga de novo só durante este teste (como faria o painel).
+db()->exec("REPLACE INTO config_jogo (caminho, valor) VALUES ('semanal.substitui_campeonatos', '0')");
+register_shutdown_function(fn() => db()->exec("DELETE FROM config_jogo WHERE caminho = 'semanal.substitui_campeonatos'"));
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
 $falhas = 0;
 function ok(bool $c, string $msg): void

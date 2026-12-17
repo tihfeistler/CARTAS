@@ -156,7 +156,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, semanal: telaSemanal, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg), replay: () => telaReplay(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -1154,6 +1154,7 @@ function mostrarPartida(p) {
   rgs.forEach((rg) => chips.push(`<span class="chip regra" title="${esc(rg.texto || '')}">📜 ${esc(rg.nome)}: ${esc(rg.texto || '')}</span>`));
   if (ex.casa) chips.push(`<span class="chip">🏠 ${esc(g.carta.titulo)} +${ex.casa}%</span>`);
   if (p.torneio) chips.push(`<span class="chip torneio">🏆 Torneio · ${esc(p.torneio.fase)}</span>`);
+  if (p.semanal) chips.push(`<span class="chip torneio">🏆 Campeonato · ${esc(p.semanal.fase)}</span>`);
   if (ex.sinergia) chips.push(`<span class="chip">🔗 Sinergia +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
@@ -1559,6 +1560,8 @@ function fimDePartida(p, g) {
     ${pr && pr.evento_tema ? `<p class="dq-bonus">🎪 +${pr.evento_tema}% de moedas pelo evento</p>` : ''}
     ${p.torneio ? `<p class="tn-fim">🏆 Torneio · ${esc(p.torneio.fase)}: ${g.fim.resultado === 'vitoria' ? 'você passou!' : g.fim.resultado === 'derrota' ? 'você foi eliminado.' : 'empate: passa quem venceu mais rodadas.'}</p>
       <button class="principal" data-ir="campeonatos">Ver a chave do torneio</button>` : ''}
+    ${p.semanal ? `<p class="tn-fim">🏆 Campeonato semanal · ${esc(p.semanal.fase)}: ${g.fim.resultado === 'vitoria' ? 'vitória!' : g.fim.resultado === 'derrota' ? 'derrota.' : 'empate: vale quem venceu mais rodadas.'}${p.semanal.md3 ? ' A série é melhor de 3.' : ''}</p>
+      <button class="principal" data-ir="semanal">Voltar para o campeonato</button>` : ''}
     ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}
     ${p.tutorial || g.fim.motivo === 'cancelada' ? '' : `<p><a class="botao rp-bt" href="#replay/${p.id}">▶ Ver o replay</a></p>`}`;
   coachTutorial(p, g, 'fim');

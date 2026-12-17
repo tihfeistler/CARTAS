@@ -67,6 +67,13 @@ async function novidadesLobby() {
   partes.push(...eventosHoje(j.eventos_tema, linha));
   j.eventos.forEach((e, i) => partes.push(linha('🎉', `<b>${esc(e.nome)}</b>`, `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`,
     [['Ver', e.tipo === 'moedas' ? 'evento:' + i : 'ir:loja']], 'evento')));
+  if (typeof csVitrineLobby === 'function') csVitrineLobby(j.semanal); // campeonato semanal: propaganda no alto da coluna
+  if (j.semanal && j.semanal.status === 'mata' && j.semanal.meu_jogo) {
+    const mj = j.semanal.meu_jogo;
+    const pode = j.semanal.agora >= mj.abre;
+    partes.push(linha('🏆', '<b>Campeonato semanal</b>', pode ? `Sua partida: ${esc(mj.fase)} contra ${esc(mj.rival)}!` : `${esc(mj.fase)} contra ${esc(mj.rival)} · abre ${csQuando(mj.abre)}`,
+      [[pode ? 'Jogar' : 'Ver', 'ir:semanal', pode]], pode ? 'pronta' : ''));
+  }
   if (j.torneio && j.torneio.status !== 'cancelado') {
     const tn = j.torneio;
     const txt = tn.status === 'inscricoes' ? (tn.inscrito ? `Você está inscrito · começa ${quandoTn(tn.inicio)}` : `Inscrições abertas · ${tn.inscritos}/${tn.vagas} · 🪙 ${tn.inscricao}`)
@@ -340,14 +347,17 @@ function premiosCamp(c) {
 }
 async function telaCampeonatos() {
   const j = await api('extras', 'campeonatos', { _get: {} });
-  tela.innerHTML = `<section><div id="torneio-caixa"><p class="sub">Carregando o torneio...</p></div><div class="cabecalho"><h2>Campeonatos</h2>
-    <p class="sub">Inscreva-se e jogue partidas <b>online ou em sala</b> contra outros inscritos durante o campeonato. Vitória vale 3 pontos e empate 1. No fim, os primeiros colocados ganham os prêmios.</p></div>
+  tela.innerHTML = `<section><div id="semanal-caixa"><p class="sub">Carregando o campeonato...</p></div><div id="torneio-caixa"></div>
+    ${j.campeonatos.length ? `<div class="cabecalho"><h2>Campeonatos</h2>
+    <p class="sub">Inscreva-se e jogue partidas <b>online ou em sala</b> contra outros inscritos durante o campeonato. Vitória vale 3 pontos e empate 1. No fim, os primeiros colocados ganham os prêmios.</p></div>` : ''}
     ${j.campeonatos.map((c) => `<div class="painel camp">
       <h3>${esc(c.nome)} ${c.status === 'encerrado' ? '<small class="tag">encerrado</small>' : ''}</h3>
       <p>${esc(c.descricao)}</p><p class="sub">${dataBR(c.inicio)} até ${dataBR(c.fim)}${c.premios.length ? ' · Prêmios: ' + premiosCamp(c) : ''}</p>
       ${c.status === 'aberto' ? (c.inscrito ? '<p class="ok">Você está inscrito.</p>' : `<button class="principal" data-inscrever="${c.id}">Inscrever-me</button>`) : ''}
-      ${tabelaCamp(c)}</div>`).join('') || '<p class="vazio">Nenhum campeonato por enquanto.</p>'}</section>`;
+      ${tabelaCamp(c)}</div>`).join('')}</section>`;
+  csVitrineCaixa($('#semanal-caixa'));
   painelTorneio($('#torneio-caixa'));
+  tela.querySelectorAll('#semanal-caixa').forEach((c) => c.addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b) irPara(b.dataset.ir); }));
   tela.querySelectorAll('[data-inscrever]').forEach((b) => (b.onclick = async () => {
     try { await api('extras', 'inscrever', { id: +b.dataset.inscrever }); aviso('Inscrição feita!', 'ok'); telaCampeonatos(); } catch (e) { aviso(e.message); }
   }));

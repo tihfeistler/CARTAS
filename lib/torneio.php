@@ -15,6 +15,19 @@ function tn_cfg(): array
         'divisao' => [1 => 50, 2 => 25, 3 => 12.5], 'item_campeao' => null, 'avatar_campeao' => null, 'pronto_seg' => 25];
 }
 
+/** O torneio automático de sábado/domingo está ligado? (O campeonato semanal o substitui; os especiais do painel continuam.) */
+function tn_automatico(): bool
+{
+    return empty((config('semanal') ?? [])['substitui_torneio']) || empty((config('semanal') ?? [])['ligado'] ?? true);
+}
+
+/** Primeiro torneio especial ainda não encerrado ('x<id>'), ou '' se não houver. */
+function tn_especial_aberto(): string
+{
+    $id = db()->query("SELECT id FROM torneios WHERE especial = 1 AND status IN ('inscricoes', 'andamento') ORDER BY inicio LIMIT 1")->fetchColumn();
+    return $id ? 'x' . $id : '';
+}
+
 function tn_fuso(): DateTimeZone
 {
     return new DateTimeZone((string)(config('fuso') ?? 'America/Sao_Paulo'));
@@ -394,7 +407,7 @@ function tn_jogar(int $uid, string $qual = ''): array
 {
     $t = tn_atual($qual);
     $j = tn_meu_jogo($t, $uid);
-    if (!$j && $qual === '') { // sem dizer qual: procura nos dois
+    if (!$j && $qual === '' && tn_automatico()) { // sem dizer qual: procura nos dois
         foreach (['sab', 'dom'] as $q) {
             $t = tn_atual($q);
             if ($j = tn_meu_jogo($t, $uid)) {
@@ -472,6 +485,12 @@ function tn_resultado(array $estado, int $vencedorLado): void
 /** Tudo para a tela do torneio. */
 function tn_tela(int $uid, string $qual = ''): array
 {
+    if (!tn_automatico() && !preg_match('/^x\d+$/', $qual)) { // só os especiais do painel
+        $qual = tn_especial_aberto();
+        if ($qual === '') {
+            return ['nenhum' => true, 'dias' => []];
+        }
+    }
     $t = tn_atual($qual);
     $cfg = tn_cfg();
     $taxa = (int)($t['inscricao'] ?? $cfg['inscricao']);
@@ -517,7 +536,7 @@ function tn_tela(int $uid, string $qual = ''): array
     }
     // os dois torneios do fim de semana, para as abas
     $dias = [];
-    foreach ($cfg['dias'] as $q => $nome) {
+    foreach (tn_automatico() ? $cfg['dias'] : [] as $q => $nome) {
         $st = db()->prepare('SELECT t.status, (SELECT COUNT(*) FROM torneio_inscritos i WHERE i.torneio_id = t.id AND i.usuario_id = ?) eu
             FROM torneios t WHERE t.sabado = ?');
         $st->execute([$uid, tn_dia($q)]);
@@ -544,8 +563,11 @@ function tn_tela(int $uid, string $qual = ''): array
 }
 
 /** Resumo curto para o Início: o torneio em que tenho jogo agora, senão o atual. */
-function tn_resumo(int $uid): array
+function tn_resumo(int $uid): ?array
 {
+    if (!tn_automatico()) { // o campeonato semanal ocupa o fim de semana
+        return null;
+    }
     $tl = tn_tela($uid);
     if (!$tl['meu_jogo']) {
         $outro = tn_tela($uid, $tl['torneio']['qual'] === 'sab' ? 'dom' : 'sab');

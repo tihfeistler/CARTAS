@@ -56,6 +56,9 @@ function limpar(): void
     }
 }
 
+// O campeonato semanal desliga o torneio automático: liga de novo só durante este teste (como faria o painel).
+db()->exec("REPLACE INTO config_jogo (caminho, valor) VALUES ('semanal.substitui_torneio', '0')");
+register_shutdown_function(fn() => db()->exec("DELETE FROM config_jogo WHERE caminho = 'semanal.substitui_torneio'"));
 $cfg = tn_cfg();
 limpar();
 $s = substr((string)(int)(microtime(true) * 10), -7);

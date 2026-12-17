@@ -18,6 +18,7 @@ require_once __DIR__ . '/decks.php';
 require_once __DIR__ . '/estatisticas.php';
 require_once __DIR__ . '/passe.php';
 require_once __DIR__ . '/torneio.php';
+require_once __DIR__ . '/semanal.php';
 
 const FALTAS_PARA_PERDER = 3; // jogadas perdidas por tempo seguidas no online
 
@@ -88,6 +89,7 @@ function partida_estado_inicial(string $modo, array $deck1, array $deck2, ?int $
     }
     $e['decks'] = ['1' => array_values($deck1), '2' => array_values($deck2)]; // para o perfil (cartas mais usadas)
     $e['lance_em'] = time();
+    $e['criada_em'] = time(); // campeonato semanal: vale o horário em que a partida começou
     $e['faltas'] = ['1' => 0, '2' => 0];
     // Par ou ímpar decide quem começa: ninguém joga (vez 0) até os dois escolherem.
     $e['parimpar'] = ['escolha' => ['1' => null, '2' => null], 'num' => ['1' => null, '2' => null], 'resultado' => null];
@@ -407,11 +409,16 @@ function partida_premiar(array &$p): void
             + ($sala ? ['sem_premio' => 'Partida entre amigos: não vale moedas, pontos, XP, missões nem conquistas.'] : [])
             + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];
     }
-    if ($p['j2'] !== null && !$repetida && !partida_campeonato_repetido($p)) { // a partir da 6ª do dia contra o mesmo rival, não soma
+    // Campeonato do painel (pontos corridos): desligado quando o campeonato semanal o substitui.
+    if (empty(cs_cfg()['substitui_campeonatos']) && $p['j2'] !== null && !$repetida && !partida_campeonato_repetido($p)) { // a partir da 6ª do dia contra o mesmo rival, não soma
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
     }
+    cs_registrar($p, $repetida); // campeonato semanal: Online de segunda a sexta, 19h-22h
     if (isset($p['estado']['torneio'])) { // partida da chave do torneio de fim de semana
         tn_resultado($p['estado'], (int)$fim['vencedor']);
+    }
+    if (isset($p['estado']['semanal'])) { // partida do mata-mata do campeonato semanal
+        cs_resultado($p['estado'], (int)$fim['vencedor']);
     }
     db()->prepare('UPDATE partidas SET recompensa_paga = 1 WHERE id = ?')->execute([$p['id']]);
     $p['recompensa_paga'] = 1;
@@ -424,7 +431,7 @@ function partida_premiar(array &$p): void
 function partida_rival_repetido(array $p): bool
 {
     $max = (int)(config('antitrapaca')['mesmo_rival_dia'] ?? 0);
-    if ($max <= 0 || $p['modo'] !== 'online' || $p['j2'] === null || isset($p['estado']['torneio'])) {
+    if ($max <= 0 || $p['modo'] !== 'online' || $p['j2'] === null || isset($p['estado']['torneio']) || isset($p['estado']['semanal'])) {
         return false;
     }
     $st = db()->prepare("SELECT COUNT(*) FROM partidas WHERE modo = 'online' AND id < ? AND criado_em >= CURDATE()
@@ -445,7 +452,7 @@ function partida_rival_repetido(array $p): bool
 function partida_campeonato_repetido(array $p): bool
 {
     $max = (int)(config('antitrapaca')['mesmo_rival_dia'] ?? 0);
-    if ($max <= 0 || $p['j2'] === null || isset($p['estado']['torneio'])) {
+    if ($max <= 0 || $p['j2'] === null || isset($p['estado']['torneio']) || isset($p['estado']['semanal'])) {
         return false;
     }
     $st = db()->prepare("SELECT COUNT(*) FROM partidas WHERE modo IN ('online', 'sala') AND id < ? AND criado_em >= CURDATE()
@@ -475,6 +482,9 @@ function partida_visao(array $p, int $uid): array
     }
     if (!empty($p['estado']['torneio'])) { // partida da chave do torneio
         $base['torneio'] = ['fase' => $p['estado']['torneio']['fase'], 'id' => $p['estado']['torneio']['id']];
+    }
+    if (!empty($p['estado']['semanal'])) { // partida do mata-mata do campeonato semanal
+        $base['semanal'] = ['fase' => $p['estado']['semanal']['nome'], 'md3' => (int)$p['estado']['semanal']['vitorias'] > 1];
     }
     $oponente = $lado === 1 ? $p['j2'] : $p['j1'];
     if ($oponente === null) {

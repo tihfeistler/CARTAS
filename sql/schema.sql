@@ -808,3 +808,51 @@ CREATE TABLE IF NOT EXISTS historia_ajustes (
   admin_id INT NULL,
   atualizado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Campeonato semanal (lib/semanal.php): pontos de segunda a sexta (19h-22h, Online) e mata-mata no sábado e domingo.
+CREATE TABLE IF NOT EXISTS semanal (
+  semana DATE PRIMARY KEY,               -- segunda-feira da semana
+  status VARCHAR(12) NOT NULL DEFAULT 'pontos',  -- pontos, mata, fim, cancelado
+  fase TINYINT NOT NULL DEFAULT 0,
+  plano TEXT NULL,                       -- fases do mata-mata (JSON: nome, dia, prazo, vitórias necessárias)
+  campeao INT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS semanal_pontos (
+  semana DATE NOT NULL,
+  usuario_id INT NOT NULL,
+  pontos INT NOT NULL DEFAULT 0,
+  vitorias INT NOT NULL DEFAULT 0,
+  empates INT NOT NULL DEFAULT 0,
+  derrotas INT NOT NULL DEFAULT 0,
+  jogos INT NOT NULL DEFAULT 0,
+  ultimo INT NOT NULL DEFAULT 0,         -- última partida que contou (desempate: quem chegou antes)
+  PRIMARY KEY (semana, usuario_id),
+  KEY (semana, pontos)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS semanal_classificados (
+  semana DATE NOT NULL,
+  usuario_id INT NOT NULL,
+  posicao INT NOT NULL,
+  pontos INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (semana, usuario_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Confrontos do mata-mata (b vazio = passou direto). Domingo é melhor de 3: vit_a/vit_b contam a série.
+CREATE TABLE IF NOT EXISTS semanal_jogos (
+  semana DATE NOT NULL,
+  fase TINYINT NOT NULL,
+  jogo SMALLINT NOT NULL,
+  a INT NOT NULL,
+  b INT NULL,
+  vencedor INT NULL,
+  vit_a TINYINT NOT NULL DEFAULT 0,
+  vit_b TINYINT NOT NULL DEFAULT 0,
+  partida_id INT NULL,
+  pronto_a INT NULL,
+  pronto_b INT NULL,
+  wo TINYINT(1) NOT NULL DEFAULT 0,
+  terceiro TINYINT(1) NOT NULL DEFAULT 0,  -- disputa do 3º lugar
+  PRIMARY KEY (semana, fase, jogo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

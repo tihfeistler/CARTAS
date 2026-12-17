@@ -11,6 +11,7 @@ async function painelTorneio(caixa, dia) {
   if (dia !== undefined) tnDia = dia;
   let j;
   try { j = await api('torneio', 'tela', { _get: tnDia ? { dia: tnDia } : {} }); } catch (e) { caixa.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  if (j.nenhum) { caixa.innerHTML = ''; return; } // torneio automático desligado (campeonato semanal) e nenhum especial
   desenharTorneio(caixa, j);
 }
 

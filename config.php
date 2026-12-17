@@ -424,6 +424,22 @@ $config = [
         'avatar_campeao' => ['avatar', 'av-campeao-torneio', 'Campeão do Torneio', '🏆', '#fde047', '#3b0764'],
         'pronto_seg' => 25,               // contra outra pessoa: os dois precisam estar prontos ao mesmo tempo
     ],
+    // Campeonato semanal (lib/semanal.php). Segunda a sexta, das 19h às 22h, toda partida do Online (casual ou ranqueado)
+    // vale 3 pontos na vitória e 1 no empate. Na sexta, os 128 melhores vão para o mata-mata: sábado em jogo único
+    // (sorteio novo a cada fase) até sobrarem 8; domingo quartas, semifinal, final e 3º lugar em melhor de 3.
+    'semanal' => [
+        'ligado' => true,
+        'dias' => [1, 2, 3, 4, 5],        // 1 = segunda ... 5 = sexta
+        'hora_ini' => 19, 'hora_fim' => 22,
+        'vagas' => 128,
+        'folga_min' => 30,                // o sorteio sai 30 min depois do fim da sexta (partidas que começaram às 21h59 terminam)
+        'sabado_inicio' => 10, 'sabado_ate' => [13, 16, 19, 22],  // prazos das fases de sábado (usa os últimos)
+        'domingo_inicio' => 10, 'domingo_ate' => [16, 19, 22],    // quartas, semifinal, final + 3º lugar
+        'pronto_seg' => 25,               // os dois precisam apertar "Jogar" dentro deste tempo
+        'premios' => ['campeao' => 5000, 'vice' => 2500, 'terceiro' => 1500, 'quarto' => 1000, 'quartas' => 500],
+        'substitui_torneio' => true,      // desliga o torneio automático de sábado/domingo (os especiais do painel continuam)
+        'substitui_campeonatos' => true,  // desliga o campeonato de pontos corridos do painel
+    ],
 ];
 if (is_file(__DIR__ . '/config.local.php')) {
     $config = array_replace($config, require __DIR__ . '/config.local.php');
