@@ -26,3 +26,72 @@
   document.addEventListener('pointerleave', soltar);
   window.addEventListener('hashchange', soltar);
 })();
+
+// ---------- Animações de tela (só aparência) ----------
+(() => {
+  const calmo = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tela = document.getElementById('tela');
+  if (!tela) return;
+
+  // Troca de tela: faixa diagonal passa pela tela (estilo corte de mangá) e o conteúdo novo entra subindo.
+  let rotaAntes = null;
+  const rota = () => (location.hash.slice(1) || 'lobby').split('/')[0];
+  window.addEventListener('hashchange', () => {
+    const r = rota();
+    if (calmo() || r === rotaAntes || r === 'partida' || rotaAntes === 'partida' || rotaAntes === null) { rotaAntes = r; return; }
+    rotaAntes = r;
+    const w = document.createElement('div');
+    w.className = 'tema-corte';
+    w.innerHTML = '<i></i><i></i><i></i>';
+    document.body.appendChild(w);
+    setTimeout(() => w.remove(), 650);
+  });
+  rotaAntes = rota();
+
+  const entrar = () => {
+    if (calmo()) return;
+    const sec = tela.firstElementChild;
+    if (!sec || sec.classList.contains('partida')) return;
+    sec.classList.remove('tema-entra'); void sec.offsetWidth; sec.classList.add('tema-entra');
+    // cartas da grade entram uma a uma (só as primeiras, para não pesar)
+    sec.querySelectorAll('.grade > .carta, .grade > * > .carta, .pacotes > .pacote, .lb-modos > .lb-modo').forEach((c, i) => {
+      if (i < 24) { c.style.setProperty('--i', i); c.classList.add('tema-surge'); }
+    });
+  };
+  new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && n.parentNode === tela))) entrar(); })
+    .observe(tela, { childList: true });
+
+  // Moedas mudaram: a ficha dá um pulo.
+  const moedas = document.getElementById('p-moedas');
+  if (moedas) {
+    let antes = moedas.textContent;
+    new MutationObserver(() => {
+      if (moedas.textContent === antes) return;
+      const sobe = parseInt(moedas.textContent.replace(/\D/g, ''), 10) > parseInt(antes.replace(/\D/g, ''), 10);
+      antes = moedas.textContent;
+      const ficha = moedas.closest('.moedas');
+      if (!ficha || calmo()) return;
+      ficha.classList.remove('pulo', 'desce'); void ficha.offsetWidth; ficha.classList.add(sobe ? 'pulo' : 'desce');
+    }).observe(moedas, { childList: true, characterData: true, subtree: true });
+  }
+
+  // Fim da partida: tela cheia com VITÓRIA!/DERROTA antes do resumo (clique para pular).
+  const vistos = new WeakSet();
+  new MutationObserver(() => {
+    const res = document.querySelector('#msg .res.grande');
+    if (!res || vistos.has(res) || calmo()) return;
+    vistos.add(res);
+    const tipo = ['vitoria', 'derrota', 'empate'].find((t) => res.classList.contains(t)) || 'empate';
+    const nivel = document.querySelector('#msg .nivel-subiu');
+    const fx = document.createElement('div');
+    fx.className = `tema-fim ${tipo}`;
+    fx.innerHTML = `<div class="tf-raios"></div><div class="tf-texto">${{ vitoria: 'VITÓRIA!', derrota: 'DERROTA', empate: 'EMPATE' }[tipo]}</div>`
+      + (nivel ? `<div class="tf-nivel">⬆ SUBIU DE NÍVEL!</div>` : '')
+      + (tipo === 'vitoria' ? `<div class="tf-confete">${Array.from({ length: 28 }, (_, i) => `<i style="--x:${(i * 37) % 100};--d:${(i * 53) % 10};--c:${i % 5}"></i>`).join('')}</div>` : '')
+      + '<small>clique para continuar</small>';
+    document.body.appendChild(fx);
+    const fechar = () => { fx.classList.add('sai'); setTimeout(() => fx.remove(), 400); };
+    fx.addEventListener('click', fechar);
+    setTimeout(fechar, nivel ? 3400 : 2600);
+  }).observe(tela, { childList: true, subtree: true });
+})();
