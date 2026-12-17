@@ -49,3 +49,17 @@
 @media (prefers-reduced-motion: reduce) {
   #no-deck .dk-faces, #no-deck .dk-faces.virando { transition: none; }
 }
+
+/* Janela de escolher cartas: as ESCOLHIDAS ficam coloridas e em destaque (borda verde + selo ✓);
+   só as que ficaram de fora apagam quando o deck fecha 12/12. */
+#dke-lista .carta.dke-marcada { transform: translateY(-4px); border-color: transparent !important;
+  background: linear-gradient(160deg, #2b1d47, #170e29) padding-box, linear-gradient(160deg, #86efac, #22c55e 45%, #15803d) border-box;
+  box-shadow: 0 0 0 2px #22c55e, 0 0 22px #22c55e99, 0 10px 24px #000a !important; }
+#dke-lista .carta.dke-marcada > * { filter: none; }
+#dke-lista .carta.dke-marcada::after { content: '✓'; left: auto; right: -8px; top: -8px; transform: none;
+  width: 32px; height: 32px; padding: 0; border-radius: 50%; display: flex !important; align-items: center; justify-content: center;
+  background: #22c55e; color: #052e16; font-size: 18px; font-weight: 900; border: 3px solid #0b1f12; box-shadow: 0 3px 10px #000b; }
+@media (max-width: 700px) {
+  #dke-lista .carta.dke-marcada::after { width: 24px; height: 24px; font-size: 13px; right: -6px; top: -6px; border-width: 2px; }
+}
+#dke-lista { padding-top: 14px; padding-right: 12px; }
