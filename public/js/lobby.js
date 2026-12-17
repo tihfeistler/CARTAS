@@ -54,6 +54,7 @@ function telaLobby() {
         <span class="lb-modo-ico">${m.icone}</span><b>${m.nome}</b><small>${m.desc}</small></button>`).join('')}
     </div>
     <aside class="lb-rail">
+      <div id="lb-semanal" class="lb-semanal"></div>
       <h3>Hoje</h3>
       <div id="novidades" class="lb-novidades"><p class="sub">Carregando…</p></div>
       <div class="lb-atalhos">

@@ -409,20 +409,27 @@ $config = [
         'moeda' => 'BRL',
         'validade_min' => 60,            // minutos que um pedido de pagamento fica aberto
     ],
-    // Torneios automáticos de fim de semana: um no SÁBADO e outro no DOMINGO, cada um num dia só. Chave de 16 (mata-mata).
-    // Inscrição até 'inicio_hora' do dia (Brasília); as vagas que sobram viram rivais automáticos. Cada fase tem prazo
-    // ('rodadas_ate' = hora do mesmo dia): quem não jogar até o prazo perde por W.O. As partidas são Online casual.
-    // Prêmio: sai das inscrições de pessoas de verdade. 'premio_pct'% do total vira o prêmio (o resto some da economia),
-    // com um mínimo garantido pelo jogo ('garantia'), dividido conforme 'divisao' (% do prêmio; 3 = cada semifinalista).
-    'torneio' => [
-        'vagas' => 16, 'inscricao' => 200, 'inicio_hora' => 14,
-        'rodadas_ate' => [16, 18, 20, 22],   // oitavas até 16h, quartas 18h, semifinal 20h, final 22h
-        'dias' => ['sab' => 'Sábado', 'dom' => 'Domingo'],
-        'premio_pct' => 90, 'garantia' => 400,
-        'divisao' => [1 => 50, 2 => 25, 3 => 12.5],  // campeão, vice, cada semifinalista
-        'item_campeao' => ['verso', 'taca-torneio', 'Taça do Torneio', '🏆', '#fde047', '#3b0764'],
-        'avatar_campeao' => ['avatar', 'av-campeao-torneio', 'Campeão do Torneio', '🏆', '#fde047', '#3b0764'],
-        'pronto_seg' => 25,               // contra outra pessoa: os dois precisam estar prontos ao mesmo tempo
+    // Campeonato semanal (lib/semanal.php): o ÚNICO campeonato automático do jogo (substituiu os torneios de sábado e
+    // domingo). Além dele, só existe o "torneio de evento" criado no painel (aba Torneios de evento): pontos corridos.
+    // Segunda a sexta, das 19h às 22h, toda partida do Online (casual ou ranqueado) vale 3 pontos na vitória e 1 no empate. Na sexta, os 128 melhores vão para o mata-mata: sábado em jogo único
+    // (sorteio novo a cada fase) até sobrarem 8; domingo quartas, semifinal, final e 3º lugar em melhor de 3.
+    'semanal' => [
+        'ligado' => true,
+        'dias' => [1, 2, 3, 4, 5],        // 1 = segunda ... 5 = sexta
+        'hora_ini' => 19, 'hora_fim' => 22,
+        'vagas' => 128,
+        'folga_min' => 30,                // o sorteio sai 30 min depois do fim da sexta (partidas que começaram às 21h59 terminam)
+        'sabado_horas' => [13, 15, 17, 19],  // hora de cada fase do sábado (usa as primeiras que precisar)
+        'domingo_horas' => [14, 16, 18],     // quartas, semifinal, final + 3º lugar
+        'lobby_min' => 10,                // o lobby do confronto abre 10 min antes da hora
+        'tolerancia_min' => 30,           // até hora + 30 min os dois precisam estar no lobby; quem não estiver perde por W.O.
+        'preparo_seg' => 120,             // os dois no lobby: a partida começa 2 min depois (tempo de escolher o deck)
+        'serie_min' => 10,                // MD3: depois de cada partida, 10 min para os dois voltarem ao lobby
+        'presenca_seg' => 20,             // está "no lobby" quem abriu a tela do campeonato nos últimos 20 s
+        'premios' => ['campeao' => 5000, 'vice' => 2500, 'terceiro' => 1500, 'quarto' => 1000, 'quartas' => 500],
+        // prêmios exclusivos do campeão (os ids antigos ficam: quem já ganhou continua com eles)
+        'item_campeao' => ['verso', 'taca-torneio', 'Taça do Campeonato', '🏆', '#fde047', '#3b0764'],
+        'avatar_campeao' => ['avatar', 'av-campeao-torneio', 'Campeão do Campeonato', '🏆', '#fde047', '#3b0764'],
     ],
 ];
 if (is_file(__DIR__ . '/config.local.php')) {

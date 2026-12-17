@@ -117,14 +117,9 @@ try {
             $pdo->exec("ALTER TABLE temporadas ADD COLUMN $col $tipo");
         }
     }
-    $colsTn = $pdo->query('SHOW COLUMNS FROM torneios')->fetchAll(PDO::FETCH_COLUMN); // torneios especiais pelo painel
-    foreach (['nome' => 'VARCHAR(60) NULL', 'inscricao' => 'INT NULL', 'especial' => 'TINYINT(1) NOT NULL DEFAULT 0'] as $col => $tipo) {
-        if (!in_array($col, $colsTn, true)) {
-            $pdo->exec("ALTER TABLE torneios ADD COLUMN $col $tipo");
-        }
-    }
-    if (!in_array('pago', $pdo->query('SHOW COLUMNS FROM torneio_inscritos')->fetchAll(PDO::FETCH_COLUMN), true)) {
-        $pdo->exec('ALTER TABLE torneio_inscritos ADD COLUMN pago INT NULL');
+    $colsSj = $pdo->query('SHOW COLUMNS FROM semanal_jogos')->fetchAll(PDO::FETCH_COLUMN); // campeonato semanal: horário marcado
+    if (!in_array('horario', $colsSj, true)) {
+        $pdo->exec('ALTER TABLE semanal_jogos ADD COLUMN horario INT NOT NULL DEFAULT 0, ADD COLUMN inicio INT NULL');
     }
     $colsEt = $pdo->query('SHOW COLUMNS FROM eventos_tema')->fetchAll(PDO::FETCH_COLUMN);
     foreach (['crossover' => 'TINYINT(1) NOT NULL DEFAULT 0', 'ficha_nome' => "VARCHAR(30) NOT NULL DEFAULT ''", 'ficha_emblema' => "VARCHAR(8) NOT NULL DEFAULT ''"] as $col => $tipo) {
@@ -170,7 +165,7 @@ try {
             $stX->execute([$tipoP, $idP, $nomeP, $icP, $c1P, $c2P]);
         }
     }
-    if ($itT = $c['torneio']['item_campeao'] ?? null) { // verso exclusivo do campeão do torneio
+    if ($itT = $c['semanal']['item_campeao'] ?? null) { // verso exclusivo do campeão do campeonato semanal
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
     if ($itT = $c['login_diario_extra']['avatar'] ?? null) { // avatar exclusivo de quem entra muitos dias
@@ -179,7 +174,7 @@ try {
     if ($itT = $c['iniciante']['avatar'] ?? null) { // avatar exclusivo da formatura do Passe de Iniciante
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
-    if ($itT = $c['torneio']['avatar_campeao'] ?? null) { // avatar exclusivo do campeão do torneio
+    if ($itT = $c['semanal']['avatar_campeao'] ?? null) { // avatar exclusivo do campeão do campeonato semanal
         $stX->execute([$itT[0], $itT[1], $itT[2], $itT[3], $itT[4], $itT[5]]);
     }
     // Avatares (bolinha do perfil) do config.php: entram uma vez; depois valem as edições do painel.

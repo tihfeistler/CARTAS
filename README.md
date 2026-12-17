@@ -50,7 +50,7 @@ As cartas, atributos e pacotes ficam em `data/cartas.json`. Depois de editar, ab
 
 ## Testes
 
-Os testes criam contas, apagam o torneio da semana e mexem direto no banco. Por isso eles **só rodam num banco de teste**
+Os testes criam contas, apagam o campeonato da semana e mexem direto no banco. Por isso eles **só rodam num banco de teste**
 (`cartas_teste`), nunca no do jogo: a trava fica em `tests/guarda.php`.
 
 ```

@@ -67,13 +67,12 @@ async function novidadesLobby() {
   partes.push(...eventosHoje(j.eventos_tema, linha));
   j.eventos.forEach((e, i) => partes.push(linha('🎉', `<b>${esc(e.nome)}</b>`, `${e.tipo === 'moedas' ? `+${e.valor}% de moedas` : `${e.valor}% de desconto nos pacotes`} · até ${dataBR(e.fim)}`,
     [['Ver', e.tipo === 'moedas' ? 'evento:' + i : 'ir:loja']], 'evento')));
-  if (j.torneio && j.torneio.status !== 'cancelado') {
-    const tn = j.torneio;
-    const txt = tn.status === 'inscricoes' ? (tn.inscrito ? `Você está inscrito · começa ${quandoTn(tn.inicio)}` : `Inscrições abertas · ${tn.inscritos}/${tn.vagas} · 🪙 ${tn.inscricao}`)
-      : tn.status === 'andamento' ? (tn.situacao === 'jogar' ? `Sua partida: ${esc(tn.meu_jogo.fase)} contra ${esc(tn.meu_jogo.rival)}!` : tn.situacao === 'classificado' ? 'Você passou de fase!' : `${esc(tn.fase)} em andamento`)
-      : `Campeão: ${esc(tn.campeao || '?')}`;
-    const pronto = tn.status === 'andamento' && tn.situacao === 'jogar';
-    partes.push(linha('🏆', `<b>Torneio de ${esc((tn.dia_nome || 'fim de semana').toLowerCase())}</b>`, txt, [[pronto ? 'Jogar' : tn.status === 'inscricoes' && !tn.inscrito ? 'Inscrever' : 'Ver', 'ir:campeonatos', pronto]], pronto ? 'pronta' : ''));
+  if (typeof csVitrineLobby === 'function') csVitrineLobby(j.semanal); // campeonato semanal: propaganda no alto da coluna
+  if (j.semanal && j.semanal.status === 'mata' && j.semanal.meu_jogo) {
+    const mj = j.semanal.meu_jogo;
+    const pode = j.semanal.agora >= mj.abre;
+    partes.push(linha('🏆', '<b>Campeonato semanal</b>', pode ? `Sua partida: ${esc(mj.fase)} contra ${esc(mj.rival)}!` : `${esc(mj.fase)} contra ${esc(mj.rival)} · abre ${csQuando(mj.abre)}`,
+      [[pode ? 'Jogar' : 'Ver', 'ir:semanal', pode]], pode ? 'pronta' : ''));
   }
   if (j.atualizacao) {
     const a = j.atualizacao;
@@ -340,14 +339,16 @@ function premiosCamp(c) {
 }
 async function telaCampeonatos() {
   const j = await api('extras', 'campeonatos', { _get: {} });
-  tela.innerHTML = `<section><div id="torneio-caixa"><p class="sub">Carregando o torneio...</p></div><div class="cabecalho"><h2>Campeonatos</h2>
-    <p class="sub">Inscreva-se e jogue partidas <b>online ou em sala</b> contra outros inscritos durante o campeonato. Vitória vale 3 pontos e empate 1. No fim, os primeiros colocados ganham os prêmios.</p></div>
+  tela.innerHTML = `<section><div id="semanal-caixa"><p class="sub">Carregando o campeonato...</p></div>
+    ${j.campeonatos.length ? `<div class="cabecalho"><h2>Torneios de evento</h2>
+    <p class="sub">Pontos corridos: inscreva-se e jogue partidas <b>online ou em sala</b> contra outros inscritos até o fim do evento. Vitória vale 3 pontos e empate 1. No fim, os primeiros colocados ganham os prêmios.</p></div>` : ''}
     ${j.campeonatos.map((c) => `<div class="painel camp">
       <h3>${esc(c.nome)} ${c.status === 'encerrado' ? '<small class="tag">encerrado</small>' : ''}</h3>
       <p>${esc(c.descricao)}</p><p class="sub">${dataBR(c.inicio)} até ${dataBR(c.fim)}${c.premios.length ? ' · Prêmios: ' + premiosCamp(c) : ''}</p>
       ${c.status === 'aberto' ? (c.inscrito ? '<p class="ok">Você está inscrito.</p>' : `<button class="principal" data-inscrever="${c.id}">Inscrever-me</button>`) : ''}
-      ${tabelaCamp(c)}</div>`).join('') || '<p class="vazio">Nenhum campeonato por enquanto.</p>'}</section>`;
-  painelTorneio($('#torneio-caixa'));
+      ${tabelaCamp(c)}</div>`).join('')}</section>`;
+  csVitrineCaixa($('#semanal-caixa'));
+  tela.querySelectorAll('#semanal-caixa').forEach((c) => c.addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b) irPara(b.dataset.ir); }));
   tela.querySelectorAll('[data-inscrever]').forEach((b) => (b.onclick = async () => {
     try { await api('extras', 'inscrever', { id: +b.dataset.inscrever }); aviso('Inscrição feita!', 'ok'); telaCampeonatos(); } catch (e) { aviso(e.message); }
   }));
@@ -358,7 +359,7 @@ const ADM = { aba: 'estatisticas' };
 async function telaAdmin(aba) {
   if (!S.usuario.admin) { tela.innerHTML = '<section><p class="vazio">Só o administrador pode ver esta tela.</p></section>'; return; }
   ADM.aba = aba || ADM.aba;
-  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: '🎨 Arenas, versos e avatares', animes: '📚 Animes e partes', eventos: '⚡ Eventos rápidos', temas: '🎪 Eventos temáticos', missoes: 'Missões', campeonatos: 'Campeonatos', jogadores: 'Jogadores', mercado: '🛒 Mercado', temporada: '🏆 Temporada e Passe', config: '⚙️ Configurações', torneios: '🥊 Torneios', historia: '📖 História', compras: '💳 Passe e compras' };
+  const abas = { estatisticas: '📊 Estatísticas', cartas: 'Cartas', enviar: 'Enviar cartas', visual: '🎨 Arenas, versos e avatares', animes: '📚 Animes e partes', eventos: '⚡ Eventos rápidos', temas: '🎪 Eventos temáticos', missoes: 'Missões', campeonatos: '🎪 Torneios de evento', jogadores: 'Jogadores', mercado: '🛒 Mercado', temporada: '🏆 Temporada e Passe', config: '⚙️ Configurações', historia: '📖 História', compras: '💳 Passe e compras' };
   tela.innerHTML = `<section class="admin"><div class="cabecalho"><h2>Painel do administrador</h2><div id="adm-resumo" class="sub"></div>
     <div class="filtros">${Object.entries(abas).map(([k, n]) => `<button data-aba-adm="${k}" class="${k === ADM.aba ? 'ativa' : ''}">${n}</button>`).join('')}
       <a class="adm-link" href="prompts.html" target="_blank" rel="noopener" title="Todas as cartas, com o prompt para gerar a imagem no Gemini e colar">🖼️ Imagens das cartas (prompts) ↗</a>
@@ -374,7 +375,7 @@ async function telaAdmin(aba) {
     $('#adm-resumo').textContent = `${r.jogadores} jogadores · ${r.cartas} cartas ativas (${r.cartas_criadas} criadas aqui) · ${r.partidas} partidas · ${r.eventos_ativos} evento(s) rápido(s), ${r.eventos_tema_ativos ?? 0} temático(s) e ${r.crossovers_ativos ?? 0} crossover(s) ativo(s)`;
   }).catch((e) => aviso(e.message));
   try {
-    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, animes: admAnimes, eventos: admEventos, temas: admEventosTema, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores, mercado: admMercado, temporada: admTemporada, config: admConfiguracoes, torneios: admTorneios, historia: admHistoria, compras: admCompras }[ADM.aba] || admCartas)();
+    await ({ estatisticas: admEstatisticas, cartas: admCartas, enviar: admEnviar, visual: admVisual, animes: admAnimes, eventos: admEventos, temas: admEventosTema, missoes: admMissoes, campeonatos: admCampeonatos, jogadores: admJogadores, mercado: admMercado, temporada: admTemporada, config: admConfiguracoes, historia: admHistoria, compras: admCompras }[ADM.aba] || admCartas)();
   } catch (e) { aviso(e.message); }
 }
 const form2obj = (f) => Object.fromEntries(new FormData(f));

@@ -1,5 +1,5 @@
 // Painel do admin, aba ⚙️ Configurações: números do dia a dia (moedas por partida, XP, preços da Loja, compras com
-// dinheiro, login diário, missões do dia, Mercado, venda de repetidas, ranqueado, Passe e torneio) sem mexer no config.php.
+// dinheiro, login diário, missões do dia, Mercado, venda de repetidas, ranqueado, Passe e campeonato semanal) sem mexer no config.php.
 // Campo vazio = volta ao valor do config.php. API: admin.php configuracoes / salvar_configuracoes (lib/config_jogo.php).
 
 async function admConfiguracoes(dados) {

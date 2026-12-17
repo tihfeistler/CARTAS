@@ -457,49 +457,6 @@ CREATE TABLE IF NOT EXISTS passe (
   PRIMARY KEY (usuario_id, temporada_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Torneio de fim de semana (horários em segundos Unix, para não depender do fuso do banco)
-CREATE TABLE IF NOT EXISTS torneios (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  sabado DATE NOT NULL UNIQUE,
-  status VARCHAR(12) NOT NULL DEFAULT 'inscricoes',
-  rodada TINYINT NOT NULL DEFAULT 0,
-  inicio INT NOT NULL,
-  nome VARCHAR(60) NULL,                 -- torneio especial criado no painel (data própria)
-  inscricao INT NULL,                    -- inscrição própria do torneio especial (vazio = a do config)
-  especial TINYINT(1) NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE IF NOT EXISTS torneio_inscritos (
-  torneio_id INT NOT NULL,
-  usuario_id INT NOT NULL,
-  pago INT NULL,                         -- moedas pagas na inscrição (devolvidas se o torneio for cancelado)
-  PRIMARY KEY (torneio_id, usuario_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- Lugares da chave: uma conta ou um rival automático (bot_nome)
-CREATE TABLE IF NOT EXISTS torneio_jogadores (
-  torneio_id INT NOT NULL,
-  slot TINYINT NOT NULL,
-  usuario_id INT NULL,
-  bot_nome VARCHAR(40) NULL,
-  bot_pontos INT NOT NULL DEFAULT 1000,
-  PRIMARY KEY (torneio_id, slot)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE IF NOT EXISTS torneio_jogos (
-  torneio_id INT NOT NULL,
-  rodada TINYINT NOT NULL,
-  jogo TINYINT NOT NULL,
-  a TINYINT NOT NULL,
-  b TINYINT NOT NULL,
-  vencedor TINYINT NULL,
-  partida_id INT NULL,
-  pronto_a INT NULL,
-  pronto_b INT NULL,
-  wo TINYINT(1) NOT NULL DEFAULT 0,
-  PRIMARY KEY (torneio_id, rodada, jogo)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- Ajustes de balanceamento feitos no painel (atributos e golpe de uma carta). O último ajuste não desfeito de cada
 -- carta e campo vale por cima do cartas.json (o instalar.php reaplica). "criado" usa o mesmo relógio das estatísticas.
 CREATE TABLE IF NOT EXISTS carta_ajustes (
@@ -807,4 +764,55 @@ CREATE TABLE IF NOT EXISTS historia_ajustes (
   dados TEXT NOT NULL,
   admin_id INT NULL,
   atualizado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Campeonato semanal (lib/semanal.php): pontos de segunda a sexta (19h-22h, Online) e mata-mata no sábado e domingo.
+CREATE TABLE IF NOT EXISTS semanal (
+  semana DATE PRIMARY KEY,               -- segunda-feira da semana
+  status VARCHAR(12) NOT NULL DEFAULT 'pontos',  -- pontos, mata, fim, cancelado
+  fase TINYINT NOT NULL DEFAULT 0,
+  plano TEXT NULL,                       -- fases do mata-mata (JSON: nome, dia, prazo, vitórias necessárias)
+  campeao INT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS semanal_pontos (
+  semana DATE NOT NULL,
+  usuario_id INT NOT NULL,
+  pontos INT NOT NULL DEFAULT 0,
+  vitorias INT NOT NULL DEFAULT 0,
+  empates INT NOT NULL DEFAULT 0,
+  derrotas INT NOT NULL DEFAULT 0,
+  jogos INT NOT NULL DEFAULT 0,
+  ultimo INT NOT NULL DEFAULT 0,         -- última partida que contou (desempate: quem chegou antes)
+  PRIMARY KEY (semana, usuario_id),
+  KEY (semana, pontos)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS semanal_classificados (
+  semana DATE NOT NULL,
+  usuario_id INT NOT NULL,
+  posicao INT NOT NULL,
+  pontos INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (semana, usuario_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Confrontos do mata-mata (b vazio = passou direto). Domingo é melhor de 3: vit_a/vit_b contam a série.
+-- pronto_a/pronto_b = última vez que cada um estava no lobby do campeonato.
+CREATE TABLE IF NOT EXISTS semanal_jogos (
+  semana DATE NOT NULL,
+  fase TINYINT NOT NULL,
+  jogo SMALLINT NOT NULL,
+  a INT NOT NULL,
+  b INT NULL,
+  vencedor INT NULL,
+  vit_a TINYINT NOT NULL DEFAULT 0,
+  vit_b TINYINT NOT NULL DEFAULT 0,
+  partida_id INT NULL,
+  pronto_a INT NULL,
+  pronto_b INT NULL,
+  wo TINYINT(1) NOT NULL DEFAULT 0,
+  terceiro TINYINT(1) NOT NULL DEFAULT 0,  -- disputa do 3º lugar
+  horario INT NOT NULL DEFAULT 0,        -- hora marcada (Unix). Na série MD3, o fim da partida anterior
+  inicio INT NULL,                       -- os dois chegaram ao lobby: a partida começa nesta hora (2 min para o deck)
+  PRIMARY KEY (semana, fase, jogo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

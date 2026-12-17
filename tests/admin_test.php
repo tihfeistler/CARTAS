@@ -96,6 +96,7 @@ $r = chamar($jog, 'extras', 'resgatar', ['id' => $mis['id']]);
 ok($r['ok'] && $r['usuario']['moedas'] === $antes - $pac['preco'] + 77, 'resgata o prêmio da missão');
 ok(!chamar($jog, 'extras', 'resgatar', ['id' => $mis['id']])['ok'], 'não resgata duas vezes');
 
+require_once __DIR__ . '/../lib/base.php';
 // Campeonato: dois inscritos jogam uma sala, vencedor ganha 3 pontos e o prêmio
 $r = chamar($adm, 'admin', 'salvar_campeonato', ['nome' => "Copa $s", 'inicio' => $ini, 'fim' => $fim, 'premios' => [['moedas' => 1000, 'carta' => $id]]]);
 ok($r['ok'], 'cria campeonato');

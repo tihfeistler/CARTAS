@@ -422,28 +422,6 @@ api(function (string $acao, array $in, string $metodo) {
             ha_padrao((string)($in['anime'] ?? ''));
             return [];
 
-        case 'torneios': // aba Torneios: os de sábado e domingo desta semana (lib/torneio_admin.php)
-            require_once __DIR__ . '/../lib/torneio_admin.php';
-            return ta2_tela();
-
-        case 'torneio_criar':
-            $post();
-            require_once __DIR__ . '/../lib/torneio_admin.php';
-            $id = ta2_criar_especial((string)($in['nome'] ?? ''), (string)($in['dia'] ?? ''), (int)($in['hora'] ?? 14),
-                isset($in['inscricao']) && $in['inscricao'] !== '' ? (int)$in['inscricao'] : null);
-            return ['id' => $id];
-
-        case 'torneio_cancelar':
-            $post();
-            require_once __DIR__ . '/../lib/torneio_admin.php';
-            return ['devolvidas' => ta2_cancelar((int)($in['id'] ?? 0))];
-
-        case 'torneio_comecar':
-            $post();
-            require_once __DIR__ . '/../lib/torneio_admin.php';
-            ta2_comecar((int)($in['id'] ?? 0));
-            return [];
-
         case 'configuracoes': // números do dia a dia por cima do config.php (lib/config_jogo.php)
             require_once __DIR__ . '/../lib/config_jogo.php';
             return ['grupos' => cj_tela()];
@@ -874,7 +852,7 @@ api(function (string $acao, array $in, string $metodo) {
             return [];
     }
     falhar('Ação desconhecida.', 404);
-}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta', 'mercado', 'configuracoes', 'torneios', 'historia']);
+}, ['resumo', 'estatisticas', 'equilibrio', 'estatisticas_detalhe', 'ajustes', 'atualizacoes', 'compras', 'cartas', 'visuais', 'jogadores', 'eventos', 'eventos_tema', 'missoes', 'campeonatos', 'animes', 'temporadas', 'jogador', 'jogadores_nomes', 'uso_carta', 'mercado', 'configuracoes', 'historia']);
 
 /** Últimas tentativas barradas pela proteção contra trapaça (lib/seguranca.php), com o nome das contas. */
 function adm_suspeitas(): array

@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 /** Chaves do config.php que o painel pode mudar (as outras nem consultam o banco). */
 const CJ_CHAVES = ['recompensas', 'xp', 'mercado', 'venda_repetida', 'login_diario', 'login_diario_extra', 'diarias', 'pacotes_moedas',
-    'pagamento', 'ranqueado', 'passe', 'torneio'];
+    'pagamento', 'ranqueado', 'passe', 'semanal'];
 
 /** Todos os valores do painel (caminho => número), lidos uma vez por requisição. */
 function cj_valores(bool $recarregar = false): array
@@ -123,9 +123,19 @@ function cj_campos(): array
     $g[] = ['id' => 'passe', 'nome' => '🎟️ Passe da temporada', 'campos' => [['passe.ganho.vitorias', 'Pontos do Passe por vitória', 'int', 0, 1000],
         ['passe.ganho.empates', 'Pontos por empate', 'int', 0, 1000], ['passe.ganho.derrotas', 'Pontos por derrota', 'int', 0, 1000],
         ['passe.moedas_gratis', 'Moedas nos níveis sem prêmio (grátis)', 'int', 0, 100000], ['passe.moedas_premium', 'Moedas nos níveis sem prêmio (premium)', 'int', 0, 100000]]];
-    $g[] = ['id' => 'torneio', 'nome' => '🥊 Torneio de fim de semana', 'campos' => [['torneio.inscricao', 'Inscrição (moedas)', 'int', 0, 100000],
-        ['torneio.premio_pct', 'Parte das inscrições que vira prêmio (%)', 'int', 0, 100], ['torneio.garantia', 'Prêmio mínimo garantido', 'int', 0, 1000000],
-        ['torneio.vagas', 'Vagas (4, 8, 16 ou 32)', 'int', 4, 32], ['torneio.inicio_hora', 'Hora de início (0 a 23, horário de Brasília)', 'int', 0, 23]]];
+    $g[] = ['id' => 'semanal', 'nome' => '🏆 Campeonato semanal', 'campos' => [
+        ['semanal.ligado', 'Ligado (1 = sim, 0 = não)', 'int', 0, 1],
+        ['semanal.hora_ini', 'Pontos valem a partir de (hora, seg a sex)', 'int', 0, 23], ['semanal.hora_fim', 'Pontos valem até (hora)', 'int', 1, 24],
+        ['semanal.vagas', 'Classificados para o mata-mata (máximo)', 'int', 2, 1024],
+        ['semanal.sabado_horas.0', 'Sábado: hora da 1ª fase', 'int', 0, 23], ['semanal.sabado_horas.1', 'Sábado: hora da 2ª fase', 'int', 0, 23],
+        ['semanal.sabado_horas.2', 'Sábado: hora da 3ª fase', 'int', 0, 23], ['semanal.sabado_horas.3', 'Sábado: hora da 4ª fase', 'int', 0, 23],
+        ['semanal.domingo_horas.0', 'Domingo: hora das quartas', 'int', 0, 23], ['semanal.domingo_horas.1', 'Domingo: hora da semifinal', 'int', 0, 23],
+        ['semanal.domingo_horas.2', 'Domingo: hora da final e 3º lugar', 'int', 0, 23],
+        ['semanal.lobby_min', 'Lobby abre quantos minutos antes', 'int', 0, 120], ['semanal.tolerancia_min', 'Tolerância para chegar ao lobby (min)', 'int', 1, 240],
+        ['semanal.preparo_seg', 'Tempo para escolher o deck (segundos)', 'int', 0, 600], ['semanal.serie_min', 'MD3: minutos para voltar ao lobby entre partidas', 'int', 1, 120],
+        ['semanal.premios.campeao', 'Prêmio do campeão', 'int', 0, 10000000], ['semanal.premios.vice', 'Prêmio do vice', 'int', 0, 10000000],
+        ['semanal.premios.terceiro', 'Prêmio do 3º lugar', 'int', 0, 10000000], ['semanal.premios.quarto', 'Prêmio do 4º lugar', 'int', 0, 10000000],
+        ['semanal.premios.quartas', 'Prêmio de quem cai nas quartas', 'int', 0, 10000000]]];
     return $g;
 }
 
@@ -169,9 +179,6 @@ function cj_salvar(array $mudancas, int $admin): int
         $num = $c[2] === 'int' ? (int)round((float)$v) : round((float)$v, 2);
         if ($num < $c[3] || $num > $c[4]) {
             falhar("{$c[1]}: use um número de {$c[3]} a {$c[4]}.");
-        }
-        if ($caminho === 'torneio.vagas' && !in_array($num, [4, 8, 16, 32], true)) {
-            falhar('Vagas do torneio: use 4, 8, 16 ou 32.');
         }
         db()->prepare('INSERT INTO config_jogo (caminho, valor, admin_id) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor), admin_id = VALUES(admin_id)')
             ->execute([$caminho, (string)$num, $admin]);

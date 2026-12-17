@@ -1,5 +1,5 @@
 <?php
-// Trava dos testes: eles criam contas, apagam o torneio da semana, desativam cartas e mexem no banco direto.
+// Trava dos testes: eles criam contas, apagam o campeonato da semana, desativam cartas e mexem no banco direto.
 // Por isso só rodam num banco de TESTE (nome terminando em "_teste") e contra um servidor que usa esse banco.
 //
 // Jeito fácil: php tests/rodar.php   (cria/atualiza o banco cartas_teste, liga um servidor de teste e roda tudo)

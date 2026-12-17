@@ -156,7 +156,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, notas: telaNotas, eventos: () => telaEventos(arg),
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, semanal: telaSemanal, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg), replay: () => telaReplay(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -861,7 +861,7 @@ async function desenharVisuais(dados) {
     const dicaAnime = (a) => !a.tenho && a.id.startsWith('an-') ? `<small class="av-dica">ou vença o chefe na História</small>` : '';
     corpo = `<div class="av-topo">${avatarHTML(j.avatar, S.usuario.nome, 'av-lg')}
         <div class="av-txt"><h3>Seu avatar</h3><p class="sub">${esc_ === 'inicial' ? 'Usando as iniciais do seu nome.' : esc_.startsWith('carta:') ? `Usando a arte da carta <b>${esc(nomeCarta(esc_.slice(6)))}</b>.` : `Usando <b>${esc(j.avatar.nome || '')}</b>.`}
-          Compre avatares temáticos aqui ou ganhe na História (vencendo o chefe de cada anime), no Passe, no Ranqueado, nos torneios, nas missões de nível e nos eventos.</p></div>
+          Compre avatares temáticos aqui ou ganhe na História (vencendo o chefe de cada anime), no Passe, no Ranqueado, no campeonato semanal, nas missões de nível e nos eventos.</p></div>
         <div class="av-botoes">${esc_ === 'inicial' ? '' : '<button data-usar="avatar:inicial">Usar as iniciais</button>'}
           <button class="principal" id="av-carta">🃏 Usar uma carta minha</button></div></div>
       <div class="av-filtros"><label>Mostrar <select id="av-filtro"><option value="todos">Todos</option><option value="meus">Só os meus</option><option value="gerais">Gerais</option><option value="premios">Prêmios exclusivos</option>
@@ -895,7 +895,7 @@ async function desenharVisuais(dados) {
 // Onde se ganham os avatares exclusivos (os que não se compram).
 const PREMIO_AVATAR = {
   'av-temporada-ouro': 'Ranqueado: termine a temporada no Ouro ou acima', 'av-diamante': 'Ranqueado: termine a temporada no Diamante',
-  'av-grao-mestre': 'Ranqueado: termine a temporada no Grão-Mestre', 'av-campeao-torneio': 'Seja campeão de um torneio de fim de semana',
+  'av-grao-mestre': 'Ranqueado: termine a temporada no Grão-Mestre', 'av-campeao-torneio': 'Seja campeão do campeonato semanal',
   'av-aprendiz': 'Formatura do Passe de Iniciante (nível 10)', 'av-veterano': 'Missão do nível 10', 'av-lenda': 'Missão do nível 25', 'av-nivel-max': 'Missão do nível 40',
 };
 
@@ -1153,7 +1153,7 @@ function mostrarPartida(p) {
   const chips = [];
   rgs.forEach((rg) => chips.push(`<span class="chip regra" title="${esc(rg.texto || '')}">📜 ${esc(rg.nome)}: ${esc(rg.texto || '')}</span>`));
   if (ex.casa) chips.push(`<span class="chip">🏠 ${esc(g.carta.titulo)} +${ex.casa}%</span>`);
-  if (p.torneio) chips.push(`<span class="chip torneio">🏆 Torneio · ${esc(p.torneio.fase)}</span>`);
+  if (p.semanal) chips.push(`<span class="chip torneio">🏆 Campeonato · ${esc(p.semanal.fase)}</span>`);
   if (ex.sinergia) chips.push(`<span class="chip">🔗 Sinergia +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
   const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
@@ -1557,8 +1557,8 @@ function fimDePartida(p, g) {
       <small>${pr.dif_rival > 50 ? 'rival mais forte que você' : pr.dif_rival < -50 ? 'rival mais fraco que você' : 'rival do seu nível'}</small></p>` : ''}
     ${pr && pr.destaque ? `<p class="dq-bonus">⭐ +${pr.destaque}% pelo anime da semana no deck</p>` : ''}
     ${pr && pr.evento_tema ? `<p class="dq-bonus">🎪 +${pr.evento_tema}% de moedas pelo evento</p>` : ''}
-    ${p.torneio ? `<p class="tn-fim">🏆 Torneio · ${esc(p.torneio.fase)}: ${g.fim.resultado === 'vitoria' ? 'você passou!' : g.fim.resultado === 'derrota' ? 'você foi eliminado.' : 'empate: passa quem venceu mais rodadas.'}</p>
-      <button class="principal" data-ir="campeonatos">Ver a chave do torneio</button>` : ''}
+    ${p.semanal ? `<p class="tn-fim">🏆 Campeonato semanal · ${esc(p.semanal.fase)}: ${g.fim.resultado === 'vitoria' ? 'vitória!' : g.fim.resultado === 'derrota' ? 'derrota.' : 'empate: vale quem venceu mais rodadas.'}${p.semanal.md3 ? ' A série é melhor de 3.' : ''}</p>
+      <button class="principal" data-ir="semanal">Voltar para o campeonato</button>` : ''}
     ${p.tutorial ? '<button class="principal" data-ir="lobby">Voltar ao início</button>' : historiaFim(p, g, pr)}
     ${p.tutorial || g.fim.motivo === 'cancelada' ? '' : `<p><a class="botao rp-bt" href="#replay/${p.id}">▶ Ver o replay</a></p>`}`;
   coachTutorial(p, g, 'fim');
