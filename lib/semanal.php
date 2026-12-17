@@ -9,7 +9,11 @@
 // - Sábado: fases em jogo único, com sorteio novo a cada fase, até sobrarem 8.
 // - Domingo: quartas (sorteadas), depois chave fixa (vencedor do 1 x vencedor do 2, do 3 x do 4), final e disputa
 //   do 3º lugar entre os perdedores das semifinais. Domingo é melhor de 3 (MD3).
-// Tudo anda sozinho: cada vez que alguém abre o Início ou a tela, cs_atual() sorteia, aplica prazos e abre a
+// Horário marcado (pedido do Tiago, 17/12): cada fase tem hora de início (sábado 13h...). O lobby do campeonato abre
+// 10 min antes e há 30 min de tolerância. Quando os dois estão no lobby (tela do campeonato aberta), o jogo marca a
+// partida para 2 minutos depois (tempo de escolher o deck) e ela começa sozinha. Quem não aparecer até a tolerância
+// perde por W.O. No domingo (MD3), depois de cada partida os dois têm 'serie_min' para voltar ao lobby.
+// Tudo anda sozinho: cada vez que alguém abre o Início ou a tela, cs_atual() sorteia, aplica W.O. e abre a
 // próxima fase (igual ao torneio do fim de semana). Horários em segundos Unix.
 declare(strict_types=1);
 
@@ -18,8 +22,8 @@ require_once __DIR__ . '/partida.php';
 function cs_cfg(): array
 {
     return (config('semanal') ?? []) + ['ligado' => true, 'dias' => [1, 2, 3, 4, 5], 'hora_ini' => 19, 'hora_fim' => 22,
-        'vagas' => 128, 'folga_min' => 30, 'sabado_inicio' => 10, 'sabado_ate' => [13, 16, 19, 22],
-        'domingo_inicio' => 10, 'domingo_ate' => [16, 19, 22], 'pronto_seg' => 25,
+        'vagas' => 128, 'folga_min' => 30, 'sabado_horas' => [13, 15, 17, 19], 'domingo_horas' => [14, 16, 18],
+        'lobby_min' => 10, 'tolerancia_min' => 30, 'preparo_seg' => 120, 'serie_min' => 10, 'presenca_seg' => 20,
         'premios' => ['campeao' => 5000, 'vice' => 2500, 'terceiro' => 1500, 'quarto' => 1000, 'quartas' => 500],
         'substitui_torneio' => true, 'substitui_campeonatos' => true];
 }
@@ -184,17 +188,15 @@ function cs_plano(string $semana, int $n): array
         $fases[] = ['nome' => cs_nome_fase($t), 'dia' => 'dom', 'jogadores' => $t, 'chave' => !$primeiroDom];
         $primeiroDom = false;
     }
-    // prazos: as últimas k horas da lista de cada dia (as fases terminam até a noite)
+    // horários: as primeiras k horas da lista de cada dia (13h, 15h, 17h... no sábado)
     foreach (['sab' => [5, 'sabado'], 'dom' => [6, 'domingo']] as $dia => [$off, $nome]) {
         $idx = array_keys(array_filter($fases, fn($f) => $f['dia'] === $dia));
-        $ate = array_values($c[$nome . '_ate']);
-        $ate = array_slice($ate, max(0, count($ate) - count($idx)));
-        while (count($ate) < count($idx)) { // mais fases que horários: as de cima dividem o primeiro horário
-            array_unshift($ate, $ate[0] ?? 22);
-        }
+        $horas = array_values($c[$nome . '_horas']);
         foreach ($idx as $k => $i) {
-            $fases[$i]['abre'] = cs_hora($semana, $off, (float)$c[$nome . '_inicio']);
-            $fases[$i]['prazo'] = cs_hora($semana, $off, (float)$ate[$k]);
+            $h = (float)($horas[$k] ?? (end($horas) + 2 * ($k - count($horas) + 1))); // faltou horário: +2h depois do último
+            $fases[$i]['horario'] = cs_hora($semana, $off, $h);
+            $fases[$i]['abre'] = $fases[$i]['horario'] - 60 * (int)$c['lobby_min'];
+            $fases[$i]['prazo'] = $fases[$i]['horario'] + 60 * (int)$c['tolerancia_min'];
             $fases[$i]['vitorias'] = $dia === 'dom' ? 2 : 1; // domingo: melhor de 3
         }
     }
@@ -242,7 +244,8 @@ function cs_jogos(string $semana, int $fase): array
     $n = fn($x) => $x === null ? null : (int)$x;
     return array_map(fn($j) => ['fase' => (int)$j['fase'], 'jogo' => (int)$j['jogo'], 'a' => (int)$j['a'], 'b' => $n($j['b']),
         'vencedor' => $n($j['vencedor']), 'vit_a' => (int)$j['vit_a'], 'vit_b' => (int)$j['vit_b'], 'partida_id' => $n($j['partida_id']),
-        'pronto_a' => $n($j['pronto_a']), 'pronto_b' => $n($j['pronto_b']), 'wo' => (bool)$j['wo'], 'terceiro' => (bool)$j['terceiro']], $st->fetchAll());
+        'pronto_a' => $n($j['pronto_a']), 'pronto_b' => $n($j['pronto_b']), 'wo' => (bool)$j['wo'], 'terceiro' => (bool)$j['terceiro'],
+        'horario' => (int)$j['horario'], 'inicio' => $n($j['inicio'])], $st->fetchAll());
 }
 
 /** Faz o campeonato andar: sorteio na sexta à noite, W.O. no prazo e próxima fase quando a atual acaba. */
@@ -266,10 +269,14 @@ function cs_avancar(string $semana, bool $forcar = false): void
                 return;
             }
             $f = $s['fase'];
-            $info = $s['plano'][$f - 1];
-            $noPrazo = $forcar || time() >= (int)$info['prazo'];
             foreach (cs_jogos($semana, $f) as $j) {
-                if ($j['vencedor'] !== null || !$noPrazo) {
+                if ($j['vencedor'] !== null || $j['b'] === null) {
+                    continue;
+                }
+                if ($j['inicio'] !== null) { // partida marcada: quando der a hora, ela começa (mesmo sem ninguém abrir o lobby)
+                    if (time() >= $j['inicio']) {
+                        cs_criar_partida($semana, $f, $j['jogo']);
+                    }
                     continue;
                 }
                 if ($j['partida_id']) { // partida rolando: espera acabar
@@ -279,7 +286,10 @@ function cs_avancar(string $semana, bool $forcar = false): void
                         continue;
                     }
                 }
-                // Prazo: passa quem venceu mais partidas da série; empatado, quem ficou pronto; ninguém, sorteio.
+                if (!$forcar && time() < cs_limite($j)) {
+                    continue;
+                }
+                // Tolerância vencida: passa quem venceu mais partidas da série; empatado, quem apareceu no lobby; ninguém, sorteio.
                 if ($j['vit_a'] !== $j['vit_b']) {
                     $v = $j['vit_a'] > $j['vit_b'] ? $j['a'] : $j['b'];
                 } elseif ($j['pronto_a'] && !$j['pronto_b']) {
@@ -343,18 +353,32 @@ function cs_sortear(string $semana): void
                 $jogos[] = [$uids[$k], $uids[$k + 1]];
             }
         }
-        cs_gravar_jogos($pdo, $semana, 1, $jogos);
+        cs_gravar_jogos($pdo, $semana, 1, $jogos, (int)$plano[0]['horario']);
         $pdo->prepare("UPDATE semanal SET status = 'mata', fase = 1, plano = ? WHERE semana = ?")->execute([json_encode($plano), $semana]);
     });
 }
 
 /** Grava os jogos de uma fase. [a, null] = passa direto. [a, b, true] = disputa do 3º lugar. */
-function cs_gravar_jogos(PDO $pdo, string $semana, int $fase, array $jogos): void
+function cs_gravar_jogos(PDO $pdo, string $semana, int $fase, array $jogos, int $horario): void
 {
-    $ins = $pdo->prepare('INSERT IGNORE INTO semanal_jogos (semana, fase, jogo, a, b, vencedor, terceiro) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $horario = max($horario, time()); // fase anterior atrasou: a hora conta de agora
+    $ins = $pdo->prepare('INSERT IGNORE INTO semanal_jogos (semana, fase, jogo, a, b, vencedor, terceiro, horario) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     foreach ($jogos as $k => $j) {
-        $ins->execute([$semana, $fase, $k + 1, $j[0], $j[1], $j[1] === null ? $j[0] : null, empty($j[2]) ? 0 : 1]);
+        $ins->execute([$semana, $fase, $k + 1, $j[0], $j[1], $j[1] === null ? $j[0] : null, empty($j[2]) ? 0 : 1, $horario]);
     }
+}
+
+/** Até quando os dois podem chegar no lobby: hora + tolerância; na série (domingo), fim da partida anterior + 'serie_min'. */
+function cs_limite(array $j): int
+{
+    $c = cs_cfg();
+    return $j['horario'] + 60 * (int)($j['vit_a'] + $j['vit_b'] > 0 ? $c['serie_min'] : $c['tolerancia_min']);
+}
+
+/** Quando o lobby do confronto abre (10 min antes; na série, na hora). */
+function cs_abre(array $j): int
+{
+    return $j['vit_a'] + $j['vit_b'] > 0 ? $j['horario'] : $j['horario'] - 60 * (int)cs_cfg()['lobby_min'];
 }
 
 /** Monta a fase seguinte com os vencedores: sábado e quartas por sorteio; depois, chave fixa (1x2, 3x4). */
@@ -381,7 +405,7 @@ function cs_montar(string $semana, int $fase, array $info, array $anteriores): v
     if (!empty($info['terceiro']) && count($perd) === 2) {
         $jogos[] = [$perd[0], $perd[1], true];
     }
-    transacao(fn($pdo) => cs_gravar_jogos($pdo, $semana, $fase, $jogos));
+    transacao(fn($pdo) => cs_gravar_jogos($pdo, $semana, $fase, $jogos, (int)$info['horario']));
 }
 
 /** Fim: campeão, vice, 3º, 4º e quem caiu nas quartas ganham moedas (e um aviso). */
@@ -450,19 +474,20 @@ function cs_meu_jogo(array $s, int $uid): ?array
 }
 
 /**
- * Jogar a partida da chave: marca "pronto"; quando os dois estão prontos ao mesmo tempo, a partida começa.
- * No domingo (MD3) cada partida da série é chamada assim. Devolve ['partida' => id] ou ['esperando' => true].
+ * Estar no lobby do campeonato: a tela chama a cada poucos segundos. Marca presença; com os dois presentes, marca a
+ * partida para daqui a 'preparo_seg' (2 min para escolher o deck); na hora, a partida é criada.
+ * Devolve ['partida' => id] quando já dá para entrar, senão a situação do lobby.
  */
-function cs_jogar(int $uid): array
+function cs_lobby(int $uid): array
 {
     $s = cs_atual();
     $j = cs_meu_jogo($s, $uid);
     if (!$j) {
         falhar('Você não tem partida para jogar agora no campeonato.');
     }
-    $info = $s['plano'][$s['fase'] - 1];
-    if (time() < (int)$info['abre']) {
-        falhar('Esta fase abre ' . (new DateTimeImmutable('@' . $info['abre']))->setTimezone(cs_fuso())->format('d/m \à\s H\h') . '.');
+    $c = cs_cfg();
+    if (time() < cs_abre($j)) {
+        return ['lobby' => 'fechado', 'abre' => cs_abre($j), 'horario' => $j['horario']];
     }
     if ($j['partida_id']) {
         $st = db()->prepare('SELECT status FROM partidas WHERE id = ?');
@@ -471,38 +496,73 @@ function cs_jogar(int $uid): array
             return ['partida' => $j['partida_id']];
         }
     }
-    if (partida_em_andamento($uid)) {
-        falhar('Termine a partida que está em andamento antes.', 409);
-    }
-    $seg = (int)cs_cfg()['pronto_seg'];
-    return transacao(function ($pdo) use ($s, $j, $uid, $info, $seg) {
+    $r = transacao(function ($pdo) use ($s, $j, $c) {
         $st = $pdo->prepare('SELECT * FROM semanal_jogos WHERE semana = ? AND fase = ? AND jogo = ? FOR UPDATE');
         $st->execute([$s['semana'], $s['fase'], $j['jogo']]);
         $l = $st->fetch();
         if ($l['vencedor'] !== null) {
-            falhar('Este confronto já terminou.');
-        }
-        if ($l['partida_id']) {
-            $st = $pdo->prepare('SELECT status FROM partidas WHERE id = ?');
-            $st->execute([$l['partida_id']]);
-            if ($st->fetchColumn() !== 'fim') {
-                return ['partida' => (int)$l['partida_id']];
-            }
+            return ['lobby' => 'fim'];
         }
         $eu = $j['meu'];
         $ele = $eu === 'a' ? 'b' : 'a';
         $pdo->prepare("UPDATE semanal_jogos SET pronto_$eu = ? WHERE semana = ? AND fase = ? AND jogo = ?")->execute([time(), $s['semana'], $s['fase'], $j['jogo']]);
-        $outro = (int)$j['rival'];
-        if ($l["pronto_$ele"] && (int)$l["pronto_$ele"] >= time() - $seg && !partida_em_andamento($outro)) {
-            $serie = (int)$l['vit_a'] + (int)$l['vit_b'] + 1;
-            $nome = $info['nome'] . (!empty($l['terceiro']) ? ' (3º lugar)' : '') . ((int)$info['vitorias'] > 1 ? " · jogo $serie" : '');
-            $pid = partida_criar('online', $uid, $outro, deck_para_jogar($uid), deck_para_jogar($outro), null,
-                ['casual' => true, 'semanal' => ['semana' => $s['semana'], 'fase' => $s['fase'], 'jogo' => $j['jogo'], 'nome' => $nome,
-                    'vitorias' => (int)$info['vitorias'], 'lados' => ['1' => $eu, '2' => $ele]]]);
-            $pdo->prepare('UPDATE semanal_jogos SET partida_id = ? WHERE semana = ? AND fase = ? AND jogo = ?')->execute([$pid, $s['semana'], $s['fase'], $j['jogo']]);
+        $rivalAqui = $l["pronto_$ele"] && (int)$l["pronto_$ele"] >= time() - (int)$c['presenca_seg'];
+        $inicio = $l['inicio'] === null ? null : (int)$l['inicio'];
+        $livre = !$l['partida_id'] || $pdo->query('SELECT status FROM partidas WHERE id = ' . (int)$l['partida_id'])->fetchColumn() === 'fim';
+        if ($inicio === null && $rivalAqui && $livre) { // os dois no lobby: partida marcada para daqui a 2 minutos
+            $inicio = time() + (int)$c['preparo_seg'];
+            $pdo->prepare('UPDATE semanal_jogos SET inicio = ? WHERE semana = ? AND fase = ? AND jogo = ?')->execute([$inicio, $s['semana'], $s['fase'], $j['jogo']]);
+        }
+        return ['lobby' => 'aberto', 'rival_aqui' => $rivalAqui, 'inicio' => $inicio, 'limite' => cs_limite($j + ['horario' => (int)$l['horario']])];
+    });
+    if (($r['inicio'] ?? null) !== null && time() >= $r['inicio']) {
+        $pid = cs_criar_partida($s['semana'], $s['fase'], $j['jogo']);
+        if ($pid) {
             return ['partida' => $pid];
         }
-        return ['esperando' => true];
+    }
+    return $r + ['agora' => time()];
+}
+
+/** Chegou a hora marcada: cria a partida com o deck ativo de cada um. Devolve o id (ou null se não deu). */
+function cs_criar_partida(string $semana, int $fase, int $jogo): ?int
+{
+    return transacao(function ($pdo) use ($semana, $fase, $jogo) {
+        $st = $pdo->prepare('SELECT * FROM semanal_jogos WHERE semana = ? AND fase = ? AND jogo = ? FOR UPDATE');
+        $st->execute([$semana, $fase, $jogo]);
+        $l = $st->fetch();
+        if (!$l || $l['vencedor'] !== null || $l['inicio'] === null || time() < (int)$l['inicio']) {
+            return $l && $l['partida_id'] && $l['inicio'] === null ? (int)$l['partida_id'] : null;
+        }
+        $plano = json_decode((string)$pdo->query('SELECT plano FROM semanal WHERE semana = ' . $pdo->quote($semana))->fetchColumn(), true);
+        $info = $plano[$fase - 1];
+        $a = (int)$l['a'];
+        $b = (int)$l['b'];
+        $serie = (int)$l['vit_a'] + (int)$l['vit_b'] + 1;
+        $nome = $info['nome'] . (!empty($l['terceiro']) ? ' (3º lugar)' : '') . ((int)$info['vitorias'] > 1 ? " · jogo $serie" : '');
+        // deck que não está pronto (ou partida presa em outro lugar): perde esta partida da série
+        $deck = [];
+        foreach (['a' => $a, 'b' => $b] as $lado => $uid) {
+            try {
+                $deck[$lado] = partida_em_andamento($uid) ? null : deck_para_jogar($uid);
+            } catch (ErroJogo $e) {
+                $deck[$lado] = null;
+            }
+        }
+        if (!$deck['a'] || !$deck['b']) {
+            $perde = !$deck['a'] ? 'a' : 'b';
+            $ganha = $perde === 'a' ? 'b' : 'a';
+            $pdo->prepare("UPDATE semanal_jogos SET vit_$ganha = vit_$ganha + 1, inicio = NULL, pronto_a = NULL, pronto_b = NULL, horario = ?
+                WHERE semana = ? AND fase = ? AND jogo = ?")->execute([time(), $semana, $fase, $jogo]);
+            $pdo->prepare("UPDATE semanal_jogos SET vencedor = IF(vit_a >= ?, a, b) WHERE semana = ? AND fase = ? AND jogo = ? AND (vit_a >= ? OR vit_b >= ?)")
+                ->execute([(int)$info['vitorias'], $semana, $fase, $jogo, (int)$info['vitorias'], (int)$info['vitorias']]);
+            return null;
+        }
+        $pid = partida_criar('online', $a, $b, $deck['a'], $deck['b'], null,
+            ['casual' => true, 'semanal' => ['semana' => $semana, 'fase' => $fase, 'jogo' => $jogo, 'nome' => $nome,
+                'vitorias' => (int)$info['vitorias'], 'lados' => ['1' => 'a', '2' => 'b']]]);
+        $pdo->prepare('UPDATE semanal_jogos SET partida_id = ?, inicio = NULL WHERE semana = ? AND fase = ? AND jogo = ?')->execute([$pid, $semana, $fase, $jogo]);
+        return $pid;
     });
 }
 
@@ -520,8 +580,9 @@ function cs_resultado(array $estado, int $vencedorLado): void
     }
     $lado = $sm['lados'][(string)$vencedorLado] === 'a' ? 'a' : 'b';
     $chave = [$sm['semana'], (int)$sm['fase'], (int)$sm['jogo']];
-    db()->prepare("UPDATE semanal_jogos SET vit_$lado = vit_$lado + 1, pronto_a = NULL, pronto_b = NULL
-        WHERE semana = ? AND fase = ? AND jogo = ? AND vencedor IS NULL")->execute($chave);
+    // próxima partida da série: os dois voltam ao lobby (contando de agora, com 'serie_min' de tolerância)
+    db()->prepare("UPDATE semanal_jogos SET vit_$lado = vit_$lado + 1, pronto_a = NULL, pronto_b = NULL, inicio = NULL, horario = ?
+        WHERE semana = ? AND fase = ? AND jogo = ? AND vencedor IS NULL")->execute([time(), ...$chave]);
     db()->prepare("UPDATE semanal_jogos SET vencedor = IF(vit_a >= ?, a, b)
         WHERE semana = ? AND fase = ? AND jogo = ? AND vencedor IS NULL AND (vit_a >= ? OR vit_b >= ?)")
         ->execute([(int)$sm['vitorias'], ...$chave, (int)$sm['vitorias'], (int)$sm['vitorias']]);
@@ -605,13 +666,14 @@ function cs_vitrine(int $uid): ?array
         $r['jogadores'] = (int)$st->fetchColumn();
     } elseif ($s['status'] === 'mata') {
         $info = $s['plano'][$s['fase'] - 1];
-        $r['fase'] = ['nome' => $info['nome'], 'prazo' => (int)$info['prazo'], 'abre' => (int)$info['abre'], 'md3' => (int)$info['vitorias'] > 1];
+        $r['fase'] = ['nome' => $info['nome'], 'horario' => (int)$info['horario'], 'prazo' => (int)$info['prazo'], 'abre' => (int)$info['abre'], 'md3' => (int)$info['vitorias'] > 1];
         $jogos = array_values(array_filter(cs_jogos_vista($s['semana'], $s['fase'], $uid), fn($j) => !$j['direto']));
         $r['vivos'] = count(array_filter(cs_jogos($s['semana'], $s['fase']), fn($j) => $j['vencedor'] === null)) * 2;
         $r['jogos'] = array_slice($jogos, 0, 8);
         $r['total_jogos'] = count($jogos);
         $mj = cs_meu_jogo($s, $uid);
-        $r['meu_jogo'] = $mj ? ['rival' => cs_nomes([$mj['rival']])[$mj['rival']] ?? '?', 'fase' => $info['nome'], 'abre' => (int)$info['abre']] : null;
+        $r['meu_jogo'] = $mj ? ['rival' => cs_nomes([$mj['rival']])[$mj['rival']] ?? '?', 'fase' => $info['nome'], 'abre' => cs_abre($mj),
+            'horario' => $mj['horario'], 'limite' => cs_limite($mj)] : null;
     } elseif ($s['status'] === 'fim') {
         $r['podio'] = cs_podio($s);
     }
@@ -657,7 +719,7 @@ function cs_tela(int $uid): array
     }
     $r['fases'] = [];
     foreach ($s['plano'] as $i => $f) {
-        $r['fases'][] = ['nome' => $f['nome'], 'dia' => $f['dia'], 'prazo' => (int)$f['prazo'], 'abre' => (int)$f['abre'], 'md3' => (int)$f['vitorias'] > 1,
+        $r['fases'][] = ['nome' => $f['nome'], 'dia' => $f['dia'], 'horario' => (int)$f['horario'], 'prazo' => (int)$f['prazo'], 'abre' => (int)$f['abre'], 'md3' => (int)$f['vitorias'] > 1,
             'atual' => $s['status'] === 'mata' && $s['fase'] === $i + 1, 'jogos' => $i + 1 <= $s['fase'] ? cs_jogos_vista($s['semana'], $i + 1, $uid) : []];
     }
     $mj = cs_meu_jogo($s, $uid);
@@ -670,7 +732,7 @@ function cs_tela(int $uid): array
             $jogando = $st->fetchColumn() !== 'fim';
         }
         $r['meu_jogo'] += ['eu_vit' => $mj['vit_' . $mj['meu']], 'ele_vit' => $mj['vit_' . ($mj['meu'] === 'a' ? 'b' : 'a')],
-            'md3' => (int)$info['vitorias'] > 1, 'jogando' => $jogando, 'terceiro' => $mj['terceiro'], 'pode' => time() >= (int)$info['abre']];
+            'md3' => (int)$info['vitorias'] > 1, 'jogando' => $jogando, 'terceiro' => $mj['terceiro'], 'pode' => time() >= cs_abre($mj), 'inicio' => $mj['inicio']];
     }
     return $r;
 }

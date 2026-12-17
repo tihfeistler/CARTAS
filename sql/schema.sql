@@ -840,6 +840,7 @@ CREATE TABLE IF NOT EXISTS semanal_classificados (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Confrontos do mata-mata (b vazio = passou direto). Domingo é melhor de 3: vit_a/vit_b contam a série.
+-- pronto_a/pronto_b = última vez que cada um estava no lobby do campeonato.
 CREATE TABLE IF NOT EXISTS semanal_jogos (
   semana DATE NOT NULL,
   fase TINYINT NOT NULL,
@@ -854,5 +855,7 @@ CREATE TABLE IF NOT EXISTS semanal_jogos (
   pronto_b INT NULL,
   wo TINYINT(1) NOT NULL DEFAULT 0,
   terceiro TINYINT(1) NOT NULL DEFAULT 0,  -- disputa do 3º lugar
+  horario INT NOT NULL DEFAULT 0,        -- hora marcada (Unix). Na série MD3, o fim da partida anterior
+  inicio INT NULL,                       -- os dois chegaram ao lobby: a partida começa nesta hora (2 min para o deck)
   PRIMARY KEY (semana, fase, jogo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

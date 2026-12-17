@@ -433,9 +433,13 @@ $config = [
         'hora_ini' => 19, 'hora_fim' => 22,
         'vagas' => 128,
         'folga_min' => 30,                // o sorteio sai 30 min depois do fim da sexta (partidas que começaram às 21h59 terminam)
-        'sabado_inicio' => 10, 'sabado_ate' => [13, 16, 19, 22],  // prazos das fases de sábado (usa os últimos)
-        'domingo_inicio' => 10, 'domingo_ate' => [16, 19, 22],    // quartas, semifinal, final + 3º lugar
-        'pronto_seg' => 25,               // os dois precisam apertar "Jogar" dentro deste tempo
+        'sabado_horas' => [13, 15, 17, 19],  // hora de cada fase do sábado (usa as primeiras que precisar)
+        'domingo_horas' => [14, 16, 18],     // quartas, semifinal, final + 3º lugar
+        'lobby_min' => 10,                // o lobby do confronto abre 10 min antes da hora
+        'tolerancia_min' => 30,           // até hora + 30 min os dois precisam estar no lobby; quem não estiver perde por W.O.
+        'preparo_seg' => 120,             // os dois no lobby: a partida começa 2 min depois (tempo de escolher o deck)
+        'serie_min' => 10,                // MD3: depois de cada partida, 10 min para os dois voltarem ao lobby
+        'presenca_seg' => 20,             // está "no lobby" quem abriu a tela do campeonato nos últimos 20 s
         'premios' => ['campeao' => 5000, 'vice' => 2500, 'terceiro' => 1500, 'quarto' => 1000, 'quartas' => 500],
         'substitui_torneio' => true,      // desliga o torneio automático de sábado/domingo (os especiais do painel continuam)
         'substitui_campeonatos' => true,  // desliga o campeonato de pontos corridos do painel

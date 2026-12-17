@@ -13,8 +13,8 @@ api(function (string $acao, array $in, string $metodo) {
             return ['vitrine' => cs_vitrine($uid)];
         case 'tela':    // tela do campeonato: só para quem está participando
             return cs_tela($uid);
-        case 'jogar':   // marca pronto; chamar de novo a cada poucos segundos enquanto espera o rival
-            return cs_jogar($uid);
+        case 'lobby':   // estou no lobby do campeonato: a tela chama a cada poucos segundos (presença, contagem, partida)
+            return cs_lobby($uid);
         case 'adiantar': // admin: fecha a tabela agora ou encerra a fase atual (para testar sem esperar o fim de semana)
             if (!usuario($uid)['admin']) {
                 falhar('Só o administrador.', 403);

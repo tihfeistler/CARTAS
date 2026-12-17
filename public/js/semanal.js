@@ -15,7 +15,7 @@ function csStatus(v) {
   }
   if (v.status === 'mata') {
     const f = v.fase;
-    return `⚔️ <b>${esc(f.nome)}</b>${f.md3 ? ' (melhor de 3)' : ''} · ${v.agora < f.abre ? `abre ${csQuando(f.abre)}` : `até ${csQuando(f.prazo)}`}`;
+    return `⚔️ <b>${esc(f.nome)}</b>${f.md3 ? ' (melhor de 3)' : ''} · ${v.agora < f.horario ? `começa ${csQuando(f.horario)}` : 'em andamento'}`;
   }
   if (v.status === 'fim') return `🏆 Campeão: <b>${esc((v.podio || {})[1] || '?')}</b>`;
   return 'Sem jogadores suficientes nesta semana. Na segunda começa outro!';
@@ -106,22 +106,22 @@ function desenharSemanal(j) {
     if (mj) {
       corpo += `<div class="cs-meu">
         <p>Seu confronto: <b>${esc(mj.fase)}${mj.terceiro ? ' (3º lugar)' : ''}</b> contra <b>${esc(mj.rival)}</b>${mj.md3 ? ` · série ${mj.eu_vit} × ${mj.ele_vit} (melhor de 3)` : ''}</p>
-        ${mj.pode ? `<button class="principal tn-bt" id="cs-jogar">${mj.jogando ? '▶ Voltar para a partida' : mj.md3 && mj.eu_vit + mj.ele_vit > 0 ? `⚔ Jogar a partida ${mj.eu_vit + mj.ele_vit + 1}` : '⚔ Jogar'}</button><div id="cs-espera" class="tn-espera"></div>`
-          : `<p class="sub">A fase abre ${csQuando(mj.abre)}. Volte nesse horário para jogar.</p>`}
-        <p class="sub">Os dois precisam apertar Jogar ao mesmo tempo. Quem não jogar até o prazo perde por W.O.</p></div>`;
+        <p class="sub">${mj.eu_vit + mj.ele_vit ? 'Próxima partida da série: voltem ao lobby' : `Partida às <b>${csQuando(mj.horario)}</b> · o lobby abre ${csQuando(mj.abre)}`}.
+          Os dois precisam estar aqui até <b>${csQuando(mj.limite)}</b>; quem não estiver perde por W.O.</p>
+        <div id="cs-lobby" class="cs-lobby">${mj.jogando ? '<button class="principal tn-bt" id="cs-voltar">▶ Voltar para a partida</button>' : '<p class="sub">Conectando ao lobby...</p>'}</div></div>`;
     }
     const sab = j.fases.filter((f) => f.dia === 'sab');
     const dom = j.fases.filter((f) => f.dia === 'dom');
     if (sab.length) {
       corpo += `<h3>Sábado · jogo único, sorteio a cada fase</h3>${sab.map((f) => `<details class="painel cs-fase ${f.atual ? 'atual' : ''}" ${f.atual || (!f.jogos.length ? '' : sab.every((x) => !x.atual) && f === sab[sab.length - 1]) ? 'open' : ''}>
-        <summary><b>${esc(f.nome)}</b> <small>até ${csQuando(f.prazo)} · ${f.jogos.filter((g) => !g.direto).length || '—'} confrontos${f.jogos.some((g) => g.direto) ? ` · ${f.jogos.filter((g) => g.direto).length} passam direto` : ''}</small></summary>
+        <summary><b>${esc(f.nome)}</b> <small>às ${csQuando(f.horario)} · ${f.jogos.filter((g) => !g.direto).length || '—'} confrontos${f.jogos.some((g) => g.direto) ? ` · ${f.jogos.filter((g) => g.direto).length} passam direto` : ''}</small></summary>
         <div class="cs-duelos grade-duelos">${f.jogos.filter((g) => !g.direto).map((g) => csDuelo(g, false)).join('') || '<p class="sub">O sorteio sai quando a fase anterior terminar.</p>'}</div>
         ${f.jogos.some((g) => g.direto) ? `<p class="sub">Passam direto (melhores da tabela): ${f.jogos.filter((g) => g.direto).map((g) => esc(g.a.nome)).join(', ')}</p>` : ''}
       </details>`).join('')}`;
     }
     if (dom.length) {
       corpo += `<h3>Domingo · melhor de 3</h3><div class="tn-chave cs-chave">${dom.map((f) => `<div class="tn-fase ${f.atual ? 'atual' : ''}">
-        <h4>${esc(f.nome)}<small>até ${csQuando(f.prazo)}</small></h4>
+        <h4>${esc(f.nome)}<small>às ${csQuando(f.horario)}</small></h4>
         <div class="tn-jogos">${f.jogos.length ? f.jogos.map((g) => csDuelo(g, true)).join('') : '<div class="cs-duelo vazio">—</div>'.repeat(Math.max(1, Math.round((f.nome.startsWith('Quartas') ? 4 : f.nome.startsWith('Semi') ? 2 : 1))))}</div></div>`).join('')}
         <div class="tn-fase tn-final"><h4>🏆 Campeão</h4><div class="tn-jogos"><div class="tn-trofeu">${j.podio && j.podio[1] ? esc(j.podio[1]) : '?'}</div></div></div></div>`;
     }
@@ -134,15 +134,40 @@ function desenharSemanal(j) {
     </div>${corpo}</section>`;
   const bt = (id, fn) => { const b = tela.querySelector(id); if (b) b.onclick = async () => { b.disabled = true; try { await fn(b); } catch (e) { aviso(e.message); b.disabled = false; } }; };
   bt('#cs-adiantar', async (b) => { if (!certeza(b)) { b.disabled = false; return; } desenharSemanal(await api('semanal', 'adiantar', {})); });
-  bt('#cs-jogar', async () => {
-    const tentar = async () => {
-      const r = await api('semanal', 'jogar', {});
-      if (r.partida) { location.hash = '#partida/' + r.partida; return; }
-      const e = tela.querySelector('#cs-espera');
-      if (!e || !e.isConnected) return; // saiu da tela: para de esperar
-      e.innerHTML = `⏳ Esperando <b>${esc(j.meu_jogo.rival)}</b> ficar pronto... Deixe esta tela aberta.`;
-      setTimeout(() => tentar().catch((x) => aviso(x.message)), 3000);
-    };
-    await tentar();
-  });
+  const voltar = tela.querySelector('#cs-voltar');
+  if (voltar) voltar.onclick = () => csLobby(j, true);
+  if (j.meu_jogo && !j.meu_jogo.jogando) csLobby(j);
+}
+
+// Lobby do confronto: enquanto a tela está aberta, avisa a presença a cada 3 s. Com os dois aqui, a partida é marcada
+// para 2 minutos depois (dá para trocar o deck) e começa sozinha.
+let csDecks = null;
+async function csLobby(j, entrar) {
+  const caixa = tela.querySelector('#cs-lobby');
+  if (!caixa || !caixa.isConnected) return; // saiu da tela: sai do lobby
+  let r;
+  try { r = await api('semanal', 'lobby', {}); } catch (e) { caixa.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  if (r.partida) { location.hash = '#partida/' + r.partida; return; }
+  if (r.lobby === 'fim') { telaSemanal(); return; }
+  if (r.lobby === 'fechado') {
+    caixa.innerHTML = `<p>🕒 O lobby abre ${csQuando(r.abre)}. Deixe esta tela aberta ou volte nesse horário.</p>`;
+  } else {
+    const falta = r.inicio ? Math.max(0, r.inicio - r.agora) : null;
+    const relogio = r.inicio ? `${Math.floor(falta / 60)}:${String(falta % 60).padStart(2, '0')}` : '';
+    if (r.inicio && caixa.querySelector('#cs-falta')) { // só atualiza o relógio (não fecha a lista de decks aberta)
+      caixa.querySelector('#cs-falta').textContent = relogio;
+      setTimeout(() => csLobby(j), 1000);
+      return;
+    }
+    if (!r.inicio) csDecks = null;
+    if (r.inicio && !csDecks) { try { csDecks = await api('colecao', 'decks', { _get: {} }); } catch (e) { csDecks = null; } }
+    caixa.innerHTML = r.inicio
+      ? `<p class="cs-conta">⚔️ Partida marcada! Começa em <b id="cs-falta">${relogio}</b></p>
+         ${csDecks ? `<label>🃏 Deck da partida <select id="cs-deck">${csDecks.decks.map((d) => `<option value="${d.slot}" ${d.ativo ? 'selected' : ''} ${d.valido ? '' : 'disabled'}>${esc(d.nome)}${d.valido ? ` · força ${d.forca}` : ' (incompleto)'}</option>`).join('')}</select></label>` : ''}`
+      : `<p>✅ Você está no lobby. ${r.rival_aqui ? 'O rival também!' : `Esperando <b>${esc(j.meu_jogo.rival)}</b> chegar...`}</p>
+         <p class="sub">Quando os dois estiverem aqui, a partida começa 2 minutos depois (tempo para escolher o deck).</p>`;
+    const sel = caixa.querySelector('#cs-deck');
+    if (sel) sel.onchange = async () => { try { csDecks = await api('colecao', 'ativar_deck', { slot: +sel.value }); aviso('Deck trocado!', 'ok'); } catch (e) { aviso(e.message); } };
+  }
+  setTimeout(() => csLobby(j), r.inicio ? 1000 : 3000);
 }

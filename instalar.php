@@ -126,6 +126,10 @@ try {
     if (!in_array('pago', $pdo->query('SHOW COLUMNS FROM torneio_inscritos')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE torneio_inscritos ADD COLUMN pago INT NULL');
     }
+    $colsSj = $pdo->query('SHOW COLUMNS FROM semanal_jogos')->fetchAll(PDO::FETCH_COLUMN); // campeonato semanal: horário marcado
+    if (!in_array('horario', $colsSj, true)) {
+        $pdo->exec('ALTER TABLE semanal_jogos ADD COLUMN horario INT NOT NULL DEFAULT 0, ADD COLUMN inicio INT NULL');
+    }
     $colsEt = $pdo->query('SHOW COLUMNS FROM eventos_tema')->fetchAll(PDO::FETCH_COLUMN);
     foreach (['crossover' => 'TINYINT(1) NOT NULL DEFAULT 0', 'ficha_nome' => "VARCHAR(30) NOT NULL DEFAULT ''", 'ficha_emblema' => "VARCHAR(8) NOT NULL DEFAULT ''"] as $col => $tipo) {
         if (!in_array($col, $colsEt, true)) {

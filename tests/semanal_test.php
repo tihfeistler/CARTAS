@@ -67,7 +67,9 @@ ok(array_column($p80, 'nome') === ['Preliminar', 'Fase de 64', 'Fase de 32', 'Oi
     '80 classificados: Preliminar, 64, 32, oitavas (sábado), quartas, semi, final + 3º (domingo)');
 ok(array_column($p80, 'dia') === ['sab', 'sab', 'sab', 'sab', 'dom', 'dom', 'dom'], '80: as 4 primeiras no sábado, as 3 últimas no domingo');
 ok(array_column($p80, 'vitorias') === [1, 1, 1, 1, 2, 2, 2], 'sábado jogo único, domingo melhor de 3');
-ok($p80[0]['prazo'] === $ts('2020-01-11 13:00') && $p80[3]['prazo'] === $ts('2020-01-11 22:00') && $p80[6]['prazo'] === $ts('2020-01-12 22:00'), 'prazos: sábado 13h..22h, final domingo 22h');
+ok(array_column($p80, 'horario') === [$ts('2020-01-11 13:00'), $ts('2020-01-11 15:00'), $ts('2020-01-11 17:00'), $ts('2020-01-11 19:00'),
+    $ts('2020-01-12 14:00'), $ts('2020-01-12 16:00'), $ts('2020-01-12 18:00')], 'horários: sábado 13h, 15h, 17h, 19h; domingo 14h, 16h, 18h');
+ok($p80[0]['abre'] === $ts('2020-01-11 12:50') && $p80[0]['prazo'] === $ts('2020-01-11 13:30'), 'lobby abre 12h50, tolerância até 13h30');
 ok(empty($p80[4]['chave']) && !empty($p80[5]['chave']) && !empty($p80[6]['terceiro']), 'quartas sorteadas, semi em chave fixa, final com 3º lugar');
 ok($nomes(128) === ['Fase de 128', 'Fase de 64', 'Fase de 32', 'Oitavas de final', 'Quartas de final', 'Semifinal', 'Final e 3º lugar'], '128: sem preliminar');
 ok($nomes(8) === ['Quartas de final', 'Semifinal', 'Final e 3º lugar'], '8: começa direto nas quartas de domingo');
@@ -132,7 +134,9 @@ foreach ($ids as $i => $u) {
     $pt->execute([$sem, $u, 300 - 3 * $i, 100 - $i, 100]); // posição i+1
 }
 db()->prepare('INSERT INTO semanal (semana) VALUES (?)')->execute([$sem]);
-cs_avancar($sem);
+for ($i = 0; $i < 10 && cs_carregar($sem)['status'] !== 'fim'; $i++) {
+    cs_avancar($sem, true); // admin "encerrar a fase agora": W.O. em quem não jogou, fase por fase
+}
 $sx = cs_carregar($sem);
 $f1 = cs_jogos($sem, 1);
 $duelos = array_values(array_filter($f1, fn($j) => $j['b'] !== null));
@@ -173,12 +177,12 @@ $f1 = cs_jogos($sem, 1);
 ok($nc === 128 && count($f1) === 64 && !array_filter($f1, fn($j) => $j['b'] === null), '130 pontuaram: 128 classificados, Fase de 128 com 64 jogos, ninguém passa direto');
 ok(!in_array($ids130[128], array_merge(array_column($f1, 'a'), array_column($f1, 'b')), true), 'o 129º fica de fora');
 
-// ---------- Domingo pela API: final e 3º lugar em melhor de 3 ----------
+// ---------- Domingo pela API: lobby, 2 min para o deck, MD3 e W.O. por não aparecer ----------
 $sem = cs_semana();
 apagar_semana($sem);
-$plano = [['nome' => 'Final e 3º lugar', 'dia' => 'dom', 'jogadores' => 2, 'abre' => time() - 60, 'prazo' => time() + 3600, 'vitorias' => 2, 'terceiro' => true]];
+$plano = [['nome' => 'Final e 3º lugar', 'dia' => 'dom', 'jogadores' => 2, 'horario' => time() - 60, 'abre' => time() - 660, 'prazo' => time() + 1740, 'vitorias' => 2, 'terceiro' => true]];
 db()->prepare("INSERT INTO semanal (semana, status, fase, plano) VALUES (?, 'mata', 1, ?)")->execute([$sem, json_encode($plano)]);
-transacao(fn($pdo) => cs_gravar_jogos($pdo, $sem, 1, [[$A['id'], $B['id']], [$C['id'], $D['id'], true]]));
+transacao(fn($pdo) => cs_gravar_jogos($pdo, $sem, 1, [[$A['id'], $B['id']], [$C['id'], $D['id'], true]], time() - 60));
 $mA = moedas($A['id']);
 $v = chamar($E['jar'], 'semanal', 'vitrine', null)['vitrine'];
 ok($v['status'] === 'mata' && !$v['participa'] && count($v['jogos']) === 2, 'vitrine aparece para todos (E não participa)');
@@ -187,33 +191,49 @@ ok($r['ok'] && $r['admin'], 'o admin entra na tela mesmo sem participar');
 db()->prepare('UPDATE usuarios SET admin = 0 WHERE id = ?')->execute([$E['id']]);
 $r = chamar($E['jar'], 'semanal', 'tela', null);
 ok(!$r['ok'] && str_contains($r['erro'], 'mata-mata'), 'quem não está no mata-mata não entra na tela');
-ok(!chamar($E['jar'], 'semanal', 'jogar', [])['ok'], 'quem não está no mata-mata não joga');
+ok(!chamar($E['jar'], 'semanal', 'lobby', [])['ok'], 'quem não está no mata-mata não entra no lobby');
 $t = chamar($A['jar'], 'semanal', 'tela', null);
 ok($t['ok'] && $t['meu_jogo']['md3'] && $t['meu_jogo']['rival'] === "CsB$s", 'A vê o confronto da final (MD3) contra B');
-$r = chamar($A['jar'], 'semanal', 'jogar', []);
-ok(!empty($r['esperando']), 'A fica pronto e espera B');
-$r = chamar($B['jar'], 'semanal', 'jogar', []);
-ok(!empty($r['partida']), 'B fica pronto: a partida 1 começa');
+$jogoAB = fn() => cs_jogos($sem, 1)[0];
+$hora = fn(int $jogo) => db()->prepare("UPDATE semanal_jogos SET inicio = ? WHERE semana = ? AND fase = 1 AND jogo = ?")->execute([time() - 1, $sem, $jogo]);
+$r = chamar($A['jar'], 'semanal', 'lobby', []);
+ok($r['lobby'] === 'aberto' && !$r['rival_aqui'] && $r['inicio'] === null, 'A entra no lobby e espera B');
+$r = chamar($B['jar'], 'semanal', 'lobby', []);
+ok($r['rival_aqui'] && $r['inicio'] >= time() + 115 && $r['inicio'] <= time() + 121, 'B chega: a partida é marcada para 2 minutos depois (tempo do deck)');
+ok(empty(chamar($A['jar'], 'semanal', 'lobby', [])['partida']), 'antes dos 2 minutos a partida não começa');
+$hora(1); // passaram os 2 minutos
+$r = chamar($A['jar'], 'semanal', 'lobby', []);
+ok(!empty($r['partida']), 'na hora marcada a partida começa');
 $p1 = (int)$r['partida'];
+ok((int)(chamar($B['jar'], 'semanal', 'lobby', [])['partida'] ?? 0) === $p1, 'B cai na mesma partida');
 $vis = chamar($B['jar'], 'partida', 'estado', null, ['id' => $p1])['partida'] ?? [];
 ok(($vis['semanal']['md3'] ?? false) && str_contains($vis['semanal']['fase'] ?? '', 'jogo 1'), 'a partida mostra "Final · jogo 1" (MD3)');
-terminar($p1, 1); // j1 = B (quem completou o par), B vence a 1ª
-$j = cs_jogos($sem, 1)[0];
-ok($j['vit_b'] === 1 && $j['vit_a'] === 0 && $j['vencedor'] === null && $j['pronto_a'] === null, 'série 0 x 1 para B, ninguém pronto, ainda sem vencedor');
+terminar($p1, 2); // j1 = A, j2 = B: B vence a 1ª
+$j = $jogoAB();
+ok($j['vit_b'] === 1 && $j['vit_a'] === 0 && $j['vencedor'] === null && $j['pronto_a'] === null && $j['inicio'] === null && $j['horario'] >= time() - 5,
+    'série 0 x 1 para B; os dois voltam ao lobby para a próxima (10 min de tolerância)');
 foreach ([2, 3] as $n) { // A vence as duas seguintes
-    chamar($A['jar'], 'semanal', 'jogar', []);
-    $pid = (int)(chamar($B['jar'], 'semanal', 'jogar', [])['partida'] ?? 0);
-    terminar($pid, 2); // j1 = B, j2 = A
+    chamar($A['jar'], 'semanal', 'lobby', []);
+    chamar($B['jar'], 'semanal', 'lobby', []);
+    $hora(1);
+    $pid = (int)(chamar($B['jar'], 'semanal', 'lobby', [])['partida'] ?? 0);
+    terminar($pid, 1);
 }
-$j = cs_jogos($sem, 1)[0];
+$j = $jogoAB();
 ok($j['vit_a'] === 2 && $j['vit_b'] === 1 && $j['vencedor'] === $A['id'], 'A vira a série 2 x 1 e é campeão');
 ok(chamar($B['jar'], 'semanal', 'tela', null)['ok'], 'na última fase o vice ainda entra na tela (para ver o 3º lugar)');
-// 3º lugar: C vence 2 x 0
-foreach ([1, 2] as $n) {
-    chamar($C['jar'], 'semanal', 'jogar', []);
-    $pid = (int)(chamar($D['jar'], 'semanal', 'jogar', [])['partida'] ?? 0);
-    terminar($pid, 2); // j1 = D, j2 = C
-}
+// 3º lugar: lobby ainda fechado; depois só C aparece e D perde por W.O. quando passa a tolerância
+db()->prepare('UPDATE semanal_jogos SET horario = ? WHERE semana = ? AND fase = 1 AND jogo = 2')->execute([time() + 3600, $sem]);
+$r = chamar($C['jar'], 'semanal', 'lobby', []);
+ok($r['lobby'] === 'fechado' && $r['abre'] === $r['horario'] - 600, 'antes de 10 min da hora o lobby está fechado');
+db()->prepare('UPDATE semanal_jogos SET horario = ? WHERE semana = ? AND fase = 1 AND jogo = 2')->execute([time() - 60, $sem]);
+chamar($C['jar'], 'semanal', 'lobby', []);
+cs_avancar($sem);
+ok(cs_jogos($sem, 1)[1]['vencedor'] === null, 'dentro da tolerância ninguém perde por W.O.');
+db()->prepare('UPDATE semanal_jogos SET horario = ? WHERE semana = ? AND fase = 1 AND jogo = 2')->execute([time() - 31 * 60, $sem]);
+cs_avancar($sem);
+$j3 = cs_jogos($sem, 1)[1];
+ok($j3['vencedor'] === $C['id'] && $j3['wo'], 'passaram os 30 min: D não apareceu e perde por W.O.');
 $v = chamar($A['jar'], 'semanal', 'vitrine', null)['vitrine'];
 ok($v['status'] === 'fim' && $v['podio'] == [1 => "CsA$s", 2 => "CsB$s", 3 => "CsC$s", 4 => "CsD$s"], 'pódio: A campeão, B vice, C 3º, D 4º');
 ok(moedas($A['id']) - $mA >= 5000, 'A recebeu o prêmio de campeão');
