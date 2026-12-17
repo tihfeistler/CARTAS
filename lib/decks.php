@@ -46,7 +46,7 @@ function dk_lista(int $uid): array
 {
     dk_migrar($uid);
     [$total, $ativo] = dk_info($uid);
-    $st = db()->prepare('SELECT slot, nome, cartas FROM decks_salvos WHERE usuario_id = ?');
+    $st = db()->prepare('SELECT slot, nome, cartas, verso, arena FROM decks_salvos WHERE usuario_id = ?');
     $st->execute([$uid]);
     $salvos = [];
     foreach ($st as $r) {
@@ -70,6 +70,7 @@ function dk_lista(int $uid): array
         }
         $lista[] = ['slot' => $i, 'nome' => $salvos[$i]['nome'] ?? "Deck $i", 'cartas' => $ids, 'vazio' => !$ids,
             'valido' => $erro === null, 'erro' => $erro, 'ativo' => $i === $ativo, 'capa' => $capa,
+            'verso' => $salvos[$i]['verso'] ?? null, 'arena' => $salvos[$i]['arena'] ?? null,
             'forca' => $ids ? (int)round(100 * $poder / max(1, count($ids)) / count(atributos())) : 0];
     }
     return $lista;
@@ -79,7 +80,42 @@ function dk_resposta(int $uid): array
 {
     [$total, $ativo] = dk_info($uid);
     return ['decks' => dk_lista($uid), 'ativo' => $ativo, 'espacos' => $total, 'max' => (int)dk_cfg()['max'],
-        'preco_espaco' => dk_preco_espaco($uid)];
+        'preco_espaco' => dk_preco_espaco($uid), 'visual' => dk_visuais($uid)];
+}
+
+/** Versos e arenas que o jogador tem (para escolher por deck) e a escolha geral da Loja (o "padrão"). */
+function dk_visuais(int $uid): array
+{
+    require_once __DIR__ . '/visual.php';
+    $esc = visual_escolha($uid);
+    $meus = fn($tipo) => array_values(array_intersect_key(visual_itens($tipo), array_flip(visual_meus($uid, $tipo))));
+    return ['versos' => $meus('verso'), 'arenas' => $meus('arena'), 'padrao' => ['verso' => $esc['verso'], 'arena' => $esc['arena']]];
+}
+
+/** Verso e/ou arena de um deck. null ou '' = usar o da Loja; arena 'aleatoria' = uma das suas, sorteada por partida. */
+function dk_visual(int $uid, int $slot, array $mudar): void
+{
+    require_once __DIR__ . '/visual.php';
+    dk_migrar($uid);
+    dk_slot_ok($uid, $slot);
+    $sets = [];
+    $vals = [];
+    foreach (['verso', 'arena'] as $tipo) {
+        if (!array_key_exists($tipo, $mudar)) {
+            continue;
+        }
+        $id = $mudar[$tipo] === null ? '' : (string)$mudar[$tipo];
+        if ($id !== '' && !($tipo === 'arena' && $id === 'aleatoria') && !in_array($id, visual_meus($uid, $tipo), true)) {
+            falhar($tipo === 'verso' ? 'Você ainda não tem este verso.' : 'Você ainda não tem esta arena.');
+        }
+        $sets[] = "$tipo = ?";
+        $vals[] = $id === '' ? null : $id;
+    }
+    if (!$sets) {
+        return;
+    }
+    db()->prepare("INSERT IGNORE INTO decks_salvos (usuario_id, slot, nome, cartas) VALUES (?, ?, ?, '[]')")->execute([$uid, $slot, "Deck $slot"]);
+    db()->prepare('UPDATE decks_salvos SET ' . implode(', ', $sets) . ' WHERE usuario_id = ? AND slot = ?')->execute([...$vals, $uid, $slot]);
 }
 
 function dk_slot_ok(int $uid, int $slot): void

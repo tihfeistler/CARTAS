@@ -82,6 +82,9 @@ try {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN deck_ativo TINYINT NOT NULL DEFAULT 1');
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN deck_extras TINYINT NOT NULL DEFAULT 0');
     }
+    if (!in_array('verso', $pdo->query('SHOW COLUMNS FROM decks_salvos')->fetchAll(PDO::FETCH_COLUMN), true)) { // verso e arena por deck
+        $pdo->exec('ALTER TABLE decks_salvos ADD COLUMN verso VARCHAR(30) NULL AFTER cartas, ADD COLUMN arena VARCHAR(30) NULL AFTER verso');
+    }
     if (!in_array('estrelas', $pdo->query('SHOW COLUMNS FROM colecao')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE colecao ADD COLUMN estrelas TINYINT NOT NULL DEFAULT 1 AFTER quantidade');
     }

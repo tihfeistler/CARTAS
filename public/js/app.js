@@ -414,12 +414,88 @@ async function telaDeck(arg) {
     $('#dk-usar').disabled = mudou || !d.valido;
     $('#dk-usar').title = mudou ? 'Salve o deck antes' : d.valido ? '' : 'Complete e salve o deck antes';
   };
+  // Verso e arena deste deck (null = os escolhidos na Loja). info.visual: os que o jogador tem e o padrão da Loja.
+  const viradas = new Set();
+  const vis = () => info.visual || { versos: [], arenas: [], padrao: { verso: 'kame', arena: 'aleatoria' } };
+  const KAME = { id: 'kame', nome: 'Kame', icone: '🐢', desenho: true };
+  const versoItem = (id) => vis().versos.find((v) => v.id === id) || (id === 'kame' ? KAME : null);
+  const versoDoDeck = () => versoItem(atual().verso || vis().padrao.verso) || versoItem(vis().padrao.verso) || KAME;
+  const arenaDoDeck = () => atual().arena || vis().padrao.arena || 'aleatoria';
+  const arenaMini = (id) => {
+    if (id === 'aleatoria') return '<div class="vis-arena aleatoria"><span>🎲</span></div>';
+    const a = vis().arenas.find((x) => x.id === id);
+    if (!a) return '<div class="vis-arena aleatoria"><span>🎲</span></div>';
+    return `<div class="vis-arena partida-mini${semDesenho(a) ? ' sem-desenho' : ''}" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : semDesenho(a) ? `style="background:${fundoReserva(a, 'arena')}"` : ''}><span>${esc(a.icone)}</span></div>`;
+  };
+  const arenaNome = (id) => (id === 'aleatoria' ? '🎲 Aleatória' : (vis().arenas.find((x) => x.id === id) || { nome: id }).nome);
+  const visualDeck = () => {
+    const d = atual();
+    const v = versoDoDeck();
+    const a = arenaDoDeck();
+    const todas = deck.length > 0 && deck.every((id) => viradas.has(id));
+    $('#dk-visual').innerHTML = `
+      <button class="dkv-item" data-dkv="verso" title="Escolher o verso das cartas deste deck">
+        <span class="dkv-previa verso">${versoHTML('', v)}</span>
+        <span class="dkv-txt"><small>Verso das cartas</small><b>${esc(v.icone || '')} ${esc(v.nome)}</b><i>${d.verso ? 'só deste deck' : 'o da Loja'} · trocar</i></span></button>
+      <button class="dkv-item" data-dkv="arena" title="Escolher a arena (fundo da partida) deste deck">
+        <span class="dkv-previa arena">${arenaMini(a)}</span>
+        <span class="dkv-txt"><small>Arena</small><b>${esc(arenaNome(a))}</b><i>${d.arena ? 'só deste deck' : 'a da Loja'} · trocar</i></span></button>
+      <button class="dkv-virar" id="dk-virar" ${deck.length ? '' : 'disabled'} title="Vira todas as cartas para ver o verso (ou clique numa carta)">🔄 ${todas ? 'Ver a frente' : 'Ver o verso'}</button>`;
+  };
+  // Janela para escolher o verso ou a arena do deck: "o da Loja" + os que o jogador tem.
+  const escolherVisualDeck = (tipo) => {
+    const d = atual();
+    const atualId = d[tipo] || '';
+    const pad = vis().padrao[tipo];
+    const opcoes = tipo === 'verso'
+      ? [{ id: '', nome: 'O da Loja', sub: (versoItem(pad) || KAME).nome, previa: versoHTML('', versoItem(pad) || KAME) },
+        ...vis().versos.map((v) => ({ id: v.id, nome: `${v.icone || ''} ${v.nome}`, sub: v.anime || '', previa: versoHTML('', v) }))]
+      : [{ id: '', nome: 'A da Loja', sub: arenaNome(pad), previa: arenaMini(pad) },
+        { id: 'aleatoria', nome: '🎲 Aleatória', sub: 'uma das suas, sorteada', previa: arenaMini('aleatoria') },
+        ...vis().arenas.map((a) => ({ id: a.id, nome: a.nome, sub: a.anime || '', previa: arenaMini(a.id) }))];
+    const div = document.createElement('div');
+    div.id = 'dkv-janela';
+    div.innerHTML = `<div class="dkv-caixa">
+      <div class="dke-topo"><h3>${tipo === 'verso' ? '🎴 Verso das cartas' : '🏟️ Arena'} de <b>${esc(d.nome)}</b></h3><button class="dke-x" data-dkv-fechar title="Fechar">✕</button></div>
+      <p class="sub">${tipo === 'verso' ? 'As costas das suas cartas nas partidas com este deck. O rival vê.' : 'O fundo da partida quando é a sua vez de escolher o atributo, jogando com este deck.'}
+        "${tipo === 'verso' ? 'O' : 'A'} da Loja" segue o que você escolheu na Loja. <a href="#loja/${tipo}" data-dkv-fechar>Comprar mais na Loja</a></p>
+      <div class="visuais-grade ${tipo === 'verso' ? 'versos' : ''} dkv-grade">${opcoes.map((o) => `<button class="vis-item dkv-op ${o.id === atualId ? 'usando' : ''}" data-dkv-id="${esc(o.id)}">
+        ${o.previa}<b>${esc(o.nome)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}${o.id === atualId ? '<span class="ok">✓ Neste deck</span>' : ''}</button>`).join('')}</div>
+    </div>`;
+    document.body.appendChild(div);
+    document.body.classList.add('sem-rolar');
+    const fechar = () => { div.remove(); document.body.classList.remove('sem-rolar'); document.removeEventListener('keydown', esc_); };
+    const esc_ = (e) => { if (e.key === 'Escape') fechar(); };
+    document.addEventListener('keydown', esc_);
+    div.onclick = async (e) => {
+      if (e.target === div || e.target.closest('[data-dkv-fechar]')) return fechar();
+      const op = e.target.closest('[data-dkv-id]');
+      if (!op) return;
+      try {
+        info = await api('colecao', 'visual_deck', { slot, [tipo]: op.dataset.dkvId });
+        fechar();
+        if (tipo === 'verso') { deck.forEach((id) => viradas.add(id)); } // mostra o verso novo nas cartas
+        desenhar();
+        aviso(tipo === 'verso' ? 'Verso do deck trocado!' : 'Arena do deck trocada!', 'ok');
+      } catch (er) { aviso(er.message); }
+    };
+  };
+  const virar = (el, i = 0) => { // vira com animação (a classe .virando deixa a volta lenta mesmo com o mouse em cima)
+    el.style.setProperty('--atraso', i * 45 + 'ms');
+    el.classList.add('virando');
+    el.classList.toggle('virada', viradas.has(el.dataset.virar));
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('virando'), 700 + i * 45);
+  };
   const desenhar = () => {
     $('#deck-cont').textContent = `${deck.length}/${tam}`;
     // as 12 vagas: as cartas do deck (✕ tira) e molduras com "+" que abrem a janela de escolher
-    $('#no-deck').innerHTML = deck.map((id) => { const b = bonusCartaDeck(id, deck); return `<div class="dk-slot">${cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })}${b ? `<span class="dk-bonus" title="Bônus de composição desta carta">+${b}%</span>` : ''}<button class="dk-tirar" data-tirar="${esc(id)}" title="Tirar do deck">✕</button></div>`; }).join('')
+    const vs = versoDoDeck();
+    // cada carta tem frente e verso: clicar vira (o verso é o escolhido para este deck)
+    $('#no-deck').innerHTML = deck.map((id) => { const b = bonusCartaDeck(id, deck); return `<div class="dk-slot"><div class="dk-faces${viradas.has(id) ? ' virada' : ''}" data-virar="${esc(id)}" title="Clique para virar a carta">${cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })}${versoHTML('', vs)}</div>${b ? `<span class="dk-bonus" title="Bônus de composição desta carta">+${b}%</span>` : ''}<button class="dk-tirar" data-tirar="${esc(id)}" title="Tirar do deck">✕</button></div>`; }).join('')
       + Array.from({ length: Math.max(0, tam - deck.length) }, (_, i) => `<button class="dk-vaga" data-vaga title="Adicionar cartas"><span>+</span><small>${deck.length + i + 1}/${tam}</small></button>`).join('');
     $('#sinergia').innerHTML = painelDeckHTML(deck);
+    visualDeck();
     $('#salvar-deck').disabled = deck.length !== tam;
     $('#dk-status').textContent = mudou ? '● Alterações não salvas' : '';
     $('#dk-status').className = 'dk-status ' + (mudou ? 'ruim' : 'ok');
@@ -437,6 +513,7 @@ async function telaDeck(arg) {
         <button id="dk-usar">✓ Usar nas partidas</button><span id="dk-status" class="dk-status"></span>
       </div>
     </div>
+    <div id="dk-visual" class="dk-visual"></div>
     <div id="sinergia"></div><div id="no-deck" class="grade dk-vagas"></div>
   </section>`;
   tela.onclick = async (ev) => {
@@ -458,14 +535,31 @@ async function telaDeck(arg) {
       } catch (e) { aviso(e.message); }
       return;
     }
+    const dkv = ev.target.closest('[data-dkv]');
+    if (dkv) return escolherVisualDeck(dkv.dataset.dkv);
+    if (ev.target.closest('#dk-virar')) {
+      const todas = deck.every((id) => viradas.has(id));
+      deck.forEach((id) => (todas ? viradas.delete(id) : viradas.add(id)));
+      document.querySelectorAll('#no-deck .dk-faces').forEach((el, i) => virar(el, i));
+      visualDeck();
+      return;
+    }
     const tirar = ev.target.closest('[data-tirar]');
     if (tirar) {
+      viradas.delete(tirar.dataset.tirar);
       deck = deck.filter((x) => x !== tirar.dataset.tirar);
       mudou = true;
       desenhar();
       return;
     }
-    if (ev.target.closest('[data-vaga]')) escolherCartasDeck();
+    if (ev.target.closest('[data-vaga]')) return escolherCartasDeck();
+    const face = ev.target.closest('[data-virar]');
+    if (face && !ev.target.closest('[data-ampliar]')) {
+      const id = face.dataset.virar;
+      if (viradas.has(id)) viradas.delete(id); else viradas.add(id);
+      virar(face);
+      visualDeck();
+    }
   };
   // Janela por cima com as cartas que ficam de fora: filtros, toca em várias e adiciona todas de uma vez.
   const forca = (c) => Object.values(c.valores || {}).reduce((a, b) => a + b, 0);

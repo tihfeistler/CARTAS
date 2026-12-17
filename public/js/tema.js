@@ -13,8 +13,10 @@
   };
   document.addEventListener('pointermove', (e) => {
     if (!pode.matches || calmo.matches) return soltar();
-    const c = e.target.closest && e.target.closest('.carta');
-    if (!c || c.classList.contains('verso') || c.closest('.partida, .partida-mini, .lb-cartas, .lobby-hero, #dke-lista, .pfx-palco')) return soltar();
+    // na montagem do deck a carta tem frente e verso (.dk-faces): inclina o conjunto, para valer também virada
+    const f = e.target.closest && e.target.closest('.dk-faces');
+    const c = f || (e.target.closest && e.target.closest('.carta'));
+    if (!c || (!f && c.classList.contains('verso')) || c.closest('.partida, .partida-mini, .lb-cartas, .lobby-hero, #dke-lista, .pfx-palco')) return soltar();
     if (c !== atual) { soltar(); atual = c; c.classList.add('inclina'); }
     const r = c.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -54,7 +56,7 @@
     if (!sec || sec.classList.contains('partida')) return;
     sec.classList.remove('tema-entra'); void sec.offsetWidth; sec.classList.add('tema-entra');
     // cartas da grade entram uma a uma (só as primeiras, para não pesar)
-    sec.querySelectorAll('.grade > .carta, .grade > * > .carta, .pacotes > .pacote, .lb-modos > .lb-modo').forEach((c, i) => {
+    sec.querySelectorAll('.grade > .carta, .grade > * > .carta, .grade > * > .dk-faces, .pacotes > .pacote, .lb-modos > .lb-modo').forEach((c, i) => {
       if (i < 24) { c.style.setProperty('--i', i); c.classList.add('tema-surge'); }
     });
   };
