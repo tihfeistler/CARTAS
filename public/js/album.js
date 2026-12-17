@@ -33,7 +33,7 @@ function desenharAlbum() {
       ${prontos ? `<b class="ok">${prontos} álbum(ns) completo(s) esperando o prêmio!</b>` : ''}</p>
       <div class="alb-abas">${Object.entries(ALB_TIPOS).map(([t, [ic, nome]]) => `<button data-alb-tipo="${t}" class="discreto ${ALB.tipo === t ? 'ativa' : ''}">${ic} ${nome} <small>${todos.filter((a) => a.tipo === t).length}</small></button>`).join('')}
         <select id="alb-escolha" title="Escolha o álbum">${escolhaHTML(lista)}</select>
-        <a class="alb-link" href="#colecao">← Coleção</a></div>
+        <a class="alb-link bt-txt" href="#colecao">← Coleção</a></div>
     </div>
     <div class="album-livro">${aberto ? livroHTML(aberto) : capaHTML(lista)}</div></section>`;
   tela.querySelectorAll('[data-alb-tipo]').forEach((b) => (b.onclick = () => { ALB.tipo = b.dataset.albTipo; ALB.aberto = null; ALB.folha = 0; desenharAlbum(); }));

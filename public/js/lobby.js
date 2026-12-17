@@ -178,7 +178,7 @@ function acaoLobby(modo) {
     corpo = '<p class="lb-txt">Um caminho por anime: 3 desafios e o chefe, a carta Mestre do anime. A 1ª vitória em cada fase paga moedas extras, e o chefe dá uma carta nova.</p>';
   } else if (modo === 'tutorial') {
     corpo = `<p class="lb-txt">Primeiro uma explicação rápida em páginas (a carta, a rodada, energia, golpes, a carta Mestre e os bônus), depois uma partida curta com o treinador, que mostra cada passo.${S.tutorialFeito ? '' : ` Na primeira vitória, <b>🪙 ${S.catalogo.premio_tutorial || 200} moedas</b>.`}</p>
-      <p class="lb-txt"><a href="#guia">📘 Ler o Guia do jogo</a> com todas as regras.</p>`;
+      <p class="lb-txt"><a class="bt-txt" href="#guia">📘 Ler o Guia do jogo</a> com todas as regras.</p>`;
   }
   const rotulo = { online: '⚔ JOGAR', ia: '▶ JOGAR', treino: '▶ TREINAR', sala: '＋ CRIAR SALA', historia: '▶ VER', tutorial: '▶ COMEÇAR' }[modo];
   caixa.innerHTML = `<div class="lb-modo-tit"><span>${m.icone}</span><div><small>Modo</small><h3>${m.nome}</h3></div></div>
@@ -351,7 +351,7 @@ async function lobbyAmigos() {
     const j = await api('amigos', 'lista', { _get: {} });
     if (!$('#lb-amigos')) return;
     const on = j.amigos.filter((a) => a.situacao === 'online');
-    l.innerHTML = `<small>${on.length ? 'Amigos online, convite direto:' : j.amigos.length ? 'Nenhum amigo online agora.' : 'Adicione amigos na aba <a href="#amigos">Amigos</a> para convidar direto.'}</small>
+    l.innerHTML = `<small>${on.length ? 'Amigos online, convite direto:' : j.amigos.length ? 'Nenhum amigo online agora.' : 'Adicione amigos na aba <a class="bt-txt" href="#amigos">Amigos</a> para convidar direto.'}</small>
       ${on.map((a) => `<button class="am-mini" data-cv-amigo="${a.id}">🟢 ${esc(a.nome)}</button>`).join('')}`;
     l.querySelectorAll('[data-cv-amigo]').forEach((b) => (b.onclick = async () => {
       b.disabled = true;

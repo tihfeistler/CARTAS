@@ -239,7 +239,7 @@ async function telaColecao() {
         <a class="botao bt-repetidas" href="#repetidas" title="Fundir, vender ao jogo, anunciar no Mercado ou trocar">♻️ Repetidas (${repetidas})</a>
       </div>
       ${filtroBuscaHTML()}
-      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>. Em <a href="#repetidas">♻️ Repetidas</a> você escolhe, carta por carta, entre fundir, vender ao jogo, anunciar no Mercado ou trocar.</p>
+      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>. Em <a class="bt-txt" href="#repetidas">♻️ Repetidas</a> você escolhe, carta por carta, entre fundir, vender ao jogo, anunciar no Mercado ou trocar.</p>
     </div>
     <div id="grade" class="grade"></div>
   </section>`;
@@ -458,7 +458,7 @@ async function telaDeck(arg) {
     div.innerHTML = `<div class="dkv-caixa">
       <div class="dke-topo"><h3>${tipo === 'verso' ? '🎴 Verso das cartas' : '🏟️ Arena'} de <b>${esc(d.nome)}</b></h3><button class="dke-x" data-dkv-fechar title="Fechar">✕</button></div>
       <p class="sub">${tipo === 'verso' ? 'As costas das suas cartas nas partidas com este deck. O rival vê.' : 'O fundo da partida quando é a sua vez de escolher o atributo, jogando com este deck.'}
-        "${tipo === 'verso' ? 'O' : 'A'} da Loja" segue o que você escolheu na Loja. <a href="#loja/${tipo}" data-dkv-fechar>Comprar mais na Loja</a></p>
+        "${tipo === 'verso' ? 'O' : 'A'} da Loja" segue o que você escolheu na Loja. <a class="bt-txt" href="#loja/${tipo}" data-dkv-fechar>Comprar mais na Loja</a></p>
       <div class="visuais-grade ${tipo === 'verso' ? 'versos' : ''} dkv-grade">${opcoes.map((o) => `<button class="vis-item dkv-op ${o.id === atualId ? 'usando' : ''}" data-dkv-id="${esc(o.id)}">
         ${o.previa}<b>${esc(o.nome)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}${o.id === atualId ? '<span class="ok">✓ Neste deck</span>' : ''}</button>`).join('')}</div>
     </div>`;
@@ -781,7 +781,7 @@ async function telaLoja(abaVisual) {
     <p class="sub">Use as moedas ganhas nas partidas para abrir pacotes.</p>
     ${destaqueHTML(j.destaque, true)}
     ${S.usuario.admin ? `<div class="filtros dq-admin"><label>Trocar o anime da semana (admin): <select id="dq-anime">${j.animes.map((a) => `<option ${a === j.destaque.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>` : ''}
-    ${evLoja.length ? `<p class="ev-loja-aviso">🎪 ${evLoja.map((e) => `<b>${esc(e.emblema)} ${esc(e.nome)}</b>`).join(', ')}: pacotes e itens do evento na aba <a href="#loja/evento">Evento</a>.</p>` : ''}
+    ${evLoja.length ? `<p class="ev-loja-aviso">🎪 ${evLoja.map((e) => `<b>${esc(e.emblema)} ${esc(e.nome)}</b>`).join(', ')}: pacotes e itens do evento na aba <a class="bt-txt" href="#loja/evento">Evento</a>.</p>` : ''}
     <div class="pacotes">${j.pacotes.filter((p) => !p.evento).map((p) => pacoteHTML(p, j)).join('')}
     </div>
     <div id="abertura"></div>
@@ -1644,7 +1644,7 @@ function fimDePartida(p, g) {
   $('#msg').innerHTML = `<div class="res grande ${g.fim.resultado}">${t}</div>
     <p>${esc(MOTIVOS[g.fim.motivo] || '')}</p>
     ${pr && pr.treino ? '<p>🏋️ Treino: não vale moedas, XP nem pontos.</p>' : pr && pr.sem_premio ? `<p>⚠️ ${esc(pr.sem_premio)}</p>` : pr ? `<p>+${pr.moedas} moedas${pr.xp ? ` · <b class="xp-ganho">+${pr.xp} XP</b>${pr.xp_iniciante ? ` <small class="sub">(+${pr.xp_iniciante}% do Passe de Iniciante)</small>` : ''}` : ''}</p>` : ''}
-    ${pr && pr.passe ? `<p class="ps-fim">🎟️ +${pr.passe.pontos} no Passe${pr.passe.subiu ? ` · <b>nível ${pr.passe.nivel}!</b> <a href="#passe">resgatar</a>` : ''}</p>` : ''}
+    ${pr && pr.passe ? `<p class="ps-fim">🎟️ +${pr.passe.pontos} no Passe${pr.passe.subiu ? ` · <b>nível ${pr.passe.nivel}!</b> <a class="bt-txt" href="#passe">resgatar</a>` : ''}</p>` : ''}
     ${pr && pr.nivel_subiu ? `<p class="nivel-subiu">⬆ Subiu para o nível ${pr.nivel.nivel}! +${pr.moedas_nivel} moedas</p>` : ''}
     ${pr && p.casual ? '<p class="sub">🎮 Casual: não mexe nos pontos do ranqueado</p>' : ''}
     ${pr && p.modo === 'online' && !p.casual ? `<p class="rq-delta ${pr.pontos >= 0 ? 'sobe' : 'desce'}">🏆 ${pr.pontos > 0 ? '+' : pr.pontos < 0 ? '−' : ''}${Math.abs(pr.pontos)} pontos no ranqueado

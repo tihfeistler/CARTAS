@@ -85,7 +85,7 @@ function tutPaginas() {
     { icone: '✅', titulo: 'Bora jogar!', html: `<p>Agora é uma <b>partida guiada</b> contra o <b>Treinador</b>, com 5 cartas para cada um. Em cada rodada você aprende uma coisa nova:
       atributo, golpe, carta Mestre, <b>o que acontece quando se perde</b>, a vez do rival, o placar e a sinergia.</p>
       <p>Em cada passo o Treinador explica aqui no meio da tela. Clique em <b>Compreendi</b> e faça o que estiver <span class="tut-alvo-ex">destacado em verde</span>.${S.tutorialFeito ? '' : ` Vencendo, você ganha <b>🪙 ${k.premio_tutorial || 200} moedas</b>.`}</p>
-      <p class="sub">Depois, todas as regras ficam no <a href="#guia" data-fechar-tut>📘 Guia do jogo</a>.</p>` },
+      <p class="sub">Depois, todas as regras ficam no <a class="bt-txt" href="#guia" data-fechar-tut>📘 Guia do jogo</a>.</p>` },
   ];
 }
 

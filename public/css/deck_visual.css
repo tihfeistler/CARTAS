@@ -82,3 +82,13 @@
 /* o pano é inclinado (borda em diagonal) e começa um pouco à esquerda para cobrir o canto de cima */
 @keyframes tc-varre { from { transform: translateX(-12%) skewX(-14deg); } to { transform: translateX(70%) skewX(-14deg); } }
 @media (prefers-reduced-motion: reduce) { .tema-cortina { display: none; } }
+
+/* Textos que levam a outra tela viram BOTÕES (pedido do Tiago): <a class="bt-txt">, button.link e o "ler mais" do celular */
+a.bt-txt, button.link, .ler-mais { display: inline-flex; align-items: center; gap: 4px; vertical-align: baseline;
+  padding: 2px 10px !important; margin: 1px 2px; border-radius: 8px; border: 1px solid var(--borda) !important;
+  background: var(--painel2) !important; color: var(--texto) !important; text-decoration: none !important;
+  width: auto !important; align-self: flex-start; justify-self: start; font: inherit; font-size: .92em; font-weight: 700; line-height: 1.5; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 0 #0007; transition: border-color .15s, transform .1s; }
+a.bt-txt:hover, button.link:hover, .ler-mais:hover { border-color: var(--destaque2) !important; color: #fff !important; }
+a.bt-txt:active, button.link:active, .ler-mais:active { transform: translateY(1px); box-shadow: none; }
+.alb-link.bt-txt { margin-left: 8px; font-size: 13px; }
