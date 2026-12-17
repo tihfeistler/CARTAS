@@ -2,6 +2,7 @@
 // Loja › Moedas: pacotes de moedas pagos pelo Mercado Pago (falso: tests/mp_falso.php). As moedas entram uma vez só.
 // Uso: php tests/moedas_pagas_test.php (precisa do banco; não precisa do servidor do jogo)
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require_once __DIR__ . '/../lib/moedas_pagas.php';

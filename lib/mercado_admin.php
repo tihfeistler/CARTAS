@@ -31,7 +31,7 @@ function ma_tela(string $q): array
             $alertas[] = 'rara barata';
         }
         if ($n = $duplas[$v['vid'] . '-' . $v['cid']] ?? 0) {
-            $alertas[] = "mesma dupla $n× em 7 dias";
+            $alertas[] = "mesma dupla {$n}× em 7 dias";
         }
         return ['id' => (int)$v['id'], 'carta' => $v['carta_id'], 'nome' => mc_nome_carta($v['carta_id']), 'preco' => (int)$v['preco'], 'quando' => $v['fechado_em'],
             'vendedor' => $v['vendedor'], 'vid' => (int)$v['vid'], 'comprador' => $v['comprador'], 'cid' => (int)$v['cid'], 'faixa' => $f, 'alertas' => $alertas];

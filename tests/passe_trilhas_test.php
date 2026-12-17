@@ -2,6 +2,7 @@
 // Passe: prêmios por nível vindos do painel (temporadas.trilhas) valem por cima do config, e voltam ao config quando vazios.
 // Mexe na temporada atual e devolve como estava. Uso: php tests/passe_trilhas_test.php http://127.0.0.1:8099
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require_once __DIR__ . '/../lib/temporada_admin.php';

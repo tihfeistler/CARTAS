@@ -319,6 +319,15 @@ function partida_premiar(array &$p): void
     if ($repetida) {
         $p['estado']['sem_premio'] = 'mesmo_rival';
     }
+    // Vitória "relâmpago": o rival desistiu ou abandonou antes de 'rodadas_min_vitoria' rodadas. O resultado vale
+    // (torneio, ranqueado), mas a vitória não conta para missões, conquistas, eventos nem campeonato: senão uma
+    // conta reserva que desiste na hora vira fábrica de vitórias.
+    $relampago = in_array($fim['motivo'], ['desistencia', 'abandono'], true)
+        && max(0, (int)($p['estado']['rodada'] ?? 1) - 1) < (int)($anti['rodadas_min_vitoria'] ?? 10);
+    // Sala (amistoso com código) não vale prêmio: também não conta missões nem eventos. Entre contas da mesma
+    // conexão (provável mesmo dono) a Sala continua liberada, mas nada conta (nem conquistas nem campeonato).
+    $sala = $p['modo'] === 'sala';
+    $salaLigadas = $sala && $p['j2'] !== null && partida_contas_ligadas((int)$p['j1'], (int)$p['j2']);
     foreach ($lados as $lado => $uid) {
         $v = $fim['vencedor'];
         $res = $v === 0 ? 'empates' : ($v === $lado ? 'vitorias' : 'derrotas');
@@ -335,16 +344,20 @@ function partida_premiar(array &$p): void
             $moedas = (int)round($moedas * (1 + $bonus / 100));
         }
         $stats = $p['estado']['stats'][(string)$lado] ?? [];
-        if (!$saiu && !$repetida) {
+        // A partida conta para missões e eventos? Não para quem saiu, nem com mesmo rival, nem na Sala, nem na vitória relâmpago.
+        $conta = !$saiu && !$repetida && !$sala && !$relampago;
+        // A vitória entra na contagem (conquistas, perfil)? Não se foi relâmpago ou Sala entre contas da mesma conexão.
+        $contaVitoria = !$salaLigadas && !($relampago && $res === 'vitorias');
+        if ($conta) {
             missoes_registrar($uid, 'jogar');
             missoes_registrar($uid, 'rodadas', (int)($stats['rodadas'] ?? 0));
             missoes_registrar($uid, 'usar_golpe', (int)($stats['golpes'] ?? 0));
             missoes_registrar($uid, 'sinergia', (int)($stats['sinergia'] ?? 0));
         }
-        if (empty($p['estado']['tutorial']) && empty($p['estado']['treino']) && !$saiu && !$repetida) {
+        if (empty($p['estado']['tutorial']) && empty($p['estado']['treino']) && $conta) {
             et_registrar_partida($uid, $p['estado'], $lado, $res === 'vitorias');
         }
-        if ($res === 'vitorias' && !$repetida) {
+        if ($res === 'vitorias' && $conta) {
             missoes_registrar($uid, 'vencer');
             if (in_array($p['modo'], ['ia', 'online'], true)) {
                 missoes_registrar($uid, 'vencer_' . $p['modo']);
@@ -382,9 +395,12 @@ function partida_premiar(array &$p): void
             $hist = hist_vitoria($uid, $p['estado']['historia'], hist_estrelas($p['estado'], 1));
             $moedas += $hist['moedas'];
         }
-        db()->prepare("UPDATE usuarios SET $res = $res + 1, moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
+        $soma = $contaVitoria ? "$res = $res + 1, " : ''; // vitória que não conta: só o resultado da partida muda
+        db()->prepare("UPDATE usuarios SET {$soma}moedas = moedas + ?, pontos = GREATEST(0, pontos + ?), jogos_temporada = jogos_temporada + ? WHERE id = ?")
             ->execute([$moedas, $pontos, $rq, $uid]);
-        pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
+        if ($contaVitoria) {
+            pf_registrar($uid, $p['estado'], $lado, $res, $p['modo'] === 'online' ? max(0, usuario($uid)['pontos']) : 0);
+        }
         [$xp, $subiu, $moedasNivel, $xpIni] = $p['modo'] === 'sala' || $repetida || ($res === 'derrotas' && in_array($fim['motivo'], ['abandono', 'desistencia'], true))
             ? [0, 0, 0, 0] : xp_ganhar($uid, $res); // nível do jogador (+ bônus do Passe de Iniciante)
         // Passe da temporada: toda partida conta, menos Sala, Tutorial e desistência/abandono.
@@ -396,9 +412,11 @@ function partida_premiar(array &$p): void
             + ($p['modo'] === 'online' && !$casual ? ['dif_rival' => $pontosAntes[3 - $lado] - $pontosAntes[$lado]] : [])
             + ($passe && $passe['pontos'] ? ['passe' => $passe] : [])
             + ($xpIni ? ['xp_iniciante' => $xpIni] : [])
+            + ($res === 'vitorias' && $relampago ? ['nao_conta' => 'O rival saiu antes de ' . (int)($anti['rodadas_min_vitoria'] ?? 10) . ' rodadas: esta vitória não conta para missões, conquistas nem campeonato.'] : [])
+            + ($salaLigadas ? ['nao_conta' => 'Sala entre contas da mesma conexão: a partida não conta para conquistas nem campeonato.'] : [])
             + ['xp' => $xp, 'nivel_subiu' => $subiu, 'moedas_nivel' => $moedasNivel, 'nivel' => xp_nivel((int)usuario($uid)['xp'])];
     }
-    if ($p['j2'] !== null) {
+    if ($p['j2'] !== null && !$relampago && !$salaLigadas && !partida_campeonato_repetido($p)) {
         campeonato_registrar((int)$p['j1'], (int)$p['j2'], (int)$fim['vencedor']);
     }
     if (isset($p['estado']['torneio'])) { // partida da chave do torneio de fim de semana
@@ -427,6 +445,29 @@ function partida_rival_repetido(array $p): bool
     require_once __DIR__ . '/seguranca.php';
     seg_anotar('mesmo_rival', (int)$p['j1'], (int)$p['j2'], 'partida ' . $p['id']);
     return true;
+}
+
+/** As duas contas usaram a mesma conexão (provável mesmo dono)? lib/seguranca.php, config antitrapaca.dias_ligadas. */
+function partida_contas_ligadas(int $a, int $b): bool
+{
+    require_once __DIR__ . '/seguranca.php';
+    return seg_ligadas($a, $b);
+}
+
+/**
+ * Campeonato: a mesma dupla só soma pontos em 'mesmo_rival_dia' partidas por dia, contando Online e Sala juntos
+ * (sem isso, duas contas combinadas jogavam Salas sem parar para subir na tabela).
+ */
+function partida_campeonato_repetido(array $p): bool
+{
+    $max = (int)(config('antitrapaca')['mesmo_rival_dia'] ?? 0);
+    if ($max <= 0 || $p['j2'] === null || isset($p['estado']['torneio'])) {
+        return false;
+    }
+    $st = db()->prepare("SELECT COUNT(*) FROM partidas WHERE modo IN ('online', 'sala') AND id < ? AND criado_em >= CURDATE()
+        AND ((j1 = ? AND j2 = ?) OR (j1 = ? AND j2 = ?))");
+    $st->execute([$p['id'], $p['j1'], $p['j2'], $p['j2'], $p['j1']]);
+    return (int)$st->fetchColumn() >= $max;
 }
 
 /** Resposta da partida do ponto de vista de um jogador. */

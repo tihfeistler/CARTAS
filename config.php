@@ -229,7 +229,8 @@ $config = [
     //   dias_ligadas: contas que usaram o mesmo endereço nesse período não negociam entre si nem se enfrentam no Online (0 = desliga).
     //   mesmo_rival_dia: partidas por dia contra a MESMA pessoa no Online que valem moedas e pontos (as seguintes valem 0).
     //   desistencia_paga: desistir paga o prêmio de derrota? (false = não paga, evita "começa e desiste" para juntar moedas)
-    'antitrapaca' => ['nivel_mercado' => 3, 'dias_ligadas' => 30, 'mesmo_rival_dia' => 5, 'desistencia_paga' => false],
+    'antitrapaca' => ['nivel_mercado' => 3, 'dias_ligadas' => 30, 'mesmo_rival_dia' => 5, 'desistencia_paga' => false,
+        'rodadas_min_vitoria' => 10], // rival que desiste/abandona antes disso: a vitória não conta missões, conquistas nem campeonato
     // Backup do banco (scripts/backup.php): pasta e quantos arquivos guardar.
     'backup' => ['pasta' => __DIR__ . '/backups', 'guardar' => 14],
     // Prêmio de login diário (lib/login_diario.php): um por dia, em sequência de 7. Perdeu um dia, volta ao dia 1.
@@ -427,5 +428,12 @@ $config = [
 ];
 if (is_file(__DIR__ . '/config.local.php')) {
     $config = array_replace($config, require __DIR__ . '/config.local.php');
+}
+// Testes (tests/guarda.php): com CARTAS_TESTE=1 no ambiente, o jogo usa o banco "<nome>_teste" e nunca o de verdade.
+if (getenv('CARTAS_TESTE') === '1' && !str_ends_with((string)$config['db_nome'], '_teste')) {
+    $config['db_nome'] .= '_teste';
+}
+if (str_ends_with((string)$config['db_nome'], '_teste')) {
+    $config['pausa_ia'] = 0; // no banco de teste o computador joga na hora (testes rápidos)
 }
 return $config;

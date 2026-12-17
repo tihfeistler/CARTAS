@@ -8,6 +8,7 @@
 // No XAMPP: C:\xampp\php\php.exe tests\carga_test.php http://localhost/cartas 24
 // Cria contas "Cg..." de teste (dá para apagar depois no Admin > Jogadores ou deixar).
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/cartas.php';

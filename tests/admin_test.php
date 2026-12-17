@@ -3,6 +3,7 @@
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/admin_test.php http://127.0.0.1:8099
 // Precisa rodar no computador do banco (promove a conta com "php instalar.php admin=NOME").
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
@@ -103,6 +104,9 @@ ok(chamar($jog, 'extras', 'inscrever', ['id' => $camp['id']])['ok'] && chamar($j
 $sala = chamar($jog, 'online', 'criar_sala', []);
 $p = chamar($jog2, 'online', 'entrar_sala', ['codigo' => $sala['partida']['codigo_sala'] ?? $sala['partida']['codigo'] ?? '']);
 ok($p['ok'], 'jogam uma sala');
+// Desistir logo no começo não conta para o campeonato (vitória relâmpago): a partida vai à rodada 16 antes.
+require_once __DIR__ . '/../lib/base.php';
+db()->prepare("UPDATE partidas SET estado = JSON_SET(estado, '$.rodada', 16) WHERE id = ?")->execute([$p['partida']['id']]);
 chamar($jog2, 'partida', 'desistir', ['id' => $p['partida']['id']]);
 $camp = array_values(array_filter(chamar($jog, 'extras', 'campeonatos')['campeonatos'], fn($c) => $c['id'] === $camp['id']))[0];
 ok($camp['tabela'][0]['nome'] === "Jog$s" && $camp['tabela'][0]['pontos'] === 3, 'vitória vale 3 pontos na tabela');

@@ -27,6 +27,13 @@ O que entrou na preparação para o servidor público (10/12/2026):
 - **Muita gente ao mesmo tempo.** Com dezenas de jogadores abrindo pacotes juntos, o MySQL às vezes desfazia uma compra para destravar outra (deadlock) e o jogador via "Erro no banco de dados". Agora o jogo tenta de novo sozinho (até 4 vezes).
 - **Proxy.** O cabeçalho `X-Forwarded-For` só é aceito vindo de um proxy listado em `seguranca.proxies`. Um pedido que passou por proxy nunca conta como "localhost" (nem no `instalar.php`).
 
+O que entrou depois da análise de 17/12/2026:
+
+- **Conta reserva que desiste na hora.** Uma vitória em que o rival desiste ou abandona antes de 10 rodadas (config `antitrapaca.rodadas_min_vitoria`) continua valendo o resultado e o prêmio da partida, mas não conta para missões, conquistas, eventos nem campeonato. O jogador vê o aviso no fim da partida.
+- **Sala.** A Sala não vale prêmio e agora também não conta missões nem eventos. Contas da mesma conexão podem jogar Sala (gente da mesma casa), mas a partida não conta para conquistas nem campeonato.
+- **Campeonato.** A mesma dupla só soma pontos em 5 partidas por dia (Online e Sala juntos, config `antitrapaca.mesmo_rival_dia`).
+- **Testes isolados.** Os testes só rodam no banco `cartas_teste` (`php tests/rodar.php`).
+
 ## Backup
 
 - `php scripts/backup.php` grava `backups/cartas-AAAA-MM-DD-HHMM.sql.gz` com o banco inteiro e guarda os 14 mais novos (config `backup`). Dá para rodar com gente jogando: o backup tira uma "foto" do banco num instante só. Com `--imagens`, também guarda a pasta `img/` (imagens das cartas, avatares e fundos) num `.zip`.
@@ -40,9 +47,11 @@ O que entrou na preparação para o servidor público (10/12/2026):
 `tests/carga_test.php` cria 24 contas (ou o número que você passar) e faz tudo ao mesmo tempo: 12 cliques em pacote com moedas para 3, 8 cliques no prêmio de login, todos tentando comprar o mesmo anúncio enquanto o dono cancela, aceitar e cancelar uma troca juntos, partidas contra o computador e Online simultâneas com um backup rodando, contas da mesma conexão, mesmo rival, pagamento conferido 10 vezes e estorno. Confere que nada paga duas vezes, que nenhuma carta ou moeda aparece ou some, e que o servidor não dá erro.
 
 ```
-php -S 127.0.0.1:8099                                   # ou o Apache do XAMPP
-php tests/carga_test.php http://127.0.0.1:8099 40      # no XAMPP: http://localhost/cartas
+php tests/rodar.php carga        # no banco de teste (cartas_teste), com um servidor de teste próprio
 ```
+
+Os testes nunca rodam no banco do jogo: `tests/guarda.php` recusa se o banco não terminar em `_teste` ou se o servidor
+não for o de teste (ele responde com o cabeçalho `X-Cartas-Teste`). Nunca rode testes no servidor público.
 
 ## Antes de colocar num servidor público
 
