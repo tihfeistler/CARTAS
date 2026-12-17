@@ -69,3 +69,16 @@
   #dke-lista.grade { row-gap: 12px; padding-top: 12px; }
 }
 #dke-lista { padding: 22px 14px 8px; row-gap: 26px; }
+
+/* Troca de tela (tema.js varrer): o pano cobre a tela nova e sai para a direita; a faixa diagonal vai na borda dele,
+   então a tela aparece da esquerda para a direita conforme a faixa passa. */
+.tema-cortina { position: fixed; right: 0; bottom: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.tc-pano { position: absolute; top: 0; bottom: 0; left: 0; width: 170%; background: var(--fundo, #12091f);
+  transform-origin: 0 100%; animation: tc-varre .7s cubic-bezier(.45, 0, .25, 1) both; }
+.tc-pano i { position: absolute; top: 0; bottom: 0; left: 0; width: 60px;
+  background: linear-gradient(90deg, #ff4f9a, #ffb547); box-shadow: 0 0 0 4px var(--tinta, #0b0614), 0 0 30px #ff4f9a88; }
+.tc-pano i:nth-child(2) { left: 60px; width: 22px; background: var(--tinta, #0b0614); box-shadow: none; }
+.tc-pano i:nth-child(3) { left: 88px; width: 10px; background: #fff3c4; box-shadow: 0 0 14px #fff3c4aa; }
+/* o pano é inclinado (borda em diagonal) e começa um pouco à esquerda para cobrir o canto de cima */
+@keyframes tc-varre { from { transform: translateX(-12%) skewX(-14deg); } to { transform: translateX(70%) skewX(-14deg); } }
+@media (prefers-reduced-motion: reduce) { .tema-cortina { display: none; } }

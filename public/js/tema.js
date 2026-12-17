@@ -35,26 +35,40 @@
   const tela = document.getElementById('tela');
   if (!tela) return;
 
-  // Troca de tela: faixa diagonal passa pela tela (estilo corte de mangá) e o conteúdo novo entra subindo.
+  // Troca de tela: quando a tela NOVA chega (depois de carregar os dados), um pano escuro cobre a área e sai
+  // varrendo da esquerda para a direita, com a faixa diagonal (estilo corte de mangá) na borda: a tela nova
+  // vai aparecendo conforme a faixa passa.
   let rotaAntes = null;
+  let trocou = 0; // quando o endereço mudou (a varredura só roda se a tela nova chegar logo depois)
   const rota = () => (location.hash.slice(1) || 'lobby').split('/')[0];
   window.addEventListener('hashchange', () => {
     const r = rota();
-    if (calmo() || r === rotaAntes || r === 'partida' || rotaAntes === 'partida' || rotaAntes === null) { rotaAntes = r; return; }
+    if (calmo() || r === rotaAntes || r === 'partida' || rotaAntes === 'partida' || rotaAntes === null) { rotaAntes = r; trocou = 0; return; }
     rotaAntes = r;
-    const w = document.createElement('div');
-    w.className = 'tema-corte';
-    w.innerHTML = '<i></i><i></i><i></i>';
-    document.body.appendChild(w);
-    setTimeout(() => w.remove(), 650);
+    trocou = Date.now();
   });
   rotaAntes = rota();
+  const varrer = () => {
+    document.querySelectorAll('.tema-cortina').forEach((x) => x.remove());
+    const r = tela.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(tela).paddingLeft) || 0; // no PC a coluna do menu fica no padding: não cobre o menu
+    const w = document.createElement('div');
+    w.className = 'tema-cortina';
+    w.style.left = Math.max(0, r.left + pad - 12) + 'px';
+    w.style.top = Math.max(0, r.top - 8) + 'px';
+    w.innerHTML = '<div class="tc-pano"><i></i><i></i><i></i></div>';
+    document.body.appendChild(w);
+    setTimeout(() => w.remove(), 900);
+  };
 
   const entrar = () => {
     if (calmo()) return;
     const sec = tela.firstElementChild;
     if (!sec || sec.classList.contains('partida')) return;
-    sec.classList.remove('tema-entra'); void sec.offsetWidth; sec.classList.add('tema-entra');
+    const comVarrida = trocou && Date.now() - trocou < 4000;
+    trocou = 0;
+    if (comVarrida) varrer();
+    else { sec.classList.remove('tema-entra'); void sec.offsetWidth; sec.classList.add('tema-entra'); }
     // cartas da grade entram uma a uma (só as primeiras, para não pesar)
     sec.querySelectorAll('.grade > .carta, .grade > * > .carta, .grade > * > .dk-faces, .pacotes > .pacote, .lb-modos > .lb-modo').forEach((c, i) => {
       if (i < 24) { c.style.setProperty('--i', i); c.classList.add('tema-surge'); }
