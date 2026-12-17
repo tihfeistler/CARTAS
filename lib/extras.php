@@ -236,7 +236,7 @@ function presentes_novos(int $uid): array
         'moedas' => (int)$p['moedas'], 'mensagem' => $p['mensagem'], 'criado_em' => $p['criado_em']], $st->fetchAll());
 }
 
-/** Partida online/sala entre dois inscritos de um campeonato aberto conta pontos. */
+/** Partida online/sala entre dois inscritos de um campeonato aberto conta pontos (até 5 por dia contra o mesmo rival: lib/partida.php). */
 function campeonato_registrar(int $j1, int $j2, int $vencedor): void
 {
     $st = db()->prepare('SELECT c.id FROM campeonatos c

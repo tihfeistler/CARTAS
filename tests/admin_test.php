@@ -3,6 +3,7 @@
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/admin_test.php http://127.0.0.1:8099
 // Precisa rodar no computador do banco (promove a conta com "php instalar.php admin=NOME").
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
@@ -100,10 +101,18 @@ $r = chamar($adm, 'admin', 'salvar_campeonato', ['nome' => "Copa $s", 'inicio' =
 ok($r['ok'], 'cria campeonato');
 $camp = array_values(array_filter(chamar($jog, 'extras', 'campeonatos')['campeonatos'], fn($c) => $c['nome'] === "Copa $s"))[0];
 ok(chamar($jog, 'extras', 'inscrever', ['id' => $camp['id']])['ok'] && chamar($jog2, 'extras', 'inscrever', ['id' => $camp['id']])['ok'], 'dois jogadores se inscrevem');
-$sala = chamar($jog, 'online', 'criar_sala', []);
-$p = chamar($jog2, 'online', 'entrar_sala', ['codigo' => $sala['partida']['codigo_sala'] ?? $sala['partida']['codigo'] ?? '']);
-ok($p['ok'], 'jogam uma sala');
-chamar($jog2, 'partida', 'desistir', ['id' => $p['partida']['id']]);
+// Partida com amigo (Sala) não conta para o campeonato: os dois se enfrentam no Online casual.
+require_once __DIR__ . '/../lib/base.php';
+db()->exec('DELETE FROM fila');
+chamar($jog, 'online', 'entrar_fila', ['tipo' => 'casual']);
+chamar($jog2, 'online', 'entrar_fila', ['tipo' => 'casual']);
+$pid = 0;
+for ($i = 0; $i < 25 && !$pid; $i++) {
+    $pid = (int)(chamar($jog, 'online', 'status_fila')['partida'] ?? 0) ?: (int)(chamar($jog2, 'online', 'status_fila')['partida'] ?? 0);
+    usleep(200000);
+}
+ok($pid > 0, 'os dois inscritos jogam uma partida online');
+chamar($jog2, 'partida', 'desistir', ['id' => $pid]);
 $camp = array_values(array_filter(chamar($jog, 'extras', 'campeonatos')['campeonatos'], fn($c) => $c['id'] === $camp['id']))[0];
 ok($camp['tabela'][0]['nome'] === "Jog$s" && $camp['tabela'][0]['pontos'] === 3, 'vitória vale 3 pontos na tabela');
 $antes = chamar($jog, 'conta', 'eu')['usuario']['moedas'];

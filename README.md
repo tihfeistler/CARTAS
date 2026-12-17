@@ -50,21 +50,23 @@ As cartas, atributos e pacotes ficam em `data/cartas.json`. Depois de editar, ab
 
 ## Testes
 
+Os testes criam contas, apagam o torneio da semana e mexem direto no banco. Por isso eles **só rodam num banco de teste**
+(`cartas_teste`), nunca no do jogo: a trava fica em `tests/guarda.php`.
+
 ```
-php tests/regras_test.php                       # regras da partida
-php -S 127.0.0.1:8099                           # em outro terminal, na pasta do jogo
-php tests/api_test.php http://127.0.0.1:8099    # API de ponta a ponta (cria contas de teste)
-php tests/colecao_test.php http://127.0.0.1:8099 # estrelas, álbuns, missões do dia, arena e sinergia
-php tests/aprimoramentos_test.php http://127.0.0.1:8099 # repetidas, conquistas e login diário com 4 contas
-php tests/carga_test.php http://127.0.0.1:8099 40  # 40 contas ao mesmo tempo: compras, prêmios, mercado, trocas, partidas
+php tests/rodar.php                 # todos (cria/atualiza o banco cartas_teste e liga um servidor de teste na porta 8099)
+php tests/rodar.php api mercado     # só alguns
+php tests/rodar.php --carga         # todos e também o de 40 contas ao mesmo tempo
 ```
+
+No XAMPP (Windows), no Prompt de Comando, na pasta do jogo: `C:\xampp\php\php.exe tests\rodar.php`.
+Com `CARTAS_TESTE=1` no ambiente, o `config.php` usa o banco `<db_nome>_teste` (e o computador joga sem pausa).
 
 ## Backup do banco
 
 `scripts\backup.bat` (ou `php scripts/backup.php --imagens`) grava o banco em `backups/` e guarda os 14 mais novos.
 Para voltar: `php scripts/restaurar.php backups/cartas-....sql.gz`. Detalhes e como agendar todo dia em `docs/SEGURANCA.md`.
 
-Para o teste da API ir rápido, use `'pausa_ia' => 0` no `config.local.php`.
 
 ## Estrutura
 

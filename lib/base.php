@@ -46,6 +46,9 @@ function responder(array $dados, int $status = 200): void
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
+    if (str_ends_with((string)config('db_nome'), '_teste')) {
+        header('X-Cartas-Teste: 1'); // servidor de teste (tests/guarda.php confere antes de rodar)
+    }
     $json = (string)json_encode($dados, JSON_UNESCAPED_UNICODE);
     // Compactado (gzip): o catálogo de cartas cai de ~900 KB para ~120 KB, o que pesa muito no celular.
     if (strlen($json) > 2048 && function_exists('gzencode') && !ini_get('zlib.output_compression') && !headers_sent()

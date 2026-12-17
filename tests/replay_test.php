@@ -2,6 +2,7 @@
 // Replay das partidas: rodadas completas, quem pode ver, Partidas do topo e partidas antigas (sem os dados novos).
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/replay_test.php http://127.0.0.1:8099
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/partida.php';

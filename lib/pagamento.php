@@ -63,7 +63,7 @@ function pg_criar(int $uid, string $produto, int $tid, string $titulo, float $va
         'external_reference' => $ref,
         'expires' => true,
         'expiration_date_to' => date('c', time() + 60 * (int)pg_cfg()['validade_min']),
-        'statement_descriptor' => 'DUELO CARTAS',
+        'statement_descriptor' => 'SHONEN DUEL',
     ];
     if (!empty($u['email']) && filter_var($u['email'], FILTER_VALIDATE_EMAIL)) {
         $corpo['payer'] = ['email' => $u['email']];

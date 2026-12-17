@@ -3,6 +3,7 @@
 // nas abas do jogador, e devolver a inscrição de todos ao cancelar. Cria e apaga os próprios dados de teste.
 // Uso: php tests/torneio_especial_test.php http://127.0.0.1:8099 (só em banco de teste)
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require_once __DIR__ . '/../lib/torneio_admin.php';

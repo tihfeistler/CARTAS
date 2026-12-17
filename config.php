@@ -428,4 +428,11 @@ $config = [
 if (is_file(__DIR__ . '/config.local.php')) {
     $config = array_replace($config, require __DIR__ . '/config.local.php');
 }
+// Testes (tests/guarda.php): com CARTAS_TESTE=1 no ambiente, o jogo usa o banco "<nome>_teste" e nunca o de verdade.
+if (getenv('CARTAS_TESTE') === '1' && !str_ends_with((string)$config['db_nome'], '_teste')) {
+    $config['db_nome'] .= '_teste';
+}
+if (str_ends_with((string)$config['db_nome'], '_teste')) {
+    $config['pausa_ia'] = 0; // no banco de teste o computador joga na hora (testes rápidos)
+}
 return $config;

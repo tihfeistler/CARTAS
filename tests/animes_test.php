@@ -4,6 +4,7 @@
 // Uso: php -S 127.0.0.1:8099 (na raiz) e depois: php tests/animes_test.php http://127.0.0.1:8099
 // Precisa rodar no computador do banco. Cria e apaga uma série de teste; renomeia "Hunter x Hunter" e desfaz no fim.
 declare(strict_types=1);
+require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require __DIR__ . '/../lib/animes.php';
