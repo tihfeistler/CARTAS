@@ -95,3 +95,6 @@
     setTimeout(fechar, nivel ? 3400 : 2600);
   }).observe(tela, { childList: true, subtree: true });
 })();
+
+// Menu de jogo do PC: coluna de botões grandes à esquerda (o CSS só vale acima de 700px).
+document.body.classList.add('menu-lateral');
