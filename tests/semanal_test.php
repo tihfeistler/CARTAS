@@ -237,6 +237,10 @@ ok($j3['vencedor'] === $C['id'] && $j3['wo'], 'passaram os 30 min: D não aparec
 $v = chamar($A['jar'], 'semanal', 'vitrine', null)['vitrine'];
 ok($v['status'] === 'fim' && $v['podio'] == [1 => "CsA$s", 2 => "CsB$s", 3 => "CsC$s", 4 => "CsD$s"], 'pódio: A campeão, B vice, C 3º, D 4º');
 ok(moedas($A['id']) - $mA >= 5000, 'A recebeu o prêmio de campeão');
+ok((int)db()->query("SELECT COUNT(*) FROM visuais WHERE usuario_id = {$A['id']} AND item IN ('taca-torneio', 'av-campeao-torneio')")->fetchColumn() === 2,
+    'o campeão ganha o verso Taça do Campeonato e o avatar exclusivo');
+require_once __DIR__ . '/../lib/perfil.php';
+ok((int)db()->query("SELECT COUNT(*) FROM semanal WHERE campeao = {$A['id']} AND status = 'fim'")->fetchColumn() === 1, 'o título conta para a conquista Campeão da semana');
 $msg = db()->query("SELECT mensagem FROM presentes WHERE usuario_id = {$C['id']} ORDER BY id DESC LIMIT 1")->fetchColumn();
 ok(str_contains((string)$msg, '3º lugar'), 'C recebeu o aviso de 3º lugar');
 apagar_semana($sem);

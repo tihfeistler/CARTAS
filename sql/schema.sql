@@ -457,49 +457,6 @@ CREATE TABLE IF NOT EXISTS passe (
   PRIMARY KEY (usuario_id, temporada_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Torneio de fim de semana (horários em segundos Unix, para não depender do fuso do banco)
-CREATE TABLE IF NOT EXISTS torneios (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  sabado DATE NOT NULL UNIQUE,
-  status VARCHAR(12) NOT NULL DEFAULT 'inscricoes',
-  rodada TINYINT NOT NULL DEFAULT 0,
-  inicio INT NOT NULL,
-  nome VARCHAR(60) NULL,                 -- torneio especial criado no painel (data própria)
-  inscricao INT NULL,                    -- inscrição própria do torneio especial (vazio = a do config)
-  especial TINYINT(1) NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE IF NOT EXISTS torneio_inscritos (
-  torneio_id INT NOT NULL,
-  usuario_id INT NOT NULL,
-  pago INT NULL,                         -- moedas pagas na inscrição (devolvidas se o torneio for cancelado)
-  PRIMARY KEY (torneio_id, usuario_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- Lugares da chave: uma conta ou um rival automático (bot_nome)
-CREATE TABLE IF NOT EXISTS torneio_jogadores (
-  torneio_id INT NOT NULL,
-  slot TINYINT NOT NULL,
-  usuario_id INT NULL,
-  bot_nome VARCHAR(40) NULL,
-  bot_pontos INT NOT NULL DEFAULT 1000,
-  PRIMARY KEY (torneio_id, slot)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE IF NOT EXISTS torneio_jogos (
-  torneio_id INT NOT NULL,
-  rodada TINYINT NOT NULL,
-  jogo TINYINT NOT NULL,
-  a TINYINT NOT NULL,
-  b TINYINT NOT NULL,
-  vencedor TINYINT NULL,
-  partida_id INT NULL,
-  pronto_a INT NULL,
-  pronto_b INT NULL,
-  wo TINYINT(1) NOT NULL DEFAULT 0,
-  PRIMARY KEY (torneio_id, rodada, jogo)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- Ajustes de balanceamento feitos no painel (atributos e golpe de uma carta). O último ajuste não desfeito de cada
 -- carta e campo vale por cima do cartas.json (o instalar.php reaplica). "criado" usa o mesmo relógio das estatísticas.
 CREATE TABLE IF NOT EXISTS carta_ajustes (

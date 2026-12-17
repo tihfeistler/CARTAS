@@ -91,7 +91,7 @@ $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
 ok((function () { try { for ($i = 0; $i < 10; $i++) { seg_antes_cadastro(); } return true; } catch (ErroJogo $e) { return false; } })(), 'localhost não tem limite de contas');
 
 // Testes não rodam pelo navegador; cookie da sessão não é lido por scripts
-[, , $corpo] = bruto("$base/tests/torneio_test.php");
+[, , $corpo] = bruto("$base/tests/semanal_test.php");
 ok(str_contains($corpo, 'linha de comando'), 'arquivos de teste não rodam pelo navegador');
 [, $cab] = bruto("$base/api/conta.php?acao=login", [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode(['login' => "Sg$s", 'senha' => 'segredo1']),
     CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'X-Cartas: 1']]);

@@ -97,9 +97,6 @@ ok($r['ok'] && $r['usuario']['moedas'] === $antes - $pac['preco'] + 77, 'resgata
 ok(!chamar($jog, 'extras', 'resgatar', ['id' => $mis['id']])['ok'], 'não resgata duas vezes');
 
 require_once __DIR__ . '/../lib/base.php';
-// O campeonato semanal desliga os campeonatos de pontos corridos: liga de novo só durante este teste (como faria o painel).
-db()->exec("REPLACE INTO config_jogo (caminho, valor) VALUES ('semanal.substitui_campeonatos', '0')");
-register_shutdown_function(fn() => db()->exec("DELETE FROM config_jogo WHERE caminho = 'semanal.substitui_campeonatos'"));
 // Campeonato: dois inscritos jogam uma sala, vencedor ganha 3 pontos e o prêmio
 $r = chamar($adm, 'admin', 'salvar_campeonato', ['nome' => "Copa $s", 'inicio' => $ini, 'fim' => $fim, 'premios' => [['moedas' => 1000, 'carta' => $id]]]);
 ok($r['ok'], 'cria campeonato');

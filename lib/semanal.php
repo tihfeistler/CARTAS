@@ -14,7 +14,7 @@
 // partida para 2 minutos depois (tempo de escolher o deck) e ela começa sozinha. Quem não aparecer até a tolerância
 // perde por W.O. No domingo (MD3), depois de cada partida os dois têm 'serie_min' para voltar ao lobby.
 // Tudo anda sozinho: cada vez que alguém abre o Início ou a tela, cs_atual() sorteia, aplica W.O. e abre a
-// próxima fase (igual ao torneio do fim de semana). Horários em segundos Unix.
+// próxima fase. Horários em segundos Unix.
 declare(strict_types=1);
 
 require_once __DIR__ . '/partida.php';
@@ -25,7 +25,7 @@ function cs_cfg(): array
         'vagas' => 128, 'folga_min' => 30, 'sabado_horas' => [13, 15, 17, 19], 'domingo_horas' => [14, 16, 18],
         'lobby_min' => 10, 'tolerancia_min' => 30, 'preparo_seg' => 120, 'serie_min' => 10, 'presenca_seg' => 20,
         'premios' => ['campeao' => 5000, 'vice' => 2500, 'terceiro' => 1500, 'quarto' => 1000, 'quartas' => 500],
-        'substitui_torneio' => true, 'substitui_campeonatos' => true];
+        'item_campeao' => null, 'avatar_campeao' => null];
 }
 
 function cs_fuso(): DateTimeZone
@@ -98,7 +98,7 @@ function cs_proxima_janela(?int $agora = null): ?array
 function cs_registrar(array $p, bool $semPremio = false): void
 {
     $e = $p['estado'];
-    if ($p['modo'] !== 'online' || $semPremio || isset($e['torneio']) || isset($e['semanal']) || !empty($e['treino']) || !empty($e['tutorial'])) {
+    if ($p['modo'] !== 'online' || $semPremio || isset($e['semanal']) || !empty($e['treino']) || !empty($e['tutorial'])) {
         return;
     }
     $fim = $e['fim'] ?? null;
@@ -440,7 +440,8 @@ function cs_premiar(string $semana, array $plano, array $final): void
     $txt = ['campeao' => '🏆 Você é o CAMPEÃO', 'vice' => '🥈 Você foi vice-campeão', 'terceiro' => '🥉 Você ficou em 3º lugar',
         'quarto' => '🎖️ Você ficou em 4º lugar', 'quartas' => '⚔️ Você chegou às quartas de final'];
     $data = (new DateTimeImmutable($semana))->format('d/m');
-    transacao(function ($pdo) use ($semana, $pos, $pr, $txt, $data) {
+    $cfg = cs_cfg();
+    transacao(function ($pdo) use ($semana, $pos, $pr, $txt, $data, $cfg) {
         $st = $pdo->prepare("UPDATE semanal SET status = 'fim' WHERE semana = ? AND status = 'mata'");
         $st->execute([$semana]);
         if ($st->rowCount() === 0) {
@@ -452,8 +453,15 @@ function cs_premiar(string $semana, array $plano, array $final): void
             if ($moedas) {
                 $pdo->prepare('UPDATE usuarios SET moedas = moedas + ? WHERE id = ?')->execute([$moedas, $uid]);
             }
+            $msg = $txt[$r] . " no Campeonato da semana de $data!";
+            foreach ($r === 'campeao' ? ['item_campeao' => 'verso', 'avatar_campeao' => 'avatar'] : [] as $k => $nomeTipo) {
+                if ($it = $cfg[$k]) { // verso e avatar exclusivos do campeão
+                    $pdo->prepare('INSERT IGNORE INTO visuais (usuario_id, tipo, item) VALUES (?, ?, ?)')->execute([$uid, $it[0], $it[1]]);
+                    $msg .= " Ganhou o $nomeTipo {$it[2]}.";
+                }
+            }
             $pdo->prepare('INSERT INTO presentes (usuario_id, carta_id, quantidade, moedas, mensagem) VALUES (?, NULL, 0, ?, ?)')
-                ->execute([$uid, $moedas, mb_substr($txt[$r] . " no Campeonato da semana de $data!", 0, 255)]);
+                ->execute([$uid, $moedas, mb_substr($msg, 0, 255)]);
         }
     });
 }

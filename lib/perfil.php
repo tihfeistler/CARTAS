@@ -35,7 +35,7 @@ function pf_conquistas_def(): array
         'chefes' => ['👑', 'Caçador de chefes', 'Vença chefes do Modo História', [[1, 100], [10, 300], [30, 800]], 'modos', 'O chefe é a 12ª fase de cada anime.'],
         'estrelas_hist' => ['✨', 'Estrelas da História', 'Junte estrelas nas fases do Modo História', [[12, 100], [60, 300], [200, 800]], 'modos', '3★ vencendo 75% das rodadas da fase.'],
         'ranqueado' => ['🏅', 'Escalada', 'Chegue a uma divisão do ranqueado', $rq, 'modos', 'Conta o maior número de pontos que você já teve.'],
-        'torneio' => ['🏟️', 'Campeão de torneio', 'Ganhe o torneio do fim de semana', [[1, 300], [3, 600], [10, 1500]], 'modos', 'Torneios de sábado e domingo (Campeonatos).'],
+        'torneio' => ['🏟️', 'Campeão da semana', 'Ganhe o campeonato semanal', [[1, 300], [3, 600], [10, 1500]], 'modos', 'Pontos de seg a sex (19h-22h) e mata-mata no fim de semana (Campeonatos).'],
         'missoes' => ['📋', 'Dedicado', 'Complete missões do dia', [[10, 50], [50, 200], [200, 600]], 'modos', 'Missões diárias resgatadas.'],
         'fiel' => ['📆', 'Presença', 'Pegue o prêmio de login em dias diferentes', [[7, 50], [30, 200], [100, 500], [365, 1500]], 'modos', 'Não precisa ser seguido: conta o total de dias.'],
         'mercado' => ['💰', 'Comerciante', 'Venda cartas no Mercado', [[1, 50], [10, 150], [50, 400]], 'social', 'Anuncie suas repetidas no Mercado.'],
@@ -117,9 +117,7 @@ function pf_metricas(int $uid): array
         'online' => $q2("SELECT COUNT(*) FROM partidas WHERE modo = 'online' AND status = 'fim' AND ((j1 = ? AND vencedor = 1) OR (j2 = ? AND vencedor = 2))"),
         'pacotes' => $q('SELECT COUNT(*) FROM aberturas WHERE usuario_id = ?'),
         'estrelas_hist' => $q('SELECT COALESCE(SUM(estrelas), 0) FROM historia_progresso WHERE usuario_id = ?'),
-        'torneio' => $q("SELECT COUNT(*) FROM torneio_jogos g JOIN torneio_jogadores j ON j.torneio_id = g.torneio_id AND j.slot = g.vencedor
-                         WHERE j.usuario_id = ? AND g.rodada = (SELECT MAX(rodada) FROM torneio_jogos x WHERE x.torneio_id = g.torneio_id)
-                         AND (SELECT COUNT(*) FROM torneio_jogos y WHERE y.torneio_id = g.torneio_id AND y.rodada = g.rodada) = 1"),
+        'torneio' => $q("SELECT COUNT(*) FROM semanal WHERE campeao = ? AND status = 'fim'"),
         'missoes' => $q('SELECT COUNT(*) FROM diarias WHERE usuario_id = ? AND resgatada = 1 AND idx < ' . (defined('SEM_IDX') ? SEM_IDX : 10)),
         'fiel' => $q('SELECT COALESCE(MAX(total), 0) FROM login_diario WHERE usuario_id = ?'),
         'amigos' => $q2("SELECT COUNT(*) FROM amigos WHERE status = 'aceito' AND (de = ? OR para = ?)"),

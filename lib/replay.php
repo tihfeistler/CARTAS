@@ -35,7 +35,7 @@ function rp_ids_topo(): array
 function rp_eh_ranqueada(array $p): bool
 {
     $e = $p['estado'] ?? [];
-    return $p['modo'] === 'online' && empty($e['casual']) && empty($e['torneio']) && $p['status'] === 'fim'
+    return $p['modo'] === 'online' && empty($e['casual']) && empty($e['semanal']) && $p['status'] === 'fim'
         && !empty($e['log']) && ($e['fim']['motivo'] ?? '') !== 'cancelada';
 }
 
@@ -96,8 +96,8 @@ function rp_modo(array $p): string
     if (!empty($e['treino'])) {
         return '🏋️ Treino · ' . $e['treino']['anime'];
     }
-    if (!empty($e['torneio'])) {
-        return '🏟️ Torneio';
+    if (!empty($e['semanal'])) {
+        return '🏆 Campeonato · ' . $e['semanal']['nome'];
     }
     if (!empty($e['casual'])) {
         return '🎮 Online casual';
@@ -205,7 +205,7 @@ function rp_lista_topo(): array
     $st = db()->prepare("SELECT p.id, p.j1, p.j2, p.vencedor, p.atualizado_em, p.estado
         FROM partidas p JOIN usuarios a ON a.id = p.j1 LEFT JOIN usuarios b ON b.id = p.j2
         WHERE p.modo = 'online' AND p.status = 'fim' AND p.atualizado_em >= ?
-          AND JSON_EXTRACT(p.estado, '$.casual') IS NULL AND JSON_EXTRACT(p.estado, '$.torneio') IS NULL
+          AND JSON_EXTRACT(p.estado, '$.casual') IS NULL AND JSON_EXTRACT(p.estado, '$.semanal') IS NULL
           AND (a.pontos >= ? OR b.pontos >= ? OR p.j1 IN ($in) OR p.j2 IN ($in))
         ORDER BY p.id DESC LIMIT $lim");
     $st->execute([$desde, $min, $min]);

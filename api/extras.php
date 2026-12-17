@@ -31,10 +31,6 @@ api(function (string $acao, array $in, string $metodo) {
                     return ['nivel' => $ps['nivel'], 'max' => $ps['max'], 'prontos' => $ps['prontos'], 'premium' => $ps['premium'],
                         'progresso' => (int)round(100 * $ps['no_nivel'] / max(1, $ps['pontos_nivel']))];
                 })(),
-                'torneio' => (function () use ($uid) {
-                    require_once __DIR__ . '/../lib/torneio.php';
-                    return tn_resumo($uid);
-                })(),
                 'semanal' => (function () use ($uid) { // campeonato semanal: vitrine para todos
                     require_once __DIR__ . '/../lib/semanal.php';
                     return cs_vitrine($uid);
@@ -116,9 +112,8 @@ api(function (string $acao, array $in, string $metodo) {
             $r = missao_resgatar($uid, (int)($in['id'] ?? 0));
             return ['premio' => $r, 'usuario' => usuario($uid)];
 
-        case 'campeonatos': // com o campeonato semanal ligado, os de pontos corridos do painel ficam de fora
-            require_once __DIR__ . '/../lib/semanal.php';
-            return ['campeonatos' => empty(cs_cfg()['substitui_campeonatos']) ? campeonatos_lista($uid) : []];
+        case 'campeonatos': // torneios de evento do painel (pontos corridos)
+            return ['campeonatos' => campeonatos_lista($uid)];
 
         case 'inscrever':
             if ($metodo !== 'POST') {
