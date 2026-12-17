@@ -458,3 +458,25 @@ button.principal:hover:not(:disabled)::after { animation: bt-brilho .7s ease-out
   @keyframes batalha-pulsa-cel { 50% { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #0004, 0 4px 0 #5c0a2a, 0 0 34px #ff4f9acc; } }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) { #nav-baixo [data-ir="lobby"] { animation: none; } }
+
+/* ---------- Início no PC (pedido do Tiago, 17/12) ---------- */
+@media (min-width: 701px) {
+  /* a coluna "Hoje" não empurra mais os botões de modo para baixo: a sobra vai para uma linha vazia no fim */
+  .lobby2 { grid-template-rows: auto auto auto 1fr; row-gap: 14px; }
+  .lb-rail { grid-row: 1 / span 4; }
+  /* o mini menu da coluna sai: a coluna da esquerda já tem tudo */
+  body.menu-lateral .lb-atalhos { display: none; }
+  /* cabeçalho com fundo, para o conteúdo não passar por baixo do HUD */
+  body.menu-lateral #topo { background: linear-gradient(180deg, #0b0614f7 0%, #0b0614e0 75%, #0b061400 100%); }
+  /* mensagem do sistema no cabeçalho */
+  #tema-sistema { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; margin: 0 14px 0 120px; padding: 6px 8px 6px 6px;
+    border-radius: 12px; border: 2px solid #000; background: linear-gradient(90deg, #3b1d0acc, #1c0f33cc); box-shadow: inset 0 1px 0 #ffffff1a, 0 0 0 1px #fbbf2455, 0 6px 18px #0007;
+    font-size: 13px; animation: ts-entra .45s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+  #tema-sistema .ts-tag { flex: none; font-family: var(--f-titulo); font-size: 13px; letter-spacing: 1px; color: #1a0d00; background: linear-gradient(180deg, #ffd56a, #f59e0b);
+    padding: 2px 8px; border-radius: 6px; transform: skewX(-8deg); box-shadow: 0 2px 0 #7c2d12; }
+  #tema-sistema .ts-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tema-sistema .ts-bt { flex: none; padding: 3px 12px; font-size: 12px; font-weight: 800; border-color: #fbbf2488; color: #ffd24a; }
+  @keyframes ts-entra { from { opacity: 0; transform: translateY(-14px); } }
+  body.em-partida #tema-sistema { display: none; }
+}
+@media (min-width: 701px) and (max-width: 1100px) { #tema-sistema { display: none; } }

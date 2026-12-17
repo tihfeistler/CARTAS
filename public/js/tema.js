@@ -98,3 +98,30 @@
 
 // Menu de jogo do PC: coluna de botões grandes à esquerda (o CSS só vale acima de 700px).
 document.body.classList.add('menu-lateral');
+
+// Campeonato semanal no PC: sai da coluna do Início e vira uma "mensagem do sistema" no cabeçalho (pedido do Tiago, 17/12).
+// No celular continua o cartão de antes. Só muda onde aparece; os dados são os mesmos de semanal.js.
+(() => {
+  if (typeof csVitrineLobby !== 'function') return;
+  const original = csVitrineLobby;
+  const pc = window.matchMedia('(min-width: 701px)');
+  csVitrineLobby = function (v) { // eslint-disable-line no-global-assign
+    if (!pc.matches) { tirarDoTopo(); return original(v); }
+    const caixa = document.getElementById('lb-semanal');
+    if (caixa) caixa.innerHTML = '';
+    if (!v) return tirarDoTopo();
+    let msg = document.getElementById('tema-sistema');
+    if (!msg) {
+      msg = document.createElement('div');
+      msg.id = 'tema-sistema';
+      const perfil = document.querySelector('#topo .perfil');
+      if (!perfil) return original(v);
+      perfil.before(msg);
+    }
+    const dica = v.status === 'pontos' && !(v.janela && v.janela.agora) ? ` · jogue o Online entre ${v.hora_ini}h e ${v.hora_fim}h` : '';
+    msg.innerHTML = `<span class="ts-tag">SISTEMA</span><span class="ts-txt">🏆 <b>Campeonato semanal</b> · ${csStatus(v)}${dica}</span>
+      <button class="ts-bt" data-ir="${v.participa ? 'semanal' : 'campeonatos'}">${v.participa ? 'Entrar' : 'Ver'}</button>`;
+    msg.querySelector('.ts-bt').onclick = (e) => { e.stopPropagation(); irPara(e.currentTarget.dataset.ir); };
+  };
+  function tirarDoTopo() { const m = document.getElementById('tema-sistema'); if (m) m.remove(); }
+})();
