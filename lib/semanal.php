@@ -289,13 +289,14 @@ function cs_avancar(string $semana, bool $forcar = false): void
                 if (!$forcar && time() < cs_limite($j)) {
                     continue;
                 }
-                // Tolerância vencida: passa quem venceu mais partidas da série; empatado, quem apareceu no lobby; ninguém, sorteio.
-                if ($j['vit_a'] !== $j['vit_b']) {
-                    $v = $j['vit_a'] > $j['vit_b'] ? $j['a'] : $j['b'];
-                } elseif ($j['pronto_a'] && !$j['pronto_b']) {
+                // Tolerância vencida: passa quem apareceu no lobby e o outro não; os dois sumiram, quem venceu mais
+                // partidas da série; empatado, sorteio.
+                if ($j['pronto_a'] && !$j['pronto_b']) {
                     $v = $j['a'];
                 } elseif ($j['pronto_b'] && !$j['pronto_a']) {
                     $v = $j['b'];
+                } elseif ($j['vit_a'] !== $j['vit_b']) {
+                    $v = $j['vit_a'] > $j['vit_b'] ? $j['a'] : $j['b'];
                 } else {
                     $v = random_int(0, 1) ? $j['a'] : $j['b'];
                 }

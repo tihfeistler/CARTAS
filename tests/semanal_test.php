@@ -245,5 +245,30 @@ $msg = db()->query("SELECT mensagem FROM presentes WHERE usuario_id = {$C['id']}
 ok(str_contains((string)$msg, '3º lugar'), 'C recebeu o aviso de 3º lugar');
 apagar_semana($sem);
 
+// ---------- Mais W.O.: ninguém aparece; na série MD3, quem não volta ao lobby em 10 min perde mesmo liderando ----------
+$plano = [['nome' => 'Semifinal', 'dia' => 'dom', 'jogadores' => 4, 'horario' => time() - 60, 'abre' => time() - 660, 'prazo' => time() + 1740, 'vitorias' => 2],
+    ['nome' => 'Final', 'dia' => 'dom', 'jogadores' => 2, 'horario' => time() + 7200, 'abre' => time() + 6600, 'prazo' => time() + 9000, 'vitorias' => 2, 'chave' => true]];
+db()->prepare("INSERT INTO semanal (semana, status, fase, plano) VALUES (?, 'mata', 1, ?)")->execute([$sem, json_encode($plano)]);
+transacao(fn($pdo) => cs_gravar_jogos($pdo, $sem, 1, [[$A['id'], $B['id']], [$C['id'], $D['id']]], time() - 60));
+// Jogo 1 (A x B): série 1 x 0 para A; B volta ao lobby e A não
+db()->prepare('UPDATE semanal_jogos SET vit_a = 1, horario = ? WHERE semana = ? AND fase = 1 AND jogo = 1')->execute([time() - 5 * 60, $sem]);
+chamar($B['jar'], 'semanal', 'lobby', []);
+cs_avancar($sem);
+ok(cs_jogos($sem, 1)[0]['vencedor'] === null, 'série: com 5 min fora do lobby ainda não é W.O. (10 min entre as partidas)');
+db()->prepare('UPDATE semanal_jogos SET horario = ? WHERE semana = ? AND fase = 1 AND jogo = 1')->execute([time() - 11 * 60, $sem]);
+// Jogo 2 (C x D): ninguém aparece em 30 min
+db()->prepare('UPDATE semanal_jogos SET horario = ? WHERE semana = ? AND fase = 1 AND jogo = 2')->execute([time() - 31 * 60, $sem]);
+cs_avancar($sem);
+[$j1, $j2] = cs_jogos($sem, 1);
+ok($j1['vencedor'] === $B['id'] && $j1['wo'], 'série 1 x 0 para A, mas só B voltou ao lobby: B passa por W.O.');
+ok(in_array($j2['vencedor'], [$C['id'], $D['id']], true) && $j2['wo'], 'ninguém apareceu: um dos dois passa por sorteio (W.O.)');
+$fin = cs_jogos($sem, 2);
+ok(count($fin) === 1 && $fin[0]['a'] === $B['id'] && $fin[0]['b'] === $j2['vencedor'], 'a final é montada com os dois que passaram');
+// Os dois sumiram na série: passa quem lidera
+db()->prepare('UPDATE semanal_jogos SET vit_b = 1, horario = ? WHERE semana = ? AND fase = 2')->execute([time() - 11 * 60, $sem]);
+cs_avancar($sem);
+ok(cs_jogos($sem, 2)[0]['vencedor'] === $j2['vencedor'], 'os dois sumiram no meio da série: passa quem estava ganhando');
+apagar_semana($sem);
+
 echo $falhas ? "\n$falhas FALHA(S)\n" : "\nTudo certo.\n";
 exit($falhas ? 1 : 0);
