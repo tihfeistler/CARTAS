@@ -65,6 +65,7 @@
   background: #fff; color: #12091f; font-size: 12px; font-weight: 900; letter-spacing: .6px; border: 2px solid #12091f; box-shadow: 0 3px 10px #000b; }
 @media (max-width: 700px) {
   #dke-lista .carta.dke-marcada { outline-width: 2px; outline-offset: 3px; }
-  #dke-lista .carta.dke-marcada::after { font-size: 9px; padding: 2px 7px; top: -12px; }
+  #dke-lista .carta.dke-marcada::after { font-size: 9px; padding: 2px 7px; top: 26px; } /* no celular a carta corta o que passa da borda: etiqueta vai para dentro */
+  #dke-lista.grade { row-gap: 12px; padding-top: 12px; }
 }
 #dke-lista { padding: 22px 14px 8px; row-gap: 26px; }
