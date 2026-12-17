@@ -229,8 +229,7 @@ $config = [
     //   dias_ligadas: contas que usaram o mesmo endereço nesse período não negociam entre si nem se enfrentam no Online (0 = desliga).
     //   mesmo_rival_dia: partidas por dia contra a MESMA pessoa no Online que valem moedas e pontos (as seguintes valem 0).
     //   desistencia_paga: desistir paga o prêmio de derrota? (false = não paga, evita "começa e desiste" para juntar moedas)
-    'antitrapaca' => ['nivel_mercado' => 3, 'dias_ligadas' => 30, 'mesmo_rival_dia' => 5, 'desistencia_paga' => false,
-        'rodadas_min_vitoria' => 10], // rival que desiste/abandona antes disso: a vitória não conta missões, conquistas nem campeonato
+    'antitrapaca' => ['nivel_mercado' => 3, 'dias_ligadas' => 30, 'mesmo_rival_dia' => 5, 'desistencia_paga' => false],
     // Backup do banco (scripts/backup.php): pasta e quantos arquivos guardar.
     'backup' => ['pasta' => __DIR__ . '/backups', 'guardar' => 14],
     // Prêmio de login diário (lib/login_diario.php): um por dia, em sequência de 7. Perdeu um dia, volta ao dia 1.

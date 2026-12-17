@@ -101,13 +101,18 @@ $r = chamar($adm, 'admin', 'salvar_campeonato', ['nome' => "Copa $s", 'inicio' =
 ok($r['ok'], 'cria campeonato');
 $camp = array_values(array_filter(chamar($jog, 'extras', 'campeonatos')['campeonatos'], fn($c) => $c['nome'] === "Copa $s"))[0];
 ok(chamar($jog, 'extras', 'inscrever', ['id' => $camp['id']])['ok'] && chamar($jog2, 'extras', 'inscrever', ['id' => $camp['id']])['ok'], 'dois jogadores se inscrevem');
-$sala = chamar($jog, 'online', 'criar_sala', []);
-$p = chamar($jog2, 'online', 'entrar_sala', ['codigo' => $sala['partida']['codigo_sala'] ?? $sala['partida']['codigo'] ?? '']);
-ok($p['ok'], 'jogam uma sala');
-// Desistir logo no começo não conta para o campeonato (vitória relâmpago): a partida vai à rodada 16 antes.
+// Partida com amigo (Sala) não conta para o campeonato: os dois se enfrentam no Online casual.
 require_once __DIR__ . '/../lib/base.php';
-db()->prepare("UPDATE partidas SET estado = JSON_SET(estado, '$.rodada', 16) WHERE id = ?")->execute([$p['partida']['id']]);
-chamar($jog2, 'partida', 'desistir', ['id' => $p['partida']['id']]);
+db()->exec('DELETE FROM fila');
+chamar($jog, 'online', 'entrar_fila', ['tipo' => 'casual']);
+chamar($jog2, 'online', 'entrar_fila', ['tipo' => 'casual']);
+$pid = 0;
+for ($i = 0; $i < 25 && !$pid; $i++) {
+    $pid = (int)(chamar($jog, 'online', 'status_fila')['partida'] ?? 0) ?: (int)(chamar($jog2, 'online', 'status_fila')['partida'] ?? 0);
+    usleep(200000);
+}
+ok($pid > 0, 'os dois inscritos jogam uma partida online');
+chamar($jog2, 'partida', 'desistir', ['id' => $pid]);
 $camp = array_values(array_filter(chamar($jog, 'extras', 'campeonatos')['campeonatos'], fn($c) => $c['id'] === $camp['id']))[0];
 ok($camp['tabela'][0]['nome'] === "Jog$s" && $camp['tabela'][0]['pontos'] === 3, 'vitória vale 3 pontos na tabela');
 $antes = chamar($jog, 'conta', 'eu')['usuario']['moedas'];

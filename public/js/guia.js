@@ -53,7 +53,7 @@ function guiaSecoes() {
         <li><b>🤖 Batalha</b>: contra o computador, fácil (🪙 ${(rec.ia_facil || [])[0] ?? '?'}), normal (🪙 ${(rec.ia_normal || [])[0] ?? '?'}) ou difícil (🪙 ${(rec.ia_dificil || [])[0] ?? '?'}).</li>
         <li><b>🏋️ Treino</b>: seu deck contra o deck de um anime, sem nada em jogo.</li>
         <li><b>📖 História</b>: 12 fases por anime, regras especiais e um chefe que dá a carta dele.</li>
-        <li><b>🤝 Sala</b>: código para jogar com um amigo, sem prêmio (não conta missões nem eventos).</li>
+        <li><b>🤝 Sala</b>: código para jogar com um amigo, sem prêmio (não conta moedas, pontos, XP, missões nem conquistas).</li>
         <li><b>🏟️ Torneios</b>: sábado e domingo, chave de 16, prêmio das inscrições.</li></ul>`],
     ['premios', '🪙', 'Moedas e prêmios', `
       <ul><li><b>Partidas</b>: moedas e XP (sobe de nível, até o 40).</li>

@@ -374,13 +374,20 @@ ok($pid && moedas($uids[$E]) === $mE && (int)db()->query("SELECT pontos FROM usu
     && !empty($v['partida']['jogo']['fim']['premio']['sem_premio']), "mesmo rival: depois de $max partidas no dia, vitória não paga moedas nem pontos");
 db()->exec("UPDATE usuarios SET pontos = 1000 WHERE id IN ({$uids[$E]}, {$uids[$F]})");
 
-// ---------- 11. Contas do mesmo dono não se enfrentam no Online ----------
+// ---------- 11. Contas da mesma conexão podem cair juntas no Online, sem punição (decisão de 17/12) ----------
 db()->exec('DELETE FROM fila');
 db()->exec("UPDATE usuarios SET pontos = 7000 WHERE id IN ({$uids[$C]}, {$uids[$D]})");
 um($jars[$C], 'online', 'entrar_fila', []);
 $x = um($jars[$D], 'online', 'entrar_fila', []);
 $y = um($jars[$C], 'online', 'status_fila', null);
-ok(empty($x['partida']) && empty($y['partida']), 'online: contas da mesma conexão não são pareadas uma contra a outra');
+$pid = (int)($x['partida'] ?? 0) ?: (int)($y['partida'] ?? 0);
+ok($pid > 0, 'online: contas da mesma conexão podem ser pareadas');
+if ($pid) {
+    $mC = moedas($uids[$C]);
+    um($jars[$D], 'partida', 'desistir', ['id' => $pid]);
+    $v = um($jars[$C], 'partida', 'estado', null, ['id' => $pid]);
+    ok(moedas($uids[$C]) > $mC && empty($v['partida']['jogo']['fim']['premio']['sem_premio']), 'online: vencer conta da mesma conexão paga normal');
+}
 juntos([[$jars[$C], 'online', 'sair_fila', []], [$jars[$D], 'online', 'sair_fila', []]]);
 db()->exec("UPDATE usuarios SET pontos = 1000 WHERE id IN ({$uids[$C]}, {$uids[$D]})");
 

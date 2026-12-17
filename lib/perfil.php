@@ -20,7 +20,7 @@ function pf_conquistas_def(): array
     }
     // [ícone, nome, descrição, níveis, categoria, dica de onde conseguir]
     return [
-        'vitorias' => ['🏆', 'Vencedor', 'Vença partidas (qualquer modo)', [[1, 50], [10, 100], [50, 250], [200, 600], [500, 1200]], 'partidas', 'Toda vitória conta: Online, Batalha, História, Treino e Sala. Só não conta a vitória em que o rival desistiu logo no começo.'],
+        'vitorias' => ['🏆', 'Vencedor', 'Vença partidas (qualquer modo)', [[1, 50], [10, 100], [50, 250], [200, 600], [500, 1200]], 'partidas', 'Toda vitória conta: Online, Batalha, História e Treino. A Sala (partida com amigo) não conta.'],
         'sequencia' => ['🔥', 'Imparável', 'Vença partidas seguidas', [[3, 100], [5, 200], [10, 500]], 'partidas', 'Uma derrota zera a sequência. Empate também.'],
         'perfeito' => ['💯', 'Vitória perfeita', 'Vença uma partida sem perder nenhuma rodada', [[1, 100], [5, 250], [20, 600]], 'partidas', 'Não vale Tutorial nem Treino. Empates não estragam.'],
         'dificil' => ['🤖', 'Desafiante', 'Vença o computador no nível Difícil', [[1, 100], [10, 300], [50, 800]], 'partidas', 'Modo Batalha, nível Difícil.'],

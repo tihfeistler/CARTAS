@@ -20,18 +20,19 @@ O que entrou na preparação para o servidor público (10/12/2026):
 - **Limite de pedidos.** Cada conta pode fazer até 120 pedidos à API a cada 10 segundos, e cada endereço até 300. O jogo normal fica bem abaixo disso (a partida consulta 1 vez por segundo). Um robô clicando sem parar recebe "espere alguns segundos" (429). No próprio computador (localhost) não há limite. Números em `config.php`, em `seguranca`.
 - **Desistir não paga.** Antes, quem desistia ganhava o prêmio de derrota (5 a 25 moedas). Dava para abrir uma partida e desistir na hora, sem parar, para juntar moedas e avançar missões. Agora quem desiste ou abandona não ganha moedas, XP, Passe nem missões (config `antitrapaca.desistencia_paga`).
 - **Uma partida por vez de verdade.** Dois cliques no mesmo instante (ou duas abas) abriam duas partidas. Agora o pedido de partida nova trava o jogador até terminar, e quem já está numa partida não é pareado no Online.
-- **Contas do mesmo dono.** O jogo guarda de quais endereços cada conta jogou (`usuario_ips`). Contas que usaram a mesma conexão nos últimos 30 dias não compram uma da outra no Mercado, não trocam entre si e não se enfrentam no Online. Isso evita criar contas falsas para passar moedas e cartas para a principal. A tentativa fica anotada no Admin, na aba "💳 Passe e compras", em "🛡️ Proteção contra trapaça". Atenção: duas pessoas da mesma casa também ficam impedidas de negociar entre si. Para desligar, use `'antitrapaca' => ['dias_ligadas' => 0]` no `config.local.php`.
+- **Contas do mesmo dono.** O jogo guarda de quais endereços cada conta jogou (`usuario_ips`). Contas que usaram a mesma conexão nos últimos 30 dias não compram uma da outra no Mercado e não trocam entre si (no Online podem se enfrentar desde 17/12). Isso evita criar contas falsas para passar moedas e cartas para a principal. A tentativa fica anotada no Admin, na aba "💳 Passe e compras", em "🛡️ Proteção contra trapaça". Atenção: duas pessoas da mesma casa também ficam impedidas de negociar entre si. Para desligar, use `'antitrapaca' => ['dias_ligadas' => 0]` no `config.local.php`.
 - **Mercado a partir do nível 3.** Conta recém-criada não anuncia, não compra e não troca (config `antitrapaca.nivel_mercado`).
 - **Mesmo rival no dia.** No Online, a partir da 6ª partida no mesmo dia contra a mesma pessoa, a partida não vale moedas, pontos, XP nem missões (config `antitrapaca.mesmo_rival_dia`). O torneio não entra nessa conta.
 - **Estornos do Mercado Pago.** Um pagamento aprovado pode ser devolvido depois (reembolso ou contestação no cartão). O botão "↩️ Conferir estornos" no Admin e o backup diário perguntam ao Mercado Pago: a compra estornada vira "Estornado", o jogador perde as moedas do pacote (até zerar) ou o Passe premium, e fica anotado.
 - **Muita gente ao mesmo tempo.** Com dezenas de jogadores abrindo pacotes juntos, o MySQL às vezes desfazia uma compra para destravar outra (deadlock) e o jogador via "Erro no banco de dados". Agora o jogo tenta de novo sozinho (até 4 vezes).
 - **Proxy.** O cabeçalho `X-Forwarded-For` só é aceito vindo de um proxy listado em `seguranca.proxies`. Um pedido que passou por proxy nunca conta como "localhost" (nem no `instalar.php`).
 
-O que entrou depois da análise de 17/12/2026:
+O que entrou depois da análise de 17/12/2026 (decisões do Tiago):
 
-- **Conta reserva que desiste na hora.** Uma vitória em que o rival desiste ou abandona antes de 10 rodadas (config `antitrapaca.rodadas_min_vitoria`) continua valendo o resultado e o prêmio da partida, mas não conta para missões, conquistas, eventos nem campeonato. O jogador vê o aviso no fim da partida.
-- **Sala.** A Sala não vale prêmio e agora também não conta missões nem eventos. Contas da mesma conexão podem jogar Sala (gente da mesma casa), mas a partida não conta para conquistas nem campeonato.
-- **Campeonato.** A mesma dupla só soma pontos em 5 partidas por dia (Online e Sala juntos, config `antitrapaca.mesmo_rival_dia`).
+- **Sala (partida com amigo).** Não vale moedas, pontos, XP, missões, eventos nem conquistas. Só o campeonato do painel conta Sala, porque é onde os inscritos se enfrentam.
+- **Campeonato.** A mesma dupla só soma pontos em 5 partidas por dia, com Online e Sala juntos (config `antitrapaca.mesmo_rival_dia`).
+- **Desistência e mesma conexão no Online.** Quem ficou na partida não é punido: a vitória conta normal, mesmo que o rival desista logo, e contas da mesma conexão podem cair juntas no pareamento. O limite de 5 partidas por dia contra o mesmo rival continua valendo para todos.
+- **Tempo por jogada no Online (25 s, config `seg_por_jogada`; par ou ímpar 15 s).** Quando o tempo acaba, o jogo escolhe o PIOR atributo da carta de quem sumiu, que quase sempre perde a rodada. Três jogadas seguidas perdidas por tempo dão derrota por abandono. Quem ficou espera no máximo uns 75 s.
 - **Testes isolados.** Os testes só rodam no banco `cartas_teste` (`php tests/rodar.php`).
 
 ## Backup
