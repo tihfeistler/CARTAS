@@ -26,6 +26,8 @@ function cr_substituta(array $deck, array $colecao): ?string
     $cat = catalogo();
     $mestres = count(array_filter($deck, fn($x) => !empty($cat[$x]['mestra'])));
     $divinas = count(array_filter($deck, fn($x) => ($cat[$x]['raridade'] ?? '') === 'divina'));
+    $teto = deck_pontos_max();
+    $pts = deck_pontos($deck);
     $melhor = null;
     $forca = -1.0;
     foreach ($colecao as $id => $q) {
@@ -35,6 +37,9 @@ function cr_substituta(array $deck, array $colecao): ?string
         }
         if (($c['mestra'] && $mestres >= (int)config('max_mestras_deck')) || ($c['raridade'] === 'divina' && $divinas >= (int)(config('deck_max_divinas') ?? 1))) {
             continue;
+        }
+        if ($teto > 0 && $pts + carta_custo($c) > $teto) {
+            continue; // a substituta precisa caber nos pontos do deck
         }
         $p = poder_carta($c);
         if ($p > $forca) {

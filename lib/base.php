@@ -14,7 +14,7 @@ function config(?string $chave = null)
     // Números do dia a dia mudados no painel (aba ⚙️ Configurações) valem por cima do config.php.
     static $aplicado = [];
     if (!isset($aplicado[$chave]) && in_array($chave, ['recompensas', 'xp', 'mercado', 'venda_repetida', 'login_diario', 'login_diario_extra',
-            'diarias', 'pacotes_moedas', 'pagamento', 'ranqueado', 'passe', 'semanal'], true)) {
+            'diarias', 'pacotes_moedas', 'pagamento', 'ranqueado', 'passe', 'semanal', 'deck_pontos'], true)) {
         $aplicado[$chave] = true;
         require_once __DIR__ . '/config_jogo.php';
         $c[$chave] = cj_aplicar($chave, $c[$chave] ?? null);

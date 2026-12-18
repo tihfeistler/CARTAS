@@ -33,7 +33,7 @@ function guiaSecoes() {
     ['mestre', '👑', 'Carta Mestre', `
       <p>Cada anime tem <b>uma carta Mestre</b> (selo ★ MESTRE). Ela vence qualquer carta, <b>menos as do grupo A</b>.</p>
       <p>Na sua vez com a Mestre, aperte <b>👑 Mestre!</b>: contra carta comum vence na hora; contra grupo A perde na hora; contra outra Mestre, a carta do rival é revelada e você escolhe o atributo.</p>
-      <p>No deck: no máximo <b>1 Mestre</b> e <b>${k.deck_max_divinas || 1} Divina</b>. Na primeira entrada, o jogo sorteia 3 cartas Mestre e você escolhe uma de presente.</p>`],
+      <p>No deck: no máximo <b>1 Mestre</b> e <b>${k.deck_max_divinas || 1} Divina</b>${k.deck_pontos_max ? `, e até <b>${k.deck_pontos_max} pontos</b>: cada carta custa pela raridade (${Object.entries(k.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')}). Quem põe uma Divina abre mão de força no resto do deck`: ''}. Na primeira entrada, o jogo sorteia 3 cartas Mestre e você escolhe uma de presente.</p>`],
     ['bonus', '🔥', 'Elementos, sinergia e estrelas', `
       <p><b>Elementos</b>: +${DADOS.bonus}% quando o seu vence o do rival. ${els.length ? els.map((e) => `${esc(e.icone)} ${esc(e.nome)} vence ${esc((DADOS.elementos[e.vence] || {}).nome || '?')}`).join(' · ') : ''}</p>
       <p><b>Sinergia de anime</b> (cartas do mesmo anime no deck): ${sin}. <b>Grupos</b>: ${sinG}. A soma por carta não passa de ${k.sinergia_teto || 5}%.</p>

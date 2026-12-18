@@ -134,16 +134,25 @@ $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => array_merge($caps, arra
 ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'Mestre'), 'deck com 2 Capitãs é recusado: ' . ($r['erro'] ?? ''));
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
 ok($r['ok'], 'salva deck com 4 cartas de ' . $anime . ' ' . ($r['erro'] ?? ''));
-// Sem limite de pontos: 12 épicas cabem no deck.
+// Pontos do deck (teto 50): 12 épicas custam 60 e são recusadas.
 $caras = array_slice(array_values(array_filter(array_keys($cat), fn($id) => $cat[$id]['raridade'] === 'epica' && !$cat[$id]['mestra'])), 0, 12);
 foreach ($caras as $id) {
     dar_carta($uid, $id);
 }
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $caras]);
-ok($r['ok'], 'deck com 12 épicas é aceito (sem limite de pontos) ' . ($r['erro'] ?? ''));
+ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'pontos'), 'deck com 12 épicas (60 pontos) é recusado: ' . ($r['erro'] ?? ''));
+// A conta ganha as cartas mais fortes do jogo (como o admin com todas as cartas).
+$topo = array_values(array_filter(array_keys($cat), fn($id) => in_array($cat[$id]['raridade'], ['lendaria', 'mitica', 'divina'], true)));
+foreach ($topo as $id) {
+    dar_carta($uid, $id);
+}
 $auto = chamar($jar, 'colecao', 'deck_automatico', null, [])['deck'] ?? [];
 $capsAuto = count(array_filter($auto, fn($id) => $cat[$id]['mestra']));
+$ptsAuto = deck_pontos($auto);
 ok(count($auto) === 12 && $capsAuto <= 1, 'Montar o mais forte preenche as 12 cartas (' . count($auto) . ', Capitãs: ' . $capsAuto . ')');
+ok($ptsAuto <= deck_pontos_max() && $ptsAuto >= deck_pontos_max() - 2, "Montar o mais forte usa quase todos os pontos sem passar ($ptsAuto/" . deck_pontos_max() . ')');
+$cem = count(array_filter($auto, fn($id) => max($cat[$id]['valores']) >= 99));
+ok($cem <= 6, "o deck mais forte não tem mais 12 cartas com atributo 99 ($cem)");
 ok(chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $auto])['ok'], 'o deck montado automaticamente pode ser salvo');
 $r = chamar($jar, 'colecao', 'salvar_deck', ['cartas' => $novo]);
 $r = chamar($jar, 'partida', 'nova_ia', ['nivel' => 'normal']);

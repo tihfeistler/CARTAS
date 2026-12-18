@@ -416,10 +416,19 @@ async function telaDeck(arg) {
   let mudou = false;
   const tam = S.catalogo.tamanho_deck;
   const minhas = S.catalogo.cartas.filter((c) => col[c.id]);
+  // Pontos do deck: cada carta custa pela raridade e o deck não passa do teto (0 = sem teto).
+  const maxPts = S.catalogo.deck_pontos_max || 0;
+  const custo = (id) => (S.catalogo.deck_custo || {})[S.cartas[id].raridade] ?? 1;
+  const pontos = (ids) => ids.reduce((t, id) => t + custo(id), 0);
+  const ptsHTML = (ids) => {
+    if (!maxPts) return '';
+    const p = pontos(ids);
+    return `<span class="dk-pts ${p > maxPts ? 'ruim' : p === maxPts ? 'cheio' : ''}" title="Cada carta custa pela raridade: ${Object.entries(S.catalogo.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')}">⚖️ ${p}/${maxPts} pontos</span>`;
+  };
   const espacos = () => {
     $('#dk-espacos').innerHTML = info.decks.map((d) => `<button class="dk-espaco ${d.slot === slot ? 'sel' : ''}" data-slot="${d.slot}">
       ${d.ativo ? '<i class="dk-ativo">EM USO</i>' : ''}<b>${esc(d.nome)}</b>
-      <small>${d.vazio ? 'vazio' : d.valido ? `${d.cartas.length} cartas · força ${d.forca}` : 'incompleto'}</small></button>`).join('')
+      <small>${d.vazio ? 'vazio' : d.valido ? `${d.cartas.length} cartas · força ${d.forca}` : /pontos/.test(d.erro || '') ? 'passou dos pontos' : 'incompleto'}</small></button>`).join('')
       + (info.preco_espaco !== null ? `<button class="dk-espaco comprar" id="dk-comprar">＋ Novo espaço<small>🪙 ${info.preco_espaco} moedas</small></button>` : '');
     const d = atual();
     $('#dk-nome').value = d.nome;
@@ -501,24 +510,26 @@ async function telaDeck(arg) {
     el._t = setTimeout(() => el.classList.remove('virando'), 700 + i * 45);
   };
   const desenhar = () => {
-    $('#deck-cont').textContent = `${deck.length}/${tam}`;
+    $('#deck-cont').innerHTML = `${deck.length}/${tam} ${ptsHTML(deck)}`;
+    const passou = maxPts && pontos(deck) > maxPts;
     // as 12 vagas: as cartas do deck (✕ tira) e molduras com "+" que abrem a janela de escolher
     const vs = versoDoDeck();
     // cada carta tem frente e verso: clicar vira (o verso é o escolhido para este deck)
-    $('#no-deck').innerHTML = deck.map((id) => { const b = bonusCartaDeck(id, deck); return `<div class="dk-slot"><div class="dk-faces${viradas.has(id) ? ' virada' : ''}" data-virar="${esc(id)}" title="Clique para virar a carta">${cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })}${versoHTML('', vs)}</div>${b ? `<span class="dk-bonus" title="Bônus de composição desta carta">+${b}%</span>` : ''}<button class="dk-tirar" data-tirar="${esc(id)}" title="Tirar do deck">✕</button></div>`; }).join('')
+    $('#no-deck').innerHTML = deck.map((id) => { const b = bonusCartaDeck(id, deck); return `<div class="dk-slot"><div class="dk-faces${viradas.has(id) ? ' virada' : ''}" data-virar="${esc(id)}" title="Clique para virar a carta">${cartaHTML(S.cartas[id], { pequena: true, atributos: S.atributos, estrelas: est[id] })}${versoHTML('', vs)}</div>${b ? `<span class="dk-bonus" title="Bônus de composição desta carta">+${b}%</span>` : ''}${maxPts ? `<span class="dk-custo" title="Pontos que esta carta custa no deck">${custo(id)} pts</span>` : ''}<button class="dk-tirar" data-tirar="${esc(id)}" title="Tirar do deck">✕</button></div>`; }).join('')
       + Array.from({ length: Math.max(0, tam - deck.length) }, (_, i) => `<button class="dk-vaga" data-vaga title="Adicionar cartas"><span>+</span><small>${deck.length + i + 1}/${tam}</small></button>`).join('');
     $('#sinergia').innerHTML = painelDeckHTML(deck);
     visualDeck();
-    $('#salvar-deck').disabled = deck.length !== tam;
-    $('#dk-status').textContent = mudou ? '● Alterações não salvas' : '';
-    $('#dk-status').className = 'dk-status ' + (mudou ? 'ruim' : 'ok');
+    $('#salvar-deck').disabled = deck.length !== tam || passou;
+    $('#dk-status').textContent = passou ? `⚖️ Passou ${pontos(deck) - maxPts} ponto${pontos(deck) - maxPts > 1 ? 's' : ''} do limite: troque uma carta forte por uma mais fraca`
+      : mudou ? '● Alterações não salvas' : '';
+    $('#dk-status').className = 'dk-status ' + (mudou || passou ? 'ruim' : 'ok');
     espacos();
   };
   tela.innerHTML = `
   <section>
     <div class="cabecalho">
       <h2>Meus decks <small id="deck-cont"></small></h2>
-      <p class="sub">Você tem ${info.espacos} espaços de deck (até ${info.max}; compre mais aqui ou na Loja). Cada deck tem ${tam} cartas diferentes, no máximo 1 Mestre e 1 Divina. O deck <b>em uso</b> é o que vai para as partidas.</p>
+      <p class="sub">Você tem ${info.espacos} espaços de deck (até ${info.max}; compre mais aqui ou na Loja). Cada deck tem ${tam} cartas diferentes, no máximo 1 Mestre e 1 Divina${maxPts ? `, e até <b>${maxPts} pontos</b>: cada carta custa pela raridade (${Object.entries(S.catalogo.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')})` : ''}. O deck <b>em uso</b> é o que vai para as partidas.</p>
       <div id="dk-espacos" class="dk-espacos"></div>
       <div class="dk-barra">
         <input id="dk-nome" class="dk-nome" maxlength="24" placeholder="Nome do deck">
@@ -612,6 +623,7 @@ async function telaDeck(arg) {
       const junto = [...deck, ...marcadas];
       if (S.cartas[id].mestra && junto.some((x) => S.cartas[x].mestra)) return 'Já tem Mestre';
       if (S.cartas[id].raridade === 'divina' && junto.some((x) => S.cartas[x].raridade === 'divina')) return 'Já tem Divina';
+      if (maxPts && pontos(junto) + custo(id) > maxPts) return `Custa ${custo(id)} pts`;
       return '';
     };
     // o que a carta ganharia/ativaria entrando agora: "🔗 Akatsuki +1%" ou "🎌 Naruto 2/3"
@@ -632,7 +644,7 @@ async function telaDeck(arg) {
       const cheio = marcadas.length >= livres;
       $('#dke-titulo').innerHTML = cheio ? `<span class="dke-ok-txt">✓ ${tam}/${tam} · deck completo!</span>` : `Escolha ${livres - marcadas.length === livres ? 'até' : 'mais'} <b>${livres - marcadas.length}</b> carta${livres - marcadas.length > 1 ? 's' : ''}`;
       $('#dke-painel').innerHTML = painelDeckHTML(deck, marcadas);
-      $('#dke-cont').textContent = cheio ? 'Tudo escolhido' : `${marcadas.length} de ${livres}`;
+      $('#dke-cont').innerHTML = (cheio ? 'Tudo escolhido' : `${marcadas.length} de ${livres}`) + (maxPts ? ` · ${ptsHTML([...deck, ...marcadas])}` : '');
       const ok = $('#dke-ok');
       ok.disabled = !marcadas.length;
       ok.classList.toggle('pulsar', cheio);
@@ -660,6 +672,7 @@ async function telaDeck(arg) {
         const g = ganhos[c.id];
         const cls = marc ? 'dke-marcada' : bloq ? 'dke-bloq' : cheio ? 'dke-cheio' : '';
         const extra = (g && !bloq && !cheio ? `<span class="dke-ganho ${g.tipo}" title="${esc(g.titulo)}">${esc(g.txt)}</span>` : '')
+          + (maxPts && !marc ? `<span class="dk-custo" title="Pontos que esta carta custa no deck">${custo(c.id)} pts</span>` : '')
           + (bloq ? `<span class="dke-motivo">🚫 ${esc(bloq)}</span>` : '');
         return cartaHTML(c, { pequena: true, atributos: S.atributos, estrelas: est[c.id] })
           .replace('class="carta ', `class="carta ${cls} `)
@@ -733,7 +746,8 @@ async function telaDeck(arg) {
       }
       if (marcadas.length >= livres) return msg(`O deck já fechou <b>${tam}/${tam}</b>. Toque numa carta escolhida para trocar, ou em <b>Adicionar</b>.`, 'cheio');
       const erro = pode(id);
-      if (erro) return msg(erro === 'Já tem Mestre' ? '👑 O deck só pode ter <b>1 carta Mestre</b>, e já tem uma.' : '💎 O deck só pode ter <b>1 carta Divina</b>, e já tem uma.', 'ruim');
+      if (erro) return msg(erro === 'Já tem Mestre' ? '👑 O deck só pode ter <b>1 carta Mestre</b>, e já tem uma.' : erro === 'Já tem Divina' ? '💎 O deck só pode ter <b>1 carta Divina</b>, e já tem uma.'
+        : `⚖️ Esta carta custa <b>${custo(id)} pontos</b> e só sobram <b>${maxPts - pontos([...deck, ...marcadas])}</b> (limite ${maxPts}). Escolha uma mais fraca ou tire uma forte do deck.`, 'ruim');
       const antes = sinergiaFaixas([...deck, ...marcadas]);
       marcadas.push(id);
       dicaId = null;
@@ -748,7 +762,8 @@ async function telaDeck(arg) {
     deck = (await api('colecao', 'deck_automatico', { _get: {} })).deck;
     mudou = true;
     desenhar();
-    if (deck.length < tam) aviso(`Sua coleção só tem ${deck.length} cartas que cabem juntas no deck (no máximo 1 Mestre e 1 Divina). Abra pacotes na Loja para completar as ${tam}.`);
+    if (deck.length < tam) aviso(`Sua coleção só tem ${deck.length} cartas que cabem juntas no deck (no máximo 1 Mestre e 1 Divina${maxPts ? `, até ${maxPts} pontos` : ''}). Abra pacotes na Loja para completar as ${tam}.`);
+    else if (maxPts) aviso(`Montado o deck mais forte que cabe em ${maxPts} pontos (${pontos(deck)} usados).`, 'ok');
   };
   $('#salvar-deck').onclick = async () => {
     try {
