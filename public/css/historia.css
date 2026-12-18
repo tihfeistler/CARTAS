@@ -1,0 +1,27 @@
+/* Modo História: enredo por capítulos, narração, peculiaridades por combate e a aba História do painel. */
+.hist-duelos.com-enredo .hist-cap-tit { grid-column: 1 / -1; margin: 10px 0 0; font-size: 15px; color: var(--destaque2); border-bottom: 1px solid #ffffff1f; padding-bottom: 4px; }
+.hist-duelos.com-enredo .hist-cap-tit:first-child { margin-top: 0; }
+.hist-cap-tit small { color: var(--apagado); font-weight: 400; margin-right: 6px; }
+.hist-cap-tit.bloqueada { opacity: .55; }
+.hist-pec { display: inline-flex; gap: 3px; font-size: 12px; }
+.hist-pec i { font-style: normal; cursor: help; }
+.hist-narracao { background: linear-gradient(135deg, #2a1a45, #1a0f2e); border: 1px solid #ffb5474d; border-left: 4px solid var(--destaque2);
+  border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; max-width: 760px; }
+.hist-narracao small { display: block; color: var(--apagado); font-size: 12px; }
+.hist-narracao b { display: block; font-size: 18px; margin: 2px 0 4px; color: var(--destaque2); }
+.hist-narracao p { margin: 0; font-style: italic; line-height: 1.5; }
+.hist-narracao.fim { margin: 10px auto; text-align: left; }
+.hist-regra.deck { background: rgba(96,165,250,.08); border-color: rgba(96,165,250,.4); }
+.hist-decks { display: grid; gap: 6px; margin: 4px 0 12px; }
+/* painel */
+.ha-form h4 { margin: 18px 0 6px; }
+.ha-form .cx-regra { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.ha-form .cx-regra [hidden] { display: none !important; }
+.ha-cap { border: 1px solid #ffffff1f; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.ha-cap .campos { align-items: end; }
+.ha-cap .et-tirar, .ha-form .cx-regra .et-tirar { width: 44px; flex: none; padding: 8px 0; }
+.ha-fase { margin-bottom: 6px; padding: 8px 12px; }
+.ha-fase summary { cursor: pointer; font-weight: 600; }
+.ha-fase[open] summary { margin-bottom: 8px; }
+.ha-fase label { display: block; margin-bottom: 6px; }
+.ha-fase .ha-pec { display: grid; gap: 6px; margin: 4px 0 8px; }

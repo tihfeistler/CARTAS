@@ -315,6 +315,11 @@ function regras_habilidade_disponivel(array $e, int $jogador, array $cat, array 
     if (!$h || in_array($topo, $e['usadas'][(string)$jogador], true) || $e['energia'][(string)$jogador] < $h['custo']) {
         return null;
     }
+    foreach (regras_hist($e) as $r) { // peculiaridade da fase na História: um tipo de golpe proibido
+        if ($r['tipo'] === 'sem_efeito' && ($r['efeito'] ?? '') === $h['efeito']) {
+            return null;
+        }
+    }
     return $h;
 }
 
