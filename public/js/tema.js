@@ -40,10 +40,13 @@
   // vai aparecendo conforme a faixa passa.
   let rotaAntes = null;
   let trocou = 0; // quando o endereço mudou (a varredura só roda se a tela nova chegar logo depois)
-  const rota = () => (location.hash.slice(1) || 'lobby').split('/')[0];
+  let mesmaTela = 0; // trocou só de aba dentro da mesma tela (ex.: Coleção ↔ Repetidas): sem efeito nenhum
+  // abas que têm endereço próprio mas são a mesma tela
+  const rota = () => { const r = (location.hash.slice(1) || 'lobby').split('/')[0]; return r === 'repetidas' ? 'colecao' : r; };
   window.addEventListener('hashchange', () => {
     const r = rota();
-    if (calmo() || r === rotaAntes || r === 'partida' || rotaAntes === 'partida' || rotaAntes === null) { rotaAntes = r; trocou = 0; return; }
+    if (r === rotaAntes) { trocou = 0; mesmaTela = Date.now(); return; }
+    if (calmo() || r === 'partida' || rotaAntes === 'partida' || rotaAntes === null) { rotaAntes = r; trocou = 0; return; }
     rotaAntes = r;
     trocou = Date.now();
   });
@@ -65,6 +68,7 @@
     if (calmo()) return;
     const sec = tela.firstElementChild;
     if (!sec || sec.classList.contains('partida')) return;
+    if (mesmaTela && Date.now() - mesmaTela < 4000) { mesmaTela = 0; return; }
     const comVarrida = trocou && Date.now() - trocou < 4000;
     trocou = 0;
     if (comVarrida) varrer();
