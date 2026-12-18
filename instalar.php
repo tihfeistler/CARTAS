@@ -269,15 +269,24 @@ try {
         echo "Nomes de anime trocados no painel reaplicados em $nRen carta(s).\n";
     }
     // Grupos (organizações) para a sinergia e os álbuns: data/grupos.json por personagem, depois as trocas feitas no painel.
+    // No grupos.json, o id do personagem vale para todas as versões; o id de uma versão vale só para ela; e "!id-da-versão"
+    // tira só aquela versão do grupo (ex.: Eren Titã Fundador fica nos Titãs, mas sai da Tropa de Exploração).
     $porPers = [];
+    $foraGr = [];
     foreach (json_decode((string)@file_get_contents(__DIR__ . '/data/grupos.json'), true) ?: [] as $gNome => $gPers) {
         foreach ($gPers as $gp) {
-            $porPers[$gp][] = $gNome;
+            if (str_starts_with($gp, '!')) {
+                $foraGr[substr($gp, 1)][] = $gNome;
+            } else {
+                $porPers[$gp][] = $gNome;
+            }
         }
     }
     $stTg = $pdo->prepare('UPDATE cartas SET tags = ? WHERE id = ?');
     foreach ($pdo->query('SELECT id, COALESCE(personagem, id) p FROM cartas WHERE criada_admin = 0')->fetchAll(PDO::FETCH_ASSOC) as $cTg) {
-        $stTg->execute([json_encode($porPers[$cTg['p']] ?? [], JSON_UNESCAPED_UNICODE), $cTg['id']]);
+        $gCarta = array_merge($porPers[$cTg['p']] ?? [], $cTg['id'] !== $cTg['p'] ? ($porPers[$cTg['id']] ?? []) : []);
+        $gCarta = array_values(array_unique(array_diff($gCarta, $foraGr[$cTg['id']] ?? [])));
+        $stTg->execute([json_encode($gCarta, JSON_UNESCAPED_UNICODE), $cTg['id']]);
     }
     $nTg = 0;
     foreach ($pdo->query('SELECT carta_id, tags FROM carta_tags')->fetchAll(PDO::FETCH_ASSOC) as $tg) {

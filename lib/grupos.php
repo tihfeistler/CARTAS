@@ -1,7 +1,7 @@
 <?php
 // Grupos (organizações) das cartas: Akatsuki, Kage, Vila da Folha, Bando do Chapéu de Palha...
 // Uma carta pode ter vários. Servem para a sinergia de grupo (somada à do anime, com teto) e para os álbuns.
-// Base: data/grupos.json (grupo => ids de personagem, vale para todas as versões). O painel troca por carta (tabela carta_tags).
+// Base: data/grupos.json (grupo => ids de personagem, vale para todas as versões; id de versão vale só para ela; "!id" tira a versão). O painel troca por carta (tabela carta_tags).
 
 /** Limpa uma lista de grupos: sem repetidos, sem vazios, até 6 por carta, até 40 letras cada. */
 function gr_limpar($tags): array
