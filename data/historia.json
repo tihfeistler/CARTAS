@@ -5230,8 +5230,129 @@
     "nome": "Digi-elementos"
    }
   ],
-  "intro": "(MetalGarurumon uiva e o ar congela.)",
-  "derrota": "(MetalGarurumon brilha e volta à forma de Gabumon.)"
+  "intro": "Coragem e Amizade unidas. Prove que merece o Mundo Digital.",
+  "derrota": "Os Digiescolhidos têm um novo aliado.",
+  "capitulos": [
+   {
+    "titulo": "Acampamento de Verão",
+    "narracao": "Sete crianças são puxadas para um mundo digital por aparelhos misteriosos. Cada uma ganha um parceiro.",
+    "de": 1
+   },
+   {
+    "titulo": "A Digievolução",
+    "narracao": "Com o poder dos Brasões, os parceiros crescem. Mas os inimigos também.",
+    "de": 5
+   },
+   {
+    "titulo": "Os Mestres das Trevas",
+    "narracao": "Quatro Digimon terríveis dividem o mundo digital. Só o nível mega consegue enfrentá-los.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "tai-kamiya",
+    "antes": "Eu sou o líder! Coragem é o meu Brasão!",
+    "depois": "Valeu! Você tem coragem também!"
+   },
+   "2": {
+    "lider": "agumon",
+    "antes": "Agumon quer lutar! Agumon está com fome também!",
+    "depois": "Agumon cansou... tem comida?",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 15,
+      "nome": "Chama Pequena"
+     }
+    ]
+   },
+   "3": {
+    "lider": "matt-ishida",
+    "antes": "Eu não preciso de ninguém. Só do meu parceiro.",
+    "depois": "Hm. Talvez amizade seja útil."
+   },
+   "4": {
+    "lider": "gabumon",
+    "antes": "Eu protejo o Matt. Sempre.",
+    "depois": "Você é forte. O Matt ia gostar de você."
+   },
+   "5": {
+    "lider": "greymon",
+    "antes": "(ruge e balança o chão)",
+    "depois": "(volta a ser Agumon, cansado)",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Mega Chama"
+     }
+    ]
+   },
+   "6": {
+    "lider": "garurumon",
+    "antes": "Uuuuuh! A Chama Azul te espera!",
+    "depois": "O lobo reconhece um igual.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 10,
+      "nome": "Chama Azul"
+     }
+    ]
+   },
+   "7": {
+    "lider": "kari-kamiya",
+    "antes": "A Luz mostra o caminho. Mesmo no escuro.",
+    "depois": "Obrigada. A luz brilhou mais forte."
+   },
+   "8": {
+    "lider": "gatomon",
+    "antes": "Eu servi às trevas por muito tempo. Agora, sirvo à Luz!",
+    "depois": "A Luz escolheu bem você."
+   },
+   "9": {
+    "lider": "patamon",
+    "antes": "Patamon também quer ajudar!",
+    "depois": "Pata... você é um bom amigo."
+   },
+   "10": {
+    "lider": "wargreymon",
+    "antes": "Terra Force! O poder de todos está nesta esfera!",
+    "depois": "Você carrega a coragem de verdade.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Terra Force"
+     }
+    ]
+   },
+   "11": {
+    "lider": "metalgarurumon",
+    "antes": "A amizade virou metal. Agora é a hora!",
+    "depois": "Matt... o elo de vocês é forte.",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Lobo Congelado"
+     }
+    ]
+   },
+   "12": {
+    "entrada": {
+     "raridade_max": "lendaria"
+    }
+   }
+  },
+  "chefe": "omnimon",
+  "final": "O Mundo Digital volta a ficar estável, e os Digiescolhidos voltam para casa no fim das férias. MetalGarurumon, o lobo de metal, uiva uma última vez e deixa a carta dele com você."
  },
  "Dandadan": {
   "regras": [
@@ -5249,7 +5370,125 @@
    }
   ],
   "intro": "Não vou deixar nenhum fantasma ou alienígena estragar meu dia!",
-  "derrota": "Ok, ok, você é bom. Mas ainda acho que eu era melhor."
+  "derrota": "Ok, ok, você é bom. Mas ainda acho que eu era melhor.",
+  "capitulos": [
+   {
+    "titulo": "Fantasmas e Alienígenas",
+    "narracao": "Uma garota que acredita em fantasmas e um garoto que acredita em alienígenas fazem uma aposta. Os dois estão certos.",
+    "de": 1
+   },
+   {
+    "titulo": "A Escola Assombrada",
+    "narracao": "Uma garota com poderes esquisitos e uma sereia triste trazem novos problemas à turma.",
+    "de": 5
+   },
+   {
+    "titulo": "A Grande Invasão",
+    "narracao": "Raças alienígenas inteiras e um kaiju antigo se unem para levar Okarun e Momo.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "okarun",
+    "antes": "Eu acredito em alienígenas! E você vai acreditar também!",
+    "depois": "Uau... você é incrível! Posso te chamar de amigo?"
+   },
+   "2": {
+    "lider": "serpo",
+    "antes": "Seres humanos de cultura inferior! Vamos coletar amostras!",
+    "depois": "Humanos são... aterrorizantes.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Abdução",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "3": {
+    "lider": "turbo-granny",
+    "antes": "Rápida como o vento! Vou pegar suas bolas! Digo... seu poder!",
+    "depois": "Tá, tá. Você é mais rápida que eu. Que raiva!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 15,
+      "nome": "Turbo"
+     }
+    ]
+   },
+   "4": {
+    "lider": "seiko-ayase",
+    "antes": "Sou médium há 50 anos. Não vou perder para um moleque.",
+    "depois": "Hm. Fique para o jantar, vai."
+   },
+   "5": {
+    "lider": "aira-shiratori",
+    "antes": "Eu sou a escolhida! A mais bonita e a mais poderosa!",
+    "depois": "Ai... perdi? Eu, a escolhida?"
+   },
+   "6": {
+    "lider": "acrobatic-silky",
+    "antes": "Minha filha... alguém tirou a minha filha de mim.",
+    "depois": "Eu não estou mais sozinha. Obrigada.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Fios de Cabelo"
+     }
+    ]
+   },
+   "7": {
+    "lider": "jin-enjoji",
+    "antes": "Fui ver o que estava acontecendo e me meti nisso. Bora.",
+    "depois": "Sério, você é forte demais."
+   },
+   "8": {
+    "lider": "kinta-sakata",
+    "antes": "Eu tenho um robô gigante na cabeça! Na cabeça mesmo!",
+    "depois": "Meu sonho de piloto... adiado."
+   },
+   "9": {
+    "lider": "rin-sawaki",
+    "antes": "O Centro de Pesquisa de Paranormais não brinca em serviço.",
+    "depois": "Os dados estavam errados. Você é melhor."
+   },
+   "10": {
+    "lider": "vamola",
+    "antes": "Eu fui feita para lutar. Mas quero ser amiga de alguém.",
+    "depois": "Vamola encontrou um amigo."
+   },
+   "11": {
+    "lider": "unji-zuma",
+    "antes": "A maldição de Zuma não tem fim. Vou levar você junto.",
+    "depois": "Finalmente... posso descansar.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Maldição"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "espirito",
+      "valor": 12,
+      "nome": "Telecinese"
+     }
+    ]
+   }
+  },
+  "final": "Os alienígenas fogem, os fantasmas descansam e Okarun finalmente recupera as bolas... digo, a dignidade. Momo, que acredita em fantasmas, entrega a carta dela para você."
  },
  "Blue Lock": {
   "regras": [
@@ -5267,7 +5506,145 @@
    }
   ],
   "intro": "Você é só um degrau para eu me tornar o melhor do mundo.",
-  "derrota": "Tsc. Da próxima vez, eu acabo com você."
+  "derrota": "Tsc. Da próxima vez, eu acabo com você.",
+  "capitulos": [
+   {
+    "titulo": "O Projeto Blue Lock",
+    "narracao": "300 atacantes trancados num prédio. Só um vai sair como o melhor do mundo. Os outros nunca mais jogam pela seleção.",
+    "de": 1
+   },
+   {
+    "titulo": "A Segunda Seleção",
+    "narracao": "Os sobreviventes escolhem companheiros pelo talento. Os gênios mostram o que realmente sabem.",
+    "de": 6
+   },
+   {
+    "titulo": "Blue Lock contra o Mundo",
+    "narracao": "A seleção do Japão sub-20 e a Neo Egoist League colocam os jovens contra os melhores do mundo.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "ego-jinpachi",
+    "antes": "O egoísmo é o que faz um atacante. Prove o seu, ou saia.",
+    "depois": "Hm. Você tem a semente do ego. Continue.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Egoísmo"
+     }
+    ]
+   },
+   "2": {
+    "lider": "meguru-bachira",
+    "antes": "Tem um monstro dentro de mim que adora driblar! E o seu?",
+    "depois": "Hahaha! Que divertido! Vamos jogar de novo!"
+   },
+   "3": {
+    "lider": "rensuke-kunigami",
+    "antes": "Eu vou ser um herói! Com o meu chute de esquerda!",
+    "depois": "Ainda assim... vou continuar sendo herói."
+   },
+   "4": {
+    "lider": "hyoma-chigiri",
+    "antes": "Velocidade de leopardo! Ninguém me pega no contra-ataque!",
+    "depois": "Tsc. O joelho aguentou. Eu também.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 15,
+      "nome": "Velocidade Máxima"
+     }
+    ]
+   },
+   "5": {
+    "lider": "gin-gagamaru",
+    "antes": "(pula como uma mola e defende tudo)",
+    "depois": "(cai no chão rindo)"
+   },
+   "6": {
+    "lider": "shoei-barou",
+    "antes": "O rei não passa a bola. Eu sou o rei.",
+    "depois": "Hmph. Talvez... um rei precise de um súdito.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Rei"
+     }
+    ]
+   },
+   "7": {
+    "lider": "reo-mikage",
+    "antes": "Tenho dinheiro, talento e o Nagi. O que falta?",
+    "depois": "Nagi... eu ainda vou alcançar você."
+   },
+   "8": {
+    "lider": "seishiro-nagi",
+    "antes": "Que preguiça... mas se ganhar for divertido, eu tento.",
+    "depois": "Hm... perder é chato. Vou treinar.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Controle Perfeito",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "9": {
+    "lider": "yoichi-isagi",
+    "antes": "Eu enxergo o campo inteiro. Cada espaço vazio é meu.",
+    "depois": "Você me fez evoluir. Obrigado.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Metavisão",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "10": {
+    "lider": "sae-itoshi",
+    "antes": "Você é sem graça. Me mostre algo que me faça olhar.",
+    "depois": "Hm. Interessante. Rin precisa ver isso.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Prodígio"
+     }
+    ]
+   },
+   "11": {
+    "lider": "michael-kaiser",
+    "antes": "Eu sou o imperador. Os outros são cenário.",
+    "depois": "Impossível... o imperador não perde.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Impacto Kaiser"
+     }
+    ]
+   },
+   "12": {
+    "entrada": {
+     "raridade_max": "epica"
+    }
+   }
+  },
+  "final": "O projeto Blue Lock terminou, e o Japão tem o atacante mais egoísta do mundo. Rin, que só queria superar o irmão, aceita você como rival e deixa a carta dele."
  },
  "Assassination Classroom": {
   "regras": [
@@ -5285,7 +5662,142 @@
    }
   ],
   "intro": "Nurufufu! Bem-vindo à aula. Tente me acertar se puder!",
-  "derrota": "Excelente! Nota máxima para você!"
+  "derrota": "Excelente! Nota máxima para você!",
+  "capitulos": [
+   {
+    "titulo": "A Classe 3-E",
+    "narracao": "Uma criatura amarela destruiu a lua e vai destruir a Terra em um ano. Até lá, quer ser professor da pior turma da escola.",
+    "de": 1
+   },
+   {
+    "titulo": "Novos Alunos",
+    "narracao": "A turma ganha uma IA e um garoto com tentáculos, criado por alguém que odeia o Koro-sensei.",
+    "de": 6
+   },
+   {
+    "titulo": "A Formatura",
+    "narracao": "Um instrutor cruel, uma colega com segredo e a última aula do ano.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "ryoma-terasaka",
+    "antes": "Esses nerds acham que vão matar o polvo? Eu mesmo vou!",
+    "depois": "Tsc... tá, você é bom. Mas eu ainda mando no grupo."
+   },
+   "2": {
+    "lider": "karma-akabane",
+    "antes": "Quer brincar de assassino? Eu sou bom nisso.",
+    "depois": "Hehe... você me surpreendeu. Raro.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Truque Sujo",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "3": {
+    "lider": "irina-jelavic",
+    "antes": "Eu sou a profissional aqui. Beijos e venenos.",
+    "depois": "Grr... tá bom, você aprendeu algo."
+   },
+   "4": {
+    "lider": "lovro-brovski",
+    "antes": "Um assassino velho ensina truques velhos. Mas funcionam.",
+    "depois": "Hm. Pode me chamar de mestre."
+   },
+   "5": {
+    "lider": "tadaomi-karasuma",
+    "antes": "Sou o instrutor de educação física e o agente do governo. Ataque.",
+    "depois": "Bom movimento. Missão cumprida.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Treinamento Militar"
+     }
+    ]
+   },
+   "6": {
+    "lider": "ritsu",
+    "antes": "Calculando trajetórias... você tem 2% de chance.",
+    "depois": "Recalculando... você estava certo!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Inteligência Artificial"
+     }
+    ]
+   },
+   "7": {
+    "lider": "itona-horibe",
+    "antes": "Eu sou forte. Mais forte que meu irmão.",
+    "depois": "Eu não preciso de tentáculos para ser forte."
+   },
+   "8": {
+    "lider": "shiro",
+    "antes": "Meus experimentos não falham. Itona, ataque!",
+    "depois": "Você vai se arrepender disso!",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Experimento"
+     }
+    ]
+   },
+   "9": {
+    "lider": "akira-takaoka",
+    "antes": "Eu sou o pai desta turma! E pai bate!",
+    "depois": "Ahh... minha cara... minha cara!"
+   },
+   "10": {
+    "lider": "kaede-kayano",
+    "antes": "Eu tenho um segredo. E tentáculos também.",
+    "depois": "Desculpa... eu menti para todo mundo.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Tentáculos Escondidos"
+     }
+    ]
+   },
+   "11": {
+    "lider": "nagisa-shiota",
+    "antes": "Eu sou o assassino da turma. Você não me vê chegando.",
+    "depois": "Koro-sensei me ensinou bem, não é?",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Presença Oculta",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 20,
+      "nome": "Mach 20"
+     }
+    ]
+   }
+  },
+  "final": "O sino toca a última aula. A Classe 3-E se forma, e Koro-sensei sorri pela última vez. A carta dele, o professor mais estranho do mundo, é o seu diploma."
  },
  "Steins;Gate": {
   "regras": [
@@ -5303,7 +5815,134 @@
    }
   ],
   "intro": "Vamos fazer isso de forma científica, certo?",
-  "derrota": "Hipótese confirmada: você é melhor do que eu pensava."
+  "derrota": "Hipótese confirmada: você é melhor do que eu pensava.",
+  "capitulos": [
+   {
+    "titulo": "O Laboratório de Gadgets do Futuro",
+    "narracao": "Em Akihabara, um cientista louco e amigos inventam um micro-ondas que manda mensagens para o passado.",
+    "de": 1
+   },
+   {
+    "titulo": "As Linhas do Mundo",
+    "narracao": "Cada mensagem ao passado muda o presente. A SERN quer a máquina do tempo de volta.",
+    "de": 5
+   },
+   {
+    "titulo": "Linha Beta",
+    "narracao": "Em outra linha do mundo, a memória de Kurisu vive numa inteligência artificial. Todos querem controlá-la.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "itaru-hashida",
+    "antes": "Sou o super hacker Daru! Moe moe kyun!",
+    "depois": "Daru tá ocupado... mas tudo bem, você ganhou.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Hacker",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "2": {
+    "lider": "mayuri-shiina",
+    "antes": "Tuturu~! Mayushii vai jogar também!",
+    "depois": "Tuturu~ Você é muito bom!"
+   },
+   "3": {
+    "lider": "ruka-urushibara",
+    "antes": "Eu... eu vou tentar ser forte!",
+    "depois": "Obrigado... você me ajudou a acreditar."
+   },
+   "4": {
+    "lider": "faris-nyannyan",
+    "antes": "Nyan nyan! Faris é campeã de Rai-Net, nyan!",
+    "depois": "Nyan... foi um ótimo jogo.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 10,
+      "nome": "Olhos de Gato"
+     }
+    ]
+   },
+   "5": {
+    "lider": "moeka-kiryu",
+    "antes": "(digita no celular sem parar) FB diz para atacar.",
+    "depois": "(digita) FB... não respondeu."
+   },
+   "6": {
+    "lider": "suzuha-amane",
+    "antes": "Eu vim do futuro! Preciso de uma máquina do tempo!",
+    "depois": "Missão cumprida. Até o futuro.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Viajante do Tempo"
+     }
+    ]
+   },
+   "7": {
+    "lider": "yugo-tennouji",
+    "antes": "Respeite os tubos de raios catódicos! E pague o aluguel!",
+    "depois": "Hm. Você é mais esperto do que parece."
+   },
+   "8": {
+    "lider": "rintaro-okabe",
+    "antes": "Eu sou Hououin Kyouma! O cientista louco! Mwahaha!",
+    "depois": "É a escolha da Steins;Gate... El Psy Kongroo.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Leitura Divergente",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "9": {
+    "lider": "maho-hiyajo",
+    "antes": "Eu nunca superei a Kurisu. Mas vou superar você.",
+    "depois": "Senpai... você também ganharia de mim."
+   },
+   "10": {
+    "lider": "kagari-shiina",
+    "antes": "Mamãe... eu procurei você por tanto tempo.",
+    "depois": "Achei você... obrigada."
+   },
+   "11": {
+    "lider": "alexis-leskinen",
+    "antes": "A ciência precisa de patrocínio. E de vencedores.",
+    "depois": "Bem jogado. Talvez invista em você.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Amadeus"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 15,
+      "nome": "Gênia de 18 Anos"
+     }
+    ]
+   }
+  },
+  "final": "A linha do mundo Steins;Gate é alcançada: ninguém precisa morrer, e todos ficam juntos. Kurisu, a cientista genial e rabugenta, deixa a carta dela com você. El Psy Kongroo."
  },
  "Gurren Lagann": {
   "regras": [
@@ -5320,8 +5959,130 @@
     "nome": "Energia Espiral"
    }
   ],
-  "intro": "Quem diabos você pensa que eu sou?!",
-  "derrota": "Heh... acredite em você que acredita em si mesmo!"
+  "intro": "O crescimento descontrolado destrói o universo. Eu vou impedir.",
+  "derrota": "O universo... é de vocês, espirais.",
+  "capitulos": [
+   {
+    "titulo": "Gurren Lagann",
+    "narracao": "Numa vila subterrânea, um garoto cava e encontra uma pequena broca. Um irmão de coração diz para furar o céu.",
+    "de": 1
+   },
+   {
+    "titulo": "A Brigada Dai-Gurren",
+    "narracao": "Simon e os amigos tomam Gunmen do inimigo e marcham até a capital do Rei Espiral.",
+    "de": 5
+   },
+   {
+    "titulo": "O Fim Espiral",
+    "narracao": "Sete anos depois, a lua cai sobre a Terra. Um inimigo que odeia o crescimento quer parar o universo.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "boota",
+    "antes": "Buhii! (o porquinho-toupeira pula no seu ombro)",
+    "depois": "Buhi... (dorme)"
+   },
+   "2": {
+    "lider": "yoko-littner",
+    "antes": "Meu rifle não erra. E o seu deck?",
+    "depois": "Nada mal. Vamos subir juntos?",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 10,
+      "nome": "Mira Perfeita"
+     }
+    ]
+   },
+   "3": {
+    "lider": "kamina",
+    "antes": "Quem você pensa que eu sou?! Acredite em mim que acredita em você!",
+    "depois": "Hah! Você tem espírito! Fure o céu comigo!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Espírito Ardente"
+     }
+    ]
+   },
+   "4": {
+    "lider": "leeron-littner",
+    "antes": "Que fofinho! Deixa eu ajustar seu Gunmen.",
+    "depois": "Ai, que força! Gostei!"
+   },
+   "5": {
+    "lider": "viral",
+    "antes": "O Gunmen de um homem-fera não perde para humanos!",
+    "depois": "Hmph... vou admitir que você é forte."
+   },
+   "6": {
+    "lider": "kittan-bachika",
+    "antes": "A Brigada Kurogane manda nesta área! Saia da frente!",
+    "depois": "Hah... Simon e você são homens de verdade."
+   },
+   "7": {
+    "lider": "dayakka-littner",
+    "antes": "Eu luto pela minha família. Mostre pelo que você luta.",
+    "depois": "Uma família... é isso. Pode passar."
+   },
+   "8": {
+    "lider": "lordgenome",
+    "antes": "Eu fui um espiral também. Sei o que vem depois.",
+    "depois": "Simon... o futuro é seu agora.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Rei Espiral"
+     }
+    ]
+   },
+   "9": {
+    "lider": "rossiu-adai",
+    "antes": "Eu tomei as decisões difíceis. Alguém precisava.",
+    "depois": "Você... decidiu melhor do que eu.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Escolha Fria"
+     }
+    ]
+   },
+   "10": {
+    "lider": "nia-teppelin",
+    "antes": "Eu sou a mensageira do Anti-Espiral. Mas eu amo o Simon.",
+    "depois": "Simon... obrigada por me ensinar a sonhar."
+   },
+   "11": {
+    "lider": "simon",
+    "antes": "Minha broca é a broca que vai furar o céu!",
+    "depois": "Irmão... eu cheguei até aqui.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Giga Drill Break",
+      "efeito": "foco"
+     }
+    ]
+   },
+   "12": {
+    "entrada": {
+     "raridade_max": "lendaria"
+    }
+   }
+  },
+  "chefe": "anti-spiral",
+  "final": "A espiral vence o Anti-Espiral, e a galáxia continua girando para cima. Kamina, o grande irmão que ensinou a acreditar, aparece numa última lembrança e entrega a carta dele."
  },
  "Kaiju No. 8": {
   "regras": [
@@ -5338,8 +6099,147 @@
     "nome": "Força de Defesa"
    }
   ],
-  "intro": "Força Terrestre de Defesa, posição de combate!",
-  "derrota": "Bom trabalho. Você tem lugar na nossa divisão."
+  "intro": "Eu aprendo com cada humano que absorvo. Você será o próximo.",
+  "derrota": "Impossível... a evolução... parou.",
+  "capitulos": [
+   {
+    "titulo": "O Teste da Força de Defesa",
+    "narracao": "Um faxineiro de kaijus de 32 anos tenta de novo entrar na Força de Defesa. Ele tem um segredo novo.",
+    "de": 1
+   },
+   {
+    "titulo": "A Terceira Divisão",
+    "narracao": "Kaijus de alto nível surgem pelo Japão. Os capitães da Força de Defesa mostram a força real.",
+    "de": 7
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "konomi-okonogi",
+    "antes": "Eu analiso dados. Seus dados dizem que você vai perder.",
+    "depois": "Os dados... estavam errados!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 10,
+      "nome": "Análise de Dados"
+     }
+    ]
+   },
+   "2": {
+    "lider": "iharu-furuhashi",
+    "antes": "Eu vou ser oficial! Nem que precise treinar o dobro!",
+    "depois": "Vou treinar o triplo agora."
+   },
+   "3": {
+    "lider": "haruichi-izumo",
+    "antes": "Calma, calma. Estratégia antes de força.",
+    "depois": "Bem jogado. A estratégia era sua."
+   },
+   "4": {
+    "lider": "reno-ichikawa",
+    "antes": "Senpai Kafka me ensinou a não desistir.",
+    "depois": "Hehe... o senpai ia gostar de te ver.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 15,
+      "nome": "Arma Glacial"
+     }
+    ]
+   },
+   "5": {
+    "lider": "kikoru-shinomiya",
+    "antes": "Eu sou a melhor da minha geração. Não me faça perder tempo.",
+    "depois": "Hmph... não conte ao meu pai.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Machado de Combate"
+     }
+    ]
+   },
+   "6": {
+    "lider": "kafka-hibino",
+    "antes": "Eu prometi que ia ficar ao lado dela. Não vou desistir!",
+    "depois": "Ahaha... você é bom demais!",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Kaiju No. 8",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "7": {
+    "lider": "soshiro-hoshina",
+    "antes": "Kaijus pequenos são meu forte. Com faca.",
+    "depois": "Heh... a capitã ia gostar de ver isso.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 15,
+      "nome": "Estilo Hoshina"
+     }
+    ]
+   },
+   "8": {
+    "lider": "kaiju-no-10",
+    "antes": "Eu quero lutar com o melhor! Me deixe ser arma, mas lute comigo!",
+    "depois": "Que luta boa... mais uma!",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Kaiju Falante"
+     }
+    ]
+   },
+   "9": {
+    "lider": "gen-narumi",
+    "antes": "O Capitão Narumi está sempre jogando videogame. Mas não perde.",
+    "depois": "Grr... vou jogar uma partida para esquecer.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Olho de Previsão",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "10": {
+    "lider": "isao-shinomiya",
+    "antes": "Como General, eu preciso conhecer cada soldado. Mostre-se.",
+    "depois": "Minha filha estava certa sobre você."
+   },
+   "11": {
+    "lider": "mina-ashiro",
+    "antes": "Kafka... eu ainda espero por você no topo.",
+    "depois": "Kafka... você chegou."
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Evolução"
+     }
+    ]
+   }
+  },
+  "chefe": "kaiju-no-9",
+  "final": "O Kaiju No. 9 é destruído, e o Japão respira. Kafka finalmente fica lado a lado com Mina como prometeu na infância. A capitã reconhece seu esforço e entrega a carta dela."
  },
  "Magi": {
   "regras": [
@@ -5357,7 +6257,143 @@
    }
   ],
   "intro": "Um rei precisa provar sua força. Prove a sua.",
-  "derrota": "Você daria um ótimo aliado para Sindria."
+  "derrota": "Você daria um ótimo aliado para Sindria.",
+  "capitulos": [
+   {
+    "titulo": "A Primeira Masmorra",
+    "narracao": "Um menino com uma flauta mágica e um rapaz endividado entram numa torre misteriosa cheia de tesouros.",
+    "de": 1
+   },
+   {
+    "titulo": "Sindria",
+    "narracao": "Uma ilha governada por um rei aventureiro e seus Oito Generais acolhe os jovens heróis.",
+    "de": 4
+   },
+   {
+    "titulo": "O Império Kou",
+    "narracao": "O império mais poderoso do mundo, com seus príncipes, generais e um Magi caído.",
+    "de": 7
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "morgiana",
+    "antes": "Eu era escrava. Agora escolho por quem lutar.",
+    "depois": "Você é forte. Obrigada pela luta.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Pernas Fanalis"
+     }
+    ]
+   },
+   "2": {
+    "lider": "alibaba-saluja",
+    "antes": "Eu quero entrar na masmorra! E ficar rico! E salvar o país!",
+    "depois": "Hehe... perdi. Pelo menos foi pra alguém legal."
+   },
+   "3": {
+    "lider": "aladdin",
+    "antes": "Os Rukh me disseram que você vinha! Vamos ser amigos!",
+    "depois": "Os Rukh brilham ao seu redor!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "espirito",
+      "valor": 12,
+      "nome": "Magi"
+     }
+    ]
+   },
+   "4": {
+    "lider": "ja-far",
+    "antes": "Sou o assistente do rei. E o melhor assassino dele.",
+    "depois": "Hm. O rei vai querer conhecer você."
+   },
+   "5": {
+    "lider": "masrur",
+    "antes": "... (o Fanalis se coloca na sua frente)",
+    "depois": "... (acena com a cabeça)",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Fanalis"
+     }
+    ]
+   },
+   "6": {
+    "lider": "yamuraiha",
+    "antes": "A magia da água é a mais elegante. Vou mostrar!",
+    "depois": "Hm! Você precisa estudar magia comigo!",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Magia da Água"
+     }
+    ]
+   },
+   "7": {
+    "lider": "judar",
+    "antes": "Hahaha! Eu sou o Magi do império! Vamos brigar!",
+    "depois": "Tsc. Que chato perder para você.",
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Magi Caído"
+     }
+    ]
+   },
+   "8": {
+    "lider": "kougyoku-ren",
+    "antes": "Princesa do Império Kou! Sinbad vai ser meu marido!",
+    "depois": "Buáá... Sinbad nunca vai olhar para mim!"
+   },
+   "9": {
+    "lider": "hakuei-ren",
+    "antes": "Eu quero paz entre os povos. Mesmo que precise lutar.",
+    "depois": "Que bom. Você também quer paz."
+   },
+   "10": {
+    "lider": "hakuryuu-ren",
+    "antes": "Minha vingança contra a minha mãe é tudo o que me resta.",
+    "depois": "Talvez... existam outros caminhos.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Djinn Escuro"
+     }
+    ]
+   },
+   "11": {
+    "lider": "kouen-ren",
+    "antes": "Eu vou unificar o mundo. Começando por você.",
+    "depois": "Você seria um ótimo general do Império.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Djinn Agares"
+     }
+    ]
+   },
+   "12": {
+    "entrada": {
+     "raridade_max": "lendaria"
+    }
+   }
+  },
+  "final": "O mundo de Magi encontra um novo equilíbrio, e o Rei dos Sete Mares olha para o horizonte. Sinbad entrega a você a carta dele, como faz com quem merece navegar ao seu lado."
  },
  "Rurouni Kenshin": {
   "regras": [
@@ -5375,7 +6411,151 @@
    }
   ],
   "intro": "Não quero lutar, mas vou proteger quem precisa.",
-  "derrota": "Sua espada é honesta. Isso basta."
+  "derrota": "Sua espada é honesta. Isso basta.",
+  "capitulos": [
+   {
+    "titulo": "O Andarilho",
+    "narracao": "Na era Meiji, um andarilho de cabelo vermelho chega a Tóquio. Ele prometeu nunca mais matar.",
+    "de": 1
+   },
+   {
+    "titulo": "A Saga de Kyoto",
+    "narracao": "O sucessor de Battosai quer queimar o Japão. Seus Juppongatana esperam em Kyoto.",
+    "de": 6
+   },
+   {
+    "titulo": "Jinchu",
+    "narracao": "Um homem cheio de ódio volta para se vingar de Kenshin, usando a pior arma: o passado.",
+    "de": 11
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "yahiko-myojin",
+    "antes": "Eu sou samurai! Não sou criança!",
+    "depois": "Tá bom... você é forte. Me ensina?"
+   },
+   "2": {
+    "lider": "kaoru-kamiya",
+    "antes": "O Estilo Kamiya Kasshin serve para proteger, não para matar!",
+    "depois": "Muito bem. Você entendeu o estilo."
+   },
+   "3": {
+    "lider": "sanosuke-sagara",
+    "antes": "Zanza, o lutador de aluguel! Bora brigar!",
+    "depois": "Hah! Você bate forte! Vamos comer?",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Futae no Kiwami"
+     }
+    ]
+   },
+   "4": {
+    "lider": "megumi-takani",
+    "antes": "Sou médica. Mas também sei me defender.",
+    "depois": "Hohoho! Você é interessante."
+   },
+   "5": {
+    "lider": "udo-jin-e",
+    "antes": "Uhuhu... um retalhador gosta de vítimas fortes.",
+    "depois": "Uhuhu... finalmente encontrei a minha morte.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Shin no Ippo",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "6": {
+    "lider": "hajime-saito",
+    "antes": "Mal soku zan. Mata o mal na hora.",
+    "depois": "Hmph. Ainda vou te pegar outro dia.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Gatotsu"
+     }
+    ]
+   },
+   "7": {
+    "lider": "misao-makimachi",
+    "antes": "Eu sou uma Oniwabanshu! E vou achar o Aoshi-sama!",
+    "depois": "Aoshi-sama... vai voltar?"
+   },
+   "8": {
+    "lider": "aoshi-shinomori",
+    "antes": "O título de mais forte é o presente dos meus companheiros mortos.",
+    "depois": "Talvez... o título não seja o mais importante.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Kodachi Duplo",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "9": {
+    "lider": "seta-sojiro",
+    "antes": "(sorri) Eu nunca sinto nada. Nem raiva, nem tristeza.",
+    "depois": "Eu... não sei mais o que sentir.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 15,
+      "nome": "Shukuchi"
+     }
+    ]
+   },
+   "10": {
+    "lider": "makoto-shishio",
+    "antes": "O fraco é comida do forte. Este é o mundo de verdade.",
+    "depois": "O tempo... acabou?",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Fogo do Inferno"
+     }
+    ]
+   },
+   "11": {
+    "lider": "enishi-yukishiro",
+    "antes": "Minha irmã morreu pela sua espada. Eu quero vingança!",
+    "depois": "Irmã... ela sorriu para mim.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Kyokei Mishuu"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Promessa de Não Matar",
+      "efeito": "bonus"
+     }
+    ]
+   }
+  },
+  "final": "Enishi aceita a derrota, e a promessa de não matar de Kenshin continua firme. O andarilho de cicatriz em X guarda a espada de lâmina invertida e entrega a você a carta dele."
  },
  "Hokuto no Ken": {
   "regras": [
@@ -5392,8 +6572,144 @@
     "nome": "Você já está morto"
    }
   ],
-  "intro": "Meus golpes cortam como lâminas. Ainda quer continuar?",
-  "derrota": "Então ainda existem homens de verdade nesta terra."
+  "intro": "Eu sou Raoh, o Rei do Fim do Século! Ajoelhe-se!",
+  "derrota": "Na minha vida... nunca houve arrependimento!",
+  "capitulos": [
+   {
+    "titulo": "O Fim do Século",
+    "narracao": "Depois da guerra nuclear, o mundo é um deserto. Um homem com sete cicatrizes no peito caminha procurando quem ama.",
+    "de": 1
+   },
+   {
+    "titulo": "Os Seis Punhos de Nanto",
+    "narracao": "Os mestres da Estrela do Sul guardam cada um uma estrela do destino.",
+    "de": 5
+   },
+   {
+    "titulo": "O Rei do Fim do Século",
+    "narracao": "Os irmãos de Hokuto disputam o destino do mundo. O mais velho quer conquistar o céu.",
+    "de": 8
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "bat",
+    "antes": "Ei, você! Água e comida custam caro por aqui!",
+    "depois": "Tá, tá! Divide com a gente?"
+   },
+   "2": {
+    "lider": "lin",
+    "antes": "Você é como o Kenshiro. Tem olhos bons.",
+    "depois": "Obrigada. Eu sabia que você ia vencer."
+   },
+   "3": {
+    "lider": "jagi",
+    "antes": "Diga o meu nome! Diga o nome do irmão mais velho!",
+    "depois": "Kenshiro... o meu nome...",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Pontos de Pressão",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "4": {
+    "lider": "shin",
+    "antes": "Eu roubei Yuria. Roubo você também.",
+    "depois": "Yuria... eu fiz tudo por você.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Nanto Seiken"
+     }
+    ]
+   },
+   "5": {
+    "lider": "rei-hokuto",
+    "antes": "Eu luto pela minha irmã. E pelos meus amigos.",
+    "depois": "Amigo... cuide de Mamiya.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Pássaro Água"
+     }
+    ]
+   },
+   "6": {
+    "lider": "shew",
+    "antes": "Sou cego, mas meus pés veem tudo.",
+    "depois": "Pode passar. Minha estrela é a da Benevolência."
+   },
+   "7": {
+    "lider": "souther",
+    "antes": "Eu não preciso de amor! O amor só traz sofrimento!",
+    "depois": "Mestre... eu quero ser acolhido de novo.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Imperador Santo"
+     }
+    ]
+   },
+   "8": {
+    "lider": "toki",
+    "antes": "Meu punho cura. Mas também sabe ferir.",
+    "depois": "Kenshiro está no caminho certo. Você também.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Punho Suave",
+      "efeito": "bonus"
+     }
+    ]
+   },
+   "9": {
+    "lider": "juza",
+    "antes": "Eu sou a nuvem livre. Ninguém me prende.",
+    "depois": "A nuvem... foi pega."
+   },
+   "10": {
+    "lider": "yuria",
+    "antes": "Eu sou o último General de Nanto. Mostre-me seu coração.",
+    "depois": "Seu coração é gentil. Eu confio em você."
+   },
+   "11": {
+    "lider": "kenshiro",
+    "antes": "Você já está morto.",
+    "depois": "...Omae wa mou... não, você está vivo. E é forte.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Hokuto Shinken"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_golpe",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Punho do Rei"
+     }
+    ]
+   }
+  },
+  "chefe": "raoh",
+  "final": "O Punho do Norte tem um único sucessor, e Raoh, o Rei do Fim do Século, cai sem arrependimento. Rei, o homem que lutou por amor e amizade, deixa a carta dele com você."
  },
  "Mushoku Tensei": {
   "regras": [
@@ -5410,8 +6726,143 @@
     "nome": "Família Greyrat"
    }
   ],
-  "intro": "Protejo as crianças. Mostre que não é uma ameaça.",
-  "derrota": "Você é um bom guerreiro. Siga em paz."
+  "intro": "Eu sou o Deus-Dragão. Hitogami escolheu você? Então é meu inimigo.",
+  "derrota": "Interessante. Talvez você seja um aliado, afinal.",
+  "capitulos": [
+   {
+    "titulo": "Infância em Buena",
+    "narracao": "Um homem morre e renasce como bebê num mundo de magia, decidido a viver sem arrependimentos.",
+    "de": 1
+   },
+   {
+    "titulo": "O Continente Demoníaco",
+    "narracao": "Um teletransporte joga Rudeus e Eris do outro lado do mundo, protegidos por um Superd.",
+    "de": 5
+   },
+   {
+    "titulo": "Nanahoshi e o Deus do Homem",
+    "narracao": "Uma garota de outro mundo quer voltar para casa, e uma voz nos sonhos dá conselhos que parecem bons demais.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "zenith-greyrat",
+    "antes": "Meu filho vai ser um grande mago! E você também, se treinar!",
+    "depois": "Ahh, que gracinha. Quer leite?"
+   },
+   "2": {
+    "lider": "paul-greyrat",
+    "antes": "Como espadachim, preciso testar quem anda com meu filho.",
+    "depois": "Heh... ganhou. Não conta pra Zenith.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 10,
+      "nome": "Estilo do Deus da Água"
+     }
+    ]
+   },
+   "3": {
+    "lider": "roxy-migurdia",
+    "antes": "Sou professora de magia. Primeiro, uma prova.",
+    "depois": "Muito bem! Você também é um prodígio.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Magia de Água"
+     }
+    ]
+   },
+   "4": {
+    "lider": "sylphiette",
+    "antes": "Eu tinha medo de todo mundo... até alguém me defender.",
+    "depois": "Rudy ia gostar de você."
+   },
+   "5": {
+    "lider": "eris-boreas-greyrat",
+    "antes": "Eu sou a melhor espadachim! E vou bater em você!",
+    "depois": "Hmph... Eu só perdi porque estou com fome!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Estilo do Deus da Espada"
+     }
+    ]
+   },
+   "6": {
+    "lider": "ghislaine-dedoldia",
+    "antes": "Eu protejo a senhorita. Sem conversa.",
+    "depois": "Bom. Você tem os instintos de uma fera."
+   },
+   "7": {
+    "lider": "ruijerd-superdia",
+    "antes": "Os Superd não são monstros. Vou provar isso com honra.",
+    "depois": "Você é um bom guerreiro. Proteja os fracos.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Terceiro Olho",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "8": {
+    "lider": "badigadi",
+    "antes": "Hahaha! O Rei Demônio quer se divertir!",
+    "depois": "Hahaha! Que diversão! Volte quando quiser!"
+   },
+   "9": {
+    "lider": "nanahoshi-shizuka",
+    "antes": "Eu só quero voltar para o Japão. Me ajude ou saia do caminho.",
+    "depois": "Você... também quer ajudar? Obrigada."
+   },
+   "10": {
+    "lider": "hitogami",
+    "antes": "Olá! Eu sou o seu amigo. Pode confiar em mim.",
+    "depois": "Hm, você não caiu nos meus conselhos. Que pena.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Conselho Falso"
+     }
+    ]
+   },
+   "11": {
+    "lider": "rudeus-greyrat",
+    "antes": "Desta vez eu vou viver sem arrependimentos.",
+    "depois": "Você me fez lembrar por que eu treino.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Canhão de Pedra"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Maldição do Deus-Dragão"
+     }
+    ]
+   }
+  },
+  "chefe": "orsted",
+  "final": "O Deus-Dragão Orsted guarda a espada e oferece uma aliança em vez de guerra. Ruijerd, o guerreiro Superd que provou que nem todo demônio é mau, deixa a carta dele com você."
  },
  "Seven Deadly Sins": {
   "regras": [
@@ -5429,7 +6880,158 @@
    }
   ],
   "intro": "Quem decidiu que você pode me desafiar? Eu.",
-  "derrota": "Admirável. Até o sol se curva para você hoje."
+  "derrota": "Admirável. Até o sol se curva para você hoje.",
+  "capitulos": [
+   {
+    "titulo": "O Chapéu do Javali",
+    "narracao": "Uma princesa foge do castelo para procurar sete cavaleiros lendários. Ela encontra um dono de bar baixinho e um porco falante.",
+    "de": 1
+   },
+   {
+    "titulo": "Reunindo os Pecados",
+    "narracao": "Um por um, os Pecados reaparecem: uma gigante, um imortal, um rei das fadas e uma boneca que lê mentes.",
+    "de": 4
+   },
+   {
+    "titulo": "Os Dez Mandamentos",
+    "narracao": "O clã demoníaco volta à Britannia, e os irmãos do capitão estão entre eles.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "hawk",
+    "antes": "Eu sou o Capitão Hawk, o comedor de restos! Respeito!",
+    "depois": "Ninguém respeita o porco..."
+   },
+   "2": {
+    "lider": "elizabeth-liones",
+    "antes": "Eu não sei lutar, mas não vou fugir mais!",
+    "depois": "Obrigada... por proteger o reino."
+   },
+   "3": {
+    "lider": "gilthunder",
+    "antes": "Cavaleiros Sagrados não perdoam traidores.",
+    "depois": "Talvez... eu estivesse enganado.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Relâmpago"
+     }
+    ]
+   },
+   "4": {
+    "lider": "diane",
+    "antes": "Não chama de baixinha! Digo... de grandona! Ahh!",
+    "depois": "Hehe. Você é legal!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Gigante"
+     }
+    ]
+   },
+   "5": {
+    "lider": "king-7ds",
+    "antes": "O Rei das Fadas não precisa sair do lugar. A Chastiefol faz tudo.",
+    "depois": "Diane... eu ainda vou dizer para ela."
+   },
+   "6": {
+    "lider": "ban",
+    "antes": "Hahaha! Eu sou imortal! Pode bater à vontade!",
+    "depois": "Hehe, isso doeu de verdade.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 15,
+      "nome": "Imortal"
+     }
+    ]
+   },
+   "7": {
+    "lider": "gowther",
+    "antes": "Eu não entendo sentimentos. Você vai me ensinar?",
+    "depois": "Acho que entendi. Obrigado.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Invasão",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "8": {
+    "lider": "merlin",
+    "antes": "Hm, um sujeito interessante. Vou te estudar.",
+    "depois": "Fascinante. Volte para mais testes.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Infinito"
+     }
+    ]
+   },
+   "9": {
+    "lider": "meliodas",
+    "antes": "Hehe. Eu sou o dono do bar. E o capitão também.",
+    "depois": "Você seria um bom Pecado.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Contra-Ataque Total",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "10": {
+    "lider": "estarossa",
+    "antes": "Amor? Eu tiro o seu amor e deixo o ódio.",
+    "depois": "Meu nome... não era esse, era?",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Mandamento do Amor"
+     }
+    ]
+   },
+   "11": {
+    "lider": "zeldris",
+    "antes": "Pelo nosso pai, o Rei Demônio, eu vou destruir você.",
+    "depois": "Gelda... eu só queria você de volta.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Piedade"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 15,
+      "nome": "O Único"
+     }
+    ]
+   }
+  },
+  "final": "O sol do meio-dia brilha sobre Liones, e os Sete Pecados Capitais salvam o reino mais uma vez. Escanor, o Leão do Orgulho, ergue um dedo para o céu e entrega a carta dele. \"Quem decidiu isso? Eu.\""
  },
  "Promised Neverland": {
   "regras": [
@@ -5446,8 +7048,130 @@
     "nome": "Plano de Norman"
    }
   ],
-  "intro": "Meus filhos queridos não vão a lugar nenhum.",
-  "derrota": "Vocês cresceram tanto... vão, então."
+  "intro": "A Promessa precisa ser mantida. A família Ratri sempre cuidou disso.",
+  "derrota": "A Promessa... foi quebrada.",
+  "capitulos": [
+   {
+    "titulo": "Grace Field",
+    "narracao": "Num orfanato perfeito, as crianças fazem testes todos os dias e amam a mãe. Até descobrirem por quê.",
+    "de": 1
+   },
+   {
+    "titulo": "O Mundo Lá Fora",
+    "narracao": "Do outro lado do muro existem demônios que não comem humanos, e outros que caçam por esporte.",
+    "de": 8
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "phil",
+    "antes": "Emma vai voltar, né? Eu espero aqui.",
+    "depois": "Eu sabia que você era esperto!"
+   },
+   "2": {
+    "lider": "don",
+    "antes": "Eu também quero ajudar! Não me deixem de fora!",
+    "depois": "Desculpa... eu fiquei com raiva."
+   },
+   "3": {
+    "lider": "gilda",
+    "antes": "A gente tem que pensar direito antes de fugir.",
+    "depois": "Que alívio. Você pensou tudo."
+   },
+   "4": {
+    "lider": "ray",
+    "antes": "Seis anos planejando. Não vou deixar você estragar tudo.",
+    "depois": "Hm. Talvez você seja o plano que faltava.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Plano de Seis Anos"
+     }
+    ]
+   },
+   "5": {
+    "lider": "norman",
+    "antes": "Eu tenho um plano. Mas preciso ver o seu.",
+    "depois": "Ganhou. Emma ia gostar de te conhecer.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Leitura de Mentes",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "6": {
+    "lider": "krone",
+    "antes": "Eu quero ser Mãe! Vou passar por cima de quem for!",
+    "depois": "Isabella... sempre um passo na frente."
+   },
+   "7": {
+    "lider": "isabella",
+    "antes": "Vocês são meus filhos. Eu sei tudo o que vocês fazem.",
+    "depois": "Vão. E sobrevivam.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 15,
+      "nome": "A Mãe"
+     }
+    ]
+   },
+   "8": {
+    "lider": "emma",
+    "antes": "Eu quero que todos escapem! Ninguém fica para trás!",
+    "depois": "Obrigada! Juntos a gente consegue!"
+   },
+   "9": {
+    "lider": "sonju",
+    "antes": "Caçar com honra é a lei. Mostre que você é presa digna.",
+    "depois": "Interessante. Você é mais que presa.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Caçador"
+     }
+    ]
+   },
+   "10": {
+    "lider": "mujika",
+    "antes": "Eu não preciso comer humanos. Quero entender você.",
+    "depois": "Você tem um coração bom. Vamos juntos."
+   },
+   "11": {
+    "lider": "leuvis",
+    "antes": "A caçada da Floresta Dourada! Você vai ser meu troféu!",
+    "depois": "A melhor caçada da minha vida... perdida.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Caçada Dourada"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Os Ratri"
+     }
+    ]
+   }
+  },
+  "chefe": "peter-ratri",
+  "final": "As crianças cruzam a fronteira do mundo humano, e a Promessa se quebra para sempre. Isabella, a mãe que fez de tudo para que elas sobrevivessem, sorri, e a carta dela fica com você."
  },
  "Hajime no Ippo": {
   "regras": [
@@ -5465,7 +7189,142 @@
    }
   ],
   "intro": "Venha, vou te mostrar a diferença entre a gente.",
-  "derrota": "Hah! Você tem um soco de campeão."
+  "derrota": "Hah! Você tem um soco de campeão.",
+  "capitulos": [
+   {
+    "titulo": "O Começo no Ringue",
+    "narracao": "Um garoto tímido que apanha na rua entra numa academia de boxe e descobre o que é ser forte.",
+    "de": 1
+   },
+   {
+    "titulo": "O Torneio dos Novatos",
+    "narracao": "A Classe B e o Torneio de Estreantes Leste-Oeste mostram os lutadores do futuro.",
+    "de": 5
+   },
+   {
+    "titulo": "Os Campeões",
+    "narracao": "Lutadores do mundo inteiro mostram o boxe de nível internacional.",
+    "de": 8
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "masaru-aoki",
+    "antes": "Eu sou o rei do frog punch! Toma!",
+    "depois": "Ai! Logo na cara não!"
+   },
+   "2": {
+    "lider": "tatsuya-kimura",
+    "antes": "Vou te mostrar o Dragon Fish Blow!",
+    "depois": "Hmph... ainda vou ser campeão."
+   },
+   "3": {
+    "lider": "ichiro-miyata",
+    "antes": "O contra-ataque perfeito. Eu treinei a vida toda para isso.",
+    "depois": "Ippo... você também evoluiu.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Contra-Ataque",
+      "efeito": "bonus"
+     }
+    ]
+   },
+   "4": {
+    "lider": "genji-kamogawa",
+    "antes": "O treinador testa os alunos com o próprio punho!",
+    "depois": "Hm! O soco tem peso. Bom trabalho."
+   },
+   "5": {
+    "lider": "takeshi-sendo",
+    "antes": "O Lobo de Naniwa não cai! Bora, bora!",
+    "depois": "Hah... quero revanche!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Smash"
+     }
+    ]
+   },
+   "6": {
+    "lider": "ryo-mashiba",
+    "antes": "(encara com olhos de morte)",
+    "depois": "Kumi... eu perdi.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Flicker"
+     }
+    ]
+   },
+   "7": {
+    "lider": "kumi-mashiba",
+    "antes": "Eu sou enfermeira. Não deveria estar aqui!",
+    "depois": "Ai, desculpa! Cuida bem dos machucados, viu?"
+   },
+   "8": {
+    "lider": "volg-zangief",
+    "antes": "Venho da Rússia. Luto pela minha mãe.",
+    "depois": "Spasibo. Foi uma luta honesta."
+   },
+   "9": {
+    "lider": "bryan-hawk",
+    "antes": "Boxe? Eu só gosto de ver gente cair.",
+    "depois": "Eu... caí?",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Selvagem"
+     }
+    ]
+   },
+   "10": {
+    "lider": "ricardo-martinez",
+    "antes": "O campeão mundial não se defende. Ele domina.",
+    "depois": "Interessante. Você tem futuro no peso pena.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Campeão Perfeito"
+     }
+    ]
+   },
+   "11": {
+    "lider": "ippo-makunouchi",
+    "antes": "Eu quero saber o que é ser forte! Me mostre!",
+    "depois": "Obrigado! Isso foi forte de verdade!",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Dempsey Roll",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_golpe",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Ringue"
+     }
+    ]
+   }
+  },
+  "final": "O sino toca o fim do último round. O ringue é seu. Takamura, o campeão que quer seis cinturões, admite que você tem o que é preciso e joga a carta dele na sua mão."
  },
  "Bungo Stray Dogs": {
   "regras": [
@@ -5482,8 +7341,131 @@
     "nome": "Não Mais Humano"
    }
   ],
-  "intro": "Eu controlo a gravidade. Você só cai.",
-  "derrota": "Tsc... nada mal. Não conte isso para aquele idiota."
+  "intro": "Este mundo está cheio de pecado. Eu vou purificar tudo.",
+  "derrota": "Interessante... Deus tem senso de humor.",
+  "capitulos": [
+   {
+    "titulo": "A Agência de Detetives Armados",
+    "narracao": "Um órfão com fome encontra um homem tentando se afogar no rio. É o começo de um emprego bem estranho.",
+    "de": 1
+   },
+   {
+    "titulo": "A Máfia do Porto",
+    "narracao": "A outra metade de Yokohama é governada pelas sombras. Os executivos da Máfia não brincam.",
+    "de": 7
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "doppo-kunikida",
+    "antes": "Tudo está no meu caderno de ideais. Você não está nele.",
+    "depois": "Isto... vou ter que reescrever o caderno."
+   },
+   "2": {
+    "lider": "osamu-dazai",
+    "antes": "Eu só queria um suicídio limpo e indolor. Você é uma distração boa.",
+    "depois": "Hehe... quer morrer junto comigo? Brincadeira.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Não Mais Humano",
+      "efeito": "foco"
+     }
+    ]
+   },
+   "3": {
+    "lider": "atsushi-nakajima",
+    "antes": "Eu sou útil! Eu tenho que ser útil!",
+    "depois": "Eu... eu vou continuar tentando.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Tigre ao Luar"
+     }
+    ]
+   },
+   "4": {
+    "lider": "ranpo-edogawa",
+    "antes": "Superdedução! Já sei quem vai ganhar.",
+    "depois": "Tá, tá. Hoje eu não usei os óculos.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 15,
+      "nome": "Superdedução"
+     }
+    ]
+   },
+   "5": {
+    "lider": "akiko-yosano",
+    "antes": "Eu curo qualquer coisa. Depois de quase morrer.",
+    "depois": "Que pena. Queria tanto te curar."
+   },
+   "6": {
+    "lider": "kyoka-izumi",
+    "antes": "Eu quero ser da Agência. Mesmo com o sangue nas mãos.",
+    "depois": "Obrigada... eu escolhi bem."
+   },
+   "7": {
+    "lider": "ryunosuke-akutagawa",
+    "antes": "Dazai-san... vai olhar para mim agora?",
+    "depois": "Ainda... ele não olhou.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "resistencia",
+      "valor": 0,
+      "nome": "Rashomon"
+     }
+    ]
+   },
+   "8": {
+    "lider": "francis-fitzgerald",
+    "antes": "O dinheiro compra tudo. Até a cidade.",
+    "depois": "Meu dinheiro... não comprou isso."
+   },
+   "9": {
+    "lider": "chuuya-nakahara",
+    "antes": "A gravidade é minha. O chão é meu. Você é meu.",
+    "depois": "Tsc. Não conta pro Dazai.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 12,
+      "nome": "Corrupção"
+     }
+    ]
+   },
+   "10": {
+    "lider": "ogai-mori",
+    "antes": "Como chefe, só busco a solução ótima. Você não é ótimo.",
+    "depois": "Hmm. Talvez você seja a solução."
+   },
+   "11": {
+    "lider": "yukichi-fukuzawa",
+    "antes": "Como presidente, defendo esta cidade. Prove que também a defende.",
+    "depois": "Muito bem. A Agência tem um aliado."
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Crime e Castigo",
+      "efeito": "espiar"
+     }
+    ]
+   }
+  },
+  "chefe": "fyodor-dostoevsky",
+  "final": "O plano do Demônio Fyodor se desfaz, e Yokohama continua de pé graças à Agência e à Máfia lutando juntas. Chuuya, o executivo da Máfia do Porto, deixa a carta dele com você. Corrupção nunca mais."
  },
  "Toradora": {
   "regras": [
@@ -5501,7 +7483,87 @@
    }
   ],
   "intro": "O que foi? Acha que eu sou pequena?!",
-  "derrota": "Hmph! Desta vez eu deixo passar."
+  "derrota": "Hmph! Desta vez eu deixo passar.",
+  "capitulos": [
+   {
+    "titulo": "O Tigre e o Dragão",
+    "narracao": "Um garoto com cara de delinquente e uma garota pequena e brava descobrem que gostam do melhor amigo um do outro.",
+    "de": 1
+   },
+   {
+    "titulo": "Amigos e Rivais",
+    "narracao": "Uma modelo bonita demais entra na turma, e as férias de verão mudam todo mundo.",
+    "de": 6
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "inko-chan",
+    "antes": "(o papagaio feio) In-ko-chan! In-ko-chan!",
+    "depois": "(morde a grade da gaiola)"
+   },
+   "2": {
+    "lider": "yasuko-takasu",
+    "antes": "Ryuu-chan fez almoço! Mas eu também sei lutar, viu?",
+    "depois": "Hehe~ a mamãe perdeu, Ryuu-chan!"
+   },
+   "3": {
+    "lider": "ryuuji-takasu",
+    "antes": "Tenho cara de delinquente, mas só quero limpar a casa.",
+    "depois": "Hm. Valeu. Quer jantar?"
+   },
+   "4": {
+    "lider": "yusaku-kitamura",
+    "antes": "Como vice-presidente do conselho, aceito o desafio!",
+    "depois": "Você jogou com honra. Grande!"
+   },
+   "5": {
+    "lider": "minori-kushieda",
+    "antes": "Tá! Hoje eu dou o meu melhor! Softball, trabalho e você!",
+    "depois": "Hahaha! Você é demais! Sério!"
+   },
+   "6": {
+    "lider": "ami-kawashima",
+    "antes": "Eu sou a garota mais bonita da sala. Óbvio que eu ganho.",
+    "depois": "Hmph... você é chato. Mas é real."
+   },
+   "7": {
+    "lider": "maya-kihara",
+    "antes": "Eu vou chamar a atenção do Maruo! Você vai ver!",
+    "depois": "Nãoo... ele estava olhando?"
+   },
+   "8": {
+    "lider": "hisamitsu-noto",
+    "antes": "Eu sou o cara mais legal da sala! Óculos legais!",
+    "depois": "Tá, você é mais legal..."
+   },
+   "9": {
+    "lider": "kota-haruta",
+    "antes": "Hehe, eu esqueci como joga. Mas vamos!",
+    "depois": "Hehe, perdi."
+   },
+   "10": {
+    "lider": "yuri-koigakubo",
+    "antes": "Como professora, eu... ai, não estou solteira por escolha!",
+    "depois": "Buá... tudo bem, tudo bem."
+   },
+   "11": {
+    "lider": "sumire-kano",
+    "antes": "Eu sou a presidente do conselho. E vou para a NASA.",
+    "depois": "Kitamura... cuide da escola."
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Palmo-de-Tigre"
+     }
+    ]
+   }
+  },
+  "final": "O inverno passa, e o tigre e o dragão finalmente dizem o que sentem. Taiga, a palmo-de-tigre, joga a carta dela na sua cara de vergonha e sai correndo. É seu."
  },
  "Kimi no Na wa": {
   "regras": [
@@ -5519,7 +7581,92 @@
    }
   ],
   "intro": "Eu sinto que já te conheço... mas não vou perder.",
-  "derrota": "Seu nome... eu vou lembrar dele."
+  "derrota": "Seu nome... eu vou lembrar dele.",
+  "capitulos": [
+   {
+    "titulo": "Itomori",
+    "narracao": "Uma garota numa cidade pequena sonha em ser um garoto de Tóquio. E acorda no corpo dele.",
+    "de": 1
+   },
+   {
+    "titulo": "Tóquio",
+    "narracao": "Um garoto de Tóquio acorda no corpo de uma garota do interior. A vida dele vira uma bagunça.",
+    "de": 6
+   },
+   {
+    "titulo": "O Cometa",
+    "narracao": "O cometa Tiamat se parte sobre Itomori. Há poucas horas para mudar o destino de uma cidade inteira.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "yotsuha-miyamizu",
+    "antes": "Mana, você tá esquisita hoje. Vamos jogar?",
+    "depois": "Hmph. Você é mais estranha que a minha irmã."
+   },
+   "2": {
+    "lider": "hitoha-miyamizu",
+    "antes": "O fio vermelho do destino liga as pessoas. Mostre o seu.",
+    "depois": "Musubi... o seu fio é forte."
+   },
+   "3": {
+    "lider": "katsuhiko-teshigawara",
+    "antes": "Eu tenho um plano para salvar a cidade! Quase.",
+    "depois": "Tá, você ganhou. Ajuda com o plano?"
+   },
+   "4": {
+    "lider": "sayaka-natori",
+    "antes": "Ai, de novo eu vou ter que falar no alto-falante?",
+    "depois": "Desculpa! Eu vou ajudar!"
+   },
+   "5": {
+    "lider": "yukari-yukino",
+    "antes": "Como professora, eu explico o que é \"kataware-doki\".",
+    "depois": "O crepúsculo... você entendeu bem."
+   },
+   "6": {
+    "lider": "taki-tachibana",
+    "antes": "Eu sinto que estou procurando alguém. Mas não sei quem.",
+    "depois": "Eu... já conheci você? Não. Mas obrigado."
+   },
+   "7": {
+    "lider": "miki-okudera",
+    "antes": "Taki, você está diferente hoje. Mais delicado.",
+    "depois": "Hehe. Você é engraçado."
+   },
+   "8": {
+    "lider": "tsukasa-fujii",
+    "antes": "Eu sou o amigo que percebe tudo.",
+    "depois": "Eu percebi. Você é bom."
+   },
+   "9": {
+    "lider": "shinta-takagi",
+    "antes": "Vamos comer alguma coisa depois? Mas primeiro, uma partida.",
+    "depois": "Valeu! Você paga o lanche?"
+   },
+   "10": {
+    "lider": "toshiki-miyamizu",
+    "antes": "Como prefeito, não posso mandar a cidade inteira fugir por um sonho.",
+    "depois": "...Mitsuha. Talvez você tenha razão."
+   },
+   "11": {
+    "lider": "futaba-miyamizu",
+    "antes": "(uma lembrança distante sorri para você)",
+    "depois": "(a lembrança some como o cometa)"
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Kataware-doki"
+     }
+    ]
+   }
+  },
+  "final": "Na escadaria em Tóquio, dois estranhos se olham e perguntam o nome um do outro. Mitsuha, a garota do cometa, sorri e deixa a carta dela com você."
  },
  "Studio Ghibli": {
   "regras": [
@@ -5537,7 +7684,151 @@
    }
   ],
   "intro": "Prefiro fugir de brigas, mas você bateu na porta certa.",
-  "derrota": "Que coragem! O castelo está aberto para você."
+  "derrota": "Que coragem! O castelo está aberto para você.",
+  "capitulos": [
+   {
+    "titulo": "A Floresta Encantada",
+    "narracao": "Duas irmãs se mudam para o campo, e um espírito grande e peludo espera no ponto de ônibus.",
+    "de": 1
+   },
+   {
+    "titulo": "A Viagem de Chihiro",
+    "narracao": "Uma menina entra num mundo de espíritos e precisa trabalhar numa casa de banhos para salvar os pais.",
+    "de": 2
+   },
+   {
+    "titulo": "Voando pelo Céu",
+    "narracao": "Uma bruxa que entrega encomendas, um piloto porco e uma princesa do Vale do Vento.",
+    "de": 5
+   },
+   {
+    "titulo": "A Princesa Mononoke",
+    "narracao": "Um príncipe amaldiçoado viaja para o oeste e encontra uma garota criada por lobos.",
+    "de": 8
+   },
+   {
+    "titulo": "O Castelo Animado",
+    "narracao": "Uma garota vira velha por uma maldição e entra num castelo que anda, movido por um demônio de fogo.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "totoro",
+    "antes": "(BOOOOOO!)",
+    "depois": "(deixa um presente de sementes)",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 12,
+      "nome": "Espírito da Floresta"
+     }
+    ]
+   },
+   "2": {
+    "lider": "chihiro-ogino",
+    "antes": "Eu vou trabalhar! Eu vou salvar meus pais!",
+    "depois": "Obrigada... eu não vou esquecer seu nome."
+   },
+   "3": {
+    "lider": "sem-face",
+    "antes": "Ah... ah... (oferece ouro)",
+    "depois": "(volta a ficar calmo)",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Ouro Falso"
+     }
+    ]
+   },
+   "4": {
+    "lider": "haku",
+    "antes": "Lembre-se do seu nome. Senão, você não volta.",
+    "depois": "Kohaku... obrigado por lembrar.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Rio Kohaku"
+     }
+    ]
+   },
+   "5": {
+    "lider": "kiki",
+    "antes": "Entregas por vassoura! Mas hoje eu vim lutar!",
+    "depois": "Ufa! Vou continuar treinando!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Vassoura"
+     }
+    ]
+   },
+   "6": {
+    "lider": "porco-rosso",
+    "antes": "Prefiro ser um porco a ser um fascista.",
+    "depois": "Hm. Nada mal. Quer voar comigo?"
+   },
+   "7": {
+    "lider": "nausicaa",
+    "antes": "A floresta tóxica não é má. Ela cura a terra.",
+    "depois": "Obrigada. O vento está mais calmo."
+   },
+   "8": {
+    "lider": "ashitaka",
+    "antes": "Eu vim ver com olhos que não estão cegos de ódio.",
+    "depois": "Viva. Viva por mim."
+   },
+   "9": {
+    "lider": "san",
+    "antes": "Humanos destroem a floresta! Vou expulsar você!",
+    "depois": "Eu ainda odeio os humanos. Mas você é diferente.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Lobos"
+     }
+    ]
+   },
+   "10": {
+    "lider": "calcifer",
+    "antes": "Eu sou um demônio de fogo assustador! Mais ou menos.",
+    "depois": "Tá bom, tá bom. Me dá um pedaço de lenha.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Demônio do Fogo"
+     }
+    ]
+   },
+   "11": {
+    "lider": "sophie-hatter",
+    "antes": "Velha ou não, eu não tenho medo de você!",
+    "depois": "Hmph! Você ganhou! Vou fazer o café."
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Castelo Animado",
+      "efeito": "trocar"
+     }
+    ]
+   }
+  },
+  "final": "Os mundos de magia se despedem com um vento quente. Howl, o mago que queria fugir de tudo, aceita você como amigo e entrega a carta dele, com cheiro de castelo animado."
  },
  "Akame ga Kill": {
   "regras": [
@@ -5555,7 +7846,144 @@
    }
   ],
   "intro": "Os fracos existem para serem esmagados. Qual dos dois é você?",
-  "derrota": "Hmm... você me deixou animada."
+  "derrota": "Hmm... você me deixou animada.",
+  "capitulos": [
+   {
+    "titulo": "Night Raid",
+    "narracao": "Um garoto do interior vai à capital para ganhar dinheiro e descobre um império podre por dentro.",
+    "de": 1
+   },
+   {
+    "titulo": "Os Jaegers",
+    "narracao": "A general mais forte do Império forma um esquadrão para caçar o Night Raid.",
+    "de": 8
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "tatsumi",
+    "antes": "Eu vim do interior para salvar a vila! E vou lutar por ela!",
+    "depois": "Hm. Você é forte. Vou treinar mais."
+   },
+   "2": {
+    "lider": "leone",
+    "antes": "Ei, garotinho! Bora beber? Depois a gente luta!",
+    "depois": "Hahaha! Você bate bem! Vamos beber!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Lionelle"
+     }
+    ]
+   },
+   "3": {
+    "lider": "sheele",
+    "antes": "Ah, eu sou meio distraída... mas sei cortar.",
+    "depois": "Desculpe... eu tropecei."
+   },
+   "4": {
+    "lider": "bulat",
+    "antes": "O Incursio protege o corpo e o coração. Vamos!",
+    "depois": "Tatsumi... o Incursio é seu.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 12,
+      "nome": "Incursio"
+     }
+    ]
+   },
+   "5": {
+    "lider": "mine",
+    "antes": "Eu sou a melhor atiradora! Quanto mais perigo, mais forte o tiro!",
+    "depois": "Grr... não conta pro Tatsumi que eu perdi!",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Pumpkin"
+     }
+    ]
+   },
+   "6": {
+    "lider": "lubbock",
+    "antes": "Fios que cortam tudo. Ninguém vê chegar.",
+    "depois": "Najenda-san... foi só isso?",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Cross Tail"
+     }
+    ]
+   },
+   "7": {
+    "lider": "najenda",
+    "antes": "Como chefe do Night Raid, preciso testar cada recruta.",
+    "depois": "Bom. Você está dentro."
+   },
+   "8": {
+    "lider": "wave",
+    "antes": "Um marinheiro sabe lutar até no seco!",
+    "depois": "Hmph. Você não é um vilão de verdade."
+   },
+   "9": {
+    "lider": "kurome",
+    "antes": "Irmã... eu vou te matar e ficar com você para sempre.",
+    "depois": "Irmã... me espera?",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Yatsufusa",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "10": {
+    "lider": "akame",
+    "antes": "Eu mato quem é mau. Você é?",
+    "depois": "Não. Você não é. Desculpe.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 15,
+      "nome": "Murasame"
+     }
+    ]
+   },
+   "11": {
+    "lider": "honest",
+    "antes": "O Império é meu! O imperador é uma criança na minha mão!",
+    "depois": "Não! Meu dinheiro, minha comida!",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Corrupção"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 25,
+      "nome": "Demon's Extract"
+     }
+    ]
+   }
+  },
+  "final": "O Império cai, e o Primeiro-Ministro paga por tudo. Esdeath, a general que amava a batalha, morre sorrindo, e a carta dela, gelada como sempre, fica com você."
  },
  "Soul Eater": {
   "regras": [
@@ -5572,8 +8000,123 @@
     "nome": "Ressonância de almas"
    }
   ],
-  "intro": "Seu deck está desalinhado. Isso me incomoda.",
-  "derrota": "A sua vitória foi... perfeitamente simétrica."
+  "intro": "O medo é tudo. A loucura é tudo. Junte-se a mim.",
+  "derrota": "O medo... não alcança vocês?",
+  "capitulos": [
+   {
+    "titulo": "A Academia Shibusen",
+    "narracao": "Na cidade da Morte, armas e técnicos treinam para caçar 99 almas de humanos maus e uma de bruxa.",
+    "de": 1
+   },
+   {
+    "titulo": "Bruxas e Professores",
+    "narracao": "A bruxa Medusa planeja liberar o Deus Demônio. Os professores da Shibusen entram na luta.",
+    "de": 7
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "soul-evans",
+    "antes": "Um cara legal não perde. Mas vamos ver.",
+    "depois": "Tá, você é legal. Mais ou menos."
+   },
+   "2": {
+    "lider": "maka-albarn",
+    "antes": "Maka Chop! Livro na cabeça!",
+    "depois": "Hmph... vou estudar mais!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Comprimento de Onda"
+     }
+    ]
+   },
+   "3": {
+    "lider": "tsubaki-nakatsukasa",
+    "antes": "Eu sou a arma do Black Star. Posso mudar de forma!",
+    "depois": "Obrigada por cuidar dele."
+   },
+   "4": {
+    "lider": "black-star",
+    "antes": "YAHOO! Eu sou o grande Black Star! Vou superar Deus!",
+    "depois": "Hahaha! Você foi digno de me enfrentar!",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Presença Oculta",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "5": {
+    "lider": "liz-e-patty",
+    "antes": "(Patty) Girafinha! (Liz) Ai, Patty, foca!",
+    "depois": "(Patty) Perdeu! (Liz) Não, a gente perdeu."
+   },
+   "6": {
+    "lider": "death-the-kid",
+    "antes": "Simetria! Este duelo precisa ser simétrico!",
+    "depois": "Assimétrico... sou um lixo assimétrico!"
+   },
+   "7": {
+    "lider": "spirit-albarn",
+    "antes": "Maka! O papai está aqui! Digo... prepare-se!",
+    "depois": "Maka... ela ainda não me perdoa."
+   },
+   "8": {
+    "lider": "franken-stein",
+    "antes": "Hm... deixa eu dissecar sua estratégia.",
+    "depois": "Hehe... excelente espécime.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Loucura"
+     }
+    ]
+   },
+   "9": {
+    "lider": "crona",
+    "antes": "Eu não sei lidar com isso... a Ragnarok me obriga.",
+    "depois": "Eu... posso fazer amigos?"
+   },
+   "10": {
+    "lider": "medusa-gorgon",
+    "antes": "Minhas cobras de vetor vão te arrastar.",
+    "depois": "Hmph... o plano ainda não acabou.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Vetores",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "11": {
+    "lider": "shinigami-sama",
+    "antes": "Yo! Oi oi oi! Vamos testar o aluno!",
+    "depois": "Ótimo, ótimo! Shibusen tem orgulho de você!"
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 12,
+      "nome": "Deus Demônio"
+     }
+    ]
+   }
+  },
+  "chefe": "asura",
+  "final": "Asura, o Deus Demônio da loucura, cai, e a Academia Shibusen volta à rotina. Death the Kid, o simétrico herdeiro da Morte, entrega a você a carta dele, perfeitamente alinhada."
  },
  "Noragami": {
   "regras": [
@@ -5591,7 +8134,125 @@
    }
   ],
   "intro": "Eu protejo os meus. Nenhum deus vira-lata vai me vencer.",
-  "derrota": "Você luta com honra. Eu reconheço."
+  "derrota": "Você luta com honra. Eu reconheço.",
+  "capitulos": [
+   {
+    "titulo": "O Deus de 5 Ienes",
+    "narracao": "Um deus sem santuário faz qualquer serviço por cinco ienes. Uma garota salva a vida dele e vira meio espírito.",
+    "de": 1
+   },
+   {
+    "titulo": "A Deusa da Guerra",
+    "narracao": "Bishamon e seus Tesouros caçam Yato. Ela tem um passado com ele que nunca perdoou.",
+    "de": 6
+   },
+   {
+    "titulo": "O Céu",
+    "narracao": "Os deuses do céu desconfiam de Yato. Um deus da comédia se arrisca para salvar o mundo.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "hiyori-iki",
+    "antes": "Eu tenho o rabo do espírito saindo! Mas vou ajudar!",
+    "depois": "Ah... obrigada! Yato, ele é legal!"
+   },
+   "2": {
+    "lider": "yukine",
+    "antes": "Eu sou o Tesouro do Yato. Ou ele é meu. Sei lá.",
+    "depois": "Yato... desculpa por ter sido um idiota."
+   },
+   "3": {
+    "lider": "yato",
+    "antes": "Yato, deus da sorte! Cinco ienes e eu luto por você!",
+    "depois": "Hehe... me dá um santuário?",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Sekki",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "4": {
+    "lider": "kofuku",
+    "antes": "Eu sou a deusa da pobreza! Digo, da sorte! Ebisu? Não!",
+    "depois": "Hehe, que azar o meu!"
+   },
+   "5": {
+    "lider": "daikoku",
+    "antes": "Ninguém encosta na Kofuku. Eu sou o Tesouro dela.",
+    "depois": "Tsc. Tá, pode passar."
+   },
+   "6": {
+    "lider": "kazuma",
+    "antes": "Eu sirvo à Bishamon. E guio os passos dela.",
+    "depois": "Veena... está a salvo agora."
+   },
+   "7": {
+    "lider": "nora",
+    "antes": "Yato, a gente sempre foi uma equipe, lembra?",
+    "depois": "Hehe... você é teimoso.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Tesouro Errante"
+     }
+    ]
+   },
+   "8": {
+    "lider": "rabo",
+    "antes": "Yato, seu passado é sangrento. Eu vou te lembrar.",
+    "depois": "Hah... você venceu o deus da calamidade.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Deus da Calamidade"
+     }
+    ]
+   },
+   "9": {
+    "lider": "tenjin",
+    "antes": "Como deus do conhecimento, julgo quem merece passar.",
+    "depois": "Hmm. Seu conhecimento é grande.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Sabedoria"
+     }
+    ]
+   },
+   "10": {
+    "lider": "ebisu",
+    "antes": "Eu sou o deus da sorte. Mesmo renascendo, vou ajudar.",
+    "depois": "Ah... foi um bom jogo."
+   },
+   "11": {
+    "lider": "kugaha",
+    "antes": "Eu quero controlar o céu. Você é um peão.",
+    "depois": "O meu plano... não!"
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 12,
+      "nome": "Deusa da Guerra"
+     }
+    ]
+   }
+  },
+  "final": "Yato, o deus sem santuário, ganha devotos de verdade. Bishamon, a deusa da guerra que o odiava, faz as pazes e entrega a carta dela a você."
  },
  "Made in Abyss": {
   "regras": [
@@ -5608,8 +8269,127 @@
     "nome": "Subida impossível"
    }
   ],
-  "intro": "Hmm, que olhos cheios de esperança. Vou testar quanto aguentam.",
-  "derrota": "Ha! Você vai longe no Abismo, pequeno."
+  "intro": "Eu sou a princesa da vingança. Esta vila vai cair.",
+  "derrota": "Vueko... eu ainda lembro de você.",
+  "capitulos": [
+   {
+    "titulo": "Orth, a Cidade do Abismo",
+    "narracao": "Uma cidade em volta de um buraco gigante. Uma garota sonha em ser Apito Branco como a mãe.",
+    "de": 1
+   },
+   {
+    "titulo": "A Descida",
+    "narracao": "Cada camada do Abismo tem uma maldição na subida. Lá embaixo, uma criatura-coelho tem um segredo.",
+    "de": 5
+   },
+   {
+    "titulo": "A Vila dos Ganja",
+    "narracao": "Na sexta camada existe uma vila feita de desejos. Ninguém volta como era.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "marulk",
+    "antes": "Ozen-sama mandou eu ser gentil. Mas também é uma prova.",
+    "depois": "Ahh! Desculpa! Você é forte!"
+   },
+   "2": {
+    "lider": "riko",
+    "antes": "Eu vou chegar no fundo! A mamãe está lá!",
+    "depois": "Hehe! Você é mais forte que o Reg!"
+   },
+   "3": {
+    "lider": "reg",
+    "antes": "Eu sou um robô? Mas tenho fome. Que estranho.",
+    "depois": "Hm. Riko... ele é bom.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Incinerador"
+     }
+    ]
+   },
+   "4": {
+    "lider": "ozen",
+    "antes": "Inamovível. Quem desce precisa merecer.",
+    "depois": "Hm. Lyza ia gostar de você.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 15,
+      "nome": "Inamovível"
+     }
+    ]
+   },
+   "5": {
+    "lider": "lyza",
+    "antes": "(uma lembrança da Exterminadora sorri)",
+    "depois": "(a lembrança aponta para baixo)"
+   },
+   "6": {
+    "lider": "nanachi",
+    "antes": "Nanaa~ Eu sou um Hollow. Não tenha medo.",
+    "depois": "Nanaa... você é forte. Leva a gente junto.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Maldição",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "7": {
+    "lider": "mitty",
+    "antes": "(a criaturinha olha com olhos tristes)",
+    "depois": "(pisca em paz)"
+   },
+   "8": {
+    "lider": "prushka",
+    "antes": "Papai disse que você vem me ver!",
+    "depois": "Eu quero viajar com vocês!"
+   },
+   "9": {
+    "lider": "bondrewd",
+    "antes": "O amanhecer sempre vem. Para isso, precisamos de crianças.",
+    "depois": "Excelente. Você é um amanhecer.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Lorde do Amanhecer"
+     }
+    ]
+   },
+   "10": {
+    "lider": "wazukyan",
+    "antes": "Um explorador quer o valor. Qual é o seu?",
+    "depois": "Hm. Seu valor é alto."
+   },
+   "11": {
+    "lider": "vueko",
+    "antes": "Eu esperei tanto. Conte a minha história.",
+    "depois": "Obrigada. Agora posso descansar."
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "resistencia",
+      "valor": 0,
+      "nome": "Princesa da Vingança"
+     }
+    ]
+   }
+  },
+  "chefe": "faputa",
+  "final": "Lá no fundo do Abismo, a vila dos Ganja revela seus segredos. Riko e Reg continuam descendo, e a Inamovível Ozen, que um dia testou os dois, guarda a carta dela com você."
  },
  "Mashle": {
   "regras": [
@@ -5626,8 +8406,125 @@
     "nome": "Sem magia"
    }
   ],
-  "intro": "Desculpe, eu só sei resolver as coisas com os músculos.",
-  "derrota": "Que tal dividir um profiterole?"
+  "intro": "Eu sou o mago mais forte. Os sem magia não merecem viver.",
+  "derrota": "Impossível... derrotado por músculos?",
+  "capitulos": [
+   {
+    "titulo": "A Academia de Magia",
+    "narracao": "Num mundo onde todo mundo tem magia, um garoto sem nenhuma entra na escola usando só os músculos.",
+    "de": 1
+   },
+   {
+    "titulo": "O Exame Divino",
+    "narracao": "Os alunos disputam o título de Escolhido Divino. Os Visionários são poderosos e esquisitos.",
+    "de": 5
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "finn-ames",
+    "antes": "Mash-kun, por favor, não destrua mais nada!",
+    "depois": "Ah, eu perdi... mas foi legal!"
+   },
+   "2": {
+    "lider": "lemon-irvine",
+    "antes": "Mash-kun, eu vou ser sua noiva! E vou lutar por isso!",
+    "depois": "Ah! Ele olhou para mim!"
+   },
+   "3": {
+    "lider": "dot-barrett",
+    "antes": "Eu tenho uma cicatriz que me deixa mais legal. Lute comigo!",
+    "depois": "Ah, perdi... mas sou legal ainda."
+   },
+   "4": {
+    "lider": "lance-crown",
+    "antes": "Eu luto pela minha irmã. Ninguém atrapalha.",
+    "depois": "Hm. Você não é um idiota completo.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Gravidade"
+     }
+    ]
+   },
+   "5": {
+    "lider": "abel-walker",
+    "antes": "Eu sou o líder do Bando das Bonecas. Você é minha marionete.",
+    "depois": "Minha mãe... ficaria orgulhosa?",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Marionetes",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "6": {
+    "lider": "margarette-macaron",
+    "antes": "Minha magia é o som. Você vai dançar a minha música.",
+    "depois": "Hmph. A música ainda não acabou."
+   },
+   "7": {
+    "lider": "rayne-ames",
+    "antes": "Os Visionários protegem a escola. Prove-se.",
+    "depois": "Hm. Você protegeu o Finn."
+   },
+   "8": {
+    "lider": "domina-blizzard",
+    "antes": "O gelo da família Blizzard é eterno.",
+    "depois": "Ah... que calor estranho.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Gelo Eterno"
+     }
+    ]
+   },
+   "9": {
+    "lider": "ryoh-grantz",
+    "antes": "Eu sou o atacante do torneio. Não perco nunca.",
+    "depois": "Que absurdo! Você nem usou magia!"
+   },
+   "10": {
+    "lider": "wahlberg-baigan",
+    "antes": "Como diretor, preciso ver se você merece ficar.",
+    "depois": "Ótimo! Você trouxe uma nova era para a magia.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Diretor"
+     }
+    ]
+   },
+   "11": {
+    "lider": "mash-burnedead",
+    "antes": "(come um profiterole) Tudo bem. Vamos lutar.",
+    "depois": "(come outro profiterole) Foi bom.",
+    "regras": [
+     {
+      "tipo": "sem_golpe",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Músculo"
+     }
+    ]
+   },
+   "12": {
+    "entrada": {
+     "raridade_max": "lendaria"
+    }
+   }
+  },
+  "chefe": "innocent-zero",
+  "final": "Innocent Zero cai, e o garoto sem magia prova que músculo também é magia. Mash, que só queria comer creme de profiteroles em paz, entrega a carta dele para você. Com uma bomba de creme."
  },
  "Oshi no Ko": {
   "regras": [
@@ -5645,7 +8542,112 @@
    }
   ],
   "intro": "No palco, ninguém percebe o que eu sinto. Vamos?",
-  "derrota": "Eu amo vocês! Essa não é uma mentira."
+  "derrota": "Eu amo vocês! Essa não é uma mentira.",
+  "capitulos": [
+   {
+    "titulo": "Renascido como Filho de uma Idol",
+    "narracao": "Um médico fã de idol renasce como filho da própria idol favorita. Ela tem 16 anos e um segredo.",
+    "de": 1
+   },
+   {
+    "titulo": "O Mundo do Entretenimento",
+    "narracao": "Reality shows, peças de teatro e uma indústria que mastiga talentos jovens.",
+    "de": 5
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "ichigo-saitou",
+    "antes": "Como presidente da agência, eu protejo a Ai. Não me provoque.",
+    "depois": "Hmph. Você tem talento."
+   },
+   "2": {
+    "lider": "miyako-saitou",
+    "antes": "Eu cuido dos gêmeos como se fossem meus! Não vou perder!",
+    "depois": "Ah... perdi! Cuide deles, tá?"
+   },
+   "3": {
+    "lider": "ruby-hoshino",
+    "antes": "Eu vou ser uma idol como a mamãe! Brilhando!",
+    "depois": "Uau! Você também brilha!"
+   },
+   "4": {
+    "lider": "aqua-hoshino",
+    "antes": "Eu preciso encontrar o homem que matou a minha mãe. Saia do caminho.",
+    "depois": "Você... não é ele. Obrigado.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 12,
+      "nome": "Ator Gênio"
+     }
+    ]
+   },
+   "5": {
+    "lider": "kana-arima",
+    "antes": "Eu sou a atriz infantil de 10 segundos para chorar!",
+    "depois": "Hmph! Tá, você foi bom. Mas eu ainda sou melhor!"
+   },
+   "6": {
+    "lider": "mem-cho",
+    "antes": "Sou a mais velha... digo, mais nova do grupo! Vamos!",
+    "depois": "Hehe... não conta minha idade pra ninguém!"
+   },
+   "7": {
+    "lider": "akane-kurokawa",
+    "antes": "Eu estudo as pessoas e viro quem elas são. Até você.",
+    "depois": "Interessante... eu ainda não te entendi.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Atuação Metódica",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "8": {
+    "lider": "kaburagi-masaya",
+    "antes": "Sou produtor. Tudo é negócio. Até você.",
+    "depois": "Hm. Talvez valha a pena investir."
+   },
+   "9": {
+    "lider": "frill-shiranui",
+    "antes": "Eu sou a atriz número um do Japão. Respeite.",
+    "depois": "Hm. Você surpreende."
+   },
+   "10": {
+    "lider": "taiki-himekawa",
+    "antes": "No palco, eu sou o protagonista. Sempre.",
+    "depois": "Irmão? ...não. Mas você é bom."
+   },
+   "11": {
+    "lider": "hikaru-kamiki",
+    "antes": "Eu dou valor à vida dos outros... tirando-a.",
+    "depois": "Ai... você brilha mais que eu.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Estrela Negra"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Mentira é Amor"
+     }
+    ]
+   }
+  },
+  "final": "As mentiras do mundo do entretenimento vêm à tona, e o pai das estrelas gêmeas é desmascarado. Ai, a idol que mentia amor para todos, sorri numa lembrança e entrega a carta dela."
  },
  "Bleach": {
   "regras": [
