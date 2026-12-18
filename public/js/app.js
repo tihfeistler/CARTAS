@@ -155,7 +155,8 @@ function rotear() {
   window.scrollTo(0, 0);
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
-  document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
+  const menu = rota === 'repetidas' ? 'colecao' : rota; // Repetidas é aba da Coleção: o ícone Coleção fica aceso
+  document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === menu));
   ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: () => telaColecao('repetidas'), guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, semanal: telaSemanal, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg), replay: () => telaReplay(+arg) }[rota] || telaLobby)();
 }

@@ -25,7 +25,8 @@ function montarNavCelular() {
 }
 
 function marcarNavCelular() {
-  const rota = (location.hash.slice(1) || 'lobby').split('/')[0];
+  let rota = (location.hash.slice(1) || 'lobby').split('/')[0];
+  if (rota === 'repetidas') rota = 'colecao'; // Repetidas é aba da Coleção
   document.querySelectorAll('#nav-baixo [data-ir]').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
   const mais = $('#nb-mais');
   if (mais) {
