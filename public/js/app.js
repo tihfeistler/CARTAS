@@ -1684,8 +1684,10 @@ function historiaFim(p, g, pr) {
   const venceu = g.fim.resultado === 'vitoria';
   const caminho = '#historia/' + encodeURIComponent(h.anime);
   let txt = '';
+  // o rival fala no fim: quando perde (fala do enredo ou do chefe) e, se você perdeu, provoca
   const fala = venceu ? (h.fala_derrota || '') : 'Volte quando estiver mais forte.';
-  if (h.chefe && fala) txt += `<div class="hist-balao fim">${S.cartas[h.lider] ? miniCarta(S.cartas[h.lider]) : ''}<p>“${esc(fala)}”</p></div>`;
+  if ((h.chefe || h.capitulo != null) && fala) txt += `<div class="hist-balao fim">${S.cartas[h.lider] ? miniCarta(S.cartas[h.lider]) : ''}<p>“${esc(fala)}”</p></div>`;
+  if (venceu && h.chefe && h.final) txt += `<div class="hist-narracao fim"><small>📖 Fim de ${esc(h.anime)}</small><p>${esc(h.final)}</p></div>`;
   if (ph && ph.estrelas) {
     txt += `<p class="hist-estrelas-fim">${[1, 2, 3].map((i) => `<i class="${i <= ph.estrelas ? 'on' : ''}">★</i>`).join('')}</p>
       <p class="sub">${ph.estrelas < 3 ? `Para ${ph.estrelas + 1}★: vença ${ph.estrelas === 1 ? '60%' : '75%'} ou mais das rodadas.` : 'Fase perfeita!'}
@@ -1702,8 +1704,9 @@ function historiaFim(p, g, pr) {
     if (b) b.onclick = async () => {
       b.disabled = true;
       try {
-        const r = await api('partida', 'nova_historia', { anime: h.anime, fase: +b.dataset.histProx });
-        location.hash = '#partida/' + r.partida.id;
+        // antes do duelo: a conversa, a narração do capítulo novo, as peculiaridades e o deck (se a fase tiver regra de deck)
+        S.histProxima = { anime: h.anime, fase: +b.dataset.histProx };
+        location.hash = '#historia/' + encodeURIComponent(h.anime);
       } catch (e) { aviso(e.message); b.disabled = false; }
     };
   });

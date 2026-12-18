@@ -1,0 +1,301 @@
+; Enredo do Modo História: capítulos na ordem dos arcos reais, o rival de cada duelo e as falas.
+; Formato explicado em scripts/gerar_historia.py. Depois de mudar: python3 scripts/gerar_historia.py
+; O painel (aba 📖 História) edita tudo por cima deste arquivo, sem precisar mexer aqui.
+
+# Naruto Clássico
+final: Orochimaru recua para as sombras, e o caminho de volta a Konoha está livre. No portão, o retrato do Terceiro Hokage parece sorrir: a Vontade do Fogo agora também é sua, e a carta dele segue com você.
+== Academia Ninja | Konoha, a Vila Oculta da Folha. Você acaba de chegar e precisa provar que merece a bandana. O primeiro a te desafiar é o garoto mais barulhento da vila.
+naruto-uzumaki | Ei, você! Eu vou ser Hokage, tô avisando! Primeiro passa por mim, tô certo! | Hehe... você é forte! Mas da próxima vez eu ganho, tô certo!
+kakashi-hatake-classico | Teste dos sinos. Você tem até o meio-dia para pegar um deles. | Nada mal. Quem abandona os companheiros é pior que lixo, e você não fez isso.
++ deck raridade_max=rara | 
+== Missão no País das Ondas | Uma escolta simples vira uma emboscada. Na névoa da ponte, dois ninjas desertores da Névoa esperam por você.
+haku-naruto | Eu luto para proteger quem é importante para mim. E você, luta por quê? | Fui útil até o fim... agora sou só uma ferramenta quebrada.
++ bloqueio velocidade | Espelhos de Gelo
+zabuza-momochi | Você não vai ver nada nesta névoa. Nem a lâmina que vai te cortar. | O garoto tinha razão... eu também sou humano.
++ sem_efeito espiar | Névoa Oculta
+== Exame Chunin | As cinco vilas mandam seus genins para o exame. Nas preliminares e nas finais, os talentos mais assustadores aparecem.
+neji-hyuga-exame-chunin | O destino já decidiu quem vence. Meu Byakugan vê tudo. | Talvez... o destino não esteja escrito, afinal.
++ bonus inteligencia 10 | Byakugan
+rock-lee | Não sei usar ninjutsu nem genjutsu. Mas meu taijutsu vai te derrotar! | Minha juventude... ainda não se apagou! Vou treinar mil voltas na vila!
++ sem_golpe | Só taijutsu
+gaara-exame-chunin | Mãe quer o seu sangue. A areia vai te esmagar. | Por que... você luta tanto pelos outros? Eu... quero entender.
++ bonus resistencia 10 | Armadura de Areia
+== Invasão de Konoha | No meio das finais, a Areia e o Som atacam a vila. O espião de Orochimaru já estava entre os examinadores.
+kabuto-yakushi | Eu estava do seu lado o tempo todo. Pena que você não percebeu. | Interessante... vou anotar tudo isso para o Lorde Orochimaru.
++ energia | Espião do Som
+== Em Busca de Tsunade | Com a vila ferida, alguém precisa trazer a nova Hokage. O caminho passa por um dos Três Ninjas Lendários.
+jiraiya | O grande sábio dos sapos não treina qualquer um. Mostre o que tem! | Hahaha! Esse aí vai longe. Vou até colocar você no meu próximo livro.
++ elemento 20 | Monte Myoboku
+== Resgate de Sasuke | Sasuke deixou a vila atrás de poder. Os Quatro do Som e Kimimaro bloqueiam o caminho até o Vale do Fim.
+kimimaro | Meus ossos são a minha arma. Lorde Orochimaru precisa deste corpo intacto. | Meu corpo... chegou ao limite. Mas eu servi até o fim.
++ forte 5 | Dança dos Ossos
+sasuke-uchiha-selo-amaldicoado | Eu vou atrás de poder. Ninguém vai me impedir, nem você. | Por que... você não desiste? Esse elo... eu não consigo cortar.
++ sem_capita | Vale do Fim
+chefe: orochimaru
+chefe_fala: Kukuku... um corpo jovem e cheio de talento. Você seria um ótimo receptáculo. | Este corpo... não aguenta mais. Isso não acaba aqui, kukuku...
++ sem_efeito escudo | Selo Amaldiçoado
+
+# Dragon Ball
+final: Golden Freeza cai de novo, furioso, e a Terra continua de pé. Você lutou ao lado dos maiores guerreiros do universo, e a carta do imperador do mal agora é sua.
+== Torneio de Artes Marciais | Na Ilha Papaya, os lutadores mais fortes do mundo se reúnem. Um garoto de cauda e bastão é o primeiro a pular no ringue.
+goku-crianca | Oi! Você parece forte! Vamos lutar? | Uau, que demais! Você é mais forte que o vovô Gohan!
+yamcha | O Lobo Selvagem nunca perde duas vezes! Quer dizer... quase nunca. | De novo não... será que eu devia virar jogador de beisebol?
+tenshinhan | Meu terceiro olho enxerga cada movimento seu. | Você lutou com honra. Vou treinar até alcançar você.
++ bonus inteligencia 10 | Terceiro Olho
+== Saga dos Saiyajins | Dois guerreiros do espaço chegam à Terra. Para enfrentá-los, até inimigos antigos viram aliados.
+piccolo | Não pense que somos amigos. Só quero ver você cair antes deles. | Tsc... não conte a ninguém que eu perdi.
+vegeta | Eu sou o príncipe dos Saiyajins! Um verme da Terra não vai me humilhar! | Impossível... como um guerreiro de classe baixa como você?!
++ bonus forca 10 | Orgulho Saiyajin
+== Androides e Cell | O cientista do Exército Red deixou um presente para o futuro: androides incansáveis e uma criatura perfeita.
+androide-17 | Não temos nada contra você. Só gostamos de um bom desafio. | Interessante. Talvez eu devesse virar guarda florestal.
+androide-18 | Não estrague meu casaco. Vai ser rápido. | Hmph. Nada mal... para um humano.
++ energia | Energia Infinita
+cell-forma-perfeita | Bem-vindo aos Jogos de Cell! Vamos ver quanto tempo você dura. | Não... eu sou perfeito! Isso não pode acontecer!
++ forte 8 | Forma Perfeita
+== Saga Majin Boo | Um mago liberta uma criatura antiga que transforma tudo em chocolate. Ela só quer brincar... do jeito dela.
+majin-boo | Boo quer brincar! Boo vai transformar você em chocolate! | Boo cansou... Boo quer doce agora.
++ bonus resistencia 10 | Corpo de Borracha
+== Deuses e o Renascimento | O Deus da Destruição acorda faminto, e um antigo tirano volta dos mortos mais dourado que nunca.
+bills | Se a comida estiver ruim, destruo o planeta. Se você me entediar, também. | Hm, nada mal. Whis, guarde um pudim para este aqui.
++ forte 10 | Hakai
+vegeta-super-saiyajin-blue | O Freeza é MEU. Se quer chegar nele, primeiro mostre que é digno. | Kakarotto... até este aí me passou. Vou treinar com o Whis!
++ deck elementos=fogo,raio minimo=4
+chefe: -
++ bonus velocidade 10 | Forma Dourada
+
+# Naruto Shippuden
+final: A guerra acaba e a lua para de brilhar vermelha. Madara cai, e as cinco grandes vilas finalmente lutam lado a lado. A carta dele é o troféu de quem sobreviveu à Quarta Guerra Ninja.
+== Resgate do Kazekage | Dois anos e meio depois, a Akatsuki começa a caçar os jinchuuriki. O primeiro alvo é o Kazekage da Areia.
+deidara | Arte é uma explosão, hm! E você vai ser a minha obra-prima! | Minha arte... foi interrompida... hm.
++ elemento 20 | Argila Explosiva
+sasori | Odeio esperar. Odeio mais ainda perder tempo com você. | Uma marionete... não deveria sentir isso.
++ sem_efeito escudo | Veneno nas Lâminas
+== Imortais da Akatsuki | Hidan e Kakuzu, a dupla imortal, caçam recompensas e jinchuuriki. Konoha manda um time para enfrentá-los.
+hidan | Jashin-sama exige um sacrifício! Você serve! | Isso não acabou! Eu sou imortal, droga!
+kakuzu | Cada cabeça tem um preço. A sua vale pouco, mas vale. | Meus corações... todos? Que prejuízo.
++ bonus resistencia 10 | Cinco Corações
+== Irmãos Uchiha | Sasuke enfim encontra o irmão. A verdade sobre o clã Uchiha está prestes a ser revelada.
+kisame-hoshigaki | Samehada está com fome. Seu chakra parece delicioso. | Ha... não somos tão diferentes, você e eu. Tubarões não param.
++ bloqueio espirito | Samehada
+itachi-uchiha | Você não tem ódio suficiente. Ainda. | Perdoe-me... não haverá próxima vez.
++ sem_efeito espiar | Tsukuyomi
+== Invasão de Pain | Konoha é reduzida a cinzas. O líder da Akatsuki quer ensinar ao mundo o que é dor.
+konan | Eu sou o anjo de Deus. Minhas folhas de papel vão te envolver. | Você... é a ponte para a paz que ele queria.
+pain | Sinta a dor. Pense na dor. Aceite a dor. Conheça a dor. | Talvez... você possa ser a resposta que eu nunca encontrei.
++ forte 8 | Shinra Tensei
+== Quarta Guerra Ninja | A Aliança Shinobi enfrenta um exército de mortos revividos e o homem por trás da máscara.
+might-guy | O OITAVO PORTÃO! A juventude não tem limites! | Que chama de juventude... Kakashi, você viu isso?!
++ sem_golpe | Portões Internos
+obito-uchiha | Este mundo é um inferno. Vou criar um sonho onde ninguém sofre. | Rin... eu me perdi no caminho, não foi?
++ invertido espirito | Tsukuyomi Infinito
+hashirama-senju | O Deus dos Shinobi quer ver a força da nova geração! | Hahaha! A Vontade do Fogo continua viva! Konoha está em boas mãos.
++ bonus resistencia 10 | Estilo Madeira
+chefe: -
++ sem_capita | Rinnegan
+
+# Boruto
+final: O último Otsutsuki cai, e a marca do Karma no seu braço apaga. Konoha ganha mais um dia de paz, e a carta de Isshiki fica guardada como lembrança da maior ameaça da nova era.
+== Exame Chunin da Nova Geração | Os filhos dos heróis da guerra entram no exame. Ninguém quer perder para o filho do Hokage.
+shikadai-nara | Que preguiça... mas tudo bem, eu já pensei em vinte jogadas. | Que chato... você pensou em vinte e uma.
++ bonus inteligencia 10 | Sombra Imitadora
+mitsuki | Eu quero descobrir qual é o meu sol. Talvez seja você. | Entendi. Ainda não é você. Mas foi divertido.
+sarada-uchiha | Eu vou ser Hokage. Isso começa ganhando de você! | Shannaro... da próxima vez o meu Sharingan vê tudo!
++ sem_efeito espiar | Sharingan Desperto
+boruto-uzumaki | Ei, sem trapaça, tá? Comigo é tudo no braço! | Tá, tá... você é bom. Mas eu ainda vou superar meu pai!
+== Ataque dos Otsutsuki | Seres de outra dimensão vêm colher o chakra da Terra. O Hokage precisa de toda a ajuda possível.
+momoshiki-otsutsuki | Seu chakra será meu alimento. Ajoelhe-se. | Meu Karma... deixei a semente em outro corpo.
++ energia | Rinnegan Otsutsuki
+konohamaru-sarutobi | Eu sou o sensei deles! Se quiser passar, me derrota primeiro! | Ha! O neto do Terceiro ainda vai melhorar!
+naruto-uzumaki-hokage | Como Hokage, preciso saber quem anda pela vila. Vamos lutar! | Hehe, nada mal! Vou te chamar para comer lámen depois!
+== Kara e o Karma | A organização Kara caça os portadores do Karma. Um garoto com a marca no braço entra para a família Uzumaki.
+kawaki | Não chega perto do Naruto. Eu protejo ele, nem que seja sozinho. | ...Tá. Você não é inimigo. Ainda.
+code | Isshiki-sama me deu um propósito. Você é só um obstáculo. | As limitações... vou arrancar todas e voltar.
++ forte 8 | Marcas Brancas
+boruto-uzumaki-karma | Tem alguém falando dentro da minha cabeça... e ele quer lutar com você. | Momoshiki... sai daqui! Esse corpo é meu!
++ deck raridade_max=epica
+sasuke-uchiha-rinnegan | Viajei por dimensões inteiras. Não me faça perder tempo. | Hmph. Boruto estava certo sobre você.
++ sem_efeito trocar | Amenotejikara
+chefe: -
++ forte 10 | Sukunahikona
+
+# One Piece Dressrosa
+final: Doflamingo cai e a gaiola de fios some do céu. Dressrosa está livre, e Law, que planejou tudo isso por anos, finalmente sorri. A carta dele segue com você como sinal da aliança pirata.
+== Aliança em Punk Hazard | Uma ilha meio de fogo, meio de gelo. Ali nasce uma aliança entre dois piratas da Pior Geração.
+tony-tony-chopper | Eu sou um médico! E um monstro, se precisar! | Ehehe... não adianta me elogiar, seu idiota!
+nami | Se eu ganhar, você me deve 100 mil berries. Com juros. | Grr... tá, perdi. Mas a dívida do Luffy continua!
+usopp | O Grande Capitão Usopp tem oito mil seguidores! Pode desistir! | Minha doença de não-posso-lutar voltou...
++ sem_efeito bonus | Mentira Corajosa
+== O Coliseu Corrida | O prêmio do torneio é a Fruta Mera Mera. Gladiadores do mundo todo entram na arena.
+bartolomeo | Seu nojento! Ninguém toca no Luffy-senpai na minha frente! | Você... você é amigo do senpai? Me dá um autógrafo?!
++ bonus resistencia 10 | Barreira
+cavendish | A beleza é a minha maior arma. E o meu cavalo, Farul. | Não... não estrague meu rosto! Eu me rendo!
+rebecca | Eu não luto para ferir. Só para sobreviver. | Obrigada por não ser cruel. Volta logo, tá?
+kyros | Um soldado de brinquedo também sabe lutar com honra. | Rebecca... agora eu posso te proteger de verdade.
+sabo | Se você quer a Mera Mera, vai ter que passar pelo irmão do Luffy. | Ace... eu protegi o que era seu. Pode descansar.
++ elemento 20 | Chamas da Mera Mera
+== A Gaiola de Doflamingo | Fios cobrem Dressrosa inteira. Quem não fugir será cortado. Só derrotando o rei a gaiola cai.
+fujitora | Eu não vejo nada. Mas sinto tudo o que o seu coração esconde. | O caminho que eu não vejo... você me mostrou.
++ invertido velocidade | Gravidade
+monkey-d-luffy-gear-4-boundman | Gear Fourth! Boundman! Eu vou bater nele até ele cair! | Ufa... preciso de dez minutos. E de carne!
+donquixote-doflamingo | Fufufu... os fracos não escolhem como morrer. | Fufufu... a nova era chegou mais rápido do que eu pensava.
++ bloqueio velocidade | Gaiola de Fios
+chefe: -
++ sem_golpe | Room
+
+# One Piece Marineford
+final: A guerra de Marineford termina com o Ruivo pedindo paz. O mundo inteiro viu o fim de uma era. A carta de Mihawk, o maior espadachim do mundo, fica com quem teve coragem de cruzar aquele campo de batalha.
+== Fuga de Impel Down | Para salvar o irmão, Luffy invade a prisão mais segura do mundo. Lá dentro, inimigos antigos viram aliados improváveis.
+crocodile | Você não vale nada para mim. Só estou aqui pela vingança. | Hmph. Areia não segura água... nem gente teimosa.
++ bloqueio resistencia | Areia Seca
+boa-hancock | Não ouse me olhar assim! Mesmo me desprezando... eu sou linda! | O Luffy... falou de mim? Ah, que felicidade!
++ sem_efeito foco | Amor Doce
+monkey-d-luffy-marineford | Eu vou salvar o Ace! Saia da frente! | Desculpa... eu só quero chegar no meu irmão!
+== A Guerra Começa | A Marinha mostra toda a força: almirantes, vice-almirantes e o Herói da Marinha protegem a execução de Ace.
+monkey-d-garp | Neto ou não, eu sou da Marinha! Se ele vier, eu bato! | Bwahaha! Que punho! Você me lembra o Roger.
+aokiji | Que preguiça... mas o dever é o dever. Era do Gelo. | Hm. Vou voltar a dormir. Você venceu.
++ elemento 20 | Era do Gelo
+kizaru | Ser chutado na velocidade da luz... dói muito, sabia? | Assustador... ser vencido assim é assustador.
++ bonus velocidade 12 | Velocidade da Luz
+== Os Piratas do Barba Branca | O Imperador do Mar cruza o campo de batalha para salvar o filho. Seus comandantes abrem o caminho.
+marco | O Fênix não cai fácil. Minhas chamas curam. | Você salvou o caminho para o Pai. Obrigado.
++ bonus resistencia 12 | Chamas Regeneradoras
+portgas-d-ace | Obrigado por me amar... mas eu ainda preciso lutar! | Luffy... obrigado.
++ elemento 15 | Punho de Fogo
+barba-branca | Eu sou o Barba Branca! Quem quer ver o mar se partir? | Gurararara! O One Piece... é real!
+akainu | A Justiça Absoluta não perdoa ninguém. Magma não perdoa ninguém. | Isto... não é o fim da Justiça.
++ forte 10 | Justiça Absoluta
+barba-negra | Zehahaha! O destino de um homem é decidido pelo céu! | Zehahaha... ainda não é a minha vez. Mas ela vai chegar.
+chefe: -
++ bonus forca 10 | Yoru
+
+# One Piece Wano
+final: A Ilha Onigashima cai e os sinos de Wano tocam pela libertação. Yamato finalmente pode dizer que é Oden de verdade, e a carta dele vai junto com você para o mar.
+== Ato 1: A Terra de Wano | Fronteiras fechadas, samurais e um shogun cruel. Os Chapéus de Palha chegam escondidos.
+kurozumi-orochi | Eu sou o shogun! Prendam esse aí! | Não me matem! Eu dou tudo, dou tudo!
+kinemon | Pelo clã Kozuki! Nossa vingança tem vinte anos! | Raios... você tem o espírito de um verdadeiro samurai.
+eustass-kid | Não pense que somos aliados. Só odiamos o mesmo cara. | Tsc... eu vou derrubar um Imperador antes de você, ouviu?
++ bonus forca 10 | Magnetismo
+== Ato 2: O Lendário Oden | Vinte anos atrás, um samurai lendário enfrentou o Imperador das Feras. A história dele inspira a revolta.
+kozuki-oden | Ferver em óleo não me assusta! Tenho Wano inteira nas costas! | Hahaha! O país vai se abrir. Eu vi o futuro!
++ energia | Espadas Enma e Ame no Habakiri
+== Ato 3: Batalha em Onigashima | O festival do fogo vira guerra. Os Chapéus de Palha e os samurais invadem a ilha dos piratas das Feras.
+queen-one-piece | Funky! Ninguém resiste ao meu vírus! Dance comigo! | Meu show... cancelado?! Que falta de estilo!
++ sem_efeito escudo | Praga do Gelo
+king-one-piece | O Clã Lunar não cai. Minhas chamas cobrem tudo. | Lunário... e mesmo assim, você me venceu.
++ bonus resistencia 12 | Fogo Lunário
+sanji-wano | O Raid Suit desperta coisas em mim que eu não gosto. Lute rápido. | Eu ainda sou humano. O meu coração ainda é meu.
+trafalgar-law-wano | Room. Shambles. Seu deck agora é meu. | Pelo menos eu vou ver o fim deste país.
++ sem_efeito trocar | Room
+roronoa-zoro-wano | Três espadas, nove espadas... e o espírito do Rei do Inferno. | Hah. Você é mais forte do que parece. Vou voltar e ganhar.
+jinbe | Paladino do Mar, ao seu dispor. Mas antes, mostre-me seu valor. | Você tem o coração de um verdadeiro capitão.
+kaido | Mundo de terror! Quem me derrota, eu dou a minha vida! | Joy Boy... então você voltou mesmo.
++ forte 12 | Dragão Azul
+chefe: -
++ deck raridade_max=lendaria
+
+# One Piece Whole Cake
+final: O casamento vira um banquete de liberdade. Os Chapéus de Palha escapam de Big Mom com um bolo de presente, e a carta de Katakuri fica com quem viu o futuro dele mudar.
+== O Reino do Doce | Sanji foi levado para um casamento arranjado. Luffy entra no território de um Imperador para buscá-lo.
+pekoms | Estou só fazendo o meu trabalho, garoa. Não leve para o lado pessoal. | Garoa... você tem coragem.
+charlotte-pudding | Que linda... digo, que bom que você veio ao casamento! | Por que o meu terceiro olho chora? Eu não entendo...
++ bonus inteligencia 10 | Terceiro Olho
+capone-bege | Negócios são negócios. Matar uma Imperatriz é um negócio. | Família primeiro. Hoje eu volto vivo.
+tony-tony-chopper-whole-cake | Eu também posso ser um monstro, se for para salvar o Sanji! | Hehe... somos uma equipe, não somos?
+nami-whole-cake | Zeus! Mostre para eles como é um trovão! | Ok, foi mal, você venceu. Agora me ajuda a fugir!
++ elemento 20 | Zeus
+brook-whole-cake | Yohohoho! Vou roubar o Poneglyph enquanto toco uma melodia! | Eu morreria de vergonha... se já não estivesse morto! Yohoho!
+pedro-one-piece | Para os Minks, a liberdade tem um preço. Eu pago com a vida. | Leve o sonho dos Minks até o fim.
+== O Casamento | Na festa do chá, a família Charlotte se prepara para um banho de sangue. Sanji tem uma escolha a fazer.
+sanji-raid-suit | Eu não posso deixar a família... mas também não posso deixar o Luffy. | Desculpa, Luffy. Eu volto. Eu sempre volto.
+charlotte-oven | Meu calor ferve até o mar. Saia do caminho dos Charlotte. | O mar... ficou frio de novo.
++ elemento 15 | Calor Fervente
+charlotte-smoothie | Vou espremer cada gota de vida de você. | Seca... estou seca de raiva.
+== Fuga do Totto Land | A fuga passa por um mundo de espelhos e de biscoitos. Os três Comandantes Doces fecham o caminho.
+charlotte-cracker | Mil biscoitos, mil braços. Quantos você aguenta? | Meu biscoito... desmanchou.
++ bonus resistencia 10 | Armadura de Biscoito
+chefe: -
++ sem_efeito espiar | Haki da Observação do Futuro
+
+# Jujutsu Kaisen
+final: O Rei das Maldições volta a dormir, e o colégio de Tóquio conta os feridos. Você sobreviveu ao pior de Jujutsu. A carta de Yuta, o feiticeiro especial que voltou para salvar todos, segue com você.
+== Colégio Jujutsu | Um garoto engoliu o dedo do Rei das Maldições. Agora ele estuda para ser feiticeiro, e você também.
+nobara-kugisaki | Tô em Tóquio! E não vou perder pra um caipira. Prego no boneco! | Tá bom, você é bom. Mas eu ainda sou a melhor de Tóquio.
++ sem_efeito escudo | Ressonância
+megumi-fushiguro | Eu salvo quem eu quero salvar. Você vai ter que provar algo primeiro. | Divine Dogs, voltem. ...Você venceu.
+yuji-itadori | Vamos lá! Prometi para o vovô que ia ajudar as pessoas! | Hehe, que luta! Valeu, de verdade!
+== Evento de Intercâmbio | Kyoto contra Tóquio. Um torneio amistoso... onde todo mundo quer matar alguém.
+aoi-todo | Antes de tudo: que tipo de mulher você gosta? | Melhor... amigo... você me entendeu!
++ sem_efeito trocar | Boogie Woogie
+maki-zenin | Eu não tenho energia amaldiçoada. Não preciso. | Hmph. Os Zenin vão ouvir falar de você.
++ sem_golpe | Restrição Celestial
+panda | Eu sou um panda. Não um urso. Um PANDA. | Ok, ok. Você venceu o panda.
+toge-inumaki | Salmão. Atum maionese. Pare! | Kombu.
++ bloqueio velocidade | Fala Amaldiçoada
+== Incidente de Shibuya | Na noite de Halloween, Shibuya é selada por uma barreira. Maldições e feiticeiros traidores esperam lá dentro.
+jogo | Vocês humanos são piores que maldições. Eu vou queimar tudo. | Esse calor... era meu orgulho.
++ elemento 20 | Vulcão
+kento-nanami | Isto já passou do horário de trabalho. Vamos terminar logo. | Hora extra... finalmente acabou.
++ deck raridade_max=epica
+mahito | A alma molda o corpo. Que tal eu moldar a sua? | Eu... sou mesmo só uma maldição?
++ forte 8 | Transfiguração Ociosa
+sukuna | Conheça o seu lugar, verme. | Hmph. Divertido. Lembre-se disso quando eu voltar.
++ energia | Santuário Malevolente
+chefe: -
++ sem_capita | Rika
+
+# My Hero Academia
+final: All For One cai pela última vez, e o símbolo da paz ganha um novo rosto. A carta de Shigaraki fica com você, lembrança de que até um vilão já foi uma criança pedindo ajuda.
+== Exame de Admissão da U.A. | Robôs gigantes, pontos e alunos desesperados. Só os melhores entram na escola de heróis.
+tsuyu-asui | Kero. Eu digo o que penso: você é forte. | Kero kero. Bem-vindo à classe A.
+tenya-iida | Corra pelos corredores não é permitido! Mas lutar é! | Você agiu como um verdadeiro herói. Peço desculpas pela pressa!
++ bonus velocidade 10 | Motor
+ochaco-uraraka | Vou fazer você flutuar! Depois explico! | Ufa... preciso de um mochi. Você foi demais!
+== Festival Esportivo | O país inteiro assiste. É aqui que os alunos mostram ao mundo quem vão ser.
+shoto-todoroki | Só vou usar o meu gelo. Meu pai não decide nada por mim. | ...Talvez eu deva usar a chama também. Obrigado.
++ elemento 20 | Metade Frio, Metade Quente
+katsuki-bakugo | Morre! Eu vou ganhar do jeito certo, sem você facilitar! | ...Tsc. Não ganhei de verdade. De novo!
++ bonus forca 10 | Explosão
+izuku-midoriya-full-cowl-8 | Full Cowl, 8%! Eu não vou desistir! | Você me lembra o All Might... valeu pela luta!
+== Liga dos Vilões | Os vilões começam a se organizar, e um caçador de heróis falsos abre caminho.
+himiko-toga | Você é tão fofo! Posso te dar um abraço... com agulhas? | Ahn... você é mais fofo machucado.
++ sem_efeito espiar | Transformação
+dabi | Hawks, Endeavor... e agora você. Tanta gente para queimar. | Ainda não... a família Todoroki ainda não viu tudo.
++ elemento 20 | Chamas Azuis
+== A Guerra Final | Heróis contra a Frente de Libertação Paranormal. Os melhores profissionais vão para a linha de frente.
+hawks | Rápido demais, né? Desculpa, é o meu estilo. | Heróis com tempo livre... é disso que o mundo precisa.
++ bonus velocidade 12 | Asas Ferozes
+endeavor | Eu sou o herói número um! Veja minha chama! | ...Estou vendo para onde ir agora.
+all-for-one | Seus poderes ficariam ótimos em mim. Posso? | O único erro... foi subestimar a vontade de vocês.
++ forte 10 | Roubar Individualidade
+chefe: -
++ sem_efeito escudo | Decadência
+
+# Demon Slayer
+final: O sol nasce sobre a Fortaleza Infinita destruída, e Muzan vira pó. Os caçadores choram os que se foram. A carta de Kokushibo, a Lua Superior Um, fica com você como lembrança do preço do amanhecer.
+== Seleção Final | No Monte Fujikasane, só quem sobrevive sete dias entre demônios vira caçador.
+kanao-tsuyuri | (joga uma moeda) Cara. Vou lutar. | ...(sorri pela primeira vez)
++ bonus velocidade 10 | Respiração da Flor
+zenitsu-agatsuma | Eu vou morrer! Eu vou morrer! ...zzz... Respiração do Trovão. | Hã? Eu ganhei? Não? Eu perdi? Que alívio, não morri!
+inosuke-hashibira | Inosuke vai te derrubar! Ninguém é mais forte que o rei da montanha! | Grrr... você venceu o rei? Então você é o rei agora!
++ bonus forca 10 | Respiração da Fera
+== Monte Natagumo | Uma família de demônios aranha domina a montanha. O laço de família deles é feito de medo.
+rui | Uma família é ligada por laços. Os meus são fios que cortam. | Mamãe... papai... eu só queria uma família de verdade.
++ bloqueio velocidade | Fios de Aranha
+shinobu-kocho | Ara ara, um caçador novo? Vamos ver se você aguenta veneno. | Muito bem. Pode voltar para a sede, caçador.
++ sem_efeito escudo | Veneno de Glicínia
+giyu-tomioka | Não me peça para explicar. Apenas lute. | ...Não sou odiado. Você me entendeu.
++ elemento 20 | Respiração da Água
+== Trem Infinito | Um trem onde os passageiros nunca acordam. Um demônio do sonho e um Hashira de fogo esperam a bordo.
+enmu | Durma... sonhe com o que você mais quer. | Meu sonho... era ser forte de verdade.
++ invertido inteligencia | Pesadelo
+kyojuro-rengoku | Coração em chamas! Mostre que é digno de proteger os outros! | Muito bem! Siga em frente, de cabeça erguida!
++ bonus forca 10 | Respiração das Chamas
+akaza | Vire um demônio! Vamos lutar para sempre! | Koyuki... eu só queria proteger alguém.
++ forte 8 | Destruição Mortal
+== Fortaleza Infinita | Muzan arrasta os caçadores para o castelo dele. As Luas Superiores esperam em cada sala.
+doma | Ah, que fofo! Vou salvar você e te devorar. É um favor. | Que estranho... estou sentindo alguma coisa?
++ bloqueio resistencia | Lótus de Gelo
+muzan-kibutsuji | Eu sou a perfeição. Vocês são uma doença que eu vou apagar. | O sol... o sol não!
++ energia | Rei dos Demônios
+chefe: -
++ sem_efeito espiar | Respiração da Lua

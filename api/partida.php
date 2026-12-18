@@ -49,8 +49,9 @@ api(function (string $acao, array $in, string $metodo) {
             if (partida_em_andamento($uid)) {
                 falhar('Termine ou desista da partida em andamento primeiro.', 409);
             }
-            $meu = deck_para_jogar($uid);
-            $h = hist_preparar($uid, (string)($in['anime'] ?? ''), (int)($in['fase'] ?? 0));
+            $slot = (int)($in['slot'] ?? 0); // fase com regra de deck: o jogador escolhe um deck que cumpra
+            $meu = $slot > 0 ? dk_cartas_para_jogar($uid, $slot) : deck_para_jogar($uid);
+            $h = hist_preparar($uid, (string)($in['anime'] ?? ''), (int)($in['fase'] ?? 0), $meu);
             $id = partida_criar('ia', $uid, null, $meu, $h['deck'], $h['nivel'], ['historia' => $h['historia']] + (isset($h['energia']) ? ['energia' => $h['energia']] : []));
             return ['partida' => partida_atualizar($id, $uid)];
 

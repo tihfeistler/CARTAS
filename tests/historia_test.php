@@ -44,6 +44,22 @@ function moedas(int $uid): int
     return (int)db()->query("SELECT moedas FROM usuarios WHERE id = $uid")->fetchColumn();
 }
 
+// Este teste confere o caminho SEM enredo (rivais sorteados por força, chefe de sempre): desliga o enredo de todos os
+// animes por um ajuste do painel e devolve como estava no fim. O enredo tem teste próprio (historia_enredo_test.php).
+$ajustesAntes = db()->query('SELECT anime, dados, admin_id FROM historia_ajustes')->fetchAll();
+$semEnredo = db()->prepare('INSERT INTO historia_ajustes (anime, dados, admin_id) VALUES (?, ?, NULL) ON DUPLICATE KEY UPDATE dados = VALUES(dados)');
+foreach (hist_dados(null, true) as $t => $x) {
+    $semEnredo->execute([$t, json_encode(['capitulos' => [], 'fases' => new stdClass(), 'chefe' => '', 'final' => ''])]);
+}
+register_shutdown_function(function () use ($ajustesAntes) {
+    db()->exec('DELETE FROM historia_ajustes');
+    $st = db()->prepare('INSERT INTO historia_ajustes (anime, dados, admin_id) VALUES (?, ?, ?)');
+    foreach ($ajustesAntes as $a) {
+        $st->execute([$a['anime'], $a['dados'], $a['admin_id']]);
+    }
+});
+hist_dados(null, true);
+
 $s = substr((string)(int)(microtime(true) * 10), -7);
 $jar = tempnam(sys_get_temp_dir(), 'jar');
 $uid = chamar($jar, 'conta', 'cadastro', ['nome' => "Hi$s", 'email' => "hi$s@teste.com", 'senha' => 'segredo1'])['usuario']['id'];

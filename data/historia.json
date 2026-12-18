@@ -15,7 +15,157 @@
    }
   ],
   "intro": "Vocês, insetos, ainda acham que podem me vencer? Vou mostrar minha forma final.",
-  "derrota": "Impossível... derrotado por um ser tão inferior?!"
+  "derrota": "Impossível... derrotado por um ser tão inferior?!",
+  "capitulos": [
+   {
+    "titulo": "Torneio de Artes Marciais",
+    "narracao": "Na Ilha Papaya, os lutadores mais fortes do mundo se reúnem. Um garoto de cauda e bastão é o primeiro a pular no ringue.",
+    "de": 1
+   },
+   {
+    "titulo": "Saga dos Saiyajins",
+    "narracao": "Dois guerreiros do espaço chegam à Terra. Para enfrentá-los, até inimigos antigos viram aliados.",
+    "de": 4
+   },
+   {
+    "titulo": "Androides e Cell",
+    "narracao": "O cientista do Exército Red deixou um presente para o futuro: androides incansáveis e uma criatura perfeita.",
+    "de": 6
+   },
+   {
+    "titulo": "Saga Majin Boo",
+    "narracao": "Um mago liberta uma criatura antiga que transforma tudo em chocolate. Ela só quer brincar... do jeito dela.",
+    "de": 9
+   },
+   {
+    "titulo": "Deuses e o Renascimento",
+    "narracao": "O Deus da Destruição acorda faminto, e um antigo tirano volta dos mortos mais dourado que nunca.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "goku-crianca",
+    "antes": "Oi! Você parece forte! Vamos lutar?",
+    "depois": "Uau, que demais! Você é mais forte que o vovô Gohan!"
+   },
+   "2": {
+    "lider": "yamcha",
+    "antes": "O Lobo Selvagem nunca perde duas vezes! Quer dizer... quase nunca.",
+    "depois": "De novo não... será que eu devia virar jogador de beisebol?"
+   },
+   "3": {
+    "lider": "tenshinhan",
+    "antes": "Meu terceiro olho enxerga cada movimento seu.",
+    "depois": "Você lutou com honra. Vou treinar até alcançar você.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 10,
+      "nome": "Terceiro Olho"
+     }
+    ]
+   },
+   "4": {
+    "lider": "piccolo",
+    "antes": "Não pense que somos amigos. Só quero ver você cair antes deles.",
+    "depois": "Tsc... não conte a ninguém que eu perdi."
+   },
+   "5": {
+    "lider": "vegeta",
+    "antes": "Eu sou o príncipe dos Saiyajins! Um verme da Terra não vai me humilhar!",
+    "depois": "Impossível... como um guerreiro de classe baixa como você?!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Orgulho Saiyajin"
+     }
+    ]
+   },
+   "6": {
+    "lider": "androide-17",
+    "antes": "Não temos nada contra você. Só gostamos de um bom desafio.",
+    "depois": "Interessante. Talvez eu devesse virar guarda florestal."
+   },
+   "7": {
+    "lider": "androide-18",
+    "antes": "Não estrague meu casaco. Vai ser rápido.",
+    "depois": "Hmph. Nada mal... para um humano.",
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Energia Infinita"
+     }
+    ]
+   },
+   "8": {
+    "lider": "cell-forma-perfeita",
+    "antes": "Bem-vindo aos Jogos de Cell! Vamos ver quanto tempo você dura.",
+    "depois": "Não... eu sou perfeito! Isso não pode acontecer!",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Forma Perfeita"
+     }
+    ]
+   },
+   "9": {
+    "lider": "majin-boo",
+    "antes": "Boo quer brincar! Boo vai transformar você em chocolate!",
+    "depois": "Boo cansou... Boo quer doce agora.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 10,
+      "nome": "Corpo de Borracha"
+     }
+    ]
+   },
+   "10": {
+    "lider": "bills",
+    "antes": "Se a comida estiver ruim, destruo o planeta. Se você me entediar, também.",
+    "depois": "Hm, nada mal. Whis, guarde um pudim para este aqui.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Hakai"
+     }
+    ]
+   },
+   "11": {
+    "lider": "vegeta-super-saiyajin-blue",
+    "antes": "O Freeza é MEU. Se quer chegar nele, primeiro mostre que é digno.",
+    "depois": "Kakarotto... até este aí me passou. Vou treinar com o Whis!",
+    "entrada": {
+     "elementos": [
+      "fogo",
+      "raio"
+     ],
+     "minimo": 4
+    }
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 10,
+      "nome": "Forma Dourada"
+     }
+    ]
+   }
+  },
+  "final": "Golden Freeza cai de novo, furioso, e a Terra continua de pé. Você lutou ao lado dos maiores guerreiros do universo, e a carta do imperador do mal agora é sua."
  },
  "Naruto Shippuden": {
   "regras": [
@@ -33,7 +183,176 @@
    }
   ],
   "intro": "O sonho de um mundo perfeito começa quando você cair.",
-  "derrota": "Então ainda existe alguém capaz de dançar comigo... interessante."
+  "derrota": "Então ainda existe alguém capaz de dançar comigo... interessante.",
+  "capitulos": [
+   {
+    "titulo": "Resgate do Kazekage",
+    "narracao": "Dois anos e meio depois, a Akatsuki começa a caçar os jinchuuriki. O primeiro alvo é o Kazekage da Areia.",
+    "de": 1
+   },
+   {
+    "titulo": "Imortais da Akatsuki",
+    "narracao": "Hidan e Kakuzu, a dupla imortal, caçam recompensas e jinchuuriki. Konoha manda um time para enfrentá-los.",
+    "de": 3
+   },
+   {
+    "titulo": "Irmãos Uchiha",
+    "narracao": "Sasuke enfim encontra o irmão. A verdade sobre o clã Uchiha está prestes a ser revelada.",
+    "de": 5
+   },
+   {
+    "titulo": "Invasão de Pain",
+    "narracao": "Konoha é reduzida a cinzas. O líder da Akatsuki quer ensinar ao mundo o que é dor.",
+    "de": 7
+   },
+   {
+    "titulo": "Quarta Guerra Ninja",
+    "narracao": "A Aliança Shinobi enfrenta um exército de mortos revividos e o homem por trás da máscara.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "deidara",
+    "antes": "Arte é uma explosão, hm! E você vai ser a minha obra-prima!",
+    "depois": "Minha arte... foi interrompida... hm.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Argila Explosiva"
+     }
+    ]
+   },
+   "2": {
+    "lider": "sasori",
+    "antes": "Odeio esperar. Odeio mais ainda perder tempo com você.",
+    "depois": "Uma marionete... não deveria sentir isso.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Veneno nas Lâminas",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "3": {
+    "lider": "hidan",
+    "antes": "Jashin-sama exige um sacrifício! Você serve!",
+    "depois": "Isso não acabou! Eu sou imortal, droga!"
+   },
+   "4": {
+    "lider": "kakuzu",
+    "antes": "Cada cabeça tem um preço. A sua vale pouco, mas vale.",
+    "depois": "Meus corações... todos? Que prejuízo.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 10,
+      "nome": "Cinco Corações"
+     }
+    ]
+   },
+   "5": {
+    "lider": "kisame-hoshigaki",
+    "antes": "Samehada está com fome. Seu chakra parece delicioso.",
+    "depois": "Ha... não somos tão diferentes, você e eu. Tubarões não param.",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Samehada"
+     }
+    ]
+   },
+   "6": {
+    "lider": "itachi-uchiha",
+    "antes": "Você não tem ódio suficiente. Ainda.",
+    "depois": "Perdoe-me... não haverá próxima vez.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Tsukuyomi",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "7": {
+    "lider": "konan",
+    "antes": "Eu sou o anjo de Deus. Minhas folhas de papel vão te envolver.",
+    "depois": "Você... é a ponte para a paz que ele queria."
+   },
+   "8": {
+    "lider": "pain",
+    "antes": "Sinta a dor. Pense na dor. Aceite a dor. Conheça a dor.",
+    "depois": "Talvez... você possa ser a resposta que eu nunca encontrei.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Shinra Tensei"
+     }
+    ]
+   },
+   "9": {
+    "lider": "might-guy",
+    "antes": "O OITAVO PORTÃO! A juventude não tem limites!",
+    "depois": "Que chama de juventude... Kakashi, você viu isso?!",
+    "regras": [
+     {
+      "tipo": "sem_golpe",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Portões Internos"
+     }
+    ]
+   },
+   "10": {
+    "lider": "obito-uchiha",
+    "antes": "Este mundo é um inferno. Vou criar um sonho onde ninguém sofre.",
+    "depois": "Rin... eu me perdi no caminho, não foi?",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "espirito",
+      "valor": 0,
+      "nome": "Tsukuyomi Infinito"
+     }
+    ]
+   },
+   "11": {
+    "lider": "hashirama-senju",
+    "antes": "O Deus dos Shinobi quer ver a força da nova geração!",
+    "depois": "Hahaha! A Vontade do Fogo continua viva! Konoha está em boas mãos.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 10,
+      "nome": "Estilo Madeira"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_capita",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Rinnegan"
+     }
+    ]
+   }
+  },
+  "final": "A guerra acaba e a lua para de brilhar vermelha. Madara cai, e as cinco grandes vilas finalmente lutam lado a lado. A carta dele é o troféu de quem sobreviveu à Quarta Guerra Ninja."
  },
  "Naruto Clássico": {
   "regras": [
@@ -50,8 +369,186 @@
     "nome": "Time 7"
    }
   ],
-  "intro": "Um Hokage protege a vila com tudo o que tem. Mostre que a nova geração está pronta.",
-  "derrota": "Hmph... a Vontade do Fogo arde forte em você. A vila está em boas mãos."
+  "intro": "Kukuku... um corpo jovem e cheio de talento. Você seria um ótimo receptáculo.",
+  "derrota": "Este corpo... não aguenta mais. Isso não acaba aqui, kukuku...",
+  "capitulos": [
+   {
+    "titulo": "Academia Ninja",
+    "narracao": "Konoha, a Vila Oculta da Folha. Você acaba de chegar e precisa provar que merece a bandana. O primeiro a te desafiar é o garoto mais barulhento da vila.",
+    "de": 1
+   },
+   {
+    "titulo": "Missão no País das Ondas",
+    "narracao": "Uma escolta simples vira uma emboscada. Na névoa da ponte, dois ninjas desertores da Névoa esperam por você.",
+    "de": 3
+   },
+   {
+    "titulo": "Exame Chunin",
+    "narracao": "As cinco vilas mandam seus genins para o exame. Nas preliminares e nas finais, os talentos mais assustadores aparecem.",
+    "de": 5
+   },
+   {
+    "titulo": "Invasão de Konoha",
+    "narracao": "No meio das finais, a Areia e o Som atacam a vila. O espião de Orochimaru já estava entre os examinadores.",
+    "de": 8
+   },
+   {
+    "titulo": "Em Busca de Tsunade",
+    "narracao": "Com a vila ferida, alguém precisa trazer a nova Hokage. O caminho passa por um dos Três Ninjas Lendários.",
+    "de": 9
+   },
+   {
+    "titulo": "Resgate de Sasuke",
+    "narracao": "Sasuke deixou a vila atrás de poder. Os Quatro do Som e Kimimaro bloqueiam o caminho até o Vale do Fim.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "naruto-uzumaki",
+    "antes": "Ei, você! Eu vou ser Hokage, tô avisando! Primeiro passa por mim, tô certo!",
+    "depois": "Hehe... você é forte! Mas da próxima vez eu ganho, tô certo!"
+   },
+   "2": {
+    "lider": "kakashi-hatake-classico",
+    "antes": "Teste dos sinos. Você tem até o meio-dia para pegar um deles.",
+    "depois": "Nada mal. Quem abandona os companheiros é pior que lixo, e você não fez isso.",
+    "entrada": {
+     "raridade_max": "rara"
+    }
+   },
+   "3": {
+    "lider": "haku-naruto",
+    "antes": "Eu luto para proteger quem é importante para mim. E você, luta por quê?",
+    "depois": "Fui útil até o fim... agora sou só uma ferramenta quebrada.",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Espelhos de Gelo"
+     }
+    ]
+   },
+   "4": {
+    "lider": "zabuza-momochi",
+    "antes": "Você não vai ver nada nesta névoa. Nem a lâmina que vai te cortar.",
+    "depois": "O garoto tinha razão... eu também sou humano.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Névoa Oculta",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "5": {
+    "lider": "neji-hyuga-exame-chunin",
+    "antes": "O destino já decidiu quem vence. Meu Byakugan vê tudo.",
+    "depois": "Talvez... o destino não esteja escrito, afinal.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 10,
+      "nome": "Byakugan"
+     }
+    ]
+   },
+   "6": {
+    "lider": "rock-lee",
+    "antes": "Não sei usar ninjutsu nem genjutsu. Mas meu taijutsu vai te derrotar!",
+    "depois": "Minha juventude... ainda não se apagou! Vou treinar mil voltas na vila!",
+    "regras": [
+     {
+      "tipo": "sem_golpe",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Só taijutsu"
+     }
+    ]
+   },
+   "7": {
+    "lider": "gaara-exame-chunin",
+    "antes": "Mãe quer o seu sangue. A areia vai te esmagar.",
+    "depois": "Por que... você luta tanto pelos outros? Eu... quero entender.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 10,
+      "nome": "Armadura de Areia"
+     }
+    ]
+   },
+   "8": {
+    "lider": "kabuto-yakushi",
+    "antes": "Eu estava do seu lado o tempo todo. Pena que você não percebeu.",
+    "depois": "Interessante... vou anotar tudo isso para o Lorde Orochimaru.",
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Espião do Som"
+     }
+    ]
+   },
+   "9": {
+    "lider": "jiraiya",
+    "antes": "O grande sábio dos sapos não treina qualquer um. Mostre o que tem!",
+    "depois": "Hahaha! Esse aí vai longe. Vou até colocar você no meu próximo livro.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Monte Myoboku"
+     }
+    ]
+   },
+   "10": {
+    "lider": "kimimaro",
+    "antes": "Meus ossos são a minha arma. Lorde Orochimaru precisa deste corpo intacto.",
+    "depois": "Meu corpo... chegou ao limite. Mas eu servi até o fim.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 5,
+      "nome": "Dança dos Ossos"
+     }
+    ]
+   },
+   "11": {
+    "lider": "sasuke-uchiha-selo-amaldicoado",
+    "antes": "Eu vou atrás de poder. Ninguém vai me impedir, nem você.",
+    "depois": "Por que... você não desiste? Esse elo... eu não consigo cortar.",
+    "regras": [
+     {
+      "tipo": "sem_capita",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Vale do Fim"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Selo Amaldiçoado",
+      "efeito": "escudo"
+     }
+    ]
+   }
+  },
+  "chefe": "orochimaru",
+  "final": "Orochimaru recua para as sombras, e o caminho de volta a Konoha está livre. No portão, o retrato do Terceiro Hokage parece sorrir: a Vontade do Fogo agora também é sua, e a carta dele segue com você."
  },
  "Boruto": {
   "regras": [
@@ -69,7 +566,137 @@
    }
   ],
   "intro": "Vocês, seres inferiores, existem apenas para servir de alimento à Árvore Divina.",
-  "derrota": "Impossível... um mero humano ferindo um Otsutsuki?"
+  "derrota": "Impossível... um mero humano ferindo um Otsutsuki?",
+  "capitulos": [
+   {
+    "titulo": "Exame Chunin da Nova Geração",
+    "narracao": "Os filhos dos heróis da guerra entram no exame. Ninguém quer perder para o filho do Hokage.",
+    "de": 1
+   },
+   {
+    "titulo": "Ataque dos Otsutsuki",
+    "narracao": "Seres de outra dimensão vêm colher o chakra da Terra. O Hokage precisa de toda a ajuda possível.",
+    "de": 5
+   },
+   {
+    "titulo": "Kara e o Karma",
+    "narracao": "A organização Kara caça os portadores do Karma. Um garoto com a marca no braço entra para a família Uzumaki.",
+    "de": 8
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "shikadai-nara",
+    "antes": "Que preguiça... mas tudo bem, eu já pensei em vinte jogadas.",
+    "depois": "Que chato... você pensou em vinte e uma.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 10,
+      "nome": "Sombra Imitadora"
+     }
+    ]
+   },
+   "2": {
+    "lider": "mitsuki",
+    "antes": "Eu quero descobrir qual é o meu sol. Talvez seja você.",
+    "depois": "Entendi. Ainda não é você. Mas foi divertido."
+   },
+   "3": {
+    "lider": "sarada-uchiha",
+    "antes": "Eu vou ser Hokage. Isso começa ganhando de você!",
+    "depois": "Shannaro... da próxima vez o meu Sharingan vê tudo!",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Sharingan Desperto",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "4": {
+    "lider": "boruto-uzumaki",
+    "antes": "Ei, sem trapaça, tá? Comigo é tudo no braço!",
+    "depois": "Tá, tá... você é bom. Mas eu ainda vou superar meu pai!"
+   },
+   "5": {
+    "lider": "momoshiki-otsutsuki",
+    "antes": "Seu chakra será meu alimento. Ajoelhe-se.",
+    "depois": "Meu Karma... deixei a semente em outro corpo.",
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Rinnegan Otsutsuki"
+     }
+    ]
+   },
+   "6": {
+    "lider": "konohamaru-sarutobi",
+    "antes": "Eu sou o sensei deles! Se quiser passar, me derrota primeiro!",
+    "depois": "Ha! O neto do Terceiro ainda vai melhorar!"
+   },
+   "7": {
+    "lider": "naruto-uzumaki-hokage",
+    "antes": "Como Hokage, preciso saber quem anda pela vila. Vamos lutar!",
+    "depois": "Hehe, nada mal! Vou te chamar para comer lámen depois!"
+   },
+   "8": {
+    "lider": "kawaki",
+    "antes": "Não chega perto do Naruto. Eu protejo ele, nem que seja sozinho.",
+    "depois": "...Tá. Você não é inimigo. Ainda."
+   },
+   "9": {
+    "lider": "code",
+    "antes": "Isshiki-sama me deu um propósito. Você é só um obstáculo.",
+    "depois": "As limitações... vou arrancar todas e voltar.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Marcas Brancas"
+     }
+    ]
+   },
+   "10": {
+    "lider": "boruto-uzumaki-karma",
+    "antes": "Tem alguém falando dentro da minha cabeça... e ele quer lutar com você.",
+    "depois": "Momoshiki... sai daqui! Esse corpo é meu!",
+    "entrada": {
+     "raridade_max": "epica"
+    }
+   },
+   "11": {
+    "lider": "sasuke-uchiha-rinnegan",
+    "antes": "Viajei por dimensões inteiras. Não me faça perder tempo.",
+    "depois": "Hmph. Boruto estava certo sobre você.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Amenotejikara",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Sukunahikona"
+     }
+    ]
+   }
+  },
+  "final": "O último Otsutsuki cai, e a marca do Karma no seu braço apaga. Konoha ganha mais um dia de paz, e a carta de Isshiki fica guardada como lembrança da maior ameaça da nova era."
  },
  "One Piece Dressrosa": {
   "regras": [
@@ -87,7 +714,133 @@
    }
   ],
   "intro": "Room. Neste duelo, quem decide onde cada peça fica sou eu.",
-  "derrota": "Tch... você bagunçou todos os meus planos. Fica com essa."
+  "derrota": "Tch... você bagunçou todos os meus planos. Fica com essa.",
+  "capitulos": [
+   {
+    "titulo": "Aliança em Punk Hazard",
+    "narracao": "Uma ilha meio de fogo, meio de gelo. Ali nasce uma aliança entre dois piratas da Pior Geração.",
+    "de": 1
+   },
+   {
+    "titulo": "O Coliseu Corrida",
+    "narracao": "O prêmio do torneio é a Fruta Mera Mera. Gladiadores do mundo todo entram na arena.",
+    "de": 4
+   },
+   {
+    "titulo": "A Gaiola de Doflamingo",
+    "narracao": "Fios cobrem Dressrosa inteira. Quem não fugir será cortado. Só derrotando o rei a gaiola cai.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "tony-tony-chopper",
+    "antes": "Eu sou um médico! E um monstro, se precisar!",
+    "depois": "Ehehe... não adianta me elogiar, seu idiota!"
+   },
+   "2": {
+    "lider": "nami",
+    "antes": "Se eu ganhar, você me deve 100 mil berries. Com juros.",
+    "depois": "Grr... tá, perdi. Mas a dívida do Luffy continua!"
+   },
+   "3": {
+    "lider": "usopp",
+    "antes": "O Grande Capitão Usopp tem oito mil seguidores! Pode desistir!",
+    "depois": "Minha doença de não-posso-lutar voltou...",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Mentira Corajosa",
+      "efeito": "bonus"
+     }
+    ]
+   },
+   "4": {
+    "lider": "bartolomeo",
+    "antes": "Seu nojento! Ninguém toca no Luffy-senpai na minha frente!",
+    "depois": "Você... você é amigo do senpai? Me dá um autógrafo?!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 10,
+      "nome": "Barreira"
+     }
+    ]
+   },
+   "5": {
+    "lider": "cavendish",
+    "antes": "A beleza é a minha maior arma. E o meu cavalo, Farul.",
+    "depois": "Não... não estrague meu rosto! Eu me rendo!"
+   },
+   "6": {
+    "lider": "rebecca",
+    "antes": "Eu não luto para ferir. Só para sobreviver.",
+    "depois": "Obrigada por não ser cruel. Volta logo, tá?"
+   },
+   "7": {
+    "lider": "kyros",
+    "antes": "Um soldado de brinquedo também sabe lutar com honra.",
+    "depois": "Rebecca... agora eu posso te proteger de verdade."
+   },
+   "8": {
+    "lider": "sabo",
+    "antes": "Se você quer a Mera Mera, vai ter que passar pelo irmão do Luffy.",
+    "depois": "Ace... eu protegi o que era seu. Pode descansar.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Chamas da Mera Mera"
+     }
+    ]
+   },
+   "9": {
+    "lider": "fujitora",
+    "antes": "Eu não vejo nada. Mas sinto tudo o que o seu coração esconde.",
+    "depois": "O caminho que eu não vejo... você me mostrou.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Gravidade"
+     }
+    ]
+   },
+   "10": {
+    "lider": "monkey-d-luffy-gear-4-boundman",
+    "antes": "Gear Fourth! Boundman! Eu vou bater nele até ele cair!",
+    "depois": "Ufa... preciso de dez minutos. E de carne!"
+   },
+   "11": {
+    "lider": "donquixote-doflamingo",
+    "antes": "Fufufu... os fracos não escolhem como morrer.",
+    "depois": "Fufufu... a nova era chegou mais rápido do que eu pensava.",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Gaiola de Fios"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_golpe",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Room"
+     }
+    ]
+   }
+  },
+  "final": "Doflamingo cai e a gaiola de fios some do céu. Dressrosa está livre, e Law, que planejou tudo isso por anos, finalmente sorri. A carta dele segue com você como sinal da aliança pirata."
  },
  "One Piece Marineford": {
   "regras": [
@@ -105,7 +858,149 @@
    }
   ],
   "intro": "Mostre-me se a sua lâmina tem peso suficiente.",
-  "derrota": "Belo golpe. Volte quando for ainda mais forte."
+  "derrota": "Belo golpe. Volte quando for ainda mais forte.",
+  "capitulos": [
+   {
+    "titulo": "Fuga de Impel Down",
+    "narracao": "Para salvar o irmão, Luffy invade a prisão mais segura do mundo. Lá dentro, inimigos antigos viram aliados improváveis.",
+    "de": 1
+   },
+   {
+    "titulo": "A Guerra Começa",
+    "narracao": "A Marinha mostra toda a força: almirantes, vice-almirantes e o Herói da Marinha protegem a execução de Ace.",
+    "de": 4
+   },
+   {
+    "titulo": "Os Piratas do Barba Branca",
+    "narracao": "O Imperador do Mar cruza o campo de batalha para salvar o filho. Seus comandantes abrem o caminho.",
+    "de": 7
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "crocodile",
+    "antes": "Você não vale nada para mim. Só estou aqui pela vingança.",
+    "depois": "Hmph. Areia não segura água... nem gente teimosa.",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "resistencia",
+      "valor": 0,
+      "nome": "Areia Seca"
+     }
+    ]
+   },
+   "2": {
+    "lider": "boa-hancock",
+    "antes": "Não ouse me olhar assim! Mesmo me desprezando... eu sou linda!",
+    "depois": "O Luffy... falou de mim? Ah, que felicidade!",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Amor Doce",
+      "efeito": "foco"
+     }
+    ]
+   },
+   "3": {
+    "lider": "monkey-d-luffy-marineford",
+    "antes": "Eu vou salvar o Ace! Saia da frente!",
+    "depois": "Desculpa... eu só quero chegar no meu irmão!"
+   },
+   "4": {
+    "lider": "monkey-d-garp",
+    "antes": "Neto ou não, eu sou da Marinha! Se ele vier, eu bato!",
+    "depois": "Bwahaha! Que punho! Você me lembra o Roger."
+   },
+   "5": {
+    "lider": "aokiji",
+    "antes": "Que preguiça... mas o dever é o dever. Era do Gelo.",
+    "depois": "Hm. Vou voltar a dormir. Você venceu.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Era do Gelo"
+     }
+    ]
+   },
+   "6": {
+    "lider": "kizaru",
+    "antes": "Ser chutado na velocidade da luz... dói muito, sabia?",
+    "depois": "Assustador... ser vencido assim é assustador.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Velocidade da Luz"
+     }
+    ]
+   },
+   "7": {
+    "lider": "marco",
+    "antes": "O Fênix não cai fácil. Minhas chamas curam.",
+    "depois": "Você salvou o caminho para o Pai. Obrigado.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 12,
+      "nome": "Chamas Regeneradoras"
+     }
+    ]
+   },
+   "8": {
+    "lider": "portgas-d-ace",
+    "antes": "Obrigado por me amar... mas eu ainda preciso lutar!",
+    "depois": "Luffy... obrigado.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 15,
+      "nome": "Punho de Fogo"
+     }
+    ]
+   },
+   "9": {
+    "lider": "barba-branca",
+    "antes": "Eu sou o Barba Branca! Quem quer ver o mar se partir?",
+    "depois": "Gurararara! O One Piece... é real!"
+   },
+   "10": {
+    "lider": "akainu",
+    "antes": "A Justiça Absoluta não perdoa ninguém. Magma não perdoa ninguém.",
+    "depois": "Isto... não é o fim da Justiça.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Justiça Absoluta"
+     }
+    ]
+   },
+   "11": {
+    "lider": "barba-negra",
+    "antes": "Zehahaha! O destino de um homem é decidido pelo céu!",
+    "depois": "Zehahaha... ainda não é a minha vez. Mas ela vai chegar."
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Yoru"
+     }
+    ]
+   }
+  },
+  "final": "A guerra de Marineford termina com o Ruivo pedindo paz. O mundo inteiro viu o fim de uma era. A carta de Mihawk, o maior espadachim do mundo, fica com quem teve coragem de cruzar aquele campo de batalha."
  },
  "One Piece Wano": {
   "regras": [
@@ -123,7 +1018,137 @@
    }
   ],
   "intro": "Eu sou o Oden de Wano! Vou abrir as fronteiras desta terra, passando por cima de você!",
-  "derrota": "Haha! Que golpe! Wano vai precisar de guerreiros como você."
+  "derrota": "Haha! Que golpe! Wano vai precisar de guerreiros como você.",
+  "capitulos": [
+   {
+    "titulo": "Ato 1: A Terra de Wano",
+    "narracao": "Fronteiras fechadas, samurais e um shogun cruel. Os Chapéus de Palha chegam escondidos.",
+    "de": 1
+   },
+   {
+    "titulo": "Ato 2: O Lendário Oden",
+    "narracao": "Vinte anos atrás, um samurai lendário enfrentou o Imperador das Feras. A história dele inspira a revolta.",
+    "de": 4
+   },
+   {
+    "titulo": "Ato 3: Batalha em Onigashima",
+    "narracao": "O festival do fogo vira guerra. Os Chapéus de Palha e os samurais invadem a ilha dos piratas das Feras.",
+    "de": 5
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "kurozumi-orochi",
+    "antes": "Eu sou o shogun! Prendam esse aí!",
+    "depois": "Não me matem! Eu dou tudo, dou tudo!"
+   },
+   "2": {
+    "lider": "kinemon",
+    "antes": "Pelo clã Kozuki! Nossa vingança tem vinte anos!",
+    "depois": "Raios... você tem o espírito de um verdadeiro samurai."
+   },
+   "3": {
+    "lider": "eustass-kid",
+    "antes": "Não pense que somos aliados. Só odiamos o mesmo cara.",
+    "depois": "Tsc... eu vou derrubar um Imperador antes de você, ouviu?",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Magnetismo"
+     }
+    ]
+   },
+   "4": {
+    "lider": "kozuki-oden",
+    "antes": "Ferver em óleo não me assusta! Tenho Wano inteira nas costas!",
+    "depois": "Hahaha! O país vai se abrir. Eu vi o futuro!",
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Espadas Enma e Ame no Habakiri"
+     }
+    ]
+   },
+   "5": {
+    "lider": "queen-one-piece",
+    "antes": "Funky! Ninguém resiste ao meu vírus! Dance comigo!",
+    "depois": "Meu show... cancelado?! Que falta de estilo!",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Praga do Gelo",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "6": {
+    "lider": "king-one-piece",
+    "antes": "O Clã Lunar não cai. Minhas chamas cobrem tudo.",
+    "depois": "Lunário... e mesmo assim, você me venceu.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 12,
+      "nome": "Fogo Lunário"
+     }
+    ]
+   },
+   "7": {
+    "lider": "sanji-wano",
+    "antes": "O Raid Suit desperta coisas em mim que eu não gosto. Lute rápido.",
+    "depois": "Eu ainda sou humano. O meu coração ainda é meu."
+   },
+   "8": {
+    "lider": "trafalgar-law-wano",
+    "antes": "Room. Shambles. Seu deck agora é meu.",
+    "depois": "Pelo menos eu vou ver o fim deste país.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Room",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "9": {
+    "lider": "roronoa-zoro-wano",
+    "antes": "Três espadas, nove espadas... e o espírito do Rei do Inferno.",
+    "depois": "Hah. Você é mais forte do que parece. Vou voltar e ganhar."
+   },
+   "10": {
+    "lider": "jinbe",
+    "antes": "Paladino do Mar, ao seu dispor. Mas antes, mostre-me seu valor.",
+    "depois": "Você tem o coração de um verdadeiro capitão."
+   },
+   "11": {
+    "lider": "kaido",
+    "antes": "Mundo de terror! Quem me derrota, eu dou a minha vida!",
+    "depois": "Joy Boy... então você voltou mesmo.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 12,
+      "nome": "Dragão Azul"
+     }
+    ]
+   },
+   "12": {
+    "entrada": {
+     "raridade_max": "lendaria"
+    }
+   }
+  },
+  "final": "A Ilha Onigashima cai e os sinos de Wano tocam pela libertação. Yamato finalmente pode dizer que é Oden de verdade, e a carta dele vai junto com você para o mar."
  },
  "One Piece Whole Cake": {
   "regras": [
@@ -141,7 +1166,125 @@
    }
   ],
   "intro": "Eu já vi o seu próximo movimento. E o seguinte também.",
-  "derrota": "Você enxergou além do futuro... Eu me curvo diante de você."
+  "derrota": "Você enxergou além do futuro... Eu me curvo diante de você.",
+  "capitulos": [
+   {
+    "titulo": "O Reino do Doce",
+    "narracao": "Sanji foi levado para um casamento arranjado. Luffy entra no território de um Imperador para buscá-lo.",
+    "de": 1
+   },
+   {
+    "titulo": "O Casamento",
+    "narracao": "Na festa do chá, a família Charlotte se prepara para um banho de sangue. Sanji tem uma escolha a fazer.",
+    "de": 8
+   },
+   {
+    "titulo": "Fuga do Totto Land",
+    "narracao": "A fuga passa por um mundo de espelhos e de biscoitos. Os três Comandantes Doces fecham o caminho.",
+    "de": 11
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "pekoms",
+    "antes": "Estou só fazendo o meu trabalho, garoa. Não leve para o lado pessoal.",
+    "depois": "Garoa... você tem coragem."
+   },
+   "2": {
+    "lider": "charlotte-pudding",
+    "antes": "Que linda... digo, que bom que você veio ao casamento!",
+    "depois": "Por que o meu terceiro olho chora? Eu não entendo...",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "inteligencia",
+      "valor": 10,
+      "nome": "Terceiro Olho"
+     }
+    ]
+   },
+   "3": {
+    "lider": "capone-bege",
+    "antes": "Negócios são negócios. Matar uma Imperatriz é um negócio.",
+    "depois": "Família primeiro. Hoje eu volto vivo."
+   },
+   "4": {
+    "lider": "tony-tony-chopper-whole-cake",
+    "antes": "Eu também posso ser um monstro, se for para salvar o Sanji!",
+    "depois": "Hehe... somos uma equipe, não somos?"
+   },
+   "5": {
+    "lider": "nami-whole-cake",
+    "antes": "Zeus! Mostre para eles como é um trovão!",
+    "depois": "Ok, foi mal, você venceu. Agora me ajuda a fugir!",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Zeus"
+     }
+    ]
+   },
+   "6": {
+    "lider": "brook-whole-cake",
+    "antes": "Yohohoho! Vou roubar o Poneglyph enquanto toco uma melodia!",
+    "depois": "Eu morreria de vergonha... se já não estivesse morto! Yohoho!"
+   },
+   "7": {
+    "lider": "pedro-one-piece",
+    "antes": "Para os Minks, a liberdade tem um preço. Eu pago com a vida.",
+    "depois": "Leve o sonho dos Minks até o fim."
+   },
+   "8": {
+    "lider": "sanji-raid-suit",
+    "antes": "Eu não posso deixar a família... mas também não posso deixar o Luffy.",
+    "depois": "Desculpa, Luffy. Eu volto. Eu sempre volto."
+   },
+   "9": {
+    "lider": "charlotte-oven",
+    "antes": "Meu calor ferve até o mar. Saia do caminho dos Charlotte.",
+    "depois": "O mar... ficou frio de novo.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 15,
+      "nome": "Calor Fervente"
+     }
+    ]
+   },
+   "10": {
+    "lider": "charlotte-smoothie",
+    "antes": "Vou espremer cada gota de vida de você.",
+    "depois": "Seca... estou seca de raiva."
+   },
+   "11": {
+    "lider": "charlotte-cracker",
+    "antes": "Mil biscoitos, mil braços. Quantos você aguenta?",
+    "depois": "Meu biscoito... desmanchou.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "resistencia",
+      "valor": 10,
+      "nome": "Armadura de Biscoito"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Haki da Observação do Futuro",
+      "efeito": "espiar"
+     }
+    ]
+   }
+  },
+  "final": "O casamento vira um banquete de liberdade. Os Chapéus de Palha escapam de Big Mom com um bolo de presente, e a carta de Katakuri fica com quem viu o futuro dele mudar."
  },
  "Jujutsu Kaisen": {
   "regras": [
@@ -159,7 +1302,153 @@
    }
   ],
   "intro": "Eu prometi proteger todo mundo. Não vou perder aqui.",
-  "derrota": "Você é forte de verdade... preciso treinar mais."
+  "derrota": "Você é forte de verdade... preciso treinar mais.",
+  "capitulos": [
+   {
+    "titulo": "Colégio Jujutsu",
+    "narracao": "Um garoto engoliu o dedo do Rei das Maldições. Agora ele estuda para ser feiticeiro, e você também.",
+    "de": 1
+   },
+   {
+    "titulo": "Evento de Intercâmbio",
+    "narracao": "Kyoto contra Tóquio. Um torneio amistoso... onde todo mundo quer matar alguém.",
+    "de": 4
+   },
+   {
+    "titulo": "Incidente de Shibuya",
+    "narracao": "Na noite de Halloween, Shibuya é selada por uma barreira. Maldições e feiticeiros traidores esperam lá dentro.",
+    "de": 8
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "nobara-kugisaki",
+    "antes": "Tô em Tóquio! E não vou perder pra um caipira. Prego no boneco!",
+    "depois": "Tá bom, você é bom. Mas eu ainda sou a melhor de Tóquio.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Ressonância",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "2": {
+    "lider": "megumi-fushiguro",
+    "antes": "Eu salvo quem eu quero salvar. Você vai ter que provar algo primeiro.",
+    "depois": "Divine Dogs, voltem. ...Você venceu."
+   },
+   "3": {
+    "lider": "yuji-itadori",
+    "antes": "Vamos lá! Prometi para o vovô que ia ajudar as pessoas!",
+    "depois": "Hehe, que luta! Valeu, de verdade!"
+   },
+   "4": {
+    "lider": "aoi-todo",
+    "antes": "Antes de tudo: que tipo de mulher você gosta?",
+    "depois": "Melhor... amigo... você me entendeu!",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Boogie Woogie",
+      "efeito": "trocar"
+     }
+    ]
+   },
+   "5": {
+    "lider": "maki-zenin",
+    "antes": "Eu não tenho energia amaldiçoada. Não preciso.",
+    "depois": "Hmph. Os Zenin vão ouvir falar de você.",
+    "regras": [
+     {
+      "tipo": "sem_golpe",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Restrição Celestial"
+     }
+    ]
+   },
+   "6": {
+    "lider": "panda",
+    "antes": "Eu sou um panda. Não um urso. Um PANDA.",
+    "depois": "Ok, ok. Você venceu o panda."
+   },
+   "7": {
+    "lider": "toge-inumaki",
+    "antes": "Salmão. Atum maionese. Pare!",
+    "depois": "Kombu.",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Fala Amaldiçoada"
+     }
+    ]
+   },
+   "8": {
+    "lider": "jogo",
+    "antes": "Vocês humanos são piores que maldições. Eu vou queimar tudo.",
+    "depois": "Esse calor... era meu orgulho.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Vulcão"
+     }
+    ]
+   },
+   "9": {
+    "lider": "kento-nanami",
+    "antes": "Isto já passou do horário de trabalho. Vamos terminar logo.",
+    "depois": "Hora extra... finalmente acabou.",
+    "entrada": {
+     "raridade_max": "epica"
+    }
+   },
+   "10": {
+    "lider": "mahito",
+    "antes": "A alma molda o corpo. Que tal eu moldar a sua?",
+    "depois": "Eu... sou mesmo só uma maldição?",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Transfiguração Ociosa"
+     }
+    ]
+   },
+   "11": {
+    "lider": "sukuna",
+    "antes": "Conheça o seu lugar, verme.",
+    "depois": "Hmph. Divertido. Lembre-se disso quando eu voltar.",
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Santuário Malevolente"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_capita",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Rika"
+     }
+    ]
+   }
+  },
+  "final": "O Rei das Maldições volta a dormir, e o colégio de Tóquio conta os feridos. Você sobreviveu ao pior de Jujutsu. A carta de Yuta, o feiticeiro especial que voltou para salvar todos, segue com você."
  },
  "My Hero Academia": {
   "regras": [
@@ -177,7 +1466,155 @@
    }
   ],
   "intro": "Tudo o que eu toco vira pó. Seus heróis também.",
-  "derrota": "Isso não acaba aqui... eu sempre volto."
+  "derrota": "Isso não acaba aqui... eu sempre volto.",
+  "capitulos": [
+   {
+    "titulo": "Exame de Admissão da U.A.",
+    "narracao": "Robôs gigantes, pontos e alunos desesperados. Só os melhores entram na escola de heróis.",
+    "de": 1
+   },
+   {
+    "titulo": "Festival Esportivo",
+    "narracao": "O país inteiro assiste. É aqui que os alunos mostram ao mundo quem vão ser.",
+    "de": 4
+   },
+   {
+    "titulo": "Liga dos Vilões",
+    "narracao": "Os vilões começam a se organizar, e um caçador de heróis falsos abre caminho.",
+    "de": 7
+   },
+   {
+    "titulo": "A Guerra Final",
+    "narracao": "Heróis contra a Frente de Libertação Paranormal. Os melhores profissionais vão para a linha de frente.",
+    "de": 9
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "tsuyu-asui",
+    "antes": "Kero. Eu digo o que penso: você é forte.",
+    "depois": "Kero kero. Bem-vindo à classe A."
+   },
+   "2": {
+    "lider": "tenya-iida",
+    "antes": "Corra pelos corredores não é permitido! Mas lutar é!",
+    "depois": "Você agiu como um verdadeiro herói. Peço desculpas pela pressa!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 10,
+      "nome": "Motor"
+     }
+    ]
+   },
+   "3": {
+    "lider": "ochaco-uraraka",
+    "antes": "Vou fazer você flutuar! Depois explico!",
+    "depois": "Ufa... preciso de um mochi. Você foi demais!"
+   },
+   "4": {
+    "lider": "shoto-todoroki",
+    "antes": "Só vou usar o meu gelo. Meu pai não decide nada por mim.",
+    "depois": "...Talvez eu deva usar a chama também. Obrigado.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Metade Frio, Metade Quente"
+     }
+    ]
+   },
+   "5": {
+    "lider": "katsuki-bakugo",
+    "antes": "Morre! Eu vou ganhar do jeito certo, sem você facilitar!",
+    "depois": "...Tsc. Não ganhei de verdade. De novo!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Explosão"
+     }
+    ]
+   },
+   "6": {
+    "lider": "izuku-midoriya-full-cowl-8",
+    "antes": "Full Cowl, 8%! Eu não vou desistir!",
+    "depois": "Você me lembra o All Might... valeu pela luta!"
+   },
+   "7": {
+    "lider": "himiko-toga",
+    "antes": "Você é tão fofo! Posso te dar um abraço... com agulhas?",
+    "depois": "Ahn... você é mais fofo machucado.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Transformação",
+      "efeito": "espiar"
+     }
+    ]
+   },
+   "8": {
+    "lider": "dabi",
+    "antes": "Hawks, Endeavor... e agora você. Tanta gente para queimar.",
+    "depois": "Ainda não... a família Todoroki ainda não viu tudo.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Chamas Azuis"
+     }
+    ]
+   },
+   "9": {
+    "lider": "hawks",
+    "antes": "Rápido demais, né? Desculpa, é o meu estilo.",
+    "depois": "Heróis com tempo livre... é disso que o mundo precisa.",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 12,
+      "nome": "Asas Ferozes"
+     }
+    ]
+   },
+   "10": {
+    "lider": "endeavor",
+    "antes": "Eu sou o herói número um! Veja minha chama!",
+    "depois": "...Estou vendo para onde ir agora."
+   },
+   "11": {
+    "lider": "all-for-one",
+    "antes": "Seus poderes ficariam ótimos em mim. Posso?",
+    "depois": "O único erro... foi subestimar a vontade de vocês.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 10,
+      "nome": "Roubar Individualidade"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Decadência",
+      "efeito": "escudo"
+     }
+    ]
+   }
+  },
+  "final": "All For One cai pela última vez, e o símbolo da paz ganha um novo rosto. A carta de Shigaraki fica com você, lembrança de que até um vilão já foi uma criança pedindo ajuda."
  },
  "Demon Slayer": {
   "regras": [
@@ -195,7 +1632,179 @@
    }
   ],
   "intro": "Quatrocentos anos de treino me esperam do outro lado da sua lâmina.",
-  "derrota": "Até o fim... eu só queria ser como ele."
+  "derrota": "Até o fim... eu só queria ser como ele.",
+  "capitulos": [
+   {
+    "titulo": "Seleção Final",
+    "narracao": "No Monte Fujikasane, só quem sobrevive sete dias entre demônios vira caçador.",
+    "de": 1
+   },
+   {
+    "titulo": "Monte Natagumo",
+    "narracao": "Uma família de demônios aranha domina a montanha. O laço de família deles é feito de medo.",
+    "de": 4
+   },
+   {
+    "titulo": "Trem Infinito",
+    "narracao": "Um trem onde os passageiros nunca acordam. Um demônio do sonho e um Hashira de fogo esperam a bordo.",
+    "de": 7
+   },
+   {
+    "titulo": "Fortaleza Infinita",
+    "narracao": "Muzan arrasta os caçadores para o castelo dele. As Luas Superiores esperam em cada sala.",
+    "de": 10
+   }
+  ],
+  "fases": {
+   "1": {
+    "lider": "kanao-tsuyuri",
+    "antes": "(joga uma moeda) Cara. Vou lutar.",
+    "depois": "...(sorri pela primeira vez)",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "velocidade",
+      "valor": 10,
+      "nome": "Respiração da Flor"
+     }
+    ]
+   },
+   "2": {
+    "lider": "zenitsu-agatsuma",
+    "antes": "Eu vou morrer! Eu vou morrer! ...zzz... Respiração do Trovão.",
+    "depois": "Hã? Eu ganhei? Não? Eu perdi? Que alívio, não morri!"
+   },
+   "3": {
+    "lider": "inosuke-hashibira",
+    "antes": "Inosuke vai te derrubar! Ninguém é mais forte que o rei da montanha!",
+    "depois": "Grrr... você venceu o rei? Então você é o rei agora!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Respiração da Fera"
+     }
+    ]
+   },
+   "4": {
+    "lider": "rui",
+    "antes": "Uma família é ligada por laços. Os meus são fios que cortam.",
+    "depois": "Mamãe... papai... eu só queria uma família de verdade.",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "velocidade",
+      "valor": 0,
+      "nome": "Fios de Aranha"
+     }
+    ]
+   },
+   "5": {
+    "lider": "shinobu-kocho",
+    "antes": "Ara ara, um caçador novo? Vamos ver se você aguenta veneno.",
+    "depois": "Muito bem. Pode voltar para a sede, caçador.",
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Veneno de Glicínia",
+      "efeito": "escudo"
+     }
+    ]
+   },
+   "6": {
+    "lider": "giyu-tomioka",
+    "antes": "Não me peça para explicar. Apenas lute.",
+    "depois": "...Não sou odiado. Você me entendeu.",
+    "regras": [
+     {
+      "tipo": "elemento",
+      "atributo": null,
+      "valor": 20,
+      "nome": "Respiração da Água"
+     }
+    ]
+   },
+   "7": {
+    "lider": "enmu",
+    "antes": "Durma... sonhe com o que você mais quer.",
+    "depois": "Meu sonho... era ser forte de verdade.",
+    "regras": [
+     {
+      "tipo": "invertido",
+      "atributo": "inteligencia",
+      "valor": 0,
+      "nome": "Pesadelo"
+     }
+    ]
+   },
+   "8": {
+    "lider": "kyojuro-rengoku",
+    "antes": "Coração em chamas! Mostre que é digno de proteger os outros!",
+    "depois": "Muito bem! Siga em frente, de cabeça erguida!",
+    "regras": [
+     {
+      "tipo": "bonus",
+      "atributo": "forca",
+      "valor": 10,
+      "nome": "Respiração das Chamas"
+     }
+    ]
+   },
+   "9": {
+    "lider": "akaza",
+    "antes": "Vire um demônio! Vamos lutar para sempre!",
+    "depois": "Koyuki... eu só queria proteger alguém.",
+    "regras": [
+     {
+      "tipo": "forte",
+      "atributo": null,
+      "valor": 8,
+      "nome": "Destruição Mortal"
+     }
+    ]
+   },
+   "10": {
+    "lider": "doma",
+    "antes": "Ah, que fofo! Vou salvar você e te devorar. É um favor.",
+    "depois": "Que estranho... estou sentindo alguma coisa?",
+    "regras": [
+     {
+      "tipo": "bloqueio",
+      "atributo": "resistencia",
+      "valor": 0,
+      "nome": "Lótus de Gelo"
+     }
+    ]
+   },
+   "11": {
+    "lider": "muzan-kibutsuji",
+    "antes": "Eu sou a perfeição. Vocês são uma doença que eu vou apagar.",
+    "depois": "O sol... o sol não!",
+    "regras": [
+     {
+      "tipo": "energia",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Rei dos Demônios"
+     }
+    ]
+   },
+   "12": {
+    "regras": [
+     {
+      "tipo": "sem_efeito",
+      "atributo": null,
+      "valor": 0,
+      "nome": "Respiração da Lua",
+      "efeito": "espiar"
+     }
+    ]
+   }
+  },
+  "final": "O sol nasce sobre a Fortaleza Infinita destruída, e Muzan vira pó. Os caçadores choram os que se foram. A carta de Kokushibo, a Lua Superior Um, fica com você como lembrança do preço do amanhecer."
  },
  "Fullmetal Alchemist": {
   "regras": [

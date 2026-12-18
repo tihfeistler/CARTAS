@@ -3,10 +3,15 @@
 // jogador quando o anime tem mais cartas), do mais fraco ao mais forte, e o chefe (a carta Mestre, na versão mais forte que
 // existir). Cada anime tem 2 regras próprias (data/historia.json). A 1ª vitória em cada fase paga moedas; vencer o
 // chefe dá a carta básica dele. Fases liberam em ordem.
+// Enredo (data/fonte/historia.txt -> scripts/gerar_historia.py -> "capitulos" no historia.json): o anime vira capítulos
+// na ordem dos arcos reais, com o rival certo em cada duelo e falas antes e depois; anime sem enredo usa rivais sorteados.
 declare(strict_types=1);
 
 require_once __DIR__ . '/cartas.php';
 require_once __DIR__ . '/destaque.php';
+
+/** Tipos de golpe (efeito) que uma peculiaridade "sem_efeito" pode proibir. */
+const HIST_EFEITOS = ['bonus' => 'Bônus', 'espiar' => 'Espiar', 'trocar' => 'Trocar', 'foco' => 'Foco', 'escudo' => 'Escudo'];
 
 function hist_cfg(): array
 {
@@ -46,6 +51,100 @@ function hist_dados(?string $anime = null, bool $recarregar = false): array
     return $x;
 }
 
+/**
+ * Enredo do anime: capítulos (arcos reais) e os 11 duelos (rival, fala antes, fala ao perder, capítulo) e o epílogo.
+ * null = anime sem enredo (rivais sorteados). Carta do enredo que não existe mais deixa aquele duelo com o rival sorteado.
+ * Formato no historia.json: "capitulos": [{titulo, narracao, de}], "fases": {"1": {lider, antes, depois, regras, entrada}, ...}.
+ */
+function hist_enredo(string $anime): ?array
+{
+    $d = hist_dados($anime);
+    $total = count(hist_cfg()['fases']);
+    $fases = (array)($d['fases'] ?? []);
+    $caps = [];
+    foreach (array_values((array)($d['capitulos'] ?? [])) as $c) {
+        $caps[] = ['titulo' => (string)($c['titulo'] ?? ''), 'narracao' => (string)($c['narracao'] ?? ''), 'de' => max(1, min($total, (int)($c['de'] ?? 1)))];
+    }
+    usort($caps, fn($x, $y) => $x['de'] <=> $y['de']);
+    $temLider = false;
+    for ($i = 1; $i < $total; $i++) {
+        $temLider = $temLider || !empty($fases[$i]['lider']);
+    }
+    if (!$caps && !$temLider) {
+        return null;
+    }
+    if ($caps) {
+        $caps[0]['de'] = 1; // o 1º capítulo sempre começa no duelo 1
+    }
+    $cat = catalogo();
+    $duelos = [];
+    for ($i = 1; $i <= $total; $i++) {
+        $x = (array)($fases[$i] ?? []);
+        $cap = null;
+        foreach ($caps as $k => $c) {
+            $cap = $c['de'] <= $i ? $k : $cap;
+        }
+        $duelos[] = ['lider' => !empty($x['lider']) && isset($cat[$x['lider']]) ? (string)$x['lider'] : null,
+            'antes' => (string)($x['antes'] ?? ''), 'depois' => (string)($x['depois'] ?? ''), 'capitulo' => $cap];
+    }
+    $chefe = !empty($d['chefe']) && isset($cat[$d['chefe']]) ? (string)$d['chefe'] : null;
+    return ['duelos' => $duelos, 'capitulos' => $caps, 'chefe' => $chefe, 'final' => (string)($d['final'] ?? '')];
+}
+
+/** Regra de entrada vazia (que deck vale numa fase): os filtros da regra de entrada dos chefes de evento + cartas proibidas. */
+function hist_entrada_vazia(): array
+{
+    return ['animes' => [], 'classes' => [], 'raridade_max' => '', 'elementos' => [], 'minimo' => 0, 'proibidas' => []];
+}
+
+/**
+ * Peculiaridades de uma fase (1 a 12), além das 2 regras do anime: regras da partida (mesmos tipos das regras do anime,
+ * mais "sem_efeito" = um tipo de golpe proibido) e regra do deck (entrada: só tais elementos/animes/classes, raridade
+ * máxima, cartas proibidas). Criadas, editadas e excluídas no painel (aba História).
+ */
+function hist_peculiaridades(string $anime, int $fase): array
+{
+    $x = (array)(hist_dados($anime)['fases'][$fase] ?? []);
+    $regras = [];
+    foreach ((array)($x['regras'] ?? []) as $r) {
+        if (is_array($r) && !empty($r['tipo'])) {
+            $r += ['atributo' => null, 'valor' => 0, 'nome' => ''];
+            $regras[] = $r + ['texto' => hist_regra_texto($r, $anime), 'fase' => true];
+        }
+    }
+    $ent = (array)($x['entrada'] ?? []) + hist_entrada_vazia();
+    foreach (['animes', 'classes', 'elementos', 'proibidas'] as $k) {
+        $ent[$k] = array_values(array_filter(array_map('strval', (array)$ent[$k])));
+    }
+    $ent['raridade_max'] = (string)$ent['raridade_max'];
+    $ent['minimo'] = (int)$ent['minimo'];
+    return ['regras' => $regras, 'entrada' => $ent, 'entrada_texto' => hist_entrada_texto($ent)];
+}
+
+function hist_entrada_texto(array $ent): string
+{
+    require_once __DIR__ . '/crossover.php';
+    $t = cx_entrada_texto($ent);
+    if ($ent['proibidas']) {
+        $cat = catalogo();
+        $nomes = array_map(fn($id) => isset($cat[$id]) ? $cat[$id]['nome'] . ($cat[$id]['versao'] ? ' (' . $cat[$id]['versao'] . ')' : '') : $id, $ent['proibidas']);
+        $t = trim($t . ' Cartas proibidas: ' . implode(', ', $nomes) . '.');
+    }
+    return $t;
+}
+
+/** Erro se o deck não vale para a fase (null = pode jogar). */
+function hist_entrada_erro(array $deck, array $ent): ?string
+{
+    require_once __DIR__ . '/crossover.php';
+    $cat = catalogo();
+    $proib = array_values(array_intersect($ent['proibidas'], $deck));
+    if ($proib) {
+        return 'Carta proibida nesta fase: ' . implode(', ', array_map(fn($id) => $cat[$id]['nome'] ?? $id, $proib)) . '. Tire do deck ou use outro deck.';
+    }
+    return cx_entrada_erro($deck, $ent);
+}
+
 /** Nome do atributo no anime (o 6º muda de nome: Ki, Chakra, Haki...). */
 function hist_nome_atributo(string $id, string $anime): string
 {
@@ -78,6 +177,7 @@ function hist_regra_texto(array $r, string $anime): string
         'elemento' => "A vantagem de elemento vale +$v% (o normal é +" . (int)(regras_dados()['bonus_elemento'] ?? 10) . '%).',
         'sem_capita' => 'A carta Mestre não tem poder: vale só pelos atributos (dos dois lados).',
         'sem_golpe' => 'Ninguém pode usar golpes.',
+        'sem_efeito' => 'Golpes de ' . (HIST_EFEITOS[$r['efeito'] ?? ''] ?? '?') . ' não podem ser usados (para os dois lados).',
         default => '',
     };
 }
@@ -87,6 +187,10 @@ function hist_fala(string $anime, int $fase, bool $chefe, string $lider): string
 {
     if ($chefe) {
         return hist_dados($anime)['intro'] ?: 'Então você chegou até aqui. Vamos ver do que é capaz.';
+    }
+    $e = hist_enredo($anime)['duelos'][$fase - 1] ?? null;
+    if ($e && $e['antes'] !== '' && $e['lider'] === $lider) {
+        return $e['antes'];
     }
     $f = [1 => 'Quer passar? Primeiro mostre que sabe jogar.', 2 => 'Não vou pegar leve só porque você é novo por aqui.',
         3 => 'Já ouvi falar de você. Vamos ver se é verdade.', 4 => 'Daqui para a frente o caminho fica mais difícil.',
@@ -110,10 +214,10 @@ function hist_estrelas(array $estado, int $lado = 1): int
  * Cartas de cada anime (sem a carta Mestre), da mais fraca para a mais forte; a carta Mestre (carta básica do chefe) e o chefe
  * (a versão mais forte do mesmo personagem da carta Mestre, ou ela mesma).
  */
-function hist_animes(): array
+function hist_animes(bool $recarregar = false): array
 {
     static $r = null;
-    if ($r !== null) {
+    if ($r !== null && !$recarregar) {
         return $r;
     }
     $r = [];
@@ -145,6 +249,11 @@ function hist_animes(): array
         $a['premio'] = $a['capita'] && isset($cat[$pers]) && $cat[$pers]['titulo'] === $a['anime'] ? $pers : $a['capita'];
         $a['cartas'] = array_map(fn($c) => $c['id'], $a['cartas']);
         $a['chefe'] ??= $a['cartas'][count($a['cartas']) - 1] ?? null;
+        $a['chefe_padrao'] = $a['chefe'];
+        $ch = hist_dados($a['anime'])['chefe'] ?? null; // o enredo pode pôr outro chefe (o vilão do último arco)
+        if ($ch && isset($cat[$ch])) {
+            $a['chefe'] = $ch;
+        }
     }
     unset($a);
     // parte nova ainda incompleta (sem Mestre ou sem cartas para um deck) fica fora da História até completar
@@ -181,6 +290,11 @@ function hist_rivais(string $anime, int $uid): array
     while ($pool && count($pool) < $total) { // anime com poucas cartas: os mais fortes repetem no fim
         $pool[] = $pool[count($pool) - 1];
     }
+    foreach (hist_enredo($anime)['duelos'] ?? [] as $i => $e) { // enredo: o rival certo de cada duelo, na ordem da história
+        if ($i < $total && $e['lider']) {
+            $pool[$i] = $e['lider'];
+        }
+    }
     return $pool;
 }
 
@@ -194,11 +308,16 @@ function hist_fases(string $anime, int $uid = 0): array
     $fases = hist_cfg()['fases'];
     $total = count($fases);
     $rivais = hist_rivais($anime, $uid);
+    $en = hist_enredo($anime);
     $r = [];
     foreach ($fases as $i => $f) {
         $chefe = $i === $total - 1;
+        $e = $chefe ? null : ($en['duelos'][$i] ?? null);
         $r[] = ['fase' => $i + 1, 'nome' => $f['nome'], 'nivel' => $f['nivel'], 'moedas' => (int)$f['moedas'],
-            'chefe' => $chefe, 'lider' => $chefe ? $a['chefe'] : ($rivais[$i] ?? null)];
+            'chefe' => $chefe, 'lider' => $chefe ? $a['chefe'] : ($rivais[$i] ?? null),
+            'capitulo' => $en && $en['capitulos'] ? ($chefe ? count($en['capitulos']) - 1 : $e['capitulo']) : null,
+            'depois' => $chefe ? (string)(hist_dados($anime)['derrota'] ?? '') : ($e && $e['lider'] === ($rivais[$i] ?? null) ? $e['depois'] : '')]
+            + hist_peculiaridades($anime, $i + 1);
     }
     return $r;
 }
@@ -235,10 +354,19 @@ function hist_tela(int $uid): array
     $col = colecao($uid);
     $lista = [];
     $nFases = count(hist_cfg()['fases']);
+    require_once __DIR__ . '/decks.php';
+    $decks = array_values(array_filter(dk_lista($uid), fn($d) => $d['valido']));
     foreach (hist_animes() as $t => $a) {
         $feitas = min($nFases, $prog[$t] ?? 0);
         $fases = hist_fases($t, $uid);
         foreach ($fases as &$f) {
+            if ($f['entrada_texto'] !== '') { // fase com regra de deck: quais decks do jogador valem
+                $f['decks_erro'] = [];
+                foreach ($decks as $d) {
+                    $f['decks_erro'][$d['slot']] = hist_entrada_erro($d['cartas'], $f['entrada']);
+                }
+            }
+            unset($f['entrada']);
             $f['vencida'] = $f['fase'] <= $feitas;
             $f['liberada'] = $f['fase'] <= $feitas + 1;
             $f['estrelas'] = $est[$t][$f['fase']] ?? 0;
@@ -249,11 +377,12 @@ function hist_tela(int $uid): array
         $lista[] = ['anime' => $t, 'emblema' => $a['emblema'], 'vencidas' => $feitas, 'total' => count($fases), 'fases' => $fases,
             'cartas' => count($a['cartas']) + ($a['capita'] ? 1 : 0), 'premio' => $a['premio'], 'premio_tem' => !empty($col[$a['premio']]),
             'estrelas' => array_sum(array_intersect_key($est[$t] ?? [], array_flip(range(1, $nFases)))), 'estrelas_max' => 3 * count($fases),
-            'regras' => $dd['regras']];
+            'regras' => $dd['regras'], 'capitulos' => ($en = hist_enredo($t)) ? $en['capitulos'] : [], 'final' => $en['final'] ?? ''];
     }
     $concl = count(array_filter($lista, fn($x) => $x['vencidas'] >= $x['total']));
     $c = hist_cfg();
     return ['animes' => $lista, 'concluidos' => $concl, 'destaque' => dq_atual()['anime'],
+        'decks' => array_map(fn($d) => ['slot' => $d['slot'], 'nome' => $d['nome'], 'forca' => $d['forca'], 'ativo' => $d['ativo']], $decks),
         'moedas_estrela' => (int)$c['moedas_estrela'], 'bau_anime' => (int)$c['bau_anime'],
         'estrelas' => array_sum(array_column($lista, 'estrelas')), 'estrelas_max' => array_sum(array_column($lista, 'estrelas_max'))];
 }
@@ -271,8 +400,10 @@ function hist_deck(string $anime, int $fase, int $uid = 0): array
         }
         $doAnime = array_reverse($a['cartas']); // chefe: as mais fortes do anime
     } else {
+        // até a força do líder, e no mínimo proporcional à fase (no enredo um rival fraco pode vir tarde na história)
         $pos = array_search($f['lider'], $a['cartas'], true);
-        $doAnime = array_reverse(array_slice($a['cartas'], 0, $pos === false ? 1 : $pos + 1));
+        $prop = (int)round(($fase - 1) / max(1, count(hist_cfg()['fases']) - 2) * (count($a['cartas']) - 1));
+        $doAnime = array_reverse(array_slice($a['cartas'], 0, max($pos === false ? 0 : $pos, $prop) + 1));
     }
     foreach ($doAnime as $id) {
         if (count($deck) >= min($tam, 8)) { // até 8 do anime; o resto vem de outros animes
@@ -303,7 +434,7 @@ function hist_deck(string $anime, int $fase, int $uid = 0): array
 }
 
 /** Confere se a fase está liberada e devolve os dados para criar a partida. */
-function hist_preparar(int $uid, string $anime, int $fase): array
+function hist_preparar(int $uid, string $anime, int $fase, array $deckJogador = []): array
 {
     $fases = hist_fases($anime, $uid);
     if ($fase < 1 || $fase > count($fases)) {
@@ -314,12 +445,22 @@ function hist_preparar(int $uid, string $anime, int $fase): array
         falhar('Vença a fase anterior primeiro.');
     }
     $f = $fases[$fase - 1];
+    if ($deckJogador && ($erro = hist_entrada_erro($deckJogador, $f['entrada']))) {
+        falhar("Regra de deck desta fase: $erro");
+    }
     $lider = catalogo()[$f['lider']]['nome'] ?? '?';
     $dd = hist_dados($anime);
+    $dd['regras'] = array_merge($dd['regras'], $f['regras']); // as 2 regras do anime + as peculiaridades da fase
     $r = ['deck' => hist_deck($anime, $fase, $uid), 'nivel' => $f['nivel'],
         'historia' => ['anime' => $anime, 'fase' => $fase, 'total' => count($fases), 'chefe' => $f['chefe'], 'lider' => $f['lider'],
             'nome' => ($f['chefe'] ? '👑 Chefe: ' : $f['nome'] . ': ') . $lider, 'regras' => $dd['regras'],
-            'fala' => hist_fala($anime, $fase, $f['chefe'], (string)$f['lider']), 'fala_derrota' => $f['chefe'] ? $dd['derrota'] : '']];
+            'fala' => hist_fala($anime, $fase, $f['chefe'], (string)$f['lider']), 'fala_derrota' => $f['depois'] ?? ($f['chefe'] ? $dd['derrota'] : '')]];
+    if (($en = hist_enredo($anime)) && $f['capitulo'] !== null) {
+        $r['historia']['capitulo'] = $en['capitulos'][$f['capitulo']]['titulo'] ?? '';
+        if ($f['chefe']) {
+            $r['historia']['final'] = $en['final'];
+        }
+    }
     foreach ($dd['regras'] as $rg) {
         if ($rg['tipo'] === 'energia') { // regra do anime: o inimigo começa com a energia cheia
             $en = regras_dados()['energia'] ?? [];
