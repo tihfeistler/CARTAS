@@ -228,6 +228,9 @@ function partida_avancar(array &$p): bool
     $bot = partida_bot($p);
     if (($p['modo'] === 'ia' || $bot) && $e['vez'] === 2) {
         $pausa = $bot ? bot_pausa((int)$p['id'], (int)($e['rodada'] ?? 0)) : (int)config('pausa_ia');
+        if (!empty($e['ultima'])) {
+            $pausa += (int)(config('seg_resultado') ?? 0); // o jogador ainda está lendo o resultado da rodada anterior
+        }
         if (time() - (int)$e['lance_em'] < $pausa) {
             return false;
         }

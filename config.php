@@ -42,6 +42,7 @@ $config = [
     'energia_sequencia' => 2,
     'seg_parimpar' => 15,          // tempo para o par ou ímpar no online (depois, número sorteado)
     'seg_por_jogada' => 25,        // tempo para escolher atributo no online
+    'seg_resultado' => 5,          // online: segundos somados ao prazo da jogada enquanto o resultado da rodada fica na tela
     'pausa_ia' => 2,               // segundos que o computador "pensa" antes de jogar
     // ----- Fila do Online (pareamento) -----
     // Até 15 s só rivais de nível parecido (±100 pontos); de 15 a 30 s a faixa abre até ±400.
@@ -446,5 +447,6 @@ if (getenv('CARTAS_TESTE') === '1' && !str_ends_with((string)$config['db_nome'],
 }
 if (str_ends_with((string)$config['db_nome'], '_teste')) {
     $config['pausa_ia'] = 0; // no banco de teste o computador joga na hora (testes rápidos)
+    $config['seg_resultado'] = 0;
 }
 return $config;

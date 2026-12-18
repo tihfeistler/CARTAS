@@ -480,3 +480,40 @@ button.principal:hover:not(:disabled)::after { animation: bt-brilho .7s ease-out
   body.em-partida #tema-sistema { display: none; }
 }
 @media (min-width: 701px) and (max-width: 1100px) { #tema-sistema { display: none; } }
+
+/* ---------- Resultado da rodada legível e aviso de última rodada (18/12) ---------- */
+/* placar do atributo disputado: os dois valores grandes, o maior em destaque */
+#msg .duelo-res { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0 2px; }
+#msg .dr-lado { display: flex; flex-direction: column; align-items: center; min-width: 64px; padding: 4px 8px; border-radius: 12px; border: 2px solid #ffffff22; background: #ffffff0d; }
+#msg .dr-lado small { font-size: 11px; opacity: .8; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#msg .dr-lado b { font-family: var(--f-num); font-size: 28px; line-height: 1.1; }
+#msg .dr-lado.ganhou { border-color: #34d399; background: #34d39926; box-shadow: 0 0 14px #34d39966; animation: dr-ganha .5s .3s both; }
+#msg .dr-lado.ganhou b { color: #6ff7b8; }
+#msg .dr-lado.perdeu { opacity: .65; }
+#msg .dr-lado.perdeu b { color: #ff9a9a; text-decoration: line-through 2px #ff6b6b99; }
+#msg .dr-lado.empate { border-color: #ffd24a; }
+#msg .dr-x { flex: none; min-width: 18px; font-family: var(--f-num); font-weight: 900; font-size: 26px; color: #ffd24a; text-shadow: 2px 2px 0 var(--tinta); }
+@keyframes dr-ganha { from { transform: scale(.85); } 60% { transform: scale(1.15); } to { transform: none; } }
+/* botão para seguir antes do tempo, com a barra mostrando quanto falta */
+#msg .b-seguir { position: relative; overflow: hidden; display: block; margin: 10px auto 0; padding: 6px 16px; font-size: 13px; }
+#msg .b-seguir::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #ffd24a; transform-origin: left; animation: b-seguir var(--dur, 5s) linear forwards; }
+@keyframes b-seguir { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* o que aconteceu na rodada anterior, embaixo da mensagem */
+#msg .rodada-ant { margin-top: 8px; font-size: 12px; opacity: .85; padding: 4px 8px; border-radius: 8px; background: #ffffff0f; }
+/* reta final */
+.chip.ultima { background: #ef444433; border-color: #f87171; color: #fecaca; font-weight: 700; animation: chip-pulsa 1.2s ease-in-out infinite; }
+.chip.reta { background: #f59e0b22; border-color: #f59e0b88; color: #fde68a; }
+@keyframes chip-pulsa { 50% { box-shadow: 0 0 12px #f87171aa; } }
+#rodada.ultima { color: #ff8a8a; animation: chip-pulsa 1.2s ease-in-out infinite; border-radius: 8px; }
+.aviso-ultima { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #0b061499; cursor: pointer; animation: au-entra .3s both; }
+.aviso-ultima.sai { animation: au-sai .35s both; }
+.au-caixa { text-align: center; padding: 18px 28px; border-radius: 18px; background: #1a0f2bee; border: 3px solid #f87171; box-shadow: 0 0 40px #ef444477; transform: rotate(-2deg); }
+.au-titulo { font-family: var(--f-titulo); font-size: 64px; line-height: 1; letter-spacing: 2px; color: #ff8a8a; animation: res-pop .5s cubic-bezier(.2, 1.6, .4, 1) both;
+  text-shadow: 3px 3px 0 var(--tinta), -2px -2px 0 var(--tinta), 2px -2px 0 var(--tinta), -2px 2px 0 var(--tinta), 6px 6px 0 #0009; }
+.au-caixa p { margin: 8px 0 0; font-size: 16px; }
+.au-placar b { font-family: var(--f-num); font-size: 20px; }
+.au-caixa small { display: block; margin-top: 10px; opacity: .6; }
+@keyframes au-entra { from { opacity: 0; } }
+@keyframes au-sai { to { opacity: 0; } }
+@media (max-width: 700px) { .au-titulo { font-size: 42px; } #msg .dr-lado b { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .chip.ultima, #rodada.ultima, #msg .dr-lado.ganhou { animation: none; } }
