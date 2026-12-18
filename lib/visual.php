@@ -164,6 +164,26 @@ function visual_escolha(int $uid): array
     return ['arena' => $arena, 'verso' => $verso, 'avatar' => $avatar];
 }
 
+/**
+ * Escolha que vale nas partidas: a do deck em uso (cada deck pode ter verso e arena próprios, escolhidos na montagem)
+ * e, onde o deck não escolheu (NULL = "o da Loja"), a escolha geral da Loja.
+ */
+function visual_escolha_jogo(int $uid): array
+{
+    $esc = visual_escolha($uid);
+    $st = db()->prepare('SELECT d.verso, d.arena FROM decks_salvos d JOIN usuarios u ON u.id = d.usuario_id AND u.deck_ativo = d.slot WHERE d.usuario_id = ?');
+    $st->execute([$uid]);
+    $d = $st->fetch() ?: [];
+    if (($d['verso'] ?? null) !== null && in_array($d['verso'], visual_meus($uid, 'verso'), true)) {
+        $esc['verso'] = $d['verso'];
+    }
+    $a = $d['arena'] ?? null;
+    if ($a !== null && ($a === 'aleatoria' || in_array($a, visual_meus($uid, 'arena'), true))) {
+        $esc['arena'] = $a;
+    }
+    return $esc;
+}
+
 function visual_tem_carta(int $uid, string $carta): bool
 {
     $st = db()->prepare('SELECT 1 FROM colecao c JOIN cartas k ON k.id = c.carta_id AND k.ativa = 1 WHERE c.usuario_id = ? AND c.carta_id = ? AND c.quantidade > 0');
@@ -266,7 +286,7 @@ function visual_escolher(int $uid, string $tipo, string $id): void
  */
 function visual_arena_partida(?int $uid, int $partidaId, int $rodada): ?array
 {
-    $esc = $uid === null ? 'aleatoria' : visual_escolha($uid)['arena'];
+    $esc = $uid === null ? 'aleatoria' : visual_escolha_jogo($uid)['arena'];
     $itens = visual_itens('arena');
     if ($esc === 'aleatoria') {
         $meus = $uid === null ? array_keys($itens) : visual_meus($uid, 'arena');
@@ -284,6 +304,6 @@ function visual_verso(?int $uid): array
     if ($uid === null) { // computador
         return ['id' => 'ia', 'nome' => 'Computador', 'icone' => '🤖', 'desenho' => true, 'imagem' => visual_imagem('verso', 'ia')];
     }
-    $id = visual_escolha($uid)['verso'];
+    $id = visual_escolha_jogo($uid)['verso'];
     return visual_itens('verso')[$id] ?? ['id' => 'kame', 'nome' => 'Kame', 'icone' => '🐢', 'desenho' => true, 'imagem' => null];
 }

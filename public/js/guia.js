@@ -45,7 +45,7 @@ function guiaSecoes() {
         <li><b>🪙 Moedas</b>: o jogo compra na hora. ${ordemRar.map((r) => `${RARIDADE_NOME[r]} ${venda[r] ?? '?'}`).join(' · ')}.</li>
         <li><b>🏪 Anúncio no Mercado</b>: outro jogador compra pelo preço que você pedir (o jogo fica com uma taxa).</li>
         <li><b>🔁 Troca</b>: você oferece a cópia (e moedas, se quiser) por uma repetida de outro jogador.</li></ul>
-      <p>Tudo isso fica em <a href="#repetidas">Coleção › ♻️ Repetidas</a>, com "Fundir tudo que der" e venda em lote por raridade.</p>`],
+      <p>Tudo isso fica em <a class="bt-txt" href="#repetidas">Coleção › ♻️ Repetidas</a>, com "Fundir tudo que der" e venda em lote por raridade.</p>`],
     ['modos', '🗺️', 'Modos de jogo', `
       <ul><li><b>🎓 Tutorial</b>: partida guiada (pode repetir quando quiser).</li>
         <li><b>⚔️ Online ranqueado</b>: contra outro jogador, vale pontos e divisão (Bronze → Grão-Mestre). Vitória 🪙 ${(rec.online || [])[0] ?? '?'}, derrota ${(rec.online || [])[1] ?? '?'}.</li>

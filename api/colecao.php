@@ -54,6 +54,10 @@ api(function (string $acao, array $in, string $metodo) {
             dk_renomear($uid, (int)($in['slot'] ?? 0), (string)($in['nome'] ?? ''));
             return dk_resposta($uid);
 
+        case 'visual_deck': // verso e arena próprios do deck ('' = o da Loja)
+            dk_visual($uid, (int)($in['slot'] ?? 0), array_intersect_key($in, ['verso' => 1, 'arena' => 1]));
+            return dk_resposta($uid);
+
         case 'ativar_deck': // qual deck vai para as partidas
             dk_ativar($uid, (int)($in['slot'] ?? 0));
             return dk_resposta($uid);

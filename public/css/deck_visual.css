@@ -1,0 +1,95 @@
+/* Montagem do deck: verso e arena próprios do deck, e carta que vira (frente/verso) com a inclinação do tema. */
+.dk-visual { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 12px 0 4px; }
+.dkv-item { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; text-align: left; min-width: 230px; }
+.dkv-previa { flex: none; display: flex; align-items: center; justify-content: center; }
+.dkv-previa.verso .carta.verso { width: 44px; height: 62px; min-height: 0; padding: 0; border-width: 2px; border-radius: 6px; gap: 0; }
+.dkv-previa.verso .carta.verso::before { inset: 4px; }
+.dkv-previa.verso .verso-emoji { font-size: 20px; }
+.dkv-previa.arena .vis-arena { width: 92px; height: 62px; border-radius: 6px; }
+.dkv-previa.arena .vis-arena span { font-size: 24px; }
+.dkv-txt { display: flex; flex-direction: column; line-height: 1.2; }
+.dkv-txt small { color: var(--apagado); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+.dkv-txt b { font-size: 15px; }
+.dkv-txt i { font-style: normal; font-size: 11px; color: var(--destaque2); }
+.dkv-virar { align-self: center; }
+
+/* janela de escolha */
+#dkv-janela { position: fixed; inset: 0; z-index: 35; background: #07030de6; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.dkv-caixa { width: min(960px, 100%); max-height: 100%; display: flex; flex-direction: column; background: var(--painel); border: 1px solid var(--borda);
+  border-radius: 18px; padding: 14px 16px; box-shadow: 0 20px 60px #000c; }
+.dkv-caixa .sub { margin: 6px 0 10px; }
+.dkv-caixa .sub a { color: var(--destaque2); font-weight: 700; }
+.dkv-grade { overflow-y: auto; padding: 4px; }
+.dkv-op { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font: inherit; color: inherit; }
+.dkv-op .carta.verso { width: 110px; height: 154px; min-height: 0; padding: 0; }
+.dkv-op .verso-emoji { font-size: 36px; }
+.dkv-op .vis-arena { height: 96px; }
+.dkv-op:hover { border-color: var(--destaque2); }
+
+/* carta com frente e verso: clicar vira; a inclinação (tema.js) vai no conjunto, então vale virada também */
+#no-deck .dk-faces { position: relative; transform-style: preserve-3d; cursor: pointer;
+  transform: perspective(900px) rotateY(var(--vira, 0deg)); transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); }
+#no-deck .dk-faces.virada { --vira: 180deg; }
+#no-deck .dk-faces > .carta { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+#no-deck .dk-faces > .carta.verso { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; transform: rotateY(180deg); }
+#no-deck .dk-faces > .carta.verso .verso-emoji { font-size: 48px; }
+#no-deck .dk-faces.inclina { z-index: 2; transition: transform .05s linear;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(calc(var(--vira, 0deg) + var(--ry, 0deg))) scale(1.03); }
+#no-deck .dk-faces.virando { transition: transform .6s cubic-bezier(.3, 1.3, .5, 1) var(--atraso, 0ms); }
+#no-deck .dk-faces.inclina > .carta { box-shadow: 0 0 0 1px var(--tinta, #000), 0 18px 40px #000a, 0 0 26px color-mix(in srgb, var(--cor, #a78bfa) 45%, transparent); }
+#no-deck .dk-faces.inclina > .carta:not(.verso) .c-arte::before { opacity: .6; }
+
+@media (max-width: 700px) {
+  #dkv-janela { padding: 0; align-items: stretch; z-index: 45; }
+  .dkv-caixa { border-radius: 0; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); border: 0; }
+  .dkv-item { min-width: 0; flex: 1 1 45%; }
+  .dkv-virar { flex: 1 1 100%; }
+  #no-deck .dk-faces { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #no-deck .dk-faces, #no-deck .dk-faces.virando { transition: none; }
+}
+
+/* Janela de escolher cartas: as ESCOLHIDAS ficam coloridas e em destaque; só as que ficaram de fora apagam quando o deck fecha 12/12.
+   Todas as cores já são de alguma raridade, então a marca de escolhida é pela FORMA, não pela cor:
+   contorno branco tracejado por fora da borda (a borda continua com a cor da raridade) + etiqueta "✓ ESCOLHIDA" no topo. */
+#dke-lista .carta.dke-marcada { transform: translateY(-6px) scale(1.02); border-color: var(--cor) !important;
+  background: linear-gradient(160deg, #2b1d47, #170e29) padding-box, var(--cor) border-box;
+  outline: 3px dashed #fff; outline-offset: 5px;
+  box-shadow: 0 14px 28px #000c !important; }
+#dke-lista .carta.dke-marcada.r-divina { background: linear-gradient(160deg, #3b3216, #14110a 55%, #1e2a4a) padding-box,
+  conic-gradient(from var(--ang, 0deg), #fde68a, #fff, #a5f3fc, #f9a8d4, #fde68a) border-box; }
+#dke-lista .carta.dke-marcada > * { filter: none; }
+#dke-lista .carta.dke-marcada::after { content: '✓ ESCOLHIDA'; inset: auto; filter: none; z-index: 6; top: -15px; left: 50%; transform: translateX(-50%);
+  width: auto; height: auto; padding: 3px 12px; border-radius: 99px; display: block !important; white-space: nowrap;
+  background: #fff; color: #12091f; font-size: 12px; font-weight: 900; letter-spacing: .6px; border: 2px solid #12091f; box-shadow: 0 3px 10px #000b; }
+@media (max-width: 700px) {
+  #dke-lista .carta.dke-marcada { outline-width: 2px; outline-offset: 3px; }
+  #dke-lista .carta.dke-marcada::after { font-size: 9px; padding: 2px 7px; top: 26px; } /* no celular a carta corta o que passa da borda: etiqueta vai para dentro */
+  #dke-lista.grade { row-gap: 12px; padding-top: 12px; }
+}
+#dke-lista { padding: 22px 14px 8px; row-gap: 26px; }
+
+/* Troca de tela (tema.js varrer): o pano cobre a tela nova e sai para a direita; a faixa diagonal vai na borda dele,
+   então a tela aparece da esquerda para a direita conforme a faixa passa. */
+.tema-cortina { position: fixed; right: 0; bottom: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.tc-pano { position: absolute; top: 0; bottom: 0; left: 0; width: 170%; background: var(--fundo, #12091f);
+  transform-origin: 0 100%; animation: tc-varre .7s cubic-bezier(.45, 0, .25, 1) both; }
+.tc-pano i { position: absolute; top: 0; bottom: 0; left: 0; width: 60px;
+  background: linear-gradient(90deg, #ff4f9a, #ffb547); box-shadow: 0 0 0 4px var(--tinta, #0b0614), 0 0 30px #ff4f9a88; }
+.tc-pano i:nth-child(2) { left: 60px; width: 22px; background: var(--tinta, #0b0614); box-shadow: none; }
+.tc-pano i:nth-child(3) { left: 88px; width: 10px; background: #fff3c4; box-shadow: 0 0 14px #fff3c4aa; }
+/* o pano é inclinado (borda em diagonal) e começa um pouco à esquerda para cobrir o canto de cima */
+@keyframes tc-varre { from { transform: translateX(-12%) skewX(-14deg); } to { transform: translateX(70%) skewX(-14deg); } }
+@media (prefers-reduced-motion: reduce) { .tema-cortina { display: none; } }
+
+/* Textos que levam a outra tela viram BOTÕES (pedido do Tiago): <a class="bt-txt">, button.link e o "ler mais" do celular */
+a.bt-txt, button.bt-txt, button.link, .ler-mais { display: inline-flex; align-items: center; gap: 4px; vertical-align: baseline;
+  padding: 2px 10px !important; margin: 1px 2px; border-radius: 8px; border: 1px solid var(--borda) !important;
+  background: var(--painel2) !important; color: var(--texto) !important; text-decoration: none !important;
+  width: auto !important; align-self: flex-start; justify-self: start; font: inherit; font-size: .92em; font-weight: 700; line-height: 1.5; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 0 #0007; transition: border-color .15s, transform .1s; }
+a.bt-txt:hover, button.bt-txt:hover, button.link:hover, .ler-mais:hover { border-color: var(--destaque2) !important; color: #fff !important; }
+a.bt-txt:active, button.bt-txt:active, button.link:active, .ler-mais:active { transform: translateY(1px); box-shadow: none; }
+.alb-link.bt-txt { margin-left: 8px; font-size: 13px; }
+.rep-titulo { margin: 14px 0 4px; font-size: 20px; }

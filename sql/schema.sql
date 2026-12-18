@@ -364,6 +364,8 @@ CREATE TABLE IF NOT EXISTS decks_salvos (
   slot TINYINT NOT NULL,
   nome VARCHAR(24) NOT NULL,
   cartas JSON NOT NULL,
+  verso VARCHAR(30) NULL,                -- costas das cartas deste deck (NULL = a escolhida na Loja)
+  arena VARCHAR(30) NULL,                -- fundo da partida com este deck ('aleatoria' ou id, NULL = a da Loja)
   atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (usuario_id, slot),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE

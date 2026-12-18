@@ -29,7 +29,7 @@ function premioIniTxt(p) {
 function desenharIniciante(t) {
   if (!t) {
     tela.innerHTML = `<section class="painel ini-fora"><h2>🎓 Passe de Iniciante</h2>
-      <p class="sub">O Passe de Iniciante é para contas novas, até o nível 10. Sua conta já passou dessa fase: aproveite o <a href="#passe">Passe da temporada</a> e as <a href="#missoes">Missões</a>.</p></section>`;
+      <p class="sub">O Passe de Iniciante é para contas novas, até o nível 10. Sua conta já passou dessa fase: aproveite o <a class="bt-txt" href="#passe">Passe da temporada</a> e as <a class="bt-txt" href="#missoes">Missões</a>.</p></section>`;
     return;
   }
   const nv = t.nivel_info || {};

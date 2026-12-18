@@ -81,5 +81,42 @@ ok(!chamar($jar, 'colecao', 'comprar_espaco', [])['ok'], 'não passa de 10');
 $n = chamar($jar, 'extras', 'novidades', null);
 ok($n['ok'] && $n['divisao']['rotulo'] === 'Bronze IV' && $n['decks']['ativo'] === 2 && isset($n['diarias']['total']), 'início recebe divisão, decks e missões do dia');
 
+// Verso e arena por deck (escolhidos na montagem; vazio = o da Loja)
+require_once __DIR__ . '/../lib/visual.php';
+$gratis = fn($tipo) => db()->query("SELECT id FROM itens_visuais WHERE tipo = '$tipo' AND ativo = 1 AND preco = 0 ORDER BY id")->fetchAll(PDO::FETCH_COLUMN);
+$pago = fn($tipo) => (string)db()->query("SELECT id FROM itens_visuais WHERE tipo = '$tipo' AND ativo = 1 AND preco > 0 ORDER BY id LIMIT 1")->fetchColumn();
+$vg = $gratis('verso');
+$ag = $gratis('arena');
+$r = chamar($jar, 'colecao', 'decks', null);
+ok(isset($r['visual']['versos'], $r['visual']['arenas'], $r['visual']['padrao']['verso']) && $r['decks'][1]['verso'] === null, 'decks trazem versos/arenas que tenho e o padrão da Loja; deck sem escolha = null');
+$padraoVerso = visual_escolha($uid)['verso'];
+$outroVerso = array_values(array_diff($vg, [$padraoVerso]))[0] ?? null;
+if ($outroVerso && $ag) {
+    $r = chamar($jar, 'colecao', 'visual_deck', ['slot' => 2, 'verso' => $outroVerso, 'arena' => $ag[0]]);
+    ok($r['ok'] && $r['decks'][1]['verso'] === $outroVerso && $r['decks'][1]['arena'] === $ag[0], 'deck 2 com verso e arena próprios');
+    ok(visual_verso($uid)['id'] === $outroVerso, 'deck 2 em uso: a partida usa o verso do deck');
+    ok(visual_arena_partida($uid, 123, 1)['id'] === $ag[0], 'e a arena do deck');
+    ok(visual_escolha($uid)['verso'] === $padraoVerso, 'a escolha da Loja não muda');
+    chamar($jar, 'colecao', 'ativar_deck', ['slot' => 6]);
+    ok(visual_verso($uid)['id'] === $padraoVerso, 'outro deck sem escolha usa o verso da Loja');
+    chamar($jar, 'colecao', 'ativar_deck', ['slot' => 2]);
+    $r = chamar($jar, 'colecao', 'visual_deck', ['slot' => 2, 'verso' => '']);
+    ok($r['ok'] && $r['decks'][1]['verso'] === null && $r['decks'][1]['arena'] === $ag[0] && visual_verso($uid)['id'] === $padraoVerso, 'verso "o da Loja" volta ao padrão e mantém a arena');
+    $r = chamar($jar, 'colecao', 'visual_deck', ['slot' => 2, 'arena' => 'aleatoria']);
+    ok($r['ok'] && $r['decks'][1]['arena'] === 'aleatoria', 'arena aleatória por deck');
+} else {
+    ok(false, 'precisa de 2 versos e 1 arena grátis para testar');
+}
+$vp = $pago('verso');
+ok($vp === '' || !chamar($jar, 'colecao', 'visual_deck', ['slot' => 2, 'verso' => $vp])['ok'], 'verso que não tenho é recusado');
+$ap = $pago('arena');
+ok($ap === '' || !chamar($jar, 'colecao', 'visual_deck', ['slot' => 2, 'arena' => $ap])['ok'], 'arena que não tenho é recusada');
+ok(!chamar($jar, 'colecao', 'visual_deck', ['slot' => 2, 'verso' => 'nao-existe'])['ok'], 'verso inexistente é recusado');
+ok(!chamar($jar, 'colecao', 'visual_deck', ['slot' => 11, 'verso' => ''])['ok'], 'espaço que não existe é recusado');
+if ($vp !== '') {
+    visual_dar($uid, 'verso', $vp);
+    ok(chamar($jar, 'colecao', 'visual_deck', ['slot' => 3, 'verso' => $vp])['ok'], 'verso comprado pode ir num deck (mesmo vazio)');
+}
+
 echo $falhas ? "\n$falhas FALHA(S)\n" : "\nTudo certo.\n";
 exit($falhas ? 1 : 0);
