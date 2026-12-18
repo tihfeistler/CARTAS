@@ -51,15 +51,15 @@ function regras_dados(): array
         $j = json_decode(file_get_contents(__DIR__ . '/../data/cartas.json'), true);
         $d = [
             'elementos' => array_column($j['elementos'] ?? [], null, 'id'),
-            'bonus_elemento' => (int)($j['bonus_elemento'] ?? 10),
+            'bonus_elemento' => regras_pct($j['bonus_elemento'] ?? 2),
             'efeitos' => array_column($j['efeitos'] ?? [], null, 'id'),
             'energia' => $j['energia'] ?? ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
             // Estrelas e energia vêm do config.php.
-            'bonus_estrela' => (int)(config('bonus_estrela') ?? 1),
-            'golpe_max' => (int)(config('golpe_max') ?? 10),
+            'bonus_estrela' => (float)(config('bonus_estrela') ?? 1),
+            'golpe_max' => regras_pct(config('golpe_max') ?? 5),
             'energia_cada' => (int)(config('energia_cada') ?? 1),
             'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
-            'sinergia_teto' => (int)(config('sinergia_teto') ?? 6),
+            'sinergia_teto' => min((int)REGRAS_BONUS_MAX, (int)(config('sinergia_teto') ?? 5)),
             'seg_resultado' => (int)(config('seg_resultado') ?? 5),
         ];
     }

@@ -144,6 +144,54 @@ try {
     if (!in_array('atualizacao_id', $pdo->query('SHOW COLUMNS FROM carta_ajustes')->fetchAll(PDO::FETCH_COLUMN), true)) {
         $pdo->exec('ALTER TABLE carta_ajustes ADD COLUMN atualizacao_id INT NULL');
     }
+    // Regra do Tiago (18/12): nenhum bônus em % passa de 5% (o mais forte de todos é 5%, vale quebrado como 3,5%).
+    // Roda uma vez só (enquanto antes/depois dos ajustes ainda são INT): golpes das cartas criadas no painel e ajustes de
+    // golpe ficam pela metade (10% -> 5%); regras da História editadas no painel e dos chefes de evento encolhem na mesma
+    // escala do data/historia.json (bonus /4, forte x5/12, elemento /5, casa x5/6), de 0,5 em 0,5, até 5.
+    $tipoAntes = (string)($pdo->query("SHOW COLUMNS FROM carta_ajustes LIKE 'antes'")->fetch(PDO::FETCH_ASSOC)['Type'] ?? '');
+    if (stripos($tipoAntes, 'int') !== false) {
+        $meio = fn(float $v): float => max(0.5, min(5.0, floor($v * 2 + 0.5) / 2));
+        $escala = ['bonus' => 5 / 20, 'forte' => 5 / 12, 'elemento' => 5 / 25, 'casa' => 5 / 6];
+        $encolher = function ($o) use (&$encolher, $meio, $escala) {
+            if (!is_array($o)) {
+                return $o;
+            }
+            if (isset($o['tipo'], $o['valor']) && isset($escala[$o['tipo']]) && (float)$o['valor'] > 0) {
+                $o['valor'] = $meio((float)$o['valor'] * $escala[$o['tipo']]);
+            }
+            foreach ($o as $k => $v) {
+                if (is_array($v)) {
+                    $o[$k] = $encolher($v);
+                }
+            }
+            return $o;
+        };
+        $pdo->exec('ALTER TABLE carta_ajustes MODIFY antes DECIMAL(6,1) NOT NULL, MODIFY depois DECIMAL(6,1) NOT NULL');
+        $pdo->exec('ALTER TABLE atualizacao_itens MODIFY antes DECIMAL(6,1) NOT NULL, MODIFY depois DECIMAL(6,1) NOT NULL');
+        foreach (['carta_ajustes', 'atualizacao_itens'] as $tb) {
+            $pdo->exec("UPDATE $tb SET antes = LEAST(5, GREATEST(0.5, antes / 2)), depois = LEAST(5, GREATEST(0.5, depois / 2)) WHERE campo = 'golpe_valor'");
+        }
+        foreach ($pdo->query('SELECT id, habilidade FROM cartas WHERE criada_admin = 1 AND habilidade IS NOT NULL')->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $h = json_decode((string)$r['habilidade'], true);
+            if (is_array($h) && ($h['efeito'] ?? '') === 'bonus' && (float)($h['valor'] ?? 0) > 0) {
+                $h['valor'] = $meio((float)$h['valor'] / 2);
+                $pdo->prepare('UPDATE cartas SET habilidade = ? WHERE id = ?')->execute([json_encode($h, JSON_UNESCAPED_UNICODE), $r['id']]);
+            }
+        }
+        foreach ($pdo->query('SELECT anime, dados FROM historia_ajustes')->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $dd = json_decode((string)$r['dados'], true);
+            if (is_array($dd)) {
+                $pdo->prepare('UPDATE historia_ajustes SET dados = ? WHERE anime = ?')->execute([json_encode($encolher($dd), JSON_UNESCAPED_UNICODE), $r['anime']]);
+            }
+        }
+        foreach ($pdo->query('SELECT id, regras FROM evento_chefes WHERE regras IS NOT NULL')->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $rg = json_decode((string)$r['regras'], true);
+            if (is_array($rg)) {
+                $pdo->prepare('UPDATE evento_chefes SET regras = ? WHERE id = ?')->execute([json_encode($encolher($rg), JSON_UNESCAPED_UNICODE), $r['id']]);
+            }
+        }
+        echo "Bônus em % limitados a 5% (golpes do painel, ajustes de golpe, regras da História e dos chefes).\n";
+    }
     if (!in_array('perfeitas', $pdo->query('SHOW COLUMNS FROM perfil_stats')->fetchAll(PDO::FETCH_COLUMN), true)) { // conquista Vitória perfeita
         $pdo->exec('ALTER TABLE perfil_stats ADD COLUMN perfeitas INT NOT NULL DEFAULT 0');
     }

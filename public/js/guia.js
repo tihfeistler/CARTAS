@@ -25,7 +25,7 @@ function guiaSecoes() {
       <p>Clique em qualquer carta (ou no ⤢) para vê-la grande, com golpe, elemento e versões.</p>`],
     ['energia', '⚡', 'Energia e golpes', `
       <p>Cada carta tem um <b>golpe próprio</b>, com nome do personagem. Tipos de efeito:</p>
-      <ul><li><b>Bônus</b>: +% no atributo escolhido (de 3% a ${k.golpe_max || 10}%).</li><li><b>Espiar</b>: mostra a carta do rival antes de escolher.</li>
+      <ul><li><b>Bônus</b>: +% no atributo escolhido (de 1,5% a ${String(k.golpe_max || 5).replace('.', ',')}%).</li><li><b>Espiar</b>: mostra a carta do rival antes de escolher.</li>
         <li><b>Trocar</b>: manda a carta para o fim do monte e puxa a próxima.</li><li><b>Foco</b>: ignora o elemento e o poder de Mestre do rival.</li>
         <li><b>Escudo</b>: se perder, a carta volta para o seu monte.</li></ul>
       <p>O golpe custa <b>energia</b>. Ela começa em ${en.inicial ?? 1}, sobe +1 a cada ${k.energia_cada || 2} rodadas para os dois e vai até ${en.maximo ?? 5}.

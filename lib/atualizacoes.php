@@ -95,7 +95,7 @@ function atu_planejar(int $id, string $carta, array $novos, string $motivo): int
         if (!array_key_exists($campo, $atual)) {
             falhar("Campo desconhecido: $campo.");
         }
-        $valor = (int)$valor;
+        $valor = aj_num($campo, $valor);
         [$min, $max] = aj_limites($campo);
         if ($valor < $min || $valor > $max) {
             falhar("Valor fora do limite em $campo ($min a $max).");
@@ -133,8 +133,8 @@ function atu_itens(int $id): array
 {
     $st = db()->prepare('SELECT * FROM atualizacao_itens WHERE atualizacao_id = ? ORDER BY carta_id, id');
     $st->execute([$id]);
-    return array_map(fn($i) => ['id' => (int)$i['id'], 'carta' => $i['carta_id'], 'campo' => $i['campo'], 'antes' => (int)$i['antes'],
-        'depois' => (int)$i['depois'], 'motivo' => $i['motivo']], $st->fetchAll());
+    return array_map(fn($i) => ['id' => (int)$i['id'], 'carta' => $i['carta_id'], 'campo' => $i['campo'], 'antes' => aj_num($i['campo'], $i['antes']),
+        'depois' => aj_num($i['campo'], $i['depois']), 'motivo' => $i['motivo']], $st->fetchAll());
 }
 
 /** Aplica os ajustes de uma atualização (a data chegou ou o admin mandou aplicar agora). */
@@ -235,6 +235,6 @@ function atu_da_carta(string $carta): array
         JOIN atualizacoes a ON a.id = i.atualizacao_id WHERE i.carta_id = ? AND a.status IN ('rascunho', 'agendada') ORDER BY a.vigor, i.id");
     $st->execute([$carta]);
     return ['abertas' => array_map(fn($a) => ['id' => (int)$a['id'], 'titulo' => $a['titulo'], 'vigor' => (int)$a['vigor'], 'status' => $a['status']], $abertas),
-        'planejado' => array_map(fn($i) => ['id' => (int)$i['id'], 'campo' => $i['campo'], 'antes' => (int)$i['antes'], 'depois' => (int)$i['depois'],
+        'planejado' => array_map(fn($i) => ['id' => (int)$i['id'], 'campo' => $i['campo'], 'antes' => aj_num($i['campo'], $i['antes']), 'depois' => aj_num($i['campo'], $i['depois']),
             'motivo' => $i['motivo'], 'atualizacao' => (int)$i['atualizacao'], 'titulo' => $i['titulo'], 'vigor' => (int)$i['vigor'], 'status' => $i['status']], $st->fetchAll())];
 }

@@ -29,14 +29,14 @@ ok(count(ha_lista()['anime']) >= 70, 'a aba lista os animes da História');
 ok(recusa(fn() => ha_salvar('Anime Que Não Existe', ['regras' => [['tipo' => 'energia', 'valor' => 0, 'nome' => 'Teste']]], 1)), 'anime desconhecido é recusado');
 ok(recusa(fn() => ha_salvar($anime, ['regras' => [['tipo' => 'xyz', 'valor' => 1, 'nome' => 'Teste']]], 1)), 'tipo de regra inválido é recusado');
 ok(recusa(fn() => ha_salvar($anime, ['regras' => [['tipo' => 'bonus', 'atributo' => '', 'valor' => 5, 'nome' => 'Teste']]], 1)), 'bônus sem atributo é recusado');
-ok(recusa(fn() => ha_salvar($anime, ['regras' => [['tipo' => 'casa', 'valor' => 150, 'nome' => 'Teste']]], 1)), 'valor acima de 100 é recusado');
+ok(recusa(fn() => ha_salvar($anime, ['regras' => [['tipo' => 'casa', 'valor' => 6, 'nome' => 'Teste']]], 1)), 'valor acima de 5% é recusado');
 ok(recusa(fn() => ha_salvar($anime, ['regras' => []], 1)), 'sem regra é recusado');
 
 ha_salvar($anime, ['intro' => 'Intro de teste.', 'derrota' => 'Derrota de teste.',
-    'regras' => [['tipo' => 'bonus', 'atributo' => 'velocidade', 'valor' => 12, 'nome' => 'Teste ki']]], 1);
+    'regras' => [['tipo' => 'bonus', 'atributo' => 'velocidade', 'valor' => 3.5, 'nome' => 'Teste ki']]], 1);
 $h = hist_dados($anime);
 ok($h['intro'] === 'Intro de teste.' && $h['derrota'] === 'Derrota de teste.', 'intro e derrota novas valem');
-ok(count($h['regras']) === 1 && $h['regras'][0]['valor'] === 12 && $h['regras'][0]['atributo'] === 'velocidade', 'regra nova vale');
+ok(count($h['regras']) === 1 && $h['regras'][0]['valor'] === 3.5 && $h['regras'][0]['atributo'] === 'velocidade', 'regra nova vale');
 ok(in_array($anime, db()->query('SELECT anime FROM historia_ajustes')->fetchAll(PDO::FETCH_COLUMN), true), 'ajuste guardado no banco');
 
 ha_padrao($anime);

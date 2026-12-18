@@ -117,7 +117,7 @@ async function entrar() {
     DADOS.bonus = c.bonus_elemento;
     DADOS.bonus_estrela = c.bonus_estrela;
     DADOS.lista_elementos = c.elementos;
-    DADOS.golpe_max = c.golpe_max || 10;
+    DADOS.golpe_max = c.golpe_max || 5;
     c.cartas.forEach((k) => (S.cartas[k.id] = k));
   }
   S.tutorialFeito = !!j.tutorial_feito;

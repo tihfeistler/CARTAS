@@ -71,7 +71,7 @@ function admin_carta(array $in): array
     }
     $hab = ['nome' => admin_texto($h['nome'] ?? '', 40, 'nome do golpe'), 'efeito' => $ef, 'custo' => max(1, min(5, (int)($h['custo'] ?? 1)))];
     if ($ef === 'bonus') {
-        $hab['valor'] = max(1, min((int)(config('golpe_max') ?? 10), (int)($h['valor'] ?? 5)));
+        $hab['valor'] = max(0.5, regras_pct($h['valor'] ?? 3, regras_dados()['golpe_max'])); // de 0,5 em 0,5, até 5%
     }
     $titulo = admin_texto($in['titulo'] ?? '', 80, 'anime');
     $vis = an_visual($titulo); // cores, emblema e 6º atributo do anime (ou da parte criada no painel)

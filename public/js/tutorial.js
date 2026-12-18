@@ -233,7 +233,7 @@ function coachTutorial(p, g, momento) {
     passo = 3;
     titulo = 'O golpe';
     if (S.partida && S.partida.armada) {
-      txt = `<b>Golpe ativado!</b> O ${esc(h.nome)} soma <b>+${h.valor}%</b> no atributo que você escolher agora. Escolha um atributo para ver o bônus entrar no valor.`;
+      txt = `<b>Golpe ativado!</b> O ${esc(h.nome)} soma <b>+${fmt(h.valor)}%</b> no atributo que você escolher agora. Escolha um atributo para ver o bônus entrar no valor.`;
       alvo('#minha-carta .carta');
     } else if (h && h.pode) {
       txt = `Embaixo da carta fica o <b>golpe</b> do personagem: <b>${esc(h.nome)}</b>. Ele custa ${h.custo} ⚡ e só pode ser usado <b>uma vez por partida</b> por esta carta.

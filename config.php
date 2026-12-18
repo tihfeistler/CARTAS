@@ -21,7 +21,9 @@ $config = [
         'max' => 50,
         'custo' => ['comum' => 1, 'incomum' => 2, 'rara' => 3, 'epica' => 5, 'lendaria' => 8, 'mitica' => 10, 'divina' => 12],
     ],
-    'golpe_max' => 10,  // teto do bônus % de um golpe (golpes acima disso são cortados)
+    // Regra do Tiago (18/12): nenhum bônus em % passa de 5% (o mais forte de todos é 5%, vale quebrado como 3,5%).
+    // Golpes vão de 1,5% a 5%; a vantagem de elemento (bonus_elemento no data/cartas.json) é 2%.
+    'golpe_max' => 5,  // teto do bônus % de um golpe (golpes acima disso são cortados; nunca acima de 5)
     // ----- Equilíbrio (painel › Estatísticas › Alertas): quando uma carta, golpe ou bônus acende alerta.
     // A carta é comparada com a média da PRÓPRIA raridade (uma comum não precisa vencer 50%), e só acende
     // quando a diferença passa da margem mesmo contando a sorte (intervalo de confiança de 95%).

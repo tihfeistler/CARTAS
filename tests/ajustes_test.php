@@ -50,15 +50,15 @@ $orig = valores($id);
 $atr = 'forca';
 $v0 = (int)$orig['v'][$atr];
 $novo = $v0 > 50 ? $v0 - 4 : $v0 + 4;
-$golpe0 = (int)$orig['h']['valor'];
-$gmax = (int)(config('golpe_max') ?? 10);
-$golpeNovo = $golpe0 > 1 ? $golpe0 - 1 : 2;
+$golpe0 = (float)$orig['h']['valor'];
+$gmax = 5.0; // regra do Tiago (18/12): nenhum bônus passa de 5%
+$golpeNovo = $golpe0 > 1 ? $golpe0 - 0.5 : 2.5; // golpe anda de 0,5 em 0,5 (vale 3,5%)
 
 ok(!chamar($jog, 'admin', 'ajustar', ['carta' => $id, 'valores' => [$atr => $novo]])['ok'], 'conta comum não ajusta');
 
 $r = chamar($adm, 'admin', 'ajustes', null, ['carta' => $id]);
-ok($r['ok'] && $r['atual'][$atr] === $v0 && $r['atual']['golpe_valor'] === $golpe0, 'mostra os valores atuais (atributo e golpe)');
-ok($r['limites']['golpe_valor'] === [1, $gmax], 'limite do golpe = golpe_max');
+ok($r['ok'] && $r['atual'][$atr] === $v0 && (float)$r['atual']['golpe_valor'] === $golpe0, 'mostra os valores atuais (atributo e golpe)');
+ok(array_map('floatval', $r['limites']['golpe_valor']) === [0.5, $gmax], 'limite do golpe: de 0,5 a 5%');
 
 ok(!chamar($adm, 'admin', 'ajustar', ['carta' => $id, 'valores' => [$atr => 150]])['ok'], 'recusa atributo acima de 99');
 ok(!chamar($adm, 'admin', 'ajustar', ['carta' => $id, 'valores' => ['golpe_valor' => $gmax + 1]])['ok'], 'recusa golpe acima do teto');
@@ -80,7 +80,7 @@ $r = chamar($adm, 'admin', 'ajustar', ['carta' => $id, 'valores' => [$atr => $no
 ok($r['ok'] && $r['mudou'] === 2, 'salva 2 mudanças');
 ok(($r['atual'][$atr] ?? null) === $novo, 'devolve os valores novos');
 $x = valores($id);
-ok((int)$x['v'][$atr] === $novo && (int)$x['h']['valor'] === $golpeNovo, 'carta mudou no banco');
+ok((int)$x['v'][$atr] === $novo && (float)$x['h']['valor'] === $golpeNovo, 'carta mudou no banco (golpe quebrado)');
 $cat = array_values(array_filter(catalogo(), fn($c) => $c['id'] === $id))[0] ?? null;
 ok($cat && (int)$cat['valores'][$atr] === $novo, 'catálogo do jogo já usa o valor novo');
 
@@ -108,7 +108,7 @@ ok(!chamar($adm, 'admin', 'desfazer_ajuste', ['id' => $ids[1]])['ok'], 'não des
 // instalar.php recarrega o cartas.json e reaplica os ajustes
 exec('php ' . escapeshellarg(__DIR__ . '/../instalar.php'), $saida);
 $x = valores($id);
-ok((int)$x['v'][$atr] === $novo + 1 && (int)$x['h']['valor'] === $golpeNovo, 'instalar.php mantém os ajustes');
+ok((int)$x['v'][$atr] === $novo + 1 && (float)$x['h']['valor'] === $golpeNovo, 'instalar.php mantém os ajustes');
 
 ok(chamar($adm, 'admin', 'desfazer_ajuste', ['id' => $ids[0]])['ok'], 'desfaz o mais novo');
 ok((int)valores($id)['v'][$atr] === $novo, 'volta ao valor do 1º ajuste');
@@ -117,7 +117,7 @@ ok(chamar($adm, 'admin', 'desfazer_ajuste', ['id' => $ids[1]])['ok'], 'desfaz o 
 $g = array_values(array_filter($h, fn($a) => $a['campo'] === 'golpe_valor'))[0];
 ok(chamar($adm, 'admin', 'desfazer_ajuste', ['id' => $g['id']])['ok'], 'desfaz o golpe');
 $x = valores($id);
-ok((int)$x['v'][$atr] === $v0 && (int)$x['h']['valor'] === $golpe0, 'carta voltou ao original');
+ok((int)$x['v'][$atr] === $v0 && (float)$x['h']['valor'] === $golpe0, 'carta voltou ao original');
 exec('php ' . escapeshellarg(__DIR__ . '/../instalar.php'));
 ok((int)valores($id)['v'][$atr] === $v0, 'desfeito não é reaplicado pelo instalar.php');
 
