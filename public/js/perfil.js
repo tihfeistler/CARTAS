@@ -15,16 +15,24 @@ function desenharPerfil(p) {
   const fav = p.cartas.mais_usadas[0];
   const craque = p.cartas.mais_vencem[0];
   const nivelTxt = (c, l) => l.rotulo || `${l.meta.toLocaleString('pt-BR')}`;
+  const vit = p.vitrine || { cartas: [] };
+  const ar = vit.arena;
   tela.innerHTML = `<section class="perfil-tela">
-    <div class="painel pf-topo">
-      <div class="pf-avatar" ${p.proprio ? 'data-ir="loja/avatar" title="Trocar o avatar" style="cursor:pointer"' : ''}>${avatarHTML(p.avatar, p.nome, 'av-fill')}</div>
-      <div class="pf-nome"><h2>${esc(p.nome)}</h2><small>Jogando desde ${dataBR(p.desde)}</small>
-        <span class="pf-div div-${d.id}">${d.icone} ${esc(d.rotulo || d.nome)} · ${n.pontos} pts</span>
-        <span class="pf-medalhas" title="Medalhas das conquistas">${Object.values(p.medalhas || {}).filter((m) => m.qtd).map((m) => `<i>${m.icone}<b>${m.qtd}</b></i>`).join('')}
-          <small>🏅 ${p.conquistas_pontos || 0} pontos de conquista</small></span>
-        ${p.amizade ? `<span class="pf-amizade">${{ nenhuma: '<button class="principal" id="pf-amigo">➕ Adicionar amigo</button>',
-          amigo: '<span class="ok">🤝 Vocês são amigos</span>', enviado: '<span class="sub">⏳ Pedido de amizade enviado</span>',
-          recebido: '<button class="principal" id="pf-amigo">✅ Aceitar pedido de amizade</button>' }[p.amizade]}</span>` : ''}</div>
+    <div class="lb-hero partida-mini pf-hero" ${ar ? `data-arena="${esc(ar.id)}"` : ''} ${ar && ar.imagem ? `style="background-image:url('${esc(ar.imagem)}')"` : ''}>
+      <div class="lb-jogador pf-jogador">
+        <div class="pf-avatar" ${p.proprio ? 'data-ir="loja/avatar" title="Trocar o avatar" style="cursor:pointer"' : ''}>${avatarHTML(p.avatar, p.nome, 'av-fill')}</div>
+        <div class="pf-nome"><h2>${esc(p.nome)}</h2><small>Jogando desde ${dataBR(p.desde)}</small>
+          <span class="lb-div d-${d.id}">${d.icone} ${esc(d.rotulo || d.nome)} · ${n.pontos} pts</span>
+          <span class="pf-medalhas" title="Medalhas das conquistas">${Object.values(p.medalhas || {}).filter((m) => m.qtd).map((m) => `<i>${m.icone}<b>${m.qtd}</b></i>`).join('')}
+            <small>🏅 ${p.conquistas_pontos || 0} pontos de conquista</small></span>
+          ${p.amizade ? `<span class="pf-amizade">${{ nenhuma: '<button class="principal" id="pf-amigo">➕ Adicionar amigo</button>',
+            amigo: '<span class="ok">🤝 Vocês são amigos</span>', enviado: '<span class="sub">⏳ Pedido de amizade enviado</span>',
+            recebido: '<button class="principal" id="pf-amigo">✅ Aceitar pedido de amizade</button>' }[p.amizade]}</span>` : ''}</div>
+      </div>
+      <div class="lb-vitrine">
+        <div class="lb-leque">${[0, 1, 2].map((i) => capaCarta(S.cartas[vit.cartas[i]] || null, ['esq', 'meio', 'dir'][i])).join('')}</div>
+        ${p.proprio ? '<button class="lb-vit-bt" id="pf-vit-bt" title="Escolher a arena do fundo e as 3 cartas. É o que os outros jogadores veem aqui e o que aparece na tela Jogar.">🖼️ Minha vitrine</button>' : ''}
+      </div>
       <div class="lobby-stats pf-nums">
         <span><b>${n.jogos}</b>partidas</span><span><b>${n.vitorias}</b>vitórias</span><span><b>${n.derrotas}</b>derrotas</span>
         <span><b>${n.aproveitamento}%</b>aproveitamento</span><span><b>${n.melhor_sequencia}</b>melhor sequência</span>
@@ -66,6 +74,8 @@ function desenharPerfil(p) {
       telaPerfil();
     } catch (e) { aviso(e.message); }
   }));
+  const bv = $('#pf-vit-bt');
+  if (bv) bv.onclick = () => janelaVitrine(() => telaPerfil());
   const ba = $('#pf-amigo');
   if (ba) ba.onclick = async () => {
     ba.disabled = true;
@@ -124,4 +134,96 @@ function desenharConquistas(p) {
   const b = $('#pf-resgatar');
   if (b) b.onclick = () => resgatar(b, '');
   el.querySelectorAll('[data-cq-pegar]').forEach((x) => (x.onclick = () => resgatar(x, x.dataset.cqPegar)));
+}
+
+// ---------- "Minha vitrine": o herói da tela Jogar, que também é o topo do perfil ----------
+// Escolha por vaga [esquerda, centro, direita]; vaga livre = a carta do deck ativo (capa no centro, as mais fortes dos lados),
+// sem repetir uma carta já escolhida. Mesma regra do servidor (pf_vitrine).
+function vitrineTres(esc, padrao, todas) {
+  const cartas = (esc && esc.cartas) || [null, null, null];
+  const usadas = cartas.filter(Boolean);
+  let sobra = (todas || []).filter((id) => id && !usadas.includes(id));
+  return [0, 1, 2].map((i) => {
+    let id = cartas[i];
+    if (!id) {
+      id = padrao[i] && !usadas.includes(padrao[i]) ? padrao[i] : sobra[0];
+      usadas.push(id);
+      sobra = sobra.filter((x) => x !== id);
+    }
+    return id || null;
+  });
+}
+
+async function janelaVitrine(depois) {
+  let j;
+  try { j = await api('conta', 'vitrine', { _get: {} }); } catch (e) { return aviso(e.message); }
+  let arena = j.vitrine.escolha.arena || '';
+  const vagas = [...j.vitrine.escolha.cartas];
+  let vaga = Math.max(0, vagas.indexOf(null)) ; // a vaga que recebe a próxima carta clicada
+  const ordem = ['divina', 'mitica', 'lendaria', 'epica', 'rara', 'incomum', 'comum'];
+  const minhas = j.opcoes.cartas.filter((id) => S.cartas[id])
+    .sort((x, y) => ordem.indexOf(S.cartas[x].raridade) - ordem.indexOf(S.cartas[y].raridade) || S.cartas[x].nome.localeCompare(S.cartas[y].nome));
+  let busca = '';
+  const arenaMini = (a) => (a ? `<div class="vis-arena partida-mini${semDesenho(a) ? ' sem-desenho' : ''}" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : semDesenho(a) ? `style="background:${fundoReserva(a, 'arena')}"` : ''}><span>${esc(a.icone)}</span></div>`
+    : '<div class="vis-arena aleatoria"><span>🃏</span></div>');
+  const div = document.createElement('div');
+  div.id = 'dkv-janela';
+  div.className = 'vit-janela';
+  document.body.appendChild(div);
+  document.body.classList.add('sem-rolar');
+  const fechar = () => { div.remove(); document.body.classList.remove('sem-rolar'); document.removeEventListener('keydown', esc_); };
+  const esc_ = (e) => { if (e.key === 'Escape') fechar(); };
+  document.addEventListener('keydown', esc_);
+  const NOMES = ['Esquerda', 'Centro', 'Direita'];
+  const desenhar = () => {
+    const filtro = busca ? minhas.filter((id) => `${S.cartas[id].nome} ${S.cartas[id].titulo} ${S.cartas[id].versao || ''}`.toLowerCase().includes(busca)) : minhas;
+    div.innerHTML = `<div class="dkv-caixa vit-caixa">
+      <div class="dke-topo"><h3>🖼️ Minha vitrine</h3><button class="dke-x" data-vit-fechar title="Fechar">✕</button></div>
+      <p class="sub">É o topo da tela Jogar e do seu perfil: quem abrir o seu perfil vê este fundo e estas 3 cartas. Não muda a arena das partidas.</p>
+      <h4>Fundo</h4>
+      <div class="visuais-grade dkv-grade vit-arenas">
+        <button class="vis-item dkv-op ${arena === '' ? 'usando' : ''}" data-vit-arena="">${arenaMini(null)}<b>A do deck</b><small>a arena do deck em uso</small>${arena === '' ? '<span class="ok">✓ Escolhida</span>' : ''}</button>
+        ${j.opcoes.arenas.map((a) => `<button class="vis-item dkv-op ${a.id === arena ? 'usando' : ''}" data-vit-arena="${esc(a.id)}">${arenaMini(a)}<b>${esc(a.nome)}</b>${a.anime ? `<small>${esc(a.anime)}</small>` : ''}${a.id === arena ? '<span class="ok">✓ Escolhida</span>' : ''}</button>`).join('')}
+      </div>
+      <h4>As 3 cartas <small class="sub">clique numa vaga e depois numa carta · vaga vazia = carta do deck</small></h4>
+      <div class="vit-vagas">${vagas.map((id, i) => `<div class="vit-vaga ${i === vaga ? 'ativa' : ''}" data-vit-vaga="${i}">
+        <small>${NOMES[i]}</small>${id && S.cartas[id] ? capaCarta(S.cartas[id]) : '<div class="lb-carta vazia"><span>+</span></div>'}
+        ${id ? `<button class="bt-txt" data-vit-tirar="${i}">✕ tirar</button>` : '<i class="sub">do deck</i>'}</div>`).join('')}</div>
+      <input class="vit-busca" placeholder="🔍 Procurar carta da sua coleção" value="${esc(busca)}">
+      <div class="vit-cartas">${filtro.slice(0, 120).map((id) => `<button class="vit-op r-${esc(S.cartas[id].raridade)} ${vagas.includes(id) ? 'usada' : ''}" data-vit-carta="${esc(id)}" title="${esc(S.cartas[id].nome)}${S.cartas[id].versao ? ' · ' + esc(S.cartas[id].versao) : ''}">
+        ${miniCarta(S.cartas[id])}<span>${esc(S.cartas[id].nome)}</span></button>`).join('') || '<p class="sub">Nenhuma carta com esse nome.</p>'}</div>
+      ${filtro.length > 120 ? `<p class="sub">Mostrando 120 de ${filtro.length}. Procure pelo nome para achar as outras.</p>` : ''}
+      <div class="vit-rodape"><button data-vit-fechar>Cancelar</button><button class="principal" id="vit-salvar">💾 Salvar vitrine</button></div>
+    </div>`;
+    const bi = div.querySelector('.vit-busca');
+    bi.oninput = () => { busca = bi.value.trim().toLowerCase(); const pos = bi.selectionStart; desenhar(); const n = div.querySelector('.vit-busca'); n.focus(); n.setSelectionRange(pos, pos); };
+  };
+  div.onclick = async (e) => {
+    if (e.target === div || e.target.closest('[data-vit-fechar]')) return fechar();
+    const t = e.target.closest('[data-vit-tirar]');
+    if (t) { vagas[+t.dataset.vitTirar] = null; vaga = +t.dataset.vitTirar; return desenhar(); }
+    const a = e.target.closest('[data-vit-arena]');
+    if (a) { arena = a.dataset.vitArena; return desenhar(); }
+    const v = e.target.closest('[data-vit-vaga]');
+    if (v) { vaga = +v.dataset.vitVaga; return desenhar(); }
+    const c = e.target.closest('[data-vit-carta]');
+    if (c) {
+      const id = c.dataset.vitCarta;
+      const ja = vagas.indexOf(id);
+      if (ja >= 0) vagas[ja] = null; // a mesma carta muda de lugar
+      vagas[vaga] = id;
+      const livre = vagas.indexOf(null);
+      vaga = livre >= 0 ? livre : (vaga + 1) % 3;
+      return desenhar();
+    }
+    if (e.target.closest('#vit-salvar')) {
+      try {
+        await api('conta', 'salvar_vitrine', { arena, cartas: vagas });
+        fechar();
+        aviso('Vitrine salva! É o que aparece no seu perfil.', 'ok');
+        if (depois) depois();
+      } catch (er) { aviso(er.message); }
+    }
+  };
+  desenhar();
 }

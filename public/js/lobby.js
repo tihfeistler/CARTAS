@@ -44,6 +44,7 @@ function telaLobby() {
           <label>🃏 Deck <select id="lb-deck"></select></label>
           <button class="discreto" data-ir="deck" title="Montar e editar os decks">✏️</button>
         </div>
+        <button class="lb-vit-bt" id="lb-vit-bt" title="Escolher a arena do fundo e as 3 cartas daqui. É o que aparece no seu perfil para os outros jogadores.">🖼️ Minha vitrine</button>
         <small id="lb-deck-info" class="lb-deck-info"></small>
       </div>
       <div class="lb-acao" id="lb-acao"></div>
@@ -92,6 +93,7 @@ function telaLobby() {
   tela.querySelectorAll('[data-modo]').forEach((b) => (b.onclick = () => escolher(b.dataset.modo)));
   tela.querySelectorAll('[data-tutorial]').forEach((b) => (b.onclick = () => comecarTutorial(b)));
   escolher(modo);
+  $('#lb-vit-bt').onclick = () => janelaVitrine(() => novidadesLobby().then((j) => j && lobbyDados(j)));
   novidadesLobby().then((j) => j && lobbyDados(j));
 }
 
@@ -113,6 +115,7 @@ function lobbyDados(j) {
     hero.dataset.arena = a.id;
     if (a.imagem) hero.style.backgroundImage = `url("${a.imagem}")`;
   }
+  S.vitrine = j.vitrine || null;
   S.lobbyDecks = j.decks;
   desenharDeckLobby(j.decks);
   if (localStorage.getItem('modo_lobby') === 'treino') acaoLobby('treino');
@@ -127,7 +130,7 @@ function desenharDeckLobby(dk) {
   const ids = (ativo?.cartas || []).filter((id) => S.cartas[id]);
   const forca = (id) => S.atributos.reduce((s, a) => s + (S.cartas[id].valores?.[a.id] || 0), 0);
   const outras = ids.filter((id) => id !== ativo.capa).sort((x, y) => forca(y) - forca(x));
-  const tres = [outras[0], ativo.capa, outras[1]].map((id) => (id ? S.cartas[id] : null));
+  const tres = vitrineTres(S.vitrine, [outras[0], ativo?.capa, outras[1]], [ativo?.capa, ...outras]).map((id) => (id ? S.cartas[id] : null));
   $('#lb-leque').innerHTML = tres.map((c, i) => capaCarta(c, ['esq', 'meio', 'dir'][i])).join('');
   $('#lb-deck-info').textContent = ativo ? `${ids.length} cartas · força ${ativo.forca}` : '';
   $('#lb-deck').onchange = async (e) => {

@@ -110,6 +110,18 @@ api(function (string $acao, array $in, string $metodo) {
             $perfil['amizade'] = !$rel ? 'nenhuma' : ($rel['status'] === 'aceito' ? 'amigo' : ($rel['de'] === $eu ? 'enviado' : 'recebido'));
             return ['perfil' => $perfil];
 
+        case 'salvar_vitrine': // "Minha vitrine": arena de fundo do perfil e até 3 cartas expostas
+            if ($metodo !== 'POST') {
+                falhar('Use POST.', 405);
+            }
+            $uid = usuario_id();
+            return ['vitrine' => pf_salvar_vitrine($uid, (string)($in['arena'] ?? ''), (array)($in['cartas'] ?? [])),
+                'opcoes' => pf_vitrine_opcoes($uid)];
+
+        case 'vitrine': // para a janela "Minha vitrine"
+            $uid = usuario_id();
+            return ['vitrine' => pf_vitrine($uid), 'opcoes' => pf_vitrine_opcoes($uid)];
+
         case 'resgatar_conquista':
             if ($metodo !== 'POST') {
                 falhar('Use POST.', 405);
@@ -124,4 +136,4 @@ api(function (string $acao, array $in, string $metodo) {
             return rq_tela(usuario_id());
     }
     falhar('Ação desconhecida.', 404);
-}, ['eu', 'perfil', 'ranking']);
+}, ['eu', 'perfil', 'ranking', 'vitrine']);

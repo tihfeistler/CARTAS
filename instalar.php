@@ -60,6 +60,9 @@ try {
     if (!in_array('jogos_temporada', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN jogos_temporada INT NOT NULL DEFAULT 0');
     }
+    if (!in_array('vitrine_arena', $colsU, true)) { // "Minha vitrine" do perfil: arena de fundo e até 3 cartas
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN vitrine_arena VARCHAR(30) NULL, ADD COLUMN vitrine_cartas VARCHAR(255) NULL');
+    }
     if (!in_array('tutorial_feito', $colsU, true)) {
         $pdo->exec('ALTER TABLE usuarios ADD COLUMN tutorial_feito TINYINT(1) NOT NULL DEFAULT 0');
     }

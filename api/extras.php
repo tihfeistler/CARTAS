@@ -24,7 +24,9 @@ api(function (string $acao, array $in, string $metodo) {
             return ['eventos' => eventos_ativos(), 'presentes' => presentes_novos($uid), 'missoes_prontas' => $prontas, 'destaque' => dq_atual(), 'conquistas_prontas' => pf_prontas($uid),
                 // para o lobby: divisão, decks, arena do fundo e missões do dia
                 'divisao' => rq_divisao((int)usuario($uid)['pontos']), 'decks' => dk_resposta($uid),
-                'arena' => visual_arena_partida($uid, (int)date('Ymd'), 0),
+                // arena do fundo: a da "Minha vitrine", senão a do deck/Loja
+                'arena' => ($vit = pf_vitrine_escolha($uid))['arena'] !== null ? (visual_itens('arena')[$vit['arena']] ?? null) : visual_arena_partida($uid, (int)date('Ymd'), 0),
+                'vitrine' => $vit,
                 'passe' => (function () use ($uid) {
                     require_once __DIR__ . '/../lib/passe.php';
                     $ps = ps_tela($uid);

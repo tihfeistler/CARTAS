@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   arena VARCHAR(30) NOT NULL DEFAULT 'aleatoria', -- fundo da partida escolhido (visual)
   verso VARCHAR(30) NOT NULL DEFAULT 'kame',  -- costas das cartas escolhidas (visual)
   avatar VARCHAR(50) NOT NULL DEFAULT 'inicial',  -- bolinha do perfil: inicial, item da Loja ou carta:<id>
+  vitrine_arena VARCHAR(30) NULL,       -- "Minha vitrine": arena de fundo do perfil (NULL = sem fundo)
+  vitrine_cartas VARCHAR(255) NULL,     -- "Minha vitrine": até 3 cartas expostas no perfil (JSON)
   capita_ganha TINYINT(1) NOT NULL DEFAULT 0,
   tutorial_feito TINYINT(1) NOT NULL DEFAULT 0, -- já terminou o tutorial (o prêmio é pago uma vez)  -- já escolheu a Capitã de boas-vindas
   capita_opcoes VARCHAR(255) NULL,  -- as 3 Capitãs sorteadas para escolher (JSON)
