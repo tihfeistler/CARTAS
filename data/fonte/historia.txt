@@ -1423,3 +1423,563 @@ hikaru-kamiki | Eu dou valor à vida dos outros... tirando-a. | Ai... você bril
 + forte 10 | Estrela Negra
 chefe: -
 + invertido inteligencia | Mentira é Amor
+
+# Tokyo Revengers
+final: O futuro finalmente muda de verdade: ninguém da Toman morre, e Mikey sorri como antes. O Invencível Mikey entrega a você a carta dele, sabendo que você também pulou no tempo para salvar os amigos.
+== O Salto no Tempo | Um homem de 26 anos é empurrado nos trilhos e acorda doze anos no passado, no meio de uma briga de gangues.
+takemichi-hanagaki | Eu sou o chorão da gangue. Mas eu não vou fugir! | Eu perdi de novo... mas não vou desistir!
+ken-ryuguji | Eu sou o vice da Toman. Ninguém mexe com o Mikey. | Hm. Você tem coragem.
++ bonus forca 12 | Draken
+== A Batalha de Halloween | A Valhalla quer guerra com a Toman. Um velho amigo do fundador está do outro lado.
+kazutora-hanemiya | Eu sou o vilão desta história. Sempre fui. | Baji... me perdoa.
+keisuke-baji | Eu sou da Toman até morrer! Mesmo do outro lado! | Hehe... Chifuyu, cuida deles.
++ sem_efeito escudo | Lealdade
+chifuyu-matsuno | Eu vou ser o seu parceiro, Takemichi! Mas primeiro, vamos treinar! | Hehe. Você é um bom parceiro.
+== Dragões Negros e Tenjiku | Uma gangue antiga renasce, e o irmão perdido de Mikey reúne um exército.
+hakkai-shiba | Eu tenho medo do meu irmão. Mas não de você. | Obrigado. Eu vou enfrentar ele.
+takashi-mitsuya | Eu costuro os uniformes. E protejo minhas irmãs. | Que estilo. Você é dos nossos.
+hajime-kokonoi | Dinheiro move gangues. Quanto você vale? | Você vale mais do que eu calculei.
++ invertido inteligencia | Financiador
+shuji-hanma | Eu só estou aqui pela diversão. Tédio mata. | Hehe... que divertido.
+tetta-kisaki | Eu planejei tudo. Até a sua derrota. | Não... o plano... era perfeito!
++ bonus inteligencia 15 | Mente do Plano
+izana-kurokawa | Eu sou o rei da Tenjiku. Mikey vai saber o que é perder. | Shinichiro... eu só queria uma família.
++ forte 10 | Rei de Tenjiku
+chefe: -
++ bonus forca 15 | Chute do Invencível
+
+# JoJo's Bizarre Adventure
+final: A Requiem dourada encerra o destino de Diavolo, e o sangue Joestar segue firme por gerações. Giorno Giovanna, que tem um sonho, entrega a você a carta dele.
+== Parte 1: Phantom Blood | Na Inglaterra vitoriana, um cavalheiro e seu irmão adotivo disputam tudo. Uma máscara de pedra muda a história.
+jonathan-joestar | Como cavalheiro, eu luto com honra! Hamon! | Um verdadeiro cavalheiro aceita a derrota.
++ elemento 20 | Hamon
+dio-brando | Eu rejeito minha humanidade, JoJo! | WRYYY! Ainda não acabou!
++ forte 8 | Máscara de Pedra
+== Parte 2 e 3: Battle Tendency e Stardust Crusaders | Um Joestar malandro enfrenta os Homens do Pilar. Décadas depois, o neto dele viaja para o Egito com um Stand.
+joseph-joestar | A sua próxima fala vai ser: "Eu vou te vencer!" | OH MY GOD! Você leu a minha estratégia!
++ sem_efeito espiar | Previsão de Fala
+kakyoin | Esmeralda Splash! Ninguém escapa das minhas esmeraldas. | Jotaro... deixei uma mensagem.
+polnareff | Silver Chariot é o Stand mais rápido! Vingança! | Merci... você é um verdadeiro amigo.
++ bonus velocidade 12 | Silver Chariot
+dio-brando-dio-parte-3 | ZA WARUDO! Toki wo tomare! | Impossível... eu, DIO?!
++ sem_efeito trocar | Tempo Parado
+jotaro-kujo | Yare yare daze... vamos terminar com isso. | Hm. Você não é ruim.
++ bonus forca 15 | Star Platinum
+== Parte 4 e 5: Diamond is Unbreakable e Golden Wind | Uma cidade tranquila esconde um serial killer. Depois, na Itália, um garoto quer ser chefe da máfia para mudá-la.
+josuke-higashikata | Não fala do meu cabelo! Crazy Diamond conserta tudo! | Ok, ok. Você é legal. Mas cuidado com o cabelo.
+kira-yoshikage | Eu só quero uma vida tranquila. Você está atrapalhando. | Minha vida tranquila... acabou.
++ invertido resistencia | Killer Queen
+bruno-bucciarati | Arrivederci! Sticky Fingers abre zíperes em tudo! | Giorno... continue o sonho.
+diavolo | King Crimson apaga o tempo. Só eu vejo o futuro. | Não... eu vou morrer de novo... e de novo...
++ forte 10 | King Crimson
+chefe: -
++ energia | Gold Experience Requiem
+
+# Black Clover
+final: Asta, o garoto sem magia, chega ao topo, e o Rei Mago Julius ri satisfeito. "Eu queria ver isso!", ele diz, e entrega a você a carta do Rei Mago.
+== Os Touros Negros | Dois órfãos sonham em ser Rei Mago. Um tem o grimório de quatro folhas; o outro, nenhuma magia.
+noelle-silva | Eu sou da realeza! Não vou perder para você! | Hmph! Não é que eu goste de você... só respeito!
++ elemento 20 | Magia de Água
+yuno | Eu vou ser Rei Mago antes do Asta. E antes de você. | Hm. Você é forte. Asta ia gostar de te ver.
++ bonus velocidade 12 | Espírito do Vento
+magna-swing | Eu sou da Touros Negros! Ninguém passa sem cara de mau! | Hah! Você tem cara de mau!
+luck-voltia | Hehe! Vamos lutar! Lutar é divertido! | Hehe! Mais uma vez!
++ elemento 20 | Relâmpago
+vanessa-enoteca | Ai, que preguiça... mas tá, fio vermelho do destino. | Hehe... ganhei um amigo.
++ sem_efeito trocar | Gato Vermelho
+charmy-pappitson | Comida! Se você ganhar, me dá comida! | Comida... cadê a comida?
+== Os Capitães | Os capitães dos esquadrões mostram por que são os melhores do Reino Clover.
+yami-sukehiro | Ultrapasse seus limites! Aqui e agora! | Hah. É assim que se faz.
++ forte 10 | Corte Dimensional
+mereoleona-vermillion | Eu não sou capitã! Mas sou mais forte que todos! | Hah! Não está mal, garoto!
++ bonus forca 12 | Leoa
+== O Reino Spade | O reino vizinho foi tomado por demônios. Um demônio sem magia luta ao lado de Asta.
+asta | Eu não tenho magia! Mas nunca desisto! | Hehe! Valeu! Vamos virar Rei Mago juntos!
++ sem_efeito foco | Antimagia
+liebe | Eu odeio os demônios. Agora, luto com o Asta. | Asta... você me deu um nome. Obrigado.
+asta-forma-demoniaca | (os chifres do demônio brilham) | (os chifres somem)
++ forte 10 | Forma Demoníaca
+chefe: -
++ bloqueio velocidade | Magia do Tempo
+
+# Haikyuu!!
+final: O apito final da partida contra Shiratorizawa toca, e o corvo que não podia voar levanta o troféu. Ushijima, a Águia do Norte, aceita a derrota de cabeça erguida e entrega a carta dele.
+== Karasuno | Um baixinho que pula alto e um levantador genial que ninguém aguenta precisam jogar juntos.
+tobio-kageyama | Eu sou o rei da quadra. Erros não são permitidos. | Hm. Você recebeu bem. Continue.
++ bonus inteligencia 12 | Levantamento Perfeito
+shoyo-hinata | Eu vou pular mais alto que todo mundo! | Hehe! Você é incrível! Joga de novo!
++ bonus velocidade 12 | Ataque Rápido
+ryunosuke-tanaka | Karasuno é forte! Ninguém subestima os corvos! | Tsc! Tá, você é bom!
+yu-nishinoya | O libero é o guardião! Nenhuma bola cai! | Hah! Essa bola caiu! Mas eu pego a próxima!
++ bonus resistencia 12 | Guardião
+asahi-azumane | Eu sou o ás. Eu preciso ser forte. | Obrigado... eu ainda vou ser o ás.
+daichi-sawamura | Como capitão, eu mantenho o time de pé. | Muito bem. Bem-vindo à quadra.
+kei-tsukishima | É só um clube de vôlei. Por que tanto esforço? | ...Talvez valha a pena se esforçar.
++ sem_efeito espiar | Leitura de Bloqueio
+== Os Rivais | Aoba Johsai, Nekoma, Fukurodani. Cada rival mostra um tipo diferente de genialidade.
+toru-oikawa | Eu não sou gênio. Por isso eu derroto gênios. | Hmph. Você tem talento... que raiva.
++ forte 8 | Saque Assassino
+tetsuro-kuroo | A Nekoma é feita para se conectar. Como sangue nas veias. | Hehe. A batalha do lixão foi boa.
+kenma-kozume | Isto é só um jogo. Eu gosto de jogos. | Ah... foi divertido. Kuro, ele é bom.
++ invertido inteligencia | Cérebro da Nekoma
+kotaro-bokuto | HEY HEY HEY! Ninguém para o Bokuto! | Ahhh! Modo deprimido... mas foi demais!
+chefe: -
++ bonus forca 15 | Canhão do Norte
+
+# Kuroko no Basket
+final: A Geração dos Milagres é superada, e a Seirin vence a Winter Cup. Aomine, o ás que achava que só ele podia vencer ele mesmo, sorri de novo e joga a carta dele para você.
+== Seirin | Um jogador invisível e um gigante do exterior entram para o time de basquete de uma escola nova.
+junpei-hyuga | Como capitão, eu acerto os arremessos decisivos! | Tsc... ainda vou acertar mais um.
+shun-izuki | Olho de águia. Eu vejo a quadra inteira. Trocadilho inclusive. | Hehe, que jogada!
++ sem_efeito espiar | Olho de Águia
+teppei-kiyoshi | Coração de ferro! Pela Seirin, eu jogo até no limite! | Hehe. Foi divertido. Vamos de novo.
+tetsuya-kuroko | Eu sou uma sombra. A sombra ajuda a luz a brilhar. | Você é uma luz forte.
++ bonus inteligencia 12 | Passe Invisível
+taiga-kagami | Eu vou derrotar a Geração dos Milagres! Começando por você! | Hah! Que jogo! De novo!
++ bonus forca 12 | Salto Meteoro
+== A Geração dos Milagres | Cinco gênios jogaram juntos no fundamental. Agora cada um está em uma escola diferente.
+ryota-kise | Eu copio qualquer jogada! Até a sua! | Ah... essa eu não consegui copiar!
++ sem_efeito trocar | Cópia Perfeita
+kazunari-takao | Olho de falcão! Eu passo para o Shin-chan! | Ahh, o Shin-chan vai ficar bravo!
+shintaro-midorima | Meu signo diz que hoje é meu dia. E eu sempre acerto. | ...O horóscopo errou. Apenas hoje.
++ bonus inteligencia 15 | Arremesso de Meia Quadra
+shogo-haizaki | Eu roubo jogadas. E roubo vitórias. | Tsc... você é chato.
+atsushi-murasakibara | Basquete é chato... mas eu não gosto de perder. | Hmph... me dá um doce.
++ bonus resistencia 15 | Gigante
+daiki-aomine | O único que pode me vencer sou eu mesmo. | Hah... finalmente alguém.
++ bonus velocidade 15 | Zona
+chefe: seijuro-akashi
+chefe_fala: Eu sou absoluto. Quem me desafia, se ajoelha. | Então... eu também posso perder.
++ sem_efeito espiar | Olho do Imperador
+
+# Code Geass
+final: O Réquiem de Zero termina como Lelouch planejou: todo o ódio do mundo some com ele. Suzaku, que agora carrega a máscara de Zero, entrega a você a carta dele, guardando o segredo.
+== O Poder do Rei | Um príncipe exilado recebe de uma bruxa um poder: dar qualquer ordem, uma vez, a qualquer pessoa.
+c-c | Fizemos um contrato. Agora me compre uma pizza. | Hm. Você é interessante. Mais que o Lelouch.
+kallen-kozuki | A Ordem dos Cavaleiros Negros luta pelo Japão! | Zero... é você, não é?
++ bonus forca 12 | Guren
+jeremiah-gottwald | Ordem! Ordem! Eu sou leal à família imperial! | Ordem... cumprida. Leal até o fim.
+cornelia-li-britannia | A Bruxa de Britannia não perde batalhas. | Euphie... você está a salvo.
+== A Rebelião Negra | Os Cavaleiros Negros crescem. Uma princesa propõe paz, e tudo dá errado.
+euphemia-li-britannia | Eu quero uma zona especial onde todos vivam em paz! | Eu ainda quero paz. Obrigada.
+suzaku-kururugi | Eu vou mudar Britannia por dentro! Do jeito certo! | Hm. Talvez existam outros jeitos.
++ bonus velocidade 12 | Lancelot
+rolo-lamperouge | Eu sou o irmão. O único irmão. | Irmão... obrigado por mentir para mim.
++ sem_efeito trocar | Parar o Tempo
+== O Imperador e o Réquiem | O Imperador de Britannia busca o Ragnarök. Os mais fortes do império protegem o trono.
+bismarck-waldstein | O Cavaleiro de Um não perde. Nunca perdeu. | Hm. O olho do futuro... errou.
++ sem_efeito espiar | Geass do Futuro
+schneizel | O xadrez é simples. Eu sempre vejo o final. | Que interessante... um movimento que eu não previ.
++ bonus inteligencia 15 | Xadrez Perfeito
+charles-zi-britannia | Os homens não são iguais! Toda a história é luta! | Ragnarök... não...
++ forte 10 | Imperador
+nunnally-vi-britannia | Eu não consigo ver. Mas sei que você está aí. | Irmão... eu entendo agora.
+chefe: lelouch-lamperouge
+chefe_fala: Eu, Lelouch vi Britannia, ordeno: perca! | Sim... eu... destruo o mundo... e crio o novo.
++ invertido inteligencia | Geass Absoluto
+
+# Tokyo Ghoul
+final: Arima, o Shinigami da CCG, deixa a máscara cair e revela que só queria um sucessor. A carta dele fica com você, junto com o peso de saber a verdade sobre ghouls e humanos.
+== O Café Anteiku | Um estudante tímido sobrevive a um ataque e vira meio ghoul. Um café acolhe quem não tem para onde ir.
+rize-kamishiro | Eu adoro os livros... e os leitores. Hum, que cheiro bom. | Hm... você também é ghoul agora?
++ forte 8 | Kagune Rinkaku
+hideyoshi-nagachika | Ei, Kaneki é meu melhor amigo! Só passa por cima de mim! | Hehe... vai lá. Eu sabia.
+touka-kirishima | Os humanos não entendem os ghouls. Quer aprender? | Hmph. Você não é inútil.
++ bonus velocidade 12 | Ukaku
+yoshimura | O Anteiku protege quem precisa. Mesmo que tenha que lutar. | Muito bem. Volte para um café.
+== A CCG e a Árvore de Aogiri | Investigadores humanos caçam ghouls, e uma organização de ghouls quer guerra.
+amon-koutarou | Eu sou investigador. Mas quero entender os ghouls. | Talvez... não sejam monstros.
+shuu-tsukiyama | Que aroma magnífico! Você será meu jantar gourmet! | Ahh, que trágico! Eu perdi!
+ayato-kirishima | Os fracos morrem. É a lei da Aogiri. | Irmã... você estava certa?
+yamori | 1000 menos 7? Diga! Diga! | ...993... 986...
++ invertido resistencia | Tortura
+juuzou-suzuya | Hehe! Eu adoro brincar de cortar! | Ah... perdi! Que divertido!
++ sem_efeito escudo | Lâminas Escondidas
+eto-yoshimura | Eu sou a Coruja de Um Olho. Escrevo histórias de dor. | Que história bonita. Vou escrever sobre você.
+ken-kaneki | Eu não sou o protagonista de uma tragédia. Eu sou o ghoul. | Obrigado... eu ainda estou aqui.
++ bonus forca 15 | Centopeia
+chefe: -
++ sem_efeito espiar | Shinigami da CCG
+
+# Mob Psycho 100
+final: O percentual chega a 100, e Mob escolhe ser gentil. Shigeo Kageyama, o garoto mais poderoso do mundo, entrega a você a carta dele, e depois volta para o Clube de Melhoria Corporal.
+== O Escritório do Reigen | Um garoto com poderes psíquicos trabalha para um falso médium por 300 ienes por mês.
+arataka-reigen | Sou o maior médium do século! Massagem também, se quiser. | Hmph. Você é bom. Mas eu sou melhor... em discurso.
++ sem_efeito espiar | Massagem Espiritual
+dimple | Eu sou um espírito superior! Vou fundar uma religião! | Ah... vou ficar na cabeça do Mob mesmo.
+tome-kurata | Clube de Telepatia! Ninguém vem nas reuniões! | Ahh, você vai ser sócio?
+teruki-hanazawa | Eu sou o mais forte da escola! Até o Mob aparecer. | Hm. Você me lembrou o Mob.
+ritsu-kageyama | Eu sempre quis ser como o meu irmão. Agora eu tenho poderes! | Irmão... eu ainda sou o seu irmão.
+== A Garra | Uma organização de espers quer dominar o mundo. Os Cinco Supremos têm poderes assustadores.
+musashi-goda | Ahn... eu sou da academia. Força bruta! | Ahn... preciso treinar mais.
++ bonus forca 12 | Músculos
+shimazaki | Eu sou cego, mas teletransporte é meu forte. | Você me pegou... impressionante.
++ sem_efeito trocar | Teletransporte
+shou-suzuki | Meu pai é o chefe. Eu quero derrubar ele. | Valeu! Vamos derrubar juntos.
+katsuya-serizawa | Eu fiquei trancado em casa por anos. Agora sou um supremo. | Obrigado. Eu posso mudar.
+mogami-keiji | Este mundo é cruel. Eu vou te mostrar quanto. | Interessante... você ainda é gentil.
++ invertido espirito | Mundo Cruel
+toichiro-suzuki | Eu vou dominar o mundo com o meu poder. | Que... força. Você é igual ao garoto.
++ forte 10 | Chefe da Garra
+chefe: -
++ bloqueio forca | ???%
+
+# Frieren
+final: A jornada termina onde começou: no túmulo de Himmel, com flores de campo. A elfa que levou mil anos para entender as pessoas agora entende. A lembrança de Himmel, o herói, entrega a você a carta dele.
+== Depois da Jornada | O grupo do herói Himmel derrotou o Rei Demônio. Cinquenta anos depois, a elfa Frieren começa outra jornada.
+heiter | Como sacerdote, eu bebo e rezo. Às vezes, luto. | Ah... foi um bom combate. Que Deus te abençoe.
+eisen | Um anão não foge. Nunca. | Hm. Você tem coragem. Stark, preste atenção.
++ bonus resistencia 12 | Guerreiro Anão
+fern | Frieren-sama está dormindo. Eu luto por ela. | Hm. Você é bom. Frieren-sama, acorde.
++ bonus velocidade 12 | Zoltraak Rápido
+stark | Eu tenho medo. Muito medo. Mas eu luto. | Ufa... eu ainda tremo.
+== Rumo ao Norte | O grupo atravessa terras onde demônios ainda vivem e magos querem o exame de primeira classe.
+sein | Um sacerdote pode beber e lutar. Bora! | Ah, você é bom. Vou procurar meu amigo.
+linie | Eu imito o que vejo. Até você. | Ah... você foi mais rápido que a cópia.
++ sem_efeito trocar | Imitação
+lugner | Sou da família da Aura. Sangue é minha magia. | Ahh... os demônios estão perdendo.
+aura | Ajoelhe-se. A minha Balança de Obediência decide. | Impossível... a sua mana era maior?!
++ invertido espirito | Balança de Obediência
+== O Exame de Primeira Classe | Magos poderosos disputam o título, e uma maga antiga observa tudo.
+ubel | Eu corto o que imagino cortar. Imagine você cortado. | Hehe... foi divertido.
++ sem_efeito escudo | Magia de Corte
+serie | Eu sou a mais antiga. Eu sei tudo de magia. | Hm. Interessante. Frieren treinou bem você.
++ forte 10 | A Grande Maga
+frieren | Eu levo 10 anos para aprender uma magia. Vamos ver a sua. | Himmel ia gostar de você.
++ bonus espirito 15 | Supressão de Mana
+chefe: -
++ sem_golpe | Lembrança do Herói
+
+# Bleach
+final: Aizen é selado, e a Sociedade das Almas sobrevive. Ichigo perde os poderes por um tempo, sorrindo, e deixa a carta dele com você: um Shinigami Substituto nunca trabalha sozinho.
+== O Shinigami Substituto | Um estudante que vê fantasmas recebe os poderes de uma Shinigami e começa a proteger a cidade de Karakura.
+rukia-kuchiki | Shinigami não brincam em serviço. Mostre que você vê os Hollows. | Hmph. Nada mal para um humano.
++ elemento 20 | Sode no Shirayuki
+uryu-ishida | Os Quincy odeiam os Shinigami. E você parece um. | Hm. Não é que você seja ruim.
+yasutora-sado | ... (Chad levanta o braço direito em silêncio) | ... (acena)
++ bonus forca 12 | Braço do Gigante
+== A Invasão da Sociedade das Almas | Rukia vai ser executada. Ichigo e os amigos invadem o mundo dos Shinigami para salvá-la.
+renji-abarai | Eu vou passar por cima de você para salvar a Rukia! | Ichigo... salve ela.
+kenpachi-zaraki | Eu só quero lutar! Me divirta! | Hehe... essa foi boa. De novo!
++ forte 10 | Sem Limites
+byakuya-kuchiki | Leis são leis. Não importa quem você seja. | ...Você protegeu o orgulho da minha irmã.
++ sem_efeito espiar | Senbonzakura
+yoruichi-shihoin | A deusa da velocidade quer brincar! Pega se puder! | Hehe, você é rápido!
++ bonus velocidade 15 | Shunpo
+== Hueco Mundo | Orihime é levada para o castelo de Aizen. Os Espada mais fortes esperam do outro lado.
+grimmjow-jaegerjaquez | Eu sou o rei! E vou esmagar quem estiver acima de mim! | Tsc... da próxima vez eu te mato.
+ulquiorra-cifer | O coração? Eu não sei o que é isso. | Entendo... isso aqui é o coração.
++ invertido espirito | Vazio
+== Karakura Falsa | Aizen vai criar a Chave do Rei. Os capitães e os Visored lutam numa cidade de mentira.
+genryusai-yamamoto | O Capitão-Comandante protege a Sociedade com o próprio fogo! | Muito bem. Você honrou os Shinigami.
++ elemento 25 | Ryujin Jakka
+kisuke-urahara | Hmm, um desafiante? Aceita um chá antes? | Ah, meu plano B funcionou. Você!
++ sem_efeito trocar | Plano B
+chefe: sosuke-aizen
+chefe_fala: Desde o início, eu estava no céu. Ninguém fica lá além de mim. | Impossível... o Hogyoku... me abandonou?
++ sem_efeito espiar | Kyoka Suigetsu
+
+# Attack on Titan
+final: O Rumbling para. Armin, o Titã Colossal que sempre buscou o mar, enxerga o horizonte. A carta dele fica com você. Tatakae.
+== A Queda de Shiganshina | Muralhas de 50 metros protegem a humanidade. Um dia, um titã maior que elas aparece.
+sasha-blouse | Eu vou caçar com o arco! E depois comer uma batata! | Batata... eu ganhei uma batata?
+connie-springer | Eu sou um gênio! Digo... sou bom de manobra! | Ah... perdi para um gênio de verdade.
+jean-kirstein | Eu só queria ir para o interior, longe dos titãs. | Hm. Você é corajoso. Respeito.
+eren-yeager-tita-de-ataque | (o titã de Eren ruge sobre Trost) | (Eren sai da nuca, ofegante)
++ bonus forca 12 | Titã de Ataque
+== A Tropa de Exploração | Do lado de fora das muralhas, a Tropa de Exploração busca a verdade. Os traidores estão entre eles.
+annie-leonhart | Eu só quero voltar para casa. Saia do caminho. | ...(o cristal se fecha)
++ bonus resistencia 15 | Cristal
+levi-ackerman | Sujo. Vamos limpar isso rápido. | Tch. Ainda está sujo.
++ bonus velocidade 15 | Capitão Mais Forte
+reiner-braun | Eu sou um soldado. Eu sou um guerreiro. Eu sou... quem? | Desculpa... desculpa a todos.
++ bonus resistencia 12 | Titã Encouraçado
+bertholdt-hoover | Eu não quero, mas preciso. | Annie... eu só queria ver você.
++ elemento 20 | Explosão Colossal
+erwin-smith | Dediquem seus corações! Mostre o seu! | Avance... e veja o porão.
++ bonus inteligencia 15 | Estratégia Suicida
+== Marley | Do outro lado do mar, um império usa titãs como armas. Os Guerreiros de Marley planejam o próximo golpe.
+zeke-yeager | Eu sou o irmão dele. E o beisebol é meu esporte. | Eren... você ainda quer liberdade?
++ forte 10 | Grito
+porco-galliard | O Titã Mandíbula é rápido e mortal! | Marcel... eu entendo agora.
+chefe: eren-yeager-tita-fundador
+chefe_fala: Eu sigo em frente. Até destruir os meus inimigos. | Mikasa... Armin... vocês me pararam.
++ bonus forca 15 | Rumbling
+
+# Hunter x Hunter
+final: O Rei das Formigas morre jogando Gungi, e um garoto de branco volta para casa com o irmão salvo. Killua, no modo Godspeed, deixa a carta dele com você.
+== O Exame Hunter | Milhares de pessoas tentam a licença de Hunter. Só os mais estranhos e fortes passam.
+leorio-paradinight | Eu vou ser médico! E Hunter! E você vai ver! | Ok, ok! Você é bom. Me paga um café.
+kurapika | Os olhos escarlates só aparecem quando sinto raiva. Cuidado. | Você não é uma ameaça. Siga.
++ sem_efeito espiar | Corrente do Julgamento
+killua-zoldyck | Eu sou um assassino. Mas posso ser seu amigo. | Hehe. Você é bom. Vamos jogar com o Gon?
++ bonus velocidade 12 | Garras
+illumi-zoldyck | Killua não tem amigos. Ele é um assassino. | Hm. Talvez ele tenha, afinal.
++ invertido inteligencia | Agulhas
+== A Torre Celestial | Uma torre de luta onde se ganha dinheiro, e onde Gon e Killua descobrem o Nen.
+hisoka-morow | ♠ Que fruta madura... vou deixar crescer mais um pouco. | ♥ Delicioso. Mal posso esperar a próxima.
++ sem_efeito trocar | Bungee Gum
+== Yorknew | O leilão mais rico do mundo atrai uma gangue de ladrões chamada Trupe Fantasma.
+feitan | Dor... dor é o meu jogo. | Tsc. Você não grita.
+chrollo-lucilfer | O livro tem muitos poderes. Escolho um para você. | Interessante. A trupe vai lembrar de você.
++ sem_efeito foco | Ladrão de Habilidades
+biscuit-krueger | Sou pequena, mas sou uma mestra! Treino é treino! | Hm! Você tem futuro! Mas lave o rosto!
+== As Formigas Quimera | Formigas gigantes que comem humanos geram um Rei. Os melhores Hunters entram no palácio.
+gon-freecss | Eu vou achar meu pai! Mas antes, eu luto com você! | Ufa! Você é forte! Vamos ser amigos!
+neferpitou | O Rei manda. Eu obedeço. Miau. | O Rei... está bem?
++ forte 10 | Guarda Real
+netero | Com 100 anos, ainda quero uma luta boa! | Hehe... que agradecimento.
++ sem_efeito escudo | Bodhisattva de Cem Tipos
+chefe: meruem
+chefe_fala: Eu sou o Rei. Os humanos são minha comida. Ajoelhe-se. | Komugi... vamos jogar Gungi...
++ forte 12 | Rei
+
+# Yu-Gi-Oh!
+final: A Batalha Cerimonial termina, e o Faraó volta ao seu tempo. Atem, o espírito do quebra-cabeça do milênio, entrega a você a carta dele. É hora do duelo... de verdade.
+== Duelistas | Um garoto monta um quebra-cabeça do milênio e ganha um espírito duelista. Os amigos entram no jogo com ele.
+tristan-taylor | Eu não sou duelista! Mas vou lutar pelos meus amigos! | Ah... eu devia ter estudado as regras.
+tea-gardner | Amizade é a nossa força! Vamos lá! | Obrigada! A amizade venceu, né?
+joey-wheeler | Eu tenho a minha garra! E o Dragão Negro de Olhos Vermelhos! | Ah... vou treinar mais, mano!
+yugi-muto | Eu acredito no coração das cartas! | Obrigado! Foi um duelo divertido!
+== O Reino dos Duelistas | Um criador de jogos rouba a alma do avô de Yugi. Para salvá-lo, ele entra num torneio numa ilha.
+mai-valentine | Minhas Harpias vão te depenar! | Hmph. Você tem talento, garoto.
+seto-kaiba | Eu sou o melhor duelista do mundo! Dragão Branco de Olhos Azuis! | Impossível... perdi?!
++ forte 10 | Olhos Azuis
+maximillion-pegasus | O Olho do Milênio lê a sua mente. | Ah... você foi mais rápido que o meu olho.
++ sem_efeito espiar | Olho do Milênio
+== A Cidade da Batalha | Os Itens do Milênio despertam inimigos que querem o poder do Faraó.
+bakura | O Anel do Milênio quer todos os itens! | O Anel... me deixou.
++ invertido espirito | Jogo das Sombras
+ishizu-ishtar | O Colar do Milênio me mostra o futuro. | O futuro... mudou.
+marik-ishtar | Marik controla mentes! Você vai ser meu escravo! | Irmã... eu me perdi.
++ forte 10 | Dragão Alado de Rá
+yugi-muto-yami-yugi | É hora do duelo! | Você tem a alma de um verdadeiro duelista.
++ bonus inteligencia 15 | Coração das Cartas
+chefe: -
++ sem_capita | Batalha Cerimonial
+
+# Sword Art Online
+final: O mundo de Underworld se estabiliza, e o espadachim negro encontra um caminho de volta para casa. Kirito, na versão Alicization, entrega a você a carta dele.
+== Aincrad | Dez mil jogadores ficam presos num jogo de realidade virtual. Morrer no jogo é morrer de verdade.
+klein | Eu sou o samurai do grupo! Vamos lutar! | Ah... ainda sou solteiro, sabia?
+silica | Pina! Vamos ajudar o Kirito-san! | Pina... a gente perdeu?
+lisbeth | Vou forjar uma espada melhor que a sua! | Hm... você é bom. Vou forjar uma pra você.
+asuna | A Relâmpago Flash não perde. | Kirito-kun ia gostar de te conhecer.
++ bonus velocidade 15 | Relâmpago Flash
+kirito | Eu sou um solo player. Mas posso lutar com você. | Hm. Você é forte. Vamos subir juntos?
++ sem_efeito trocar | Duas Espadas
+heathcliff | Este jogo é a minha criação. Você é apenas um jogador. | Parabéns. Você zerou o jogo.
++ forte 10 | Sistema
+== Alfheim e GGO | Fadas, tiroteios e uma doença rara. Os mundos virtuais se multiplicam.
+leafa | Onii-chan! Eu também sei lutar! | Ah... você voa bem.
+sinon | Minha mira não erra. Eu supero meu medo. | Obrigada. Eu não tenho mais medo.
++ bonus inteligencia 12 | Hecate II
+yuuki-konno | Eu sou a Espadachim Absoluta! Dez onze ataques seguidos! | Obrigada... eu vivi o máximo.
++ bonus velocidade 15 | Mother's Rosario
+== Underworld | Um mundo virtual com almas artificiais. Uma cavaleira de ouro e um amigo de infância decidem o destino.
+eugeo | Kirito... eu luto para proteger Alice. | Kirito... vou contar com você.
+alice-zuberg | Eu sou uma Cavaleira de Integridade. Prove que é justo. | Você é um cavaleiro de verdade.
++ forte 10 | Integridade
+chefe: -
++ energia | Imaginação
+
+# Sailor Moon
+final: O Caos é derrotado, e a luz de Cristal Tokyo brilha sobre o futuro. Eternal Sailor Moon sorri e entrega a você a carta dela. Em nome da Lua!
+== As Guerreiras da Lua | Uma estudante chorona recebe um broche mágico e um gato falante. Ela precisa encontrar outras guerreiras.
+usagi-tsukino | Eu sou Sailor Moon! E vou te punir em nome da Lua! | Buáá! Mas eu ainda vou ganhar!
+ami-mizuno | Analisando com o computador... você tem 32% de chance. | Recalculando... você estava certa!
++ bonus inteligencia 12 | Computador de Mercúrio
+rei-hino | Em nome de Marte, eu vou castigar você! | Hmph. A Usagi te ama, sabia?
++ elemento 20 | Fogo de Marte
+makoto-kino | Trovão de Júpiter! Não mexe com os meus amigos! | Ah... você lembra o meu ex.
++ elemento 20 | Trovão de Júpiter
+minako-aino | Sailor V! Digo, Sailor Venus! Amor e justiça! | Hehe! Você é minha fã agora?
+mamoru-chiba | Como Tuxedo Mask, eu protejo as guerreiras. | Usako... ela está segura.
+== As Guerreiras Externas | Três guerreiras misteriosas protegem os limites do sistema solar, com métodos mais duros.
+haruka-tenoh | Os ventos de Urano não param. Nem eu. | Hm. Você é corajoso.
++ bonus velocidade 12 | Urano
+michiru-kaioh | O mar de Netuno reflete a verdade. | O espelho viu... você é justo.
+hotaru-tomoe | Eu sou a guerreira da destruição. E do renascimento. | Obrigada... eu renasci.
++ forte 10 | Saturno
+setsuna-meioh | Guardiã do tempo. Ninguém atravessa sem permissão. | Você pode passar pela porta do tempo.
++ sem_efeito trocar | Porta do Tempo
+usagi-tsukino-super-sailor-moon | Em nome da Lua, eu protejo todos! | Obrigada... a Lua sorriu para você.
+chefe: -
++ bonus espirito 15 | Cristal de Prata
+
+# Evangelion
+final: A Instrumentalidade é recusada, e cada pessoa volta a ser ela mesma, com dores e esperança. Shinji, pilotando o Eva-01, sai da cabine e entrega a carta dele a você. "Parabéns."
+== Tokyo-3 | Um garoto é chamado pelo pai, que o abandonou, para pilotar um robô gigante contra seres chamados Anjos.
+misato-katsuragi | Como comandante, eu dou as ordens! Cerveja depois! | Hehe! Você é bom! Vamos comemorar!
+shinji-ikari | Eu não posso fugir. Eu não posso fugir. | ...Obrigado. Eu ainda estou aqui.
+rei-ayanami | ...Eu não tenho mais nada. Só isso. | ...Eu não sei o que sentir.
+toji-suzuhara | Ei! O piloto machucou a minha irmã! Bora brigar! | Hah... tudo bem, cara.
+== Os Pilotos | Uma piloto alemã orgulhosa chega, e os ataques ficam mais difíceis.
+asuka-langley | Anta! Eu sou a melhor piloto! | Hmph! Não é que eu ligue pra você!
++ bonus forca 12 | Unidade 02
+ritsuko-akagi | Os dados da MAGI dizem que você vai perder. | Erro de cálculo. Fascinante.
++ bonus inteligencia 12 | MAGI
+ryoji-kaji | Eu planto melancias e segredos. Quer ver os dois? | Hm. Você é um bom agente.
+== O Último Anjo | Um garoto de olhos vermelhos se aproxima de Shinji. Os segredos da NERV saem da sombra.
+kaworu-nagisa | A música é a maior criação da humanidade. Vamos tocar juntos? | Obrigado. Você também é gentil.
++ invertido espirito | Campo AT
+mari-makinami | Ei, ei! Uma piloto misteriosa quer jogar! | Hehe, que cheiro de LCL! Você é bom!
+kozo-fuyutsuki | Ikari... você está sendo imprudente. Assim como este aqui. | Hm. A Instrumentalidade pode esperar.
+gendo-ikari | Pilote, ou vá embora. | ...Shinji. Muito bem.
++ forte 10 | Comandante da NERV
+chefe: -
++ bonus resistencia 15 | Campo AT Máximo
+
+# Yu Yu Hakusho
+final: O Torneio do Makai termina sem guerra, e os mundos humano e demoníaco ficam em paz. Yusuke, na forma Mazoku, entrega a você a carta dele com um soco amigável.
+== O Detetive Sobrenatural | Um delinquente morre salvando uma criança e volta à vida como detetive do mundo espiritual.
+botan | Eu guio as almas! E também sei lutar, viu? | Ai, ai! Vou contar pro Koenma!
+koenma | Eu sou o príncipe do Mundo Espiritual! Não sou bebê! | Ah... vou chupar a minha chupeta.
+kazuma-kuwabara | Eu sou o rival do Urameshi! Espada Espiritual! | Hah! Você é forte! Mas eu sou honrado!
++ bonus forca 12 | Espada Espiritual
+yusuke-urameshi | Reigan! Leva esta! | Hah! Que luta boa, pô!
++ bonus espirito 12 | Reigan
+== O Torneio das Trevas | Demônios organizam um torneio. A equipe de Yusuke precisa vencer para sobreviver.
+hiei | Hn. Os fracos morrem. Prove que você não é fraco. | Hn. Não é tão ruim.
++ elemento 20 | Chamas Negras
+kurama | O chicote de rosas corta qualquer coisa. Mas é gentil. | Bom jogo. Minha mãe ia gostar de você.
++ sem_efeito espiar | Chicote de Rosas
+genkai | Você quer ser meu discípulo? Primeiro me vença. | Hm. Você tem potencial, moleque.
+toguro | 100%. Você vai ver o que é força de verdade. | Hah... finalmente, alguém mais forte.
++ forte 10 | 100%
+== Capítulo Negro e o Makai | Um ex-detetive quer abrir um túnel para o mundo dos demônios. Depois, três reis disputam o Makai.
+sensui | Os humanos são o verdadeiro mal. Eu vou limpar o mundo. | Itsuki... eu estava errado?
++ invertido espirito | Território
+yomi | Eu sou cego, mas ouço tudo. Até o seu coração. | Hm. Você não mente.
+raizen | Eu sou o pai do sangue Mazoku. Estou com fome. | Hehe... comi. Satisfeito.
++ bonus forca 15 | Rei Demônio
+chefe: -
++ energia | Sangue Mazoku
+
+# Nickelodeon
+final: O portal entre os desenhos se fecha, e a Nação do Fogo foi derrotada. Ozai, o Senhor do Fogo, perde as chamas e a carta dele fica com você.
+== Fenda do Biquíni | Um portal estranho abre no fundo do mar. A primeira parada é um lugar cheio de hambúrgueres.
+bob-esponja | Estou pronto! Estou pronto! Vamos lutar! | Hehe! Você é um amigo! Quer um hambúrguer de siri?
+plankton | A fórmula secreta será minha! E a sua vitória também! | Eu vou voltar! Eu sempre volto!
++ sem_efeito espiar | Plano do Plankton
+== Dimmsdale | O portal leva para uma cidade onde um garoto tem padrinhos mágicos e regras muito estranhas.
+timmy-turner | Eu desejo ganhar! Ah, não vale? Então tá. | Ah... vou desejar outra coisa.
+jorgen-von-strangle | Pelas regras de Da Rules, eu vou esmagar você! | Hmph. As regras dizem que você ganhou.
++ forte 10 | Varinha Gigante
+== Amity Park | Um garoto meio fantasma protege uma cidade cheia de assombrações.
+danny-fenton-danny-phantom | Eu vou proteger a cidade! Fantasma ou não! | Ufa! Você é bom! Vem pra cá de novo!
+vlad-plasmius | O Daniel vai ser meu filho! E você vai perder. | Ah... Daniel ainda não é meu.
++ invertido espirito | Clones Fantasmas
+== O Mundo Avatar | A última parada: um mundo de quatro nações, onde a Nação do Fogo quer conquistar tudo.
+sokka | Eu tenho um bumerangue! E um plano! E um outro plano! | Bumerangue... volta!
+toph-beifong | Eu sou cega, mas vejo melhor que você! Terra! | Hmph. Não é que você seja ruim.
++ elemento 20 | Dobra de Metal
+zuko | Eu preciso recuperar a minha honra! | Tio... eu entendi agora.
++ elemento 20 | Fogo Azul
+azula | Quase não é bom o suficiente. Eu sou perfeita. | Não... eu sou a perfeita!
++ bonus velocidade 15 | Relâmpago
+aang-estado-avatar | (os olhos e as tatuagens do Avatar brilham) | (a luz apaga, e o garoto sorri)
++ forte 10 | Estado Avatar
+chefe: -
++ elemento 25 | Cometa de Sozin
+
+# Cartoon Network
+final: Os mundos dos desenhos voltam ao normal, e o Diamante Branco perde o controle. A carta dela, a líder das Gemas, fica com você, mais brilhante que nunca.
+== O Laboratório e Townsville | Um laboratório secreto atrás de uma estante, e uma cidade protegida por três garotinhas.
+dexter | Ninguém entra no meu laboratório! Dee Dee, saia! | Grr... meu computador errou!
++ bonus inteligencia 15 | Laboratório
+mandark | Muhahaha! Eu sou o gênio do mal! | Ah... perdi para o Dexter... de novo?
+docinho | Eu sou a mais forte! Bora brigar! | Hmph! Eu deixei você ganhar!
++ bonus forca 12 | Soco Super
+ele | Hihihi... quer brincar comigo? | Ahh... eu vou voltar...
++ invertido inteligencia | Voz Assustadora
+== O Parque e a Terra de Ooo | Dois funcionários do parque que vivem enrolados, e um humano e um cachorro mágico em busca de aventura.
+rigby | Eu não quero trabalhar! Vamos jogar! | Ahh, perdi! Benson vai me demitir!
+finn-o-humano | Que aventura! Vamos lutar! | Que matemático! Você é demais!
++ bonus forca 12 | Espada
+marceline | Eu sou a rainha dos vampiros. Vou tocar meu baixo. | Hehe. Você é legal. Vamos tocar?
+lich | Toda a vida vai acabar. A sua começa agora. | O fim... foi adiado.
++ forte 10 | Lich
+== Bellwood e Beach City | Um garoto com um relógio alienígena e um garoto meio Gema protegem o planeta.
+ben-tennyson | É hora do herói! Omnitrix! | Ah... a Gwen vai rir de mim.
++ sem_efeito trocar | Omnitrix
+vilgax | O Omnitrix será meu! E a Terra também! | Eu vou voltar, Tennyson!
++ forte 10 | Conquistador
+steven-universo-steven-diamante | Eu não quero lutar... mas eu vou proteger todo mundo. | Obrigado. Vamos ser amigos?
+chefe: -
++ sem_efeito escudo | Luz Branca
+
+# Disney
+final: O portal mágico se fecha, e todos os desenhos voltam para casa. Shego, a vilã que só faz isso por dinheiro, admite que você é bom e joga a carta dela.
+== O Verão de Phineas e Ferb | 104 dias de férias de verão. Dois irmãos querem fazer algo incrível todo dia, e um ornitorrinco é agente secreto.
+phineas-flynn | Ei, Ferb, eu sei o que vamos fazer hoje! Lutar! | Que legal! Você é incrível!
+perry-o-ornitorrinco | (Perry vira agente secreto) | (volta a ser só um ornitorrinco)
++ sem_efeito espiar | Agente P
+dr-doofenshmirtz | Contemple o Lutador-inator! Eu vou dominar a área dos três estados! | Maldito seja, Perry o Ornitorrinco!
++ invertido inteligencia | Inator
+== Springfield | Uma família amarela vive numa cidade cheia de gente estranha e de uma usina nuclear.
+bart-simpson | Ay caramba! Vou te pegar! | Não fui eu!
+homer-simpson | Hmmm... rosquinhas... digo, lutar! | D'oh!
+sr-burns | Excelente... solte os cachorros! | Smithers! Leve o meu dinheiro!
++ forte 8 | Dinheiro
+== Gravity Falls | Gêmeos passam o verão numa cidade cheia de mistérios. Um triângulo amarelo quer o mundo.
+dipper-pines | O diário 3 tem as respostas! Vamos lutar! | Ah! Vou anotar isso no diário!
++ bonus inteligencia 12 | Diário 3
+tio-stan | Tudo aqui é negócio! Você paga para lutar! | Ahh, tá bom! Leva de graça.
+bill-cipher | Hahaha! A realidade é uma ilusão! Compre ouro! | Eu vou voltar! Lembre-se!
++ sem_efeito trocar | Estranhogedom
+== A Missão de Kim Possible | Uma estudante que salva o mundo e o amigo atrapalhado com poderes de macaco.
+ron-stoppable-poder-do-macaco | Booyah! O poder místico do macaco! | Ah... perdi as calças de novo.
+kim-possible | Eu posso fazer qualquer coisa! O que é o drama? | Você é demais! Quer ser da equipe?
++ bonus velocidade 12 | Missão
+chefe: -
++ elemento 20 | Plasma Verde
+
+# Warner Bros.
+final: O portal da Warner se fecha, e Trigon é mandado de volta para a dimensão dele. O demônio deixa a carta dele, e Ravena finalmente respira em paz. "Isso é tudo, pessoal!"
+== Looney Tunes | Um coelho espertalhão, um pato invejoso e muitos tiros de espingarda que só fazem barulho.
+pernalonga | E aí, doutor? Vamos lutar? | Isso é tudo, pessoal!
+patolino | Você é desprezível! Eu vou ganhar! | Ah... fama é só para o coelho!
+taz | Grrrr! (gira em tornado) | (cai tonto)
++ bonus velocidade 15 | Tornado
+marvin-o-marciano | Onde está a explosão que destrói a Terra? Ah, aqui não. | Isso me deixa muito, muito irritado.
++ forte 8 | Explodidor Espacial
+== A Máquina do Mistério | Um grupo de jovens e um cachorro medroso resolvem mistérios de fantasmas falsos.
+scooby-doo | Ruh-roh! Rooby-Doo-bi-doo! | Scooby Snacks?
+velma-dinkley | Os óculos! Mas eu já descobri quem é o monstro! | Jinkies! Você é bom!
++ bonus inteligencia 12 | Detetive
+cavaleiro-negro | Eu sou o fantasma do castelo! Ninguém sai daqui! | E eu teria conseguido se não fossem vocês!
+== Os Jovens Titãs | Jovens heróis vivem numa torre em forma de T. Um vilão de outra dimensão quer usar uma delas.
+robin | Titãs, ao ataque! | Bom trabalho. Você é um Titã.
+estelar | Eu sou a princesa de Tamaran! Vamos brincar de lutar! | Você é um amigo glorioso!
++ elemento 20 | Starbolts
+exterminador | Eu cumpro o contrato. Você está nele. | O contrato... foi cancelado.
++ sem_efeito espiar | Olho do Exterminador
+ravena-forma-demoniaca | (os quatro olhos de Ravena brilham) | (Ravena volta, cansada)
++ invertido espirito | Forma Demoníaca
+chefe: -
++ forte 12 | Senhor dos Demônios
+
+# Clássicos dos Anos 80
+final: Mumm-Ra, o Eterno, volta para o sarcófago, e os heróis dos anos 80 celebram. A carta dele é sua, junto com uma fita VHS de lembrança.
+== As Tartarugas Ninja | Quatro tartarugas adolescentes treinam nos esgotos de Nova York com um mestre rato.
+michelangelo | Cowabunga! Pizza depois da luta! | Hehe! Você ganhou uma fatia!
+mestre-splinter | Paciência é a maior arma do ninja. | Você aprendeu bem, jovem.
+destruidor | O Clã do Pé vai dominar a cidade! | Tartarugas! Eu vou me vingar!
+krang | Eu sou um cérebro! Eu sou o mais inteligente! | Shredder! Seu inútil!
++ bonus inteligencia 12 | Tecnodromo
+== Eternia e Etheria | Um príncipe com uma espada mágica protege o Castelo de Grayskull, e a irmã dele lidera uma rebelião.
+gorpo | Ops! Meu feitiço errou de novo! | Ah... era um feitiço de comida.
+principe-adam-he-man | Pelos poderes de Grayskull! Eu tenho a força! | Você é forte! Grayskull aceita você.
++ bonus forca 15 | Força de Grayskull
+esqueleto | Nyahaha! Grayskull será meu! | Grr! Seus vermes!
+she-ra | Pela honra de Grayskull! | A rebelião é mais forte com você.
+hordak | A Horda vai dominar Etheria! | Ah! A rebelião venceu de novo!
++ forte 8 | Horda
+== Thundercats | Felinos de Thundera fogem para um novo planeta e precisam proteger o Olho de Thundera.
+lion-o | Thundercats, oh! | Você tem a visão além do alcance!
++ sem_efeito espiar | Visão Além do Alcance
+mumm-ra | Antigos espíritos do mal! Transformem esta forma decadente! | Os espíritos... me abandonaram.
++ invertido espirito | Espíritos do Mal
+chefe: -
++ forte 12 | O Eterno
