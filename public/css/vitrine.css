@@ -42,6 +42,16 @@
   .pf-hero .pf-nums { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* vagas clicáveis e filtros da aba Cartas */
+button.vit-vaga { background: transparent; color: inherit; font: inherit; box-shadow: none; }
+.vit-vaga:hover { border-color: #ffffff66; }
+.vit-vaga.ativa { background: #ffffff14; }
+.vit-trocando { font-size: 12px; color: #fff; }
+.vit-vaga .sub { font-size: 11px; }
+.vit-filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.vit-filtros .vit-busca { flex: 1; min-width: 200px; width: auto; margin: 0; }
+.vit-filtros select { width: auto; padding: 10px 12px; border-radius: 10px; background: var(--painel2, #1d0c33); color: var(--texto); border: 1px solid var(--borda); }
+
 /* abas Cartas / Fundo / Avatar */
 .vit-abas { margin: 4px 0 8px; }
 .vit-corpo { min-height: 420px; }
