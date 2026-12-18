@@ -171,6 +171,8 @@ async function janelaVitrine(depois, abaInicial) {
     .sort((x, y) => ordem.indexOf(S.cartas[x].raridade) - ordem.indexOf(S.cartas[y].raridade) || S.cartas[x].nome.localeCompare(S.cartas[y].nome));
   const meusAv = (vis.avatares || []).filter((a) => a.tenho);
   let busca = '';
+  let fRar = '', fAnime = ''; // filtros da aba Cartas
+  const animes = [...new Set(minhas.map((id) => S.cartas[id].titulo))].sort((x, y) => x.localeCompare(y));
   const arenaMini = (a) => (a ? `<div class="vis-arena partida-mini${semDesenho(a) ? ' sem-desenho' : ''}" data-arena="${esc(a.id)}" ${a.imagem ? `style="background-image:url('${esc(a.imagem)}')"` : semDesenho(a) ? `style="background:${fundoReserva(a, 'arena')}"` : ''}><span>${esc(a.icone)}</span></div>`
     : '<div class="vis-arena aleatoria"><span>🃏</span></div>');
   const avDe = (id) => (id === 'inicial' ? { tipo: 'inicial' } : id.startsWith('carta:') ? { tipo: 'carta', carta: id.slice(6) }
@@ -185,7 +187,11 @@ async function janelaVitrine(depois, abaInicial) {
   document.addEventListener('keydown', esc_);
   const NOMES = ['Esquerda', 'Centro', 'Direita'];
   const ABAS = { cartas: '🃏 Cartas', fundo: '🏟️ Fundo', avatar: '🙂 Avatar' };
-  const filtrar = () => (busca ? minhas.filter((id) => `${S.cartas[id].nome} ${S.cartas[id].titulo} ${S.cartas[id].versao || ''}`.toLowerCase().includes(busca)) : minhas);
+  const filtrar = (comFiltros) => minhas.filter((id) => {
+    const c = S.cartas[id];
+    if (busca && !`${c.nome} ${c.titulo} ${c.versao || ''}`.toLowerCase().includes(busca)) return false;
+    return !comFiltros || ((!fRar || c.raridade === fRar) && (!fAnime || c.titulo === fAnime));
+  });
   const buscaHTML = (ph) => `<input class="vit-busca" placeholder="🔍 ${ph}" value="${esc(busca)}">`;
   const corpo = () => {
     if (aba === 'fundo') {
@@ -209,15 +215,19 @@ async function janelaVitrine(depois, abaInicial) {
       <div class="vit-avs">${f.slice(0, 120).map((id) => `<button class="vit-av ${avatar === 'carta:' + id ? 'usando' : ''}" data-vit-av="carta:${esc(id)}" title="${esc(nomeCarta(id))}">${avatarHTML({ tipo: 'carta', carta: id }, '', 'av-md')}<small>${esc(S.cartas[id].nome)}</small></button>`).join('') || '<p class="sub">Nenhuma carta com esse nome.</p>'}</div>
       ${f.length > 120 ? `<p class="sub">Mostrando 120 de ${f.length}. Procure pelo nome para achar as outras.</p>` : ''}`;
     }
-    const f = filtrar();
-    return `<p class="sub">As 3 cartas em destaque no topo da tela Jogar e do seu perfil. Clique numa vaga e depois numa carta. Vaga vazia = carta do deck.</p>
-      <div class="vit-vagas">${vagas.map((id, i) => `<div class="vit-vaga ${i === vaga ? 'ativa' : ''}" data-vit-vaga="${i}">
-        <small>${NOMES[i]}</small>${id && S.cartas[id] ? capaCarta(S.cartas[id]) : '<div class="lb-carta vazia"><span>+</span></div>'}
-        ${id ? `<button class="bt-txt" data-vit-tirar="${i}">✕ tirar</button>` : '<i class="sub">do deck</i>'}</div>`).join('')}</div>
-      ${buscaHTML('Procurar carta da sua coleção')}
+    const f = filtrar(true);
+    const rars = ['comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'].filter((r) => minhas.some((id) => S.cartas[id].raridade === r));
+    return `<p class="sub">As 3 cartas em destaque no topo da tela Jogar e do seu perfil. Escolha qual lugar trocar (clique na vaga) e depois clique na carta nova. Vaga vazia = carta do deck.</p>
+      <div class="vit-vagas">${vagas.map((id, i) => `<button class="vit-vaga ${i === vaga ? 'ativa' : ''}" data-vit-vaga="${i}" title="Trocar a carta da ${NOMES[i].toLowerCase()}">
+        <small>${NOMES[i]}</small>${(id && S.cartas[id] ? capaCarta(S.cartas[id]) : '<div class="lb-carta vazia"><span>+</span></div>').replace(/ data-ampliar="[^"]*"/, '')}
+        ${i === vaga ? '<b class="vit-trocando">▼ trocando esta</b>' : '<i class="sub">clique para trocar</i>'}
+        ${id ? `<span class="bt-txt" role="button" data-vit-tirar="${i}">✕ tirar</span>` : '<i class="sub">do deck</i>'}</button>`).join('')}</div>
+      <div class="vit-filtros">${buscaHTML('Procurar pelo nome')}
+        <select class="vit-rar"><option value="">Todas as raridades</option>${rars.map((r) => `<option value="${r}" ${r === fRar ? 'selected' : ''}>${RARIDADE_NOME[r]}</option>`).join('')}</select>
+        <select class="vit-anime"><option value="">Todos os animes</option>${animes.map((a) => `<option value="${esc(a)}" ${a === fAnime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></div>
       <div class="vit-cartas">${f.slice(0, 120).map((id) => `<button class="vit-op r-${esc(S.cartas[id].raridade)} ${vagas.includes(id) ? 'usada' : ''}" data-vit-carta="${esc(id)}" title="${esc(nomeCarta(id))}">
         ${miniCarta(S.cartas[id])}<span>${esc(S.cartas[id].nome)}</span></button>`).join('') || '<p class="sub">Nenhuma carta com esse nome.</p>'}</div>
-      ${f.length > 120 ? `<p class="sub">Mostrando 120 de ${f.length}. Procure pelo nome para achar as outras.</p>` : ''}`;
+      ${f.length > 120 ? `<p class="sub">Mostrando 120 de ${f.length}. Use os filtros ou procure pelo nome para achar as outras.</p>` : ''}`;
   };
   const desenhar = () => {
     div.innerHTML = `<div class="dkv-caixa vit-caixa">
@@ -228,6 +238,9 @@ async function janelaVitrine(depois, abaInicial) {
       <div class="vit-rodape"><button data-vit-fechar>Cancelar</button><button class="principal" id="vit-salvar">💾 Salvar</button></div>
     </div>`;
     const bi = div.querySelector('.vit-busca');
+    const sr = div.querySelector('.vit-rar'), sa = div.querySelector('.vit-anime');
+    if (sr) sr.onchange = () => { fRar = sr.value; desenhar(); };
+    if (sa) sa.onchange = () => { fAnime = sa.value; desenhar(); };
     if (bi) bi.oninput = () => { busca = bi.value.trim().toLowerCase(); const pos = bi.selectionStart; desenhar(); const n = div.querySelector('.vit-busca'); n.focus(); n.setSelectionRange(pos, pos); };
   };
   div.onclick = async (e) => {
@@ -249,7 +262,7 @@ async function janelaVitrine(depois, abaInicial) {
       if (ja >= 0) vagas[ja] = null; // a mesma carta muda de lugar
       vagas[vaga] = id;
       const livre = vagas.indexOf(null);
-      vaga = livre >= 0 ? livre : (vaga + 1) % 3;
+      if (livre >= 0) vaga = livre; // com tudo cheio, continua na vaga escolhida (troca sempre a mesma até clicar noutra)
       return desenhar();
     }
     const bs = e.target.closest('#vit-salvar');
