@@ -27,7 +27,10 @@ function repFusoesPossiveis(id, qtd, estrelas) {
 
 const repPreco = (id) => +((S.catalogo.venda_repetida || {})[S.cartas[id] ? S.cartas[id].raridade : 'comum'] || 0);
 
-async function telaRepetidas() {
+// Aba ♻️ Repetidas da Coleção: desenha dentro de 'alvo' (a Coleção põe a aba em #col-rep).
+async function telaRepetidas(alvo) {
+  if (!alvo || !alvo.isConnected) return telaColecao('repetidas');
+  const recarregar = () => telaRepetidas(alvo);
   const [j, mc] = await Promise.all([api('colecao', 'minha', { _get: {} }), api('mercado', 'meus', { _get: {} }).catch(() => null)]);
   const col = j.colecao;
   const est = j.estrelas || {};
@@ -93,9 +96,9 @@ async function telaRepetidas() {
     $('#rep-vender-lote').innerHTML = `🪙 Vender ${qt} repetida${qt === 1 ? '' : 's'} <small>+${val}</small>`;
   };
 
-  tela.innerHTML = `<section class="repetidas">
+  alvo.innerHTML = `<section class="repetidas">
     <div class="cabecalho">
-      <h2>♻️ Repetidas <small>${totalRep} cópia${totalRep === 1 ? '' : 's'} a mais em ${ids.length} carta${ids.length === 1 ? '' : 's'}</small></h2>
+      <h3 class="rep-titulo">♻️ Repetidas <small>${totalRep} cópia${totalRep === 1 ? '' : 's'} a mais em ${ids.length} carta${ids.length === 1 ? '' : 's'}</small></h3>
       <p class="sub">Você sempre fica com 1 de cada carta. As cópias a mais podem virar estrela, moedas ou outra carta. Escolha o que fazer com cada uma:</p>
       <div class="rep-caminhos">
         <div><b>⭐ Fundir</b><small>${(S.catalogo.fusao_2em2 || []).length ? '3 iguais (2 nas Lendárias ou melhores)' : '3 iguais'} viram 1 com estrela. Cada ★ dá +${S.catalogo.bonus_estrela}% em todos os atributos, até 5★.</small></div>
@@ -116,18 +119,18 @@ async function telaRepetidas() {
       <div class="filtros">
         <button data-f="todas" class="ativa">Todas</button><button data-f="fundir" class="bt-fundir">⭐ Pode fundir</button>
         ${REP_ORDEM.filter((r) => ids.some((id) => S.cartas[id].raridade === r)).map((r) => `<button data-f="${r}">${RARIDADE_NOME[r]}</button>`).join('')}
-        <a class="botao" href="#colecao">← Coleção</a><a class="botao" href="#mercado/vender">🏪 Meus anúncios</a>
+        <a class="botao" href="#mercado/vender">🏪 Meus anúncios</a>
       </div>
       ${filtroBuscaHTML()}
     </div>
     <div id="rep-lista" class="rep-lista"></div>
   </section>`;
-  tela.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
+  alvo.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
     filtro = b.dataset.f;
-    tela.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
+    alvo.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
     desenhar();
   }));
-  tela.querySelectorAll('.rep-lote input').forEach((cb) => (cb.onchange = () => {
+  alvo.querySelectorAll('.rep-lote input').forEach((cb) => (cb.onchange = () => {
     if (cb.checked) lote.add(cb.value); else lote.delete(cb.value);
     desenhar();
   }));
@@ -138,7 +141,7 @@ async function telaRepetidas() {
       const r = await api('colecao', 'vender_repetidas', { raridades: [...lote] });
       atualizarPerfil(r.usuario);
       aviso(`Vendeu ${r.vendidas} carta(s) e ganhou ${r.ganhou} moedas.`, 'ok');
-      telaRepetidas();
+      recarregar();
     } catch (e) { aviso(e.message); }
   };
   $('#rep-fundir-tudo').onclick = async (ev) => {
@@ -147,7 +150,7 @@ async function telaRepetidas() {
       const r = await api('colecao', 'fundir_tudo', {});
       if (typeof Som !== 'undefined') Som.tocar('premio');
       aviso(`${r.fusoes} fusão(ões) feita(s) em ${Object.keys(r.cartas).length} carta(s)!`, 'ok');
-      telaRepetidas();
+      recarregar();
     } catch (e) { aviso(e.message); ev.target.disabled = false; }
   };
   ligarBusca(desenhar);
@@ -160,7 +163,7 @@ async function telaRepetidas() {
       if (ev.target.closest('.carta')) ampliarCarta(S.cartas[id], S.atributos, evoluirHTML(id, col[id], est[id] || 1));
       return;
     }
-    await repAcao(b.dataset.rep, id, col[id], b, telaRepetidas);
+    await repAcao(b.dataset.rep, id, col[id], b, recarregar);
   };
   desenhar();
 }
@@ -249,6 +252,6 @@ function repOpcoesHTML(id, qtd) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-rep-amp]');
   if (!b) return;
-  const voltar = () => { if (location.hash.startsWith('#colecao')) telaColecao(); else if (location.hash.startsWith('#album')) telaAlbum(); else if (location.hash.startsWith('#repetidas')) telaRepetidas(); };
+  const voltar = () => { if (location.hash.startsWith('#colecao')) telaColecao(); else if (location.hash.startsWith('#album')) telaAlbum(); else if (location.hash.startsWith('#repetidas')) telaColecao('repetidas'); };
   repAcao(b.dataset.repAmp, b.dataset.id, +b.dataset.qtd, b, voltar);
 });

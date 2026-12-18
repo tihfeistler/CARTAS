@@ -156,7 +156,7 @@ function rotear() {
   document.body.classList.toggle('em-partida', rota === 'partida');
   if (typeof Som !== 'undefined') Som.atualizarMusica(); // música só fora da partida
   document.querySelectorAll('#topo nav button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === rota));
-  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: telaRepetidas, guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, semanal: telaSemanal, notas: telaNotas, eventos: () => telaEventos(arg),
+  ({ lobby: telaLobby, colecao: telaColecao, album: () => telaAlbum(arg), deck: () => telaDeck(arg), loja: () => telaLoja(arg), mercado: () => telaMercado(arg), repetidas: () => telaColecao('repetidas'), guia: () => telaGuia(arg), historia: () => telaHistoria(arg), perfil: () => telaPerfil(arg), ranking: telaRanking, amigos: telaAmigos, passe: telaPasse, iniciante: telaIniciante, missoes: telaMissoes, campeonatos: telaCampeonatos, semanal: telaSemanal, notas: telaNotas, eventos: () => telaEventos(arg),
     admin: () => telaAdmin(arg), partida: () => telaPartida(+arg), replay: () => telaReplay(+arg) }[rota] || telaLobby)();
 }
 window.addEventListener('hashchange', rotear);
@@ -210,7 +210,8 @@ function ligarBusca(desenhar) {
   $('#busca-anime').onchange = desenhar;
 }
 
-async function telaColecao() {
+// Coleção. A aba ♻️ Repetidas (fundir, vender, anunciar, trocar) abre aqui dentro, sem trocar de tela.
+async function telaColecao(abaInicial) {
   const j = await api('colecao', 'minha', { _get: {} });
   const col = j.colecao;
   const est = j.estrelas || {};
@@ -218,7 +219,8 @@ async function telaColecao() {
   const tem = Object.keys(col).length;
   const repetidas = Object.values(col).reduce((s, n) => s + Math.max(0, n - 1), 0);
   // padrão: as cartas que o jogador tem (a escolha fica guardada)
-  let filtro = localStorage.getItem('filtro_colecao') || 'tenho';
+  let filtro = abaInicial === 'repetidas' ? 'repetidas' : localStorage.getItem('filtro_colecao') || 'tenho';
+  const repAba = filtro === 'repetidas';
   const fundiveis = new Set(S.catalogo.cartas.filter((c) => podeFundir(c.id, col[c.id] || 0, est[c.id] || 1)).map((c) => c.id));
   const desenhar = () => {
     const busca = buscaCartas();
@@ -236,20 +238,30 @@ async function telaColecao() {
         ${['todas', 'tenho', 'faltam', 'comum', 'incomum', 'rara', 'epica', 'lendaria', 'mitica', 'divina'].map((f) => `<button data-f="${f}">${RARIDADE_NOME[f] || f[0].toUpperCase() + f.slice(1)}</button>`).join('')}
         <button data-f="fundir" class="bt-fundir" title="Cartas com repetidas suficientes para ganhar estrela">⭐ Pode fundir (${fundiveis.size})</button>
         <a class="botao" href="#album">📖 Álbum</a>
-        <a class="botao bt-repetidas" href="#repetidas" title="Fundir, vender ao jogo, anunciar no Mercado ou trocar">♻️ Repetidas (${repetidas})</a>
+        <button data-f="repetidas" class="bt-repetidas" title="Fundir, vender ao jogo, anunciar no Mercado ou trocar">♻️ Repetidas (${repetidas})</button>
       </div>
-      ${filtroBuscaHTML()}
-      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>. Em <a class="bt-txt" href="#repetidas">♻️ Repetidas</a> você escolhe, carta por carta, entre fundir, vender ao jogo, anunciar no Mercado ou trocar.</p>
+      ${repAba ? '' : `${filtroBuscaHTML()}
+      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>. Na aba <button class="bt-txt" data-f="repetidas">♻️ Repetidas</button> você escolhe, carta por carta, entre fundir, vender ao jogo, anunciar no Mercado ou trocar.</p>`}
     </div>
-    <div id="grade" class="grade"></div>
+    ${repAba ? '<div id="col-rep"></div>' : '<div id="grade" class="grade"></div>'}
   </section>`;
-  tela.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
-    filtro = b.dataset.f;
+  const abas = tela.querySelector('.cabecalho .filtros');
+  abas.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => trocarAba(b.dataset.f)));
+  tela.querySelectorAll('.dica-fusao [data-f]').forEach((b) => (b.onclick = () => trocarAba(b.dataset.f)));
+  function trocarAba(f) {
+    // entrar ou sair da aba Repetidas troca o corpo (lista de repetidas x grade); entre os filtros só redesenha
+    if (f === 'repetidas' || repAba) {
+      if (f !== 'repetidas') localStorage.setItem('filtro_colecao', f);
+      if ((f === 'repetidas') !== location.hash.startsWith('#repetidas')) { location.hash = f === 'repetidas' ? '#repetidas' : '#colecao'; return; }
+      return telaColecao(f === 'repetidas' ? 'repetidas' : undefined);
+    }
+    filtro = f;
     localStorage.setItem('filtro_colecao', filtro);
-    tela.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x === b));
+    abas.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('ativa', x.dataset.f === f));
     desenhar();
-  }));
-  (tela.querySelector(`[data-f="${filtro}"]`) || tela.querySelector('[data-f="tenho"]')).classList.add('ativa');
+  }
+  (abas.querySelector(`[data-f="${filtro}"]`) || abas.querySelector('[data-f="tenho"]')).classList.add('ativa');
+  if (repAba) return telaRepetidas($('#col-rep'));
   ligarBusca(desenhar);
   $('#grade').onclick = (ev) => {
     const c = ev.target.closest('.carta[data-id]');
