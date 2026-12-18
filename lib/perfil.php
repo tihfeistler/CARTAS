@@ -296,9 +296,100 @@ function pf_perfil(int $uid, bool $proprio): array
         'por_modo' => pf_por_modo($uid), 'cartas' => pf_cartas($uid),
         'conquistas' => $cq, 'conquistas_feitas' => array_sum(array_column($cq, 'alcancados')), 'conquistas_total' => array_sum(array_column($cq, 'total')),
         'conquistas_pontos' => array_sum(array_column($cq, 'pontos')), 'conquistas_categorias' => PF_CATEGORIAS,
-        'medalhas' => pf_medalhas($cq)];
+        'medalhas' => pf_medalhas($cq), 'vitrine' => pf_vitrine($uid)];
     if ($proprio) {
         $r['historico'] = pf_historico($uid);
     }
     return $r;
+}
+
+/**
+ * "Minha vitrine" = o herói da tela Jogar (arena de fundo + 3 cartas em leque), que também é o topo do perfil.
+ * Guardado: vitrine_arena (id ou NULL) e vitrine_cartas (JSON [esquerda, centro, direita], null = vaga livre).
+ * O que não foi escolhido (ou que o jogador não tem mais) cai no padrão de antes: arena do deck/Loja e
+ * cartas do deck ativo (a capa no centro e as duas mais fortes dos lados).
+ */
+function pf_vitrine_escolha(int $uid): array
+{
+    require_once __DIR__ . '/visual.php';
+    $st = db()->prepare('SELECT vitrine_arena, vitrine_cartas FROM usuarios WHERE id = ?');
+    $st->execute([$uid]);
+    $l = $st->fetch() ?: [];
+    $a = (string)($l['vitrine_arena'] ?? '');
+    $arena = $a !== '' && in_array($a, visual_meus($uid, 'arena'), true) ? $a : null;
+    $col = colecao($uid);
+    $salvas = json_decode((string)($l['vitrine_cartas'] ?? ''), true);
+    $cartas = [];
+    for ($i = 0; $i < 3; $i++) {
+        $id = is_array($salvas) ? ($salvas[$i] ?? null) : null;
+        $cartas[] = is_string($id) && isset(catalogo()[$id]) && ($col[$id] ?? 0) > 0 ? $id : null;
+    }
+    return ['arena' => $arena, 'cartas' => $cartas];
+}
+
+/** Vitrine pronta para mostrar (perfil): arena (item) e as 3 cartas [esq, centro, dir], já com o padrão nas vagas livres. */
+function pf_vitrine(int $uid): array
+{
+    require_once __DIR__ . '/visual.php';
+    require_once __DIR__ . '/decks.php';
+    $esc = pf_vitrine_escolha($uid);
+    $arena = $esc['arena'] !== null ? (visual_itens('arena')[$esc['arena']] ?? null) : visual_arena_partida($uid, (int)date('Ymd'), 0);
+    $cat = catalogo();
+    $ativo = null;
+    foreach (dk_lista($uid) as $d) {
+        if ($d['ativo']) {
+            $ativo = $d;
+        }
+    }
+    $ids = array_values(array_filter($ativo['cartas'] ?? [], fn($id) => isset($cat[$id])));
+    $capa = $ativo['capa'] ?? null;
+    $outras = array_values(array_filter($ids, fn($id) => $id !== $capa));
+    usort($outras, fn($x, $y) => poder_carta($cat[$y]) <=> poder_carta($cat[$x]));
+    $padrao = [$outras[0] ?? null, $capa, $outras[1] ?? null];
+    $usadas = array_filter($esc['cartas']);
+    $sobra = array_values(array_filter([$capa, ...$outras], fn($id) => !in_array($id, $usadas, true)));
+    $tres = [];
+    foreach ($esc['cartas'] as $i => $id) {
+        if ($id === null) { // vaga livre: a do padrão, sem repetir uma carta escolhida
+            $id = $padrao[$i] !== null && !in_array($padrao[$i], $usadas, true) ? $padrao[$i] : array_shift($sobra);
+            $usadas[] = $id;
+            $sobra = array_values(array_filter($sobra, fn($x) => $x !== $id));
+        }
+        $tres[] = $id;
+    }
+    return ['arena' => $arena, 'cartas' => $tres, 'escolha' => $esc];
+}
+
+/** O que o dono pode pôr na vitrine: as arenas que tem e as cartas da coleção. */
+function pf_vitrine_opcoes(int $uid): array
+{
+    require_once __DIR__ . '/visual.php';
+    $arenas = array_values(array_intersect_key(visual_itens('arena'), array_flip(visual_meus($uid, 'arena'))));
+    $cartas = array_keys(array_filter(colecao($uid), fn($q, $id) => $q > 0 && isset(catalogo()[$id]), ARRAY_FILTER_USE_BOTH));
+    return ['arenas' => $arenas, 'cartas' => array_map('strval', $cartas)];
+}
+
+/** Salva a vitrine. $arena '' = a de sempre (deck/Loja); $cartas: [esq, centro, dir], '' ou null = a do deck. */
+function pf_salvar_vitrine(int $uid, string $arena, array $cartas): array
+{
+    require_once __DIR__ . '/visual.php';
+    if ($arena !== '' && !in_array($arena, visual_meus($uid, 'arena'), true)) {
+        falhar('Você não tem essa arena.');
+    }
+    $col = colecao($uid);
+    $tres = [];
+    for ($i = 0; $i < 3; $i++) {
+        $id = $cartas[$i] ?? null;
+        $id = $id === null || $id === '' ? null : (string)$id;
+        if ($id !== null && (!isset(catalogo()[$id]) || ($col[$id] ?? 0) < 1)) {
+            falhar('Só dá para expor cartas que estão na sua coleção.');
+        }
+        if ($id !== null && in_array($id, $tres, true)) {
+            falhar('Escolha cartas diferentes para cada lugar.');
+        }
+        $tres[] = $id;
+    }
+    db()->prepare('UPDATE usuarios SET vitrine_arena = ?, vitrine_cartas = ? WHERE id = ?')
+        ->execute([$arena === '' ? null : $arena, array_filter($tres) ? json_encode($tres) : null, $uid]);
+    return pf_vitrine($uid);
 }

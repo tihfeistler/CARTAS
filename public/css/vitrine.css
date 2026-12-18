@@ -1,0 +1,65 @@
+/* "Minha vitrine": o herói da tela Jogar (arena + 3 cartas) também é o topo do perfil. */
+.lb-vit-bt { padding: 5px 14px; font-size: 13px; border-radius: 999px; background: #0b0616b3; border: 1px solid #ffffff33; color: var(--texto); }
+.lb-vit-bt:hover { border-color: var(--destaque); }
+
+/* perfil: mesmo herói do Jogar */
+.perfil-tela .pf-hero { grid-template-columns: 260px minmax(320px, 1fr) 250px; min-height: 360px; }
+.pf-hero .pf-jogador { gap: 10px; }
+.pf-hero .pf-avatar { width: 112px; height: 112px; font-size: 40px; border: 4px solid #ffffff55; box-shadow: 0 0 0 4px #0006, 0 0 30px #0008; }
+.pf-hero .pf-nome { align-items: center; min-width: 0; flex: none; }
+.pf-hero .pf-nome h2 { font-size: 24px; text-shadow: 0 2px 8px #000; }
+.pf-hero .pf-medalhas { justify-content: center; }
+.pf-hero .pf-nums { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 8px; }
+.pf-hero .pf-nums span { background: #0b0616b3; border: 1px solid #ffffff1a; min-width: 0; }
+.pf-hero .lb-vitrine { justify-content: center; }
+@media (max-width: 1100px) {
+  .perfil-tela .pf-hero { grid-template-columns: 1fr; }
+  .pf-hero .pf-nums { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* janela de escolha */
+.vit-caixa { overflow-y: auto; }
+.vit-caixa h4 { margin: 12px 0 6px; } .vit-caixa h4 small { font-weight: 400; margin-left: 6px; }
+.vit-arenas { max-height: 230px; overflow-y: auto; }
+.vit-vagas { display: flex; gap: 18px; justify-content: center; padding: 6px 0; }
+.vit-vaga { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border-radius: 14px; cursor: pointer; border: 2px dashed transparent; }
+.vit-vaga.ativa { border-color: #fff; background: #ffffff0d; }
+.vit-vaga .lb-carta { position: relative; left: auto; bottom: auto; transform: none; width: 110px; height: 154px; }
+.vit-vaga .lb-carta.vazia { font-size: 34px; }
+.vit-busca { width: 100%; margin: 8px 0; }
+.vit-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-height: 280px; overflow-y: auto; padding: 2px; }
+.vit-op { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border-radius: 10px; background: #ffffff0a; border: 2px solid #ffffff1a; font-size: 11px; line-height: 1.2; }
+.vit-op .adm-mini { width: 60px; height: 80px; font-size: 26px; object-fit: cover; border-radius: 6px; }
+.vit-op span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vit-op.r-incomum { border-color: var(--incomum); } .vit-op.r-rara { border-color: var(--rara); } .vit-op.r-epica { border-color: var(--epica); }
+.vit-op.r-lendaria { border-color: var(--lendaria); } .vit-op.r-mitica { border-color: var(--mitica); } .vit-op.r-divina { border-color: var(--divina); }
+.vit-op.usada { outline: 2px dashed #fff; outline-offset: 2px; }
+.vit-rodape { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.vit-rodape button { width: auto; }
+@media (max-width: 700px) {
+  .vit-vagas { gap: 6px; }
+  .vit-vaga .lb-carta { width: 84px; height: 118px; }
+  .pf-hero .pf-nums { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* vagas clicáveis e filtros da aba Cartas */
+button.vit-vaga { background: transparent; color: inherit; font: inherit; box-shadow: none; }
+.vit-vaga:hover { border-color: #ffffff66; }
+.vit-vaga.ativa { background: #ffffff14; }
+.vit-trocando { font-size: 12px; color: #fff; }
+.vit-vaga .sub { font-size: 11px; }
+.vit-filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.vit-filtros .vit-busca { flex: 1; min-width: 200px; width: auto; margin: 0; }
+.vit-filtros select { width: auto; padding: 10px 12px; border-radius: 10px; background: var(--painel2, #1d0c33); color: var(--texto); border: 1px solid var(--borda); }
+
+/* abas Cartas / Fundo / Avatar */
+.vit-abas { margin: 4px 0 8px; }
+.vit-corpo { min-height: 420px; }
+.vit-corpo .vit-arenas { max-height: none; }
+.vit-av-atual { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: #ffffff0a; width: fit-content; }
+.vit-av-atual span { display: flex; flex-direction: column; } .vit-av-atual small { color: var(--apagado); }
+.vit-avs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; max-height: 260px; overflow-y: auto; padding: 2px; }
+.vit-av { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; background: #ffffff0a; border: 2px solid #ffffff1a; font-size: 11px; }
+.vit-av small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vit-av.usando { border: 2px dashed #fff; background: #ffffff1a; }
+@media (max-width: 700px) { .vit-corpo { min-height: 0; } .vit-abas button { flex: 1; padding: 9px 6px; } }
