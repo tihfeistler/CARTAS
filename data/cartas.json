@@ -2836,7 +2836,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Corte do Melhor Espadachim",
+    "nome": "Corte da Yoru",
     "efeito": "bonus",
     "valor": 7,
     "custo": 3
@@ -4408,7 +4408,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Corpo Celestial",
+    "nome": "Lâmina Osso de Dragão",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -4515,7 +4515,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Proporção 7",
+    "nome": "Técnica da Proporção 7/3",
     "efeito": "bonus",
     "valor": 3,
     "custo": 1
@@ -4729,7 +4729,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Vulcão",
+    "nome": "Meteoro Máximo",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -4944,7 +4944,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Endurecimento",
+    "nome": "Red Riot Unbreakable",
     "efeito": "escudo",
     "custo": 2
    },
@@ -5514,7 +5514,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Avanço da Tropa",
+    "nome": "Dediquem Seus Corações!",
     "efeito": "trocar",
     "custo": 1
    },
@@ -5835,7 +5835,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Coroa",
+    "nome": "Sangue Real",
     "efeito": "escudo",
     "custo": 2
    },
@@ -6409,7 +6409,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Rei dos Onis",
+    "nome": "Cinco Cérebros e Sete Corações",
     "efeito": "escudo",
     "custo": 2
    },
@@ -6515,7 +6515,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Armadura",
+    "nome": "Alma na Armadura",
     "efeito": "escudo",
     "custo": 2
    },
@@ -7471,7 +7471,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Rei das Formigas",
+    "nome": "Síntese de Aura",
     "efeito": "bonus",
     "valor": 8,
     "custo": 4
@@ -8581,7 +8581,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Coragem",
+    "nome": "Justice Crash",
     "efeito": "escudo",
     "custo": 2
    },
@@ -8688,7 +8688,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Ninjutsu Rápido",
+    "nome": "Shuriken Explosiva",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -8724,7 +8724,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Espírito de Luta",
+    "nome": "Taco de Metal",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -9262,7 +9262,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Asas",
+    "nome": "Aera",
     "efeito": "trocar",
     "custo": 1
    },
@@ -9796,7 +9796,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Amizade",
+    "nome": "Símbolo da Amizade",
     "efeito": "escudo",
     "custo": 2
    },
@@ -9973,7 +9973,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Estratégia",
+    "nome": "Hidro Bomba de Blastoise",
     "efeito": "espiar",
     "custo": 1
    },
@@ -10008,7 +10008,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Equipe Rocket",
+    "nome": "Prepare-se para Encrenca",
     "efeito": "trocar",
     "custo": 1
    },
@@ -10649,7 +10649,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Unidade 02",
+    "nome": "Faca Progressiva",
     "efeito": "bonus",
     "valor": 3,
     "custo": 2
@@ -10933,7 +10933,7 @@
    },
    "elemento": "raio",
    "habilidade": {
-    "nome": "Hacker",
+    "nome": "Radical Edward",
     "efeito": "espiar",
     "custo": 1
    },
@@ -11503,7 +11503,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Veterano Caçador",
+    "nome": "Pacto da Faca, da Garra e da Agulha",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -11575,7 +11575,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Herói do Inferno",
+    "nome": "Engolir Demônios",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -11646,7 +11646,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Princesa dos Espinhos",
+    "nome": "Agulhas Douradas",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -11823,7 +11823,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Orgulho",
+    "nome": "Estrela Stella",
     "efeito": "escudo",
     "custo": 2
    },
@@ -11858,7 +11858,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Nunca Desistir",
+    "nome": "Salto no Tempo",
     "efeito": "escudo",
     "custo": 2
    },
@@ -12783,7 +12783,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Leoa Furiosa",
+    "nome": "Calidos Brachium",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -13888,7 +13888,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Punho do Rei",
+    "nome": "Punho do Rei Demônio",
     "efeito": "bonus",
     "valor": 7,
     "custo": 3
@@ -14066,7 +14066,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Marechal da Bruxa",
+    "nome": "Lança do Gloucester",
     "efeito": "bonus",
     "valor": 4,
     "custo": 2
@@ -14317,7 +14317,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Gourmet",
+    "nome": "Kagune Koukaku",
     "efeito": "bonus",
     "valor": 4,
     "custo": 2
@@ -14389,7 +14389,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Coruja",
+    "nome": "Kakuja da Coruja",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -14711,7 +14711,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Golpe do Guerreiro",
+    "nome": "Golpe do Relâmpago",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -14960,7 +14960,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Exército das Sombras",
+    "nome": "Adagas de Kamish",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -15032,7 +15032,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Presidente da Associação",
+    "nome": "Punho do Presidente",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -15139,7 +15139,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Formiga Rei",
+    "nome": "Garras do Rei Formiga",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -15211,7 +15211,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Ciência",
+    "nome": "Fluido de Revival",
     "efeito": "trocar",
     "custo": 1
    },
@@ -15281,7 +15281,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Mais Forte da Humanidade",
+    "nome": "Punho do Primata",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -15353,7 +15353,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Mentalista",
+    "nome": "Truque do Mentalista",
     "efeito": "espiar",
     "custo": 1
    },
@@ -15388,7 +15388,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Guerreira Leoa",
+    "nome": "Visão de Leoa",
     "efeito": "bonus",
     "valor": 4,
     "custo": 2
@@ -15850,7 +15850,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Falcão Branco",
+    "nome": "Behelit Carmesim",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -15886,7 +15886,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Comandante",
+    "nome": "Espada da Comandante",
     "efeito": "bonus",
     "valor": 4,
     "custo": 2
@@ -15922,7 +15922,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Imortal",
+    "nome": "Forma de Besta",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -16136,7 +16136,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Vice-Comandante",
+    "nome": "Espada Muramasa",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -16492,7 +16492,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Santo da Espada",
+    "nome": "Espada do Dragão Reid",
     "efeito": "bonus",
     "valor": 8,
     "custo": 4
@@ -16564,7 +16564,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Bruxa da Ganância",
+    "nome": "Chá da Bruxa",
     "efeito": "espiar",
     "custo": 1
    },
@@ -16741,7 +16741,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Lich",
+    "nome": "Drenar Vida",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -16849,7 +16849,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Guardiã Suprema",
+    "nome": "Hermes Trismegistus",
     "efeito": "escudo",
     "custo": 2
    },
@@ -16991,7 +16991,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Mestre de Artes Marciais",
+    "nome": "Punho do Dragão",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -17277,7 +17277,7 @@
    },
    "elemento": "raio",
    "habilidade": {
-    "nome": "Dragão da Tempestade",
+    "nome": "Tempestade Destruidora",
     "efeito": "bonus",
     "valor": 8,
     "custo": 4
@@ -17814,7 +17814,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Lobo Metálico",
+    "nome": "Garra de Lobo Metálico",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -17886,7 +17886,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Coragem",
+    "nome": "Brasão da Coragem",
     "efeito": "escudo",
     "custo": 2
    },
@@ -18101,7 +18101,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Médium",
+    "nome": "Barreira Espiritual",
     "efeito": "espiar",
     "custo": 1
    },
@@ -18351,7 +18351,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Rei Egoísta",
+    "nome": "Chute do Rei",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -18919,7 +18919,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Kaiju Nº 8",
+    "nome": "Soco do Kaiju Nº 8",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -19531,7 +19531,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Punho do Rei",
+    "nome": "Hokuto Goshoha",
     "efeito": "bonus",
     "valor": 7,
     "custo": 3
@@ -19746,7 +19746,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Espada do Deus",
+    "nome": "Corte de Luz",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -19854,7 +19854,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Deus Dragão",
+    "nome": "Técnica do Deus Dragão",
     "efeito": "bonus",
     "valor": 8,
     "custo": 4
@@ -20173,7 +20173,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Full Counter",
+    "nome": "Mandamento do Amor",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -20209,7 +20209,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Esperança",
+    "nome": "Plano de Fuga",
     "efeito": "escudo",
     "custo": 2
    },
@@ -20244,7 +20244,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Gênio",
+    "nome": "Plano Mestre de Norman",
     "efeito": "espiar",
     "custo": 1
    },
@@ -20314,7 +20314,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Mamãe",
+    "nome": "Rastreador",
     "efeito": "foco",
     "custo": 2
    },
@@ -20919,7 +20919,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Princesa dos Lobos",
+    "nome": "Fúria de Moro",
     "efeito": "bonus",
     "valor": 4,
     "custo": 2
@@ -21062,7 +21062,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Magia do Mago",
+    "nome": "Forma de Pássaro Negro",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -21098,7 +21098,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Demônio do Fogo",
+    "nome": "Contrato do Coração",
     "efeito": "bonus",
     "valor": 4,
     "custo": 2
@@ -21170,7 +21170,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Princesa do Vale",
+    "nome": "Calma dos Ohmu",
     "efeito": "escudo",
     "custo": 2
    },
@@ -21526,7 +21526,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Velocidade Estelar",
+    "nome": "Big Wave",
     "efeito": "bonus",
     "valor": 4,
     "custo": 2
@@ -21776,7 +21776,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Deusa da Guerra",
+    "nome": "Ventania de Shinki",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -21812,7 +21812,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Apito Vermelho",
+    "nome": "Bússola Estelar",
     "efeito": "espiar",
     "custo": 1
    },
@@ -22202,7 +22202,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Magia Suprema",
+    "nome": "Magia do Tempo",
     "efeito": "bonus",
     "valor": 7,
     "custo": 3
@@ -22594,7 +22594,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Instinto Superior",
+    "nome": "Esquiva Instintiva",
     "efeito": "escudo",
     "custo": 2
    },
@@ -22773,7 +22773,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Ego Superior",
+    "nome": "Hakai",
     "efeito": "bonus",
     "valor": 8,
     "custo": 5
@@ -23418,7 +23418,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Portão da Visão",
+    "nome": "Pavão da Manhã",
     "efeito": "bonus",
     "valor": 7,
     "custo": 4
@@ -23633,7 +23633,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Modo Baryon",
+    "nome": "Toque que Drena a Vida",
     "efeito": "bonus",
     "valor": 10,
     "custo": 5
@@ -25817,7 +25817,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "O Rumbling",
+    "nome": "O Estrondo",
     "efeito": "bonus",
     "valor": 10,
     "custo": 5
@@ -26211,7 +26211,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Pedra Filosofal",
+    "nome": "Transmutação sem Círculo",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -26786,7 +26786,7 @@
    },
    "elemento": "raio",
    "habilidade": {
-    "nome": "Dynamax",
+    "nome": "Raio de 10 Milhões de Volts",
     "efeito": "bonus",
     "valor": 5,
     "custo": 3
@@ -27073,7 +27073,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Lâmina Negra",
+    "nome": "Black Divider",
     "efeito": "bonus",
     "valor": 7,
     "custo": 4
@@ -27145,7 +27145,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Persistência",
+    "nome": "Missão Diária",
     "efeito": "escudo",
     "custo": 2
    },
@@ -27180,7 +27180,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Monarca das Sombras",
+    "nome": "Levante-se!",
     "efeito": "bonus",
     "valor": 8,
     "custo": 5
@@ -27252,7 +27252,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Armadura Berserker",
+    "nome": "Fúria Berserker",
     "efeito": "bonus",
     "valor": 8,
     "custo": 5
@@ -32520,7 +32520,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Deus da Sabedoria",
+    "nome": "Raio de Tenjin",
     "efeito": "foco",
     "custo": 2
    },
@@ -32769,7 +32769,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Aniquiladora",
+    "nome": "Blaze Reap",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -32841,7 +32841,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Princesa de Iruburu",
+    "nome": "Garras de Faputa",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -32912,7 +32912,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Líder dos Ganja",
+    "nome": "Marca do Juramento",
     "efeito": "bonus",
     "valor": 3,
     "custo": 2
@@ -34481,7 +34481,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Imperador Santo",
+    "nome": "Nanto Hou'ou Ken",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -34910,7 +34910,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Rei da Espada",
+    "nome": "Estilo do Deus da Espada",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -35301,7 +35301,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Psíquica Rin",
+    "nome": "Vínculo Psíquico",
     "efeito": "bonus",
     "valor": 3,
     "custo": 2
@@ -35871,7 +35871,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Força de Vontade",
+    "nome": "Rainha do Rai-Net",
     "efeito": "espiar",
     "custo": 1
    },
@@ -35942,7 +35942,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Senhor Braun",
+    "nome": "Tubos de Raios Catódicos",
     "efeito": "bonus",
     "valor": 3,
     "custo": 2
@@ -38002,7 +38002,7 @@
    },
    "elemento": "fogo",
    "habilidade": {
-    "nome": "Babá Malvada",
+    "nome": "Ordens da Babá",
     "efeito": "bonus",
     "valor": 3,
     "custo": 1
@@ -39175,7 +39175,7 @@
    },
    "elemento": "raio",
    "habilidade": {
-    "nome": "Conquistador de Mundos",
+    "nome": "Punho de Vilgax",
     "efeito": "bonus",
     "valor": 6,
     "custo": 3
@@ -40174,7 +40174,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Herói Lendário",
+    "nome": "Manopla de Billy",
     "efeito": "bonus",
     "valor": 5,
     "custo": 2
@@ -45091,7 +45091,7 @@
    },
    "elemento": "vento",
    "habilidade": {
-    "nome": "Capitã da Guarda",
+    "nome": "Bastão de Teela",
     "efeito": "bonus",
     "valor": 3,
     "custo": 2
@@ -45127,7 +45127,7 @@
    },
    "elemento": "agua",
    "habilidade": {
-    "nome": "Guardiã de Grayskull",
+    "nome": "Forma de Falcão Zoar",
     "efeito": "escudo",
     "custo": 2
    },
@@ -45948,7 +45948,7 @@
    },
    "elemento": "terra",
    "habilidade": {
-    "nome": "Mestre do Ninjutsu",
+    "nome": "Cauda de Rato",
     "efeito": "foco",
     "custo": 2
    },

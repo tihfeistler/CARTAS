@@ -70,7 +70,7 @@ Shanks | 10 | L | Haki do Rei:foco | v | | | Shanks
 Barba Branca | 10 | T | Gura Gura no Mi | t | | | Edward Newgate
 Portgas D. Ace | 8 | M | Hiken | f | | | Portgas D. Ace
 Boa Hancock | 7 | M | Mero Mero Mellow:foco | v | | | Boa Hancock
-Dracule Mihawk | 9 | L | Corte do Melhor Espadachim | v | | | Dracule Mihawk
+Dracule Mihawk | 9 | L | Corte da Yoru | v | | | Dracule Mihawk
 Crocodile | 6 | M | Desert Spada | t | | | Crocodile
 Akainu | 9 | M | Punho de Magma | f | | | Sakazuki
 
@@ -124,16 +124,16 @@ Megumi Fushiguro | 6 | E | Dez Sombras:trocar | a | | | Megumi Fushiguro
 Nobara Kugisaki | 5 | M | Ressonância | t | | | Nobara Kugisaki
 Gojo Satoru | 10 | M | Infinito:escudo | r | | | Satoru Gojou
 Sukuna | 10 | M | Santuário Malevolente | f | | | Sukuna
-Maki Zenin | 7 | L | Corpo Celestial | t | | | Maki Zenin
+Maki Zenin | 7 | L | Lâmina Osso de Dragão | t | | | Maki Zenin
 Toge Inumaki | 5 | M | Fala Amaldiçoada:foco | v | | | Toge Inumaki
 Panda | 4 | T | Modo Gorila | t | | | Panda
-Kento Nanami | 7 | E | Proporção 7:3 | t | | | Kento Nanami
+Kento Nanami | 7 | E | Técnica da Proporção 7/3:3 | t | | | Kento Nanami
 Aoi Todo | 7 | L | Boogie Woogie:trocar | t | | | Aoi Toudou
 Suguru Geto | 9 | M | Manipulação de Maldições | a | | | Suguru Getou
 Mahito | 8 | M | Transfiguração Ociosa | a | | | Mahito
 Yuta Okkotsu | 9 | M | Rika | v | | | Yuuta Okkotsu
 Toji Fushiguro | 9 | V | Lança Invertida do Céu:foco | t | | | Touji Fushiguro
-Jogo | 7 | M | Vulcão | f | | | Jougo
+Jogo | 7 | M | Meteoro Máximo | f | | | Jougo
 
 ## My Hero Academia | 💥 | #16a34a | #dc2626 | myheroacademia | hero academia;boku no hero
 Izuku Midoriya | 6 | L | Detroit Smash | r | | | Izuku Midoriya
@@ -141,7 +141,7 @@ Katsuki Bakugo | 7 | M | Howitzer Impact | f | | | Katsuki Bakugou
 Shoto Todoroki | 7 | M | Fogo e Gelo | a | | | Shouto Todoroki
 Ochaco Uraraka | 4 | E | Gravidade Zero:foco | v | | | Ochako Uraraka
 Tenya Iida | 4 | V | Recipro Burst | v | | | Tenya Iida
-Eijiro Kirishima | 4 | T | Endurecimento:escudo | t | | | Eijirou Kirishima
+Eijiro Kirishima | 4 | T | Red Riot Unbreakable:escudo | t | | | Eijirou Kirishima
 Momo Yaoyorozu | 4 | E | Criação:trocar | t | | | Momo Yaoyorozu
 Tsuyu Asui | 3 | V | Língua de Sapo | a | | | Tsuyu Asui
 Fumikage Tokoyami | 5 | M | Dark Shadow | v | | | Fumikage Tokoyami
@@ -159,7 +159,7 @@ Eren Yeager | 4 | L | Equipamento 3D | t | Soldado | | Eren Jaeger (Anime) chara
 Mikasa Ackerman | 7 | V | Lâminas Duplas | v | | | Mikasa Ackerman
 Armin Arlert | 3 | E | Plano de Batalha:espiar | a | Soldado | | Armin Arlert
 Levi Ackerman | 9 | V | Precisão Ackerman:foco | v | | | Levi
-Erwin Smith | 6 | E | Avanço da Tropa:trocar | v | | | Erwin Smith
+Erwin Smith | 6 | E | Dediquem Seus Corações!:trocar | v | | | Erwin Smith
 Hange Zoe | 5 | E | Lança-Trovão | r | | | Hange Zoe
 Reiner Braun | 7 | T | Titã Blindado:escudo | t | | | Reiner Braun
 Bertholdt Hoover | 7 | T | Explosão Colossal | f | | | Bertholdt Hoover
@@ -168,7 +168,7 @@ Zeke Yeager | 8 | E | Arremesso de Pedras | t | | | Zeke Yeager
 Jean Kirstein | 4 | B | Liderança | v | | | Jean Kirstein
 Connie Springer | 2 | V | Disparada | v | | | Connie Springer
 Sasha Blouse | 3 | V | Flecha Certeira | t | | | Sasha Blouse
-Historia Reiss | 2 | E | Coroa:escudo | a | | | Historia Reiss
+Historia Reiss | 2 | E | Sangue Real:escudo | a | | | Historia Reiss
 Porco Galliard | 6 | V | Mandíbula | t | | | Porco Galliard
 
 ## Demon Slayer | 🌸 | #0f766e | #be123c | kimetsu-no-yaiba | kimetsu;demon slayer
@@ -186,12 +186,12 @@ Muichiro Tokito | 8 | V | Respiração da Névoa | v | | | Muichirou Tokitou
 Gyomei Himejima | 9 | T | Respiração da Pedra | t | | | Gyoumei Himejima
 Akaza | 9 | L | Destruição Assassina | f | | | Akaza
 Kokushibo | 9 | V | Respiração da Lua | v | | | Kokushibou
-Muzan Kibutsuji | 10 | M | Rei dos Onis:escudo | f | | | Muzan Kibutsuji
+Muzan Kibutsuji | 10 | M | Cinco Cérebros e Sete Corações:escudo | f | | | Muzan Kibutsuji
 Doma | 9 | M | Lótus de Gelo | a | | | Douma
 
 ## Fullmetal Alchemist | ⚗️ | #991b1b | #ca8a04 | fma | fullmetal;hagane
 Edward Elric | 6 | E | Transmutação:trocar | t | | | Edward Elric
-Alphonse Elric | 5 | T | Armadura:escudo | t | | | Alphonse Elric
+Alphonse Elric | 5 | T | Alma na Armadura:escudo | t | | | Alphonse Elric
 Roy Mustang | 8 | M | Alquimia de Fogo | f | | | Roy Mustang
 Riza Hawkeye | 5 | V | Tiro Preciso | v | | | Riza Hawkeye
 Alex Louis Armstrong | 6 | T | Punho de Pedra | t | | | Alex Louis Armstrong
@@ -222,7 +222,7 @@ Leorio Paradinight | 3 | B | Soco à Distância | t | | | Leorio Paradinight
 Hisoka Morow | 8 | V | Bungee Gum:trocar | v | | | Hisoka
 Chrollo Lucilfer | 8 | E | Ladrão de Habilidades:espiar | a | | | Chrollo Lucilfer
 Netero | 9 | L | Cem Tipos de Kannon | v | | | Isaac Netero
-Meruem | 10 | M | Rei das Formigas | t | | | Meruem
+Meruem | 10 | M | Síntese de Aura | t | | | Meruem
 Neferpitou | 8 | V | Doutor Blythe:escudo | v | | | Neferpitou
 Illumi Zoldyck | 7 | E | Agulhas | a | | | Illumi Zoldyck
 Feitan | 7 | V | Sol Doloroso | f | | | Feitan
@@ -257,11 +257,11 @@ Tatsumaki | 9 | M | Telecinese Total | v | | | Tatsumaki
 Fubuki | 6 | M | Inferno Psíquico | v | | | Fubuki
 Bang | 8 | L | Punho Água Fluindo | a | | | Bang
 King | 1 | E | Motor do King:trocar | t | | | King
-Mumen Rider | 1 | T | Coragem:escudo | t | | | Mumen Rider
+Mumen Rider | 1 | T | Justice Crash:escudo | t | | | Mumen Rider
 Garou | 9 | L | Arte Marcial Caçadora | a | | | Garou
 Boros | 9 | M | Canhão de Colapso Estelar | r | | | Boros
-Sonic Veloz | 6 | V | Ninjutsu Rápido | v | | | Speed-o'-Sound Sonic
-Metal Bat | 6 | T | Espírito de Luta | t | | | Metal Bat
+Sonic Veloz | 6 | V | Shuriken Explosiva | v | | | Speed-o'-Sound Sonic
+Metal Bat | 6 | T | Taco de Metal | t | | | Metal Bat
 Atomic Samurai | 8 | V | Corte Atômico | v | | | Atomic Samurai
 
 ## Sword Art Online | 🎮 | #0f172a | #38bdf8 | swordartonline | sword art
@@ -280,7 +280,7 @@ Natsu Dragneel | 6 | L | Rugido do Dragão de Fogo | f | | | Natsu Dragneel
 Lucy Heartfilia | 4 | E | Espíritos Celestiais:trocar | v | | | Lucy Heartfilia
 Gray Fullbuster | 6 | M | Make de Gelo | a | | | Gray Fullbuster
 Erza Scarlet | 7 | L | Armadura do Céu | t | | | Erza Scarlet
-Happy | 1 | V | Asas:trocar | v | | | Happy
+Happy | 1 | V | Aera:trocar | v | | | Happy
 Wendy Marvell | 4 | M | Rugido do Dragão do Céu | v | | | Wendy Marvell
 Gajeel Redfox | 6 | T | Dragão de Ferro | t | | | Gajeel Redfox
 Laxus Dreyar | 8 | M | Dragão do Raio | r | | | Laxus Dreyar
@@ -297,15 +297,15 @@ Mai Valentine | 3 | E | Harpias | v | | | Mai Kujaku
 Maximillion Pegasus | 5 | E | Olho do Milênio:espiar | a | | | Pegasus J. Crawford
 Bakura | 5 | M | Anel do Milênio | f | | | Yami Bakura
 Marik Ishtar | 5 | M | Cetro do Milênio:foco | t | | | Yami Marik
-Tea Gardner | 1 | B | Amizade:escudo | v | | | Anzu Mazaki
+Tea Gardner | 1 | B | Símbolo da Amizade:escudo | v | | | Anzu Mazaki
 
 ## Pokémon | ⚡ | #dc2626 | #2563eb | pokemon | pok
 Ash Ketchum | 2 | B | Eu escolho você!:trocar | r | | | Satoshi
 Pikachu | 5 | V | Choque do Trovão | r | | | Pikachu
 Misty | 2 | B | Pistola d'Água | a | | | Kasumi
 Brock | 2 | T | Muralha de Pedra:escudo | t | | | Takeshi
-Gary Oak | 3 | E | Estratégia:espiar | v | | | Shigeru Ookido
-Jessie | 1 | E | Equipe Rocket:trocar | f | | | Musashi
+Gary Oak | 3 | E | Hidro Bomba de Blastoise:espiar | v | | | Shigeru Ookido
+Jessie | 1 | E | Prepare-se para Encrenca:trocar | f | | | Musashi
 James | 1 | E | Fuga da Equipe Rocket:trocar | v | | | Kojirou
 Meowth | 2 | V | Fúria de Garras | t | | | Nyarth
 Mewtwo | 9 | M | Psíquico | v | | | Mewtwo
@@ -327,7 +327,7 @@ Michiru Kaioh | 6 | M | Tsunami de Netuno | a | Sailor Neptune | | Michiru Kaiou
 ## Evangelion | 🤖 | #6d28d9 | #22c55e | evangelion | evangelion
 Shinji Ikari | 2 | M | Modo Berserk:50:4 | a | | | Shinji Ikari
 Rei Ayanami | 3 | T | Campo AT:escudo | a | | | Rei Ayanami
-Asuka Langley | 4 | L | Unidade 02 | f | | | Asuka Langley Souryuu
+Asuka Langley | 4 | L | Faca Progressiva | f | | | Asuka Langley Souryuu
 Misato Katsuragi | 2 | E | Comando da NERV:espiar | t | | | Misato Katsuragi
 Gendo Ikari | 2 | E | Projeto de Instrumentalização:foco | t | | | Gendou Ikari
 Kaworu Nagisa | 6 | M | Campo AT Absoluto:foco | v | | | Kaworu Nagisa
@@ -337,7 +337,7 @@ Mari Makinami | 4 | V | Modo Besta | r | | | Mari Makinami Illustrious
 Spike Spiegel | 5 | V | See You Space Cowboy:trocar | v | | | Spike Spiegel
 Jet Black | 4 | T | Braço Mecânico | t | | | Jet Black
 Faye Valentine | 3 | V | Tiro Rápido | f | | | Faye Valentine
-Ed | 1 | E | Hacker:espiar | r | | | Edward Wong Hau Pepelu Tivrusky IV
+Ed | 1 | E | Radical Edward:espiar | r | | | Edward Wong Hau Pepelu Tivrusky IV
 Vicious | 6 | L | Katana | a | | | Vicious
 
 ## Inuyasha | 🗡️ | #b91c1c | #e5e7eb | inuyasha | inuyasha
@@ -357,21 +357,21 @@ Aki Hayakawa | 5 | E | Demônio da Raposa | v | | | Aki Hayakawa
 Makima | 10 | E | Controle:foco | t | | | Makima
 Kobeni Higashiyama | 3 | V | Esquiva Perfeita:trocar | v | | | Kobeni Higashiyama
 Himeno | 4 | E | Fantasma:espiar | v | | | Himeno
-Kishibe | 7 | L | Veterano Caçador | t | | | Kishibe
+Kishibe | 7 | L | Pacto da Faca, da Garra e da Agulha | t | | | Kishibe
 Reze | 7 | M | Demônio Bomba | f | | | Reze
-Pochita | 8 | M | Herói do Inferno | f | | | Pochita
+Pochita | 8 | M | Engolir Demônios | f | | | Pochita
 
 ## Spy x Family | 🕵️ | #0f766e | #f472b6 | spy-x-family | spy x family;spy×family
 Loid Forger | 6 | E | Operação Strix:espiar | v | | | Loid Forger
-Yor Forger | 7 | V | Princesa dos Espinhos | t | | | Yor Forger
+Yor Forger | 7 | V | Agulhas Douradas | t | | | Yor Forger
 Anya Forger | 2 | E | Telepatia:espiar | v | | | Anya Forger
 Bond Forger | 3 | E | Visão do Futuro:espiar | t | | | Bond Forger
 Yuri Briar | 3 | L | Fúria do Irmão | f | | | Yuri Briar
 Franky Franklin | 1 | E | Informante:espiar | t | | | Franky Franklin
-Damian Desmond | 1 | B | Orgulho:escudo | a | | | Damian Desmond
+Damian Desmond | 1 | B | Estrela Stella:escudo | a | | | Damian Desmond
 
 ## Tokyo Revengers | 🏍️ | #111827 | #e11d48 | tokyorevengers | tokyo revengers
-Takemichi Hanagaki | 1 | T | Nunca Desistir:escudo | a | | | Takemichi Hanagaki
+Takemichi Hanagaki | 1 | T | Salto no Tempo:escudo | a | | | Takemichi Hanagaki
 Manjiro Sano | 8 | L | Chute Invencível | v | | | Manjirou Sano
 Ken Ryuguji | 6 | L | Dragão de Toman | t | | | Ken Ryuuguuji
 Chifuyu Matsuno | 3 | B | Lealdade:escudo | v | | | Chifuyu Matsuno
@@ -401,7 +401,7 @@ Yuno | 7 | M | Espírito do Vento | v | | | Yuno
 Noelle Silva | 6 | M | Dragão de Água | a | | | Noelle Silva
 Yami Sukehiro | 8 | L | Corte Dimensional | t | | | Yami Sukehiro
 Julius Novachrono | 9 | E | Magia do Tempo:trocar | v | | | Julius Novachrono
-Mereoleona Vermillion | 8 | L | Leoa Furiosa | f | | | Mereoleona Vermillion
+Mereoleona Vermillion | 8 | L | Calidos Brachium | f | | | Mereoleona Vermillion
 Luck Voltia | 5 | V | Raio Saltitante | r | | | Luck Voltia
 Magna Swing | 4 | L | Bola de Fogo | f | | | Magna Swing
 Vanessa Enoteca | 5 | E | Fio do Destino:escudo | v | | | Vanessa Enoteca
@@ -438,14 +438,14 @@ Genkai | 6 | E | Onda Espiritual | v | | | Genkai
 Toguro | 8 | T | 100% de Poder | t | | | Younger Toguro
 Sensui | 8 | M | Corpo Sagrado | r | | | Shinobu Sensui
 Botan | 1 | V | Remo Voador:trocar | v | | | Botan
-Raizen | 9 | L | Punho do Rei | t | | | Raizen
+Raizen | 9 | L | Punho do Rei Demônio | t | | | Raizen
 
 ## Code Geass | ♟️ | #4c1d95 | #b91c1c | codegeass | code geass
 Lelouch Lamperouge | 4 | E | Geass Absoluto:foco | f | | | Lelouch Lamperouge
 Suzaku Kururugi | 7 | V | Lancelot | v | | | Suzaku Kururugi
 C.C. | 3 | M | Imortalidade:escudo | t | | | C.C.
 Kallen Kozuki | 6 | L | Guren | f | | | Kallen Stadtfeld
-Cornelia li Britannia | 5 | L | Marechal da Bruxa | t | | | Cornelia li Britannia
+Cornelia li Britannia | 5 | L | Lança do Gloucester | t | | | Cornelia li Britannia
 Schneizel | 4 | E | Damocles:espiar | a | | | Schneizel el Britannia
 
 ## Tokyo Ghoul | 🎭 | #111827 | #b91c1c | tokyoghoul | tokyo ghoul
@@ -454,9 +454,9 @@ Touka Kirishima | 6 | V | Kagune Ukaku | r | | | Touka Kirishima
 Rize Kamishiro | 6 | M | Kagune Rinkaku | f | | | Rize Kamishiro
 Kishou Arima | 9 | V | IXA | r | | | Kishou Arima
 Juuzou Suzuya | 6 | V | Foice Jason | v | | | Juuzou Suzuya
-Shuu Tsukiyama | 5 | L | Gourmet | v | | | Shuu Tsukiyama
+Shuu Tsukiyama | 5 | L | Kagune Koukaku | v | | | Shuu Tsukiyama
 Amon Koutarou | 5 | T | Doujima | t | | | Koutarou Amon
-Yoshimura | 7 | M | Coruja | v | | | Kuzen Yoshimura
+Yoshimura | 7 | M | Kakuja da Coruja | v | | | Kuzen Yoshimura
 
 ## Mob Psycho 100 | 🌀 | #7c3aed | #f472b6 | mob-psycho-100 | mob psycho
 Shigeo Kageyama | 9 | M | ???%:100:5 | v | | | Shigeo Kageyama
@@ -469,7 +469,7 @@ Toichiro Suzuki | 8 | M | Força do Sol | f | | | Touichirou Suzuki
 ## Frieren | 🧝 | #0ea5e9 | #e5e7eb | frieren | frieren
 Frieren | 9 | M | Zoltraak | v | | | Frieren
 Fern | 7 | M | Zoltraak Rápido | v | | | Fern
-Stark | 7 | T | Golpe do Guerreiro | t | | | Stark
+Stark | 7 | T | Golpe do Relâmpago | t | | | Stark
 Himmel | 8 | L | Espada do Herói | r | | | Himmel
 Heiter | 5 | M | Bênção:escudo | a | | | Heiter
 Eisen | 7 | T | Corpo de Anão:escudo | t | | | Eisen
@@ -478,21 +478,21 @@ Serie | 10 | M | Magia Primordial | v | | | Serie
 Ubel | 6 | V | Corte Sem Limites | v | | | Ubel
 
 ## Solo Leveling | ⚔️ | #1e1b4b | #3b82f6 | solo-leveling | solo leveling;ore dake level up
-Sung Jinwoo | 8 | V | Exército das Sombras | a | Caçador Rank S | | Jinwoo Sung
+Sung Jinwoo | 8 | V | Adagas de Kamish | a | Caçador Rank S | | Jinwoo Sung
 Cha Hae-In | 7 | V | Dança da Espada | v | | | Hae-In Cha
-Go Gunhee | 8 | T | Presidente da Associação | t | | | Gunhee Go
+Go Gunhee | 8 | T | Punho do Presidente | t | | | Gunhee Go
 Thomas Andre | 8 | T | Goliath:escudo | t | | | Thomas Andre
 Igris | 7 | L | Cavaleiro Sangrento | f | | | Igris
-Beru | 8 | V | Formiga Rei | v | | | Beru
+Beru | 8 | V | Garras do Rei Formiga | v | | | Beru
 Baek Yoonho | 6 | L | Fera Branca | t | | | Yoonho Baek
 
 ## Dr. Stone | 🧪 | #16a34a | #a3a3a3 | dr-stone | dr. stone;dr.stone
-Senku Ishigami | 2 | E | Ciência:trocar | t | | | Senkuu Ishigami
+Senku Ishigami | 2 | E | Fluido de Revival:trocar | t | | | Senkuu Ishigami
 Taiju Oki | 4 | T | Corpo de Aço:escudo | t | | | Taiju Ooki
-Tsukasa Shishio | 7 | L | Mais Forte da Humanidade | t | | | Tsukasa Shishiou
+Tsukasa Shishio | 7 | L | Punho do Primata | t | | | Tsukasa Shishiou
 Chrome | 2 | E | Feiticeiro da Ciência | r | | | Chrome
-Gen Asagiri | 1 | E | Mentalista:espiar | v | | | Gen Asagiri
-Kohaku | 5 | V | Guerreira Leoa | v | | | Kohaku
+Gen Asagiri | 1 | E | Truque do Mentalista:espiar | v | | | Gen Asagiri
+Kohaku | 5 | V | Visão de Leoa | v | | | Kohaku
 
 ## Fire Force | 🚒 | #ea580c | #111827 | fireforce | fire force;enen no shouboutai
 Shinra Kusakabe | 7 | V | Pegada do Diabo | f | | | Shinra Kusakabe
@@ -511,9 +511,9 @@ Canute | 5 | E | Rei:escudo | a | | | Canute
 
 ## Berserk | 🗡️ | #111827 | #7f1d1d | berserk | berserk
 Guts | 9 | L | Matadora de Dragões | f | | | Guts
-Griffith | 8 | E | Falcão Branco | v | | | Griffith
-Casca | 5 | V | Comandante | a | | | Casca
-Zodd | 8 | T | Imortal | f | | | Nosferatu Zodd
+Griffith | 8 | E | Behelit Carmesim | v | | | Griffith
+Casca | 5 | V | Espada da Comandante | a | | | Casca
+Zodd | 8 | T | Forma de Besta | f | | | Nosferatu Zodd
 Schierke | 5 | M | Magia Elemental | t | | | Schierke
 Puck | 1 | E | Pó Élfico:escudo | v | | | Puck
 
@@ -521,7 +521,7 @@ Puck | 1 | E | Pó Élfico:escudo | v | | | Puck
 Gintoki Sakata | 8 | L | Espada de Madeira | v | | | Gintoki Sakata
 Shinpachi Shimura | 2 | B | Óculos:escudo | a | | | Shinpachi Shimura
 Kagura | 7 | L | Força Yato | t | | | Kagura
-Toshiro Hijikata | 6 | L | Vice-Comandante | f | | | Toushirou Hijikata
+Toshiro Hijikata | 6 | L | Espada Muramasa | f | | | Toushirou Hijikata
 Sougo Okita | 7 | V | Bazuca Sádica | f | | | Sougo Okita
 Kotaro Katsura | 5 | E | Não é Zura:trocar | v | | | Kotarou Katsura
 Shinsuke Takasugi | 7 | E | Kiheitai | a | | | Shinsuke Takasugi
@@ -533,25 +533,25 @@ Emilia | 6 | M | Gelo de Espírito | a | | | Emilia
 Rem | 6 | L | Maça de Ferro | a | Re:Zero | rem-rezero | Rem
 Ram | 5 | M | Fura | v | | | Ram
 Beatrice | 6 | M | Shamak:foco | v | | | Beatrice
-Reinhard van Astrea | 10 | L | Santo da Espada | f | | | Reinhard van Astrea
+Reinhard van Astrea | 10 | L | Espada do Dragão Reid | f | | | Reinhard van Astrea
 Roswaal L Mathers | 8 | M | Magia dos Quatro Elementos | f | | | Roswaal L. Mathers
-Echidna | 7 | E | Bruxa da Ganância:espiar | t | | | Echidna
+Echidna | 7 | E | Chá da Bruxa:espiar | t | | | Echidna
 
 ## KonoSuba | 💫 | #0ea5e9 | #f472b6 | konosuba | konosuba;kono subarashii
 Kazuma Sato | 2 | E | Roubar:trocar | v | | | Kazuma Satou
 Aqua | 5 | M | God Blow | a | | | Aqua
 Megumin | 6 | M | EXPLOSÃO!:90:5 | f | | | Megumin
 Darkness | 4 | T | Cruzado Inabalável:escudo | t | | | Darkness
-Wiz | 7 | M | Lich | a | | | Wiz
+Wiz | 7 | M | Drenar Vida | a | | | Wiz
 Yunyun | 5 | M | Raio de Luz | r | | | Yunyun
 
 ## Overlord | 💀 | #111827 | #a855f7 | overlord | overlord
 Ainz Ooal Gown | 9 | M | Lamento da Morte | t | | | Ainz Ooal Gown
-Albedo | 8 | T | Guardiã Suprema:escudo | t | | | Albedo
+Albedo | 8 | T | Hermes Trismegistus:escudo | t | | | Albedo
 Shalltear Bloodfallen | 8 | L | Lança Purificadora | f | | | Shalltear Bloodfallen
 Demiurge | 8 | E | Voz do Domínio:foco | f | | | Demiurge
 Cocytus | 8 | L | Espadas de Gelo | a | | | Cocytus
-Sebas Tian | 7 | L | Mestre de Artes Marciais | v | | | Sebas Tian
+Sebas Tian | 7 | L | Punho do Dragão | v | | | Sebas Tian
 Aura Bella Fiora | 6 | E | Domadora de Feras | t | | | Aura Bella Fiora
 Mare Bello Fiore | 7 | M | Terremoto | t | | | Mare Bello Fiore
 
@@ -561,7 +561,7 @@ Benimaru | 7 | M | Chama do Inferno | f | | | Benimaru
 Shion | 7 | L | Corte Massacre | t | | | Shion
 Shuna | 4 | M | Purificação:escudo | v | | | Shuna
 Souei | 6 | V | Assassino das Sombras | v | | | Souei
-Veldora Tempest | 10 | M | Dragão da Tempestade | r | | | Veldora Tempest
+Veldora Tempest | 10 | M | Tempestade Destruidora | r | | | Veldora Tempest
 Milim Nava | 10 | L | Drago Nova | f | | | Milim Nava
 Diablo | 9 | E | Tentação:foco | f | | | Diablo
 
@@ -580,9 +580,9 @@ Gatomon | 4 | V | Soco de Gato | r | | | Tailmon
 Greymon | 5 | L | Mega Chama | f | | | Greymon
 Garurumon | 5 | V | Uivo Azul | a | | | Garurumon
 WarGreymon | 8 | L | Força de Gaia | f | | | WarGreymon
-MetalGarurumon | 8 | M | Lobo Metálico | a | | | MetalGarurumon
+MetalGarurumon | 8 | M | Garra de Lobo Metálico | a | | | MetalGarurumon
 Omnimon | 10 | L | Espada Transcendente | r | | | Omegamon
-Tai Kamiya | 2 | B | Coragem:escudo | f | | | Taichi Yagami
+Tai Kamiya | 2 | B | Brasão da Coragem:escudo | f | | | Taichi Yagami
 
 ## Dandadan | 🛸 | #db2777 | #22c55e | dandadan | dandadan
 Momo Ayase | 6 | M | Telecinese | v | | | Momo Ayase
@@ -590,7 +590,7 @@ Okarun | 6 | V | Maldição de Turbo Granny | r | | | Ken Takakura
 Turbo Granny | 6 | V | Velocidade Fantasma | v | | | Turbo Granny
 Aira Shiratori | 5 | M | Acrobática Sedosa | f | | | Aira Shiratori
 Jin Enjoji | 4 | L | Punho do Deus da Pedra | t | | | Jin Enjouji
-Seiko Ayase | 5 | E | Médium:espiar | a | | | Seiko Ayase
+Seiko Ayase | 5 | E | Barreira Espiritual:espiar | a | | | Seiko Ayase
 
 ## Blue Lock | ⚽ | #1d4ed8 | #111827 | bluelock | blue lock
 Yoichi Isagi | 5 | E | Metavisão:espiar | a | | | Yoichi Isagi
@@ -599,7 +599,7 @@ Rensuke Kunigami | 5 | L | Chute Canhão | f | | | Rensuke Kunigami
 Hyoma Chigiri | 5 | V | Arrancada | v | | | Hyouma Chigiri
 Seishiro Nagi | 6 | B | Domínio Mágico | a | | | Seishirou Nagi
 Rin Itoshi | 7 | E | Destruição Fria | a | | | Rin Itoshi
-Shoei Barou | 6 | L | Rei Egoísta | f | | | Shouei Barou
+Shoei Barou | 6 | L | Chute do Rei | f | | | Shouei Barou
 Sae Itoshi | 7 | E | Passe Perfeito:trocar | a | | | Sae Itoshi
 
 ## Assassination Classroom | 🐙 | #facc15 | #111827 | assassinationclassroom | ansatsu kyoushitsu;assassination classroom
@@ -623,7 +623,7 @@ Nia Teppelin | 2 | E | Espiral:escudo | v | | | Nia Teppelin
 Viral | 4 | V | Enkidu | a | | | Viral
 
 ## Kaiju No. 8 | 🦎 | #0f766e | #f97316 | kaiju-no-8 | kaiju;kaijuu
-Kafka Hibino | 7 | L | Kaiju Nº 8 | t | | | Kafka Hibino
+Kafka Hibino | 7 | L | Soco do Kaiju Nº 8 | t | | | Kafka Hibino
 Mina Ashiro | 7 | M | Canhão de Precisão | r | | | Mina Ashiro
 Kikoru Shinomiya | 6 | V | Machado Duplo | v | | | Kikoru Shinomiya
 Soshiro Hoshina | 6 | V | Estilo das Duas Espadas | v | | | Soushirou Hoshina
@@ -646,7 +646,7 @@ Aoshi Shinomori | 6 | V | Kodachi Duplo | a | | | Aoshi Shinomori
 
 ## Hokuto no Ken | ✊ | #111827 | #dc2626 | hokuto | hokuto no ken;fist of the north star
 Kenshiro | 9 | L | Hokuto Hyakuretsu Ken | t | | | Kenshirou
-Raoh | 9 | T | Punho do Rei | t | | | Raoh
+Raoh | 9 | T | Hokuto Goshoha | t | | | Raoh
 Toki | 7 | E | Punho Suave:escudo | a | | | Toki
 Shin | 6 | V | Nanto Seiken | v | | | Shin
 Rei | 7 | V | Nanto Suichou Ken | v | Hokuto | rei-hokuto | Rei
@@ -654,10 +654,10 @@ Rei | 7 | V | Nanto Suichou Ken | v | Hokuto | rei-hokuto | Rei
 ## Mushoku Tensei | 📜 | #0f766e | #fbbf24 | mushokutensei | mushoku tensei
 Rudeus Greyrat | 6 | M | Canhão de Pedra | t | | | Rudeus Greyrat
 Roxy Migurdia | 5 | M | Magia da Água | a | | | Roxy Migurdia
-Eris Boreas Greyrat | 6 | L | Espada do Deus | f | | | Eris Boreas Greyrat
+Eris Boreas Greyrat | 6 | L | Corte de Luz | f | | | Eris Boreas Greyrat
 Sylphiette | 5 | M | Magia Sem Encantamento | v | | | Sylphiette
 Ruijerd Superdia | 7 | V | Lança Supard | r | | | Ruijerd Superdia
-Orsted | 10 | L | Deus Dragão | t | | | Orsted
+Orsted | 10 | L | Técnica do Deus Dragão | t | | | Orsted
 
 ## Seven Deadly Sins | 🐷 | #7c3aed | #f59e0b | nanatsu-no-taizai | nanatsu no taizai;seven deadly sins
 Meliodas | 8 | L | Contra-Ataque Total:foco | f | | | Meliodas
@@ -668,13 +668,13 @@ Diane | 6 | T | Martelo Gigante | t | | | Diane
 Gowther | 6 | E | Invasão Mental:espiar | v | | | Gowther
 Merlin | 9 | M | Infinito:escudo | r | | | Merlin
 Escanor | 9 | L | Cruel Sun | f | | | Escanor
-Estarossa | 8 | M | Full Counter | a | | | Estarossa
+Estarossa | 8 | M | Mandamento do Amor | a | | | Estarossa
 
 ## Promised Neverland | 🌳 | #166534 | #f5f5f4 | yakusokunoneverland | yakusoku no neverland;promised neverland
-Emma | 2 | B | Esperança:escudo | v | | | Emma
-Norman | 3 | E | Gênio:espiar | a | | | Norman
+Emma | 2 | B | Plano de Fuga:escudo | v | | | Emma
+Norman | 3 | E | Plano Mestre de Norman:espiar | a | | | Norman
 Ray | 3 | E | Estratégia Fria:espiar | t | | | Ray
-Isabella | 4 | E | Mamãe:foco | t | | | Isabella
+Isabella | 4 | E | Rastreador:foco | t | | | Isabella
 
 ## Hajime no Ippo | 🥊 | #dc2626 | #1d4ed8 | hajimenoippo | hajime no ippo
 Ippo Makunouchi | 6 | L | Dempsey Roll | t | | | Ippo Makunouchi
@@ -701,14 +701,14 @@ Mitsuha Miyamizu | 2 | M | Kuchikamizake:escudo | a | | | Mitsuha Miyamizu
 
 ## Studio Ghibli | 🍃 | #16a34a | #0ea5e9 | ghibli | ghibli;totoro;mononoke;spirited away;sen to chihiro;howl
 Totoro | 6 | T | Rugido da Floresta | t | | | Totoro
-San | 5 | V | Princesa dos Lobos | t | | | San
+San | 5 | V | Fúria de Moro | t | | | San
 Ashitaka | 5 | L | Flecha Amaldiçoada | v | | | Ashitaka
 Chihiro Ogino | 1 | B | Coragem de Chihiro:escudo | a | | | Chihiro Ogino
 Haku | 6 | V | Dragão do Rio | a | | | Haku
-Howl | 7 | M | Magia do Mago | f | | | Howl
-Calcifer | 5 | M | Demônio do Fogo | f | | | Calcifer
+Howl | 7 | M | Forma de Pássaro Negro | f | | | Howl
+Calcifer | 5 | M | Contrato do Coração | f | | | Calcifer
 Kiki | 2 | V | Vassoura Voadora | v | | | Kiki
-Nausicaa | 3 | E | Princesa do Vale:escudo | v | | | Nausicaa
+Nausicaa | 3 | E | Calma dos Ohmu:escudo | v | | | Nausicaa
 Sem-Face | 4 | E | Ouro Falso:trocar | a | | | Kaonashi
 
 ## Akame ga Kill | 🗡️ | #b91c1c | #111827 | akamegakill | akame ga kill
@@ -722,7 +722,7 @@ Najenda | 4 | E | Comando:espiar | v | | | Najenda
 ## Soul Eater | 💀 | #111827 | #facc15 | souleater | soul eater
 Maka Albarn | 5 | L | Caçadora de Bruxas | v | | | Maka Albarn
 Soul Evans | 5 | M | Ressonância | r | | | Soul Eater Evans
-Black Star | 5 | V | Velocidade Estelar | t | | | Black☆Star
+Black Star | 5 | V | Big Wave | t | | | Black☆Star
 Death the Kid | 6 | E | Simetria Perfeita | a | | | Death the Kid
 Shinigami-sama | 9 | M | Chop Shinigami | t | | | Shinigami
 Medusa Gorgon | 6 | E | Vetor de Flechas | a | | | Medusa Gorgon
@@ -731,10 +731,10 @@ Medusa Gorgon | 6 | E | Vetor de Flechas | a | | | Medusa Gorgon
 Yato | 7 | V | Sekki | v | | | Yato
 Hiyori Iki | 2 | V | Alma Errante:trocar | v | | | Hiyori Iki
 Yukine | 3 | E | Arma Divina:escudo | a | | | Yukine
-Bishamon | 8 | L | Deusa da Guerra | f | | | Bishamonten
+Bishamon | 8 | L | Ventania de Shinki | f | | | Bishamonten
 
 ## Made in Abyss | 🕳️ | #7c2d12 | #0ea5e9 | madeinabyss | made in abyss
-Riko | 1 | E | Apito Vermelho:espiar | t | | | Riko
+Riko | 1 | E | Bússola Estelar:espiar | t | | | Riko
 Reg | 6 | T | Incinerador | f | | | Reg
 Nanachi | 3 | E | Cura do Abismo:escudo | v | | | Nanachi
 Bondrewd | 8 | E | Cartuchos:trocar | r | | | Bondrewd
@@ -747,7 +747,7 @@ Lance Crown | 6 | M | Gravidade | t | | | Lance Crown
 Dot Barrett | 5 | L | Explosão | f | | | Dot Barrett
 Lemon Irvine | 1 | M | Ímã:escudo | r | | | Lemon Irvine
 Abel Walker | 6 | E | Marionetes | v | | | Abel Walker
-Innocent Zero | 9 | M | Magia Suprema | a | | | Innocent Zero
+Innocent Zero | 9 | M | Magia do Tempo | a | | | Innocent Zero
 
 ## Oshi no Ko | ⭐ | #db2777 | #312e81 | oshinoko | oshi no ko
 Ai Hoshino | 3 | M | Mentira de Ídolo:foco | v | | | Ai Hoshino
@@ -766,12 +766,12 @@ Goku | 9 | L | Kamehameha SSJ2:25:3 | r | Super Saiyajin 2 | goku | Goku Super S
 Goku | 9 | L | Punho do Dragão:35:4 | t | Super Saiyajin 3 | goku | Goku Super Saiyan 3
 Goku | 10 | M | Kamehameha Divino:40:4 | f | Super Saiyajin Deus | goku | Goku Super Saiyan God
 Goku | 10 | L | Kamehameha Azul:45:5 | a | Super Saiyajin Blue | goku | Goku Super Saiyan Blue
-Goku | 10 | V | Instinto Superior:escudo | v | Instinto Superior | goku | Goku Ultra Instinct
+Goku | 10 | V | Esquiva Instintiva:escudo | v | Instinto Superior | goku | Goku Ultra Instinct
 Goku | 5 | V | Kamehameha | v | Criança | goku | Kid Goku
 Vegeta | 9 | L | Final Flash:30:3 | f | Super Saiyajin | vegeta | Vegeta Super Saiyan
 Vegeta | 9 | M | Explosão Final:50:5 | f | Majin Vegeta | vegeta | Majin Vegeta
 Vegeta | 10 | L | Final Flash Azul:40:4 | a | Super Saiyajin Blue | vegeta | Vegeta Super Saiyan Blue
-Vegeta | 10 | L | Ego Superior:45:5 | t | Ego Superior | vegeta | Vegeta Ultra Ego
+Vegeta | 10 | L | Hakai:45:5 | t | Ego Superior | vegeta | Vegeta Ultra Ego
 Gohan | 8 | L | Kamehameha Pai e Filho:30:3 | r | Super Saiyajin 2 (Cell) | gohan | Gohan Super Saiyan 2
 Gohan | 9 | B | Masenko Místico | v | Místico | gohan | Ultimate Gohan
 Gohan | 10 | M | Makankosappo Fera:45:5 | t | Gohan Fera | gohan | Gohan Beast
@@ -791,7 +791,7 @@ Kakashi Hatake | 9 | M | Susanoo Perfeito de Kakashi:40:4 | r | Dupla Mangekyou 
 Kakashi Hatake | 3 | V | Lâmina Branca Mirim | r | Kid | kakashi-hatake | Kakashi Hatake Kid
 Itachi Uchiha | 9 | M | Susanoo de Itachi:escudo | f | Susanoo | itachi-uchiha | Itachi Susanoo
 Madara Uchiha | 10 | M | Limbo:45:5 | f | Seis Caminhos | madara-uchiha | Madara Six Paths
-Rock Lee | 7 | V | Portão da Visão:40:4 | f | Sexto Portão | rock-lee | Rock Lee Gates
+Rock Lee | 7 | V | Pavão da Manhã:40:4 | f | Sexto Portão | rock-lee | Rock Lee Gates
 
 ## Naruto Clássico
 Sasuke Uchiha | 7 | V | Chidori Nagashi | r | Selo Amaldiçoado | sasuke-uchiha | Sasuke Curse Mark
@@ -801,7 +801,7 @@ Neji Hyuga | 5 | B | Sessenta e Quatro Palmas:espiar | v | Exame Chunin | neji-h
 Sakura Haruno | 3 | E | Kunai Certeira | t | Genin | sakura-haruno | Sakura Haruno Genin
 
 ## Boruto | 🍥 | #ea580c | #1e3a8a | naruto | naruto
-Naruto Uzumaki | 10 | L | Modo Baryon:60:5 | f | Modo Baryon | naruto-uzumaki | Naruto Baryon Mode
+Naruto Uzumaki | 10 | L | Toque que Drena a Vida:60:5 | f | Modo Baryon | naruto-uzumaki | Naruto Baryon Mode
 Sasuke Uchiha | 10 | M | Indra's Arrow:45:5 | r | Rinnegan | sasuke-uchiha | Sasuke Rinnegan
 Boruto Uzumaki | 6 | V | Rasengan Invisível | r | | boruto-uzumaki | Boruto Uzumaki
 Boruto Uzumaki | 8 | M | Karma do Jougan:30:3 | r | Karma | boruto-uzumaki | Boruto Karma
@@ -878,7 +878,7 @@ All Might | 10 | L | Plus Ultra:50:5 | t | Auge | all-might | All Might Prime
 ## Attack on Titan
 Eren Yeager | 8 | T | Punho Endurecido:30:3 | t | Titã de Ataque | eren-yeager | Attack Titan (Anime) character image (Eren Jaeger)
 Eren Yeager | 7 | E | Plano de Marley:espiar | t | Marley | eren-yeager | Eren Jaeger (Anime) character image (850)
-Eren Yeager | 10 | T | O Rumbling:60:5 | t | Titã Fundador | eren-yeager | Eren Jaeger (Anime) character image (Founding Titan)
+Eren Yeager | 10 | T | O Estrondo:60:5 | t | Titã Fundador | eren-yeager | Eren Jaeger (Anime) character image (Founding Titan)
 Armin Arlert | 9 | T | Explosão Colossal:45:5 | f | Titã Colossal | armin-arlert | Armin Colossal Titan
 Mikasa Ackerman | 8 | V | Despertar Ackerman:30:3 | v | Tropa de Exploração | mikasa-ackerman | Mikasa Survey Corps
 Levi Ackerman | 10 | V | Lâmina Giratória:40:4 | v | Capitão | levi-ackerman | Levi Ackerman captain
@@ -893,7 +893,7 @@ Enmu | 6 | E | Sono Profundo:espiar | a | | | Enmu
 Kyogai | 4 | T | Tambor da Casa:trocar | t | | | Kyogai
 
 ## Fullmetal Alchemist
-Edward Elric | 8 | E | Pedra Filosofal:30:3 | t | Alquimista Federal | edward-elric | Edward Elric State Alchemist
+Edward Elric | 8 | E | Transmutação sem Círculo:30:3 | t | Alquimista Federal | edward-elric | Edward Elric State Alchemist
 
 ## Death Note
 Light Yagami | 6 | E | Caderno da Morte:foco | a | Kira | light-yagami | Light Yagami Kira
@@ -923,7 +923,7 @@ Natsu Dragneel | 8 | L | Lótus Explosiva:35:4 | f | Dragon Force | natsu-dragne
 Natsu Dragneel | 9 | M | Chamas do Dragão do Raio:40:4 | r | Dragão de Fogo e Raio | natsu-dragneel | Natsu Lightning Flame Dragon Mode
 
 ## Pokémon
-Ash Ketchum | 5 | B | Dynamax:30:3 | r | Campeão Mundial | ash-ketchum | Ash Ketchum Journeys
+Ash Ketchum | 5 | B | Raio de 10 Milhões de Volts:30:3 | r | Campeão Mundial | ash-ketchum | Ash Ketchum Journeys
 
 ## Sailor Moon
 Usagi Tsukino | 6 | M | Ação de Graças Cósmica:30:3 | a | Super Sailor Moon | usagi-tsukino | Super Sailor Moon
@@ -943,20 +943,20 @@ Denji | 8 | L | Herói do Inferno:40:4 | f | Demônio da Motosserra | denji | Ch
 Dio Brando | 10 | M | Rolo Compressor:45:5 | f | DIO (Parte 3) | dio-brando | DIO
 
 ## Black Clover
-Asta | 9 | L | Lâmina Negra:40:4 | t | Forma Demoníaca | asta | Asta Black Asta Devil Union
+Asta | 9 | L | Black Divider:40:4 | t | Forma Demoníaca | asta | Asta Black Asta Devil Union
 
 ## Yu Yu Hakusho
 Yusuke Urameshi | 9 | M | Leigan Mazoku:40:4 | r | Mazoku | yusuke-urameshi | Yusuke Mazoku
 
 ## Solo Leveling
-Sung Jinwoo | 4 | B | Persistência:escudo | a | Caçador Rank E | sung-jinwoo | Sung Jinwoo E-rank
-Sung Jinwoo | 10 | M | Monarca das Sombras:50:5 | a | Monarca das Sombras | sung-jinwoo | Shadow Monarch
+Sung Jinwoo | 4 | B | Missão Diária:escudo | a | Caçador Rank E | sung-jinwoo | Sung Jinwoo E-rank
+Sung Jinwoo | 10 | M | Levante-se!:50:5 | a | Monarca das Sombras | sung-jinwoo | Shadow Monarch
 
 ## Tensura
 Rimuru Tempest | 10 | M | Belzebu:45:5 | a | Lorde Demônio | rimuru-tempest | Rimuru Demon Lord
 
 ## Berserk
-Guts | 10 | L | Armadura Berserker:50:5 | f | Armadura Berserker | guts | Guts Berserker Armor
+Guts | 10 | L | Fúria Berserker:50:5 | f | Armadura Berserker | guts | Guts Berserker Armor
 
 # ===================== CARTAS EXTRAS (08/12) =====================
 # Pedido do usuário: todo anime com pelo menos 12 cartas, para os decks temáticos fecharem.
@@ -1175,7 +1175,7 @@ Asura | 8 | M | Loucura do Kishin | f | | | Asura Soul Eater
 Kofuku | 3 | M | Abertura do Vazio | v | | | Kofuku Noragami
 Daikoku | 5 | T | Escudo do Shinki:escudo | t | | | Daikoku Noragami
 Kazuma | 4 | E | Visão Guia:espiar | v | | | Kazuma Noragami
-Tenjin | 6 | E | Deus da Sabedoria:foco | a | | | Tenjin Noragami
+Tenjin | 6 | E | Raio de Tenjin:foco | a | | | Tenjin Noragami
 Nora | 5 | M | Linha das Almas | a | | | Nora Noragami
 Rabo | 7 | L | Espada de Kugaha | t | | | Rabo Noragami
 Ebisu | 4 | E | Pincel Mágico | a | | | Ebisu Noragami
@@ -1184,11 +1184,11 @@ Kugaha | 4 | E | Conspiração:trocar | v | | | Kugaha Noragami
 ## Made in Abyss
 Prushka | 2 | M | Cartucho Branco:escudo | a | | | Prushka
 Mitty | 2 | T | Corpo Imortal | f | | | Mitty Made in Abyss
-Lyza | 7 | L | Aniquiladora | f | | | Lyza Made in Abyss
+Lyza | 7 | L | Blaze Reap | f | | | Lyza Made in Abyss
 Marulk | 1 | E | Apito Vermelho | a | | | Marulk
-Faputa | 8 | V | Princesa de Iruburu | t | | | Faputa
+Faputa | 8 | V | Garras de Faputa | t | | | Faputa
 Vueko | 2 | E | Desejo dos Aventureiros:foco | a | | | Vueko
-Wazukyan | 4 | E | Líder dos Ganja | t | | | Wazukyan
+Wazukyan | 4 | E | Marca do Juramento | t | | | Wazukyan
 
 ## Mashle
 Rayne Ames | 7 | M | Espadas Sagradas | t | | | Rayne Ames
@@ -1246,7 +1246,7 @@ Kougyoku Ren | 5 | L | Vinea | a | | | Kougyoku Ren
 Yuria | 2 | E | Coração Puro:escudo | a | | | Yuria Hokuto
 Bat | 1 | V | Esperto da Estrada:espiar | v | | | Bat Hokuto no Ken
 Lin | 1 | B | Grito de Coragem | v | | | Lin Hokuto no Ken
-Souther | 8 | T | Imperador Santo | t | | | Souther
+Souther | 8 | T | Nanto Hou'ou Ken | t | | | Souther
 Jagi | 4 | L | Escopeta Hokuto | f | | | Jagi
 Juza | 6 | L | Nuvem Livre | v | | | Juza
 Shew | 6 | V | Estrela Benevolente | v | | | Shu Hokuto
@@ -1262,7 +1262,7 @@ Enishi Yukishiro | 7 | L | Watoujutsu | a | | | Enishi Yukishiro
 ## Mushoku Tensei
 Paul Greyrat | 6 | L | Três Estilos | v | | | Paul Greyrat
 Zenith Greyrat | 2 | M | Magia de Cura:escudo | a | | | Zenith Greyrat
-Ghislaine Dedoldia | 7 | V | Rei da Espada | v | | | Ghislaine Dedoldia
+Ghislaine Dedoldia | 7 | V | Estilo do Deus da Espada | v | | | Ghislaine Dedoldia
 Nanahoshi Shizuka | 2 | E | Teleporte Mágico:trocar | r | | | Nanahoshi Shizuka
 Badigadi | 6 | T | Corpo Imortal:escudo | t | | | Badigadi
 Hitogami | 7 | E | Conselho Divino:espiar | a | | | Hitogami
@@ -1277,7 +1277,7 @@ Hans | 5 | T | Corpo de Slime Venenoso | a | | | Hans KonoSuba
 
 ## Dandadan
 Kinta Sakata | 3 | E | Robô Gigante | r | | | Kinta Sakata
-Rin Sawaki | 4 | M | Psíquica Rin | v | | | Rin Sawaki
+Rin Sawaki | 4 | M | Vínculo Psíquico | v | | | Rin Sawaki
 Vamola | 5 | T | Tecnologia Alienígena | r | | | Vamola
 Acrobatic Silky | 6 | V | Cabelo Acrobático | v | | | Acrobatic Silky
 Serpo | 4 | E | Raio Serpoiano | r | | | Serpoian Dandadan
@@ -1299,9 +1299,9 @@ Kari Kamiya | 2 | M | Brasão da Luz:escudo | v | | | Kari Kamiya
 ## Steins;Gate
 Suzuha Amane | 4 | V | Máquina do Tempo:trocar | v | | | Suzuha Amane
 Ruka Urushibara | 1 | B | Treino de Espada | v | | | Ruka Urushibara
-Faris NyanNyan | 1 | E | Força de Vontade:espiar | f | | | Faris NyanNyan
+Faris NyanNyan | 1 | E | Rainha do Rai-Net:espiar | f | | | Faris NyanNyan
 Moeka Kiryu | 2 | V | Mensagem do FB | r | | | Moeka Kiryu
-Yugo Tennouji | 3 | T | Senhor Braun | t | | | Mr Braun Yugo Tennouji
+Yugo Tennouji | 3 | T | Tubos de Raios Catódicos | t | | | Mr Braun Yugo Tennouji
 Kagari Shiina | 1 | M | Melodia Esquecida | a | | | Kagari Shiina
 Maho Hiyajo | 2 | E | Amadeus:espiar | r | | | Maho Hiyajo
 Alexis Leskinen | 3 | E | Conspiração Científica:foco | r | | | Alexis Leskinen
@@ -1374,7 +1374,7 @@ Cosmo | 4 | M | Varinha Desastrada | v | | | Cosmo
 Wanda | 5 | M | Poof Poof:escudo | a | | | Wanda
 Poof | 3 | M | Chocalho Mágico | v | | | Poof
 Jorgen Von Strangle | 8 | M | Livro das Regras:foco | r | | | Jorgen Von Strangle
-Vicky | 2 | E | Babá Malvada | f | | | Vicky
+Vicky | 2 | E | Ordens da Babá | f | | | Vicky
 Sr. Crocker | 2 | E | PADRINHOS MÁGICOS!:espiar | r | | | Denzel Crocker
 Anti-Cosmo | 5 | E | Plano Anti-Fada:foco | a | | | Anti-Cosmo
 Juandissimo | 4 | M | Charme Mágico | f | | | Juandissimo Magnifico
@@ -1411,7 +1411,7 @@ Ben Tennyson | 10 | M | Consenso de Celestialsapiens:60:5 | r | Alien X | ben-te
 Gwen Tennyson | 4 | M | Feitiço de Mana | a | | | Gwen Tennyson
 Vovô Max | 4 | E | Encanador Veterano:foco | t | | | Max Tennyson
 Kevin Levin | 5 | T | Absorver Matéria:escudo | t | | | Kevin Levin
-Vilgax | 8 | L | Conquistador de Mundos | r | | | Vilgax
+Vilgax | 8 | L | Punho de Vilgax | r | | | Vilgax
 Charmcaster | 4 | M | Bolsa de Feitiços | a | | | Charmcaster
 Dr. Animo | 3 | E | Mutação Animal:trocar | t | | | Dr. Animo
 Zs'Skayr | 7 | M | Sombra de Anur | a | | | Zs'Skayr
@@ -1441,7 +1441,7 @@ BMO | 1 | E | Modo Videogame:espiar | r | | | BMO
 Princesa Caroço | 1 | B | Oh Meu Glob! | v | | | Lumpy Space Princess
 Princesa de Fogo | 6 | M | Chama Elemental | f | | | Flame Princess
 Lady Rainicórnio | 2 | V | Raio de Cores | v | | | Lady Rainicorn
-Billy | 6 | L | Herói Lendário | t | | billy-hora-de-aventura | Billy Adventure Time
+Billy | 6 | L | Manopla de Billy | t | | billy-hora-de-aventura | Billy Adventure Time
 Prismo | 7 | E | Desejo Realizado:trocar | v | | | Prismo
 Gunter | 1 | T | Quac!:escudo | a | | | Gunter Adventure Time
 Gunter | 9 | M | Destruidor de Mundos:40:4 | t | Orgalorg | gunter | Gunter Orgalorg
@@ -1596,8 +1596,8 @@ She-Ra | 7 | L | Espada da Proteção | r | | | She-Ra
 Gato Guerreiro | 5 | T | Investida do Tigre | t | | | Battle Cat
 Gorpo | 1 | M | Mágica Atrapalhada | v | | | Orko
 Mentor | 3 | E | Invenção de Eternia:espiar | t | | | Man-At-Arms
-Teela | 4 | V | Capitã da Guarda | v | | | Teela
-Feiticeira | 6 | M | Guardiã de Grayskull:escudo | a | | | Sorceress Grayskull
+Teela | 4 | V | Bastão de Teela | v | | | Teela
+Feiticeira | 6 | M | Forma de Falcão Zoar:escudo | a | | | Sorceress Grayskull
 Esqueleto | 7 | M | Cajado do Carneiro | f | | | Skeletor
 Mandíbula | 3 | T | Mordida de Ferro | t | | | Trap Jaw
 Maligna | 5 | M | Cetro Maligno | a | | | Evil-Lyn
@@ -1622,7 +1622,7 @@ Leonardo | 5 | B | Katanas Gêmeas | a | | | Leonardo TMNT
 Raphael | 5 | L | Sais Furiosos | f | | | Raphael TMNT
 Donatello | 4 | E | Bastão Bo:espiar | r | | | Donatello TMNT
 Michelangelo | 4 | V | Nunchakus Giratórios | v | | | Michelangelo TMNT
-Mestre Splinter | 6 | E | Mestre do Ninjutsu:foco | t | | | Splinter
+Mestre Splinter | 6 | E | Cauda de Rato:foco | t | | | Splinter
 Destruidor | 6 | L | Garras do Clã do Pé | t | | | Shredder
 Krang | 5 | E | Tecnodromo:trocar | r | | | Krang
 Bebop | 3 | T | Investida do Javali | t | | | Bebop
