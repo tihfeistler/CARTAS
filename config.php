@@ -14,8 +14,13 @@ $config = [
     'cartas_iniciais' => 15,        // cartas comuns/incomuns ganhas no cadastro
     'tamanho_deck' => 12,
     'max_mestras_deck' => 1, // carta Mestre (vence tudo menos o grupo A): 1 por deck, 1 por anime
-    // Pontos do deck: cada carta custa pela raridade; o deck inteiro não pode passar do limite.
     'deck_max_divinas' => 1,
+    // Pontos do deck (Tiago, 18/12): cada carta custa pela raridade e o deck inteiro não pode passar do teto.
+    // Assim ninguém monta 12 cartas com atributo 99; quem quer uma Divina abre mão de força no resto. 0 = sem teto.
+    'deck_pontos' => [
+        'max' => 50,
+        'custo' => ['comum' => 1, 'incomum' => 2, 'rara' => 3, 'epica' => 5, 'lendaria' => 8, 'mitica' => 10, 'divina' => 12],
+    ],
     'golpe_max' => 10,  // teto do bônus % de um golpe (golpes acima disso são cortados)
     // ----- Equilíbrio (painel › Estatísticas › Alertas): quando uma carta, golpe ou bônus acende alerta.
     // A carta é comparada com a média da PRÓPRIA raridade (uma comum não precisa vencer 50%), e só acende

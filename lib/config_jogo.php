@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 /** Chaves do config.php que o painel pode mudar (as outras nem consultam o banco). */
 const CJ_CHAVES = ['recompensas', 'xp', 'mercado', 'venda_repetida', 'login_diario', 'login_diario_extra', 'diarias', 'pacotes_moedas',
-    'pagamento', 'ranqueado', 'passe', 'semanal'];
+    'pagamento', 'ranqueado', 'passe', 'semanal', 'deck_pontos'];
 
 /** Todos os valores do painel (caminho => número), lidos uma vez por requisição. */
 function cj_valores(bool $recarregar = false): array
@@ -80,6 +80,12 @@ function cj_campos(): array
         $f[] = ["recompensas.$k.1", "$n: derrota", 'int', 0, 10000];
     }
     $g[] = ['id' => 'partidas', 'nome' => '🎮 Moedas por partida', 'campos' => $f];
+    $f = [['deck_pontos.max', 'Teto de pontos do deck (0 = sem teto)', 'int', 0, 1000]];
+    $nomesRar = ['comum' => 'Comum', 'incomum' => 'Incomum', 'rara' => 'Rara', 'epica' => 'Épica', 'lendaria' => 'Lendária', 'mitica' => 'Mítica', 'divina' => 'Divina'];
+    foreach (array_keys(cj_padrao('deck_pontos.custo') ?? []) as $r) {
+        $f[] = ["deck_pontos.custo.$r", 'Custo de uma carta ' . ($nomesRar[$r] ?? $r), 'int', 0, 100];
+    }
+    $g[] = ['id' => 'deck', 'nome' => '🃏 Pontos do deck (cada carta custa pela raridade; o deck não passa do teto)', 'campos' => $f];
     $g[] = ['id' => 'xp', 'nome' => '⭐ XP e nível', 'campos' => [['xp.vitorias', 'XP por vitória', 'int', 0, 1000], ['xp.derrotas', 'XP por derrota', 'int', 0, 1000],
         ['xp.empates', 'XP por empate', 'int', 0, 1000], ['xp.premio_nivel', 'Moedas ao subir de nível', 'int', 0, 100000]]];
     $f = [];

@@ -39,18 +39,22 @@ function sim_deck(string $tipo, ?string $anime = null, ?string $carta = null): a
         }
     }
     $deck = [];
-    $m = $dv = 0;
-    $pode = function (string $id) use (&$deck, &$m, &$dv, $cat, $maxM, $maxD): bool {
+    $m = $dv = $pts = 0;
+    // pontos do deck: guarda 1 ponto por vaga que falta (a carta mais barata custa 1)
+    $teto = deck_pontos_max() ?: PHP_INT_MAX;
+    $pode = function (string $id) use (&$deck, &$m, &$dv, &$pts, $cat, $maxM, $maxD, $teto, $tam): bool {
         $c = $cat[$id];
-        if (in_array($id, $deck, true) || ($c['mestra'] && $m >= $maxM) || ($c['raridade'] === 'divina' && $dv >= $maxD)) {
+        if (in_array($id, $deck, true) || ($c['mestra'] && $m >= $maxM) || ($c['raridade'] === 'divina' && $dv >= $maxD)
+            || $pts + carta_custo($c) + ($tam - count($deck) - 1) > $teto) {
             return false;
         }
         return true;
     };
-    $por = function (string $id) use (&$deck, &$m, &$dv, $cat): void {
+    $por = function (string $id) use (&$deck, &$m, &$dv, &$pts, $cat): void {
         $deck[] = $id;
         $m += $cat[$id]['mestra'] ? 1 : 0;
         $dv += $cat[$id]['raridade'] === 'divina' ? 1 : 0;
+        $pts += carta_custo($cat[$id]);
     };
     if ($carta !== null && isset($cat[$carta])) {
         $por($carta);

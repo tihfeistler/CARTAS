@@ -563,39 +563,89 @@ function validar_deck(array $ids, array $colecao): ?string
     if ($divinas > (int)(config('deck_max_divinas') ?? 1)) {
         return 'Só cabe ' . config('deck_max_divinas') . ' carta Divina por deck.';
     }
+    $max = deck_pontos_max();
+    if ($max > 0 && ($pts = deck_pontos($ids)) > $max) {
+        return "O deck tem $pts pontos e o limite é $max. Troque alguma carta forte por uma mais fraca.";
+    }
     return null;
 }
 
-// Monta automaticamente o melhor deck possível com a coleção (soma dos atributos normalizados).
+/** Teto de pontos do deck (0 = sem teto). */
+function deck_pontos_max(): int
+{
+    return (int)((config('deck_pontos') ?? [])['max'] ?? 0);
+}
+
+/** Pontos que uma carta custa no deck, pela raridade. */
+function carta_custo(array $c): int
+{
+    return (int)(((config('deck_pontos') ?? [])['custo'] ?? [])[$c['raridade']] ?? 1);
+}
+
+/** Pontos de um deck (soma do custo de cada carta). */
+function deck_pontos(array $ids): int
+{
+    $cat = catalogo_partida();
+    $t = 0;
+    foreach ($ids as $id) {
+        $t += isset($cat[$id]) ? carta_custo($cat[$id]) : 1;
+    }
+    return $t;
+}
+
+// Monta automaticamente o melhor deck possível com a coleção: a maior soma de força (atributos normalizados)
+// que cabe nos pontos do deck, com no máximo 1 Mestre e as Divinas permitidas. Sempre completa o deck quando
+// a coleção tem cartas baratas suficientes (antes, o limite de pontos deixava o deck incompleto).
 function deck_automatico(array $colecao): array
 {
     $cat = catalogo();
-    $forca = [];
+    $tam = (int)config('tamanho_deck');
+    $maxM = (int)config('max_mestras_deck');
+    $maxD = (int)(config('deck_max_divinas') ?? 1);
+    $teto = deck_pontos_max() ?: PHP_INT_MAX;
+    // Dentro de cada tipo (raridade + Mestre ou não) só as $tam mais fortes podem entrar no melhor deck.
+    $tipos = [];
     foreach (array_keys($colecao) as $id) {
         if (isset($cat[$id])) {
-            $forca[$id] = poder_carta($cat[$id]);
+            $c = $cat[$id];
+            $tipos[$c['raridade'] . ($c['mestra'] ? '*' : '')][] = ['id' => (string)$id, 'p' => poder_carta($c),
+                'k' => carta_custo($c), 'm' => $c['mestra'] ? 1 : 0, 'd' => $c['raridade'] === 'divina' ? 1 : 0];
         }
     }
-    arsort($forca);
-    $tam = (int)config('tamanho_deck');
-    $deck = [];
-    $mestras = 0;
-    $divinas = 0;
-    foreach (array_keys($forca) as $id) {
-        if ($cat[$id]['mestra'] && $mestras >= (int)config('max_mestras_deck')) {
-            continue;
-        }
-        if ($cat[$id]['raridade'] === 'divina' && $divinas >= (int)(config('deck_max_divinas') ?? 1)) {
-            continue;
-        }
-        $mestras += $cat[$id]['mestra'] ? 1 : 0;
-        $divinas += $cat[$id]['raridade'] === 'divina' ? 1 : 0;
-        $deck[] = $id;
-        if (count($deck) === $tam) {
-            break;
+    $itens = [];
+    foreach ($tipos as $l) {
+        usort($l, fn($x, $y) => $y['p'] <=> $x['p']);
+        array_push($itens, ...array_slice($l, 0, $tam));
+    }
+    // Mochila: estado "quantas cartas|pontos|mestres|divinas" => [força, cartas].
+    $dp = ['0|0|0|0' => [0.0, []]];
+    foreach ($itens as $it) {
+        foreach ($dp as $chave => [$v, $l]) {
+            [$n, $k, $m, $d] = array_map('intval', explode('|', $chave));
+            $n++;
+            $k += $it['k'];
+            $m += $it['m'];
+            $d += $it['d'];
+            if ($n > $tam || $k > $teto || $m > $maxM || $d > $maxD) {
+                continue;
+            }
+            $nova = "$n|$k|$m|$d";
+            if (!isset($dp[$nova]) || $dp[$nova][0] < $v + $it['p']) {
+                $dp[$nova] = [$v + $it['p'], [...$l, $it['id']]];
+            }
         }
     }
-    return $deck;
+    // O deck mais cheio possível e, entre os de mesmo tamanho, o mais forte.
+    $melhor = [];
+    $melhorV = -1.0;
+    foreach ($dp as $chave => [$v, $l]) {
+        if (count($l) > count($melhor) || (count($l) === count($melhor) && $v > $melhorV)) {
+            $melhor = $l;
+            $melhorV = $v;
+        }
+    }
+    usort($melhor, fn($x, $y) => poder_carta($cat[$y]) <=> poder_carta($cat[$x]));
+    return $melhor;
 }
 
 // Faixa (mínimo/máximo) de cada atributo no catálogo, para comparar cartas e para a IA.

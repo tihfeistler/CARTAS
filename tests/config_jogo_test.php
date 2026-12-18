@@ -7,6 +7,7 @@ require __DIR__ . '/guarda.php'; // só roda num banco de teste
 if (PHP_SAPI !== 'cli') { exit('Só pela linha de comando.'); }
 require __DIR__ . '/../lib/base.php';
 require_once __DIR__ . '/../lib/config_jogo.php';
+require_once __DIR__ . '/../lib/cartas.php';
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8099', '/');
 $falhas = 0;
@@ -60,6 +61,12 @@ $loja = array_column(chamar($ja, 'loja', 'pacotes', null)['pacotes'] ?? [], null
 ok((int)($loja[$pac['id']]['preco_normal'] ?? 0) === 123, 'Loja mostra o preço novo do pacote');
 ok(config('recompensas')['ia_facil'][0] === 999 && config('recompensas')['ia_facil'][1] === cj_padrao('recompensas.ia_facil.1'), 'recompensa nova vale e a outra fica igual');
 
+ok(isset($porCam['deck_pontos.max'], $porCam['deck_pontos.custo.divina']), 'pontos do deck aparecem no painel');
+$r = chamar($adm, 'admin', 'salvar_configuracoes', ['mudancas' => ['deck_pontos.max' => 70, 'deck_pontos.custo.divina' => 20]]);
+cj_valores(true);
+ok($r['ok'] && deck_pontos_max() === 70 && config('deck_pontos')['custo']['divina'] === 20 && config('deck_pontos')['custo']['comum'] === cj_padrao('deck_pontos.custo.comum'), 'painel muda o teto e o custo da Divina');
+ok((int)(chamar($ja, 'colecao', 'catalogo', null)['deck_pontos_max'] ?? 0) === 70, 'o jogo mostra o teto novo');
+chamar($adm, 'admin', 'salvar_configuracoes', ['mudancas' => ['deck_pontos.max' => '', 'deck_pontos.custo.divina' => '']]);
 $r = chamar($adm, 'admin', 'salvar_configuracoes', ['mudancas' => ['mercado.taxa' => '', $cam => null, 'recompensas.ia_facil.0' => '']]);
 ok($r['ok'], 'voltar ao padrão');
 ok(chamar($adm, 'admin', 'mercado', null)['config']['taxa'] === cj_padrao('mercado.taxa'), 'Mercado volta à taxa do config.php');
