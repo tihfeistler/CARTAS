@@ -1250,15 +1250,25 @@ function mostrarPartida(p) {
     sp.vista = g.ultima.rodada;
     sp.revelando = true;
     sp.pendente = null;
-    revelar(g, p);
+    // O resultado fica parado na tela para dar tempo de ler (o botão pula). Online, o servidor
+    // soma essa pausa ao prazo da próxima jogada (config seg_resultado).
+    const dur = semAnimacao() ? PAUSA_RESULTADO - 1500 : PAUSA_RESULTADO;
+    revelar(g, p, dur);
+    sp.anterior = { rodada: g.ultima.rodada, texto: resumoRodada(g.ultima, p) };
     coachTutorial(p, g, 'revelar');
-    setTimeout(() => {
+    const seguir = () => {
+      if (!sp.revelando || S.partida !== sp) return;
+      clearTimeout(sp.tRev);
       sp.revelando = false;
-      if (S.partida === sp) mostrarPartida(sp.pendente || p);
-    }, 2600);
+      mostrarPartida(sp.pendente || p);
+    };
+    sp.tRev = setTimeout(seguir, dur);
+    const bs = $('#b-seguir');
+    if (bs) bs.onclick = seguir;
     if (!g.fim) agendarBusca(1200);
     return;
   }
+  if (!p.tutorial) avisoUltimaRodada(g, sp);
 
   if (g.fim) return fimDePartida(p, g);
   const h = g.habilidade;
@@ -1278,7 +1288,14 @@ function mostrarPartida(p) {
   if (p.semanal) chips.push(`<span class="chip torneio">🏆 Campeonato · ${esc(p.semanal.fase)}</span>`);
   if (ex.sinergia) chips.push(`<span class="chip">🔗 Sinergia +${ex.sinergia}%</span>`);
   if (ex.estrelas) chips.push(`<span class="chip estrela">${'★'.repeat(Math.max(0, g.estrelas - 1))} +${ex.estrelas}%</span>`);
-  const chipsHTML = chips.length ? `<div class="chips">${chips.join('')}</div>` : '';
+  // Reta final: avisa antes de jogar a última rodada (e quando alguém está na última carta).
+  const faltam = g.max_rodadas - g.rodada + 1;
+  if (faltam === 1) chips.unshift(`<span class="chip ultima">⚠️ ÚLTIMA RODADA: depois dela ganha quem tiver mais cartas (você ${g.minhas} × ${g.dele})</span>`);
+  else if (faltam > 1 && faltam <= 3) chips.unshift(`<span class="chip reta">⏳ Faltam ${faltam} rodadas: na última, ganha quem tiver mais cartas</span>`);
+  if (g.minhas === 1) chips.unshift('<span class="chip ultima">🃏 Sua última carta: se perder esta rodada, a partida acaba</span>');
+  else if (g.dele === 1) chips.unshift('<span class="chip reta">🃏 O rival está na última carta: vença e a partida acaba</span>');
+  const ant = sp.anterior && sp.anterior.rodada === g.rodada - 1 ? `<div class="rodada-ant">${sp.anterior.texto}</div>` : '';
+  const chipsHTML = (chips.length ? `<div class="chips">${chips.join('')}</div>` : '') + ant;
   $('#carta-dele').innerHTML = g.espiada ? cartaHTML(g.espiada, { atributos: S.atributos, selo: g.trunfo ? 'REVELADA' : 'ESPIADA' }) : versoHTML('', g.visual && g.visual.verso_dele);
   const sp0 = S.partida || {};
   const ganhouEnergia = sp0.energiaAnt != null && g.energia > sp0.energiaAnt;
@@ -1423,7 +1440,8 @@ function atualizarPlacar(g) {
   $('#cabo-ele').style.width = (100 * g.dele / tot) + '%';
   $('#regra-vitoria').innerHTML = `<b>Como ganhar:</b> vença rodadas para tomar as cartas do rival. Quem ficar com as ${tot} cartas vence. Se chegar à rodada ${g.max_rodadas}, ganha quem tiver mais cartas.`;
   mostrarArena(vis.arena, vis.arena_dono);
-  $('#rodada').textContent = `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
+  $('#rodada').textContent = !g.fim && g.rodada >= g.max_rodadas ? `⚠️ Última rodada` : `Rodada ${Math.min(g.rodada, g.max_rodadas)} de ${g.max_rodadas}`;
+  $('#rodada').classList.toggle('ultima', !g.fim && g.rodada >= g.max_rodadas);
   $('#mesa').textContent = g.mesa ? `${g.mesa} carta(s) na mesa` : '';
   $('#arena').innerHTML = vis.arena ? `<span class="arena-box ${vis.arena_dono === 'ele' ? 'dele' : 'minha'}" title="O fundo é a arena de quem escolhe o atributo nesta rodada. Arena é só visual: troque a sua na Loja.">${esc(vis.arena.icone)} ${vis.arena_dono === 'ele' ? 'Arena do rival' : 'Sua arena'}: ${esc(vis.arena.nome)}</span>` : '';
 }
@@ -1560,7 +1578,37 @@ async function jogar(id, atributo, habilidade = false) {
 }
 
 
-function revelar(g, p) {
+const PAUSA_RESULTADO = 5000; // ms que o resultado da rodada fica na tela antes da próxima
+
+// Uma linha com o que aconteceu na rodada anterior (fica embaixo da mensagem na rodada seguinte).
+function resumoRodada(u, p) {
+  const atr = S.atributos.find((a) => a.id === u.atributo);
+  const nomeOp = esc(p.oponente ? p.oponente.nome : 'Oponente');
+  const r = { vitoria: '✅ você venceu', derrota: `❌ ${nomeOp} venceu`, empate: '🤝 empate' }[u.resultado];
+  const mestre = u.motivo === 'mestra' || u.motivo === 'grupo_a';
+  const como = mestre ? (u.motivo === 'mestra' ? 'pela carta Mestre' : 'grupo A contra a carta Mestre')
+    : `${esc(atr ? atr.nome : u.atributo)} ${fmt(u.valor_meu)} × ${fmt(u.valor_dele)}`;
+  return `<small>Rodada ${u.rodada}:</small> ${r} · ${como} <small>(${esc(u.minha.nome)} × ${esc(u.dele.nome)})</small>`;
+}
+
+// Aviso grande na tela quando começa a última rodada (uma vez por partida; clique fecha).
+function avisoUltimaRodada(g, sp) {
+  if (g.fim || g.rodada !== g.max_rodadas || sp.avisoUltima) return;
+  sp.avisoUltima = true;
+  Som.tocar('energia');
+  const d = document.createElement('div');
+  d.className = 'aviso-ultima';
+  const lider = g.minhas > g.dele ? 'Você está na frente' : g.minhas < g.dele ? 'Você está atrás' : 'Está empatado';
+  d.innerHTML = `<div class="au-caixa"><div class="au-titulo">ÚLTIMA RODADA!</div>
+    <p>Depois desta rodada, ganha quem tiver mais cartas.</p>
+    <p class="au-placar">${lider}: <b>você ${g.minhas}</b> × <b>${g.dele} rival</b></p><small>clique para continuar</small></div>`;
+  ($('#partida-tela') || document.body).appendChild(d);
+  const fechar = () => { if (!d.isConnected) return; d.classList.add('sai'); setTimeout(() => d.remove(), 350); };
+  d.addEventListener('click', fechar);
+  setTimeout(fechar, 3200);
+}
+
+function revelar(g, p, dur = PAUSA_RESULTADO) {
   const u = g.ultima;
   const atr = S.atributos.find((a) => a.id === u.atributo);
   const inv = { vitoria: 'derrota', derrota: 'vitoria', empate: 'empate' };
@@ -1599,14 +1647,23 @@ function revelar(g, p) {
     nomeEsc = nm === nd ? esc(nm) : `energia: ${esc(nm)} × ${esc(nd)}`;
     ef.unshift(`${esc(nm)} ${fmt(u.valor_meu)} × ${esc(nd)} ${fmt(u.valor_dele)}`);
   }
-  $('#msg').innerHTML = `${quem}${trunfo ? "!" : ` <b>${nomeEsc}</b>`}<div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}`;
+  // Placar do atributo disputado: o valor de cada um, já com os bônus, e quem foi maior.
+  const inv2 = p.historia && (p.historia.regras || []).some((r) => r.tipo === 'invertido' && r.atributo === u.atributo);
+  const lado = (r) => (u.resultado === 'empate' ? 'empate' : u.resultado === r ? 'ganhou' : 'perdeu');
+  const duelo = u.motivo === 'mestra' || u.motivo === 'grupo_a' ? '' : /* Mestre: o atributo não decidiu */ `<div class="duelo-res">
+    <div class="dr-lado ${lado('vitoria')}"><small>Você</small><b>${fmt(u.valor_meu)}</b></div>
+    <div class="dr-x">${u.resultado === 'empate' ? '=' : (u.resultado === 'vitoria') !== !!inv2 ? '&gt;' : '&lt;'}</div>
+    <div class="dr-lado ${lado('derrota')}"><small>${nomeOp}</small><b>${fmt(u.valor_dele)}</b></div></div>`;
+  const ultima = u.rodada >= g.max_rodadas && g.fim ? '<div class="sub">Essa era a última rodada.</div>' : '';
+  $('#msg').innerHTML = `${quem}${trunfo ? "!" : ` <b>${nomeEsc}</b>`}${duelo}<div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}${ultima}
+    <button class="b-seguir" id="b-seguir" style="--dur:${dur}ms">${g.fim ? 'Ver resultado' : 'Próxima rodada'} ▶</button>`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);
   Som.tocar('virar');
   if (u.hab_minhas.length || u.hab_dele.length) Som.tocar('golpe', 450);
   Som.tocar(u.resultado, 800);
-  Som.tocar('voar', 1850);
-  animarRodada(u);
+  Som.tocar('voar', Math.max(1850, dur - 750));
+  animarRodada(u, dur);
 }
 
 // ---------- Animações da rodada ----------
@@ -1632,7 +1689,7 @@ function voarPara(carta, destino, atraso) {
     { transform: `translate(${dx}px, ${dy}px) rotate(${dx > 0 ? 20 : -20}deg) scale(.32)`, opacity: 0 },
   ], { duration: 650, delay: atraso, easing: 'ease-in', fill: 'forwards' });
 }
-function animarRodada(u) {
+function animarRodada(u, dur = PAUSA_RESULTADO) {
   if (semAnimacao()) return;
   const minha = $('#minha-carta .carta');
   const dele = $('#carta-dele .carta');
@@ -1648,13 +1705,14 @@ function animarRodada(u) {
     else { minha && minha.classList.add('empate-fx'); dele && dele.classList.add('empate-fx'); }
   }, 750);
   // as duas cartas voam para o monte de quem ganhou (ou para a mesa no empate)
+  const voo = Math.max(1850, dur - 750); // as cartas só saem no fim da pausa, depois de dar tempo de ler
   const destino = u.resultado === 'vitoria' ? $('.monte.meu .pilha') : u.resultado === 'derrota' ? $('.monte.dele .pilha') : $('#centro');
   const salva = u.escudo ? (u.resultado === 'derrota' ? minha : dele) : null; // escudo: a carta volta para o dono
   [minha, dele].forEach((c, i) => {
     const alvo = c === salva ? (c === minha ? $('.monte.meu .pilha') : $('.monte.dele .pilha')) : destino;
-    voarPara(c, alvo, 1850 + i * 90);
+    voarPara(c, alvo, voo + i * 90);
   });
-  if (destino && u.resultado !== 'empate') setTimeout(() => { destino.classList.add('recebeu'); setTimeout(() => destino.classList.remove('recebeu'), 500); }, 2450);
+  if (destino && u.resultado !== 'empate') setTimeout(() => { destino.classList.add('recebeu'); setTimeout(() => destino.classList.remove('recebeu'), 500); }, voo + 600);
 }
 
 function fimDePartida(p, g) {

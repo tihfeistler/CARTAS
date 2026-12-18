@@ -46,6 +46,13 @@ ok($e['vez'] === 1 && $e['rodada'] === 2, 'vencedor continua escolhendo');
 $e = regras_jogar($e, 1, 'f', $cat, $atr); // a1 50 x c1 10
 ok($e['fim'] && $e['fim']['vencedor'] === 1 && $e['fim']['motivo'] === 'cartas', 'acaba quando um lado fica sem cartas');
 
+// Online: o prazo da próxima jogada soma a pausa em que o resultado fica na tela (seg_resultado).
+$eP = regras_nova(['b1', 'a1'], ['b2', 'c1'], 50, 1000, 25);
+$eP['montes'] = ['1' => ['b1', 'a1'], '2' => ['b2', 'c1']];
+$eP['vez'] = 1;
+ok(regras_jogar($eP, 1, 'f', $cat, $atr, 2000, ['seg_resultado' => 5])['prazo'] === 2030, 'prazo da jogada = agora + 25 s + 5 s do resultado na tela');
+ok(regras_jogar($eP, 1, 'f', $cat, $atr, 2000, [])['prazo'] === 2025, 'sem seg_resultado o prazo segue só os 25 s');
+
 // Empate: cartas vão para a mesa e quem vencer depois leva tudo.
 $e = regras_nova([], [], 50);
 $e['montes'] = ['1' => ['a1', 'b1', 'c1'], '2' => ['b2', 'c1', 'a1']];

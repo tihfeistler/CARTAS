@@ -60,6 +60,7 @@ function regras_dados(): array
             'energia_cada' => (int)(config('energia_cada') ?? 1),
             'energia_sequencia' => (int)(config('energia_sequencia') ?? 0),
             'sinergia_teto' => (int)(config('sinergia_teto') ?? 6),
+            'seg_resultado' => (int)(config('seg_resultado') ?? 5),
         ];
     }
     return $d;

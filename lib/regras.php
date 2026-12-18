@@ -510,7 +510,8 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     } elseif ($e['rodada'] > $e['max_rodadas']) {
         $e['fim'] = ['vencedor' => $n1 === $n2 ? 0 : ($n1 > $n2 ? 1 : 2), 'motivo' => 'rodadas'];
     }
-    $e['prazo'] = $e['seg_jogada'] > 0 && !$e['fim'] ? $agora + $e['seg_jogada'] : 0;
+    // + a pausa em que o resultado da rodada fica na tela (o relógio não corre enquanto o jogador lê)
+    $e['prazo'] = $e['seg_jogada'] > 0 && !$e['fim'] ? $agora + $e['seg_jogada'] + (int)($d['seg_resultado'] ?? 0) : 0;
     return $e;
 }
 
