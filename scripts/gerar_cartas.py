@@ -172,9 +172,13 @@ def main():
         ids[cid] = True
         an = f['anime']
         el = ELEM.get(f['elemento']) or list(ELEM.values())[int(hashlib.md5(cid.encode()).hexdigest(), 16) % 5]
-        desc = (desc_antiga.get(cid) or f"{FRASE[f['perfil']]} de {an['nome']}.").replace('poder especial', 'técnicas')
+        # A descrição escrita no cartas.json (revisada carta a carta em 18/12) sempre fica; a frase genérica
+        # só serve de rascunho para uma carta nova, até alguém escrever a dela.
         if f['versao'] and cid != pers:
-            desc = f"{f['nome']} na fase {f['versao']}. {FRASE[f['perfil']]}."
+            rascunho = f"{f['nome']} na fase {f['versao']}. {FRASE[f['perfil']]}."
+        else:
+            rascunho = f"{FRASE[f['perfil']]} de {an['nome']}."
+        desc = (desc_antiga.get(cid) or rascunho).replace('poder especial', 'técnicas')
         k = {'id': cid, 'codigo': '', 'grupo': '', 'nome': f['nome'], 'versao': f['versao'] or None,
              'personagem': pers, 'titulo': an['nome'],
              'raridade': 'divina' if cid in DIVINA else 'mitica' if cid in MITICA else raridade(f['forca']), 'mestra': f['mestra'],
