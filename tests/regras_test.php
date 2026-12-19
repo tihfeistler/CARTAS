@@ -243,6 +243,32 @@ $erro = false;
 try { regras_trunfo(['montes' => ['1' => ['com'], '2' => ['cap2']]] + $eT, 1, $catT); } catch (ErroJogo $x) { $erro = true; }
 ok($erro, 'sem Capitã não declara Trunfo');
 
+// 👑 Mestre declarado contra carta que não é Mestre: nenhum atributo é escolhido nem registrado
+$atrM = [['id' => 'f', 'maior_vence' => true], ['id' => 'p', 'maior_vence' => false]];
+$catM = ['a1' => $c('a1', 'A', 50, 10), 'b1' => $c('b1', 'B', 90, 5), 'b2' => $c('b2', 'B', 50, 10), 'c1' => $c('c1', 'C', 10, 1),
+    'm' => $c('m', 'H', 1, 99, true), 'm2' => $c('m2', 'G', 5, 50, true)];
+$eM = regras_nova([], [], 50);
+$eM['montes'] = ['1' => ['m', 'b2'], '2' => ['a1', 'c1']];
+$eM['vez'] = 1;
+$rM = regras_jogar($eM, 1, '', $catM, $atrM);
+ok($rM['ultima']['vencedor'] === 2 && $rM['ultima']['motivo'] === 'grupo_a', 'Mestre declarado contra grupo A: o grupo A vence');
+ok($rM['ultima']['atributo'] === null && end($rM['log'])['a'] === '', 'Mestre contra grupo A: nenhum atributo fica registrado');
+$eM['montes']['2'] = ['b1', 'c1'];
+$rM = regras_jogar($eM, 1, '', $catM, $atrM);
+ok($rM['ultima']['vencedor'] === 1 && $rM['ultima']['motivo'] === 'mestra' && $rM['ultima']['atributo'] === null, 'Mestre declarado contra carta comum: vence sem atributo');
+$rM = regras_jogar($eM, 1, 'p', $catM, $atrM);
+ok($rM['ultima']['motivo'] === 'mestra' && $rM['ultima']['atributo'] === null, 'Mestre jogada por atributo: a Mestre decide e o atributo não conta');
+$eM['montes']['2'] = ['m2', 'c1'];
+$erro = false;
+try { regras_jogar($eM, 1, '', $catM, $atrM); } catch (ErroJogo $x) { $erro = true; }
+ok($erro, 'Mestre contra Mestre: precisa escolher o atributo');
+$eM['montes'] = ['1' => ['b1', 'b2'], '2' => ['a1', 'c1']];
+$erro = false;
+try { regras_jogar($eM, 1, '', $catM, $atrM); } catch (ErroJogo $x) { $erro = true; }
+ok($erro, 'sem carta Mestre não joga sem atributo');
+$rN = regras_jogar($eM, 1, 'f', $catM, $atrM);
+ok($rN['ultima']['atributo'] === 'f' && end($rN['log'])['a'] === 'f', 'rodada normal continua registrando o atributo');
+
 // Sinergia de grupo (Akatsuki, Kage...): soma à do anime, com teto
 $catG = ['a1' => ['id' => 'a1', 'titulo' => 'N', 'tags' => ['Akatsuki', 'Renegados']], 'a2' => ['id' => 'a2', 'titulo' => 'N', 'tags' => ['Akatsuki', 'Renegados']],
     'a3' => ['id' => 'a3', 'titulo' => 'N', 'tags' => ['Akatsuki']], 'x' => ['id' => 'x', 'titulo' => 'O', 'tags' => []]];

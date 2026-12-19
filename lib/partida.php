@@ -274,8 +274,8 @@ function partida_turno_ia(array &$p): void
 }
 
 /**
- * Mestre (Mestre): se a carta do rival não é Mestre, a rodada se decide na hora (o atributo não conta:
- * a carta Mestre vence ou perde para o grupo A). Se for Mestre, revela a carta e espera o atributo.
+ * 👑 Mestre: se a carta do rival não é Mestre, a rodada se decide na hora, sem atributo nenhum
+ * (a carta Mestre vence, ou perde para o grupo A). Se for Mestre, revela a carta e espera o atributo.
  */
 function partida_trunfo(array &$p, int $lado): void
 {
@@ -284,10 +284,7 @@ function partida_trunfo(array &$p, int $lado): void
         $p['estado'] = $e;
         return;
     }
-    $carta = catalogo_partida()[$p['estado']['montes'][(string)$lado][0]];
-    $ops = array_filter(partida_atributos($p), fn($a) => empty($a['invertido']));
-    usort($ops, fn($a, $b) => $carta['valores'][$b['id']] <=> $carta['valores'][$a['id']]);
-    partida_jogar($p, $lado, ($ops[0] ?? atributos()[0])['id']);
+    partida_jogar($p, $lado, ''); // sem atributo: a rodada se decide só pela carta Mestre
 }
 
 /** Habilidade usada antes de escolher (Espiar, Trocar). */

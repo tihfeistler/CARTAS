@@ -1321,7 +1321,7 @@ function mostrarPartida(p) {
       $('#msg').innerHTML = `<b class="sua-vez">👑 Mestre!</b><br>A carta do rival também é <b>Mestre</b>.<br>Escolha o atributo para decidir.${chipsHTML}`;
     } else if (g.carta.mestra && !rgs.some((rg) => rg.tipo === 'sem_capita')) {
       $('#msg').insertAdjacentHTML('beforeend', `<div class="trunfo-box"><button class="trunfo" id="b-trunfo">👑 Mestre!</button>
-        <small>Sua carta Mestre vence qualquer carta, menos as do grupo A. Se o rival também tiver Mestre, você escolhe o atributo.</small></div>`);
+        <small>Sem escolher atributo: sua carta Mestre vence qualquer carta, menos as do grupo A (aí ela perde). Só se o rival também tiver Mestre você escolhe o atributo.</small></div>`);
       $('#b-trunfo').onclick = () => trunfo(p.id);
     }
     const bh = $('#usar-hab');
@@ -1616,14 +1616,18 @@ function revelar(g, p, dur = PAUSA_RESULTADO) {
   $('#golpe').innerHTML = '';
   $('#minha-carta').innerHTML = cartaHTML(u.minha, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_meu, resultado: u.resultado });
   $('#carta-dele').innerHTML = `<div class="virar">${cartaHTML(u.dele, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valor_dele, resultado: inv[u.resultado] })}</div>`;
-  const trunfo = (u.motivo === 'mestra' || u.motivo === 'grupo_a') && (u.escolheu === 'eu' ? u.minha : u.dele).mestra;
+  // A carta Mestre decidiu (venceu, ou caiu para o grupo A): nenhum atributo contou, então nenhum aparece.
+  const mestreDecidiu = u.motivo === 'mestra' || u.motivo === 'grupo_a';
+  const trunfo = mestreDecidiu && (u.escolheu === 'eu' ? u.minha : u.dele).mestra;
   const quem = trunfo ? (u.escolheu === 'eu' ? '👑 Você jogou a carta Mestre' : `👑 ${nomeOp} jogou a carta Mestre`)
+    : mestreDecidiu ? (u.minha.mestra ? '👑 Sua carta é Mestre' : `👑 A carta de ${nomeOp} é Mestre`)
     : u.escolheu === 'eu' ? 'Você escolheu' : `${nomeOp} escolheu`;
   const texto = { vitoria: 'Você venceu a rodada!', derrota: 'Você perdeu a rodada.', empate: 'Empate! As cartas ficam na mesa.' }[u.resultado];
   const ef = [];
   if (u.motivo === 'mestra') ef.push('A carta Mestre vence!');
   if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a carta Mestre!');
   const elNome = (c) => (DADOS.elementos[c.elemento] || {}).nome;
+  if (!mestreDecidiu) { // bônus em % só contam quando os valores são comparados
   if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${fmt(DADOS.bonus)}% para você`);
   if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${fmt(DADOS.bonus)}% para ${nomeOp}`);
   if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
@@ -1633,9 +1637,10 @@ function revelar(g, p, dur = PAUSA_RESULTADO) {
   if (xd.sinergia) ef.push(`Sinergia: +${xd.sinergia}% para ${nomeOp}`);
   if (xm.estrelas) ef.push(`Estrelas: +${xm.estrelas}% para você`);
   if (xd.estrelas) ef.push(`Estrelas: +${xd.estrelas}% para ${nomeOp}`);
+  }
   const rgNome = (tipo) => { const r = p.historia && (p.historia.regras || [p.historia.regra]).find((x) => x && x.tipo === tipo); return esc(r ? r.nome : 'da fase'); };
-  if (xd.regra) ef.push(`📜 Regra ${rgNome(p.historia && (p.historia.regras || []).some((r) => r.tipo === 'forte') ? 'forte' : 'bonus')}: +${xd.regra}% para ${nomeOp}`);
-  if (xm.casa) ef.push(`🏠 Regra ${rgNome('casa')}: +${xm.casa}% para você`);
+  if (xd.regra && !mestreDecidiu) ef.push(`📜 Regra ${rgNome(p.historia && (p.historia.regras || []).some((r) => r.tipo === 'forte') ? 'forte' : 'bonus')}: +${xd.regra}% para ${nomeOp}`);
+  if (xm.casa && !mestreDecidiu) ef.push(`🏠 Regra ${rgNome('casa')}: +${xm.casa}% para você`);
   if (p.historia && (p.historia.regras || []).some((r) => r.tipo === 'invertido' && r.atributo === u.atributo)) ef.push(`🔃 Regra ${rgNome('invertido')}: o menor valor venceu`);
   u.hab_minhas.forEach((h) => ef.push(`Você usou ${esc(h)}`));
   u.hab_dele.forEach((h) => ef.push(`${nomeOp} usou ${esc(h)}`));
@@ -1650,12 +1655,12 @@ function revelar(g, p, dur = PAUSA_RESULTADO) {
   // Placar do atributo disputado: o valor de cada um, já com os bônus, e quem foi maior.
   const inv2 = p.historia && (p.historia.regras || []).some((r) => r.tipo === 'invertido' && r.atributo === u.atributo);
   const lado = (r) => (u.resultado === 'empate' ? 'empate' : u.resultado === r ? 'ganhou' : 'perdeu');
-  const duelo = u.motivo === 'mestra' || u.motivo === 'grupo_a' ? '' : /* Mestre: o atributo não decidiu */ `<div class="duelo-res">
+  const duelo = mestreDecidiu ? '' : /* Mestre: o atributo não decidiu */ `<div class="duelo-res">
     <div class="dr-lado ${lado('vitoria')}"><small>Você</small><b>${fmt(u.valor_meu)}</b></div>
     <div class="dr-x">${u.resultado === 'empate' ? '=' : (u.resultado === 'vitoria') !== !!inv2 ? '&gt;' : '&lt;'}</div>
     <div class="dr-lado ${lado('derrota')}"><small>${nomeOp}</small><b>${fmt(u.valor_dele)}</b></div></div>`;
   const ultima = u.rodada >= g.max_rodadas && g.fim ? '<div class="sub">Essa era a última rodada.</div>' : '';
-  $('#msg').innerHTML = `${quem}${trunfo ? "!" : ` <b>${nomeEsc}</b>`}${duelo}<div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}${ultima}
+  $('#msg').innerHTML = `${quem}${mestreDecidiu ? "!" : ` <b>${nomeEsc}</b>`}${duelo}<div class="res ${u.resultado}">${texto}</div>${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}${ultima}
     <button class="b-seguir" id="b-seguir" style="--dur:${dur}ms">${g.fim ? 'Ver resultado' : 'Próxima rodada'} ▶</button>`;
   $('#relogio').textContent = '';
   clearInterval(relogio.i);

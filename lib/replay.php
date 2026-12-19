@@ -161,7 +161,7 @@ function rp_replay(int $pid, int $uid): array
         $rodadas[] = [
             'n' => $i + 1,
             'cartas' => $par($l['c']),
-            'atributo' => $l['a'],
+            'atributo' => ($l['a'] ?? '') === '' ? null : $l['a'], // null: a carta Mestre decidiu, sem atributo
             'escolheu' => $vira((int)$l['e']),
             'vencedor' => $v,
             'valores' => isset($l['x']) ? $par($l['x']) : null,

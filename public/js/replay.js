@@ -122,20 +122,21 @@ function rpIr(i) {
     const el = $('#rp-c' + l);
     if (!c) { el.innerHTML = verso(l); return; }
     const gs = usados(l);
-    el.innerHTML = `<div class="virar">${cartaHTML(c, { atributos: S.atributos, destaque: u.atributo, efetivo: u.valores ? u.valores[l] : null,
+    el.innerHTML = `<div class="virar">${cartaHTML(c, { atributos: S.atributos, destaque: u.motivo === 'mestra' || u.motivo === 'grupo_a' ? null : u.atributo, efetivo: u.valores ? u.valores[l] : null,
       resultado: res(l), estrelas: (r.estrelas[l] || {})[c.id] || 0, semHab: !gs.length })}</div>
       ${gs.map((g) => `<div class="rp-golpe">⚡ ${esc(g)}</div>`).join('')}`;
   });
   const nome = (l) => esc(r.jogadores[l].nome);
   const c0 = S.cartas[u.cartas[0]], c1 = S.cartas[u.cartas[1]];
   const escolhido = u.escolheu ? u.escolheu - 1 : 0;
-  const mestre = (u.motivo === 'mestra' || u.motivo === 'grupo_a') && S.cartas[u.cartas[escolhido]] && S.cartas[u.cartas[escolhido]].mestra;
+  const mestreDecidiu = u.motivo === 'mestra' || u.motivo === 'grupo_a'; // nenhum atributo contou
+  const mestre = mestreDecidiu && S.cartas[u.cartas[escolhido]] && S.cartas[u.cartas[escolhido]].mestra;
   const ef = [];
   if (u.motivo === 'mestra') ef.push('A carta Mestre vence!');
   if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a carta Mestre!');
   const elNome = (c) => (c && DADOS.elementos[c.elemento] || {}).nome;
   [0, 1].forEach((l) => {
-    const bn = u.bonus[l] || [], x = u.extras[l] || {};
+    const bn = mestreDecidiu ? [] : u.bonus[l] || [], x = mestreDecidiu ? {} : u.extras[l] || {};
     if (bn.includes('elemento')) ef.push(`${elNome(l ? c1 : c0)} vence ${elNome(l ? c0 : c1)}: +${fmt(DADOS.bonus || 1.5)}% para ${nome(l)}`);
     if (bn.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
     if (x.sinergia) ef.push(`Sinergia: +${x.sinergia}% para ${nome(l)}`);
@@ -151,8 +152,8 @@ function rpIr(i) {
   }
   const quem = u.escolheu ? nome(escolhido) : '';
   const texto = u.vencedor === 0 ? 'Empate! As cartas ficam na mesa.' : `${nome(u.vencedor - 1)} venceu a rodada`;
-  $('#rp-msg').innerHTML = `${mestre ? `👑 ${quem} jogou a carta Mestre!` : `${quem} escolheu <b>${rpNomeAtr(u.atributo)}</b>`}
-    ${u.valores && !mestre ? `<div class="rp-valores"><span class="${res(0)}">${fmt(u.valores[0])}</span> × <span class="${res(1)}">${fmt(u.valores[1])}</span></div>` : ''}
+  $('#rp-msg').innerHTML = `${mestre ? `👑 ${quem} jogou a carta Mestre!` : mestreDecidiu ? `👑 A carta de ${nome(1 - escolhido)} é Mestre!` : `${quem} escolheu <b>${rpNomeAtr(u.atributo)}</b>`}
+    ${u.valores && !mestreDecidiu ? `<div class="rp-valores"><span class="${res(0)}">${fmt(u.valores[0])}</span> × <span class="${res(1)}">${fmt(u.valores[1])}</span></div>` : ''}
     <div class="res ${u.vencedor === 0 ? 'empate' : !r.meu ? 'neutro' : u.vencedor === 1 ? 'vitoria' : 'derrota'}">${texto}</div>
     ${ef.length ? `<div class="efeitos">${ef.join('<br>')}</div>` : ''}
     ${u.mesa ? `<p class="sub">${u.mesa} carta${u.mesa > 1 ? 's' : ''} na mesa</p>` : ''}`;
