@@ -148,7 +148,7 @@ function stat_relatorio(string $modo, int $dias, bool $todos = false): array
             stat_somar($cartas, $cid, $ganhou, $emp, $comGolpe[$s]);
             stat_somar($animes, $c['titulo'] ?? '?', $ganhou, $emp, $comGolpe[$s]);
             stat_somar($rars, $c['raridade'] ?? '?', $ganhou, $emp, $comGolpe[$s]);
-            if ((int)$r['escolheu'] === $s) {
+            if ((int)$r['escolheu'] === $s && $r['atributo'] !== '') { // '' = a carta Mestre decidiu, sem atributo
                 $a = $r['atributo'];
                 $atrs[$a] ??= ['escolhas' => 0, 'vitorias' => 0, 'empates' => 0];
                 $atrs[$a]['escolhas']++;
@@ -328,7 +328,8 @@ function stat_detalhe(string $tipo, string $id, string $modo, int $dias, bool $t
                 $usou = $usou || (int)$g[0] === $s;
             }
             $somar($geral, 'total', $ganhou, $emp);
-            if ((int)$r['escolheu'] === $s) {
+            if ($r['atributo'] === '') { // a carta Mestre decidiu: não conta para atributo nenhum
+            } elseif ((int)$r['escolheu'] === $s) {
                 $somar($ataque, $r['atributo'], $ganhou, $emp);
             } else {
                 $somar($defesa, $r['atributo'], $ganhou, $emp);
@@ -465,7 +466,7 @@ function stat_alertas(string $modo, int $dias, bool $todos = false): array
             $animes[$c['titulo']]['n']++;
             $animes[$c['titulo']]['v'] += $g;
             $animes[$c['titulo']]['rar'][$rr] = ($animes[$c['titulo']]['rar'][$rr] ?? 0) + 1;
-            if ((int)$r['escolheu'] === $s) {
+            if ((int)$r['escolheu'] === $s && $r['atributo'] !== '') { // '' = a carta Mestre decidiu
                 $a = $r['atributo'];
                 $cartas[$cid]['ata'][$a] ??= ['n' => 0, 'v' => 0];
                 $cartas[$cid]['ata'][$a]['n']++;

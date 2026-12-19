@@ -410,6 +410,17 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     if ($e['vez'] !== $jogador) {
         throw new ErroJogo('Não é a sua vez de escolher.');
     }
+    // Atributo vazio = declarou 👑 Mestre contra uma carta que não é Mestre: nenhum atributo é escolhido nem conta
+    // (a carta Mestre vence, ou perde para o grupo A). O 1º atributo só preenche a conta, que a regra ignora.
+    $declMestre = $atribId === '';
+    if ($declMestre) {
+        $minha = $cat[$e['montes'][(string)$jogador][0]];
+        $outra = $cat[$e['montes'][(string)(3 - $jogador)][0]];
+        if (!$minha['mestra'] || $outra['mestra'] || regras_hist_tem($e, 'sem_capita')) {
+            throw new ErroJogo('Escolha um atributo.');
+        }
+        $atribId = $atributos[0]['id'];
+    }
     $atrib = null;
     foreach ($atributos as $a) {
         if ($a['id'] === $atribId) {
@@ -419,7 +430,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     if (!$atrib) {
         throw new ErroJogo('Atributo inválido.');
     }
-    foreach (regras_hist($e) as $rg) {
+    foreach ($declMestre ? [] : regras_hist($e) as $rg) {
         if ($rg['tipo'] === 'bloqueio' && $rg['atributo'] === $atribId) {
             throw new ErroJogo('Regra desta fase (' . $rg['nome'] . '): ' . $atrib['nome'] . ' não pode ser escolhido.');
         }
@@ -461,6 +472,10 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     }
     $r = regras_comparar($c1, $c2, $atrib, $d, $mods);
     $venc = $r['vencedor'];
+    // A carta Mestre decidiu (venceu ou caiu para o grupo A): o atributo não contou, então não fica registrado
+    // como escolhido (nem na tela, nem nas estatísticas, nem no replay).
+    $semAtributo = in_array($r['motivo'], ['mestra', 'grupo_a'], true);
+    $atribReg = $semAtributo ? null : $atribId;
     if ($venc !== 0) {
         $v = (string)$venc;
         $e['stats'][$v]['rodadas'] = ($e['stats'][$v]['rodadas'] ?? 0) + 1;
@@ -494,7 +509,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     $e['ultima'] = [
         'rodada' => $e['rodada'],
         'escolheu' => $jogador,
-        'atributo' => $atribId,
+        'atributo' => $atribReg,
         'carta1' => $id1,
         'carta2' => $id2,
         'vencedor' => $venc,
@@ -508,12 +523,12 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     ];
     // Registro de todas as rodadas para as estatísticas do painel (carta x carta, atributo, quem venceu, golpes usados)
     // Também guarda o necessário para o replay (lib/replay.php): valores com bônus, motivo, bônus, extras, escudo e montes depois da rodada.
-    $e['log'][] = ['c' => [$id1, $id2], 'a' => $atribId, 'e' => $jogador, 'v' => $venc, 'g' => $golpesRodada,
+    $e['log'][] = ['c' => [$id1, $id2], 'a' => (string)$atribReg, 'e' => $jogador, 'v' => $venc, 'g' => $golpesRodada,
         'x' => array_map(fn($x) => round((float)$x, 1), $r['valores']), 'm' => $r['motivo'],
         'b' => array_filter($r['bonus']) ?: null, 'ex' => array_filter($r['extras'] ?? []) ?: null, 's' => $salva ? 1 : 0,
         'n' => [count($e['montes']['1']), count($e['montes']['2']), count($e['empate'])]]
         + (($bd = regras_bonus_decisivos($c1, $c2, $atrib, $d, $mods, $r)) ? ['bd' => $bd] : []); // equilíbrio: bônus presentes e os que decidiram
-    array_unshift($e['historico'], [$e['rodada'], $jogador, $atribId, $id1, $id2, $venc]);
+    array_unshift($e['historico'], [$e['rodada'], $jogador, $atribReg, $id1, $id2, $venc]);
     $e['historico'] = array_slice($e['historico'], 0, 10);
     $e['rodada']++;
     $e['acoes'] = [];
