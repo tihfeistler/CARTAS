@@ -174,7 +174,7 @@ function hist_regra_texto(array $r, string $anime): string
         'invertido' => "Em $a, vence o MENOR valor.",
         'casa' => 'Suas cartas de ' . (($r['anime'] ?? '') ?: $anime) . " ganham +$v%.",
         'forte' => "O chefe tem +$v% em todos os atributos.",
-        'elemento' => "A vantagem de elemento vale +$v% (o normal é +" . regras_pct_txt(regras_dados()['bonus_elemento'] ?? 2) . '%).',
+        'elemento' => "A vantagem de elemento vale +$v% (o normal é +" . regras_pct_txt(regras_dados()['bonus_elemento'] ?? 1.5) . '%).',
         'sem_capita' => 'A carta Mestre não tem poder: vale só pelos atributos (dos dois lados).',
         'sem_golpe' => 'Ninguém pode usar golpes.',
         'sem_efeito' => 'Golpes de ' . (HIST_EFEITOS[$r['efeito'] ?? ''] ?? '?') . ' não podem ser usados (para os dois lados).',

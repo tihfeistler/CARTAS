@@ -90,12 +90,12 @@ function cartaHTML(c, o = {}) {
       ${o.selo ? `<span class="c-selo">${esc(o.selo)}</span>` : ''}
       ${c.mestra ? '<span class="c-mestra" title="Mestre: vence qualquer carta, menos as do grupo A">★ MESTRE</span>' : ''}
       ${o.qtd > 1 ? `<span class="c-qtd">x${o.qtd}</span>` : ''}
-      ${o.estrelas > 1 ? `<span class="c-estrelas" title="${o.estrelas - 1} estrela(s) de fusão: +${(o.estrelas - 1) * (DADOS.bonus_estrela || 1)}% em todos os atributos">${'★'.repeat(o.estrelas - 1)}</span>` : ''}
+      ${o.estrelas > 1 ? `<span class="c-estrelas" title="${o.estrelas - 1} estrela(s) de fusão: +${fmt((o.estrelas - 1) * (DADOS.bonus_estrela || 0.6))}% em todos os atributos">${'★'.repeat(o.estrelas - 1)}</span>` : ''}
       ${o.nova ? '<span class="c-nova">NOVA!</span>' : ''}
       ${o.grande ? '' : `<button class="c-zoom" data-ampliar="${esc(c.id)}" title="Ver carta grande">⤢</button>`}
       <div class="c-rodape">
         <div><div class="c-nome">${esc(c.nome)}</div>${c.versao ? `<div class="c-versao">${esc(c.versao)}</div>` : ''}<div class="c-titulo">${esc(v.emblema)} ${esc(c.titulo)}</div></div>
-        ${el ? `<span class="c-elemento el-${esc(el.id)}" title="${esc(el.nome)}: +${DADOS.bonus || 2}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}">${esc(el.icone)}</span>` : ''}
+        ${el ? `<span class="c-elemento el-${esc(el.id)}" title="${esc(el.nome)}: +${fmt(DADOS.bonus || 1.5)}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}">${esc(el.icone)}</span>` : ''}
       </div>
     </div>
     ${linhas ? `<div class="c-attrs">${linhas}</div>` : ''}
@@ -127,7 +127,7 @@ function ampliarCarta(c, atributos, extra = '') {
       ${(c.tags || []).length ? `<p class="grupos-carta">🔗 ${c.tags.map((t) => `<span class="tag grupo-tag">${esc(t)}</span>`).join(' ')}</p>` : ''}
       <p>${esc(c.descricao)}</p>
       ${c.mestra ? '<p><b>MESTRE:</b> vence qualquer carta, menos as do grupo A (código terminado em A). Só cabe 1 por deck e cada anime tem só uma.</p>' : ''}
-      ${el ? `<p><b>${esc(el.icone)} ${esc(el.nome)}</b>: +${DADOS.bonus || 2}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}${perde ? `; perde para ${esc(perde.nome)}` : ''}.</p>` : ''}
+      ${el ? `<p><b>${esc(el.icone)} ${esc(el.nome)}</b>: +${fmt(DADOS.bonus || 1.5)}% contra ${esc((DADOS.elementos[el.vence] || {}).nome)}${perde ? `; perde para ${esc(perde.nome)}` : ''}.</p>` : ''}
       ${hab ? `<p><b>⚡${hab.custo} ${esc(hab.nome)}</b>: ${esc(hab.descricao)} Custa ${hab.custo} de energia; uma vez por partida, na sua vez.</p>` : ''}
       ${versoesHTML(c)}
       ${extra}

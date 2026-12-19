@@ -145,11 +145,11 @@ ok($h['concluidos'] === 1, 'anime concluído');
 ok(!chamar($jar, 'partida', 'nova_historia', ['anime' => 'Não existe', 'fase' => 1])['ok'], 'anime inválido');
 
 // ----- Estrelas, regras do anime e falas -----
-$anime2 = 'Dragon Ball'; // regras: bônus de Força para o inimigo (+2%) + suas cartas de Dragon Ball +5%
+$anime2 = 'Dragon Ball'; // regras: bônus de Força para o inimigo (+1,2%) + suas cartas de Dragon Ball +3%
 db()->prepare('DELETE FROM historia_progresso WHERE usuario_id = ? AND anime = ?')->execute([$uid, $anime2]);
 $r = chamar($jar, 'partida', 'nova_historia', ['anime' => $anime2, 'fase' => 1]);
 $h2 = $r['partida']['historia'];
-ok($h2['regras'][0]['tipo'] === 'bonus' && $h2['regras'][0]['atributo'] === 'forca' && $h2['regras'][0]['texto'] === 'O inimigo tem +2% em Força.' && $h2['fala'] !== '',
+ok($h2['regras'][0]['tipo'] === 'bonus' && $h2['regras'][0]['atributo'] === 'forca' && $h2['regras'][0]['texto'] === 'O inimigo tem +1,2% em Força.' && $h2['fala'] !== '',
     'fase traz as regras do anime (com texto) e a fala do líder');
 $id2 = (int)$r['partida']['id'];
 $m0 = moedas($uid);
@@ -170,9 +170,9 @@ $eDB = ['historia' => ['anime' => $anime2, 'regras' => $h2['regras']], 'sinergia
 $x = regras_extras($eDB, 2, 'goku', catalogo(), 'forca', 1, regras_dados());
 $y = regras_extras($eDB, 1, 'goku', catalogo(), 'forca', 1, regras_dados());
 $z = regras_extras($eDB, 1, 'rem', catalogo(), 'forca', 1, regras_dados());
-ok(($x['regra'] ?? 0) === 2.0 && !isset($y['regra']), 'regra de bônus vale só para o inimigo no atributo dela');
-ok(($y['casa'] ?? 0) === 5.0 && !isset($x['casa']) && !isset($z['casa']), 'regra "casa": só as suas cartas do anime ganham +5%');
-ok((regras_extras(['historia' => ['regra' => $h2['regras'][0]]], 2, 'goku', catalogo(), 'forca', 1, regras_dados())['regra'] ?? 0) === 2.0, 'partida antiga (uma regra só) continua valendo');
+ok(($x['regra'] ?? 0) === 1.2 && !isset($y['regra']), 'regra de bônus vale só para o inimigo no atributo dela');
+ok(($y['casa'] ?? 0) === 3.0 && !isset($x['casa']) && !isset($z['casa']), 'regra "casa": só as suas cartas do anime ganham +3%');
+ok((regras_extras(['historia' => ['regra' => $h2['regras'][0]]], 2, 'goku', catalogo(), 'forca', 1, regras_dados())['regra'] ?? 0) === 1.2, 'partida antiga (uma regra só) continua valendo');
 // bloqueio: Death Note bloqueia Força e Velocidade
 $r = chamar($jar, 'partida', 'nova_historia', ['anime' => 'Death Note', 'fase' => 1]);
 $id3 = (int)$r['partida']['id'];

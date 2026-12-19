@@ -60,7 +60,7 @@ def peculiaridade(txt, erros, onde):
         if r['atributo'] not in ATRS:
             erros.append(f'{onde}: atributo "{r["atributo"]}" não existe')
     elif tipo in COM_VALOR:
-        r['valor'] = num(p[1]) if len(p) > 1 else 2
+        r['valor'] = num(p[1]) if len(p) > 1 else 1.5
     elif tipo == 'sem_efeito':
         r['efeito'] = p[1] if len(p) > 1 else ''
         if r['efeito'] not in EFEITOS:
@@ -73,8 +73,8 @@ def peculiaridade(txt, erros, onde):
 
 
 def num(t):
-    """Valor em % (aceita quebrado, como 3.5). Regra do Tiago (18/12): nenhum bônus passa de 5%."""
-    v = min(5.0, float(t.replace(',', '.')))
+    """Valor em % (aceita quebrado, como 2.4). Regra do Tiago (18/12): nenhum bônus passa de 3%."""
+    v = min(3.0, round(float(t.replace(',', '.')), 1))
     return int(v) if v == int(v) else v
 
 

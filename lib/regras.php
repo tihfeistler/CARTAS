@@ -5,7 +5,7 @@
 //
 // $d (dados das regras) = [
 //   'elementos' => ['fogo' => ['vence' => 'vento', ...], ...],
-//   'bonus_elemento' => 2,                    // % a mais para quem tem vantagem (pequena: regra do Tiago, 18/12)
+//   'bonus_elemento' => 1.5,                  // % a mais para quem tem vantagem (pequena: regra do Tiago, 18/12)
 //   'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], ...],
 // Cada carta tem o próprio golpe: 'habilidade' => ['nome' => 'Kamehameha', 'efeito' => 'bonus', 'valor' => 50, 'custo' => 4].
 //   'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
@@ -18,20 +18,21 @@
 declare(strict_types=1);
 
 const EFEITOS_ANTES = ['espiar', 'trocar'];
-// Regra do Tiago (18/12): nenhum bônus em % (golpe, sinergia, estrelas, elemento, regras da História/chefes) passa de 5%.
-// O mais forte de todos é 5%, e vale quebrado (3,5%).
-const REGRAS_BONUS_MAX = 5.0;
+// Regra do Tiago (18/12): nenhum bônus em % (golpe, sinergia, estrelas, elemento, regras da História/chefes) passa de 3%.
+// O mais forte de todos é 3%, e vale quebrado (2,4%). Cada um é limitado sozinho; a soma não tem teto (decisão do Tiago).
+const REGRAS_BONUS_MAX = 3.0;
 
-/** Bônus em %: de 0,5 em 0,5 e nunca acima do teto. */
+/** Bônus em %: uma casa decimal e nunca acima do teto. */
 function regras_pct($v, float $max = REGRAS_BONUS_MAX): float
 {
-    return max(0.0, min($max, round((float)$v * 2) / 2));
+    return max(0.0, min($max, round((float)$v, 1)));
 }
 
-/** 3.5 -> "3,5" e 3.0 -> "3" (para os textos). */
+/** 2.4 -> "2,4" e 3.0 -> "3" (para os textos). */
 function regras_pct_txt($v): string
 {
     $v = (float)$v;
+    $v = round($v, 1);
     return $v == floor($v) ? (string)(int)$v : str_replace('.', ',', (string)$v);
 }
 
@@ -142,11 +143,11 @@ function regras_extras(array $e, int $lado, string $cartaId, array $cat, string 
     }
     $st = (int)($e['estrelas'][$l][$cartaId] ?? 1);
     if ($st > 1) {
-        $x['estrelas'] = min(REGRAS_BONUS_MAX, ($st - 1) * (float)($d['bonus_estrela'] ?? 1));
+        $x['estrelas'] = regras_pct(($st - 1) * (float)($d['bonus_estrela'] ?? 0.6));
     }
     foreach (regras_hist($e) as $rg) { // modo História: regras do anime
         if ($lado === 2 && $rg['tipo'] === 'bonus' && $atribId !== '' && $rg['atributo'] === $atribId) {
-            $x['regra'] = regras_pct(($x['regra'] ?? 0) + (float)$rg['valor']); // bônus do inimigo num atributo (soma com 'forte' até 5%)
+            $x['regra'] = regras_pct(($x['regra'] ?? 0) + (float)$rg['valor']); // bônus do inimigo num atributo (soma com 'forte' até 3%)
         }
         if ($lado === 2 && $rg['tipo'] === 'forte') { // chefe de evento: bônus em todos os atributos
             $x['regra'] = regras_pct(($x['regra'] ?? 0) + (float)$rg['valor']);
@@ -248,7 +249,7 @@ function regras_comparar(array $c1, array $c2, array $atrib, array $d = [], arra
             if (!empty($mods[$o]['foco'])) {
                 $bonus[$l][] = 'elemento_anulado';
             } else {
-                $mult[$l] *= 1 + regras_pct($d['bonus_elemento'] ?? 2) / 100;
+                $mult[$l] *= 1 + regras_pct($d['bonus_elemento'] ?? 1.5) / 100;
                 $bonus[$l][] = 'elemento';
             }
         }
@@ -425,7 +426,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     }
     $atrib = regras_atributo_hist($e, $atrib);
     if ($rgEl = regras_hist_tem($e, 'elemento')) {
-        $d['bonus_elemento'] = regras_pct($rgEl['valor']); // vantagem de elemento mais forte neste anime (até 5%)
+        $d['bonus_elemento'] = regras_pct($rgEl['valor']); // vantagem de elemento mais forte neste anime (até 3%)
     }
     $j = (string)$jogador;
     $mods = ['1' => [], '2' => []];

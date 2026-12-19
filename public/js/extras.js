@@ -604,7 +604,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
       <div class="campos c4">
         <label>Nome do golpe<input name="h_nome" value="${esc(v.habilidade?.nome || '')}" required maxlength="40"></label>
         <label>Efeito<select name="h_efeito">${Object.values(DADOS.efeitos).map((h) => `<option value="${h.id}" ${v.habilidade?.efeito === h.id ? 'selected' : ''}>${esc(h.nome)}</option>`).join('')}</select></label>
-        <label>Bônus % (só Golpe, até ${fmt(DADOS.golpe_max || 5)}; vale 3,5)<input type="number" name="h_valor" min="0.5" max="${DADOS.golpe_max || 5}" step="0.5" value="${v.habilidade?.valor || 3}"></label>
+        <label>Bônus % (só Golpe, até ${fmt(DADOS.golpe_max || 3)}; vale 2,4)<input type="number" name="h_valor" min="0.1" max="${DADOS.golpe_max || 3}" step="0.1" value="${v.habilidade?.valor || 1.5}"></label>
         <label>Custo de energia<input type="number" name="h_custo" min="1" max="5" value="${v.habilidade?.custo || 1}"></label>
       </div>
       <h3>Texto e imagem</h3>
@@ -1087,7 +1087,7 @@ async function ajPainel(el, id, det) {
   const hab = (S.cartas[id] || {}).habilidade;
   const lim = (k) => (k === 'golpe_valor' || k === 'golpe_custo' ? j.limites[k] : j.limites.atributo);
   const cel = (k) => `<label class="aj-campo" data-k="${k}"><span><b>${esc(AJ_CAMPO(k))}</b></span>
-      <input type="number" data-aj="${k}" min="${lim(k)[0]}" max="${lim(k)[1]}"${k === 'golpe_valor' ? ' step="0.5"' : ''} value="${j.atual[k]}">
+      <input type="number" data-aj="${k}" min="${lim(k)[0]}" max="${lim(k)[1]}"${k === 'golpe_valor' ? ' step="0.1"' : ''} value="${j.atual[k]}">
       ${k === 'golpe_valor' || k === 'golpe_custo' ? '' : dica(ata[k], 'escolhendo') + dica(def[k], 'rival escolhe')}</label>`;
   el.innerHTML = `<h3>⚖️ Ajustar esta carta</h3>
     <p class="sub">Mude os números e salve: vale na hora para todo mundo, ou na data de uma atualização planejada (📅). Tudo fica no histórico (dá para desfazer). Atributos de ${j.limites.atributo[0]} a ${j.limites.atributo[1]}.

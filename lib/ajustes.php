@@ -28,17 +28,17 @@ function aj_atual(string $id): array
     return $v;
 }
 
-/** Valor de um campo: o golpe é % de 0,5 em 0,5 (regra do Tiago, 18/12: até 5%, vale quebrado); o resto é inteiro. */
+/** Valor de um campo: o golpe é % com uma casa decimal (regra do Tiago, 18/12: até 3%, vale quebrado); o resto é inteiro. */
 function aj_num(string $campo, $v): int|float
 {
-    return $campo === 'golpe_valor' ? round((float)$v * 2) / 2 : (int)$v;
+    return $campo === 'golpe_valor' ? round((float)$v, 1) : (int)$v;
 }
 
 /** Limites de cada campo. */
 function aj_limites(string $campo): array
 {
     if ($campo === 'golpe_valor') {
-        return [0.5, regras_dados()['golpe_max']]; // golpe em %: de 0,5 em 0,5 (vale 3,5), até 5
+        return [0.1, regras_dados()['golpe_max']]; // golpe em %: uma casa decimal (vale 2,4), até 3
     }
     if ($campo === 'golpe_custo') {
         return [1, (int)(regras_dados()['energia']['maximo'] ?? 5)];

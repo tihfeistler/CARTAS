@@ -60,9 +60,9 @@ function ha_regra(array $g, string $onde): array
     if (!in_array($tipo, ['bonus', 'bloqueio', 'invertido'], true)) {
         $atr = null;
     }
-    $valor = round((float)($g['valor'] ?? 0) * 2) / 2;
+    $valor = round((float)($g['valor'] ?? 0), 1);
     if ($valor < 0 || $valor > REGRAS_BONUS_MAX) {
-        falhar("$onde: o valor de uma regra vai de 0 a 5% (vale quebrado, como 3,5).");
+        falhar("$onde: o valor de uma regra vai de 0 a 3% (vale quebrado, como 2,4).");
     }
     $nome = trim((string)($g['nome'] ?? ''));
     if (mb_strlen($nome) < 2 || mb_strlen($nome) > 40) {

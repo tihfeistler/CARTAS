@@ -71,14 +71,14 @@ function telaLobby() {
         <li>Quem tem a vez escolhe um atributo da sua carta. As duas cartas são comparadas: o maior valor vence e leva as duas para o fim do seu monte.</li>
         <li>Quem vence a rodada escolhe o próximo atributo. No empate, as cartas ficam na mesa e vão para quem vencer a próxima.</li>
         <li>A carta <b>MESTRE</b> (uma por anime) vence qualquer carta, menos as do grupo A (código terminado em A). Duas cartas Mestre se enfrentam pelo atributo.</li>
-        <li><b>Elementos:</b> quem tem vantagem ganha +${DADOS.bonus}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
+        <li><b>Elementos:</b> quem tem vantagem ganha +${fmt(DADOS.bonus)}% no atributo. <span class="ciclo">${DADOS.lista_elementos.map((e) => `${e.icone} ${esc(e.nome)}`).join(' → ')} → ${DADOS.lista_elementos[0].icone}</span> (cada um vence o seguinte).</li>
         <li><b>Energia:</b> começa com 1 e todos ganham +1 a cada ${S.catalogo.energia_cada || 1} rodadas (máximo 5). Quem está apanhando recebe ajuda: perdeu ${S.catalogo.energia_sequencia || 2} rodadas seguidas, ganha +1 extra, e cada nova derrota seguida dá mais +1. Ao vencer uma rodada, volta ao normal.</li>
         <li><b>Golpe:</b> cada personagem tem o seu (ex.: Kamehameha, Rasengan, Sharingan), com custo de energia próprio. Só pode ser usado uma vez por partida e na sua vez. Tipos de golpe:
           ${Object.values(DADOS.efeitos).map((h) => `<br><b>${esc(h.nome)}</b>: ${esc(h.descricao)}`).join('')}</li>
         <li><b>6º atributo (energia):</b> cada anime chama a sua energia de um jeito: Chakra, Ki, Haki, Cosmo, Nen, Mana... É o mesmo atributo, então Chakra 62 enfrenta Ki 87 normalmente. Animes sem energia própria usam Aura.</li>
         <li><b>Visual:</b> na Loja você escolhe a arena (o fundo da partida) e o verso das suas cartas. É só aparência, não muda o jogo.</li>
         <li><b>Sinergia:</b> cartas do mesmo anime no deck se ajudam: ${sinergiaTexto(S.catalogo.sinergia, ', ')} em todos os atributos delas. Cartas do mesmo <b>grupo</b> (Akatsuki, Kage, Bando do Chapéu de Palha...) somam mais: ${sinergiaTexto(S.catalogo.sinergia_grupo, ', ')} por grupo, até +${S.catalogo.sinergia_teto || 5}% no total.</li>
-        <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★ (Lendária, Mítica e Divina: de 2 em 2). Cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
+        <li><b>Fusão:</b> 3 cartas iguais viram uma de 1★; 3 de 1★ viram uma de 2★, e assim até 5★ (Lendária, Mítica e Divina: de 2 em 2). Cada estrela dá +${fmt(S.catalogo.bonus_estrela)}% em todos os atributos. Evolua na Coleção, clicando na carta.</li>
         <li>Ganha quem ficar com todas as cartas, ou quem tiver mais cartas depois de ${S.catalogo.max_rodadas || 40} rodadas.</li>
       </ul>
     </details>

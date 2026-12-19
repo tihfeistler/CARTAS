@@ -136,7 +136,7 @@ function rpIr(i) {
   const elNome = (c) => (c && DADOS.elementos[c.elemento] || {}).nome;
   [0, 1].forEach((l) => {
     const bn = u.bonus[l] || [], x = u.extras[l] || {};
-    if (bn.includes('elemento')) ef.push(`${elNome(l ? c1 : c0)} vence ${elNome(l ? c0 : c1)}: +${DADOS.bonus || 2}% para ${nome(l)}`);
+    if (bn.includes('elemento')) ef.push(`${elNome(l ? c1 : c0)} vence ${elNome(l ? c0 : c1)}: +${fmt(DADOS.bonus || 1.5)}% para ${nome(l)}`);
     if (bn.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
     if (x.sinergia) ef.push(`Sinergia: +${x.sinergia}% para ${nome(l)}`);
     if (x.estrelas) ef.push(`Estrelas: +${x.estrelas}% para ${nome(l)}`);

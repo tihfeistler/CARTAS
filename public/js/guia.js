@@ -25,7 +25,7 @@ function guiaSecoes() {
       <p>Clique em qualquer carta (ou no ⤢) para vê-la grande, com golpe, elemento e versões.</p>`],
     ['energia', '⚡', 'Energia e golpes', `
       <p>Cada carta tem um <b>golpe próprio</b>, com nome do personagem. Tipos de efeito:</p>
-      <ul><li><b>Bônus</b>: +% no atributo escolhido (de 1,5% a ${String(k.golpe_max || 5).replace('.', ',')}%).</li><li><b>Espiar</b>: mostra a carta do rival antes de escolher.</li>
+      <ul><li><b>Bônus</b>: +% no atributo escolhido (de 0,9% a ${fmt(k.golpe_max || 3)}%).</li><li><b>Espiar</b>: mostra a carta do rival antes de escolher.</li>
         <li><b>Trocar</b>: manda a carta para o fim do monte e puxa a próxima.</li><li><b>Foco</b>: ignora o elemento e o poder de Mestre do rival.</li>
         <li><b>Escudo</b>: se perder, a carta volta para o seu monte.</li></ul>
       <p>O golpe custa <b>energia</b>. Ela começa em ${en.inicial ?? 1}, sobe +1 a cada ${k.energia_cada || 2} rodadas para os dois e vai até ${en.maximo ?? 5}.
@@ -35,9 +35,9 @@ function guiaSecoes() {
       <p>Na sua vez com a Mestre, aperte <b>👑 Mestre!</b>: contra carta comum vence na hora; contra grupo A perde na hora; contra outra Mestre, a carta do rival é revelada e você escolhe o atributo.</p>
       <p>No deck: no máximo <b>1 Mestre</b> e <b>${k.deck_max_divinas || 1} Divina</b>${k.deck_pontos_max ? `, e até <b>${k.deck_pontos_max} pontos</b>: cada carta custa pela raridade (${Object.entries(k.deck_custo || {}).map(([r, v]) => `${RARIDADE_NOME[r]} ${v}`).join(', ')}). Quem põe uma Divina abre mão de força no resto do deck`: ''}. Na primeira entrada, o jogo sorteia 3 cartas Mestre e você escolhe uma de presente.</p>`],
     ['bonus', '🔥', 'Elementos, sinergia e estrelas', `
-      <p><b>Elementos</b>: +${DADOS.bonus}% quando o seu vence o do rival. ${els.length ? els.map((e) => `${esc(e.icone)} ${esc(e.nome)} vence ${esc((DADOS.elementos[e.vence] || {}).nome || '?')}`).join(' · ') : ''}</p>
+      <p><b>Elementos</b>: +${fmt(DADOS.bonus)}% quando o seu vence o do rival. ${els.length ? els.map((e) => `${esc(e.icone)} ${esc(e.nome)} vence ${esc((DADOS.elementos[e.vence] || {}).nome || '?')}`).join(' · ') : ''}</p>
       <p><b>Sinergia de anime</b> (cartas do mesmo anime no deck): ${sin}. <b>Grupos</b>: ${sinG}. A soma por carta não passa de ${k.sinergia_teto || 5}%.</p>
-      <p><b>Estrelas</b>: cada ★ dá +${k.bonus_estrela}% em todos os atributos, até 5★. Veja como ganhar em Repetidas.</p>
+      <p><b>Estrelas</b>: cada ★ dá +${fmt(k.bonus_estrela)}% em todos os atributos, até 5★. Veja como ganhar em Repetidas.</p>
       <p class="sub">Arenas e versos de carta são só visuais: não mudam nada no jogo.</p>`],
     ['repetidas', '♻️', 'Repetidas e fusão', `
       <p>Você sempre fica com 1 de cada carta. Cada cópia a mais pode virar:</p>

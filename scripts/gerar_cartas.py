@@ -94,8 +94,8 @@ def golpe(txt, forca, versao=False):
         valor = max(valor, padrao)
     custo = int(extra[1]) if len(extra) > 1 else max(1, min(5, round(valor / 12)))
     # golpes regulados (08/12, usuário achou 40% muito): valor da fonte / 6, de 3 a 10;
-    # 18/12, regra do Tiago: nenhum bônus passa de 5%, o mais forte é 5% -> metade disso, de 1,5% a 5% (custo de energia igual)
-    valor = max(3, min(10, round(valor / 6))) / 2
+    # 18/12, regra do Tiago: nenhum bônus passa de 3%, o mais forte é 3% -> x0,3, de 0,9% a 3% (custo de energia igual)
+    valor = round(max(3, min(10, round(valor / 6))) * 0.3, 1)
     valor = int(valor) if valor == int(valor) else valor
     return {'nome': nome, 'efeito': 'bonus', 'valor': valor, 'custo': custo}
 

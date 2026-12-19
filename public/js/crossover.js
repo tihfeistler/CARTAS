@@ -230,7 +230,7 @@ function cxAdmLigar(f, j, animesSel) {
         l.className = 'cx-regra campos';
         l.innerHTML = `<label>Tipo<select data-r="tipo">${Object.entries(CX_REGRAS).map(([k, n]) => `<option value="${k}" ${k === r.tipo ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
           <label class="cx-r-atr">Atributo<select data-r="atributo">${S.atributos.map((a) => `<option value="${a.id}" ${a.id === r.atributo ? 'selected' : ''}>${esc(a.nome)}</option>`).join('')}</select></label>
-          <label class="cx-r-val">%<input type="number" data-r="valor" min="0.5" max="5" step="0.5" title="Até 5% (vale quebrado, como 3,5)" value="${r.valor || 3}"></label>
+          <label class="cx-r-val">%<input type="number" data-r="valor" min="0.1" max="3" step="0.1" title="Até 3% (vale quebrado, como 2,4)" value="${r.valor || 1.5}"></label>
           <label class="cx-r-anime">Anime<select data-r="anime"><option value="">1º anime do evento</option>${animesTodos.map((a) => `<option ${a === r.anime ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
           <label>Nome da regra<input data-r="nome" maxlength="40" value="${esc(r.nome || '')}" placeholder="ex.: Fúria Multiversal"></label>
           <button type="button" class="et-tirar" title="Tirar a regra">🗑️</button>`;

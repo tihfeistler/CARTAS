@@ -4,13 +4,13 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Ki explosivo"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Esferas do Dragão"
    }
   ],
@@ -62,7 +62,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Terceiro Olho"
      }
     ]
@@ -80,7 +80,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Orgulho Saiyajin"
      }
     ]
@@ -111,7 +111,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Forma Perfeita"
      }
     ]
@@ -124,7 +124,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Corpo de Borracha"
      }
     ]
@@ -137,7 +137,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Hakai"
      }
     ]
@@ -159,7 +159,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Forma Dourada"
      }
     ]
@@ -172,7 +172,7 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Olhos do Sharingan"
    },
    {
@@ -220,7 +220,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Argila Explosiva"
      }
     ]
@@ -252,7 +252,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Cinco Corações"
      }
     ]
@@ -297,7 +297,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Shinra Tensei"
      }
     ]
@@ -336,7 +336,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Estilo Madeira"
      }
     ]
@@ -359,13 +359,13 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Vontade do Fogo"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Time 7"
    }
   ],
@@ -452,7 +452,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Byakugan"
      }
     ]
@@ -478,7 +478,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Armadura de Areia"
      }
     ]
@@ -504,7 +504,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Monte Myoboku"
      }
     ]
@@ -517,7 +517,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 2,
+      "valor": 1.2,
       "nome": "Dança dos Ossos"
      }
     ]
@@ -555,7 +555,7 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Poder do Karma"
    },
    {
@@ -593,7 +593,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Sombra Imitadora"
      }
     ]
@@ -658,7 +658,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Marcas Brancas"
      }
     ]
@@ -690,7 +690,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Sukunahikona"
      }
     ]
@@ -703,13 +703,13 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Cirurgião da Morte"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Aliança Pirata"
    }
   ],
@@ -765,7 +765,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Barreira"
      }
     ]
@@ -793,7 +793,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chamas da Mera Mera"
      }
     ]
@@ -847,7 +847,7 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Haki do Rei"
    },
    {
@@ -922,7 +922,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Era do Gelo"
      }
     ]
@@ -935,7 +935,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Velocidade da Luz"
      }
     ]
@@ -948,7 +948,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Chamas Regeneradoras"
      }
     ]
@@ -961,7 +961,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Punho de Fogo"
      }
     ]
@@ -979,7 +979,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Justiça Absoluta"
      }
     ]
@@ -994,7 +994,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Yoru"
      }
     ]
@@ -1007,7 +1007,7 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Clava do Oni"
    },
    {
@@ -1055,7 +1055,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Magnetismo"
      }
     ]
@@ -1095,7 +1095,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Fogo Lunário"
      }
     ]
@@ -1137,7 +1137,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Dragão Azul"
      }
     ]
@@ -1155,7 +1155,7 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Haki do Futuro"
    },
    {
@@ -1198,7 +1198,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Terceiro Olho"
      }
     ]
@@ -1221,7 +1221,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Zeus"
      }
     ]
@@ -1249,7 +1249,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Calor Fervente"
      }
     ]
@@ -1267,7 +1267,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Armadura de Biscoito"
      }
     ]
@@ -1398,7 +1398,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Vulcão"
      }
     ]
@@ -1419,7 +1419,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Transfiguração Ociosa"
      }
     ]
@@ -1461,7 +1461,7 @@
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Plus Ultra"
    }
   ],
@@ -1503,7 +1503,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Motor"
      }
     ]
@@ -1521,7 +1521,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Metade Frio, Metade Quente"
      }
     ]
@@ -1534,7 +1534,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Explosão"
      }
     ]
@@ -1566,7 +1566,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chamas Azuis"
      }
     ]
@@ -1579,7 +1579,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Asas Ferozes"
      }
     ]
@@ -1597,7 +1597,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Roubar Individualidade"
      }
     ]
@@ -1621,13 +1621,13 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Respiração da Lua"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Estilos de Respiração"
    }
   ],
@@ -1664,7 +1664,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Respiração da Flor"
      }
     ]
@@ -1682,7 +1682,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Respiração da Fera"
      }
     ]
@@ -1722,7 +1722,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Respiração da Água"
      }
     ]
@@ -1748,7 +1748,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Respiração das Chamas"
      }
     ]
@@ -1761,7 +1761,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Destruição Mortal"
      }
     ]
@@ -1811,7 +1811,7 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Troca Equivalente"
    },
    {
@@ -1854,7 +1854,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Alquimia sem Círculo"
      }
     ]
@@ -1896,7 +1896,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Alquimista das Chamas"
      }
     ]
@@ -1923,7 +1923,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Escudo Supremo"
      }
     ]
@@ -1949,7 +1949,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Olho Supremo"
      }
     ]
@@ -2024,7 +2024,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Mente Brilhante"
      }
     ]
@@ -2066,7 +2066,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Shinigami"
      }
     ]
@@ -2105,7 +2105,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Lógica Fria"
      }
     ]
@@ -2134,13 +2134,13 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Cosmo elevado"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Constelações"
    }
   ],
@@ -2172,7 +2172,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Golpe Fantasma da Fênix"
      }
     ]
@@ -2185,7 +2185,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Grande Chifre"
      }
     ]
@@ -2211,7 +2211,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Cápsula do Poder"
      }
     ]
@@ -2234,7 +2234,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Execução Aurora"
      }
     ]
@@ -2261,7 +2261,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Explosão Galáctica"
      }
     ]
@@ -2304,7 +2304,7 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2.5,
+    "valor": 1.5,
     "nome": "Soco Sério"
    }
   ],
@@ -2341,7 +2341,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Corte Relâmpago"
      }
     ]
@@ -2354,7 +2354,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Canhão Incinerador"
      }
     ]
@@ -2367,7 +2367,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Canhão do Colapso Estelar"
      }
     ]
@@ -2398,7 +2398,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Espírito de Luta"
      }
     ]
@@ -2416,7 +2416,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Água que Flui"
      }
     ]
@@ -2442,7 +2442,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Modo Monstro"
      }
     ]
@@ -2465,13 +2465,13 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Dragão do Trovão"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Guilda Fairy Tail"
    }
   ],
@@ -2518,7 +2518,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Criação de Gelo"
      }
     ]
@@ -2545,7 +2545,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Escamas de Ferro"
      }
     ]
@@ -2563,7 +2563,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Dragão do Trovão"
      }
     ]
@@ -2581,7 +2581,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Fogo e Raio"
      }
     ]
@@ -2599,7 +2599,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Magia Negra"
      }
     ]
@@ -2618,13 +2618,13 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Chama da Evolução"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Vantagem de tipo"
    }
   ],
@@ -2661,7 +2661,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Choque do Trovão"
      }
     ]
@@ -2674,7 +2674,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Ginásio da Pedra"
      }
     ]
@@ -2727,7 +2727,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Psíquico"
      }
     ]
@@ -2761,7 +2761,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chamas do Dragão"
      }
     ]
@@ -2774,7 +2774,7 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Duelo ao entardecer"
    },
    {
@@ -2817,7 +2817,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Cão de Dados"
      }
     ]
@@ -2864,7 +2864,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Corpo Modificado"
      }
     ]
@@ -2911,13 +2911,13 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Youki do Grande Youkai"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Fragmentos da Joia"
    }
   ],
@@ -2954,7 +2954,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Garras de Aço"
      }
     ]
@@ -2986,7 +2986,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Bakusaiga"
      }
     ]
@@ -3009,7 +3009,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Fragmentos nas Pernas"
      }
     ]
@@ -3022,7 +3022,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Dança das Lâminas"
      }
     ]
@@ -3107,7 +3107,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Demônio do Sangue"
      }
     ]
@@ -3139,7 +3139,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Reflexo de Pânico"
      }
     ]
@@ -3157,7 +3157,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Demônio da Bomba"
      }
     ]
@@ -3185,7 +3185,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Motosserra Desperta"
      }
     ]
@@ -3215,7 +3215,7 @@
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Família Forger"
    }
   ],
@@ -3266,7 +3266,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Visão do Futuro"
      }
     ]
@@ -3312,7 +3312,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Noite Gelada"
      }
     ]
@@ -3349,7 +3349,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Princesa Espinhosa"
      }
     ]
@@ -3362,7 +3362,7 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Chute invencível"
    },
    {
@@ -3405,7 +3405,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Draken"
      }
     ]
@@ -3470,7 +3470,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Mente do Plano"
      }
     ]
@@ -3483,7 +3483,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Rei de Tenjiku"
      }
     ]
@@ -3493,7 +3493,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chute do Invencível"
      }
     ]
@@ -3506,7 +3506,7 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Gold Experience Réquiem"
    },
    {
@@ -3544,7 +3544,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Hamon"
      }
     ]
@@ -3557,7 +3557,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Máscara de Pedra"
      }
     ]
@@ -3589,7 +3589,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Silver Chariot"
      }
     ]
@@ -3616,7 +3616,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Star Platinum"
      }
     ]
@@ -3652,7 +3652,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "King Crimson"
      }
     ]
@@ -3713,7 +3713,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Magia de Água"
      }
     ]
@@ -3726,7 +3726,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Espírito do Vento"
      }
     ]
@@ -3744,7 +3744,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Relâmpago"
      }
     ]
@@ -3776,7 +3776,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Corte Dimensional"
      }
     ]
@@ -3789,7 +3789,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Leoa"
      }
     ]
@@ -3821,7 +3821,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Forma Demoníaca"
      }
     ]
@@ -3844,13 +3844,13 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Cortada de canhota"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Karasuno"
    }
   ],
@@ -3877,7 +3877,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Levantamento Perfeito"
      }
     ]
@@ -3890,7 +3890,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Ataque Rápido"
      }
     ]
@@ -3908,7 +3908,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Guardião"
      }
     ]
@@ -3945,7 +3945,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Saque Assassino"
      }
     ]
@@ -3978,7 +3978,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Canhão do Norte"
      }
     ]
@@ -3991,7 +3991,7 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "A Zona"
    },
    {
@@ -4048,7 +4048,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Passe Invisível"
      }
     ]
@@ -4061,7 +4061,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Salto Meteoro"
      }
     ]
@@ -4093,7 +4093,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Arremesso de Meia Quadra"
      }
     ]
@@ -4111,7 +4111,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Gigante"
      }
     ]
@@ -4124,7 +4124,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Zona"
      }
     ]
@@ -4155,7 +4155,7 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Estratégia de Zero"
    }
   ],
@@ -4192,7 +4192,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Guren"
      }
     ]
@@ -4220,7 +4220,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Lancelot"
      }
     ]
@@ -4261,7 +4261,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Xadrez Perfeito"
      }
     ]
@@ -4274,7 +4274,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Imperador"
      }
     ]
@@ -4303,7 +4303,7 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Ceifador do CCG"
    },
    {
@@ -4336,7 +4336,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Kagune Rinkaku"
      }
     ]
@@ -4354,7 +4354,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Ukaku"
      }
     ]
@@ -4419,7 +4419,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Centopeia"
      }
     ]
@@ -4510,7 +4510,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Músculos"
      }
     ]
@@ -4560,7 +4560,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chefe da Garra"
      }
     ]
@@ -4583,7 +4583,7 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Espada do Herói"
    },
    {
@@ -4626,7 +4626,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Guerreiro Anão"
      }
     ]
@@ -4639,7 +4639,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Zoltraak Rápido"
      }
     ]
@@ -4708,7 +4708,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "A Grande Maga"
      }
     ]
@@ -4721,7 +4721,7 @@
      {
       "tipo": "bonus",
       "atributo": "espirito",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Supressão de Mana"
      }
     ]
@@ -4744,13 +4744,13 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Exército das Sombras"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Subir de nível"
    }
   ],
@@ -4811,7 +4811,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Cavaleiro de Sangue"
      }
     ]
@@ -4829,7 +4829,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chuva de Meteoros"
      }
     ]
@@ -4847,7 +4847,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Rei das Formigas"
      }
     ]
@@ -4865,7 +4865,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Goliath"
      }
     ]
@@ -4900,7 +4900,7 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Exército de Tsukasa"
    }
   ],
@@ -4932,7 +4932,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Ciência"
      }
     ]
@@ -4945,7 +4945,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Resistência Infinita"
      }
     ]
@@ -4963,7 +4963,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Olhos de Leoa"
      }
     ]
@@ -5018,7 +5018,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Lança Silenciosa"
      }
     ]
@@ -5033,7 +5033,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Primata Mais Forte"
      }
     ]
@@ -5046,13 +5046,13 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Pegada do Diabo"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Combustão espontânea"
    }
   ],
@@ -5089,7 +5089,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Excalibur de Plasma"
      }
     ]
@@ -5107,7 +5107,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Músculo"
      }
     ]
@@ -5152,7 +5152,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Universo Parado"
      }
     ]
@@ -5165,7 +5165,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chama Mista"
      }
     ]
@@ -5180,7 +5180,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Demônio"
      }
     ]
@@ -5193,7 +5193,7 @@
    {
     "tipo": "bonus",
     "atributo": "resistencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Gigante da guerra"
    },
    {
@@ -5259,7 +5259,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Astúcia"
      }
     ]
@@ -5300,7 +5300,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Lança Veloz"
      }
     ]
@@ -5324,7 +5324,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Força Bruta"
      }
     ]
@@ -5385,7 +5385,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Matadora de Dragões"
      }
     ]
@@ -5398,7 +5398,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Imortal"
      }
     ]
@@ -5448,7 +5448,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Espada do Vento"
      }
     ]
@@ -5461,7 +5461,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Magia dos Espíritos"
      }
     ]
@@ -5474,7 +5474,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Armadura Berserker"
      }
     ]
@@ -5504,7 +5504,7 @@
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Yorozuya"
    }
   ],
@@ -5546,7 +5546,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Yato"
      }
     ]
@@ -5593,7 +5593,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Demônio Vice-Comandante"
      }
     ]
@@ -5606,7 +5606,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Espada Mais Rápida"
      }
     ]
@@ -5619,7 +5619,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Sangue Yato"
      }
     ]
@@ -5655,7 +5655,7 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Mana sem fim"
    },
    {
@@ -5712,7 +5712,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Magia de Gelo"
      }
     ]
@@ -5730,7 +5730,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Bola de Ferro"
      }
     ]
@@ -5779,7 +5779,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Escudo do Santuário"
      }
     ]
@@ -5806,7 +5806,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Mestre da Espada"
      }
     ]
@@ -5895,7 +5895,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Explosion"
      }
     ]
@@ -5908,7 +5908,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Paladina Masoquista"
      }
     ]
@@ -5926,7 +5926,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Olhos que Tudo Veem"
      }
     ]
@@ -5965,7 +5965,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Lich"
      }
     ]
@@ -5978,13 +5978,13 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Supremo Ser"
    },
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 1.5,
+    "valor": 0.9,
     "nome": "Plano de Demiurge"
    }
   ],
@@ -6025,7 +6025,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Relâmpago"
      }
     ]
@@ -6067,7 +6067,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Terremoto"
      }
     ]
@@ -6085,7 +6085,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Plano Perfeito"
      }
     ]
@@ -6103,7 +6103,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Guardiã Suprema"
      }
     ]
@@ -6127,13 +6127,13 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Grande Sábio"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Federação Tempest"
    }
   ],
@@ -6170,7 +6170,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Lobo da Tempestade"
      }
     ]
@@ -6197,7 +6197,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chama Negra"
      }
     ]
@@ -6225,7 +6225,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Rei Orc"
      }
     ]
@@ -6238,7 +6238,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Lorde Demônio Destruidor"
      }
     ]
@@ -6279,13 +6279,13 @@
    {
     "tipo": "bonus",
     "atributo": "resistencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Regeneração"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Balas de prata"
    }
   ],
@@ -6322,7 +6322,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Harkonnen"
      }
     ]
@@ -6354,7 +6354,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Bala Mágica"
      }
     ]
@@ -6385,7 +6385,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Lobisomem"
      }
     ]
@@ -6398,7 +6398,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Baionetas Bentas"
      }
     ]
@@ -6426,7 +6426,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Controle Liberado"
      }
     ]
@@ -6440,13 +6440,13 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Digievolução Mega"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Digi-elementos"
    }
   ],
@@ -6483,7 +6483,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Chama Pequena"
      }
     ]
@@ -6506,7 +6506,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Mega Chama"
      }
     ]
@@ -6519,7 +6519,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Chama Azul"
      }
     ]
@@ -6547,7 +6547,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Terra Force"
      }
     ]
@@ -6579,7 +6579,7 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Poder psíquico"
    },
    {
@@ -6636,7 +6636,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Turbo"
      }
     ]
@@ -6692,7 +6692,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Maldição"
      }
     ]
@@ -6702,7 +6702,7 @@
      {
       "tipo": "bonus",
       "atributo": "espirito",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Telecinese"
      }
     ]
@@ -6715,13 +6715,13 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Ego absoluto"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Ego do Blue Lock"
    }
   ],
@@ -6776,7 +6776,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Velocidade Máxima"
      }
     ]
@@ -6794,7 +6794,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Rei"
      }
     ]
@@ -6840,7 +6840,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Prodígio"
      }
     ]
@@ -6853,7 +6853,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Impacto Kaiser"
      }
     ]
@@ -6871,7 +6871,7 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2.5,
+    "valor": 1.5,
     "nome": "Mach 20"
    },
    {
@@ -6938,7 +6938,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Treinamento Militar"
      }
     ]
@@ -6951,7 +6951,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Inteligência Artificial"
      }
     ]
@@ -6969,7 +6969,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Experimento"
      }
     ]
@@ -7011,7 +7011,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 5,
+      "valor": 3,
       "nome": "Mach 20"
      }
     ]
@@ -7086,7 +7086,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Olhos de Gato"
      }
     ]
@@ -7104,7 +7104,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Viajante do Tempo"
      }
     ]
@@ -7156,7 +7156,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Gênia de 18 Anos"
      }
     ]
@@ -7175,7 +7175,7 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Energia Espiral"
    }
   ],
@@ -7212,7 +7212,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Mira Perfeita"
      }
     ]
@@ -7225,7 +7225,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Espírito Ardente"
      }
     ]
@@ -7258,7 +7258,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Rei Espiral"
      }
     ]
@@ -7309,13 +7309,13 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Canhão da Capitã"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Força de Defesa"
    }
   ],
@@ -7342,7 +7342,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Análise de Dados"
      }
     ]
@@ -7365,7 +7365,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Arma Glacial"
      }
     ]
@@ -7378,7 +7378,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Machado de Combate"
      }
     ]
@@ -7405,7 +7405,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Estilo Hoshina"
      }
     ]
@@ -7418,7 +7418,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Kaiju Falante"
      }
     ]
@@ -7466,13 +7466,13 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Equipamento de Djinn"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Magoi"
    }
   ],
@@ -7504,7 +7504,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Pernas Fanalis"
      }
     ]
@@ -7522,7 +7522,7 @@
      {
       "tipo": "bonus",
       "atributo": "espirito",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Magi"
      }
     ]
@@ -7540,7 +7540,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Fanalis"
      }
     ]
@@ -7553,7 +7553,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Magia da Água"
      }
     ]
@@ -7602,7 +7602,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Djinn Agares"
      }
     ]
@@ -7620,7 +7620,7 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Hiten Mitsurugi"
    },
    {
@@ -7668,7 +7668,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Futae no Kiwami"
      }
     ]
@@ -7700,7 +7700,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Gatotsu"
      }
     ]
@@ -7732,7 +7732,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Shukuchi"
      }
     ]
@@ -7745,7 +7745,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Fogo do Inferno"
      }
     ]
@@ -7782,7 +7782,7 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Punho da Estrela da Água"
    },
    {
@@ -7844,7 +7844,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Nanto Seiken"
      }
     ]
@@ -7857,7 +7857,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Pássaro Água"
      }
     ]
@@ -7875,7 +7875,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Imperador Santo"
      }
     ]
@@ -7912,7 +7912,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Hokuto Shinken"
      }
     ]
@@ -7936,13 +7936,13 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Terceiro olho"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Família Greyrat"
    }
   ],
@@ -7979,7 +7979,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 2.5,
+      "valor": 1.5,
       "nome": "Estilo do Deus da Água"
      }
     ]
@@ -7992,7 +7992,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Magia de Água"
      }
     ]
@@ -8010,7 +8010,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Estilo do Deus da Espada"
      }
     ]
@@ -8065,7 +8065,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Canhão de Pedra"
      }
     ]
@@ -8075,7 +8075,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Maldição do Deus-Dragão"
      }
     ]
@@ -8089,13 +8089,13 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2.5,
+    "valor": 1.5,
     "nome": "Sol do meio-dia"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Magia dos elementos"
    }
   ],
@@ -8137,7 +8137,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Relâmpago"
      }
     ]
@@ -8150,7 +8150,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Gigante"
      }
     ]
@@ -8168,7 +8168,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Imortal"
      }
     ]
@@ -8195,7 +8195,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Infinito"
      }
     ]
@@ -8235,7 +8235,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Piedade"
      }
     ]
@@ -8245,7 +8245,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "O Único"
      }
     ]
@@ -8264,7 +8264,7 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Plano de Norman"
    }
   ],
@@ -8306,7 +8306,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Plano de Seis Anos"
      }
     ]
@@ -8338,7 +8338,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "A Mãe"
      }
     ]
@@ -8356,7 +8356,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Caçador"
      }
     ]
@@ -8374,7 +8374,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Caçada Dourada"
      }
     ]
@@ -8398,7 +8398,7 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Campeão dos pesos"
    },
    {
@@ -8465,7 +8465,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Smash"
      }
     ]
@@ -8478,7 +8478,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Flicker"
      }
     ]
@@ -8501,7 +8501,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Selvagem"
      }
     ]
@@ -8514,7 +8514,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Campeão Perfeito"
      }
     ]
@@ -8551,7 +8551,7 @@
    {
     "tipo": "bonus",
     "atributo": "resistencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Gravidade"
    },
    {
@@ -8603,7 +8603,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Tigre ao Luar"
      }
     ]
@@ -8616,7 +8616,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Superdedução"
      }
     ]
@@ -8657,7 +8657,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Corrupção"
      }
     ]
@@ -8692,13 +8692,13 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Tigre de bolso"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Amor de colegial"
    }
   ],
@@ -8777,7 +8777,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Palmo-de-Tigre"
      }
     ]
@@ -8893,13 +8893,13 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Castelo animado"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Espíritos da floresta"
    }
   ],
@@ -8941,7 +8941,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Espírito da Floresta"
      }
     ]
@@ -8972,7 +8972,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Rio Kohaku"
      }
     ]
@@ -8985,7 +8985,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Vassoura"
      }
     ]
@@ -9013,7 +9013,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Lobos"
      }
     ]
@@ -9026,7 +9026,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Demônio do Fogo"
      }
     ]
@@ -9061,7 +9061,7 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Murasame"
    }
   ],
@@ -9093,7 +9093,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Lionelle"
      }
     ]
@@ -9111,7 +9111,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Incursio"
      }
     ]
@@ -9124,7 +9124,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Pumpkin"
      }
     ]
@@ -9174,7 +9174,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Murasame"
      }
     ]
@@ -9197,7 +9197,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Demon's Extract"
      }
     ]
@@ -9210,13 +9210,13 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Simetria perfeita"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Ressonância de almas"
    }
   ],
@@ -9248,7 +9248,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Comprimento de Onda"
      }
     ]
@@ -9329,7 +9329,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Deus Demônio"
      }
     ]
@@ -9343,7 +9343,7 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Deusa da guerra"
    },
    {
@@ -9433,7 +9433,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Deus da Calamidade"
      }
     ]
@@ -9446,7 +9446,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Sabedoria"
      }
     ]
@@ -9466,7 +9466,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Deusa da Guerra"
      }
     ]
@@ -9527,7 +9527,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Incinerador"
      }
     ]
@@ -9540,7 +9540,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Inamovível"
      }
     ]
@@ -9582,7 +9582,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Lorde do Amanhecer"
      }
     ]
@@ -9616,7 +9616,7 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2.5,
+    "valor": 1.5,
     "nome": "Músculos acima da magia"
    },
    {
@@ -9664,7 +9664,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Gravidade"
      }
     ]
@@ -9701,7 +9701,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Gelo Eterno"
      }
     ]
@@ -9719,7 +9719,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Diretor"
      }
     ]
@@ -9757,7 +9757,7 @@
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "B-Komachi"
    }
   ],
@@ -9799,7 +9799,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Ator Gênio"
      }
     ]
@@ -9851,7 +9851,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Estrela Negra"
      }
     ]
@@ -9874,13 +9874,13 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Reiatsu sem controle"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Gotei 13"
    }
   ],
@@ -9917,7 +9917,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Sode no Shirayuki"
      }
     ]
@@ -9935,7 +9935,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Braço do Gigante"
      }
     ]
@@ -9953,7 +9953,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Sem Limites"
      }
     ]
@@ -9980,7 +9980,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Shunpo"
      }
     ]
@@ -10011,7 +10011,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Ryujin Jakka"
      }
     ]
@@ -10050,13 +10050,13 @@
    {
     "tipo": "bonus",
     "atributo": "resistencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Titã Colossal"
    },
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Titã de Ataque"
    }
   ],
@@ -10103,7 +10103,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Titã de Ataque"
      }
     ]
@@ -10116,7 +10116,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Cristal"
      }
     ]
@@ -10129,7 +10129,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Capitão Mais Forte"
      }
     ]
@@ -10142,7 +10142,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Titã Encouraçado"
      }
     ]
@@ -10155,7 +10155,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Explosão Colossal"
      }
     ]
@@ -10168,7 +10168,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Estratégia Suicida"
      }
     ]
@@ -10181,7 +10181,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Grito"
      }
     ]
@@ -10196,7 +10196,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Rumbling"
      }
     ]
@@ -10210,7 +10210,7 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2.5,
+    "valor": 1.5,
     "nome": "Velocidade divina"
    },
    {
@@ -10272,7 +10272,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Garras"
      }
     ]
@@ -10341,7 +10341,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Guarda Real"
      }
     ]
@@ -10365,7 +10365,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Rei"
      }
     ]
@@ -10379,13 +10379,13 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Coração das Cartas"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Atributos de monstro"
    }
   ],
@@ -10442,7 +10442,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Olhos Azuis"
      }
     ]
@@ -10487,7 +10487,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Dragão Alado de Rá"
      }
     ]
@@ -10500,7 +10500,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Coração das Cartas"
      }
     ]
@@ -10523,13 +10523,13 @@
    {
     "tipo": "bonus",
     "atributo": "velocidade",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Duas espadas"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Guerreiros de Aincrad"
    }
   ],
@@ -10576,7 +10576,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Relâmpago Flash"
      }
     ]
@@ -10603,7 +10603,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Sistema"
      }
     ]
@@ -10621,7 +10621,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Hecate II"
      }
     ]
@@ -10634,7 +10634,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Mother's Rosario"
      }
     ]
@@ -10652,7 +10652,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Integridade"
      }
     ]
@@ -10675,13 +10675,13 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Cristal de Prata"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Em nome da Lua"
    }
   ],
@@ -10713,7 +10713,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Computador de Mercúrio"
      }
     ]
@@ -10726,7 +10726,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Fogo de Marte"
      }
     ]
@@ -10739,7 +10739,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Trovão de Júpiter"
      }
     ]
@@ -10762,7 +10762,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Urano"
      }
     ]
@@ -10780,7 +10780,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Saturno"
      }
     ]
@@ -10809,7 +10809,7 @@
      {
       "tipo": "bonus",
       "atributo": "espirito",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Cristal de Prata"
      }
     ]
@@ -10880,7 +10880,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Unidade 02"
      }
     ]
@@ -10893,7 +10893,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "MAGI"
      }
     ]
@@ -10934,7 +10934,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Comandante da NERV"
      }
     ]
@@ -10944,7 +10944,7 @@
      {
       "tipo": "bonus",
       "atributo": "resistencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Campo AT Máximo"
      }
     ]
@@ -10957,7 +10957,7 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Leigan Mazoku"
    },
    {
@@ -11005,7 +11005,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Espada Espiritual"
      }
     ]
@@ -11018,7 +11018,7 @@
      {
       "tipo": "bonus",
       "atributo": "espirito",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Reigan"
      }
     ]
@@ -11031,7 +11031,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Chamas Negras"
      }
     ]
@@ -11063,7 +11063,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "100%"
      }
     ]
@@ -11094,7 +11094,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Rei Demônio"
      }
     ]
@@ -11117,13 +11117,13 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Cometa de Sozin"
    },
    {
     "tipo": "elemento",
     "atributo": null,
-    "valor": 4,
+    "valor": 2.4,
     "nome": "Os Quatro Elementos"
    }
   ],
@@ -11184,7 +11184,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Varinha Gigante"
      }
     ]
@@ -11220,7 +11220,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Dobra de Metal"
      }
     ]
@@ -11233,7 +11233,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Fogo Azul"
      }
     ]
@@ -11246,7 +11246,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Relâmpago"
      }
     ]
@@ -11259,7 +11259,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Estado Avatar"
      }
     ]
@@ -11269,7 +11269,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Cometa de Sozin"
      }
     ]
@@ -11282,7 +11282,7 @@
    {
     "tipo": "bonus",
     "atributo": "inteligencia",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Autoridade dos Diamantes"
    },
    {
@@ -11320,7 +11320,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Laboratório"
      }
     ]
@@ -11338,7 +11338,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Soco Super"
      }
     ]
@@ -11369,7 +11369,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Espada"
      }
     ]
@@ -11387,7 +11387,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Lich"
      }
     ]
@@ -11414,7 +11414,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Conquistador"
      }
     ]
@@ -11443,7 +11443,7 @@
    {
     "tipo": "bonus",
     "atributo": "forca",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Mãos de Plasma"
    },
    {
@@ -11528,7 +11528,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Dinheiro"
      }
     ]
@@ -11541,7 +11541,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Diário 3"
      }
     ]
@@ -11578,7 +11578,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Missão"
      }
     ]
@@ -11588,7 +11588,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Plasma Verde"
      }
     ]
@@ -11601,7 +11601,7 @@
    {
     "tipo": "bonus",
     "atributo": "espirito",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Profecia de Trigon"
    },
    {
@@ -11649,7 +11649,7 @@
      {
       "tipo": "bonus",
       "atributo": "velocidade",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Tornado"
      }
     ]
@@ -11662,7 +11662,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Explodidor Espacial"
      }
     ]
@@ -11680,7 +11680,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Detetive"
      }
     ]
@@ -11703,7 +11703,7 @@
      {
       "tipo": "elemento",
       "atributo": null,
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Starbolts"
      }
     ]
@@ -11740,7 +11740,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "Senhor dos Demônios"
      }
     ]
@@ -11753,13 +11753,13 @@
    {
     "tipo": "bonus",
     "atributo": "poder",
-    "valor": 2,
+    "valor": 1.2,
     "nome": "Antigos Espíritos do Mal"
    },
    {
     "tipo": "casa",
     "atributo": null,
-    "valor": 5,
+    "valor": 3,
     "nome": "Sábado de Manhã"
    }
   ],
@@ -11806,7 +11806,7 @@
      {
       "tipo": "bonus",
       "atributo": "inteligencia",
-      "valor": 3,
+      "valor": 1.8,
       "nome": "Tecnodromo"
      }
     ]
@@ -11824,7 +11824,7 @@
      {
       "tipo": "bonus",
       "atributo": "forca",
-      "valor": 4,
+      "valor": 2.4,
       "nome": "Força de Grayskull"
      }
     ]
@@ -11847,7 +11847,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 3.5,
+      "valor": 2.1,
       "nome": "Horda"
      }
     ]
@@ -11884,7 +11884,7 @@
      {
       "tipo": "forte",
       "atributo": null,
-      "valor": 5,
+      "valor": 3,
       "nome": "O Eterno"
      }
     ]

@@ -51,14 +51,14 @@ $atr = 'forca';
 $v0 = (int)$orig['v'][$atr];
 $novo = $v0 > 50 ? $v0 - 4 : $v0 + 4;
 $golpe0 = (float)$orig['h']['valor'];
-$gmax = 5.0; // regra do Tiago (18/12): nenhum bônus passa de 5%
-$golpeNovo = $golpe0 > 1 ? $golpe0 - 0.5 : 2.5; // golpe anda de 0,5 em 0,5 (vale 3,5%)
+$gmax = 3.0; // regra do Tiago (18/12): nenhum bônus passa de 3%
+$golpeNovo = $golpe0 > 1 ? round($golpe0 - 0.3, 1) : 2.4; // golpe com uma casa decimal (vale 2,4%)
 
 ok(!chamar($jog, 'admin', 'ajustar', ['carta' => $id, 'valores' => [$atr => $novo]])['ok'], 'conta comum não ajusta');
 
 $r = chamar($adm, 'admin', 'ajustes', null, ['carta' => $id]);
 ok($r['ok'] && $r['atual'][$atr] === $v0 && (float)$r['atual']['golpe_valor'] === $golpe0, 'mostra os valores atuais (atributo e golpe)');
-ok(array_map('floatval', $r['limites']['golpe_valor']) === [0.5, $gmax], 'limite do golpe: de 0,5 a 5%');
+ok(array_map('floatval', $r['limites']['golpe_valor']) === [0.1, $gmax], 'limite do golpe: de 0,1 a 3%');
 
 ok(!chamar($adm, 'admin', 'ajustar', ['carta' => $id, 'valores' => [$atr => 150]])['ok'], 'recusa atributo acima de 99');
 ok(!chamar($adm, 'admin', 'ajustar', ['carta' => $id, 'valores' => ['golpe_valor' => $gmax + 1]])['ok'], 'recusa golpe acima do teto');

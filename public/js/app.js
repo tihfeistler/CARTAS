@@ -117,7 +117,7 @@ async function entrar() {
     DADOS.bonus = c.bonus_elemento;
     DADOS.bonus_estrela = c.bonus_estrela;
     DADOS.lista_elementos = c.elementos;
-    DADOS.golpe_max = c.golpe_max || 5;
+    DADOS.golpe_max = c.golpe_max || 3;
     c.cartas.forEach((k) => (S.cartas[k.id] = k));
   }
   S.tutorialFeito = !!j.tutorial_feito;
@@ -242,7 +242,7 @@ async function telaColecao(abaInicial) {
         <button data-f="repetidas" class="bt-repetidas" title="Fundir, vender ao jogo, anunciar no Mercado ou trocar">♻️ Repetidas (${repetidas})</button>
       </div>
       ${repAba ? '' : `${filtroBuscaHTML()}
-      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${S.catalogo.bonus_estrela}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>. Na aba <button class="bt-txt" data-f="repetidas">♻️ Repetidas</button> você escolhe, carta por carta, entre fundir, vender ao jogo, anunciar no Mercado ou trocar.</p>`}
+      <p class="sub dica-fusao">⭐ <b>Fusão:</b> ${(S.catalogo.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela, e cada estrela dá +${fmt(S.catalogo.bonus_estrela)}% em todos os atributos. Clique numa carta para fundir. As que já dá para fundir têm o selo <b>⭐ FUNDIR</b>. Na aba <button class="bt-txt" data-f="repetidas">♻️ Repetidas</button> você escolhe, carta por carta, entre fundir, vender ao jogo, anunciar no Mercado ou trocar.</p>`}
     </div>
     ${repAba ? '<div id="col-rep"></div>' : '<div id="grade" class="grade"></div>'}
   </section>`;
@@ -293,11 +293,11 @@ function evoluirHTML(id, qtd, estrelas) {
   const b = S.catalogo.bonus_estrela;
   const precisa = n ** (est + 1);
   return `<div class="evoluir"><div class="estrelas-grandes">${'★'.repeat(est)}${'☆'.repeat(5 - est)}</div>
-    <p>${est ? `${est}★: +${est * b}% em todos os atributos. ` : 'Carta normal, sem estrelas. '}Você tem ${qtd} cópia(s) (${rep} repetida(s)).</p>
+    <p>${est ? `${est}★: +${fmt(est * b)}% em todos os atributos. ` : 'Carta normal, sem estrelas. '}Você tem ${qtd} cópia(s) (${rep} repetida(s)).</p>
     ${custo == null ? '<p class="ok">5 estrelas: nível máximo!</p>'
       : `<button class="principal" data-evoluir="${esc(id)}" ${rep >= custo ? '' : 'disabled'}>Fundir para ${est + 1}★</button>
          <p class="sub">${est === 0 ? `${n} cartas iguais viram 1 de 1★` : `${n} cartas de ${est}★ viram 1 de ${est + 1}★`} (${precisa} cópias no total; faltam ${Math.max(0, custo - rep)}).
-         ${est + 1}★ dá +${(est + 1) * b}% em todos os atributos.</p>`}
+         ${est + 1}★ dá +${fmt((est + 1) * b)}% em todos os atributos.</p>`}
     ${typeof repOpcoesHTML === 'function' ? repOpcoesHTML(id, qtd) : ''}</div>`;
 }
 document.addEventListener('click', async (e) => {
@@ -1624,8 +1624,8 @@ function revelar(g, p, dur = PAUSA_RESULTADO) {
   if (u.motivo === 'mestra') ef.push('A carta Mestre vence!');
   if (u.motivo === 'grupo_a') ef.push('Carta do grupo A derruba a carta Mestre!');
   const elNome = (c) => (DADOS.elementos[c.elemento] || {}).nome;
-  if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${DADOS.bonus}% para você`);
-  if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${DADOS.bonus}% para ${nomeOp}`);
+  if (u.bonus_meu.includes('elemento')) ef.push(`${elNome(u.minha)} vence ${elNome(u.dele)}: +${fmt(DADOS.bonus)}% para você`);
+  if (u.bonus_dele.includes('elemento')) ef.push(`${elNome(u.dele)} vence ${elNome(u.minha)}: +${fmt(DADOS.bonus)}% para ${nomeOp}`);
   if (u.bonus_meu.includes('elemento_anulado') || u.bonus_dele.includes('elemento_anulado')) ef.push('Foco anulou a vantagem de elemento');
   const xm = u.extras_meu || {};
   const xd = u.extras_dele || {};
