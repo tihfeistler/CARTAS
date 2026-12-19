@@ -42,7 +42,7 @@ function ha_lista(): array
 
 function ha_regra_limpa(array $g): array
 {
-    return ['tipo' => $g['tipo'], 'atributo' => $g['atributo'] ?? null, 'valor' => (int)($g['valor'] ?? 0), 'nome' => (string)($g['nome'] ?? ''),
+    return ['tipo' => $g['tipo'], 'atributo' => $g['atributo'] ?? null, 'valor' => regras_pct($g['valor'] ?? 0), 'nome' => (string)($g['nome'] ?? ''),
         'efeito' => (string)($g['efeito'] ?? '')];
 }
 
@@ -60,9 +60,9 @@ function ha_regra(array $g, string $onde): array
     if (!in_array($tipo, ['bonus', 'bloqueio', 'invertido'], true)) {
         $atr = null;
     }
-    $valor = (int)($g['valor'] ?? 0);
-    if ($valor < 0 || $valor > 100) {
-        falhar("$onde: o valor de uma regra vai de 0 a 100.");
+    $valor = round((float)($g['valor'] ?? 0), 1);
+    if ($valor < 0 || $valor > REGRAS_BONUS_MAX) {
+        falhar("$onde: o valor de uma regra vai de 0 a 3% (vale quebrado, como 2,4).");
     }
     $nome = trim((string)($g['nome'] ?? ''));
     if (mb_strlen($nome) < 2 || mb_strlen($nome) > 40) {

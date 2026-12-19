@@ -13,7 +13,7 @@ function tutTabelaElementos(destaque) {
   const els = Object.values(DADOS.elementos || {});
   if (!els.length) return '';
   const perde = (e) => els.find((x) => x.vence === e.id);
-  return `<table class="tut-tabela"><tr><th>Elemento</th><th>Vence (+${DADOS.bonus}%)</th><th>Perde para</th></tr>
+  return `<table class="tut-tabela"><tr><th>Elemento</th><th>Vence (+${fmt(DADOS.bonus)}%)</th><th>Perde para</th></tr>
     ${els.map((e) => { const v = DADOS.elementos[e.vence] || {}; const pd = perde(e) || {};
       return `<tr class="${destaque && destaque.includes(e.id) ? 'tut-linha-on' : ''}"><td>${esc(e.icone)} <b>${esc(e.nome)}</b></td><td>${esc(v.icone || '')} ${esc(v.nome || '-')}</td><td>${esc(pd.icone || '')} ${esc(pd.nome || '-')}</td></tr>`; }).join('')}</table>
     <p class="sub">O bônus vale no atributo da rodada, para quem tem o elemento que vence. Elementos iguais ou sem relação: ninguém ganha nada.</p>`;
@@ -58,7 +58,7 @@ function tutPaginas() {
       <li><b>Código ${esc(c.codigo)}</b>: o número é o grupo de força e a letra a posição no grupo. As do <b>grupo A</b> (letra A) derrubam a carta Mestre.</li>
       <li><b>Raridade</b> (${RARIDADE_NOME[c.raridade]}): Comum, Incomum, Rara, Épica, Lendária, Mítica e Divina.</li>
       <li><b>6 atributos</b>: ${S.atributos.map((a) => esc(nomeAtr(c, a).nome)).join(', ')}. O 6º muda de nome por anime (Chakra, Ki, Haki...).</li>
-      ${el ? `<li><b>Elemento ${esc(el.icone)} ${esc(el.nome)}</b> (ícone no canto): dá +${DADOS.bonus}% contra ${esc((DADOS.elementos[el.vence] || {}).nome || '')}.</li>` : ''}
+      ${el ? `<li><b>Elemento ${esc(el.icone)} ${esc(el.nome)}</b> (ícone no canto): dá +${fmt(DADOS.bonus)}% contra ${esc((DADOS.elementos[el.vence] || {}).nome || '')}.</li>` : ''}
       ${h.nome ? `<li><b>Golpe ⚡${h.custo} ${esc(h.nome)}</b> (faixa de baixo): ${esc(h.descricao || '')}</li>` : ''}
       <li><b>Estrelas ★</b>: aparecem nas cartas fundidas com repetidas.</li></ul>
       <p class="sub">No jogo, clique em qualquer carta (ou no ⤢) para vê-la grande, com tudo explicado.</p>` },
@@ -81,7 +81,7 @@ function tutPaginas() {
       <p>No deck cabe só <b>1 Mestre</b> (e 1 Divina).</p>` },
     { icone: '🔥', titulo: 'Vantagem de elemento', html: tutTabelaElementos() },
     { icone: '🔗', titulo: 'Sinergia e estrelas', html: `${tutTabelaSinergia()}
-      <p><b>Estrelas</b>: ${(k.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela. Cada ★ dá +${k.bonus_estrela}% em todos os atributos, até 5★.</p>` },
+      <p><b>Estrelas</b>: ${(k.fusao_2em2 || []).length ? '3 cartas iguais (2 nas Lendárias ou melhores)' : '3 cartas iguais'} viram 1 com estrela. Cada ★ dá +${fmt(k.bonus_estrela)}% em todos os atributos, até 5★.</p>` },
     { icone: '✅', titulo: 'Bora jogar!', html: `<p>Agora é uma <b>partida guiada</b> contra o <b>Treinador</b>, com 5 cartas para cada um. Em cada rodada você aprende uma coisa nova:
       atributo, golpe, carta Mestre, <b>o que acontece quando se perde</b>, a vez do rival, o placar e a sinergia.</p>
       <p>Em cada passo o Treinador explica aqui no meio da tela. Clique em <b>Compreendi</b> e faça o que estiver <span class="tut-alvo-ex">destacado em verde</span>.${S.tutorialFeito ? '' : ` Vencendo, você ganha <b>🪙 ${k.premio_tutorial || 200} moedas</b>.`}</p>
@@ -220,7 +220,7 @@ function coachTutorial(p, g, momento) {
     titulo = 'A vez do Treinador';
     const el = DADOS.elementos[carta.elemento];
     txt = `Como você perdeu a última rodada, <b>agora quem escolhe é o Treinador</b>. Ele olha só a carta dele e escolhe o atributo mais forte dela. Você não precisa fazer nada: espere o resultado.`;
-    extra = `<p>Enquanto isso, veja os <b>elementos</b>. A sua carta${el ? ` é de <b>${esc(el.icone)} ${esc(el.nome)}</b>` : ''}: se o elemento dela vencer o da carta dele, ela ganha +${DADOS.bonus}% no atributo.</p>${tutTabelaElementos(el ? [el.id] : [])}`;
+    extra = `<p>Enquanto isso, veja os <b>elementos</b>. A sua carta${el ? ` é de <b>${esc(el.icone)} ${esc(el.nome)}</b>` : ''}: se o elemento dela vencer o da carta dele, ela ganha +${fmt(DADOS.bonus)}% no atributo.</p>${tutTabelaElementos(el ? [el.id] : [])}`;
   } else if (rod === 1) {
     const melhor = S.atributos.reduce((b, a) => (b && carta.valores[b.id] >= carta.valores[a.id] ? b : a), null);
     passo = 2;
@@ -233,7 +233,7 @@ function coachTutorial(p, g, momento) {
     passo = 3;
     titulo = 'O golpe';
     if (S.partida && S.partida.armada) {
-      txt = `<b>Golpe ativado!</b> O ${esc(h.nome)} soma <b>+${h.valor}%</b> no atributo que você escolher agora. Escolha um atributo para ver o bônus entrar no valor.`;
+      txt = `<b>Golpe ativado!</b> O ${esc(h.nome)} soma <b>+${fmt(h.valor)}%</b> no atributo que você escolher agora. Escolha um atributo para ver o bônus entrar no valor.`;
       alvo('#minha-carta .carta');
     } else if (h && h.pode) {
       txt = `Embaixo da carta fica o <b>golpe</b> do personagem: <b>${esc(h.nome)}</b>. Ele custa ${h.custo} ⚡ e só pode ser usado <b>uma vez por partida</b> por esta carta.

@@ -21,7 +21,10 @@ $config = [
         'max' => 50,
         'custo' => ['comum' => 1, 'incomum' => 2, 'rara' => 3, 'epica' => 5, 'lendaria' => 8, 'mitica' => 10, 'divina' => 12],
     ],
-    'golpe_max' => 10,  // teto do bônus % de um golpe (golpes acima disso são cortados)
+    // Regra do Tiago (18/12): nenhum bônus em % passa de 3% (o mais forte de todos é 3%, vale quebrado como 2,4%).
+    // Cada bônus é limitado sozinho; a soma não tem teto. Golpes vão de 0,9% a 3%; a vantagem de elemento
+    // (bonus_elemento no data/cartas.json) é 1,5%; estrelas 0,6% cada (5★ = 3%); sinergia anime + grupos até 3%.
+    'golpe_max' => 3,  // teto do bônus % de um golpe (golpes acima disso são cortados; nunca acima de 3)
     // ----- Equilíbrio (painel › Estatísticas › Alertas): quando uma carta, golpe ou bônus acende alerta.
     // A carta é comparada com a média da PRÓPRIA raridade (uma comum não precisa vencer 50%), e só acende
     // quando a diferença passa da margem mesmo contando a sorte (intervalo de confiança de 95%).
@@ -159,10 +162,10 @@ $config = [
     // Coleções de desenhos animados (atalho "só desenhos" na regra de entrada dos chefes de evento)
     'desenhos' => ['Nickelodeon', 'Cartoon Network', 'Disney', 'Warner Bros.', 'Clássicos dos Anos 80'], // 12/12: coleções por estúdio
     'sinergia_grupo' => [3 => 1, 6 => 2],     // cartas do mesmo grupo (Akatsuki, Kage...) => bônus % para as cartas do grupo (6 ou mais = 2%)
-    'sinergia_teto' => 5,                     // soma de anime + grupos numa carta nunca passa disso (%)
+    'sinergia_teto' => 3,                     // soma de anime + grupos numa carta nunca passa disso (%; teto geral de 3%)
     // ----- Fusão (estrelas): 3 cartas iguais viram 1 de 1★, 3 de 1★ viram 1 de 2★... até 5★.
     // No banco o nível vai de 1 (carta normal, sem estrela) a 6 (5★). Cópias totais: 1★ = 3, 2★ = 9, 3★ = 27, 4★ = 81, 5★ = 243.
-    'bonus_estrela' => 1,  // % em todos os atributos por estrela (5★ = +5%)
+    'bonus_estrela' => 0.6,  // % em todos os atributos por estrela (5★ = +3%)
     'custo_estrela' => [2 => 2, 3 => 6, 4 => 18, 5 => 54, 6 => 162],  // repetidas gastas a mais para chegar a cada nível
     // Lendária, Mítica e Divina fundem de 2 em 2: 1★ = 2, 2★ = 4, 3★ = 8, 4★ = 16, 5★ = 32 cópias.
     'fusao_2em2' => ['lendaria', 'mitica', 'divina'],

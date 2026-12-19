@@ -467,8 +467,8 @@ CREATE TABLE IF NOT EXISTS carta_ajustes (
   id INT AUTO_INCREMENT PRIMARY KEY,
   carta_id VARCHAR(40) NOT NULL,
   campo VARCHAR(20) NOT NULL,
-  antes INT NOT NULL,
-  depois INT NOT NULL,
+  antes DECIMAL(6,2) NOT NULL,
+  depois DECIMAL(6,2) NOT NULL,
   motivo VARCHAR(200) NOT NULL DEFAULT '',
   admin_id INT NULL,
   criado DATETIME NOT NULL,
@@ -518,8 +518,8 @@ CREATE TABLE IF NOT EXISTS atualizacao_itens (
   atualizacao_id INT NOT NULL,
   carta_id VARCHAR(40) NOT NULL,
   campo VARCHAR(20) NOT NULL,
-  antes INT NOT NULL,
-  depois INT NOT NULL,
+  antes DECIMAL(6,2) NOT NULL,
+  depois DECIMAL(6,2) NOT NULL,
   motivo VARCHAR(200) NOT NULL DEFAULT '',
   UNIQUE (atualizacao_id, carta_id, campo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

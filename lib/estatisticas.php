@@ -612,7 +612,7 @@ function stat_alertas(string $modo, int $dias, bool $todos = false): array
                     : 'Subir o custo de ' . (int)($h['custo'] ?? 1) . ' para ' . min((int)(regras_dados()['energia']['maximo'] ?? 5), (int)($h['custo'] ?? 1) + 1) . ' de energia.';
                 $alertas[] = ['tipo' => 'golpe', 'id' => $gc, 'nome' => $x['nome'], 'nivel' => 'forte', 'n' => $x['usos'], 'taxa' => $dec, 'esperado' => $limG,
                     'faixa' => stat_wilson($x['decidiu'], $x['usos']), 'peso' => ($dec - $limG) * sqrt($x['usos']),
-                    'ajuste' => $ef === 'bonus' && (int)($h['valor'] ?? 0) > 1 ? ['golpe_valor' => (int)$h['valor'] - 1] : ['golpe_custo' => min(5, (int)($h['custo'] ?? 1) + 1)],
+                    'ajuste' => $ef === 'bonus' && (float)($h['valor'] ?? 0) > 0.3 ? ['golpe_valor' => round((float)$h['valor'] - 0.3, 1)] : ['golpe_custo' => min(5, (int)($h['custo'] ?? 1) + 1)],
                     'texto' => "O golpe {$x['nome']} mudou o resultado em $dec% das vezes em que foi usado (limite $limG%).", 'sugestao' => $sug];
             }
         } else {

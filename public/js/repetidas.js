@@ -72,7 +72,7 @@ async function telaRepetidas(alvo) {
         <span class="rep-qtd">${f.rep} repetida${f.rep > 1 ? 's' : ''} · ${'★'.repeat(f.est)}${'☆'.repeat(5 - f.est)}</span>
         ${f.custo == null ? '<small class="ok">5★: nível máximo</small>'
           : `<span class="rq-barra" title="Cópias para a próxima estrela"><i style="width:${Math.min(100, Math.round(100 * f.rep / f.custo))}%"></i></span>
-             <small>${Math.min(f.rep, f.custo)}/${f.custo} para ${f.est + 1}★ (+${(f.est + 1) * S.catalogo.bonus_estrela}% nos atributos)</small>`}
+             <small>${Math.min(f.rep, f.custo)}/${f.custo} para ${f.est + 1}★ (+${fmt((f.est + 1) * S.catalogo.bonus_estrela)}% nos atributos)</small>`}
         ${txt ? `<small class="rep-dica">${txt}</small>` : ''}
       </div>
       <div class="rep-opcoes">
@@ -101,7 +101,7 @@ async function telaRepetidas(alvo) {
       <h3 class="rep-titulo">♻️ Repetidas <small>${totalRep} cópia${totalRep === 1 ? '' : 's'} a mais em ${ids.length} carta${ids.length === 1 ? '' : 's'}</small></h3>
       <p class="sub">Você sempre fica com 1 de cada carta. As cópias a mais podem virar estrela, moedas ou outra carta. Escolha o que fazer com cada uma:</p>
       <div class="rep-caminhos">
-        <div><b>⭐ Fundir</b><small>${(S.catalogo.fusao_2em2 || []).length ? '3 iguais (2 nas Lendárias ou melhores)' : '3 iguais'} viram 1 com estrela. Cada ★ dá +${S.catalogo.bonus_estrela}% em todos os atributos, até 5★.</small></div>
+        <div><b>⭐ Fundir</b><small>${(S.catalogo.fusao_2em2 || []).length ? '3 iguais (2 nas Lendárias ou melhores)' : '3 iguais'} viram 1 com estrela. Cada ★ dá +${fmt(S.catalogo.bonus_estrela)}% em todos os atributos, até 5★.</small></div>
         <div><b>🪙 Vender ao jogo</b><small>Moedas na hora, preço fixo: ${REP_ORDEM.slice().reverse().map((r) => `${RARIDADE_NOME[r]} ${(S.catalogo.venda_repetida || {})[r]}`).join(' · ')}.</small></div>
         <div><b>🏪 Anunciar no Mercado</b><small>Outro jogador compra pelo preço que você pedir (o jogo fica com ${regras.taxa}%). Até ${regras.max_anuncios} anúncios${anunciadas ? `, você tem ${anunciadas}` : ''}.</small></div>
         <div><b>🔁 Trocar</b><small>Ofereça a cópia (e moedas, se quiser) por uma repetida de outro jogador, de preferência uma que falta no seu álbum.</small></div>

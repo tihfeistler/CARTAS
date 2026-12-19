@@ -21,18 +21,24 @@ function aj_atual(string $id): array
     $h = $r['habilidade'] ? json_decode($r['habilidade'], true) : null;
     if ($h) {
         if ((int)($h['valor'] ?? 0) > 0) { // só golpes que somam % (espiar, trocar, foco... não têm força)
-            $v['golpe_valor'] = (int)$h['valor'];
+            $v['golpe_valor'] = aj_num('golpe_valor', $h['valor']);
         }
         $v['golpe_custo'] = (int)($h['custo'] ?? 0);
     }
     return $v;
 }
 
+/** Valor de um campo: o golpe é % com uma casa decimal (regra do Tiago, 18/12: até 3%, vale quebrado); o resto é inteiro. */
+function aj_num(string $campo, $v): int|float
+{
+    return $campo === 'golpe_valor' ? round((float)$v, 1) : (int)$v;
+}
+
 /** Limites de cada campo. */
 function aj_limites(string $campo): array
 {
     if ($campo === 'golpe_valor') {
-        return [1, (int)(config('golpe_max') ?? 10)];
+        return [0.1, regras_dados()['golpe_max']]; // golpe em %: uma casa decimal (vale 2,4), até 3
     }
     if ($campo === 'golpe_custo') {
         return [1, (int)(regras_dados()['energia']['maximo'] ?? 5)];
@@ -40,7 +46,7 @@ function aj_limites(string $campo): array
     return [1, 99];
 }
 
-function aj_gravar(string $id, string $campo, int $valor): void
+function aj_gravar(string $id, string $campo, int|float $valor): void
 {
     if (isset(AJ_GOLPE[$campo])) {
         $st = db()->prepare('SELECT habilidade FROM cartas WHERE id = ?');
@@ -73,7 +79,7 @@ function aj_salvar(int $admin, string $id, array $novos, string $motivo): int
             if (!array_key_exists($campo, $atual)) {
                 falhar("Campo desconhecido: $campo.");
             }
-            $valor = (int)$valor;
+            $valor = aj_num($campo, $valor);
             [$min, $max] = aj_limites($campo);
             if ($valor < $min || $valor > $max) {
                 falhar("Valor fora do limite em $campo ($min a $max).");
@@ -108,7 +114,7 @@ function aj_desfazer(int $ajuste): void
         if ((int)$st->fetchColumn() !== (int)$a['id']) {
             falhar('Desfaça antes o ajuste mais novo desta carta neste atributo.');
         }
-        aj_gravar($a['carta_id'], $a['campo'], (int)$a['antes']);
+        aj_gravar($a['carta_id'], $a['campo'], aj_num($a['campo'], $a['antes']));
         db()->prepare('UPDATE carta_ajustes SET desfeito = 1 WHERE id = ?')->execute([$ajuste]);
     });
 }
@@ -120,7 +126,7 @@ function aj_reaplicar(): int
     $st = db()->query('SELECT a.carta_id, a.campo, a.depois FROM carta_ajustes a
         JOIN (SELECT carta_id, campo, MAX(id) id FROM carta_ajustes WHERE desfeito = 0 GROUP BY carta_id, campo) u ON u.id = a.id');
     foreach ($st->fetchAll() as $a) {
-        aj_gravar($a['carta_id'], $a['campo'], (int)$a['depois']);
+        aj_gravar($a['carta_id'], $a['campo'], aj_num($a['campo'], $a['depois']));
         $n++;
     }
     return $n;
@@ -169,7 +175,7 @@ function aj_historico(?string $carta = null, int $dias = 14, int $limite = 100):
     foreach ($st->fetchAll() as $a) {
         $t = strtotime($a['criado']);
         $atr = in_array($a['campo'], $atrs, true) ? $a['campo'] : null;
-        $out[] = ['id' => (int)$a['id'], 'carta' => $a['carta_id'], 'campo' => $a['campo'], 'antes' => (int)$a['antes'], 'depois' => (int)$a['depois'],
+        $out[] = ['id' => (int)$a['id'], 'carta' => $a['carta_id'], 'campo' => $a['campo'], 'antes' => aj_num($a['campo'], $a['antes']), 'depois' => aj_num($a['campo'], $a['depois']),
             'motivo' => $a['motivo'], 'admin' => $a['admin'], 'criado' => $a['criado'], 'desfeito' => (bool)$a['desfeito'],
             'antes_stats' => aj_desempenho($a['carta_id'], date('Y-m-d H:i:s', $t - $dias * 86400), $a['criado'], $atr),
             'depois_stats' => aj_desempenho($a['carta_id'], $a['criado'], $agora, $atr)];

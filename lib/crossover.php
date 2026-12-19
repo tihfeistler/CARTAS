@@ -480,7 +480,7 @@ function cx_validar_chefes(array $lista, array $animes): array
             if ($an !== '' && !in_array($an, $titulos, true)) {
                 falhar("Chefe \"$nome\": anime da regra não encontrado ($an).");
             }
-            $valor = in_array($tipo, ['bonus', 'forte', 'casa', 'elemento'], true) ? max(1, min(50, (int)($rg['valor'] ?? 10))) : 0;
+            $valor = in_array($tipo, ['bonus', 'forte', 'casa', 'elemento'], true) ? max(0.1, regras_pct($rg['valor'] ?? 1.5)) : 0;
             $regras[] = ['tipo' => $tipo, 'atributo' => in_array($tipo, CX_REGRA_ATRIB, true) ? $at : null, 'valor' => $valor,
                 'nome' => mb_substr(trim((string)($rg['nome'] ?? '')), 0, 40) ?: 'Regra do chefe'] + ($tipo === 'casa' && $an !== '' ? ['anime' => $an] : []);
         }

@@ -52,7 +52,7 @@ async function admHistoria(anime) {
         l.className = 'cx-regra campos';
         l.innerHTML = `<label>Tipo<select data-r="tipo">${opt(Object.entries(j.tipos), r.tipo)}</select></label>
           <label class="ha-atr">Atributo<select data-r="atributo">${opt(atrs.map((a) => [a.id, a.nome]), r.atributo || '')}</select></label>
-          <label class="ha-val">%<input type="number" data-r="valor" min="0" max="100" value="${r.valor || 0}"></label>
+          <label class="ha-val">%<input type="number" data-r="valor" min="0" max="3" step="0.1" title="Até 3% (vale quebrado, como 2,4)" value="${r.valor || 0}"></label>
           <label class="ha-ef">Golpe proibido<select data-r="efeito">${opt(Object.entries(j.efeitos), r.efeito || '')}</select></label>
           <label>Nome na tela<input data-r="nome" maxlength="40" value="${esc(r.nome || '')}" placeholder="ex.: Névoa Oculta"></label>
           <button type="button" class="et-tirar" title="Excluir">🗑️</button>`;

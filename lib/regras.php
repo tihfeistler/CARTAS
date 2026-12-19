@@ -5,7 +5,7 @@
 //
 // $d (dados das regras) = [
 //   'elementos' => ['fogo' => ['vence' => 'vento', ...], ...],
-//   'bonus_elemento' => 10,                   // % a mais para quem tem vantagem
+//   'bonus_elemento' => 1.5,                  // % a mais para quem tem vantagem (pequena: regra do Tiago, 18/12)
 //   'efeitos' => ['bonus' => ['quando' => 'jogada'], 'espiar' => ['quando' => 'antes'], ...],
 // Cada carta tem o próprio golpe: 'habilidade' => ['nome' => 'Kamehameha', 'efeito' => 'bonus', 'valor' => 50, 'custo' => 4].
 //   'energia' => ['inicial' => 1, 'por_rodada' => 1, 'maximo' => 5],
@@ -18,6 +18,23 @@
 declare(strict_types=1);
 
 const EFEITOS_ANTES = ['espiar', 'trocar'];
+// Regra do Tiago (18/12): nenhum bônus em % (golpe, sinergia, estrelas, elemento, regras da História/chefes) passa de 3%.
+// O mais forte de todos é 3%, e vale quebrado (2,4%). Cada um é limitado sozinho; a soma não tem teto (decisão do Tiago).
+const REGRAS_BONUS_MAX = 3.0;
+
+/** Bônus em %: uma casa decimal e nunca acima do teto. */
+function regras_pct($v, float $max = REGRAS_BONUS_MAX): float
+{
+    return max(0.0, min($max, round((float)$v, 1)));
+}
+
+/** 2.4 -> "2,4" e 3.0 -> "3" (para os textos). */
+function regras_pct_txt($v): string
+{
+    $v = (float)$v;
+    $v = round($v, 1);
+    return $v == floor($v) ? (string)(int)$v : str_replace('.', ',', (string)$v);
+}
 
 /** Completa o golpe da carta com 'quando' (antes/jogada) e uma descrição do efeito. */
 function regras_hab_carta(?array $h, array $d = []): ?array
@@ -26,10 +43,10 @@ function regras_hab_carta(?array $h, array $d = []): ?array
         return null;
     }
     $h['custo'] = (int)($h['custo'] ?? 1);
-    $h['valor'] = min((int)($h['valor'] ?? 0), (int)($d['golpe_max'] ?? 10));
+    $h['valor'] = regras_pct($h['valor'] ?? 0, min(REGRAS_BONUS_MAX, (float)($d['golpe_max'] ?? REGRAS_BONUS_MAX)));
     $h['quando'] = $d['efeitos'][$h['efeito']]['quando'] ?? (in_array($h['efeito'], EFEITOS_ANTES, true) ? 'antes' : 'jogada');
     $h['descricao'] = match ($h['efeito']) {
-        'bonus' => "+{$h['valor']}% no atributo escolhido.",
+        'bonus' => '+' . regras_pct_txt($h['valor']) . '% no atributo escolhido.',
         'espiar' => 'Mostra a carta do rival antes de você escolher.',
         'trocar' => 'Manda esta carta para o fim do monte e puxa a próxima.',
         'foco' => 'Ignora a vantagem de elemento e o poder de Mestre do rival.',
@@ -118,25 +135,26 @@ function regras_extras(array $e, int $lado, string $cartaId, array $cat, string 
         $s += (int)($gs[$t] ?? 0);
     }
     if ($gs) {
-        $s = min($s, (int)($d['sinergia_teto'] ?? 6));
+        $s = min($s, (int)($d['sinergia_teto'] ?? 5));
     }
+    $s = min($s, (int)REGRAS_BONUS_MAX);
     if ($s > 0) {
         $x['sinergia'] = $s;
     }
     $st = (int)($e['estrelas'][$l][$cartaId] ?? 1);
     if ($st > 1) {
-        $x['estrelas'] = ($st - 1) * (int)($d['bonus_estrela'] ?? 2);
+        $x['estrelas'] = regras_pct(($st - 1) * (float)($d['bonus_estrela'] ?? 0.6));
     }
     foreach (regras_hist($e) as $rg) { // modo História: regras do anime
         if ($lado === 2 && $rg['tipo'] === 'bonus' && $atribId !== '' && $rg['atributo'] === $atribId) {
-            $x['regra'] = ($x['regra'] ?? 0) + (int)$rg['valor']; // bônus do inimigo num atributo
+            $x['regra'] = regras_pct(($x['regra'] ?? 0) + (float)$rg['valor']); // bônus do inimigo num atributo (soma com 'forte' até 3%)
         }
         if ($lado === 2 && $rg['tipo'] === 'forte') { // chefe de evento: bônus em todos os atributos
-            $x['regra'] = ($x['regra'] ?? 0) + (int)$rg['valor'];
+            $x['regra'] = regras_pct(($x['regra'] ?? 0) + (float)$rg['valor']);
         }
         // suas cartas do anime ganham força (no chefe de evento, a regra pode dizer qual anime)
         if ($lado === 1 && $rg['tipo'] === 'casa' && ($cat[$cartaId]['titulo'] ?? '') === (($rg['anime'] ?? '') ?: ($e['historia']['anime'] ?? ''))) {
-            $x['casa'] = (int)$rg['valor']; // suas cartas do próprio anime ganham força
+            $x['casa'] = regras_pct($rg['valor']); // suas cartas do próprio anime ganham força
         }
     }
     return $x;
@@ -231,7 +249,7 @@ function regras_comparar(array $c1, array $c2, array $atrib, array $d = [], arra
             if (!empty($mods[$o]['foco'])) {
                 $bonus[$l][] = 'elemento_anulado';
             } else {
-                $mult[$l] *= 1 + ($d['bonus_elemento'] ?? 10) / 100;
+                $mult[$l] *= 1 + regras_pct($d['bonus_elemento'] ?? 1.5) / 100;
                 $bonus[$l][] = 'elemento';
             }
         }
@@ -408,7 +426,7 @@ function regras_jogar(array $e, int $jogador, string $atribId, array $cat, array
     }
     $atrib = regras_atributo_hist($e, $atrib);
     if ($rgEl = regras_hist_tem($e, 'elemento')) {
-        $d['bonus_elemento'] = (int)$rgEl['valor']; // vantagem de elemento mais forte neste anime
+        $d['bonus_elemento'] = regras_pct($rgEl['valor']); // vantagem de elemento mais forte neste anime (até 3%)
     }
     $j = (string)$jogador;
     $mods = ['1' => [], '2' => []];

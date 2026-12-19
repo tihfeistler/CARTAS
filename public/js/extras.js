@@ -604,7 +604,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
       <div class="campos c4">
         <label>Nome do golpe<input name="h_nome" value="${esc(v.habilidade?.nome || '')}" required maxlength="40"></label>
         <label>Efeito<select name="h_efeito">${Object.values(DADOS.efeitos).map((h) => `<option value="${h.id}" ${v.habilidade?.efeito === h.id ? 'selected' : ''}>${esc(h.nome)}</option>`).join('')}</select></label>
-        <label>Bônus % (só Golpe, até ${DADOS.golpe_max || 10})<input type="number" name="h_valor" min="1" max="${DADOS.golpe_max || 10}" value="${v.habilidade?.valor || 5}"></label>
+        <label>Bônus % (só Golpe, até ${fmt(DADOS.golpe_max || 3)}; vale 2,4)<input type="number" name="h_valor" min="0.1" max="${DADOS.golpe_max || 3}" step="0.1" value="${v.habilidade?.valor || 1.5}"></label>
         <label>Custo de energia<input type="number" name="h_custo" min="1" max="5" value="${v.habilidade?.custo || 1}"></label>
       </div>
       <h3>Texto e imagem</h3>
@@ -629,7 +629,7 @@ function formCarta(c, pre = {}, depois = admCartas) {
   };
   const previa = () => {
     const k = montar();
-    const h = { ...k.habilidade, descricao: k.habilidade.efeito === 'bonus' ? `+${k.habilidade.valor}% no atributo escolhido.` : (DADOS.efeitos[k.habilidade.efeito] || {}).descricao };
+    const h = { ...k.habilidade, descricao: k.habilidade.efeito === 'bonus' ? `+${fmt(k.habilidade.valor)}% no atributo escolhido.` : (DADOS.efeitos[k.habilidade.efeito] || {}).descricao };
     const vis = (S.catalogo.cartas.find((x) => x.titulo === k.titulo) || {}).visual || { cor1: '#7c3aed', cor2: '#f59e0b', emblema: '⭐' };
     $('#fc-previa').innerHTML = cartaHTML({ ...k, codigo: c ? c.codigo : '?' + k.grupo, habilidade: h, imagem: k.imagem || (c && c.imagem), visual: vis, nome: k.nome || 'Nome' }, { atributos: S.atributos, grande: true });
   };
@@ -961,7 +961,7 @@ function estCorpo() {
     `<h3>Por golpe</h3><p class="sub">Efeito = vitória com o golpe menos a vitória da mesma carta sem golpe (ou a média geral, se a carta tem poucas rodadas sem golpe).</p>` +
     estTabela('golpes', j.golpes.map((l) => ({ ...l, cn: (S.cartas[l.carta] || {}).nome || l.carta })), [
       ['cn', 'Carta', (l) => estCartaCel(l.carta)],
-      ['nome', 'Golpe', (l) => `<b>${esc(l.nome)}</b><br><small class="sub">${esc(EFEITO_NOME[l.efeito] || l.efeito)}${l.valor ? ` +${l.valor}%` : ''}</small>`],
+      ['nome', 'Golpe', (l) => `<b>${esc(l.nome)}</b><br><small class="sub">${esc(EFEITO_NOME[l.efeito] || l.efeito)}${l.valor ? ` +${fmt(l.valor)}%` : ''}</small>`],
       ['usos', 'Usos', (l) => l.usos],
       ['taxa', 'Vitória com golpe', (l) => estTaxa(l.taxa, l.usos)],
       ['ganho', 'Efeito', (l) => (l.ganho === null ? '–' : `<b class="${l.ganho > 15 ? 'est-alta' : l.ganho < 0 ? 'est-baixa' : ''}">${l.ganho > 0 ? '+' : ''}${l.ganho} pts</b>`)],
@@ -1044,7 +1044,7 @@ async function estDetalhe(tipo, id) {
 
 // ---------- Ajustes de balanceamento (atributos e golpe) ----------
 const AJ_CAMPO = (k) => (k === 'golpe_valor' ? 'Golpe: força' : k === 'golpe_custo' ? 'Golpe: custo' : nomeAtributo(k));
-const ajFmt = (k, v) => (k === 'golpe_valor' ? `${v}%` : k === 'golpe_custo' ? `${v} ⚡` : v);
+const ajFmt = (k, v) => (k === 'golpe_valor' ? `${fmt(v)}%` : k === 'golpe_custo' ? `${v} ⚡` : v);
 function ajStats(s) {
   const um = (x) => (x.taxa === null ? '<span class="sub">sem jogos</span>' : `${estTaxa(x.taxa, x.n)} <small class="sub">${x.n} rod.</small>`);
   return `<div class="aj-stat">${um(s.geral)}${s.atributo ? `<small class="sub">no atributo:</small> ${um(s.atributo)}` : ''}</div>`;
@@ -1087,7 +1087,7 @@ async function ajPainel(el, id, det) {
   const hab = (S.cartas[id] || {}).habilidade;
   const lim = (k) => (k === 'golpe_valor' || k === 'golpe_custo' ? j.limites[k] : j.limites.atributo);
   const cel = (k) => `<label class="aj-campo" data-k="${k}"><span><b>${esc(AJ_CAMPO(k))}</b></span>
-      <input type="number" data-aj="${k}" min="${lim(k)[0]}" max="${lim(k)[1]}" value="${j.atual[k]}">
+      <input type="number" data-aj="${k}" min="${lim(k)[0]}" max="${lim(k)[1]}"${k === 'golpe_valor' ? ' step="0.1"' : ''} value="${j.atual[k]}">
       ${k === 'golpe_valor' || k === 'golpe_custo' ? '' : dica(ata[k], 'escolhendo') + dica(def[k], 'rival escolhe')}</label>`;
   el.innerHTML = `<h3>⚖️ Ajustar esta carta</h3>
     <p class="sub">Mude os números e salve: vale na hora para todo mundo, ou na data de uma atualização planejada (📅). Tudo fica no histórico (dá para desfazer). Atributos de ${j.limites.atributo[0]} a ${j.limites.atributo[1]}.

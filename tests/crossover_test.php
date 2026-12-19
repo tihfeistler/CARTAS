@@ -80,7 +80,7 @@ $animes = array_slice($desenhos, 0, 12);
 $dkTam = (int)config('tamanho_deck');
 $chefe1 = ['nome' => 'Rei dos Desenhos', 'lider' => (string)$q1("SELECT id FROM cartas WHERE ativa = 1 AND titulo = " . db()->quote($desenhos[0]) . " ORDER BY id LIMIT 1"),
     'nivel' => 'facil', 'estrelas' => 3, 'tentativas_dia' => 2, 'intro' => 'Só desenhos entram aqui!', 'derrota' => 'Fui apagado...',
-    'regras' => [['tipo' => 'forte', 'valor' => 10, 'nome' => 'Fúria Animada'], ['tipo' => 'bloqueio', 'atributo' => 'forca', 'nome' => 'Sem músculos']],
+    'regras' => [['tipo' => 'forte', 'valor' => 2.4, 'nome' => 'Fúria Animada'], ['tipo' => 'bloqueio', 'atributo' => 'forca', 'nome' => 'Sem músculos']],
     'entrada' => ['animes' => $desenhos, 'minimo' => 0], 'premio_moedas' => 300, 'premio_carta' => $ex, 'premio_fichas' => 30, 'fichas_vitoria' => 10];
 $chefe2 = ['nome' => 'Chefe Final', 'lider' => (string)$q1("SELECT id FROM cartas WHERE ativa = 1 AND exclusiva = 0 AND raridade = 'epica' ORDER BY id LIMIT 1"),
     'nivel' => 'dificil', 'em_ordem' => true, 'regras' => [], 'entrada' => [], 'premio_moedas' => 100];
@@ -104,7 +104,7 @@ $eid = (int)($r['id'] ?? 0);
 ok($r['ok'] && $eid > 0, 'crossover com 12 desenhos, 2 chefes e loja salvo: ' . ($r['erro'] ?? ''));
 $adme = array_values(array_filter($r['eventos'] ?? [], fn($e) => $e['id'] === $eid))[0] ?? [];
 ok(($adme['crossover'] ?? false) && count($adme['chefes'] ?? []) === 2 && count($adme['loja'] ?? []) === 2, 'painel mostra crossover, chefes e loja');
-ok(($adme['chefes'][0]['regras'][0]['texto'] ?? '') === 'O chefe tem +10% em todos os atributos.', 'texto da regra "forte"');
+ok(($adme['chefes'][0]['regras'][0]['texto'] ?? '') === 'O chefe tem +2,4% em todos os atributos.', 'texto da regra "forte" (quebrado: 2,4%)');
 
 // antes de começar: chefe não abre
 $r = chamar($jar, 'partida', 'nova_chefe', ['chefe' => $adme['chefes'][0]['id']]);
@@ -160,7 +160,7 @@ try {
 ok(str_contains($erroBloq, 'não pode ser escolhido'), 'regra de bloqueio do chefe vale na partida');
 // regra "forte": bônus do chefe em qualquer atributo
 $x = regras_extras($e, 2, $e['montes']['2'][0], catalogo(), 'velocidade', 1, regras_dados());
-ok(($x['regra'] ?? 0) === 10, 'regra "forte": chefe com +10% em todos os atributos');
+ok(($x['regra'] ?? 0) === 2.4, 'regra "forte": chefe com +2,4% em todos os atributos');
 $m0 = $moedas($uid);
 $pr = $terminar($pid, 2);
 $v = $tela();

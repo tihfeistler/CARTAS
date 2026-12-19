@@ -12,7 +12,7 @@ function atuNomeCampo(k, c) {
 }
 // mais forte (verde) ou mais fraca (vermelho): custo maior deixa a carta mais fraca
 const atuSobe = (i) => (i.depois > i.antes) !== (i.campo === 'golpe_custo');
-const atuFmt = (k, v) => (k === 'golpe_valor' ? `${v}%` : k === 'golpe_custo' ? `${v} ⚡` : String(v));
+const atuFmt = (k, v) => (k === 'golpe_valor' ? `${(+v).toLocaleString('pt-BR')}%` : k === 'golpe_custo' ? `${v} ⚡` : String(v));
 
 // Mudanças agrupadas por carta. remover = admin pode tirar cada mudança.
 function atuMudancasHTML(itens, remover = false) {

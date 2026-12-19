@@ -166,7 +166,7 @@ function hist_nome_atributo(string $id, string $anime): string
 function hist_regra_texto(array $r, string $anime): string
 {
     $a = $r['atributo'] ? hist_nome_atributo($r['atributo'], $anime) : '';
-    $v = (int)($r['valor'] ?? 0);
+    $v = regras_pct_txt(regras_pct($r['valor'] ?? 0));
     return match ($r['tipo']) {
         'bonus' => "O inimigo tem +$v% em $a.",
         'bloqueio' => "$a não pode ser escolhido (para os dois lados).",
@@ -174,7 +174,7 @@ function hist_regra_texto(array $r, string $anime): string
         'invertido' => "Em $a, vence o MENOR valor.",
         'casa' => 'Suas cartas de ' . (($r['anime'] ?? '') ?: $anime) . " ganham +$v%.",
         'forte' => "O chefe tem +$v% em todos os atributos.",
-        'elemento' => "A vantagem de elemento vale +$v% (o normal é +" . (int)(regras_dados()['bonus_elemento'] ?? 10) . '%).',
+        'elemento' => "A vantagem de elemento vale +$v% (o normal é +" . regras_pct_txt(regras_dados()['bonus_elemento'] ?? 1.5) . '%).',
         'sem_capita' => 'A carta Mestre não tem poder: vale só pelos atributos (dos dois lados).',
         'sem_golpe' => 'Ninguém pode usar golpes.',
         'sem_efeito' => 'Golpes de ' . (HIST_EFEITOS[$r['efeito'] ?? ''] ?? '?') . ' não podem ser usados (para os dois lados).',
