@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" role="img" aria-label="DeckVerso">
+<title>DeckVerso</title><defs>
+<linearGradient id="gLar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc35a"/><stop offset="1" stop-color="#e8780f"/></linearGradient>
+<linearGradient id="gRosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5fa8"/><stop offset="1" stop-color="#c81d6b"/></linearGradient>
+<linearGradient id="gRox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7bff"/><stop offset="1" stop-color="#5a2fd0"/></linearGradient>
+<linearGradient id="gOrb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe7ff"/><stop offset=".5" stop-color="#fff6c9"/><stop offset="1" stop-color="#ffd24a"/></linearGradient>
+<linearGradient id="gDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient>
+<linearGradient id="gVerso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc0dc"/><stop offset=".45" stop-color="#ff5fa8"/><stop offset="1" stop-color="#b0175c"/></linearGradient>
+<clipPath id="frente"><rect x="0" y="150" width="260" height="120"/></clipPath>
+<radialGradient id="gFundo" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#3a1d5c"/><stop offset="1" stop-color="#12091f"/></radialGradient>
+</defs><g transform="translate(2 0) scale(1)">
+<ellipse cx="128" cy="140" rx="118" ry="38" fill="none" stroke="#0b0614" stroke-width="16" transform="rotate(-18 128 140)"/>
+<ellipse cx="128" cy="140" rx="118" ry="38" fill="none" stroke="url(#gOrb)" stroke-width="8" transform="rotate(-18 128 140)"/>
+<g transform="rotate(-16 86 128)"><rect x="28" y="48" width="116" height="160" rx="14" fill="url(#gLar)" stroke="#0b0614" stroke-width="8"/>
+<rect x="40" y="60" width="92" height="136" rx="8" fill="none" stroke="#ffffff55" stroke-width="3"/></g>
+<g transform="rotate(16 170 128)"><rect x="112" y="48" width="116" height="160" rx="14" fill="url(#gRox)" stroke="#0b0614" stroke-width="8"/>
+<rect x="124" y="60" width="92" height="136" rx="8" fill="none" stroke="#ffffff55" stroke-width="3"/></g>
+<g transform="rotate(0 128 118)"><rect x="70" y="38" width="116" height="160" rx="14" fill="url(#gRosa)" stroke="#0b0614" stroke-width="8"/>
+<rect x="82" y="50" width="92" height="136" rx="8" fill="none" stroke="#ffffff55" stroke-width="3"/></g>
+<path d="M140 62 L98 132 L126 132 L112 182 L160 104 L132 104 Z" fill="#fff6c9" stroke="#0b0614" stroke-width="7" stroke-linejoin="round"/>
+<path d="M15.8 176.5 A118 38 -18 0 0 240.2 103.5" fill="none" stroke="#0b0614" stroke-width="16" stroke-linecap="round"/>
+<path d="M15.8 176.5 A118 38 -18 0 0 240.2 103.5" fill="none" stroke="url(#gOrb)" stroke-width="8" stroke-linecap="round"/>
+<g fill="#fff6c9" stroke="#0b0614" stroke-width="3"><path d="M228 30 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/><path d="M28 50 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
+</g></svg>

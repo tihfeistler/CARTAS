@@ -20,7 +20,7 @@ function mp_pagar(int $uid, string $id): array
 {
     $p = mp_pacotes()[$id] ?? falhar('Pacote de moedas não encontrado.');
     $total = $p['moedas'] + $p['bonus'];
-    $c = pg_criar($uid, 'moedas-' . $id, 0, number_format($total, 0, ',', '.') . ' moedas - Shonen Duel', $p['preco']);
+    $c = pg_criar($uid, 'moedas-' . $id, 0, number_format($total, 0, ',', '.') . ' moedas - DeckVerso', $p['preco']);
     return ['id' => (int)$c['id'], 'link' => $c['mp_link']];
 }
 

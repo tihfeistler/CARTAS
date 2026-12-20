@@ -170,7 +170,7 @@ function coachTutorial(p, g, momento) {
   if (momento === 'parimpar') {
     passo = 1;
     titulo = 'Par ou ímpar';
-    txt = `<b>Bem-vindo ao Shonen Duel!</b> Antes de cada partida, um <b>par ou ímpar</b> decide quem escolhe o atributo da 1ª rodada.
+    txt = `<b>Bem-vindo ao DeckVerso!</b> Antes de cada partida, um <b>par ou ímpar</b> decide quem escolhe o atributo da 1ª rodada.
       Escolha PAR ou ÍMPAR e depois quantos dedos mostrar (0 a 5). A soma dos dois números decide. Aqui no tutorial você sempre ganha 😉`;
   } else if (momento === 'revelar') {
     const u = g.ultima || {};

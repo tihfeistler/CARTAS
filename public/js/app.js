@@ -52,7 +52,7 @@ function mostrarLogin() {
   $('#topo').hidden = true;
   tela.innerHTML = `
   <section class="login">
-    <h1>Shonen Duel</h1>
+    <h1><img class="login-logo" src="public/img/logo.svg?v=1806200000" alt="DeckVerso"></h1>
     <p class="sub">Escolha o atributo, compare as cartas e leve a carta do adversário. Colecione personagens de anime e monte o seu deck.</p>
     <div class="abas"><button class="ativa" data-aba="entrar">Entrar</button><button data-aba="criar">Criar conta</button></div>
     <form id="f-entrar">
