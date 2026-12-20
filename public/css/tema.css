@@ -1,5 +1,5 @@
 /* =====================================================================
-   Tema visual "Shonen" (17/12): deixa o jogo com cara de jogo.
+   Tema visual anime/mangá (17/12): deixa o jogo com cara de jogo.
    SÓ APARÊNCIA: nenhuma regra muda. Carregado por ÚLTIMO no index.html,
    por cima de estilo.css, visuais.css e celular.css. Para voltar ao visual
    antigo, basta tirar a linha deste arquivo do index.html.
@@ -219,7 +219,7 @@ button.discreto:active, button.link:active, .c-zoom:active { transform: none; }
 }
 /* faixa de cima com o "logo" e brilho de plástico */
 .pac-arte::before {
-  content: "SHONEN DUEL"; position: absolute; left: 0; right: 0; top: 12px; z-index: 1;
+  content: "DECKVERSO"; position: absolute; left: 0; right: 0; top: 12px; z-index: 1;
   font-family: var(--f-titulo); font-size: 15px; letter-spacing: 1.5px; color: #fff;
   background: #0007; padding: 2px 0; text-shadow: 1px 1px 0 #000; transform: skewY(-6deg);
 }
@@ -517,3 +517,16 @@ button.principal:hover:not(:disabled)::after { animation: bt-brilho .7s ease-out
 @keyframes au-sai { to { opacity: 0; } }
 @media (max-width: 700px) { .au-titulo { font-size: 42px; } #msg .dr-lado b { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .chip.ultima, #rodada.ultima, #msg .dr-lado.ganhou { animation: none; } }
+
+/* ---------- Logo DeckVerso (20/12): imagem no lugar do texto no topo e no login ---------- */
+.marca.com-logo { background: none; color: inherit; filter: none; transform: none; line-height: 0; display: flex; align-items: center; }
+.marca.com-logo img { height: 54px; width: auto; display: block; filter: drop-shadow(0 4px 6px #0009); transition: transform .15s; }
+.marca.com-logo:hover img { transform: scale(1.04) rotate(-1deg); }
+.login h1:has(.login-logo) { background: none; filter: none; margin: 0 0 10px; line-height: 0; text-align: center; }
+.login-logo { width: 100%; max-width: 360px; height: auto; filter: drop-shadow(0 8px 14px #000a); }
+@media (max-width: 700px) {
+  .marca.com-logo img { height: 34px; }
+}
+@media (max-width: 380px) {
+  .marca.com-logo img { height: 28px; }
+}
