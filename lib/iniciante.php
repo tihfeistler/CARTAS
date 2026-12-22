@@ -1,6 +1,6 @@
 <?php
 // Passe de Iniciante: trilha grátis para contas novas, do nível 1 ao nível final (config 'iniciante', padrão 10).
-// Cada etapa libera no nível dela e tem missões de primeiros passos. Resgatar uma missão dá moedas e XP; com todas
+// Cada etapa libera no nível dela E só depois de todas as missões da etapa anterior estarem completas (in_travas). Resgatar uma missão dá moedas e XP; com todas
 // as missões da etapa resgatadas, abre o baú da etapa. A formatura (última etapa) pede o nível final e todas as
 // etapas anteriores: dá moedas, o avatar exclusivo e uma carta Lendária à escolha entre 3. Enquanto o passe está
 // aberto e o jogador está abaixo do nível final, as partidas dão XP extra ('bonus_xp').
@@ -96,6 +96,41 @@ function in_estado(int $uid): array
     return ['tutorial' => (int)($r['tutorial_feito'] ?? 0), 'mestre' => (int)($r['capita_ganha'] ?? 0), 'login' => (int)($r['login'] ?? 0)];
 }
 
+/** Progresso de uma missão: olha a conta (in_estado) ou o contador da tabela. Missão resgatada conta como completa. */
+function in_progresso(string $objetivo, ?array $linha, array $estado): int
+{
+    return array_key_exists($objetivo, $estado) ? $estado[$objetivo] : (int)($linha['progresso'] ?? 0);
+}
+
+/** O que tranca cada etapa: null = liberada; 'etapa' = falta completar missões de alguma etapa anterior; 'nivel' = falta nível.
+ *  Vale para a tela e para os resgates (missão e baú). Etapa com o baú já aberto conta como completa. */
+function in_travas(int $nivel, array $linhas, array $estado): array
+{
+    $r = [];
+    $anteriores = true; // todas as etapas anteriores completas
+    foreach (in_cfg()['etapas'] as $n => $e) {
+        $n = (int)$n;
+        $r[$n] = !$anteriores ? 'etapa' : ($nivel < $n ? 'nivel' : null);
+        if ((int)($linhas['e' . $n]['resgatada'] ?? 0) === 1) {
+            continue;
+        }
+        foreach ($e['missoes'] ?? [] as [$id, $obj, $meta]) {
+            $l = $linhas[$id] ?? null;
+            if ((int)($l['resgatada'] ?? 0) !== 1 && in_progresso($obj, $l, $estado) < (int)$meta) {
+                $anteriores = false;
+                break;
+            }
+        }
+    }
+    return $r;
+}
+
+/** Mensagem de erro para quem tenta resgatar algo de uma etapa trancada. */
+function in_falhar_trava(string $trava, int $n): never
+{
+    falhar($trava === 'nivel' ? "Esta etapa libera no nível $n." : 'Complete todas as missões das etapas anteriores primeiro.');
+}
+
 /** Tela do passe: etapas, missões, baús e a escolha final. null = a conta não está no passe. */
 function in_tela(int $uid): ?array
 {
@@ -109,19 +144,20 @@ function in_tela(int $uid): ?array
     $nv = xp_nivel((int)usuario($uid)['xp']);
     $nivel = $nv['nivel'];
     $final = (int)max(array_keys($c['etapas']) ?: [1]);
+    $travas = in_travas($nivel, $lin, $est);
     $etapas = [];
     $prontos = 0;
     $todasAntes = true; // etapas anteriores à atual já resgatadas
     $atual = null;
     foreach ($c['etapas'] as $n => $e) {
         $n = (int)$n;
-        $liberada = $nivel >= $n;
+        $liberada = $travas[$n] === null;
         $ms = [];
         $todas = true;
         foreach ($e['missoes'] ?? [] as $m) {
             [$id, $obj, $meta, $moedas, $xp, $texto] = $m;
             $l = $lin[$id] ?? null;
-            $prog = array_key_exists($obj, $est) ? $est[$obj] : (int)($l['progresso'] ?? 0);
+            $prog = in_progresso($obj, $l, $est);
             $resg = $l && (int)$l['resgatada'] === 1;
             $feita = $resg || $prog >= $meta;
             $pronta = $liberada && $feita && !$resg;
@@ -136,7 +172,7 @@ function in_tela(int $uid): ?array
         $prontos += $bauPronto ? 1 : 0;
         $p = $e['premio'] ?? [];
         $item = [
-            'etapa' => $n, 'nome' => $e['nome'], 'icone' => $e['icone'] ?? '⭐', 'liberada' => $liberada, 'missoes' => $ms,
+            'etapa' => $n, 'nome' => $e['nome'], 'icone' => $e['icone'] ?? '⭐', 'liberada' => $liberada, 'trava' => $travas[$n], 'missoes' => $ms,
             'premio' => ['moedas' => (int)($p['moedas'] ?? 0), 'carta' => $p['carta'] ?? ($n === $final ? $c['carta_final'] : null),
                 'avatar' => $p['avatar'] ?? null, 'escolha' => $n === $final],
             'bau_pronto' => $bauPronto, 'bau_resgatado' => $bauResg, 'completa' => $bauResg,
@@ -183,7 +219,7 @@ function in_resumo(int $uid): ?array
         }
     }
     $feitas = count(array_filter($t['etapas'], fn($x) => $x['completa']));
-    return ['etapa' => $e['etapa'], 'nome' => $e['nome'], 'icone' => $e['icone'], 'liberada' => $e['liberada'], 'total' => $t['etapas_total'],
+    return ['etapa' => $e['etapa'], 'nome' => $e['nome'], 'icone' => $e['icone'], 'liberada' => $e['liberada'], 'trava' => $e['trava'], 'total' => $t['etapas_total'],
         'completas' => $feitas, 'prontos' => $t['prontos'], 'proxima' => $prox, 'nivel' => $t['nivel'], 'ate_nivel' => $t['ate_nivel'], 'bonus_xp' => $t['bonus_xp']];
 }
 
@@ -201,9 +237,6 @@ function in_resgatar_missao(int $uid, string $id): array
         if (!in_ativo($uid)) {
             falhar('O Passe de Iniciante não está aberto para esta conta.');
         }
-        if ($nivel < $m['etapa']) {
-            falhar("Esta missão libera no nível {$m['etapa']}.");
-        }
         $st = $pdo->prepare('SELECT progresso, resgatada FROM iniciante WHERE usuario_id = ? AND chave = ? FOR UPDATE');
         $st->execute([$uid, $id]);
         $l = $st->fetch() ?: null;
@@ -211,7 +244,10 @@ function in_resgatar_missao(int $uid, string $id): array
             falhar('Prêmio já resgatado.');
         }
         $est = in_estado($uid);
-        $prog = array_key_exists($m['objetivo'], $est) ? $est[$m['objetivo']] : (int)($l['progresso'] ?? 0);
+        if ($trava = in_travas($nivel, in_linhas($uid), $est)[$m['etapa']]) {
+            in_falhar_trava($trava, $m['etapa']);
+        }
+        $prog = in_progresso($m['objetivo'], $l, $est);
         if ($prog < $m['meta']) {
             falhar('Missão ainda não completa.');
         }
@@ -245,7 +281,7 @@ function in_resgatar_etapa(int $uid, int $n): array
             falhar('Baú já aberto.');
         }
         if (!$e['liberada']) {
-            falhar("Esta etapa libera no nível $n.");
+            in_falhar_trava($e['trava'], $n);
         }
         if (!$e['bau_pronto']) {
             falhar($e['premio']['escolha'] ? 'Termine as etapas anteriores primeiro.' : 'Resgate todas as missões da etapa primeiro.');

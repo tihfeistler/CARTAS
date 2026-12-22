@@ -82,7 +82,22 @@ ok(!chamar($jar, 'iniciante_etapa', ['etapa' => 1])['ok'], 'baú da etapa 1 fech
 missoes_registrar($uid, 'abrir_pacote');
 missoes_registrar($uid, 'vencer_ia');
 $r = chamar($jar, 'iniciante_missao', ['id' => 'batalha1']);
-ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'nível 2'), 'missão da etapa 2 conta, mas só resgata no nível 2');
+ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'anteriores'), 'missão da etapa 2 conta, mas não resgata com a etapa 1 incompleta');
+// nível alto não fura a fila: com a etapa 1 incompleta (falta a Mestre), as etapas 2 a 10 seguem trancadas também na API
+$xpAntes = xp($uid);
+$mAntes = moedas($uid);
+db()->prepare('UPDATE usuarios SET xp = ? WHERE id = ?')->execute([xp_do_nivel(9), $uid]);
+$t = chamar($jar, 'iniciante')['iniciante'];
+ok($t['etapas'][0]['liberada'] && !array_filter(array_slice($t['etapas'], 1), fn($e) => $e['liberada'] || $e['trava'] !== 'etapa'), 'nível 9 com a etapa 1 incompleta: etapas 2 a 10 trancadas');
+$r = chamar($jar, 'iniciante_missao', ['id' => 'batalha1']);
+$r2 = chamar($jar, 'iniciante_etapa', ['etapa' => 2]);
+ok(!$r['ok'] && !$r2['ok'] && str_contains($r['erro'] . $r2['erro'], 'anteriores') && moedas($uid) === $mAntes, 'API recusa missão e baú da etapa 2 e não paga nada');
+db()->prepare('UPDATE usuarios SET capita_ganha = 1 WHERE id = ?')->execute([$uid]);
+$t = chamar($jar, 'iniciante')['iniciante'];
+ok($t['etapas'][1]['liberada'] && !$t['etapas'][2]['liberada'] && $t['etapas'][2]['trava'] === 'etapa', 'etapa 1 completa: libera a 2, e a 3 segue trancada');
+db()->prepare('UPDATE usuarios SET xp = ? WHERE id = ?')->execute([$xpAntes, $uid]);
+$r = chamar($jar, 'iniciante_missao', ['id' => 'batalha1']);
+ok(!$r['ok'] && str_contains($r['erro'] ?? '', 'nível 2'), 'etapa 1 completa, mas ainda no nível 1: a etapa 2 espera o nível 2');
 $t = chamar($jar, 'iniciante')['iniciante'];
 ok($t['etapas'][1]['missoes'][0]['progresso'] === 1 && $t['etapas'][1]['missoes'][0]['feita'] && !$t['etapas'][1]['missoes'][0]['pronta'], 'progresso da etapa trancada aparece');
 ok(chamar($jar, 'iniciante_missao', ['id' => 'pacote1'])['ok'], 'abriu 1 pacote: resgata');
