@@ -39,8 +39,8 @@ function desenharIniciante(t) {
     const pct = Math.round(100 * m.progresso / m.meta);
     const bt = m.resgatada ? '<span class="ini-ok">✔</span>'
       : m.pronta ? `<button class="lb-bt-forte" data-missao="${esc(m.id)}">Resgatar</button>`
-      : m.feita ? `<small class="sub">libera no nível ${e.etapa}</small>`
-      : m.atalho ? `<button data-atalho="${esc(m.atalho)}">Ir</button>` : '';
+      : m.feita ? `<small class="sub">${e.trava === 'etapa' ? 'complete a etapa anterior' : `libera no nível ${e.etapa}`}</small>`
+      : m.atalho && e.liberada ? `<button data-atalho="${esc(m.atalho)}">Ir</button>` : '';
     return `<li class="ini-missao ${m.resgatada ? 'feita' : m.pronta ? 'pronta' : ''}">
       <div class="ini-m-txt"><b>${esc(m.texto)}</b>
         <span class="ini-m-barra"><i style="width:${pct}%"></i></span>
@@ -55,12 +55,12 @@ function desenharIniciante(t) {
       <div class="grade">${e.opcoes.filter((id) => S.cartas[id]).map((id) => `<div class="ini-opcao">${cartaHTML(S.cartas[id], { atributos: S.atributos, pequena: true })}
         <button class="principal" data-escolher="${esc(id)}">Quero esta</button></div>`).join('')}</div></div>` : '';
     return `<article class="ini-etapa ${estado}" id="ini-e${e.etapa}">
-      <header><span class="ini-e-ico">${e.liberada ? esc(e.icone) : '🔒'}</span>
+      <header><span class="ini-e-ico">${e.liberada || e.completa ? esc(e.icone) : '🔒'}</span>
         <div><small>Etapa ${e.etapa} · nível ${e.etapa}</small><h3>${esc(e.nome)}</h3></div>${bau}</header>
       ${e.missoes.length ? `<ul class="ini-missoes">${e.missoes.map((m) => missaoHTML(m, e)).join('')}</ul>`
         : `<p class="sub ini-formatura">Chegue ao nível ${e.etapa} com todas as etapas anteriores completas.</p>`}
       <p class="ini-premio">Prêmio da etapa: <b>${premioIniTxt(e.premio)}</b></p>
-      ${!e.liberada ? `<p class="sub ini-trava">Libera no nível ${e.etapa}. O progresso das missões já conta!</p>` : ''}${escolha}
+      ${!e.liberada && !e.completa ? `<p class="sub ini-trava">🔒 ${e.trava === 'etapa' ? `Libera ao completar todas as missões da etapa ${e.etapa - 1}${t.nivel < e.etapa ? ` e chegar ao nível ${e.etapa}` : ''}` : `Libera no nível ${e.etapa}`}. O progresso das missões já conta!</p>` : ''}${escolha}
     </article>`;
   };
   tela.innerHTML = `<section class="ini-tela">
@@ -114,7 +114,7 @@ function mostrarCartaIni(id) {
 function linhaIniciante(ini, linha) {
   if (!ini) return '';
   const txt = ini.prontos ? `${ini.prontos} prêmio(s) para resgatar!`
-    : ini.proxima ? `Próxima: ${esc(ini.proxima)}` : !ini.liberada ? `A etapa ${ini.etapa} libera no nível ${ini.etapa}` : 'Abra o baú da etapa';
+    : !ini.liberada ? `A etapa ${ini.etapa} libera no nível ${ini.etapa}` : ini.proxima ? `Próxima: ${esc(ini.proxima)}` : 'Abra o baú da etapa';
   return linha('🎓', `<b>Passe de Iniciante · etapa ${ini.etapa}/${ini.total}</b>`,
     `${txt}${ini.bonus_xp ? ` · <b>+${ini.bonus_xp}% XP</b> até o nível ${ini.ate_nivel}` : ''}<i class="lb-ps-barra"><span style="width:${Math.round(100 * ini.completas / ini.total)}%"></span></i>`,
     [[ini.prontos ? 'Resgatar' : 'Ver', 'ir:iniciante', !!ini.prontos]], ini.prontos ? 'pronta ini-linha' : 'ini-linha');
